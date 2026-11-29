@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import Script from "next/script";
 import "./globals.css";
 import { site } from "@/lib/site";
 import { siteGraph, jsonLdHtml } from "@/lib/seo/jsonld";
@@ -65,18 +64,13 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
-        <Script
-          src="https://www.googletagmanager.com/gtag/js?id=G-W4PR0FJLD6"
-          strategy="afterInteractive"
+        <script
+          defer
+          src="https://collect.trimstats.com/t.js"
+          data-site="pk_live_a43efd374f1ffb75adf9f0cf"
+          data-mode="first-party"
+          data-friction="true"
         />
-        <Script id="google-analytics" strategy="afterInteractive">
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-            gtag('config', 'G-W4PR0FJLD6');
-          `}
-        </Script>
         <script
           async
           src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7682614488237262"
