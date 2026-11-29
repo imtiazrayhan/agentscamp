@@ -9,6 +9,7 @@ import {
 import type { ContentItem, ContentTypeId } from "@/lib/content/types";
 import { site, network } from "@/lib/site";
 import { titleCaseLabel } from "@/lib/format";
+import { AGENT_SEARCH_ENDPOINT } from "./agent-search";
 import { toMarkdownFile, canonicalUrl } from "./artifact";
 import { audienceCollection } from "./collections";
 
@@ -33,6 +34,10 @@ export function buildLlmsIndex(): string {
     `> ${site.description}`,
     "",
     "Guides, a tool directory, and a glossary for anyone working with AI, plus agents, skills, and commands that are copy-paste/installable and format-validated for Claude Code. Every content page has a clean Markdown twin: add `.md` to its URL, or request the page with `Accept: text/markdown`. Each section below links that type's full index.",
+    "",
+    "## Search",
+    "",
+    `- [Search for Agents API](${AGENT_SEARCH_ENDPOINT}): GET with \`q\` (keywords or natural language), optional \`type\` (\`guide|tool|glossary|agent|skill|command\`) and \`limit\` (\`1-20\`, default \`10\`). Returns retrieved Markdown chunks with source URLs, \`.md\` twins, and CLI install commands.`,
     "",
   ];
 

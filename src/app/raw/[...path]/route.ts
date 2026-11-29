@@ -31,7 +31,7 @@ export async function GET(
   const item = getAllContent().find((i) => i.href === href);
   if (!item) return new Response("Not found", { status: 404 });
 
-  return new Response(toMarkdownFile(item), {
+  return new Response(toMarkdownFile(item, { includeAgentFrontmatter: true }), {
     headers: {
       "Content-Type": "text/markdown; charset=utf-8",
       "Cache-Control": "public, max-age=3600",

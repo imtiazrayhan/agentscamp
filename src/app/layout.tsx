@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { site } from "@/lib/site";
+import { agentSearchMeta } from "@/lib/seo/agent-search";
 import { siteGraph, jsonLdHtml } from "@/lib/seo/jsonld";
 import { Nav } from "@/components/layout/Nav";
 import { Footer } from "@/components/layout/Footer";
@@ -52,6 +53,7 @@ export const metadata: Metadata = {
   },
   other: {
     "google-adsense-account": "ca-pub-7682614488237262",
+    ...agentSearchMeta,
   },
   // Icons are auto-wired from the app dir: favicon.ico, icon.svg, apple-icon.png.
 };

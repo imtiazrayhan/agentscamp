@@ -1,3 +1,22 @@
+# Search for Agents (`/.well-known/search` + Discovery) — 2026-11-30 — VERIFIED
+
+Goal: implement Cloudflare's Search for Agents discovery & retrieval convention natively on Vercel without DNS/proxy migration or extra runtime dependencies.
+
+## Done
+- **Discovery metadata (`src/lib/seo/agent-search.ts`):** single source of truth for `<meta name="agent:*">` tags (wired into `src/app/layout.tsx` `metadata.other`), YAML `agent:` frontmatter helper, and `/llms.txt` `## Search` section (`src/lib/seo/llms.ts`).
+- **Homepage & editorial `Accept: text/markdown`:** added static `src/app/raw/route.ts` + `beforeFiles` rewrite for `/` in `next.config.ts` so `Accept: text/markdown` on `/` returns the site index with YAML `agent:` frontmatter. Editorial `.md` twins (`guide`, `tool`, `glossary`) now include YAML `agent:` frontmatter via `src/app/raw/[...path]/route.ts`; installables (`agent`, `skill`, `command`) and `/llms-full.txt` remain untouched.
+- **Chunked BM25 search index (`src/lib/search/build-agent-index.ts`, `src/lib/search/agent-search.ts`, `scripts/build-search-index.ts`):** prebuild splits all 1,066 items into 6,917 code-fence-aware heading chunks (16,775 terms) and writes `data/agent-search-index.json.gz` (3,773 KiB gz, gitignored). Runtime BM25 query engine is decoupled from `src/lib/content/index.ts` and traced explicitly via `outputFileTracingIncludes` in `next.config.ts`.
+- **Endpoint (`src/app/.well-known/search/route.ts`):** dynamic `GET` (and `POST` JSON/plain-text fallback since Next.js 16 lacks RFC 10008 `QUERY`) returning retrieved Markdown chunks with canonical URLs, `.md` twins, normalized scores, optional `type`/`limit` filters, CLI install commands for installables, and optional `Accept: application/json`.
+
+## Verified
+- `npm run validate` (1,066 items, 0 warnings), `npm run lint`, `npm run typecheck`, `npm run build` (4,096 routes, external-link policy OK).
+- `.next/server/app/.well-known/search/route.js.nft.json` includes `data/agent-search-index.json.gz` and 0 `src/content/` files.
+- 14 live HTTP checks against `next start` passed (meta tags, homepage + editorial + skill Markdown negotiation, `/llms.txt`, `/llms-full.txt`, 400 validation, BM25 rankings ~10ms warm / ~80ms cold, JSON negotiation, POST fallback, zero-match fallback, prototype-property safety).
+
+## Next / open
+- Deploy to Vercel and verify live `https://agentscamp.com/.well-known/search?q=mcp+token+overhead` and `curl -H "Accept: text/markdown" https://agentscamp.com/`.
+- Optional follow-ups: upgrade `/search` + `⌘K` to use chunked search, or draft a guide/skill covering `/.well-known/search`.
+
 # Content Quality Audit & Improvement Wave (403 Pages) — 2026-11-28 — VERIFIED (uncommitted)
 
 Goal: audit all 1,066 content files for thin, weak, stale or wrong pages, then fix them with facts re-verified against primary sources.

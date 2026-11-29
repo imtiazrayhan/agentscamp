@@ -44,6 +44,10 @@ function agentRedirects() {
 const nextConfig: NextConfig = {
   experimental: { optimizePackageImports: ["lucide-react"] },
   trailingSlash: false,
+  // Ensure Vercel bundles the prebuilt BM25 index into the /.well-known/search function.
+  outputFileTracingIncludes: {
+    "/.well-known/search": ["./data/agent-search-index.json.gz"],
+  },
   async redirects() {
     return agentRedirects();
   },
@@ -65,6 +69,11 @@ const nextConfig: NextConfig = {
     ];
     return {
       beforeFiles: [
+        {
+          source: "/",
+          has: acceptsMarkdown,
+          destination: "/raw",
+        },
         {
           source: `/:base(${nestedBases})/:category([^./]+)/:slug([^./]+)`,
           has: acceptsMarkdown,

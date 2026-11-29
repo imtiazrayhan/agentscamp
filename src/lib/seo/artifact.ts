@@ -2,6 +2,7 @@ import type { ContentItem } from "@/lib/content/types";
 import { contentTypes } from "@/lib/content/registry";
 import { titleCaseLabel } from "@/lib/format";
 import { site } from "@/lib/site";
+import { agentFrontmatterYaml } from "./agent-search";
 
 /**
  * IMPORT-PURE module (no `fs`): safe for client components AND server routes.
@@ -77,7 +78,10 @@ export function markdownUrl(item: ContentItem): string {
  * their artifact verbatim (directly droppable into ~/.claude); guides/tools
  * return a readable doc. A trailing source line keeps the twin self-describing.
  */
-export function toMarkdownFile(item: ContentItem): string {
+export function toMarkdownFile(
+  item: ContentItem,
+  options?: { includeAgentFrontmatter?: boolean },
+): string {
   const source = `\n\n---\n\n_Source: ${canonicalUrl(item)} — ${contentTypes[item.type].singular} on ${site.name}._\n`;
 
   const artifact = buildArtifact(item);
@@ -85,6 +89,14 @@ export function toMarkdownFile(item: ContentItem): string {
     const install = `_Install: \`${cliInstallCommand(item)}\` (project .claude/; add -g for ~/.claude/)._\n`;
     return artifact + source + install;
   }
+
+  const frontmatter = options?.includeAgentFrontmatter
+    ? agentFrontmatterYaml({
+        title: item.title,
+        description: item.description,
+        url: canonicalUrl(item),
+      })
+    : "";
 
   const parts: string[] = [`# ${item.title}`, "", `> ${item.description}`];
 
@@ -135,5 +147,5 @@ export function toMarkdownFile(item: ContentItem): string {
       parts.push(`- [${sourceItem.title}](${sourceItem.url}) — ${sourceItem.publisher}`);
     }
   }
-  return parts.join("\n") + source;
+  return frontmatter + parts.join("\n") + source;
 }

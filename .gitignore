@@ -38,6 +38,7 @@ yarn-error.log*
 
 # internal dev docs & local automation — kept out of the public repo
 /CLAUDE.md
+/AGENTS.md
 /docs/
 /.claude/
 /scripts/freshness-refresh.sh
@@ -45,6 +46,9 @@ yarn-error.log*
 # generated public mirror repo (awesome-agentscamp) — built from src/content,
 # pushed to its own GitHub repo; never tracked here (matches cli/content)
 /mirror/
+
+# generated server-side BM25 index for /.well-known/search (built in prebuild)
+/data/agent-search-index.json.gz
 
 # typescript
 *.tsbuildinfo
