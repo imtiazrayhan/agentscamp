@@ -1,8 +1,10 @@
 ---
 name: "Base44"
 description: "A Wix-owned AI app builder that turns a plain-English prompt into a working web app with database, auth, and hosting built in."
-seoDescription: "Base44 for founders: what the Wix-owned AI app builder includes (database, auth, hosting, integrations), plans as of September 2026, and alternatives."
+seoDescription: "Base44 for founders: what the Wix-owned AI app builder includes (database, auth, hosting, Base Code), plans as of November 2026, and alternatives."
 date: 2026-09-10
+updated: 2026-11-30
+reviewed: 2026-11-30
 url: "https://base44.com"
 pricing: "freemium"
 category: "app-builder"
@@ -23,9 +25,9 @@ faq:
   - q: "Who owns Base44?"
     a: "Wix. Wix announced the acquisition on June 18, 2025, for initial consideration of approximately 80 million dollars plus earn-out payments through 2029. Base44 was founded by Maor Shlomo and continues to operate under its own name; the site footer reads Wix.com Ltd."
   - q: "How much does Base44 cost?"
-    a: "As of September 2026 there is a free plan with 25 message credits a month and up to 5 apps, then Starter at 16 dollars, Builder at 40, Pro at 80, and Elite at 160 per month on annual billing (monthly billing costs about 20 percent more). Paid plans unlock unlimited apps, in-app code edits, AI model selection, and a custom domain; GitHub integration starts on Builder."
+    a: "As of November 2026, Base44 offers a Free plan (25 message credits/month capped at 5/day, 100 integration credits, personal workspace), then Starter ($20/mo monthly, $16/mo annual), Builder ($50/mo, $40 annual), Pro ($100/mo, $80 annual), and Elite (from $200/mo, $160 annual, scaling 1,200–8,200 message credits), plus self-serve Business (SSO, data residency, RBAC) and custom Enterprise. Starter unlocks unlimited apps, in-app code edits, custom domains, and badge removal; manual AI model selection, GitHub integration, and ZIP export start on Builder."
   - q: "Can I get the code out of Base44?"
-    a: "Yes on paid plans. In-app code editing starts on Starter; GitHub integration and ZIP export need Builder or higher, per Base44's docs. Base44 also publishes an SDK, a CLI, and an MCP server for developers who want to work outside the visual builder."
+    a: "Yes on paid plans. In-app code editing starts on Starter; manual AI model selection, GitHub two-way sync, and ZIP export (via More actions in the editor) need Builder or higher, per Base44's docs. Base44 also ships Base Code (for editing existing GitHub repos via branches and PRs), an SDK, a CLI (base44 dev), and an MCP server."
 ---
 
 Base44 is a prompt-to-app builder: you describe what you want in plain English and it generates the screens, the data model, and the logic, then runs the result on its own managed backend. The pitch is that nothing needs to be assembled. A database, user login, email, payments, file storage, and hosting are all there the moment the app exists, which is the part that usually stalls a non-technical founder on other tools.
@@ -38,7 +40,7 @@ Wix bought the company in June 2025, and Base44 now sits inside the Wix portfoli
 - **Payments, email, and analytics included.** You can charge customers directly through Base44, send email from the app, and watch usage from a built-in analytics and SEO dashboard.
 - **One-click integrations.** Connect Google Calendar, Gmail, Slack, Notion, HubSpot, and Salesforce from inside the builder instead of through a separate automation tool.
 - **AI agents inside your apps.** Base44 lets you build AI agents into the apps you generate, and its "Superagents" act across your connected tools on your behalf.
-- **A developer path when you need it.** Starter adds in-app code editing and AI model selection; Builder and up add GitHub integration and ZIP export; the docs also cover an SDK, a CLI, and a Base44 MCP server.
+- **A developer & security path when you need it.** Starter adds in-app code editing and badge removal; Builder and up unlock manual AI model selection, GitHub two-way sync, ZIP export, and an MCP server alongside the SDK and local CLI (`base44 dev`). **Base Code** (launched September 2026) connects existing GitHub repos for branch/PR edits, and built-in one-click security scans (plus optional Tenzai AI penetration testing) audit apps before launch.
 - **Built for internal tools and portals.** The vendor's own examples are dashboards, customer portals, CRMs, training platforms, and trackers, which is a good guide to where it is strongest.
 
 ## In a founder's workflow
@@ -61,6 +63,6 @@ The natural next step once an app outgrows the builder is to hand the repo to a 
 
 ## Good to know
 
-Base44 is a hosted web platform with no local install. As of September 2026 the free plan gives 25 message credits and 100 integration credits a month and up to 5 apps. Paid plans on annual billing are Starter at $16/month (100 message credits), Builder at $40 (250), Pro at $80 (500), and Elite at $160 (1,200); the vendor states that annual billing is a 20 percent discount on monthly rates. Message credits are consumed per AI turn, and integration credits meter connected-service calls, so a busy app with many integrations can run through the second pool faster than the first.
+Base44 is a hosted web platform with no local install. As of November 2026, the Free plan gives 25 message credits a month (capped at 5/day) and 100 integration credits in a personal workspace. Paid plans (monthly / annual with 20% discount) are **Starter** at $20/$16 per month (100 message credits), **Builder** at $50/$40 (250 credits; unlocks manual AI model selection, GitHub sync, ZIP export), **Pro** at $100/$80 (500 credits), and **Elite** from $200/$160 per month (scaling across 1,200–8,200 message credits and 50,000–300,000 integration credits), plus self-serve **Business** (2,400–5,400 message credits, SSO, data residency, 28-day backups, IP allowlisting, RBAC) and custom **Enterprise** (SCIM, static outbound IPs, audit logs, AI training opt-out). Message credits are consumed per AI turn, and integration credits meter connected-service calls, so a busy app with many integrations can run through the second pool faster than the first.
 
 The trade-off is lock-in. The backend is Base44's, not a stack you pick, so a migration later means re-platforming rather than just moving a repo. Airtable-style operators who mainly need a front end on existing data will find [Softr](/tools/softr) a closer fit, and the [best AI app builders in 2026](/guides/comparisons/best-ai-app-builders-2026) roundup places Base44 against the full field. Wix acquired Base44 for initial consideration of approximately $80 million plus earn-outs through 2029, per the June 18, 2025 press release.

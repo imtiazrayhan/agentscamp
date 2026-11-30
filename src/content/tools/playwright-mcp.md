@@ -2,6 +2,8 @@
 name: "Playwright MCP"
 description: "Microsoft's open-source MCP server that gives AI agents structured browser automation via Playwright's accessibility tree."
 date: 2026-06-03
+updated: 2026-11-30
+reviewed: 2026-11-30
 url: "https://github.com/microsoft/playwright-mcp"
 pricing: "open-source"
 category: "mcp"
@@ -20,7 +22,7 @@ faq:
   - q: "How do I add Playwright MCP to Claude Code?"
     a: "Run claude mcp add playwright npx @playwright/mcp@latest, or add it to an mcpServers config block with command npx and the @playwright/mcp@latest argument. The first run downloads browser binaries via Playwright; if your environment blocks that, run npx playwright install ahead of time."
   - q: "Is Playwright MCP free?"
-    a: "Yes — free and open source under Apache-2.0, published as @playwright/mcp on npm and maintained by Microsoft in the microsoft/playwright-mcp repo. You run it locally via Node.js; there's no hosted tier or account, and it works with any MCP-capable client."
+    a: "Yes — free and open source under Apache-2.0, published as @playwright/mcp on npm (Node.js 20+) and maintained by Microsoft in the microsoft/playwright-mcp repo. You run it locally via npx, in Docker, or as a standalone HTTP MCP server (--port); there's no hosted SaaS tier or account, and it works with any MCP-capable client."
   - q: "Is Playwright MCP safe to run?"
     a: "A browser agent can act on any site it's pointed at, so run it against your own apps and trusted URLs. Pass --isolated for an ephemeral profile (the default profile persists your logged-in state) and use --allowed-origins / --blocked-origins to limit reachable origins — best-effort filters, not a hard security boundary."
 ---
@@ -32,11 +34,12 @@ Its defining choice is to act on the page's **accessibility tree** rather than s
 ## Highlights
 
 - **Accessibility-tree based** — operates on structured page snapshots (roles, names, text), not pixel screenshots, so interactions are deterministic and cheap on tokens.
-- **No vision model needed** — the agent reads semantic element references and targets them directly; optional `--caps=vision` adds coordinate-based clicks when you really need them.
-- **Full browser tool set** — navigation, clicks, typing, form fills, drag-and-drop, tab management, file uploads, dialog handling, and console/network inspection.
+- **Modular `--caps` opt-ins** — stays lean by default (no vision model required) and exposes seven optional capability groups behind `--caps`: `config`, `network`, `storage`, `devtools` (tracing and video), `vision` (coordinate clicks), `pdf`, and `testing`.
+- **Full browser tool set & WebMCP** — navigation, clicks, typing, form fills, drag-and-drop, tab management, file uploads, dialog handling, console/network inspection, and automatic collection of page-registered WebMCP tools (disable with `--no-webmcp`).
 - **Cross-browser** — runs Chromium, Firefox, or WebKit (and named Chrome/Edge channels), headed or headless.
-- **Profile control** — a persistent profile by default, so the agent reuses your logged-in state across sessions, or pass `--isolated` for an ephemeral session that is discarded when the browser closes.
-- **Microsoft-maintained, Apache-2.0** — published as `@playwright/mcp` on npm and tracked in the open in the `microsoft/playwright-mcp` repo.
+- **Three session modes** — workspace-scoped persistent profiles by default, `--isolated` for ephemeral runs, or `--extension` to attach to existing Chrome/Edge tabs with your logged-in sessions.
+- **Flexible deployment & secret redaction** — run locally over stdio (`npx @playwright/mcp@latest`, Node.js 20+), as a standalone HTTP server (`--port 8931` → `/mcp`), or in Docker (`mcr.microsoft.com/playwright/mcp`), with `--secrets` and `--redact-url-params` to mask tokens in responses.
+- **Microsoft-maintained, Apache-2.0** — published as `@playwright/mcp` (`v0.0.86`, ~40k GitHub stars as of November 2026) in the `microsoft/playwright-mcp` repo.
 
 ## In an AI-assisted workflow
 
@@ -69,7 +72,7 @@ From there the agent can verify its own work — start the dev server, navigate 
 
 ## Good to know
 
-Playwright MCP is free and open source under Apache-2.0; you run it locally via Node.js (`npx @playwright/mcp@latest`) and there is no hosted tier or account. It works with any MCP-capable client — Claude Code, the Claude Desktop app, VS Code, Cursor, and others — not just Claude Code.
+Playwright MCP is free and open source under Apache-2.0 (`v0.0.86`, ~40k GitHub stars as of November 2026); you run it via Node.js 20+ (`npx @playwright/mcp@latest`), standalone HTTP (`--port`), or Docker, with no hosted SaaS tier or account. It works with any MCP-capable client — Claude Code, the Claude Desktop app, VS Code, Cursor, and others. For coding agents watching context overhead, Microsoft's README now also points to its companion `microsoft/playwright-cli` (CLI + Skills) as a lower-token option, keeping Playwright MCP for persistent, exploratory, and self-healing browser loops.
 
 > [!WARNING]
 > A browser agent can navigate to and act on any site it is pointed at. Run it against your own apps and trusted URLs, pass `--isolated` to run untrusted pages in an ephemeral profile (the default profile is persistent and retains your login state), and use `--allowed-origins` / `--blocked-origins` to limit which origins it can request — note these are best-effort filters, not a hard security boundary, and do not affect redirects.

@@ -4,6 +4,8 @@ title: "pgroll"
 description: "An open-source CLI for zero-downtime, reversible Postgres schema migrations using the expand-contract pattern behind versioned schema views."
 url: "https://github.com/xataio/pgroll"
 date: 2026-06-04
+updated: 2026-11-30
+reviewed: 2026-11-30
 pricing: "open-source"
 category: "cli"
 repo: "https://github.com/xataio/pgroll"
@@ -17,10 +19,10 @@ tags: ["postgres", "migrations", "cli", "zero-downtime", "open-source"]
 featured: false
 related: ["guide:zero-downtime-postgres-migrations", "agent:postgres-migration-engineer", "command:db-migrate", "skill:postgres-index-strategist"]
 alternativeTo: []
-summary: "pgroll is an open-source CLI from Xata for zero-downtime, reversible Postgres schema migrations. It automates the expand-contract pattern: old and new schema versions stay live simultaneously behind versioned views, with backfills and lock-friendly DDL handled for you — start a migration, roll your app, then complete it or roll back instantly."
+summary: "pgroll is an open-source CLI originally built by Xata (which joined ClickHouse in November 2026) for zero-downtime, reversible Postgres schema migrations. It automates the expand-contract pattern: old and new schema versions stay live simultaneously behind versioned views, with backfills and lock-friendly DDL handled for you — start a migration, roll your app, then complete or roll back."
 faq:
   - q: "What is pgroll?"
-    a: "pgroll is an open-source command-line tool for zero-downtime, reversible schema migrations on Postgres, built by the team at Xata. It automates the expand-contract pattern: each migration keeps the old and new schema versions live at the same time behind versioned views, so currently-deployed and new application code can coexist during a rolling deploy."
+    a: "pgroll is an open-source command-line tool for zero-downtime, reversible schema migrations on Postgres, created by the team at Xata (acquired by ClickHouse in November 2026). It automates the expand-contract pattern: each migration keeps the old and new schema versions live at the same time behind versioned views, so currently-deployed and new application code can coexist during a rolling deploy."
   - q: "How do I use pgroll?"
     a: "Define migrations declaratively as JSON or YAML, then run them in two phases: pgroll start migrations/01_add_column.json brings up the new schema version alongside the old (backfilling as needed); after rolling out and verifying the new app version, pgroll complete finalizes and removes the old version."
   - q: "How does pgroll roll back a migration?"
@@ -31,7 +33,7 @@ faq:
 
 pgroll is an open-source command-line tool for **zero-downtime, reversible** schema migrations on Postgres. It automates the [expand-contract pattern](/guides/database/zero-downtime-postgres-migrations): for each migration, pgroll keeps the **old and new schema versions live at the same time**, each exposed through its own set of views, so the currently-deployed application and the new one can each connect to the schema shape they expect during a rolling deploy. When the rollout is done, you complete the migration and the old version is removed.
 
-It is aimed at teams who want the safety of expand-contract without hand-orchestrating every step. pgroll, from the team at Xata, takes a declarative migration definition and handles the version views, the backfill, and the safe DDL underneath — turning "change a live schema" into a start → (verify) → complete (or roll back) workflow.
+It is aimed at teams who want the safety of expand-contract without hand-orchestrating every step. Built by the team at Xata (which announced its acquisition by ClickHouse on November 9, 2026), pgroll takes a declarative migration definition and handles the version views, the backfill, and the safe DDL underneath — turning "change a live schema" into a start → (verify) → complete (or roll back) workflow.
 
 ## Highlights
 
@@ -61,4 +63,4 @@ pgroll complete
 
 ## Good to know
 
-pgroll is free and open source under Apache-2.0 and works against standard Postgres. It's a strong fit when you do frequent online schema changes and want expand-contract handled for you; if your stack already has a migration tool you're committed to, you can still apply the same discipline manually (see the [postgres-migration-engineer](/agents/data-ai/postgres-migration-engineer) and the [DB Migrate](/commands/db/db-migrate) command).
+pgroll is free and open source under Apache-2.0 (`v0.16.3`, ~6.6k GitHub stars as of November 2026), tested against PostgreSQL 14 through 18, and installable via Homebrew (`brew tap xataio/pgroll && brew install pgroll`) or Go binaries on Linux, macOS, and Windows. Creator Xata joined ClickHouse in November 2026, with `pgroll` remaining Apache-2.0 open source on `github.com/xataio/pgroll`. It's a strong fit when you do frequent online schema changes and want expand-contract handled for you; if your stack already has a migration tool you're committed to, you can still apply the same discipline manually (see the [postgres-migration-engineer](/agents/data-ai/postgres-migration-engineer) and the [DB Migrate](/commands/db/db-migrate) command).

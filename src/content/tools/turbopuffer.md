@@ -4,6 +4,8 @@ title: "turbopuffer"
 description: "A serverless vector and full-text search database built on object storage (S3/GCS/Azure) — usage-based pricing, hybrid search, and low cost per GB at scale."
 url: "https://turbopuffer.com"
 date: 2026-06-24
+updated: 2026-11-30
+reviewed: 2026-11-30
 pricing: "paid"
 category: "platform"
 sameAs: ["https://turbopuffer.com", "https://turbopuffer.com/docs", "https://turbopuffer.com/blog", "https://x.com/turbopuffer"]
@@ -19,25 +21,25 @@ faq:
   - q: "What is turbopuffer?"
     a: "turbopuffer is a serverless vector and full-text search database built from first principles on object storage (S3, GCS, or Azure Blob). Your vectors and BM25 indexes are stored durably and cheaply in object storage, and pulled into an NVMe SSD and RAM cache only when queried — so storage stays inexpensive at very large scale while frequently accessed (warm) data still serves with low latency. It supports vector search, full-text/keyword search, and hybrid search, with namespaces for multi-tenancy."
   - q: "Is turbopuffer free, and how is it priced?"
-    a: "turbopuffer is a proprietary, usage-based SaaS — you pay separately for storage, writes, and queries, which it positions as roughly 10x cheaper than RAM-first vector databases at scale. There is no perpetual free tier; plans carry minimum monthly commitments (a low-cost entry tier up through Scale and Enterprise tiers that add SSO, HIPAA BAA, BYOC, and private networking). Confirm current rates, tiers, and any trial credits on the official pricing page before you commit."
+    a: "turbopuffer is a proprietary, usage-based SaaS with no perpetual free tier — you pay separately for storage (up to $0.33/GB), writes (up to $2.00/GB), and queries (up to $1.00/PB logical bytes), positioned as roughly 10x cheaper than RAM-first vector databases at scale. As of November 2026, plans carry monthly minimums: Launch ($16/month, all DB features, SOC 2, GDPR DPA), Scale ($256/month, adding HIPAA BAA, SSO, audit logs, IP allowlisting), and Enterprise ($4,096+/month with 35% usage premium, adding single-tenancy, BYOC, private networking, CMEK, and 99.95% SLA)."
   - q: "How does turbopuffer compare to Pinecone?"
     a: "Both are managed, serverless vector search services, but the architectures differ. turbopuffer keeps data in object storage and caches hot data on NVMe/RAM, which makes cost-per-GB very low for large or mostly-cold corpora and many namespaces, at the cost of higher latency on cold reads. Pinecone is a more established managed service with its own serverless model. Choose turbopuffer when storage cost at scale and per-tenant isolation matter most; benchmark both on your own recall and latency targets."
 ---
 
 turbopuffer is a **serverless vector and full-text search database built from first principles on object storage** (S3, Google Cloud Storage, or Azure Blob). Instead of keeping every vector in RAM, it stores your vectors, BM25 indexes, and metadata durably in cheap object storage and pulls data into an NVMe SSD and memory cache only when it's queried. The result is that storage cost stays low even at very large scale, while frequently accessed ("warm") data still serves with low latency.
 
-It's aimed at teams that want low-cost vector search at scale — large RAG corpora, product search, and recommendation systems — especially when data outgrows a RAM-first database's price tag. The core tradeoff is latency: warm queries are fast, but the first ("cold") read of a namespace pays an object-storage round-trip. In a RAG or AI workflow, turbopuffer is the retrieval layer: you embed documents, upsert them, and query by vector and/or keyword to fetch context before generation.
+It's aimed at teams that want low-cost vector search at scale — large RAG corpora, product search, and recommendation systems — especially when data outgrows a RAM-first database's price tag. The core tradeoff is latency: warm queries are fast, but the first ("cold") read of a namespace pays an object-storage round-trip. In a RAG or AI workflow, turbopuffer is the retrieval layer: you can bring your own embeddings or use turbopuffer's **native embeddings** (launched September 2026, embedding text inline on writes and queries), upsert into a namespace, and query by dense vector, sparse vector, or keyword to fetch context before generation.
 
 ## Highlights
 
-- **Object-storage-backed** — vectors and indexes live durably in S3/GCS/Azure Blob, so storage cost per GB is low and you don't pay to keep everything in RAM.
-- **Vector + full-text (hybrid) search** — combine dense vector search with BM25 keyword search in one engine to improve recall over either alone.
-- **Usage-based pricing** — storage, writes, and queries are billed separately, which keeps mostly-cold datasets cheap; positioned as roughly 10x cheaper than RAM-first systems at scale.
+- **Object-storage-backed & v3 engine** — vectors and indexes live durably in S3/GCS/Azure Blob, so storage cost per GB stays low without pinning everything in RAM; turbopuffer's redesigned **v3 fully vectorized query engine** began rolling out namespace by namespace in October–November 2026.
+- **Vector, sparse, & full-text (hybrid) search** — combine dense ANN search, sparse vectors (`SparseKNN`), BM25, and regex/trigram full-text search in one engine, with optional **native embeddings** (`["Embed", "..."]`) so you can skip a separate embedding pipeline.
+- **Usage-based pricing** — storage (≤$0.33/GB), writes (≤$2.00/GB), and queries (≤$1.00/PB) are billed separately (as of November 2026), keeping mostly-cold datasets cheap; positioned as roughly 10x cheaper than RAM-first systems at scale.
 - **Namespaces for multi-tenancy** — partition data into many independent namespaces, a natural fit for per-customer or per-tenant isolation at scale.
 
 ## In an AI-assisted workflow
 
-Use turbopuffer as the retrieval store behind your generation step: write your embedded chunks into a namespace, then query by vector (optionally with a keyword/BM25 component and metadata filters) to pull context.
+Use turbopuffer as the retrieval store behind your generation step: write your chunks into a namespace (bring-your-own vectors as below, or pass raw text with native embeddings), then query by vector, BM25, and metadata filters to pull context.
 
 ```ts
 // Upsert embedded chunks into a per-tenant namespace
@@ -62,4 +64,4 @@ Compare it against other engines in [Best Vector Database (2026)](/guides/databa
 
 ## Good to know
 
-turbopuffer is a proprietary, usage-based SaaS — there's no public source and no perpetual free tier, with plans carrying minimum monthly commitments and higher tiers adding SSO, HIPAA BAA, BYOC, and private networking. Rates and tiers change, so confirm current storage/write/query pricing and any trial credits on the official pricing page before committing. For how object-storage-backed retrieval behaves as a corpus grows, see [Vector Search at Scale](/guides/database/vector-search-at-scale).
+turbopuffer is a proprietary, usage-based SaaS — there's no public source and no perpetual free tier. As of November 2026, plans start at **Launch** ($16/month minimum usage, all DB features, SOC 2, GDPR DPA), **Scale** ($256/month minimum, adding HIPAA BAA, SSO, audit logs, and IP allowlisting), and **Enterprise** (≥$4,096/month with a 35% usage premium, adding single-tenancy, BYOC, private networking, per-namespace CMEK, and a 99.95% SLA), with official SDKs in TypeScript (`@turbopuffer/turbopuffer` 2.14.0) and Python (`turbopuffer` 3.1.0). For how object-storage-backed retrieval behaves as a corpus grows, see [Vector Search at Scale](/guides/database/vector-search-at-scale).

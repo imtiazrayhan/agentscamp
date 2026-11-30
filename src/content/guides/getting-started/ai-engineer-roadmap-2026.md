@@ -3,6 +3,8 @@ title: "The AI Engineer Roadmap for 2026"
 description: "A staged path from API calls to production agents — the skills that matter in 2026, what to skip, and the guides and tools for each stage, in order."
 author: "Imtiaz Rayhan"
 date: 2026-06-12
+updated: 2026-11-30
+reviewed: 2026-11-30
 color: "green"
 topics: ["workflow-prompting", "ai-agents-systems"]
 tags: ["roadmap", "ai-engineering", "learning-path", "career"]
@@ -41,11 +43,11 @@ The #1 production pattern: models answering from *your* data. Learn the [pipelin
 
 ## Stage 4 — Agents and tools
 
-The loop that defines the era: decide → act → observe → iterate. Learn [what agents are](/glossary/ai-agent) mechanically, **[tool design](/guides/concepts/production-tool-calling)** (the highest-leverage skill in the stack — errors as observations, schemas as contracts), [framework trade-offs](/guides/concepts/agent-frameworks-2026) (pick one: the Claude Agent SDK, LangChain/LangGraph, or Pydantic AI — depth beats tourism), and [agent memory](/guides/concepts/agent-memory-architecture). Build one agent that does one job with three tools, then make it *not* fail — the [debugging guide](/guides/troubleshooting/debugging-ai-agents) is the curriculum.
+The loop that defines the era: decide → act → observe → iterate. Learn [what agents are](/glossary/ai-agent) mechanically, **[tool design](/guides/concepts/production-tool-calling)** (the highest-leverage skill in the stack — errors as observations, schemas as contracts), the two open portability standards under the Linux Foundation's Agentic AI Foundation (**[MCP](/glossary/model-context-protocol)** for tool/data connectivity and **[Agent Skills](/guides/skills/agent-skills-open-standard)** for reusable `SKILL.md` workflows), [framework trade-offs](/guides/concepts/agent-frameworks-2026) (pick one: the Claude Agent SDK, LangChain/LangGraph, or Pydantic AI — depth beats tourism), and [agent memory](/guides/concepts/agent-memory-architecture). Build one agent that does one job with three tools, then make it *not* fail — the [debugging guide](/guides/troubleshooting/debugging-ai-agents) is the curriculum.
 
 ## Stage 5 — The reliability layer
 
-Where professionals separate. **[Evals](/guides/evaluation/write-llm-evals)**: datasets, metrics, [LLM-as-judge](/glossary/llm-as-judge) with calibration, CI gates — if quality isn't measured, it isn't engineered. **Observability**: [tracing](/guides/evaluation/best-llm-eval-tools-2026) every step in production. **Safety**: [prompt injection](/guides/ai-safety/defending-prompt-injection) and [guardrails](/glossary/guardrails) as architecture. **Economics**: [cost and latency engineering](/guides/advanced/llm-cost-latency-engineering), caching, model right-sizing. This stage converts demos into systems — and job interviews into offers.
+Where professionals separate. **[Evals](/guides/evaluation/write-llm-evals)**: datasets, metrics, [LLM-as-judge](/glossary/llm-as-judge) with calibration, CI gates — if quality isn't measured, it isn't engineered. **Observability**: [tracing](/guides/evaluation/best-llm-eval-tools-2026) every step in production. **Safety**: [prompt injection](/guides/ai-safety/defending-prompt-injection) and [guardrails](/glossary/guardrails) as architecture. **Economics**: [cost and latency engineering](/guides/advanced/llm-cost-latency-engineering), [prompt caching](/glossary/prompt-caching) (90–95% cached-input discounts across frontier APIs as of November 2026), and model right-sizing. This stage converts demos into systems — and job interviews into offers.
 
 ## Stage 6 — Specialize
 

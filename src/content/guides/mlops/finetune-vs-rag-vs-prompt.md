@@ -3,6 +3,8 @@ title: "Fine-Tune vs RAG vs Prompt vs Distill: The 2026 Decision Tree"
 description: "When to reach for prompt engineering, RAG, fine-tuning, or distillation — what each actually changes, where each fails, and how to combine them."
 author: "Imtiaz Rayhan"
 date: 2026-06-04
+updated: 2026-11-30
+reviewed: 2026-11-30
 color: "green"
 topics: ["mlops-ai-infra"]
 audience: ["ai-engineers"]
@@ -31,9 +33,9 @@ When a model isn't doing what you need, there are four levers — prompt enginee
 
 ## What each one actually changes
 
-- **Prompt engineering** changes *behavior through instructions* — system prompts, few-shot examples, output schemas. It's the cheapest and fastest lever, changes nothing about the model, and is bounded by what the model can already do and what fits in context.
+- **Prompt engineering** changes *behavior through instructions* — system prompts, few-shot examples, output schemas. It's the cheapest and fastest lever, changes nothing about the model, and is bounded by what the model can already do and what fits in context. With million-token context windows and up to 90–95% [prompt caching](/glossary/prompt-caching) discounts across Claude, OpenAI, and Gemini as of November 2026, static small-to-medium corpora now stay in the prompt tier much longer before RAG pays off.
 - **RAG** changes *what the model knows at answer time* by retrieving relevant passages and grounding the response in them. It's how you make a model answer from private, changing, or factual data — and cite it. It does **not** change the model's behavior or style. (See [How RAG Actually Works](/guides/concepts/how-rag-works).)
-- **Fine-tuning** changes *the model's weights* to internalize a behavior: a consistent format, a tone, a narrow task it otherwise does unreliably, or tool-use patterns. It *can* absorb facts, but it's an unreliable, data-hungry way to do it — fresh knowledge belongs in RAG.
+- **Fine-tuning** changes *the model's weights* to internalize a behavior: a consistent format, a tone, a narrow task it otherwise does unreliably, or tool-use patterns (via supervised fine-tuning on gold examples, or reinforcement fine-tuning / GRPO when you have a programmatic grader). As of November 2026, OpenAI is winding down its self-serve fine-tuning platform (closed to new users, with final training runs for eligible accounts on December 15, 2026), so most new fine-tuning and distillation targets **open-weight models** (LoRA/QLoRA via Unsloth or TRL) or cloud tuning platforms like Amazon Bedrock and Google Vertex AI. Fine-tuning *can* absorb facts, but it's an unreliable, data-hungry way to do it — fresh knowledge belongs in RAG.
 - **Distillation** changes *the cost/latency profile* by transferring a big model's capability into a smaller one (usually by training the small model on the big one's outputs — its generated responses and/or output probability distributions). It's an optimization for a pipeline that already works.
 
 ## The decision tree

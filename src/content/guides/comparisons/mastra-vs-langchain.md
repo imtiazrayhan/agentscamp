@@ -4,17 +4,18 @@ description: "Mastra vs LangChain.js and LangGraph.js in 2026: license, workflow
 seoTitle: "Mastra vs LangChain & LangGraph.js (2026): TypeScript Agent Stacks"
 author: "Imtiaz Rayhan"
 date: "2026-09-11"
-reviewed: "2026-09-11"
+updated: "2026-11-30"
+reviewed: "2026-11-30"
 color: "green"
 topics: ["ai-agents-systems", "llm-app-dev"]
 audience: ["ai-engineers"]
 tags: ["comparison", "versus", "mastra", "langchain", "langgraph", "typescript", "agent-frameworks"]
 keywords: ["mastra vs langchain", "langchain vs mastra", "mastra alternatives", "mastra ai alternative", "langgraph typescript alternative", "ai sdk alternatives", "langgraph.js"]
-summary: "Choose Mastra if your team is TypeScript-only and wants agents, workflows, memory, evals and tracing in one framework. Choose LangChain.js with LangGraph.js for Python parity, checkpointed durable execution, or LangSmith. LangChain is MIT; Mastra is Apache-2.0 except ee/ folders, which need a commercial agreement for production use since August 24, 2026."
+summary: "Choose Mastra if your team is TypeScript-only and wants agents, workflows, memory, evals and tracing in one framework. Choose LangChain.js with LangGraph.js for Python parity, checkpointed durable execution, or LangSmith. LangChain is MIT; Mastra is Apache-2.0 except ee/ folders, which require a commercial agreement under Mastra EE License v2.0 (effective Sep 22, 2026)."
 keyTakeaways:
   - "Mastra is TypeScript-only and batteries-included: agents, step-based workflows, four memory types, RAG helpers, scorers, an MCP client and server, and built-in tracing ship in one framework."
   - "LangChain 1.0 narrowed LangChain to createAgent plus middleware on the LangGraph runtime; LangGraph.js is the low-level layer for durable, checkpointed, long-running agents."
-  - "Licensing differs: LangChain.js and LangGraph.js are MIT, while Mastra is Apache-2.0 except its ee/ folders, which need a written agreement for production use since August 24, 2026."
+  - "Licensing differs: LangChain.js and LangGraph.js are MIT, while Mastra is Apache-2.0 except its ee/ folders, governed by Mastra Enterprise Edition License v2.0 (effective September 22, 2026)."
   - "Mastra interoperates with the Vercel AI SDK through AI SDK v6 models and AI SDK UI streams, and AI SDK 7's own agent classes may make a framework unnecessary for a single agent."
   - "Observability follows the same split: LangChain's native path is LangSmith, while Mastra exports to Langfuse, Braintrust, Arize, LangSmith or any OpenTelemetry backend."
   - "Decide by team language and platform appetite, not feature lists: TypeScript-only teams lean Mastra, while polyglot teams and LangSmith buyers lean LangChain."
@@ -22,7 +23,7 @@ faq:
   - q: "Is Mastra better than LangChain?"
     a: "Neither wins across the board. Mastra is the simpler choice for a TypeScript-only team that wants agents, workflows, memory, evals and tracing from one framework. LangChain.js with LangGraph.js suits teams that need Python parity, LangGraph's checkpointed durable execution, or LangSmith for tracing and deployment."
   - q: "Is Mastra open source?"
-    a: "Mostly. Code outside any ee/ directory is Apache-2.0, but everything under ee/ falls under the Mastra Enterprise Edition License, effective August 24, 2026, which allows production use only with a written agreement with Kepler Software, Inc. LangChain.js and LangGraph.js are MIT throughout."
+    a: "Mostly. Code outside any ee/ directory is Apache-2.0, but everything under ee/ falls under the Mastra Enterprise Edition License v2.0 (effective September 22, 2026), which prohibits production use and redistribution without a commercial agreement with Kepler Software, Inc. LangChain.js and LangGraph.js are MIT throughout."
   - q: "What is the best TypeScript alternative to LangGraph?"
     a: "Mastra is the main TypeScript-native alternative: its workflows chain steps with branching, parallel runs, loops, suspend and resume, and human-in-the-loop. If you like LangGraph's model but not Python, LangGraph itself ships a TypeScript version, LangGraph.js, with docs parallel to the Python ones."
   - q: "Do I need Mastra or LangChain if I already use the Vercel AI SDK?"
@@ -72,15 +73,15 @@ sources:
 related: ["tool:mastra", "tool:langchain", "tool:langgraph", "tool:vercel-ai-sdk", "tool:langsmith", "guide:agent-frameworks-2026", "guide:langgraph-vs-crewai", "guide:openai-agents-sdk-vs-langgraph"]
 ---
 
-**Pick [Mastra](/tools/mastra) if your team writes only TypeScript and wants one framework that ships agents, workflows, memory, evals and tracing together; pick [LangChain](/tools/langchain) with [LangGraph](/tools/langgraph) if you need Python parity, LangGraph's checkpointed runtime, or the [LangSmith](/tools/langsmith) platform.** Both shipped 1.0 recently (LangChain and LangGraph in October 2025, Mastra on January 20, 2026), so the decision turns on shape and licensing rather than maturity. LangChain.js and LangGraph.js are MIT throughout, while Mastra is Apache-2.0 except its `ee/` folders, which need a commercial agreement for production use since August 24, 2026.
+**Pick [Mastra](/tools/mastra) if your team writes only TypeScript and wants one framework that ships agents, workflows, memory, evals and tracing together; pick [LangChain](/tools/langchain) with [LangGraph](/tools/langgraph) if you need Python parity, LangGraph's checkpointed runtime, or the [LangSmith](/tools/langsmith) platform.** Both shipped 1.0 recently (LangChain and LangGraph in October 2025, Mastra on January 20, 2026), so the decision turns on shape and licensing rather than maturity. LangChain.js and LangGraph.js are MIT throughout, while Mastra is Apache-2.0 except its `ee/` folders, governed by Mastra Enterprise Edition License v2.0 (effective September 22, 2026).
 
-*Last reviewed: September 2026.*
+*Last reviewed: November 2026.*
 
 ## What each project is in 2026
 
 ### Mastra: one TypeScript framework, batteries included
 
-Mastra describes itself as "a TypeScript framework for building AI agents and applications," built by the team behind Gatsby. It is TypeScript only: the repository is about 99% TypeScript and there is no Python SDK. Version 1.0 shipped on January 20, 2026 with the message that "APIs are locked, server adapters are the new default," adding adapters for Express, Hono, Fastify and Koa plus support for AI SDK v6. As of September 2026, `@mastra/core` is at 1.66.0, releases ship roughly weekly, and the repository has 27,937 GitHub stars. Mastra raised a Series A led by Spark Capital in April 2026.
+Mastra describes itself as "a TypeScript framework for building AI agents and applications," built by the team behind Gatsby. It is TypeScript only: the repository is about 99% TypeScript and there is no Python SDK. Version 1.0 shipped on January 20, 2026 with the message that "APIs are locked, server adapters are the new default," adding adapters for Express, Hono, Fastify and Koa plus support for AI SDK v6. As of November 2026, `@mastra/core` is at 1.86.0, releases ship roughly weekly, and the repository has ~30k GitHub stars. Mastra raised a $22M Series A led by Spark Capital in April 2026.
 
 The scope is deliberately wide:
 
@@ -92,9 +93,9 @@ The scope is deliberately wide:
 - **MCP** works in both directions: `MCPClient` consumes servers, and `MCPServer` exposes "Mastra agents, tools, workflows, prompts, and resources" over stdio or HTTP with OAuth.
 - **Observability** records spans for every agent run, workflow step, tool call and model call, stored in DuckDB for development and ClickHouse or PostgreSQL for production.
 
-Around the framework sit two commercial pieces. Mastra Platform is a hosted cloud with a free Starter tier. Mastra Factory, an agent-driven issue-to-PR pipeline, entered beta on September 8, 2026.
+Around the framework sit three commercial/ecosystem pieces as of November 2026. **Mastra Platform** is a hosted cloud with a Free ($0/mo) tier, a paid **Starter** plan ($25/mo, including one small dedicated server — launched November 10, 2026, when the old free tier was renamed Free), **Team** ($250/mo), and Enterprise. **Mastra Gateway** launched November 19, 2026 (500+ models behind one key and bill with built-in failover). **Mastra Factory** (entered beta September 8 and expanded November 18, 2026) is an open-source configurable issue-to-PR SDLC environment with app previews and Slack collaboration.
 
-Read the license carefully. Code outside any `ee/` directory is Apache-2.0. Everything under an `ee/` directory falls under the Mastra Enterprise Edition License, effective August 24, 2026, which permits production use only under a written agreement with Kepler Software, Inc. The license file names `@mastra/core/auth/ee`, `@mastra/core/agent-builder/ee` and `@mastra/editor/ee` as examples. npm still lists `@mastra/core` as Apache-2.0, so check your import paths for `/ee` rather than trusting package metadata.
+Read the license carefully. Code outside any `ee/` directory is Apache-2.0. Everything under an `ee/` directory falls under the Mastra Enterprise Edition License v2.0 (effective September 22, 2026), which prohibits production use and redistribution without a commercial agreement with Kepler Software, Inc. The license file names `@mastra/core/auth/ee`, `@mastra/core/agent-builder/ee` and `@mastra/editor/ee` as examples. npm still lists `@mastra/core` as Apache-2.0, so check your import paths for `/ee` rather than trusting package metadata.
 
 ### LangChain.js and LangGraph.js: two layers, one runtime
 
@@ -109,11 +110,11 @@ The docs now steer newcomers three ways:
 
 Deep Agents exists in JavaScript as well as Python.
 
-As of September 2026, the npm packages are at `langchain` 1.5.11, `@langchain/core` 1.2.10 and `@langchain/langgraph` 1.4.14. TypeScript teams should note two cautions:
-- The Python and JS version numbers differ; Python `langchain` is at 1.4.0.
+As of November 2026, the npm packages are at `langchain` 1.6.8, `@langchain/core` 1.5.1 and `@langchain/langgraph` 1.7.5. TypeScript teams should note two cautions:
+- The Python and JS version numbers differ; Python `langchain` is at 1.5.2 (`langgraph` 1.2.24).
 - Exact feature parity isn't documented, so confirm any Python feature you depend on in the JS docs.
 
-The JS repositories are also much smaller by GitHub stars: 18,179 for langchainjs against 146,121 for Python LangChain, as of September 2026.
+The JS repositories are also much smaller by GitHub stars: ~18k for `langchainjs` against ~150k for Python `langchain`, as of November 2026.
 
 The commercial layer is LangSmith: tracing, evals and LangSmith Deployment. LangSmith Deployment is the October 2025 rename of LangGraph Platform, and it runs agents on Agent Server. You can run it in the cloud, as a hybrid, self-hosted on the Enterprise plan, or as a standalone server on Docker or Kubernetes.
 
@@ -143,21 +144,21 @@ The decision rule:
 | Memory | History, working memory, semantic recall, observational memory | Thread checkpoints plus cross-thread Stores |
 | RAG | Built-in chunking; pgvector, Pinecone, Qdrant and more | Integration packages for models, vector stores and tools |
 | Evals | Built-in scorers, live sampling, CI | Through LangSmith |
-| MCP | `MCPClient` and `MCPServer` | Check current docs |
+| MCP | `MCPClient` and `MCPServer` | `@langchain/mcp-adapters` (`MCPAdapter` for `createAgent`) |
 | Observability | Built-in tracing; Langfuse, Braintrust, Arize, LangSmith, OTel exporters | LangSmith native; third-party integrations |
 | Deployment | Hono server, adapters, Vercel/Netlify/Cloudflare deployers | Self-host or LangSmith Deployment |
-| Commercial layer | Mastra Platform (free Starter tier) | LangSmith (free Developer plan) |
-| License | Apache-2.0; `ee/` commercial | MIT |
+| Commercial layer | Mastra Platform (Free $0 / Starter $25/mo / Team $250/mo) | LangSmith (Free Developer / Plus $39/seat/mo) |
+| License | Apache-2.0; `ee/` commercial (v2.0) | MIT |
 | 1.0 | January 20, 2026 | October 2025 |
 
-The MCP cell for LangChain.js says "Check current docs" because the sources behind this page don't cover it. Confirm it before relying on it.
+Both support [MCP](/glossary/model-context-protocol): Mastra ships `MCPClient` and `MCPServer` in-framework, while LangChain.js connects MCP servers via the MIT-licensed `@langchain/mcp-adapters` package (`v2.0.3`, exposing `MCPAdapter` for `createAgent`).
 
 The pattern is integration versus layering. Mastra puts memory, evals, RAG helpers, MCP and tracing inside one framework, so a new TypeScript project gets them without choosing extra products. LangChain splits the job into layers:
 - `createAgent` for the loop.
 - LangGraph for durable control.
 - LangSmith for tracing, evals and deployment, which also serve its Python users.
 
-Observability follows the same split. Mastra's exporters feed Langfuse, Braintrust, Arize, LangSmith or any OpenTelemetry backend, and its OTel exporter "follows OpenTelemetry Semantic Conventions for GenAI v1.38.0." LangChain's native path is LangSmith, which also accepts OTLP, and Braintrust, Phoenix and Langfuse all document LangChain or LangGraph integrations. The [observability tools roundup](/guides/comparisons/best-llm-observability-tools-2026) compares those backends.
+Observability follows the same split. Mastra's exporters feed Langfuse, Braintrust, Arize, LangSmith or any OpenTelemetry backend, following standardized OpenTelemetry Semantic Conventions for GenAI. LangChain's native path is LangSmith, which also accepts OTLP, and Braintrust, Phoenix and Langfuse all document LangChain or LangGraph integrations. The [observability tools roundup](/guides/comparisons/best-llm-observability-tools-2026) compares those backends.
 
 ## Choose Mastra if…
 

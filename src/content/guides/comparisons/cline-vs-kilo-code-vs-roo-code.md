@@ -4,7 +4,8 @@ description: "Roo Code shut down in May 2026. Cline vs Kilo Code compared on lic
 seoTitle: "Cline vs Kilo Code vs Roo Code (2026): Which to Use Now Roo Is Gone"
 author: "Imtiaz Rayhan"
 date: "2026-09-11"
-reviewed: "2026-09-11"
+updated: "2026-11-30"
+reviewed: "2026-11-30"
 color: "green"
 topics: ["coding-languages", "ai-agents-systems"]
 audience: ["developers"]
@@ -13,9 +14,9 @@ keywords: ["cline vs kilo code vs roo code", "cline vs roo code", "roo code alte
 summary: "Roo Code is no longer maintained: it shut down on May 15, 2026, so the real choice is Cline or Kilo Code. Cline is the original Apache-2.0 agent, with Plan and Act, checkpoints and the most surfaces. Kilo Code, a former Roo fork rebuilt on OpenCode, is the closer fit for Roo users: specialized agents, parallel runs and a published migration guide."
 keyTakeaways:
   - "Roo Code is no longer maintained: the extension shut down on May 15, 2026, the repo is archived at v3.54.0, and its README points users to ZooCode, a community fork, and to Cline."
-  - "Cline is the original project and the most adopted of the three, with about 5.3 million VS Code Marketplace installs as of September 2026, Plan and Act modes, checkpoints, and a CLI, desktop app and SDK."
+  - "Cline is the original project and the most adopted of the three, with about 6.1 million VS Code Marketplace installs as of November 2026, Plan and Act modes, checkpoints, a CLI, desktop app, Cloud Agents, and SDK."
   - "Kilo Code started as a Roo fork in 2025, but its current extension, v7, was rebuilt on the OpenCode server and is MIT-licensed. Its agents are Code, Plan, Ask and Debug, and Orchestrator mode is deprecated."
-  - "Neither maintained option is bring-your-own-key only any more: Cline sells inference at cost plus an optional ClinePass subscription, and Kilo routes 500+ models through its Gateway at provider rates with no markup."
+  - "Neither maintained option is bring-your-own-key only any more: Cline sells inference at cost plus an optional $9.99/month ClinePass subscription, and Kilo routes 500+ models through its Gateway at provider rates (with a 5% credit-purchase fee) plus Kilo Pass from $19/month."
   - "Kilo publishes a file-by-file Roo migration guide; Cline offers no equivalent we could locate, so rules and modes move to Cline by hand."
   - "Continue is not a fallback: Cursor acquired it in June 2026, user data was deleted, and the repo is read-only after a final v2.0.0 release."
 faq:
@@ -79,20 +80,20 @@ related: ["tool:cline", "tool:kilo-code", "tool:roo-code", "tool:continue", "too
 
 Roo Code is no longer maintained: its VS Code extension shut down on May 15, 2026, the GitHub repository is archived, and its README sends users to ZooCode, a community fork, and to [Cline](/tools/cline), the project Roo was forked from. That leaves two maintained agents from the same family tree. Pick Cline for the original Apache-2.0 agent with the widest reach; pick [Kilo Code](/tools/kilo-code) if you liked Roo's multi-mode workflow, because its agents map closest and Kilo publishes a Roo migration guide.
 
-*Last reviewed: September 2026.*
+*Last reviewed: November 2026.*
 
-## Where each project stands in September 2026
+## Where each project stands in November 2026
 
 | | Cline | Kilo Code | Roo Code |
 | --- | --- | --- | --- |
 | Status | Active | Active | Shut down May 15, 2026 |
-| Latest release | Extension v4.1.17 (Sep 2, 2026) | v7.6.2 (Sep 10, 2026) | v3.54.0 (May 15, 2026), final |
+| Latest release | Extension v4.1.28 (Nov 26, 2026) | v7.8.40 (Nov 27, 2026) | v3.54.0 (May 15, 2026), final |
 | License | Apache-2.0 | MIT | Apache-2.0 |
-| GitHub stars | ~67.8k | ~27.3k | ~24.3k |
-| VS Code Marketplace installs | ~5.29M | ~1.52M | ~2.00M, frozen |
-| Open VSX downloads | ~6.47M | ~3.92M | ~1.95M |
+| GitHub stars | ~72.0k | ~28.2k | ~24.2k |
+| VS Code Marketplace installs | ~6.09M | ~1.78M | ~2.12M, frozen |
+| Open VSX downloads | ~7.57M | ~4.89M | ~2.07M |
 
-Counts are as of September 11, 2026, from the GitHub, VS Code Marketplace and Open VSX APIs. They measure reach, not current use. [Roo Code](/tools/roo-code)'s numbers stopped moving when it shut down. Kilo's Marketplace listing now ships its rebuilt extension, so its count also includes installs of the legacy one.
+Counts are as of November 30, 2026, from the GitHub, VS Code Marketplace and Open VSX APIs. They measure reach, not current use. [Roo Code](/tools/roo-code)'s repository and extension releases stopped when it shut down. Kilo's Marketplace listing now ships its rebuilt extension, so its count also includes installs of the legacy one.
 
 ## How Cline, Roo Code and Kilo Code are related
 
@@ -114,14 +115,14 @@ Older descriptions of Kilo as a superset of Roo and Cline no longer fit. Kilo to
 | MCP | Yes, plus MCP Marketplace | Yes, plus MCP marketplace | Yes |
 | Checkpoints | Yes | Yes, on by default | Yes, on by default |
 | Model access / BYOK | Major providers, OpenAI-compatible APIs, Ollama, LM Studio | Free models, BYOK, local | BYOK |
-| Hosted credits (model only) | Cline provider at cost; optional ClinePass | Kilo Gateway at provider rates; optional Kilo Pass | n/a |
-| Editors and surfaces | VS Code, JetBrains, CLI, desktop app, SDK, ACP mode | VS Code, JetBrains, CLI, Neovim, cloud agents | VS Code only |
+| Hosted credits (model only) | Cline provider at cost; optional ClinePass ($9.99/mo) | Kilo Gateway at provider rates (5% credit fee); Kilo Pass from $19/mo | n/a |
+| Editors and surfaces | VS Code, JetBrains, CLI, desktop app, Cloud Agents, Kanban, SDK, ACP | VS Code, JetBrains, Desktop (GA), Mobile, CLI, Neovim, cloud agents | VS Code only |
 
 MCP is the [Model Context Protocol](/glossary/model-context-protocol), so the tool servers you already run work with either maintained agent.
 
 ## Cline: the original, now a platform
 
-Cline's v4.0.0 release on June 26, 2026 moved the VS Code extension onto the Cline SDK. It also added ClinePass, an optional subscription, and a Customize marketplace for [skills](/guides/skills/agent-skills-open-standard), MCP servers and plugins. Two defaults changed at the same time. Command auto-approval is now off by default, and v4.0.0 temporarily disabled subagents in the VS Code extension while the SDK-backed experience stabilized.
+Cline's v4.0.0 release on June 26, 2026 moved the VS Code extension onto the Cline SDK. It also added ClinePass ($9.99/month as of November 2026), an optional subscription, and a Customize marketplace for [skills](/guides/skills/agent-skills-open-standard), MCP servers and plugins. Two behavior changes stuck: command auto-approval is off by default, and Cline's docs now state plainly that subagents are available in the Cline CLI and Cline Desktop only — the VS Code and JetBrains extensions do not use them.
 
 The core loop is unchanged. **Plan and Act** separates thinking from doing: you plan the change with the model, then switch to Act, where every file edit and command waits for your approval unless you turn on auto-approve. All changes are tracked with checkpoints, so a bad step can be undone, and project rules live in `.clinerules`.
 
@@ -130,7 +131,7 @@ Cline also runs in more places than anything else here:
 - the VS Code extension;
 - a JetBrains plugin, which Cline does not open-source;
 - a CLI, which adds multi-agent teams and scheduled agents;
-- a native desktop app for macOS and Windows;
+- a native desktop app for macOS and Windows, plus Cloud Agents and Cline Kanban for parallel worktree runs;
 - the `@cline/sdk` package, for building on its runtime;
 - an ACP mode for editors that host external agents, including Neovim.
 
@@ -142,7 +143,7 @@ npm i -g cline
 
 Providers include Anthropic, OpenAI, Gemini, OpenRouter, Vercel AI Gateway, AWS Bedrock, Azure and GCP Vertex, Cerebras, Groq, Ollama, LM Studio and any OpenAI-compatible API.
 
-**Verdict:** the default for a new setup. It is the most adopted of the three, it is Apache-2.0, and it runs on the most surfaces. The trade-off is a simpler two-mode model, and v4.0.0 paused subagents in VS Code, so check the release notes if you rely on them.
+**Verdict:** the default for a new setup. It is the most adopted of the three, it is Apache-2.0, and it runs on the most surfaces. The trade-off is a simpler two-mode model, and subagents live in Cline CLI and Desktop rather than the VS Code or JetBrains extensions.
 
 ## Kilo Code: a Roo descendant rebuilt on OpenCode
 
@@ -155,7 +156,7 @@ The rest of the list:
 - an MCP marketplace;
 - inline autocomplete;
 - `kilo run --auto` for CI runs;
-- surfaces: VS Code, a JetBrains plugin, the CLI, cloud agents, and a Neovim plugin (kilo.nvim) created in September 2026.
+- surfaces: VS Code, a JetBrains plugin, Kilo Desktop (GA on macOS, Windows, and Linux), mobile apps, the CLI, cloud agents, and a Neovim plugin (kilo.nvim) created in September 2026.
 
 The CLI installs from npm:
 
@@ -178,10 +179,10 @@ All three are, or were, free to install. You pay for model usage, and in 2026 ne
 - **Cline** is free for individual developers. For inference you have three options:
   - bring your own key;
   - buy usage through Cline's own provider, at cost;
-  - add ClinePass, an optional monthly subscription that Cline says gives two to five times the usage on popular open coding models compared with standard API rates.
+  - add ClinePass ($9.99/month as of November 2026), an optional monthly subscription that Cline says gives two to five times the usage on popular open coding models compared with standard API rates.
 
   Enterprise adds SSO, role-based access control and limits on which inference providers people can use.
-- **Kilo Code** is free too. Inference can cost nothing: free models, your own key, or a local model. Or it can run through the Kilo Gateway, which is pay as you go across 500+ models from 60+ providers, at exact provider rates with no markup. Kilo Pass subscriptions add bonus credits. Teams is a per-user plan with analytics and centralized billing. Cloud agents and code review bill by the hour.
+- **Kilo Code** is free too. Inference can cost nothing: free models, your own key, or a local model. Or it can run through the Kilo Gateway, which is pay as you go across 500+ models from 60+ providers at provider token rates (with a 5% credit-purchase processing fee as of November 2026). Kilo Pass subscriptions start at $19/month (Starter $19, Pro $49, Expert $199) for up to 50% bonus credits. Teams is $15/user/month with analytics and centralized billing. Cloud compute bills per second at $0.33/hr for Code Review and $0.60–$1.20/hr for Cloud Agents.
 
 Both accept local models, which removes API costs if your hardware can carry them; the [local LLM tools roundup](/guides/comparisons/best-local-llm-tools-2026) covers the runtimes. Prices change often; the Cline and Kilo Code tool pages list current plans.
 
@@ -196,7 +197,7 @@ Both accept local models, which removes API costs if your hardware can carry the
 | Want to stay on Roo's codebase | ZooCode | The fork the Roo README names |
 | Work in JetBrains or Neovim | Either | Both have JetBrains plugins; Kilo has kilo.nvim, Cline an ACP mode |
 
-One caveat on ZooCode. It is Apache-2.0 and was active as of September 2026, but it had about 1.8k GitHub stars against Cline's 67.8k. Check its release activity before you standardize a team on it.
+One caveat on ZooCode. It is Apache-2.0 and remained active as of November 2026 (v3.98.3), with about 2.2k GitHub stars against Cline's 72.0k. Check its release activity before you standardize a team on it.
 
 ## Migrating from Roo Code
 
@@ -224,7 +225,7 @@ API keys don't port, so re-authenticate each provider after installing. Moving `
 
 ### Moving to Cline
 
-As of September 2026 we could not find a Roo migration guide or file mapping on Cline's site or docs, so the move is manual:
+As of November 2026 we could not find a Roo migration guide or file mapping on Cline's site or docs, so the move is manual:
 1. Copy your rules text into `.clinerules`.
 2. Re-add your MCP servers.
 3. Re-enter your provider keys.
@@ -246,11 +247,11 @@ If you're leaving [Continue](/tools/continue) for an open-source extension that 
 [GitHub Copilot](/tools/github-copilot) has an agent mode in the IDE alongside completions, chat and a cloud agent. It is not open source.
 - **Copilot Free** includes 2,000 completions a month and an allowance of GitHub AI Credits. Its agent access is limited and excludes third-party agents.
 - **Paid plans** have billed chat, agent and CLI use in AI Credits since June 1, 2026. Completions stay unlimited.
-- **BYOK:** a June 2026 VS Code post lets you bring your own Anthropic, OpenAI, Gemini or OpenRouter key, or a local Ollama model. No Copilot plan is needed, but BYOK covers only chat and utility tasks, not completions.
+- **BYOK:** Visual Studio (GA), VS Code/JetBrains/Eclipse/Xcode (preview), and Copilot CLI now support bring-your-own-key access for providers like Anthropic, OpenAI, Gemini, OpenRouter, or local Ollama models without a Copilot plan (covering chat/agent tasks rather than inline completions).
 
 ### Claude Code in VS Code
 
-[Claude Code](/tools/claude-code), Anthropic's own agent, runs in the terminal and integrates with VS Code and JetBrains. It needs a paid plan: a Claude Pro or Max subscription, or Anthropic API usage. Choose it when you want Anthropic's first-party agent and already pay for a Claude plan. The [open-source and CLI agents guide](/guides/prompting/ai-coding-agents-cli-2026) compares it with the terminal alternatives.
+[Claude Code](/tools/claude-code), Anthropic's own agent, runs in the terminal, desktop app, and web, and integrates with VS Code and JetBrains. It requires a paid Claude plan (Pro, Max, Ultra, Team, or Enterprise), Anthropic API usage, or a supported cloud provider (Bedrock, Vertex, Foundry). Choose it when you want Anthropic's first-party agent and already pay for a Claude plan. The [open-source and CLI agents guide](/guides/prompting/ai-coding-agents-cli-2026) compares it with the terminal alternatives.
 
 ## How to choose
 

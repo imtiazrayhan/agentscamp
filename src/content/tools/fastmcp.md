@@ -4,6 +4,8 @@ title: "FastMCP"
 description: "A Pythonic framework for building Model Context Protocol servers and clients — decorator-based tools, resources, and prompts, with auth and deployment built in."
 url: "https://gofastmcp.com"
 date: 2026-06-04
+updated: 2026-11-30
+reviewed: 2026-11-30
 pricing: "open-source"
 category: "sdk"
 repo: "https://github.com/PrefectHQ/fastmcp"
@@ -17,25 +19,25 @@ tags: ["mcp", "python", "sdk", "open-source"]
 featured: false
 related: ["guide:building-an-mcp-server", "agent:mcp-server-engineer", "tool:mcp-inspector", "guide:deploy-remote-mcp-server", "skill:mcp-server-scaffolder"]
 alternativeTo: []
-summary: "FastMCP is a Pythonic framework for building Model Context Protocol servers and clients: decorate plain functions with @mcp.tool, @mcp.resource, or @mcp.prompt and it generates a compliant server, deriving schemas from type hints and docstrings. Version 1.0 was folded into the official MCP Python SDK; standalone 3.x adds auth, deployment, and composition."
+summary: "FastMCP is a Pythonic framework for Model Context Protocol servers and clients: decorate functions with @mcp.tool, @mcp.resource, or @mcp.prompt to generate schemas from type hints and docstrings. v1.0 was folded into the official MCP Python SDK (now MCPServer in SDK v2); standalone FastMCP 4.x adds sessionless protocol support, auth, MCP Apps, and Skills."
 faq:
   - q: "What is FastMCP?"
     a: "FastMCP is a high-level, Pythonic framework for building Model Context Protocol servers and clients. Instead of hand-wiring JSON-RPC and transports, you decorate plain Python functions with @mcp.tool, @mcp.resource, or @mcp.prompt, and FastMCP turns them into a compliant server — generating the schemas the client advertises to the model from your type hints and docstrings."
   - q: "Is FastMCP free?"
-    a: "Yes — FastMCP is free and open source under Apache-2.0. Its original version (1.0) was incorporated into the official MCP Python SDK; the actively developed standalone framework is FastMCP 3.x, which adds authentication, deployment helpers, server composition, proxying, and generation from OpenAPI/FastAPI apps."
+    a: "Yes — FastMCP is free and open source under Apache-2.0. Its original 1.0 version was folded into the official MCP Python SDK (which renamed its embedded class to MCPServer in SDK v2); the actively developed standalone framework is FastMCP 4.x (v4.2.6 as of November 2026), adding sessionless 2026-07-28 MCP protocol support, auth, MCP Apps, server-hosted Skills, composition, and OpenAPI/FastAPI generation."
   - q: "How do I build an MCP server with FastMCP?"
     a: "Create a FastMCP instance, decorate a typed function with @mcp.tool, and call mcp.run() — stdio by default, or Streamable HTTP for remote use. The function's name, type hints, and docstring become the tool's name, schema, and description, so write the docstring for the model: what the tool does, what it returns, and when to use it."
 ---
 
 FastMCP is a high-level, **Pythonic** framework for building Model Context Protocol servers (and clients). Instead of hand-wiring JSON-RPC and transports, you decorate plain Python functions — `@mcp.tool`, `@mcp.resource`, `@mcp.prompt` — and FastMCP turns them into a compliant server, generating the schemas the client advertises to the model from your type hints and docstrings.
 
-It is aimed at Python developers who want to expose a capability as an MCP server with minimal ceremony, then grow it toward production. FastMCP's original version (1.0) was incorporated into the official MCP Python SDK; the actively developed standalone framework — now **FastMCP 3.x** — adds the surrounding machinery: authentication, deployment, server composition, proxying, and generating servers from existing OpenAPI/FastAPI apps.
+It is aimed at Python developers who want to expose a capability as an MCP server with minimal ceremony, then grow it toward production. FastMCP's original 1.0 version was incorporated into the official MCP Python SDK (which renamed its embedded `FastMCP` class to `MCPServer` in SDK v2); the actively developed standalone framework — now **FastMCP 4.x** (`4.0.0` shipped August 31, 2026; `4.2.6` as of November 2026) — builds on MCP Python SDK v2 and the sessionless `2026-07-28` MCP protocol revision, adding authentication, deployment, interactive MCP Apps, server-hosted Skills, composition, proxying, and generating servers from existing OpenAPI/FastAPI apps.
 
 ## Highlights
 
 - **Decorator-based** — `@mcp.tool`, `@mcp.resource`, and `@mcp.prompt` on ordinary functions; schemas are derived from type hints and docstrings.
-- **Transports built in** — run over stdio for local use or Streamable HTTP for remote, without rewriting your handlers.
-- **Auth & deployment** — built-in authentication patterns and deployment helpers for taking a server remote and production-ready.
+- **Sessionless protocol & dual-era negotiation** — FastMCP 4 runs stateful apps (follow-up input requests, auth state, background tasks) over the sessionless `2026-07-28` MCP revision behind standard load balancers, negotiating legacy and new protocol eras per connection across stdio and Streamable HTTP.
+- **Auth, MCP Apps & Skills** — built-in authentication, deployment helpers, interactive apps (`FastMCPApp`), server-hosted `SKILL.md` Skills, and an experimental `CodeModeClient`.
 - **Composition & proxying** — mount sub-servers and proxy other MCP servers to assemble larger surfaces from smaller ones.
 - **Generate from existing APIs** — produce an MCP server from an OpenAPI spec or a FastAPI app, so an existing service becomes model-accessible.
 
@@ -63,4 +65,4 @@ if __name__ == "__main__":
 
 ## Good to know
 
-FastMCP is free and open source under Apache-2.0. It's the fast path to an MCP server in Python; for the conceptual model see [Building an MCP Server](/guides/advanced/building-an-mcp-server), and for taking the result remote and scalable, [Deploying a Remote MCP Server](/guides/mcp/deploy-remote-mcp-server).
+FastMCP is free and open source under Apache-2.0 (~29k GitHub stars, `v4.2.6` as of November 2026), with a TypeScript sibling (`@prefecthq/fastmcp-ts`) for Node teams. It's the fast path to an MCP server in Python; for the conceptual model see [Building an MCP Server](/guides/advanced/building-an-mcp-server), and for taking the result remote and scalable, [Deploying a Remote MCP Server](/guides/mcp/deploy-remote-mcp-server).

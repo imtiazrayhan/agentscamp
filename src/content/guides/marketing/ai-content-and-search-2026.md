@@ -5,6 +5,8 @@ seoTitle: "Does AI-Written Content Rank in 2026? What Google Says"
 seoDescription: "Google's own words on AI-generated content in 2026: what ranks, what scaled content abuse means, how AI Overviews and AI Mode pick sources, and a checklist."
 author: "Imtiaz Rayhan"
 date: 2026-09-10
+updated: 2026-11-30
+reviewed: 2026-11-30
 color: "green"
 depth: standard
 topics: ["ai-at-work", "workflow-prompting"]
@@ -15,7 +17,7 @@ keywords: ["does AI content rank", "Google AI generated content policy", "scaled
 summary: "Yes, on the same terms as any other content. Google's guidance since February 2023 rewards \"high-quality content, however it is produced\" and says \"using AI doesn't give content any special gains.\" What it penalizes is scaled content abuse: many pages made to manipulate rankings without adding value. AI Overviews and AI Mode add no new requirements."
 keyTakeaways:
   - "Google's position since February 8, 2023: quality is judged regardless of production method; AI use breaks the rules only when the aim is manipulating rankings."
-  - "The penalty is scaled content abuse (spam policies, updated August 28, 2026): many pages made primarily to rank, with little value, however they were created."
+  - "The penalty is scaled content abuse (spam policies, updated November 23, 2026): many pages made primarily to rank, with little value, however they were created."
   - "AI Overviews and AI Mode have no extra requirements: a page must be indexed and snippet-eligible. Google says no AI text files or special markup are needed."
   - "Both AI features use query fan-out (several related searches per query), so pages that answer specific sub-questions get cited for queries they never targeted."
   - "Google recommends AI disclosures where a reader would ask how the content was made, and says giving AI an author byline is probably not the right way to do it."
@@ -54,6 +56,12 @@ sources:
   - title: "Introducing Search Generative AI performance reports in Search Console"
     url: "https://developers.google.com/search/blog/2026/06/gen-ai-performance-reports"
     publisher: "Google"
+  - title: "Control how your content is used for generative AI at Google"
+    url: "https://developers.google.com/search/docs/fundamentals/gen-ai-controls"
+    publisher: "Google"
+  - title: "Attribution and factuality in Search generative AI features"
+    url: "https://developers.google.com/search/docs/fundamentals/gen-ai-attribution-factuality"
+    publisher: "Google"
 ---
 
 AI-written content ranks in 2026 on the same terms as everything else: Google says it rewards "high-quality content, however it is produced," and that "using AI doesn't give content any special gains. It's just content." What Google penalizes is not the tool but a pattern it calls scaled content abuse: many pages generated primarily to rank, with little value, "no matter how it's created." This guide sticks to Google's own documentation, quoted with dates, and ends with a checklist for any draft, whichever model wrote it.
@@ -68,29 +76,29 @@ The foundational statement is the Search Central blog post of February 8, 2023, 
 
 And on whether to use it at all: "If you see AI as an inexpensive, easy way to game search engine rankings, then no."
 
-The "Creating helpful, reliable, people-first content" page (last updated December 10, 2025) turns this into a "Who, How, and Why" test. *Who* created it, with bylines where readers expect them. *How*, including whether "the use of automation, including AI-generation, [is] self-evident to visitors through disclosures or in other ways." And *Why*, "perhaps the most important question": content created "primarily to help people" aligns with what Google rewards; content made primarily "to attract search engine visits" does not.
+The "Creating helpful, reliable, people-first content" page (last updated October 5, 2026) turns this into a "Who, How, and Why" test. *Who* created it, with bylines where readers expect them — and the October 2026 update added an explicit warning against deceptive authorship ("Fabricating creator profiles (such as by using AI-generated headshots, made-up names, or false credentials to make content appear as if it was written by human experts) is a form of deception" and a signal of a low-quality page). *How*, including whether "the use of automation, including AI-generation, [is] self-evident to visitors through disclosures or in other ways." And *Why*, "perhaps the most important question": content created "primarily to help people" aligns with what Google rewards; content made primarily "to attract search engine visits" does not.
 
 ## What Google penalizes
 
-The penalty lives in the spam policies (last updated August 28, 2026), under **scaled content abuse**:
+The penalty lives in the spam policies (last updated November 23, 2026; the scaled content abuse language is unchanged), under **scaled content abuse**:
 
 > "Scaled content abuse is when many pages are generated for the primary purpose of manipulating search rankings and not helping users. This abusive practice is typically focused on creating large amounts of unoriginal content that provides little to no value to users, no matter how it's created."
 
-The first listed example is "using generative AI tools or other similar tools to generate many pages without adding value for users." The others are scraping and synonymizing feeds, stitching content from different pages, creating multiple sites to hide the scale, and "creating many pages where the content makes little or no sense to a reader but contains search keywords." Note the shape: *many* pages, *primary purpose* of ranking, *little value*. One researched article drafted with a model is not the pattern; five hundred thin location pages are, whether a model or a spreadsheet macro made them.
+The first listed example is "using generative AI tools or other similar tools to generate many pages without adding value for users." The others are scraping and synonymizing feeds, stitching content from different pages, creating multiple sites to hide the scale, and "creating many pages where the content makes little or no sense to a reader but contains search keywords." Note the shape: *many* pages, *primary purpose* of ranking, *little value*. One researched article drafted with a model is not the pattern; five hundred thin location pages are, whether a model or a spreadsheet macro made them. Enforcement has stayed active through fall 2026: Google rolled out the **September 2026 Spam Update** (September 24–October 8), completed the **November 2026 Core Update** (November 10–24), and pre-announced the **December 2026 Core Update** focused on longer, more complex questions and personalized results.
 
-Google's page on using generative AI content (last updated December 10, 2025) adds two notes. Generative AI "can be particularly useful when researching a topic, and to add structure to original content," and sections 4.6.5 and 4.6.6 of the Search Quality Rater Guidelines cover scaled content abuse and main content "created with little to no effort, little to no originality, and little to no added value." It also asks for the same care on metadata a model may have written: title elements, meta descriptions, structured data, and alt text.
+Google's page on using generative AI content (last updated October 1, 2026) adds two notes. Generative AI "can be particularly useful when researching a topic, and to add structure to original content," and sections 4.6.5 and 4.6.6 of the Search Quality Rater Guidelines cover scaled content abuse and main content "created with little to no effort, little to no originality, and little to no added value." It also asks for the same care on metadata a model may have written — title elements, meta descriptions, structured data, alt text, and Merchant Center AI-generated product image/description metadata.
 
 ## What changed with AI Overviews and AI Mode
 
-The ranking rules did not change; the results page did. Google's "AI features and your website" page (last updated December 10, 2025) opens with: "There are no additional requirements to appear in AI Overviews or AI Mode, nor other special optimizations necessary." To be cited, a page "must be indexed and eligible to be shown in Google Search with a snippet," and nothing more. Three details on that page matter:
+The ranking rules did not change; the results page did. Google's "AI features and your website" page (last updated December 10, 2025) opens with: "There are no additional requirements to appear in AI Overviews or AI Mode, nor other special optimizations necessary." To be cited, a page "must be indexed and eligible to be shown in Google Search with a snippet," and nothing more. Three details matter as of November 2026:
 
-- **Query fan-out.** Both features "may use a 'query fan-out' technique — issuing multiple related searches across subtopics and data sources — to develop a response," so a page that answers one sub-question well can be cited for a broad query it never targeted.
+- **Query fan-out and corroboration.** Both features "may use a 'query fan-out' technique — issuing multiple related searches across subtopics and data sources — to develop a response," so a page that answers one sub-question well can be cited for a broad query it never targeted. Google's November 24, 2026 doc on *Attribution and factuality in Search generative AI features* expands on how RAG grounding and multi-source corroboration select cited links.
 - **AI Overviews often do not trigger.** They "are only shown when our systems determine that it is additive to classic Search, and as such, often don't trigger." AI Mode targets queries "where further exploration, reasoning, or complex comparisons are needed."
-- **Controls are the existing ones.** `nosnippet`, `data-nosnippet`, `max-snippet`, and `noindex` govern what appears; robots.txt for Googlebot controls crawling; Google-Extended covers training and grounding in other Google products.
+- **Expanded controls.** Alongside `nosnippet`, `data-nosnippet`, `max-snippet`, `noindex`, `robots.txt` for Googlebot, and `Google-Extended` (for training/grounding in other Google products), Google now provides a dedicated **Search generative AI control** inside Search Console settings (documented November 24, 2026) to control whether a site's content is used for grounding or displayed with links in Search AI features independently of Search ranking and model training. Google also announced on October 30, 2026 that it plans to support a shared `robots.txt` AI training control (`user-agent: __usage_ai-training`, based on IETF AIPREF) in early 2027 alongside `Google-Extended`.
 
 Google's May 21, 2025 blog post on succeeding in AI search adds the strategic line: "Focus on making unique, non-commodity content that visitors from Search and your own readers will find helpful and satisfying," because users "are asking longer and more specific questions." It also claims clicks from pages with AI Overviews "are higher quality"; treat that as Google's claim about its own product. The glossary entry on [AI Overviews](/glossary/ai-overviews) has the feature history.
 
-You can now measure this. Search Console launched Search Generative AI performance reports on June 3, 2026 (impressions, pages, countries, devices, and dates for AI features in Search and Discover) and rolled them out to all websites worldwide as of August 31, 2026.
+You can now measure this. Search Console launched Search Generative AI performance reports on June 3, 2026 (impressions, pages, countries, devices, and dates for AI features in Search and Discover), rolled them out to all websites worldwide as of August 31, 2026, added web multimodal reporting in September, and exposed multimodal and branded query filters in the Search Analytics API on November 16, 2026.
 
 ## What generative engines cite
 

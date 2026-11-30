@@ -5,8 +5,8 @@ seoTitle: "Best AI App Builders in 2026 (v0, Lovable, Bolt, Replit)"
 seoDescription: "v0, Lovable, Bolt, Replit Agent, Base44, Emergent and Rork compared: what each generates, who owns the code, pricing model, and a verdict per situation."
 author: "Imtiaz Rayhan"
 date: 2026-06-11
-updated: 2026-09-10
-reviewed: 2026-09-10
+updated: 2026-11-30
+reviewed: 2026-11-30
 color: "green"
 topics: ["coding-languages"]
 tags: ["app-builders", "best-of", "comparison", "vibe-coding"]
@@ -30,7 +30,7 @@ faq:
   - q: "Are AI app builders replacing developers?"
     a: "They are replacing the blank page. The distance from idea to demo collapsed, which moved a developer's value to everything after the demo: correctness, security, data modelling, and maintainability. Teams use these tools to compress iteration zero, not to skip engineering."
   - q: "How much do AI app builders cost?"
-    a: "All seven have a free entry point and meter paid usage in credits or tokens rather than seats, so the bill tracks how much the agent generates rather than how many people are logged in. Each tool page on this site carries the current plans and limits, which is where to check before you commit."
+    a: "Six of the seven have a free tier (Replit discontinued its free Starter plan for new builders in November 2026, replacing it with a 3-day free Core trial), and all meter paid usage in credits or tokens rather than seats, so the bill tracks how much the agent generates rather than how many people are logged in. Each tool page on this site carries the current plans and limits, which is where to check before you commit."
 howtoSteps:
   - name: "Name the artifact you are missing"
     text: "Write down what you cannot produce today: a screen, a whole application, a fast iteration loop, or a hosted product. That sentence eliminates most of the list before you open a single builder. A developer missing screens does not need a backend generator, and a founder missing a product does not need a component factory."
@@ -78,7 +78,7 @@ audience: ["founders", "designers"]
 
 The app-builder wave is [vibe coding](/glossary/vibe-coding) productized: describe software, watch it exist. The builders that matter in 2026 are not interchangeable, because they generate **different kinds of artifact** and hand you different amounts of infrastructure along with it. Choosing well means naming which artifact you are missing, then checking what backend, hosting, and exit path come attached. This page carries no prices so it can stay honest between reviews; each tool page has the current plans.
 
-*Last reviewed: September 2026.*
+*Last reviewed: November 2026.*
 
 ## The summary table
 
@@ -87,7 +87,7 @@ The app-builder wave is [vibe coding](/glossary/vibe-coding) productized: descri
 | [v0](/tools/v0) | Production React, full-stack apps, data apps | Freemium | Developers with a codebase to merge into |
 | [Lovable](/tools/lovable) | Complete web apps on a managed backend | Freemium (credits) | Founders shipping a real product fast |
 | [Bolt](/tools/bolt) | Full-stack projects that build and run in the browser | Freemium (tokens) | Prototyping with zero local setup |
-| [Replit Agent](/tools/replit-agent) | Apps inside a cloud IDE with hosting attached | Freemium (credits) | Build, host, and iterate in one account |
+| [Replit Agent](/tools/replit-agent) | Apps inside a cloud IDE with hosting attached | Paid + credits (3-day Core trial) | Build, host, and iterate in one account |
 | [Base44](/tools/base44) | Apps with database, auth, and hosting bundled | Freemium (credits) | Non-developers who want nothing to configure |
 | [Emergent](/tools/emergent) | Full-stack web and mobile apps you host anywhere | Freemium (credits) | Owning the code and choosing your own host |
 | [Rork](/tools/rork) | Native mobile apps headed for the App Store | Freemium | A product that is a phone app, not a website |
@@ -96,7 +96,7 @@ The app-builder wave is [vibe coding](/glossary/vibe-coding) productized: descri
 
 ### v0 — when the gap is a codebase you already own
 
-Vercel now describes [v0](/tools/v0) as an agent that creates "real code and full-stack apps and agents," which is a meaningful widening from the component generator it launched as. It targets Next.js, React, Tailwind, and shadcn/ui, and it has picked up Python, SQL, and the plotting stack for data-facing apps. The agent will search the web, inspect a running site, and fix its own errors mid-run, and finished work deploys straight to Vercel.
+Vercel now describes [v0](/tools/v0) as an agent that creates "real code and full-stack apps and agents," which is a meaningful widening from the component generator it launched as. It targets Next.js, React, Tailwind, and shadcn/ui, and it has picked up Python, SQL, and the plotting stack for data-facing apps. The agent searches the web, inspects a running site, runs built-in DeepSec security reviews, and fixes its own errors mid-run; ChatGPT Plus/Pro/Business subscribers can also link their account for eligible OpenAI generations, and finished work deploys straight to Vercel.
 
 **Verdict:** still the developer's pick, and for the same reason as a year ago — the output is idiomatic code for a stack you were already using, not an app trapped inside a builder. Choose it when a human engineer is downstream of the output. Choose something else when nobody on the team will read the diff. The [v0 versus Lovable head-to-head](/guides/comparisons/v0-vs-lovable) works through the specific case where those two overlap.
 
@@ -108,19 +108,19 @@ Vercel now describes [v0](/tools/v0) as an agent that creates "real code and ful
 
 ### Bolt — when the gap is iteration speed
 
-[Bolt](/tools/bolt) is StackBlitz's builder, and StackBlitz's WebContainers runtime is what makes it unusual: Node.js runs in the browser tab, so there is no local environment to install and no cloud VM to wait for. The 2026 pitch leans hard on reliability rather than novelty, with automated testing behind the agent and a context system aimed at much larger projects than the category managed a year ago. Bolt Database covers persistence, version history and GitHub connect cover the exit, and usage is metered in tokens.
+[Bolt](/tools/bolt) is StackBlitz's builder, and StackBlitz's WebContainers runtime is what makes it unusual: Node.js runs in the browser tab, so there is no local environment to install and no cloud VM to wait for. The 2026 pitch leans hard on reliability rather than novelty, with automated testing behind the agent and a context system aimed at much larger projects than the category managed a year ago. **Bolt Cloud** bundles built-in hosting, custom domains, auth, and Bolt Database, while version history and GitHub connect cover the exit and usage is metered in tokens.
 
 **Verdict:** the scratchpad of the group, and unbeatable for teaching, spikes, and the version of an idea you want to see before you commit to it. It is the weakest of the four as a permanent home, which is fine — nothing about it pretends otherwise.
 
 ### Replit Agent — when the gap is a platform
 
-[Replit Agent](/tools/replit-agent) lives inside Replit's cloud IDE, with a database, deployments, and hosting attached to the same account. Replit's plans run Starter, Core, Pro, and Enterprise, with a free Starter tier that includes daily usage and one published project; agent work is billed in credits, with effort-based pay-as-you-go on top.
+[Replit Agent](/tools/replit-agent) lives inside Replit's cloud IDE (plus Replit Desktop for local work, launched November 2026), with a database, deployments, and hosting attached to the same account. In November 2026 Replit discontinued the free Starter tier for new builders; new signups now choose Core (with a 3-day free trial), Pro, or Enterprise, combining a no-cost Free Mode allowance with monthly credits and effort-based pay-as-you-go for paid agent modes (Power/Max) and multi-agent Missions.
 
 **Verdict:** the pick when you want one login, one bill, and one place where the app is written, run, and served. The cost of that convenience is the most platform-shaped answer in the category — you are choosing a home, not just a generator.
 
 ## The three worth knowing next to them
 
-[Base44](/tools/base44), owned by Wix, is the most managed answer here: database, authentication, and hosting are already wired, with a free tier of monthly generation credits. It suits people whose real constraint is that they do not want to create another account, let alone configure one.
+[Base44](/tools/base44), owned by Wix, is the most managed answer here: database, authentication, and hosting are already wired, with a free tier of monthly generation credits (and **Base Code**, launched September 2026, adds editing for existing GitHub repositories via branches and PRs). It suits people whose real constraint is that they do not want to create another account, let alone configure one.
 
 [Emergent](/tools/emergent) takes the opposite stance on ownership. It builds full-stack web and mobile apps, integrates with GitHub, and states plainly that the generated code is yours to download, modify, and host wherever you like. Choose it when portability is the requirement rather than an afterthought.
 

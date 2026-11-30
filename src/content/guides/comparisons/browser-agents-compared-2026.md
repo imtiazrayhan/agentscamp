@@ -5,8 +5,8 @@ seoTitle: "Browser Agents Compared 2026: Browser Use, Stagehand, Skyvern"
 seoDescription: "Browser Use, Stagehand v4, Skyvern, Playwright MCP, Chrome DevTools MCP, Claude in Chrome and Browserbase compared on control, cost, reliability and safety."
 author: "Imtiaz Rayhan"
 date: 2026-06-11
-updated: 2026-09-10
-reviewed: 2026-09-10
+updated: 2026-11-30
+reviewed: 2026-11-30
 color: "green"
 topics: ["ai-agents-systems"]
 audience: ["developers"]
@@ -62,7 +62,7 @@ sources:
     url: "https://github.com/ChromeDevTools/chrome-devtools-mcp"
     publisher: "Chrome DevTools"
   - title: "Claude in Chrome"
-    url: "https://claude.com/chrome"
+    url: "https://claude.com/claude-in-chrome"
     publisher: "Anthropic"
   - title: "Firecrawl"
     url: "https://www.firecrawl.dev"
@@ -72,7 +72,7 @@ related: ["tool:browser-use", "tool:stagehand", "tool:skyvern", "tool:playwright
 
 Giving AI a browser stopped being one product category. It is at least four, sorted by **who is driving**, and in 2026 it acquired a fifth entrant that most comparisons miss: the browser you are already logged into. The frameworks converged technically — everyone grounds in page structure, everyone reaches for vision when structure fails — while diverging sharply in posture. Map your job to the posture and the choice mostly makes itself. Prices live on the tool pages so this page stays accurate between reviews.
 
-*Last reviewed: September 2026.*
+*Last reviewed: November 2026.*
 
 ## The summary table
 
@@ -90,7 +90,7 @@ Giving AI a browser stopped being one product category. It is at least four, sor
 
 ### Browser Use — maximum autonomy
 
-[Browser Use](/tools/browser-use) is the category's breakout, at roughly 114,000 GitHub stars as of September 2026. You hand it a task and a model and it runs the [perception-action loop](/guides/concepts/how-computer-use-agents-work) itself. Around the MIT-licensed library there is now a full commercial platform: managed Chromium instances, hosted agents, a harness for evaluating runs, and MCP integration, with the API on V4 while V3 and V2 remain supported. Cloud usage is metered rather than sold in named tiers, and new accounts start with free credits.
+[Browser Use](/tools/browser-use) is the category's breakout, at roughly 122,400 GitHub stars as of November 2026. Its v1.0 rewrite replaced the older action-per-step loop with an agent writing Python in a persistent REPL over raw CDP on Pydantic AI, handing it a task and letting it run the [perception-action loop](/guides/concepts/how-computer-use-agents-work) itself. Around the MIT-licensed library sits a commercial platform — managed Chromium instances, hosted agents, CLI/Skills via Browser Harness, and MCP integration, with the API on V4 while V3 and V2 remain supported. Cloud usage is metered rather than sold in named tiers, and eligible new accounts start with a one-time free credit.
 
 **Verdict:** the right choice when the site is unfamiliar and the task is stated in a sentence. Its cost model is also its honesty — autonomy means a model call per step, and that is exactly what makes it the wrong shape for a flow you will run ten thousand times.
 
@@ -108,9 +108,9 @@ Giving AI a browser stopped being one product category. It is at least four, sor
 
 ## Tools for the agent you already have
 
-The MCP servers are the right answer far more often than the frameworks admit, because they add capability without adding a runtime. [Playwright MCP](/tools/playwright-mcp) gives an agent structured browser automation from Playwright's **accessibility tree rather than pixels**, so no vision model is involved, across Chromium, Firefox and WebKit, with optional capabilities behind a flag for network mocking, storage, tracing, video, PDF generation and test assertions. [Chrome DevTools MCP](/tools/chrome-devtools-mcp) is the complement: Puppeteer-driven control of a real Chrome plus performance traces, network inspection and console access — note that it collects usage statistics by default and both that and update checks can be turned off.
+The MCP servers are the right answer far more often than the frameworks admit, because they add capability without adding a runtime. [Playwright MCP](/tools/playwright-mcp) gives an agent structured browser automation from Playwright's **accessibility tree rather than pixels**, so no vision model is involved, across Chromium, Firefox and WebKit, with optional capabilities behind a flag for network mocking, storage, tracing, video, PDF generation and test assertions. [Chrome DevTools MCP](/tools/chrome-devtools-mcp) is the complement: Puppeteer-driven control of a real Chrome plus performance traces, network inspection and console access — note that it collects usage statistics by default and both that and update checks can be turned off. For coding agents watching context budgets, both Microsoft (`playwright-cli` + Skills) and Chrome DevTools now also pitch lighter CLI/Skill workflows alongside their MCP servers.
 
-**Verdict:** if you already live in a coding agent, start here. Playwright MCP to automate a flow, Chrome DevTools MCP to work out why the flow is broken. For agents verifying their own frontend work, this tier is unbeatable and costs nothing.
+**Verdict:** if you already live in a coding agent, start here. Playwright MCP (or its CLI sibling) to automate a flow, Chrome DevTools MCP to work out why the flow is broken. For agents verifying their own frontend work, this tier is unbeatable and costs nothing.
 
 ## The browser you are already in
 
@@ -120,7 +120,7 @@ The MCP servers are the right answer far more often than the frameworks admit, b
 
 ## What you run it all on
 
-[Browserbase](/tools/browserbase) is the infrastructure layer: managed cloud browsers with stealth, proxies and live view, targeted by Stagehand natively and usable by anything speaking CDP. Local browsers are fine until you need concurrency, clean IP reputation, or a browser that survives your laptop closing.
+[Browserbase](/tools/browserbase) is the infrastructure layer: managed cloud browsers with stealth, proxies and live view — now bundled under one API key alongside Search/Fetch APIs, co-located Functions, a Model Gateway, and Agent Identity — targeted by Stagehand natively and usable by anything speaking CDP. Local browsers are fine until you need concurrency, clean IP reputation, or a browser that survives your laptop closing.
 
 ## When you do not need a browser agent at all
 

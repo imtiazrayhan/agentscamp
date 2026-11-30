@@ -2,7 +2,8 @@
 name: "Codex CLI"
 description: "OpenAI's open-source terminal coding agent with sandboxed execution and two-layer approval controls."
 date: 2026-06-03
-updated: "2026-09-11"
+updated: "2026-11-30"
+reviewed: "2026-11-30"
 url: "https://openai.com/codex/"
 pricing: "open-source"
 category: "cli"
@@ -18,7 +19,7 @@ faq:
   - q: "What is Codex CLI?"
     a: "Codex CLI is OpenAI's open-source coding agent that runs entirely in your terminal. You point it at a repository, describe a task in plain language, and it reads files, edits them on disk, and runs shell commands — all inside an OS-level sandbox that blocks network access by default and, once you trust the folder, scopes writes to your workspace (it can start read-only until then). It is written in Rust."
   - q: "Is Codex CLI free?"
-    a: "The tool itself is free and open source under Apache-2.0. For model usage, you either draw on the Codex allowance included in your ChatGPT plan (Free, Go, Plus, Pro, Business, Edu, or Enterprise) or pay per token with an OPENAI_API_KEY."
+    a: "The tool itself is free and open source under Apache-2.0. For model usage (as of November 2026), Codex CLI authenticates with a paid ChatGPT plan (Plus $20/mo, Pro $100/$200/$500/mo, Business $20/user/mo, Edu, or Enterprise) or bills per token via an OPENAI_API_KEY; ChatGPT Free and Go ($8/mo) only include GPT-6 Luna in the desktop app, subject to rollout."
   - q: "How do I install Codex CLI?"
     a: "Install it with npm install -g @openai/codex — it also ships via Homebrew or a one-line shell installer — then run it in a repo, e.g. codex 'Add a retry with backoff to the API client and a test for it'. The same binary works on macOS, Linux, and Windows (natively or via WSL2)."
   - q: "Codex CLI vs Aider?"
@@ -28,16 +29,16 @@ audience: ["developers"]
 
 Codex CLI is OpenAI's open-source coding agent that runs entirely in your terminal. You point it at a repository, describe a task in plain language, and it reads files, edits them on disk, and runs shell commands to get the job done — all inside an OS-level sandbox that blocks network access by default and, once you trust the folder, scopes writes to your workspace. It is written in Rust and ships as a binary installable via npm, Homebrew, or a one-line shell installer.
 
-It is aimed at developers who live in the terminal and want an agent backed by OpenAI's frontier models without leaving the shell. You can authenticate with a ChatGPT plan (Free, Go, Plus, Pro, Business, Edu, or Enterprise) or an `OPENAI_API_KEY`, and the same binary works on macOS, Linux, and Windows (natively or via WSL2). Beyond the terminal, Codex ships an IDE extension and the Codex cloud agent, and `codex app` opens the desktop experience, which has been part of the ChatGPT desktop app on macOS and Windows since July 2026.
+It is aimed at developers who live in the terminal and want an agent backed by OpenAI's frontier models without leaving the shell. As of November 2026 (`v0.172.0`), you can authenticate with a paid ChatGPT plan (Plus, Pro, Business, Edu, or Enterprise; Free and Go only cover GPT-6 Luna in the desktop app, subject to rollout) or an `OPENAI_API_KEY`, and the same binary works on macOS, Linux, and Windows (natively with the MXC sandbox or via WSL2). Beyond the terminal, Codex ships an IDE extension, a Codex SDK, and the Codex cloud agent, and `codex app` opens the desktop experience inside the ChatGPT desktop app on macOS, Windows, and Linux.
 
 ## Highlights
 
-- **Two-layer security model** — sandbox modes (`read-only`, `workspace-write`, `danger-full-access`, via `--sandbox`) control what the agent can technically do; approval policies (`on-request`, `never`, or a granular per-category policy) control when it must stop and ask before acting. The `untrusted` approval value was retired in August 2026 and now prevents Codex from starting, so remove it from older configs; the per-project `trust_level = "untrusted"` setting still works.
-- **Sandboxed by default** — outbound network is blocked by default, and in a trusted project the default `workspace-write` mode limits writes to the active workspace (a folder you haven't trusted yet can start in `read-only`), so edits stay local until you explicitly widen the boundary.
-- **Model switching** — use `/model` to choose among the models available to your account and adjust reasoning effort per task, or pass `--oss` to run local open-source models through Ollama or LM Studio.
+- **Two-layer security model & auto-review** — sandbox modes (`read-only`, `workspace-write`, `danger-full-access`, via `--sandbox`) control what the agent can technically do; approval policies (`on-request`, `never`, or granular) control when it must ask, and `--approve-for-me` routes approval prompts to an automatic reviewer model. The `untrusted` approval value was retired in August 2026 and prevents Codex from starting (per-project `trust_level = "untrusted"` still works).
+- **Sandboxed by default** — outbound network is blocked by default, and in a trusted project `workspace-write` limits writes to the active workspace (untrusted folders start in `read-only`), using Seatbelt on macOS, bubblewrap on Linux/WSL2, and MXC (or legacy elevated/unelevated) on Windows.
+- **Model switching & cloud/local providers** — defaults to **GPT-6.2 Sol** (alongside GPT-6.2 Astra, GPT-6.1 Terra, GPT-6 Luna, and Ultra multi-subagent mode) with `/model` and reasoning-effort control; also supports Amazon Bedrock, Google Cloud Vertex AI (`model_provider = "gcp"`), custom Responses-compatible providers, and local open-weight models via `--oss` with Ollama or LM Studio.
 - **[MCP support](/guides/mcp/codex-mcp-setup)** — connect external tools through STDIO or Streamable HTTP servers configured in `config.toml`.
-- **Non-interactive `codex exec`** — run Codex headlessly in scripts and CI, piping the final result to stdout.
-- **Session resume and image input** — pick up past transcripts with `codex resume`, and attach screenshots or design specs as context.
+- **Non-interactive `codex exec`** — run Codex headlessly in scripts and CI, piping the final result to stdout (pass `--trust` to load project configs and MCP servers in untrusted directories).
+- **Session resume and image input** — pick up past transcripts (and saved sandbox permissions) with `codex resume` or `codex exec resume`, and attach screenshots or design specs as context.
 
 ## In an AI-assisted workflow
 
@@ -57,4 +58,4 @@ codex "Add a retry with backoff to the API client and a test for it"
 
 ## Good to know
 
-Codex CLI is free and open source under the Apache-2.0 license, available on macOS and Linux natively and on Windows (natively via PowerShell or under WSL2). Model usage draws on your ChatGPT plan's included Codex allowance (even the Free and Go plans include one) or is billed per token with an API key. The `danger-full-access` sandbox mode removes network and filesystem guardrails — use it only on repositories and tasks you fully trust.
+Codex CLI is free and open source under the Apache-2.0 license (`v0.172.0`, ~137k GitHub stars as of November 2026), available on macOS and Linux natively and on Windows (natively via PowerShell or under WSL2). Model usage draws on your paid ChatGPT plan's Codex CLI allowance (Plus, Pro, Business, Edu, or Enterprise; Free and Go cover GPT-6 Luna in the desktop app only) or is billed per token with an API key. The `danger-full-access` sandbox mode removes network and filesystem guardrails — use it only on repositories and tasks you fully trust.

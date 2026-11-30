@@ -2,10 +2,10 @@
 name: "Replit Agent"
 description: "Replit's AI agent that builds, runs, and deploys full-stack apps from a prompt inside the Replit cloud IDE."
 date: 2026-06-03
-updated: 2026-09-10
-reviewed: 2026-09-10
+updated: 2026-11-30
+reviewed: 2026-11-30
 url: "https://replit.com"
-pricing: "freemium"
+pricing: "paid"
 category: "app-builder"
 color: "orange"
 topics: ["coding-languages"]
@@ -13,14 +13,14 @@ tags: ["cloud-ide", "agent"]
 featured: false
 related: ["tool:bolt", "tool:lovable", "tool:v0"]
 alternativeTo: ["bolt", "lovable", "v0", "devin"]
-summary: "Replit Agent is the AI builder inside Replit's browser-based cloud IDE: describe an app and it scaffolds the project, writes code, installs packages, runs it, and deploys to a live URL with database, auth, and hosting provisioned for you. Agent 4 adds a Design Canvas, concurrent task forks, and checkpoint-based effort billing on freemium plans."
+summary: "Replit Agent is the AI builder inside Replit's cloud IDE (and Replit Desktop): describe an app and it scaffolds, runs, and deploys it with database, auth, and hosting built in. Agent 4 adds Design Canvas, concurrent forks, multi-agent Missions, and Free/Power/Max modes; Replit retired its free Starter tier in Nov 2026 in favor of a 3-day Core trial."
 faq:
   - q: "What is Replit Agent?"
-    a: "Replit Agent is the AI builder inside Replit's browser-based cloud IDE. You describe an app in plain language and the agent scaffolds the project, writes the code, installs packages, runs the app, and can publish it to a live URL — with database, auth, hosting, and monitoring provisioned for you. The current generation is Agent 4."
+    a: "Replit Agent is the AI builder inside Replit's cloud IDE and Replit Desktop app. You describe an app in plain language and the agent scaffolds the project, writes the code, installs packages, runs the app, and can publish it to a live URL — with database, auth, hosting, and monitoring provisioned for you. The current generation is Agent 4."
   - q: "How much does Replit Agent cost?"
-    a: "Pricing is freemium, as of September 2026 from replit.com/pricing. The free Starter tier includes daily Agent credits and lets you publish one live project. Core is $20/month, or $18/month billed annually, and adds more agent usage plus $20 toward the most powerful models, plan mode, and unlimited workspaces. Pro is $100/month, or $90/month annually, with $100 toward the most powerful models, 10 parallel agents, up to 15 collaborators, 50 viewers, and database rollback up to 28 days. Enterprise is custom, adding SSO/SAML, advanced privacy controls, single-tenant environments, and static outbound IPs."
+    a: "As of November 2026 from replit.com/pricing, Replit discontinued its free Starter plan for new builders (replacing it with a 3-day free trial of Replit Core; legacy Starter users keep limited Free Mode and one 30-day published app). Core is $20/month ($18/month annual) with $20 in monthly credits, a no-cost Free Mode allowance (up to 30 hours chat / 60 projects), up to 5 builders, 1 active background task, and 7-day DB rollback. Pro starts at $100/month ($90/month annual, scaling through $215, $425, $825, and $2,000/mo credit tiers), adding 2-month credit rollover, 10 parallel tasks, up to 15 builders, 28-day DB rollback, and priority support. Enterprise is custom (self-serve upgrades, SSO/SAML, SCIM, SIEM audit logs, single-tenant/private networking, warehouse connectors)."
   - q: "Do Replit credits roll over?"
-    a: "On Core, no — credits are a shared pool covering Agent runs, hosting, database compute, and data transfer, and they expire each billing cycle. Replit bills per checkpoint with effort-based pricing: simple edits are cheap, while complex multi-component builds cost proportionally more."
+    a: "On Core, no — monthly credits expire each billing cycle. On Pro, unused monthly credits roll over for two months. Credits are a shared pool covering paid Agent modes (Power/Max), hosting, database compute, and data transfer, with effort-based checkpoint billing."
 audience: ["founders"]
 ---
 
@@ -34,8 +34,8 @@ It is aimed at builders who want the whole loop — generation, execution, and h
 - **Built-in deployment and hosting** — publish to a live URL, attach a custom domain, and let Replit handle scaling, with auth and a PostgreSQL database available out of the box.
 - **Design Canvas** — Agent 4 adds an infinite design board for tweaking layouts and UI visually while the agent builds other parts of the app concurrently; changes apply directly to the codebase.
 - **Concurrent task execution** — Agent 4 splits work into independent forks that run in parallel (authentication, database, frontend), then merges the results, so complex apps build faster.
-- **Checkpoints** — the agent works in reviewable steps you can roll back to, with effort-based billing per checkpoint (simple changes cost less; complex multi-step tasks are bundled into a single, proportionally priced checkpoint).
-- **Integrations** — connect to external services (Stripe, OpenAI, Notion, Linear, and others) so generated apps can call real APIs through a credential-management UI rather than manual key pasting.
+- **Agent modes, Missions & Agent Browser** — Agent 4 splits execution into **Free Mode** (no-cost allowance on Core/Pro), **Power Mode**, and **Max Mode** (effort-based checkpoint billing with confirmation before paid actions); **Missions** (November 2026) orchestrates multi-agent goals with budgets and approval boundaries, and **Agent Browser** navigates external websites.
+- **Integrations & warehouse connectors** — connect to external services (Stripe, OpenAI, Notion, Linear) through a credential UI, plus Enterprise connectors for Snowflake, BigQuery, Databricks, Microsoft Fabric, and Hex.
 
 ## In an AI-assisted workflow
 
@@ -54,9 +54,9 @@ The agent scaffolds the app, provisions the database, runs it for review, and �
 
 ## Good to know
 
-Replit runs entirely in the browser (plus a mobile app), so there is nothing to install. Pricing is **freemium**, as of September 2026 from replit.com/pricing: a free Starter tier includes daily Agent credits and lets you publish one live project, while **Core** ($20/month, or $18/month billed annually) adds more agent usage, **$20 toward the most powerful models**, plan mode, and unlimited workspaces. **Pro** ($100/month, or $90/month annually) raises that to **$100 toward the most powerful models**, 10 parallel agents, up to 15 collaborators plus 50 viewers, database rollback up to 28 days, and premium support. **Enterprise** adds SSO/SAML, advanced privacy controls, single-tenant environments, and static outbound IPs on custom pricing.
+Replit runs in the browser and mobile apps with nothing to install, and also ships **Replit Desktop** (Local Work GA across macOS, Windows, and Linux as of November 2026). Pricing as of November 2026 from `replit.com/pricing`: Replit discontinued the free Starter tier for new builders, replacing it with a **3-day free trial of Replit Core** (legacy Starter accounts retain limited Free Mode and one published app that stays live for 30 days). **Core** ($20/month, or $18/month billed annually) includes **$20 in monthly credits**, a no-cost Free Mode allowance (up to 30 hours of chat and 60 projects), up to 5 builders, 1 active background task, 7-day DB rollback, unlimited workspaces/published apps, and AI-powered technical support. **Pro** starts at **$100/month** ($90/month annually) and scales up through $215, $425, $825, and $2,000/month credit tiers — adding **2-month credit rollover**, 10 parallel tasks, up to 15 builders, 28-day DB rollback, and priority support-engineer access. **Enterprise** (custom, with self-serve upgrades) adds unlimited seats, SSO/SAML, SCIM, SIEM audit logs, Enterprise Security Center (CVE/SBOM), single-tenant/private networking options, and data warehouse connectors.
 
 > [!WARNING]
-> Credits are a shared pool covering Agent runs, hosting, database compute, and data transfer — and on Core they expire each billing cycle rather than rolling over. Replit uses effort-based pricing per checkpoint: simple edits are cheap, but complex multi-component builds cost proportionally more, so real monthly spend depends heavily on how much you build and how ambitious your prompts are.
+> Credits are a shared pool covering paid Agent modes (Power/Max), hosting, database compute, and data transfer — Core credits expire each billing cycle, while unused Pro credits roll over for two months. Replit uses effort-based pricing per checkpoint: simple edits are cheap, but complex multi-component builds cost proportionally more, so real monthly spend depends heavily on how much you build and how ambitious your prompts are.
 
 Compare Replit Agent against [Bolt](/tools/bolt), [Lovable](/tools/lovable), and [v0](/tools/v0), or browse [Replit Agent alternatives](/tools/replit-agent/alternatives) to weigh hosted full-stack builders by pricing and export control.
