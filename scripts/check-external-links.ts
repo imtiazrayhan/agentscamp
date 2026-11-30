@@ -123,7 +123,10 @@ const allAnchors = [...byPage.values()].flat();
 }
 
 // ---- 2. Sitewide chrome: owner network + share intents must be nofollow ----
-// Single-surface, so a flat URL/shape check is exact here.
+// Share intents are single-surface, so a flat shape check is exact. A network URL
+// can also be linked from a guide body (followed, like any in-body link), so the
+// chrome rule is checked per page: every page that links a network URL must carry
+// at least one nofollow anchor to it (the footer's).
 {
   const networkUrls = new Set(network.map((n) => norm(n.url)));
   const isShareIntent = (href: string) =>
@@ -133,7 +136,13 @@ const allAnchors = [...byPage.values()].flat();
   const bad = new Set<string>();
   for (const a of allAnchors) {
     if (a.nofollow) continue;
-    if (networkUrls.has(norm(a.href)) || isShareIntent(a.href)) bad.add(a.href);
+    if (isShareIntent(a.href)) bad.add(a.href);
+  }
+  for (const anchors of byPage.values()) {
+    for (const url of networkUrls) {
+      const hits = anchors.filter((a) => norm(a.href) === url);
+      if (hits.length > 0 && !hits.some((a) => a.nofollow)) bad.add(hits[0].href);
+    }
   }
   for (const href of bad) problems.push(`[should be nofollow] ${href}`);
 }
