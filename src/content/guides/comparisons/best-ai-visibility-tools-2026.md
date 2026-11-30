@@ -1,11 +1,11 @@
 ---
 title: "Best AI Visibility Tools in 2026 (GEO and AEO Tracking)"
-description: "Profound, Peec AI, Otterly, Semrush, Ahrefs, Surfer, Clearscope, Scrunch, and AthenaHQ compared on engines, prompt volume, citations, bot analytics, and API."
+description: "Profound, Peec AI, Otterly, Semrush, Ahrefs, SE Visible, Surfer, Clearscope, Scrunch, and AthenaHQ compared on engines, prompt volume, citations, bot analytics, and API."
 seoTitle: "Best AI Visibility Tools in 2026 (GEO and AEO Tracking)"
 seoDescription: "AI visibility trackers in 2026, from Profound and Peec AI to Semrush, Ahrefs, Scrunch, and AthenaHQ, compared on engines, volume, citations, bots, and API."
 author: "Imtiaz Rayhan"
 date: 2026-10-16
-updated: 2026-11-27
+updated: 2026-11-30
 reviewed: 2026-11-27
 color: "green"
 depth: standard
@@ -20,7 +20,7 @@ keyTakeaways:
   - "Only Ahrefs and Semrush publish a methodology page. Ahrefs calls its impressions metric a modelling choice; Otterly, Scrunch, and AthenaHQ sell volume estimates whose methods are undisclosed or only partly described."
   - "Profound tracks up to nine engines on Enterprise, Peec AI up to 26 models on Enterprise, and AthenaHQ lists 11 including Grok, DeepSeek, Meta AI, and Mistral; Clearscope tracks three."
   - "Server-log bot analytics is becoming standard: Profound, Peec AI, Otterly, Ahrefs, and Scrunch ship it, while Semrush and AthenaHQ check crawler access instead of measuring traffic."
-  - "MCP servers are nearly universal: eight of the nine have one. Clearscope documents neither an MCP server nor an API."
+  - "MCP servers are nearly universal: nine of the ten have one. Clearscope documents neither an MCP server nor an API."
   - "Two acquisitions reshaped the category this year: Adobe completed its Semrush purchase on April 28, 2026, and Sitecore acquired Scrunch on June 3, 2026."
 faq:
   - q: "What is an AI visibility tool?"
@@ -28,7 +28,7 @@ faq:
   - q: "Profound or Peec AI?"
     a: "Profound if you are an enterprise brand that needs nine engines, ChatGPT Shopping tracking, SOC 2 Type II and SCIM, and a hosted MCP server, and can accept custom pricing after a seven-day trial. Peec AI if you want self-serve tiers, unlimited users on every plan, daily tracking of three models on the entry tiers and up to 26 on Enterprise, and an MCP server on the product; it is a German company under German law, which EU teams tend to prefer. Both report cited sources and offer server-log bot analytics."
   - q: "Which AI visibility tools have a free plan?"
-    a: "AthenaHQ's Essential plan is free with 300 credits, where one credit is one AI response. Semrush's free plan includes AI mentions, citations, and a visibility score, and both Semrush and Ahrefs run free AI visibility checkers that need no account. The rest sell trials: Profound, Otterly, Scrunch, and Surfer's AI Search Analytics plan advertise seven days, Peec AI and Clearscope offer a trial without a free tier, and the Semrush AI Visibility Toolkit itself has no trial although Semrush One does."
+    a: "AthenaHQ's Essential plan is free with 300 credits, where one credit is one AI response. Semrush's free plan includes AI mentions, citations, and a visibility score, and both Semrush and Ahrefs run free AI visibility checkers that need no account. The rest sell trials: Profound, Otterly, Scrunch, and Surfer's AI Search Analytics plan advertise seven days, SE Visible fourteen, Peec AI and Clearscope offer a trial without a free tier, and the Semrush AI Visibility Toolkit itself has no trial although Semrush One does."
   - q: "Are AI prompt-volume numbers reliable?"
     a: "Treat them as proxies. No answer engine publishes query volumes, and the vendors say so: Otterly built an Estimated Intent Score because OpenAI does not disclose prompt volume, Ahrefs weights mentions by Google search volume and calls that a modelling choice rather than a measured relationship, Semrush combines third-party clickstream data with its own models at topic level, Scrunch scales a consumer panel up to the US population, and Peec AI deliberately reports a relative one-to-five score instead of a number. Use them to rank your own prompts, not to size a market."
   - q: "Do I need a dedicated tracker if I already pay for Semrush or Ahrefs?"
@@ -52,6 +52,15 @@ sources:
   - title: "Brand Radar methodology"
     url: "https://ahrefs.com/blog/brand-radar-methodology/"
     publisher: "Ahrefs"
+  - title: "SE Visible pricing"
+    url: "https://visible.seranking.com/pricing/"
+    publisher: "SE Ranking"
+  - title: "SE Visible FAQ"
+    url: "https://help.seranking.com/hc/en-us/articles/22266372506524-SE-Visible-FAQ"
+    publisher: "SE Ranking"
+  - title: "Citations analysis"
+    url: "https://help.seranking.com/hc/en-us/articles/30180092177180-Citations-analysis"
+    publisher: "SE Ranking"
   - title: "AI Search Analytics plan"
     url: "https://docs.surferseo.com/en/articles/12944184-ai-search-analytics"
     publisher: "Surfer"
@@ -73,7 +82,7 @@ sources:
 related: ["tool:profound", "tool:peec-ai", "tool:surfer", "tool:clearscope", "guide:ai-content-and-search-2026", "guide:seo-content-workflow-with-claude-code", "guide:best-ai-tools-for-marketers-2026", "glossary:ai-visibility", "glossary:generative-engine-optimization", "glossary:answer-engine-optimization", "glossary:ai-overviews"]
 ---
 
-The best AI visibility tool in 2026 depends on who is buying. [Profound](/tools/profound) is the enterprise pick: nine engines, server-log bot analytics, ChatGPT Shopping tracking, and a hosted MCP server, on custom contracts. [Peec AI](/tools/peec-ai) is the self-serve pick: daily tracking, unlimited users, and an MCP server on the product. Ahrefs Brand Radar has the most candid methodology page, Semrush folds AI visibility into the suite SEO teams already pay for, Otterly and Scrunch sit between self-serve and enterprise, AthenaHQ has the widest model list and a free tier, and [Surfer](/tools/surfer) and [Clearscope](/tools/clearscope) add tracking to content suites. All nine run prompts through answer engines, record whether a brand appears, and report which sources the answers cite; the [AI visibility](/glossary/ai-visibility) entry defines the metric. Prices are left to the tool pages.
+The best AI visibility tool in 2026 depends on who is buying. [Profound](/tools/profound) is the enterprise pick: nine engines, server-log bot analytics, ChatGPT Shopping tracking, and a hosted MCP server, on custom contracts. [Peec AI](/tools/peec-ai) is the self-serve pick: daily tracking, unlimited users, and an MCP server on the product. Ahrefs Brand Radar has the most candid methodology page, Semrush folds AI visibility into the suite SEO teams already pay for, SE Visible by SE Ranking attaches SEO data to every cited source, Otterly and Scrunch sit between self-serve and enterprise, AthenaHQ has the widest model list and a free tier, and [Surfer](/tools/surfer) and [Clearscope](/tools/clearscope) add tracking to content suites. All ten run prompts through answer engines, record whether a brand appears, and report which sources the answers cite; the [AI visibility](/glossary/ai-visibility) entry defines the metric. Prices are left to the tool pages.
 
 *Last reviewed: October 2026.*
 
@@ -86,6 +95,7 @@ The best AI visibility tool in 2026 depends on who is buying. [Profound](/tools/
 | Otterly.ai | 4 standard; AI Mode, Gemini, Claude as add-ons | Estimated Intent Score; undisclosed | Yes | Yes, since August 2026 | REST API; MCP |
 | Semrush AI Visibility Toolkit | AI Overviews, AI Mode, ChatGPT, Gemini, Perplexity | Topic-level; published | Yes | Partial: blocked-crawler audit | MCP, read-only |
 | Ahrefs Brand Radar | 6 incl. Copilot; Claude on Custom Prompts | Search-volume-weighted impressions; published | Yes | Yes, Bot Analytics | API; remote MCP |
+| SE Visible by SE Ranking | 5 on all plans incl. AI Mode and Copilot; Claude on Agency and Enterprise | Topic volume in prompt research; method not documented | Yes, with SEO data per cited source | Not offered | API and MCP on all plans |
 | [Surfer](/tools/surfer) AI Tracker | ChatGPT, Perplexity, AI Mode, AI Overviews, Gemini | Not offered | Yes | Closed beta as of October 2026 | API on Enterprise; MCP |
 | [Clearscope](/tools/clearscope) Query Tracking | ChatGPT, Gemini, Claude | Not offered | Partial: mention rate only | Not offered | Not documented |
 | Scrunch | 4 on Core; 9 on Enterprise incl. Claude, Gemini, Meta AI, Grok | US panel scaled to population; in beta as of October 2026 | Yes | Yes | API on Enterprise; MCP |
@@ -121,6 +131,12 @@ Brand Radar has an AI Visibility Index ("any brand's AI visibility instantly acr
 
 **Verdict:** the pick for SEO-led teams that want an instant, explainable index and accept a monthly refresh instead of daily runs of their own prompts.
 
+## SE Visible by SE Ranking: search data on each citation
+
+[SE Visible](https://visible.seranking.com/) by SE Ranking is a separate AI visibility platform from the team behind the SE Ranking SEO suite. All plans track ChatGPT, Gemini, AI Mode, AI Overviews, and Copilot daily, collecting "real AI responses using a browser interface, not simulated answers or API-based results." Agency and Enterprise add Claude Haiku through the API without web search, "which shows what it already knows about your brand from its training." Reports cover a visibility score, average position, share of voice, and net sentiment, and any number opens "into the unedited AI answer behind it." The citation reports are where the search background shows: cited domains carry organic traffic, Domain Trust, and backlink counts from SE Ranking, and a "Has backlink?" column shows "whether the page already links to your website." Prompt research lists prompts you do not track yet where AI already mentions your brand, with competitor gaps and topic volume; how that volume is estimated is not documented. Tracking covers 45 countries, user seats are unlimited, and the API, MCP access, and a Data Studio connector come with every plan. There is no bot-traffic analytics.
+
+**Verdict:** the pick for agencies and in-house teams that want cited sources tied to SEO data, so a visibility gap can be routed to new content or a third-party mention.
+
 ## Surfer AI Tracker: tracking next to the editor
 
 Surfer's AI Tracker covers "ChatGPT, Perplexity, Google AI Mode, Google AI Overview, and Google Gemini," daily on Pro and above or 25 prompts on ChatGPT weekly on Standard. It "scrape[s] the real-world interfaces your customers actually see," repeats prompts and averages them, and reports visibility, mention rate, position, and sources. The MCP server left beta in October 2026 for Pro and above; the API is Enterprise-only; and Agent Analytics, which "reads your server logs," was in closed beta as of October 2026. Claude is not named, and there is no volume metric.
@@ -149,21 +165,21 @@ AthenaHQ, a Y Combinator Winter 2025 company, lists "visibility across 11 models
 
 Every number here comes from running a prompt and reading the reply, and replies move. Peec's docs say "AI responses naturally vary day to day," Clearscope smooths with a 21-response rolling average, Surfer repeats and averages, Scrunch drops to 72-hour refreshes after two weeks, and Ahrefs refreshes monthly. A one-day dip is noise; a four-week trend is signal.
 
-How the prompt is run matters as much as how often: Ahrefs and Surfer read public web interfaces, Semrush captures real requests, Otterly reaches Claude through the API, and an API answer and a consumer answer can cite different sources, so two tools will disagree and neither is wrong. Who writes the prompts matters too: most tools track prompts you choose, Ahrefs and Semrush start from search-derived questions, and Scrunch generates prompts per persona and geography.
+How the prompt is run matters as much as how often: Ahrefs and Surfer read public web interfaces, Semrush captures real requests, Otterly and SE Visible reach Claude through the API, and an API answer and a consumer answer can cite different sources, so two tools will disagree and neither is wrong. Who writes the prompts matters too: most tools track prompts you choose, Ahrefs and Semrush start from search-derived questions, and Scrunch generates prompts per persona and geography.
 
 Prompt volume is a proxy everywhere. No engine discloses it, and the candid vendors say so: Otterly's Estimated Intent Score, Ahrefs' "modeling choice," Semrush's topic volumes, Scrunch's scaled panel, Peec's one-to-five score. AthenaHQ's accuracy claim and Profound's "millions of conversations" are vendor statements without a public method. Use the scores to order your own prompts, not to size a market.
 
-Engine lists are plan-gated: Claude is an add-on at Otterly, Custom-Prompts-only at Ahrefs, Enterprise-only at Peec and Scrunch, and unnamed at Surfer and Semrush. Bot analytics and crawler checks differ: five tools read logs; Semrush and AthenaHQ only tell you whether robots.txt blocks crawlers. And hallucinated citations are real output: Ahrefs keeps malformed links because the model produced them.
+Engine lists are plan-gated: Claude is an add-on at Otterly, Custom-Prompts-only at Ahrefs, Agency-and-up at SE Visible, Enterprise-only at Peec and Scrunch, and unnamed at Surfer and Semrush. Bot analytics and crawler checks differ: five tools read logs; Semrush and AthenaHQ only tell you whether robots.txt blocks crawlers. And hallucinated citations are real output: Ahrefs keeps malformed links because the model produced them.
 
 ## How to choose
 
 An enterprise brand with a security questionnaire and a product catalog should shortlist Profound (nine engines, SOC 2 Type II, SCIM, shopping tracking, hosted MCP) and Scrunch (persona and geography segmentation). Both need a sales conversation.
 
-A marketing team of three to thirty, or an agency, should start with Peec AI or Otterly: self-serve, daily runs, server-log bot analytics, API plus MCP. Peec adds unlimited users and a German legal entity; Otterly adds stored answers and seven engines. [AI content and search in 2026](/guides/marketing/ai-content-and-search-2026) explains what to change once the reports show a gap.
+A marketing team of three to thirty, or an agency, should start with Peec AI or Otterly: self-serve, daily runs, server-log bot analytics, API plus MCP. Peec adds unlimited users and a German legal entity; Otterly adds stored answers and seven engines. SE Visible fits the same teams when the next step is outreach or new content, since each cited source comes with its SEO data. [AI content and search in 2026](/guides/marketing/ai-content-and-search-2026) explains what to change once the reports show a gap.
 
 An SEO team already paying for Semrush or Ahrefs should turn on the toolkit or Brand Radar first, and add a specialist only for daily runs of its own prompts on engines the suite does not name. A content team should let the editor decide between Surfer's AI Tracker and Clearscope's Query Tracking, both weighed in [Surfer vs Clearscope](/guides/comparisons/surfer-vs-clearscope). A small team should start free with AthenaHQ, Semrush's free plan, or the Ahrefs and Semrush checkers.
 
-Whatever you pick, wire it to an agent: eight of the nine ship MCP servers, so the weekly review can be a prompt rather than a dashboard session; the [SEO content workflow with Claude Code](/guides/marketing/seo-content-workflow-with-claude-code) guide shows the pattern.
+Whatever you pick, wire it to an agent: nine of the ten ship MCP servers, so the weekly review can be a prompt rather than a dashboard session; the [SEO content workflow with Claude Code](/guides/marketing/seo-content-workflow-with-claude-code) guide shows the pattern.
 
 ## Continue exploring
 
