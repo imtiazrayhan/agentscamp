@@ -5,8 +5,8 @@ seoTitle: "What Is Claude Cowork? The Non-Developer's Guide (2026)"
 seoDescription: "Claude Cowork explained for non-developers: what it does with your files and apps, how it differs from chat and Claude Code, plans, platforms, and safety."
 author: "Imtiaz Rayhan"
 date: 2026-09-10
-updated: 2026-11-27
-reviewed: 2026-11-27
+updated: 2026-12-01
+reviewed: 2026-12-01
 freshness: "tier1"
 color: "green"
 depth: standard
@@ -18,7 +18,7 @@ keywords: ["Claude Cowork", "Claude desktop agent", "Cowork vs Claude Code", "Co
 summary: "Claude Cowork is Claude as a desktop agent: you connect a folder or an app, describe the outcome, and it works through the steps itself, creating files, filling forms, and asking before anything risky. It is included on every paid Claude plan (not Free), runs in Claude Desktop on macOS and Windows plus web and mobile, and extends with plugins and connectors."
 keyTakeaways:
   - "Cowork is Claude Code's agent loop pointed at knowledge work: folders, documents, spreadsheets, the browser, and connected apps, with no terminal."
-  - "Research preview on macOS for Max on January 12, 2026; generally available on macOS and Windows April 9, 2026; web and mobile cloud sessions July 7, 2026; merged directly into unified Claude chat on September 16, 2026."
+  - "Research preview on macOS for Max on January 12, 2026; generally available on macOS and Windows April 9, 2026; web and mobile cloud sessions July 7, 2026; the merge into unified Claude chat began rolling out September 16, 2026; new tasks on Pro, Max, and Ultra have run in the cloud since October 6, 2026."
   - "Plans: Pro, Max, Ultra, Team, and Enterprise include it; Free does not. Cowork tasks draw from the same usage pool as chat and Claude Code, and use more of it."
   - "Connectors reach apps over MCP with three approval modes (Manual, Auto, Skip); plugins bundle skills and connectors per role, installed via Customize > Plugins."
   - "Safety is structural: work runs in an isolated VM or cloud sandbox, Claude only sees folders you connect, and permanent deletion always needs an explicit Allow."
@@ -31,7 +31,7 @@ faq:
   - q: "How is Cowork different from Claude Code?"
     a: "Same agentic architecture, different workspace. Claude Code runs in a terminal or IDE against a code repository and is built for developers. Cowork runs in the Claude Desktop app, on the web, and on mobile against your folders, documents, browser, and connected business apps, and is built for people who do not write code."
   - q: "What platforms does Cowork run on?"
-    a: "Claude Desktop for macOS and Windows gives the full experience, including local folder access, the built-in browser, and computer use. Following Anthropic's September 16, 2026 merge of Cowork into unified Claude chat, web at claude.ai and the iOS/Android apps automatically spin up cloud sandbox sessions when a task needs background execution (as of November 2026), reaching local files and the browser through an open desktop app."
+    a: "Claude Desktop for macOS and Windows gives the full experience, including local folder access, the built-in browser, and computer use. As of December 2026, Cowork tasks run in the cloud on Anthropic's servers (every new task on Pro, Max, and Ultra since October 6, 2026), so you can start or resume one on the web at claude.ai, in the iOS/Android apps, or in the Chrome side panel; local files and the browser are reached through an open desktop app."
   - q: "Is Cowork safe to give access to my files?"
     a: "It sees only the folders you connect, runs its work in an isolated VM on desktop or a temporary cloud sandbox, requires explicit permission before permanently deleting any file, and asks before accessing each application when computer use is on. Anthropic recommends manual approval for tasks that touch sensitive files or accounts and giving Claude access only to sites you trust."
 related: ["guide:claude-knowledge-work-plugins", "guide:claude-plans-compared-2026", "guide:what-is-claude-code", "tool:claude-cowork", "tool:claude", "glossary:claude-cowork", "glossary:claude-plugins", "glossary:ai-connectors"]
@@ -63,7 +63,7 @@ howtoSteps:
   - name: "Sign in with a paid plan"
     text: "Sign in with a Pro, Max, Ultra, Team, or Enterprise account. Cowork is not on the Free plan. On Team and Enterprise, an organization owner may need to enable it under Organization settings."
   - name: "Connect a folder in a Claude thread"
-    text: "Since September 16, 2026, Cowork is merged directly into regular Claude chat (no separate mode switcher). Create a project or thread with Use an existing folder and pick the folder Claude should work in; Claude reads and writes only inside folders you connect."
+    text: "Find the message box and select Cowork. If your account already has the new Claude experience, which has been rolling out since September 16, 2026, there is no Cowork option: describe the task in any conversation. Create a project or thread with Use an existing folder and pick the folder Claude should work in; Claude reads and writes only inside folders you connect."
   - name: "Add a connector or a plugin"
     text: "Open the Customize menu in the left sidebar. Under Connectors, authorize the apps the task needs (Gmail, Google Drive, Slack, Notion, and others) and set each one's approval mode. Under Plugins, browse the Knowledge Work marketplace and install a role plugin if one fits."
   - name: "Run a task with a clear brief"
@@ -76,11 +76,11 @@ Claude Cowork is the version of Claude that does the work instead of describing 
 
 This guide is for people who do not write code: what Cowork is, how it differs from Claude chat and Claude Code, which plans and platforms include it, how plugins and connectors extend it, how its permission model works, and a worked example you can copy.
 
-**Last verified: November 2026**, against Anthropic's support articles, release notes, and product page.
+**Last verified: December 2026**, against Anthropic's support articles, release notes, and product page.
 
 ## What Cowork is
 
-Anthropic's own description is the cleanest: Cowork "brings Claude Code's agentic capabilities to knowledge work beyond coding." You "describe an outcome, step away, and come back to finished work." Under the hood it uses the same agentic architecture as Claude Code, the developer tool, with no terminal. On **September 16, 2026**, Anthropic merged Cowork and standard Claude chat into a single unified experience — there is no longer a separate Cowork mode switcher in the message box; Claude dynamically decides whether to answer in chat or spin up an agentic background task in a local VM or cloud sandbox (rolling out across Pro, Max, Ultra, Team, and Enterprise, with existing tasks, projects, connectors, and skills carried over).
+Anthropic's own description is the cleanest: Cowork "brings Claude Code's agentic capabilities to knowledge work beyond coding." You "describe an outcome, step away, and come back to finished work." Under the hood it uses the same agentic architecture as Claude Code, the developer tool, with no terminal. On **September 16, 2026**, Anthropic began rolling out a new Claude experience that combines Cowork and standard chat: once you have it, the message box no longer shows "Chat" and "Cowork" options, and you describe a task in any conversation. As of December 2026 it is still rolling out to Pro, Max, and Ultra, and on Team (in beta) and Enterprise it appears only where **Chat and Cowork unified** is turned on; everyone else still selects "Cowork" in the message box. Existing tasks, projects, connectors, and skills carry over.
 
 [Claude Cowork](/tools/claude-cowork) moved from experiment to unified product quickly:
 
@@ -90,7 +90,8 @@ Anthropic's own description is the cleanest: Cowork "brings Claude Code's agenti
 - **April 9, 2026**: generally available on macOS and Windows through Claude Desktop.
 - **July 7, 2026**: web and mobile, with sessions running in the cloud (beta).
 - **August 25, 2026**: memory works across chat and Cowork in the cloud.
-- **September 16, 2026**: Cowork merged directly into Claude chat ("one Claude"), eliminating the separate mode toggle and letting any paid conversation run agentic cloud or local tasks.
+- **September 16, 2026**: the unified experience ("one Claude") starts rolling out, making everything Cowork does available from any conversation without choosing a mode first.
+- **October 6, 2026**: new Cowork tasks on Pro, Max, and Ultra run in the cloud, and the "Only on your computer" setting is removed.
 
 The glossary entry for [Claude Cowork](/glossary/claude-cowork) has the one-paragraph version.
 
@@ -103,7 +104,7 @@ Three products, one model family. The difference is who performs the steps.
 | Unit of work | One reply per prompt | A multi-step task | A multi-step coding task |
 | Works on | Text and files you upload | Your folders, connected apps, the browser | A code repository |
 | Runs where | Web, desktop, mobile | Desktop, web, mobile, Chrome side panel | Terminal, IDE, web |
-| Keeps going after you leave | No | Yes, in cloud sessions (beta) | Yes, on Claude Code on the web |
+| Keeps going after you leave | No | Yes, in cloud sessions | Yes, on Claude Code on the web |
 | Built for | Everyone | Knowledge workers | Developers |
 | Plan | Free and up | Pro and up | Pro and up |
 
@@ -113,11 +114,11 @@ In [regular Claude](/tools/claude) you are the runtime: you ask, read the answer
 
 **Plans.** Cowork is included on Pro, Max, Ultra, Team, and Enterprise. It is not on the Free plan. On Team and Enterprise it is on by default, but organization owners can turn it off, and Enterprise defaults to *off* for cloud sessions until an admin enables them. Prices and everything else each plan unlocks live on [Claude plans compared](/guides/getting-started/claude-plans-compared-2026).
 
-**Platforms**, as of November 2026:
+**Platforms**, as of December 2026:
 
 - **Claude Desktop for macOS and Windows**: the full experience, including local folder access, the built-in browser, and computer use.
-- **Web (claude.ai) and iOS/Android**: cloud sessions, in beta for Pro, Max, and Team, and on Enterprise where the admin enables them. Local files, local connectors, the browser, and computer use still route through the desktop app, which has to be open and online.
-- **Chrome side panel**: opens a Cowork session directly on Max and Team, rolling out to Pro; see [Claude in Chrome](/tools/claude-for-chrome).
+- **Web (claude.ai) and iOS/Android**: start, steer, and resume the same cloud sessions. Since October 6, 2026, every new task on Pro, Max, and Ultra runs in the cloud with no setting to change that; Enterprise gets cloud sessions where the admin enables them. Local files, local connectors, the browser, and computer use still route through the desktop app, which has to be open and online.
+- **Chrome side panel**: opening the panel starts a Cowork session directly, with no selector to switch between chat and Cowork; see [Claude in Chrome](/tools/claude-for-chrome).
 
 Cloud sessions are what let you close your laptop while Claude keeps going, and scheduled tasks run with no device online.
 
@@ -126,8 +127,8 @@ Cloud sessions are what let you close your laptop while Claude keeps going, and 
 - **Files.** Read, organize, rename, create, and edit files in folders you connect. On desktop there are no uploads or downloads; Claude reads and writes the folder directly.
 - **Documents and spreadsheets.** Produce Excel files with formulas, PowerPoint decks, Word documents, and reports. Since February 24, 2026, Cowork can run multi-step tasks across Excel and PowerPoint on all paid plans on Mac and Windows (a research preview at launch); [Claude for Excel](/tools/claude-for-excel) is the in-app counterpart.
 - **Browser.** A built-in browser on desktop opens sites, reads pages, clicks, types, and fills forms while you watch, and can import your existing logins.
-- **Computer use.** In beta for Pro and Max only (not Team or Enterprise), Claude can operate other applications, asking permission before it touches each app.
-- **Scheduled tasks and Dispatch.** Save a task to run on a cadence or on demand, or assign work from your phone through a persistent thread (research preview for Pro and Max since March 2026).
+- **Computer use.** On Pro, Max, and Ultra in the desktop app for macOS and Windows, and in beta on Team and Enterprise once an owner turns it on (new Claude experience only), Claude can operate other applications, asking permission before it touches each app.
+- **Scheduled tasks.** Save a task to run on a cadence or on demand; scheduled tasks run in the cloud, so no device has to be awake. Dispatch, the older way to assign work from your phone, is closed to new users and is being turned off in stages.
 - **Projects.** Group tasks in a workspace with its own files, instructions, and memory. A project created from a local folder stays on that computer.
 
 ## Plugins and connectors
@@ -136,7 +137,7 @@ Two things extend Cowork, and it helps to keep them straight.
 
 **[Connectors](/glossary/ai-connectors)** wire Claude to a service (Slack, Gmail, Google Drive, Notion, HubSpot, Snowflake, and many more) over the [Model Context Protocol](/glossary/model-context-protocol). You manage them from the **Customize** menu, and each connector's tools run in one of three approval modes: *Manual* (Claude asks each time), *Auto* (Claude decides, with safety checks), or *Skip* (no approval, nothing checks the action). Connector tokens never enter the sandbox where Claude's work runs; calls are made server-side.
 
-**[Plugins](/glossary/claude-plugins)** bundle [skills](/glossary/agent-skills), connectors, slash commands, and sub-agents for a role. Install one from **Customize > Plugins > Browse plugins**. The Knowledge Work marketplace is registered by default, and Anthropic's role plugins (sales, finance, legal, marketing, HR, and more) are open source; every one of them is cataloged in [Anthropic's knowledge-work plugins, explained](/guides/getting-started/claude-knowledge-work-plugins). Hooks and sub-agents inside a plugin run only in Cowork; in plain chat they appear grayed out.
+**[Plugins](/glossary/claude-plugins)** bundle [skills](/glossary/agent-skills), connectors, slash commands, and sub-agents for a role. Install one from **Customize > Plugins > Browse plugins**. The Knowledge Work marketplace is registered by default, and Anthropic's role plugins (sales, finance, legal, marketing, HR, and more) are open source; every one of them is cataloged in [Anthropic's knowledge-work plugins, explained](/guides/getting-started/claude-knowledge-work-plugins). Hooks and sub-agents inside a plugin run in Cowork and Claude Code, not in chat, where they appear grayed out.
 
 ## The permission and safety model
 
@@ -175,9 +176,9 @@ The brief is the whole trick: name the output file, the columns, the formula beh
 
 ## Limits to know
 
-- Cowork "consumes more of your usage allocation than chatting with Claude." It draws from the same pool as chat and Claude Code; check Settings > Usage.
+- "Multi-step tasks, like ones that run code, create files, or use your connected apps and browser, use more of your usage than a quick question." Cowork draws from the same pool as chat and Claude Code; check Settings > Usage.
 - Sessions cannot be shared with other people.
-- Computer use is Pro and Max only, and in beta.
+- Computer use is on Pro, Max, and Ultra, and in beta on Team and Enterprise where an owner enables it.
 - Web and mobile cannot touch local files or the browser unless the desktop app is online.
 - It is not a substitute for review. Anthropic advises against using the built-in browser for sensitive financial, medical, or personal data.
 

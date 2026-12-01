@@ -5,8 +5,8 @@ seoTitle: "Best AI Tools for Data Analysts in 2026 (15 Picks)"
 seoDescription: "15 AI tools for data analysts in 2026: assistants with code execution, spreadsheet add-ins, notebooks, text-to-SQL, and terminal agents, with a verdict each."
 author: "Imtiaz Rayhan"
 date: 2026-09-10
-updated: 2026-11-25
-reviewed: 2026-11-25
+updated: 2026-12-01
+reviewed: 2026-12-01
 freshness: "tier1"
 color: "green"
 depth: standard
@@ -83,7 +83,7 @@ related: ["guide:claude-for-data-analysis", "guide:best-text-to-sql-tools-2026",
 
 The best AI tools for data analysts in 2026 are the ones that either run code you can read or emit SQL you can check. Everything else hands you a chart and asks for trust. This page sorts 15 tools into six jobs, ends every section with a verdict, and closes with the short list worth paying for. Prices live on the tool pages so this list stays honest between reviews. If you are deciding whether your stack should center on Claude, start with [Claude for data analysis](/guides/analytics/claude-for-data-analysis), the pillar this list hangs off.
 
-*Last reviewed: November 2026.*
+*Last reviewed: December 2026.*
 
 ## The summary table
 
@@ -98,7 +98,7 @@ The best AI tools for data analysts in 2026 are the ones that either run code yo
 | [Hex](/tools/hex) | Notebook | Freemium (per-Editor plans, credits) | Warehouse-backed analysis a team will reuse |
 | [Deepnote](/tools/deepnote) | Notebook | Freemium (per-editor Team plan) | Python-first work with an agent in the loop |
 | [Julius](/tools/julius) | Chat-first analysis | Freemium (Free through Enterprise) | Uploading a file and getting to a chart fast |
-| [Vanna](/tools/vanna) | Text-to-SQL | Open source (MIT) plus managed cloud | Building your own text-to-SQL on your schema |
+| [Vanna](/tools/vanna) | Text-to-SQL | Open source (MIT); hosted services shut down | Building your own text-to-SQL on your schema |
 | [PandasAI](/tools/pandasai) | Text-to-SQL and dataframes | Open source (MIT Expat, separate EE terms) | Natural language over dataframes in Python |
 | [Databricks Genie](/tools/databricks-genie) | Conversational analytics | Consumption, free for users into 2027 | Question answering inside a governed lakehouse |
 | [ThoughtSpot Spotter](/tools/thoughtspot-spotter) | Conversational analytics | Per-user, credits, or custom | Business users asking questions without you |
@@ -141,7 +141,7 @@ The best AI tools for data analysts in 2026 are the ones that either run code yo
 
 ## Text-to-SQL and semantic layers
 
-**[Vanna](/tools/vanna).** The open-source route, MIT licensed, offered as a self-hosted framework, a managed Vanna Cloud, and Enterprise. Version 2.0 grounds the model through agent memory rather than a `train()` call: known-correct question-and-SQL pairs and written documentation are saved to a vector store, and similar past examples are retrieved into the prompt at query time. Note before you commit: the `vanna-ai/vanna` GitHub repository was archived by its owner on March 29, 2026 and is read-only, with the last release, 2.0.2, dated February 2, 2026. The docs and Vanna Cloud are still live, but the open-source code is frozen.
+**[Vanna](/tools/vanna).** The open-source route, MIT licensed, and as of December 2026 self-hosted only: vanna.ai says "Vanna's hosted services have shut down. The open-source library and documentation remain available." Version 2.0 grounds the model through agent memory rather than a `train()` call: known-correct question-and-SQL pairs and written documentation are saved to a vector store, and similar past examples are retrieved into the prompt at query time. Note before you commit: the `vanna-ai/vanna` GitHub repository was archived by its owner on March 29, 2026 and is read-only, with the last release, 2.0.2, dated February 2, 2026. The docs are still live, but the open-source code is frozen and the hosted Vanna Cloud is gone.
 
 **[PandasAI](/tools/pandasai).** Natural language over dataframes and databases, translating questions into Python and SQL and executing them. Licensing is MIT Expat for the main codebase with separate terms for its enterprise-edition directory, so read the LICENSE before shipping it inside a product.
 

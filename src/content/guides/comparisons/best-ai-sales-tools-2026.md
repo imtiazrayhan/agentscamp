@@ -5,8 +5,8 @@ seoTitle: "Best AI Sales Tools in 2026 (Verified, With MCP Notes)"
 seoDescription: "Ten AI sales tools verified through November 2026: data, CRM, execution, and conversation intelligence, with Claude MCP connectors and AI metering."
 author: "Imtiaz Rayhan"
 date: 2026-09-10
-updated: 2026-11-25
-reviewed: 2026-11-25
+updated: 2026-12-01
+reviewed: 2026-12-01
 freshness: "tier1"
 color: "green"
 depth: standard
@@ -18,14 +18,14 @@ keywords: ["best ai sales tools", "ai sales tools 2026", "ai sdr tools", "sales 
 summary: "Ten AI sales tools reviewed through November 2026, sorted into data and enrichment, CRM, execution, and conversation intelligence. All ten ship a first-party MCP server, so a Claude user can drive the stack directly. Six meter AI separately from seats, which means the seat price is never the bill."
 keyTakeaways:
   - "Three products still on most 2026 lists are no longer independent: Qualified went to Salesforce, Common Room to Zoom, and Clari merged into Salesloft."
-  - "All ten ship a first-party MCP server and nine are listed in Anthropic's Connectors Directory. Gong is the exception and is added as a custom connector."
+  - "All ten ship a first-party MCP server and, as of December 2026, all ten are listed in Anthropic's Connectors Directory, including Gong (listing added August 2026)."
   - "Six of ten sell AI on a meter wholly separate from seats: Clay, Attio, Apollo, Outreach, Fireflies, and ZoomInfo. Close meters telephony and AI credits on top of a seat price too. Budget the meter, not the sticker."
   - "The connector gotchas matter: Outreach needs a licensed seat plus the Amplify add-on, ZoomInfo forbids training on MCP-accessed data, and Gong exposes three read-only tools."
   - "Directory tool counts and vendor doc tool counts disagree for Close, Attio, Apollo, Outreach, and Fireflies — Close most widely, at 55 against a 117-tool catalogue. Always check which number you are being quoted."
   - "We left out 11x and Regie.ai on verification grounds, not opinion: one contradicts its own pricing page, the other ships no MCP server or developer docs."
 faq:
   - q: "Which AI sales tools work with Claude?"
-    a: "All ten of them, as of September 2026. Nine are listed in Anthropic's Connectors Directory: Close, Unify, ZoomInfo, Attio, Outreach, Apollo, Clay, Fireflies, and Nooks. Gong is the single exception. It publishes its own MCP endpoint and its own Claude MCP Client page, but you add it as a custom connector rather than from the directory, and it exposes only three read-only tools. ZoomInfo goes furthest and ships an official Claude Code plugin alongside its connector."
+    a: "All ten of them, as of December 2026, and all ten are listed in Anthropic's Connectors Directory: Close, Unify, ZoomInfo, Attio, Outreach, Apollo, Clay, Fireflies, Nooks, and Gong. Gong's listing, added in August 2026, points at its own MCP endpoint and exposes only three read-only tools. ZoomInfo goes furthest and ships an official Claude Code plugin alongside its connector."
   - q: "Why is Qualified, Common Room, or Clari not on this list?"
     a: "All three changed ownership. Salesforce completed its acquisition of Qualified on 1 April 2026 and is folding it into Agentforce. Zoom announced its acquisition of Common Room on 2 July 2026, folding it into Zoom Revenue Accelerator. Clari merged into Salesloft (completed 3 December 2025) and consolidated its web presence and branding under Salesloft in late 2026 (with clari.com set to redirect in September 2026). Recommending any of the three as an independent purchase in late 2026 is out of date."
   - q: "What does 'AI is metered separately' actually cost me?"
@@ -77,7 +77,7 @@ related: ["guide:clay-vs-apollo", "guide:claude-for-sales-teams", "guide:claude-
 
 The ten AI sales tools worth buying in 2026 sort into four jobs: data and enrichment, CRM, execution, and conversation intelligence. The useful question for each is not whether it has AI, because they all do. It is whether your assistant can connect to it, and how the AI is billed next to the seat. Every fact below was checked against vendor pages (baseline audit September 2026, status reviewed November 2026), which is why three products on every competing list are missing here.
 
-*Last reviewed: November 2026.*
+*Last reviewed: December 2026.*
 
 ## The ten at a glance
 
@@ -91,7 +91,7 @@ The ten AI sales tools worth buying in 2026 sort into four jobs: data and enrich
 | [Unify](/tools/unify) | Signal-driven outbound | Freemium, flat per seat with bundled credits | Connector, 50 tools |
 | [Outreach](/tools/outreach) | Sales execution | Enterprise, seats plus AI credits | Connector, 15 tools listed, licence-gated |
 | [Nooks](/tools/nooks) | Parallel dialer and coaching | Enterprise, contact sales only | Connector, June 2026 |
-| [Gong](/tools/gong) | Revenue intelligence | Enterprise, per user plus a platform fee | Own MCP server, 3 read-only tools |
+| [Gong](/tools/gong) | Revenue intelligence | Enterprise, per user plus a platform fee | Connector, 3 read-only tools |
 | [Fireflies](/tools/fireflies) | Meeting capture and notes | Freemium, per seat, AI credits on top | Connector, 3 tools listed |
 
 ## What changed in 2026
@@ -108,20 +108,20 @@ Three smaller corrections belong here too. Outreach's old domain, outreach.io, n
 
 ## What a Claude user can actually connect
 
-This is the axis nobody else organises around. All ten of these ship a first-party [MCP](/glossary/model-context-protocol) server, and nine of them are listed in Anthropic's Connectors Directory. Gong is the single exception, and it is a difference in distribution rather than capability. That turns a stack of dashboards into something an assistant can query and act on.
+This is the axis nobody else organises around. All ten of these ship a first-party [MCP](/glossary/model-context-protocol) server, and as of December 2026 all ten are listed in Anthropic's Connectors Directory; Gong, long the single exception, now has a listing dated August 2026. That turns a stack of dashboards into something an assistant can query and act on.
 
 Read the tool counts carefully. For Close, Attio, Apollo, Outreach, and Fireflies the directory listing and the vendor's own documentation disagree — Close most widely of all — so we name the source of each figure.
 
 - **[Close](/tools/close)** is the best-documented MCP server in the set. Its catalogue lists 117 tools split into three scopes, 67 read, 16 safe-write, and 34 destructive — our count of Close's list, since Close publishes no total and Anthropic's directory lists 55 — and Close publishes the literal add command in its own docs. Directory listing since November 2025.
 - **[ZoomInfo](/tools/zoominfo)** has the strongest overall Claude story: a directory listing from November 2025 with 21 tools attributed to ZoomInfo Technologies Inc., an official Claude Code plugin installed with `claude plugin install zoominfo@claude-plugins-official`, and client guides for Claude Code, claude.ai, Claude Desktop, and Claude Cowork. The gotcha is contractual: ZoomInfo prohibits using MCP-accessed data for AI model training and requires you to disable training in your client first.
 - **[Unify](/tools/unify)** shipped a connector in August 2026 with 50 tools, the largest surface of the signal-driven group, and barely mentions it in its own marketing.
-- **[Attio](/tools/attio)** has a connector from February 2026; the directory lists 21 tools while Attio's docs describe more than 50. It uses OAuth rather than API keys, auto-approves reads, and asks for confirmation on writes. Separately, Attio's changelog of 16 April 2026 lets you set Claude Opus 4.7 as the default model inside Ask Attio, which is the tightest Claude integration on this list.
+- **[Attio](/tools/attio)** has a connector from February 2026; the directory lists 23 tools while Attio's docs describe more than 50. It uses OAuth rather than API keys, auto-approves reads, and asks for confirmation on writes. Separately, Attio's changelog of 16 April 2026 lets you set Claude Opus 4.7 as the default model inside Ask Attio, which is the tightest Claude integration on this list.
 - **[Apollo](/tools/apollo)** has a connector from February 2026; the directory lists 13 tools while the docs describe more than 50. Free accounts registered with a personal email address cannot use the search and enrichment actions. Anthropic also ships a partner-built Apollo plugin in its knowledge-work-plugins marketplace.
 - **[Outreach](/tools/outreach)** has a connector from February 2026, 15 tools in the directory against 32 in the docs, over Streamable HTTP with OAuth 2.1, PKCE, and dynamic client registration. Read the licensing gate before you plan around it: Outreach states you "must be an active, licensed seat... and have the Amplify add-on package enabled."
 - **[Fireflies](/tools/fireflies)** is listed in the directory with just 3 tools, `get_user`, `get_transcript`, and `get_transcripts`, while its documentation describes a broader surface. Its 31 August 2026 blog post is titled, in as many words, "Fireflies MCP Server: How to Connect Your Meeting Data to Claude, ChatGPT, and More."
 - **[Nooks](/tools/nooks)** has a connector from June 2026.
 - **[Clay](/tools/clay)** has a connector page dated January 2026 with 7 tools and 500 free credits on connect, but does not publish its endpoint URL, so you connect through the directory rather than by pasting an address. Ignore the "Official Clay MCP Server" on third-party MCP indexes: that is clay.earth, a different company.
-- **[Gong](/tools/gong)** runs its own MCP server, documented from 27 August 2026, and publishes its own "Claude MCP Client" page. Because it is not in the directory you add it as a custom connector, and it exposes only three read-only tools: `ask_account`, `ask_deal`, and `generate_brief`. Those work on any Gong plan, though Gong notes you also need a Claude plan that supports custom remote MCP connectors.
+- **[Gong](/tools/gong)** runs its own MCP server, documented from 27 August 2026, and publishes its own "Claude MCP Client" page. It is also listed in Anthropic's directory (added August 2026, connector URL `https://mcp.gong.io/mcp`), and it exposes only three read-only tools: `ask_account`, `ask_deal`, and `generate_brief`. Those work on any Gong plan, though Gong notes you also need a Claude plan that supports custom remote MCP connectors.
 
 Two cautions. We call none of these verified by Anthropic: the directory does mark some connectors verified, but the same page says Anthropic "does not control which tools developers make available and cannot verify that they will work as intended or that they won't change". And Salesforce's **Claudeforce** partnership (announced 26 August 2026) entered customer beta in mid-September 2026 with a Salesforce-in-Claude plugin shipping 37 prebuilt sales skills alongside Claude inside Agentforce and Slack — worth evaluating if Salesforce is your CRM of record, while keeping beta terms in mind as of November 2026.
 

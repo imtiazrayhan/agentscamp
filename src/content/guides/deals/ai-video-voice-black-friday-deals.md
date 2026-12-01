@@ -4,8 +4,8 @@ description: "Black Friday 2026 deals on AI video and voice tools, checked on ve
 seoTitle: "AI Video and Voice Black Friday Deals 2026: ElevenLabs, Synthesia"
 author: "Imtiaz Rayhan"
 date: 2026-11-23
-updated: 2026-11-30
-reviewed: 2026-11-30
+updated: 2026-12-01
+reviewed: 2026-12-01
 freshness: "tier1"
 color: "pink"
 depth: standard
@@ -28,7 +28,7 @@ faq:
   - q: "What is Synthesia's Black Friday 2026 offer?"
     a: "Synthesia's pricing page (now badged Black Friday / Cyber Week) says: 'Get Pro for $19 with our biggest offer of the year. Save up to 50% on yearly plans.' Rechecked November 30, 2026, Pro is $19 for the first month and then $89 a month, or $44 a month billed yearly instead of the regular $59. Team is $29 for the first month, or $59 a month billed yearly instead of $79. It runs to 07:59 GMT on December 7, 2026, for new customers and free-plan users only."
   - q: "Is there a Descript or HeyGen Black Friday or Cyber Monday deal?"
-    a: "Neither cut subscription prices, rechecked November 30, 2026. Descript is running a today-only Cyber Monday (November 30, 12:00 a.m.–11:59 p.m. PT) credit bonus adding +1,000 AI credits on annual Creator and +1,500 on annual Business (excluding current annual subscribers, Enterprise, and Edu). HeyGen shows no sale beyond its standing annual billing ($24/mo Creator instead of $29)."
+    a: "Neither cut subscription prices, rechecked November 30, 2026. Descript's one-day Cyber Monday (November 30, 12:00 a.m.–11:59 p.m. PT) credit bonus adds +1,000 AI credits on annual Creator and +1,500 on annual Business (excluding current annual subscribers, Enterprise, and Edu). HeyGen shows no sale beyond its standing annual billing ($24/mo Creator instead of $29)."
   - q: "Do these discounts renew at the same price?"
     a: "Usually not. ElevenLabs, Runway, Suno, VEED, and Adobe discount the first term only and then charge the regular price, so budget for the renewal before committing to an annual plan."
 related: ["guide:ai-black-friday-deals", "tool:elevenlabs", "tool:synthesia", "tool:veed", "tool:adobe-podcast", "tool:heygen", "tool:descript", "tool:runway", "guide:best-ai-video-generators-2026", "guide:best-ai-avatar-video-generators-2026", "guide:best-tts-apis-2026"]
@@ -84,10 +84,10 @@ These are the Black Friday and Cyber Monday 2026 discounts on AI video, avatar, 
 | [InVideo](https://invideo.io/pricing) | Up to 60% off (+ 30 days unlimited image models) | Basic, Pro and Ultra | Not stated | Timer blank / not stated |
 | [VEED](/tools/veed) | 30% off with code BLACKFRIDAY30 | Annual or first month on monthly (all paid ex-Enterprise) | All countries, ex-Enterprise | December 2 |
 | [Fliki](https://fliki.ai/pricing) | 50% off with code FLIKIBFCM50 | Standard and Premium, annual | Not stated | Not stated |
-| [Suno](https://suno.com/pricing) | Extra 30% off | Annual plans | Not stated | December 1, 02:00 UTC |
+| [Suno](https://suno.com/pricing) | Extra 30% off | Annual plans | Not stated | Countdown to about December 2, 02:00 UTC (extended) |
 | [Adobe Firefly](https://www.adobe.com/products/firefly/plans.html) | 50% off Firefly Pro for six months, with Adobe Podcast Premium | Firefly Pro; up to 60% off select Firefly plans | First-time Firefly Pro subscribers buying directly from Adobe | December 6 |
 
-Prices and terms rechecked November 30, 2026. Suno (02:00 UTC Dec 1), ElevenLabs (Dec 1 11:59 p.m. ET), OpenArt, Runway's Kling 4.0 promo, and Descript's Cyber Monday credit bonus all close tonight or December 1; VEED, Pika, Adobe Firefly, and Synthesia stay open into early December.
+Prices and terms rechecked November 30, 2026. ElevenLabs (Dec 1 11:59 p.m. ET), OpenArt, Runway's Kling 4.0 promo, and Descript's Cyber Monday credit bonus all close November 30 or December 1; Suno's countdown was extended to about 02:00 UTC on December 2 (rechecked December 1), and VEED, Pika, Adobe Firefly, and Synthesia stay open into early December.
 
 ## ElevenLabs
 
@@ -114,7 +114,7 @@ After its November 26 countdown elapsed, InVideo's pricing page shifted from the
 
 ## Runway and Pika (added since November 23)
 
-- **[Runway](/tools/runway):** Now discounts all individual annual plans with **"Extra 30% off first year"** (verified November 30, 2026): Standard is **$8.40/mo** (vs $12 regular annual), Pro is **$19.60/mo** (vs $28), and Max is **$53.20/mo** (vs $76), alongside "Enterprises get up to 2 months of usage free. Sign by 12/31." Runway's separate **"25% off Kling 4.0 generations until November 30"** model promo closes today.
+- **[Runway](/tools/runway):** Now discounts all individual annual plans with **"Extra 30% off first year"** (verified November 30, 2026): Standard is **$8.40/mo** (vs $12 regular annual), Pro is **$19.60/mo** (vs $28), and Max is **$53.20/mo** (vs $76), alongside "Enterprises get up to 2 months of usage free. Sign by 12/31." Runway's separate **"25% off Kling 4.0 generations until November 30"** model promo closes November 30.
 - **Pika:** Now displays a live **"Black Friday 60% off!"** banner on `pika.art/pricing` with a countdown pointing to ~December 3 (verified November 30, 2026; regular plans list Starter $10/mo, Creator $35/mo, Fancy $95/mo, with discounted checkout behind sign-up).
 
 ## Fliki
@@ -123,7 +123,7 @@ Fliki's pricing page says: "Black Friday Sale! 50% off annual Standard & Premium
 
 ## Suno
 
-Suno, the AI music generator, is running "Extra 30% off annual plans" under a "Black Friday Sale" banner with a countdown. As verified November 23, 2026, Pro is $67.20 for the first year ($5.60 a month) and then $96 a year; Premier is $201.60 and then $288; Platinum is $840 and then $1,200. Billed monthly, the same plans are $10, $30 and $120. That is 30% off the regular annual price, or about 44% off a year of monthly billing on Pro and Premier and 42% on Platinum (our arithmetic). The sale prices show on Suno's pricing page and in the pricing section of its homepage; check the total at checkout.
+Suno, the AI music generator, is running "Extra 30% off annual plans" under a "Black Friday Sale" banner with a countdown that, rechecked December 1, 2026, runs to about 02:00 UTC on December 2. As verified November 23, 2026, Pro is $67.20 for the first year ($5.60 a month) and then $96 a year; Premier is $201.60 and then $288; Platinum is $840 and then $1,200. Billed monthly, the same plans are $10, $30 and $120. That is 30% off the regular annual price, or about 44% off a year of monthly billing on Pro and Premier and 42% on Platinum (our arithmetic). The sale prices show on Suno's pricing page and in the pricing section of its homepage; check the total at checkout.
 
 ## Adobe Firefly and Adobe Podcast
 
@@ -131,8 +131,8 @@ Suno, the AI music generator, is running "Extra 30% off annual plans" under a "B
 
 ## Model and credit promos
 
-- **OpenArt:** upgrading to Pro or Wonder, monthly or annual, unlocks 50% off Seedance 2.0 Fast, Seedance 2.0 Mini, Wan 3.0 and Wan 3.0 Prime, 40% off Grok Imagine 1.5 and 1.5 Lite, and 20% off Seedance 2.0 on openart.ai, ending tonight (**11:59 p.m. PT on November 30**, rechecked November 30, 2026). Existing Pro and Wonder subscribers who keep their plan are excluded, and the discounts don't apply to generations made through OpenArt's MCP server. Its annual plans are also discounted; see the [image and design section](/guides/deals/ai-black-friday-deals#image-and-design) of the main deals page.
-- **[Descript](/tools/descript):** No subscription price cut, but a today-only **Cyber Monday (November 30, 12:00 a.m.–11:59 p.m. PT)** credit bonus adds **+1,000 bonus AI credits** on annual Creator and **+1,500** on annual Business (valid 12 months; excludes current annual subscribers, Enterprise, Edu, and stacking codes; verified November 30, 2026).
+- **OpenArt:** upgrading to Pro or Wonder, monthly or annual, unlocks 50% off Seedance 2.0 Fast, Seedance 2.0 Mini, Wan 3.0 and Wan 3.0 Prime, 40% off Grok Imagine 1.5 and 1.5 Lite, and 20% off Seedance 2.0 on openart.ai, ending at **11:59 p.m. PT on November 30** (rechecked November 30, 2026). Existing Pro and Wonder subscribers who keep their plan are excluded, and the discounts don't apply to generations made through OpenArt's MCP server. Its annual plans are also discounted; see the [image and design section](/guides/deals/ai-black-friday-deals#image-and-design) of the main deals page.
+- **[Descript](/tools/descript):** No subscription price cut, but a one-day **Cyber Monday (November 30, 12:00 a.m.–11:59 p.m. PT)** credit bonus adds **+1,000 bonus AI credits** on annual Creator and **+1,500** on annual Business (valid 12 months; excludes current annual subscribers, Enterprise, Edu, and stacking codes; verified November 30, 2026).
 
 ## No Black Friday offer found
 

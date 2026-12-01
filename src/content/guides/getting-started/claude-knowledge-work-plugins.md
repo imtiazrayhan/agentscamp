@@ -5,8 +5,8 @@ seoTitle: "Anthropic Knowledge-Work Plugins: Every Role Plugin Explained"
 seoDescription: "Every Anthropic knowledge-work plugin for Claude Cowork and Claude Code cataloged: skills and connectors per role, exact install commands, and how to fork one."
 author: "Imtiaz Rayhan"
 date: 2026-09-10
-updated: 2026-11-25
-reviewed: 2026-11-25
+updated: 2026-12-01
+reviewed: 2026-12-01
 freshness: "tier1"
 color: "green"
 depth: standard
@@ -59,7 +59,7 @@ sources:
     publisher: "Anthropic"
 ---
 
-*Last reviewed: November 2026.* Anthropic's `knowledge-work-plugins` repository is a set of open-source, Apache-2.0 licensed plugins that turn Claude into a specialist for a job: sales, finance, legal, marketing, HR, design, engineering, and more. Each one is a folder of Markdown skills plus a JSON file of connector definitions, built for [Claude Cowork](/tools/claude-cowork) (merged directly into unified Claude chat in September 2026) and also loadable in [Claude Code](/tools/claude-code). This guide catalogs every Anthropic-built plugin from our September 2026 repo snapshot, gives the exact install commands, and shows how to fork one for your team.
+*Last reviewed: December 2026.* Anthropic's `knowledge-work-plugins` repository is a set of open-source, Apache-2.0 licensed plugins that turn Claude into a specialist for a job: sales, finance, legal, marketing, HR, design, engineering, and more. Each one is a folder of Markdown skills plus a JSON file of connector definitions, built for [Claude Cowork](/tools/claude-cowork) (merging into unified Claude chat since September 2026) and also loadable in [Claude Code](/tools/claude-code). This guide catalogs every Anthropic-built plugin from our September 2026 repo snapshot, gives the exact install commands, and shows how to fork one for your team.
 
 It is deliberately *not* the developer guide. For the plugin format itself (manifests, hooks, LSP servers, marketplaces) read [Claude Code Plugins: Install, Use, and Build Your Own](/guides/configuration/claude-code-plugins). This page is about the role plugins Anthropic ships; the glossary entry on [Claude plugins](/glossary/claude-plugins) covers the term.
 
@@ -109,7 +109,7 @@ Everything is Markdown and JSON; there is no code to compile, which is why non-d
 
 ## Installing in Cowork
 
-The Knowledge Work marketplace is registered in Cowork by default. Open the **Customize** menu in the left sidebar, choose **Plugins**, click **Browse plugins**, and press **Install** on the one you want. Plugins are available on all paid plans (Pro, Max, Team, Enterprise); which plan you need for Cowork itself is covered in [Claude plans compared](/guides/getting-started/claude-plans-compared-2026). You can also install in chat on the web and in the Chat tab of Claude Desktop, but hooks and sub-agents run only in Cowork and appear grayed out elsewhere. A plugin's bundled connectors are set up for you "without you connecting each one."
+The Knowledge Work marketplace is registered in Cowork by default. Open the **Customize** menu in the left sidebar, choose **Plugins**, click **Browse plugins**, and press **Install** on the one you want. Plugins are available on all paid plans (Pro, Max, Team, Enterprise); which plan you need for Cowork itself is covered in [Claude plans compared](/guides/getting-started/claude-plans-compared-2026). You can also install in chat on the web and in the Chat tab of Claude Desktop, but hooks and sub-agents run in Cowork and Claude Code, not in chat, where they appear grayed out. A plugin's bundled connectors are set up for you "without you connecting each one."
 
 On Team and Enterprise, owners can mark each plugin *Installed by default*, *Available*, *Required*, or *Not available*, run an organization-specific marketplace, and (in private beta) use private GitHub repositories as plugin sources. Members cannot remove required plugins.
 
