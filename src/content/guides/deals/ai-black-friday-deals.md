@@ -3,8 +3,8 @@ title: "AI Black Friday Deals 2026: Verified Discounts on AI Tools"
 description: "Black Friday 2026 deals on AI tools, checked on each vendor's own page: ElevenLabs, Synthesia, Recraft, OpenArt, Otter, Grammarly and more, with end dates."
 author: "Imtiaz Rayhan"
 date: 2026-11-23
-updated: 2026-11-30
-reviewed: 2026-11-30
+updated: 2026-12-01
+reviewed: 2026-12-01
 freshness: "tier1"
 color: "orange"
 depth: standard
@@ -18,14 +18,14 @@ keyTakeaways:
   - "Image and design: Framer's deal went live at 50% off first-year Pro yearly (+2,000 Agent credits, code BLACKFRIDAY26, until Dec 1 09:00 CET), joining Recraft (40% off) and Magnific (up to 62% off) ending Dec 1, and OpenArt ending Nov 30."
   - "Writing and SEO: Surfer's Cyber Week deal is live (30% off annual plans vs monthly, ~16–19% off regular annual), alongside Grammarly Pro (50% off first term) and QuillBot Premium ($5/mo annual)."
   - "Otter replaced its expired Nov 29 Black Friday codes with live Cyber Monday codes (BANCM26PROA50OFF / BANCM26BIZA50OFF) for 50% off Pro and Business annual."
-  - "ChatGPT, Claude, Cursor, and GitHub Copilot still aren't cutting plan prices; GitHub extended 30% off Copilot Fusion usage through Dec 31, ChatGPT Business 2x usage + free fast mode closes Nov 30, and Google removed its Gemini early-access banner."
+  - "ChatGPT, Claude, Cursor, and GitHub Copilot still aren't cutting plan prices; GitHub extended 30% off Copilot Fusion usage through Dec 31, ChatGPT Business 2x usage + free fast mode was extended to sign-ups by Dec 7, and Google removed its Gemini early-access banner."
   - "Compare a sale with the regular annual price, not monthly billing: Synthesia's 'up to 50%' is ~25% off yearly Pro, Surfer's '30%' is ~16% off regular yearly Pro, and Manus's 25% is 10% off yearly Pro."
-  - "Several offers close tonight or Dec 1 (OpenArt, Descript bonus, ChatGPT Business 2x, Suno, Magnific, Framer, ElevenLabs, Recraft); VEED (Dec 2), Surfer (Dec 4), Adobe Firefly (Dec 6), and Synthesia (Dec 7) run into early December."
+  - "Several offers close Nov 30 or Dec 1 (OpenArt, Descript bonus, Magnific, Framer, ElevenLabs, Recraft); Suno (extended to about Dec 2), VEED (Dec 2), Surfer (Dec 4), Adobe Firefly (Dec 6), and Synthesia and ChatGPT Business 2x (Dec 7) run into early December."
 faq:
   - q: "Are there Black Friday or Cyber Monday deals on ChatGPT or Claude in 2026?"
-    a: "No price cuts, rechecked November 30, 2026. ChatGPT's pricing page offers 2x included usage and fast mode at no extra cost through December 31 for new ChatGPT Business workspaces created by November 30. Claude's pricing page shows its standing annual discount: Pro is $17 a month billed annually ($200 up front) instead of $20 monthly."
+    a: "No price cuts, rechecked December 1, 2026. ChatGPT's pricing page offers 2x included usage and fast mode at no extra cost for all seats through December 31 if you sign up for ChatGPT Business by December 7 (extended from November 30). Claude's pricing page shows its standing annual discount: Pro is $17 a month billed annually ($200 up front) instead of $20 monthly."
   - q: "When do the AI Black Friday and Cyber Monday deals end?"
-    a: "Each vendor sets its own date and time zone. Rechecked November 30, 2026: OpenArt and Descript's Cyber Monday credit bonus end November 30 at 11:59 p.m. PT; Suno ends December 1 at 02:00 UTC; Magnific December 1 at 08:00 CET; Framer December 1 at 09:00 CET; ElevenLabs December 1 at 11:59 p.m. ET; Recraft December 1 at 11:59 p.m. PT; VEED December 2; Surfer's Cyber Week promo timer runs to December 4 (23:00 UTC); Adobe Firefly December 6; and Synthesia December 7 at 07:59 GMT. Otter's Cyber Monday offer, Grammarly, Fliki, QuillBot, and Manus show no written end date."
+    a: "Each vendor sets its own date and time zone. Rechecked November 30, 2026: OpenArt and Descript's Cyber Monday credit bonus end November 30 at 11:59 p.m. PT; Suno's countdown was extended and, rechecked December 1, runs to about December 2 at 02:00 UTC; Magnific December 1 at 08:00 CET; Framer December 1 at 09:00 CET; ElevenLabs December 1 at 11:59 p.m. ET; Recraft December 1 at 11:59 p.m. PT; VEED December 2; Surfer's Cyber Week promo timer runs to December 4 (23:00 UTC); Adobe Firefly December 6; and Synthesia December 7 at 07:59 GMT. Otter's Cyber Monday offer, Grammarly, Fliki, QuillBot, and Manus show no written end date."
   - q: "Do Black Friday prices renew at the same rate?"
     a: "Usually not. Most of these deals cover the first month or first year of a plan, then renew at the regular price: Framer, Otter, and Recraft all state plans renew at the regular annual price after the first year. Budget for the renewal before you commit to an annual plan."
   - q: "Which deals need a promo code?"
@@ -103,7 +103,7 @@ These are the Black Friday and Cyber Monday 2026 deals on AI tools that we could
 | [InVideo](https://invideo.io/pricing) | Up to 60% off (+ 30 days unlimited image models) | Basic, Pro and Ultra | Timer blank / not stated |
 | [VEED](/tools/veed) | 30% off with code BLACKFRIDAY30 | Annual or first month on monthly (ex-Enterprise) | December 2 |
 | [Fliki](https://fliki.ai/pricing) | 50% off with code FLIKIBFCM50 | Standard and Premium, annual | Not stated |
-| [Suno](https://suno.com/pricing) | Extra 30% off | Annual plans | December 1, 02:00 UTC |
+| [Suno](https://suno.com/pricing) | Extra 30% off | Annual plans | Countdown to about December 2, 02:00 UTC (extended) |
 | [Adobe Firefly](https://www.adobe.com/products/firefly/plans.html) | 50% off Firefly Pro for six months | Firefly Pro, with Adobe Podcast Premium | December 6 |
 | [Framer](/tools/framer-ai) | 50% off first year + 2,000 Agent credits (`BLACKFRIDAY26`) | New yearly Pro plan (+ 30% off Framer Store) | December 1, 09:00 CET |
 | [Recraft](/tools/recraft) | 40% off the first year | New yearly plans | December 1, 11:59 p.m. PT |
@@ -119,7 +119,7 @@ Prices and terms rechecked November 30, 2026. "Countdown only" means the page sh
 
 ## Video, avatars and voice
 
-This is where the biggest and clearest deals are. [ElevenLabs](/tools/elevenlabs) offers Creator annual at $99 for the first year, 55% off the regular $220, and Pro annual at $445.50, for new and upgrading subscribers until December 1. [Synthesia](/tools/synthesia) (now badged Cyber Week) sells Pro at $19 for the first month or $44 a month billed yearly, to new customers and free-plan users until December 7. Since November 23, **[Runway](/tools/runway)** added 30% off the first year of Standard, Pro, and Max annual plans, **Pika** put up a 60% off Black Friday banner, **[VEED](/tools/veed)** published explicit terms through December 2 covering both annual plans and first-month monthly plans, and **InVideo** shifted to up to 60% off Basic, Pro, and Ultra. Fliki, Suno (ending December 1 at 02:00 UTC), and Adobe Firefly Pro (including [Adobe Podcast](/tools/adobe-podcast) Premium through December 6) remain live. Rechecked November 30, 2026.
+This is where the biggest and clearest deals are. [ElevenLabs](/tools/elevenlabs) offers Creator annual at $99 for the first year, 55% off the regular $220, and Pro annual at $445.50, for new and upgrading subscribers until December 1. [Synthesia](/tools/synthesia) (now badged Cyber Week) sells Pro at $19 for the first month or $44 a month billed yearly, to new customers and free-plan users until December 7. Since November 23, **[Runway](/tools/runway)** added 30% off the first year of Standard, Pro, and Max annual plans, **Pika** put up a 60% off Black Friday banner, **[VEED](/tools/veed)** published explicit terms through December 2 covering both annual plans and first-month monthly plans, and **InVideo** shifted to up to 60% off Basic, Pro, and Ultra. Fliki, Suno (countdown extended to about December 2 at 02:00 UTC, rechecked December 1), and Adobe Firefly Pro (including [Adobe Podcast](/tools/adobe-podcast) Premium through December 6) remain live. Rechecked November 30, 2026.
 
 The terms, eligibility rules and catches for each are on the [AI video and voice Black Friday deals](/guides/deals/ai-video-voice-black-friday-deals) page. **[Descript](/tools/descript)** added a November 30–only Cyber Monday credit bonus (+1,000 AI credits on annual Creator, +1,500 on annual Business; no subscription price cut), while HeyGen still shows no offer.
 
@@ -127,7 +127,7 @@ The terms, eligibility rules and catches for each are on the [AI video and voice
 
 - **[Framer](/tools/framer-ai):** Now live through **December 1, 2026, at 09:00 CET**: **50% off the first year of a yearly Pro plan** ($15/month, or $180 for year one instead of $30/month regular annual), plus **2,000 Agent credits** automatically added and 30% off Framer Store, with code **`BLACKFRIDAY26`** (verified November 30, 2026). Applies to a new subscription in a new workspace without an active subscription and renews at regular price in year two.
 - **[Recraft](/tools/recraft):** "40% off the first year of any new yearly plan, billed annually," ending 11:59 p.m. PT on December 1, 2026. Basic is $72 for the first year instead of $120, Pro $115.20 instead of $192, and Teams $126.60 per seat instead of $211. Accounts that already have a yearly plan are excluded, and the offer is "not available in some countries."
-- **OpenArt:** "Up to 40% off annual plans" for the first year, ending tonight (**11:59 p.m. PT on November 30**), for "new and existing users on personal accounts", with no code. Per seat per month billed annually, Starter is $11 instead of $14, Plus $24 instead of $34, Pro $36 instead of $56 and Wonder $144 instead of $240 (verified November 30, 2026). Upgrading to Pro or Wonder also unlocks up to 50% off select video models on openart.ai; existing Pro and Wonder subscribers who keep their plan are excluded.
+- **OpenArt:** "Up to 40% off annual plans" for the first year, ending at **11:59 p.m. PT on November 30**, for "new and existing users on personal accounts", with no code. Per seat per month billed annually, Starter is $11 instead of $14, Plus $24 instead of $34, Pro $36 instead of $56 and Wonder $144 instead of $240 (verified November 30, 2026). Upgrading to Pro or Wonder also unlocks up to 50% off select video models on openart.ai; existing Pro and Wonder subscribers who keep their plan are excluded.
 - **Magnific** (formerly Freepik): "Up to 62% off and gift credits on annual plans," ending December 1 at 08:00 CET. Premium is $87 for the first year and then $174 a year; Plus and Pro show their annual prices with 50,000 and 125,000 gift credits, so for them the sale may be the credits. Business plans are "up to 40% off from 3 seats." Prices exclude VAT.
 - **[Canva](/tools/canva)** isn't calling it Black Friday, but its pricing page offered "50% off first 3 months" on monthly Pro, US$9 instead of US$18, and on Business, for new subscriptions in select countries (verified November 23, 2026).
 
@@ -167,14 +167,14 @@ ElevenLabs, Framer, Otter, Recraft, and Runway measure their discounts against t
 
 ## Not on sale this year
 
-Most of the tools people pay for every month aren't discounting. Here's what each offered instead, rechecked November 30, 2026:
+Most of the tools people pay for every month aren't discounting. Here's what each offered instead, rechecked November 30, 2026 (ChatGPT, Claude and Cursor again on December 1):
 
 | Tool | Black Friday / Cyber Monday price cut? | What's on offer instead |
 | --- | --- | --- |
-| [ChatGPT](/tools/chatgpt) | No | New ChatGPT Business workspaces created by November 30 get 2x included usage and fast mode at no extra cost for all seats through December 31 |
+| [ChatGPT](/tools/chatgpt) | No | Sign up for ChatGPT Business by December 7 (extended from November 30) and get 2x included usage and fast mode at no extra cost for all seats through December 31 |
 | [Claude](/tools/claude) | No | Pro is $17 a month billed annually ($200 up front) instead of $20 monthly; see [Claude plans compared](/guides/getting-started/claude-plans-compared-2026) |
 | [Gemini](/tools/gemini) (Google AI plans) | Ended / none live | The Black Friday "Member early access" banner shown on Nov 23 was removed by Nov 30; only the standing 1-year free Pro offer for college students remains on the US page |
-| [Cursor](/tools/cursor) | No | No promotion on the pricing page |
+| [Cursor](/tools/cursor) (now Grok Build) | No | No promotion on the pricing page, which redirects to grok.com/pricing since the November 30 rename |
 | [GitHub Copilot](/tools/github-copilot) | No | "30% off Copilot Fusion usage until Dec 31" (extended from Nov 30); verified students get the Copilot Student plan |
 | [Lovable](/tools/lovable) | No | Students get up to 50% off Pro for up to 12 months, $12.50 a month instead of $25 |
 | [Replit](/tools/replit-agent) | No | Up to 10% off for yearly billing: Core is $18 a month instead of $20 |

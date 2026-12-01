@@ -4,8 +4,8 @@ description: "The MCP servers actually worth connecting in 2026 — Context7, Gi
 author: "Imtiaz Rayhan"
 date: 2026-07-01
 freshness: "tier1"
-updated: 2026-11-27
-reviewed: 2026-11-27
+updated: 2026-12-01
+reviewed: 2026-12-01
 color: "green"
 topics: ["mcp", "architecture"]
 tags: ["mcp", "comparison", "best-of", "tools", "agents"]
@@ -30,21 +30,21 @@ related: ["guide:claude-code-mcp-setup", "guide:mcp-vs-a2a", "guide:govern-mcp-s
 audience: ["developers", "ai-engineers"]
 ---
 
-*Last reviewed: November 2026.* The official MCP Registry now lists 65,000+ server entries across 32,600+ distinct repositories under the Linux Foundation — which means the catalog is no longer the problem; **the shortlist is.** This is ours: the servers that earn a slot in real 2026 workflows, organized by what they're for, with the honest caveats. (New to the mechanics? [Adding MCP Servers to Claude Code](/guides/mcp/claude-code-mcp-setup) covers transports, scopes, and auth.)
+*Last reviewed: December 2026.* The official MCP Registry now lists 65,000+ server entries across 32,600+ distinct repositories under the Linux Foundation — which means the catalog is no longer the problem; **the shortlist is.** This is ours: the servers that earn a slot in real 2026 workflows, organized by what they're for, with the honest caveats. (New to the mechanics? [Adding MCP Servers to Claude Code](/guides/mcp/claude-code-mcp-setup) covers transports, scopes, and auth.)
 
 ## The default three
 
 If you connect nothing else, connect these:
 
-**[Context7](/tools/context7)** — the most-adopted server in the ecosystem (~66k stars as of November 2026), for one reason: it ends hallucinated APIs. Two tools resolve a library and inject its **current, version-specific docs** into context. Every coding agent benefits, every day.
+**[Context7](/tools/context7)** — the most-adopted server in the ecosystem (~66k stars as of December 2026), for one reason: it ends hallucinated APIs. Two tools resolve a library and inject its **current, version-specific docs** into context. Every coding agent benefits, every day.
 
-**[GitHub MCP Server](/tools/github-mcp-server)** — GitHub's official server makes the development loop agent-native: issues, PRs, Actions runs, and security findings become readable and updatable. Twenty-two toolsets (verified November 2026), each mountable read-only; free hosted remote.
+**[GitHub MCP Server](/tools/github-mcp-server)** — GitHub's official server makes the development loop agent-native: issues, PRs, Actions runs, and security findings become readable and updatable. Twenty-three toolsets, plus three more on the remote server (verified December 2026), each mountable read-only; free hosted remote.
 
-**A real browser** — two strong picks with different jobs. **[Chrome DevTools MCP](/tools/chrome-devtools-mcp)** (Google, ~60k stars as of November 2026) is the *debugger*: console with source maps, network inspection, performance traces with insights. **[Playwright MCP](/tools/playwright-mcp)** (Microsoft, ~37k stars) is the *automator*: cross-browser flows and testing. Frontend-heavy teams run both.
+**A real browser** — two strong picks with different jobs. **[Chrome DevTools MCP](/tools/chrome-devtools-mcp)** (Google, ~60k stars as of December 2026) is the *debugger*: console with source maps, network inspection, performance traces with insights. **[Playwright MCP](/tools/playwright-mcp)** (Microsoft, ~40k stars as of December 2026) is the *automator*: cross-browser flows and testing. Frontend-heavy teams run both.
 
 ## Code intelligence
 
-**[Serena](/tools/serena)** (~32k stars as of November 2026) gives agents what IDEs have and text search doesn't: **symbol-level** retrieval and editing via language servers, across 40+ languages. Find-references, rename, replace-symbol-body — surgical edits on large codebases at a fraction of the token cost.
+**[Serena](/tools/serena)** (~32k stars as of December 2026) gives agents what IDEs have and text search doesn't: **symbol-level** retrieval and editing via language servers, across 40+ languages. Find-references, rename, replace-symbol-body — surgical edits on large codebases at a fraction of the token cost.
 
 **[Sequential Thinking](/tools/sequential-thinking-mcp)** — the reference server that survived 2025's great archiving. A structured-reasoning scaffold (numbered thoughts, revisions, branches); less essential now that frontier models think natively, still useful when you want reasoning externalized as inspectable tool calls.
 
@@ -52,7 +52,7 @@ If you connect nothing else, connect these:
 
 ## Web data
 
-**[Exa](/tools/exa)** — semantic search built for AI consumers; its hosted server even works keyless to trial. **[Firecrawl](/tools/firecrawl)** (~211k stars as of November 2026) is the extraction half: any site to clean Markdown, whole-site crawls, schema-validated extraction. Search finds; Firecrawl fetches — agent stacks commonly run both.
+**[Exa](/tools/exa)** — semantic search built for AI consumers; its hosted server even works keyless to trial. **[Firecrawl](/tools/firecrawl)** (~214k stars as of December 2026) is the extraction half: any site to clean Markdown, whole-site crawls, schema-validated extraction. Search finds; Firecrawl fetches — agent stacks commonly run both.
 
 ## Official vendor servers, by stack
 

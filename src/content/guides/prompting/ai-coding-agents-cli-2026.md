@@ -6,8 +6,8 @@ seoDescription: "OpenCode, Cline, Aider, Codex CLI, and more open-source or CLI 
 author: "Imtiaz Rayhan"
 date: 2026-06-03
 freshness: "tier1"
-updated: 2026-11-27
-reviewed: 2026-11-27
+updated: 2026-12-01
+reviewed: 2026-12-01
 color: "green"
 topics: ["coding-languages", "workflow-prompting"]
 audience: ["developers", "ai-engineers"]
@@ -23,7 +23,7 @@ keyTakeaways:
   - "Gemini CLI stopped serving free, AI Pro, and Ultra requests on June 18, 2026 — Google's migration path is the closed-source Antigravity CLI; paid API keys and enterprise Gemini Code Assist licenses keep access."
 faq:
   - q: "What is the best open-source AI coding agent in 2026?"
-    a: "By adoption, OpenCode — it's the most-starred coding agent in the category, with a polished terminal TUI, 75+ model providers (including local), and LSP-powered context. For an agent inside VS Code, Cline leads (Roo Code, a popular Cline fork, shut down in May 2026). In the terminal, Aider (git-native, auto-commits) and OpenAI's Codex CLI (sandboxed, model-switching) remain strong picks, and Goose is the local, extensible option."
+    a: "By adoption, OpenCode — it's the most-starred coding agent in the category, with a polished terminal TUI, 200+ model providers (including local), and LSP-powered context. For an agent inside VS Code, Cline leads (Roo Code, a popular Cline fork, shut down in May 2026). In the terminal, Aider (git-native, auto-commits) and OpenAI's Codex CLI (sandboxed, model-switching) remain strong picks, and Goose is the local, extensible option."
   - q: "Why choose an open-source agent over Cursor or Copilot?"
     a: "Three reasons: model freedom (bring any provider's key or run a local model), data control (your code goes only where you send it), and scriptability (run the agent headlessly in CI). The trade-off is less out-of-the-box polish than a proprietary AI-first editor."
   - q: "What's the difference between Aider and Codex CLI?"
@@ -46,7 +46,7 @@ sources:
 related: ["tool:opencode", "tool:cline", "tool:aider", "tool:codex-cli", "tool:roo-code", "tool:continue", "tool:gemini-cli", "tool:antigravity", "tool:goose", "tool:cursor", "tool:windsurf", "tool:claude-code"]
 ---
 
-*Last reviewed: November 2026.* The proprietary AI editors — [Cursor](/tools/cursor), [Windsurf](/tools/windsurf), [GitHub Copilot](/tools/github-copilot) — are the most polished way to get AI into your day. But a large and fast-growing tier of **open-source and CLI [coding agents](/glossary/coding-agent)** wins on a different axis: **control.** You bring your own model (or run one locally), your code goes only where you choose, and you can script the agent into CI. This guide compares that tier and helps you decide when it's the right call. For the proprietary editors head-to-head, see [Cursor vs Claude Code vs Copilot vs Windsurf](/guides/prompting/cursor-vs-claude-code-vs-copilot-vs-windsurf-2026).
+*Last reviewed: December 2026.* The proprietary AI editors — [Cursor](/tools/cursor) (renamed Grok Build on November 30, 2026), [Windsurf](/tools/windsurf), [GitHub Copilot](/tools/github-copilot) — are the most polished way to get AI into your day. But a large and fast-growing tier of **open-source and CLI [coding agents](/glossary/coding-agent)** wins on a different axis: **control.** You bring your own model (or run one locally), your code goes only where you choose, and you can script the agent into CI. This guide compares that tier and helps you decide when it's the right call. For the proprietary editors head-to-head, see [Cursor vs Claude Code vs Copilot vs Windsurf](/guides/prompting/cursor-vs-claude-code-vs-copilot-vs-windsurf-2026).
 
 ## Why pick an open-source / CLI agent
 
@@ -70,9 +70,9 @@ For a head-to-head of these extensions, including where Roo Code users should go
 
 ### In your terminal (CLI agents)
 
-- **[OpenCode](/tools/opencode)** — the **most-starred open-source coding agent** (~230k GitHub stars as of November 2026) and the category's breakout. A polished MIT-licensed terminal TUI (plus desktop app and IDE extensions) that's fully **provider-agnostic** — 75+ providers including local models — loads your **language servers** for symbol-level context, runs **parallel sessions**, and accepts BYOK, existing **GitHub Copilot or ChatGPT subscriptions**, prepaid OpenCode Console credits (its pay-as-you-go provider, formerly Zen), or flat OpenCode Go ($10/mo) / Go Plus ($40/mo) tiers (as of November 2026).
+- **[OpenCode](/tools/opencode)** — the **most-starred open-source coding agent** (~230k GitHub stars as of December 2026) and the category's breakout. A polished MIT-licensed terminal TUI (plus desktop app and IDE extensions) that's fully **provider-agnostic** — 200+ providers including local models — loads your **language servers** for symbol-level context, runs **parallel sessions**, and accepts BYOK, existing **GitHub Copilot or ChatGPT subscriptions**, prepaid OpenCode Console credits (its pay-as-you-go provider, formerly Zen), or flat OpenCode Go ($10/mo) / Go Plus ($40/mo) tiers (as of December 2026).
 - **[Aider](/tools/aider)** — a terminal pair-programmer that's **git-native**: it edits files on disk and **commits each change** with a descriptive message, so every step is reviewable and `git revert`-able. It builds a repo map for context and is **model-agnostic** — see [Aider vs Claude Code](/guides/comparisons/aider-vs-claude-code) for the head-to-head. Development slowed substantially in 2026 (last release 0.86.2 shipped February 12, 2026).
-- **[Codex CLI](/tools/codex-cli)** — OpenAI's open-source, Rust-based terminal agent with a **two-layer security model** (sandbox modes plus approval policies). Network is off by default, the default sandbox (workspace-scoped writes or read-only) depends on the folder's trust setting, and it supports **model switching** and **MCP**, plus a headless `codex exec` for CI. Included with ChatGPT Plus ($20/mo), Pro ($100–$500/mo), or Business/Enterprise plans — or usable via raw OpenAI API key (as of November 2026). Unlike Aider, it **doesn't auto-commit** — it leaves staging to you.
+- **[Codex CLI](/tools/codex-cli)** — OpenAI's open-source, Rust-based terminal agent with a **two-layer security model** (sandbox modes plus approval policies). Network is off by default, the default sandbox (workspace-scoped writes or read-only) depends on the folder's trust setting, and it supports **model switching** and **MCP**, plus a headless `codex exec` for CI. Included across ChatGPT plans — limited access on Free and Go, more on Plus ($20/mo), Pro (from $100/mo), and Business/Enterprise — or usable via raw OpenAI API key (as of December 2026). Unlike Aider, it **doesn't auto-commit** — it leaves staging to you.
 - **[Gemini CLI](/tools/gemini-cli)** — Google's open-source terminal agent, long notable for a **generous free tier**, large context windows, and MCP support. **Sunset (June 2026):** as of June 18, 2026 it stopped serving requests for free, AI Pro, and Ultra users, with Google folding the effort into [Antigravity](/tools/antigravity) and its closed-source Antigravity CLI (paid API keys and enterprise Gemini Code Assist licenses keep access, and the repo stays open source).
 - **[Goose](/tools/goose)** — an open-source, extensible agent that runs **locally** (CLI and desktop), BYO-model and MCP-first, aimed at developers who want an on-machine autonomous agent. Block contributed it to the Agentic AI Foundation as a founding project (announced December 2025) and completed the move in April 2026; the repo now lives at `aaif-goose/goose`.
 
@@ -88,7 +88,7 @@ For a head-to-head of these extensions, including where Roo Code users should go
 
 ### When the proprietary editors still win
 
-If you value a frictionless inner loop — best-in-class tab completion, zero configuration, polished multi-file review — **Cursor** and **Windsurf (Devin Desktop)** are still the smoother experience, at the cost of model/data control and a paid plan; Google's [Antigravity](/tools/antigravity) (free for individuals) is the newest proprietary entrant, an agent-first IDE with multi-agent orchestration. And if you want a deeply agentic, programmable workflow but don't want to manage model keys and configuration yourself, [Claude Code](/tools/claude-code) sits between the two worlds: a first-party terminal agent with MCP, subagents, and hooks.
+If you value a frictionless inner loop — best-in-class tab completion, zero configuration, polished multi-file review — **Cursor (now Grok Build)** and **Windsurf (Devin Desktop)** are still the smoother experience, at the cost of model/data control and a paid plan; Google's [Antigravity](/tools/antigravity) (free for individuals) is the newest proprietary entrant, an agent-first IDE with multi-agent orchestration. And if you want a deeply agentic, programmable workflow but don't want to manage model keys and configuration yourself, [Claude Code](/tools/claude-code) sits between the two worlds: a first-party terminal agent with MCP, subagents, and hooks.
 
 > [!TIP]
 > The choice isn't permanent. Because nearly all of these speak **MCP**, the custom tools and data sources you build for one agent move to the next. Invest in your MCP servers and `AGENTS.md`/`CLAUDE.md` context, and switching agents becomes cheap.

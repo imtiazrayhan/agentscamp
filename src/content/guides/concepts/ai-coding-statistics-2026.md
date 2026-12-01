@@ -4,18 +4,18 @@ description: "How much code AI writes, who uses the tools, and what it does to q
 author: "Imtiaz Rayhan"
 date: 2026-07-01
 freshness: "tier1"
-updated: 2026-11-25
-reviewed: 2026-11-25
+updated: 2026-12-01
+reviewed: 2026-12-01
 color: "green"
 topics: ["coding-languages", "ai-agents-systems"]
 audience: ["ai-engineers"]
 tags: ["statistics", "ai-coding", "data", "adoption", "research"]
 featured: true
-summary: "The sourced numbers, November 2026: Stack Overflow's 2026 survey shows 80%+ daily AI tool use with coding agents (66%) passing chatbots (63%); GitHub Octoverse 2026 puts 40%+ of formal PRs as agent-started; Google reports 75% of new code is AI-generated; Copilot hit 50M users; SpaceX closed its $60B Cursor deal; and DORA 2026 plus the METR RCT show ROI depends on verification."
+summary: "The sourced numbers, December 2026: Stack Overflow's 2026 survey shows 70%+ using AI daily, with coding agents (66%) passing chatbots (63%); GitHub Octoverse 2026 puts 40%+ of formal PRs as agent-started; Google reports 75% of new code is AI-generated; Copilot hit 50M users; SpaceX closed its $60B Cursor deal; and DORA 2026 plus the METR RCT show ROI depends on verification."
 keyTakeaways:
   - "The code-share headline: Google reports 75% of its new code is AI-generated and engineer-approved (April 2026, up from ~25% in late 2024); GitHub Octoverse 2026 reports over 40% of formal pull requests now start with an AI agent."
-  - "Daily usage is now the norm: Stack Overflow's 2026 Developer Survey shows >80% of developers using AI tools daily (~73% coding assistants/agents daily), with 31% of daily AI users spending 4+ hours/day."
-  - "Agents surpassed chatbots in 2026: Stack Overflow 2026 shows coding assistants and agents (66%) overtaking general-purpose chatbots (63%) for the first time, with 67% generating code in familiar areas and 61% debugging — yet only 20% trust AI for production ops."
+  - "Daily usage is now the norm: Stack Overflow's 2026 Developer Survey shows 83% of respondents using at least one AI tool and over 70% using AI daily (73% use coding assistants or agents daily), with 31% of daily AI users spending 4+ hours/day."
+  - "Agents surpassed chatbots in 2026: Stack Overflow 2026 shows coding assistants and agents (66%) overtaking general-purpose chatbots (63%) for the first time, with 69% generating code in familiar areas and 64% debugging — yet only 20% use AI to deploy or operate production systems."
   - "The productivity evidence remains nuanced: DORA 2026 frames AI as an organizational amplifier with a real J-curve verification tax before ROI shows up; the METR RCT found experienced devs 19% slower on early-2025 tools while believing they were faster."
   - "Review — not writing — is the new bottleneck: trust lags adoption, GitClear measured rising code duplication across 623M changes, and LinearB benchmarks show AI-generated PRs waiting longer in human review queues."
   - "The category's biggest deal closed in August 2026: SpaceX completed its all-stock acquisition of Cursor (Anysphere) on August 14, 2026 at a $60B implied equity value, per its SEC 8-K."
@@ -31,7 +31,7 @@ faq:
 related: ["guide:claude-vs-gpt-vs-gemini-coding", "guide:vibe-coding-guide", "guide:ai-coding-agents-cli-2026", "guide:best-claude-code-agents-skills", "guide:mcp-ecosystem-statistics", "guide:ai-engineer-roadmap-2026", "guide:testing-ai-generated-code"]
 ---
 
-AI-coding statistics are mostly laundered guesses — numbers that trace to an SEO listicle citing another listicle. This page is the opposite: **every figure below is dated, sourced, and labeled** (primary / survey / reported), verified November 25, 2026, and refreshed on a cadence. Numbers we couldn't trace are omitted.
+AI-coding statistics are mostly laundered guesses — numbers that trace to an SEO listicle citing another listicle. This page is the opposite: **every figure below is dated, sourced, and labeled** (primary / survey / reported), verified December 1, 2026, and refreshed on a cadence. Numbers we couldn't trace are omitted.
 
 ## How much code does AI write?
 
@@ -43,7 +43,7 @@ AI-coding statistics are mostly laundered guesses — numbers that trace to an S
 
 ## Who's using the tools
 
-- **Over 80% of developers** use AI tools in daily work (~73% using coding assistants or agents daily), and **31% of daily AI users spend 4+ hours/day** with them — **Stack Overflow Developer Survey 2026** *(survey)*. For the first time, **coding assistants and agents (66%) surpassed general-purpose chatbots (63%)**. Usage stays concentrated close to the code: **67%** generate code in familiar areas and **61%** debug with AI, while only **20%** trust AI to deploy or operate production systems. (Baseline from SO 2025: 84% using or planning AI tools, 51% daily, 46% distrusting accuracy, 66% frustrated by "almost right" answers.)
+- **83% of respondents** use at least one AI tool and **over 70% use AI daily** (73% use coding assistants or agents daily), and **31% of daily AI users spend 4+ hours/day** with them — **Stack Overflow Developer Survey 2026** *(survey)*. For the first time, **coding assistants and agents (66%) surpassed general-purpose chatbots (63%)**. Usage stays concentrated close to the code: **69%** generate code in familiar areas and **64%** debug or refactor with AI, while only **20%** currently use AI to deploy, operate or troubleshoot production systems (36% don't and don't plan to). (Baseline from SO 2025: 84% using or planning AI tools, 51% daily, 46% distrusting accuracy, 66% frustrated by "almost right" answers.)
 - **90%** of tech professionals use AI at work (+14 pts YoY), median **2 hours/day** with AI — DORA, ~5,000 surveyed, **September 2025** *(survey)*; DORA's **2026** guidance shifted focus from raw adoption to measuring net ROI after verification rework.
 - **85%** regularly use AI tools; 68% expect AI proficiency to become a job requirement — JetBrains State of the Developer Ecosystem, 24,534 devs, **October 2025** *(survey)*.
 - **Agents specifically:** 31% of developers used AI agents in 2025 (SO 2025); by early 2026, **55%** of engineers used agents regularly — 63.5% among staff+ — Pragmatic Engineer survey, 906 respondents *(survey; self-selected, senior-skewed sample)*; and Stack Overflow 2026 confirmed agents/coding assistants overtaking standalone chat.

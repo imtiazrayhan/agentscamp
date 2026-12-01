@@ -4,8 +4,8 @@ description: "A practical, opinionated comparison of the four mainstream AI codi
 author: "Imtiaz Rayhan"
 date: 2026-06-03
 freshness: "tier1"
-updated: 2026-11-27
-reviewed: 2026-11-27
+updated: 2026-12-01
+reviewed: 2026-12-01
 color: "green"
 topics: ["coding-languages", "workflow-prompting"]
 audience: ["developers", "ai-engineers"]
@@ -21,6 +21,8 @@ keyTakeaways:
 faq:
   - q: "Cursor or Claude Code in 2026?"
     a: "Choose Cursor if you want an AI-first editor with best-in-class inline edits and tab completion and you're happy to switch IDEs. Choose Claude Code if you want a terminal-native agent that plans, edits across many files, runs your tests, and opens PRs — and you don't want to leave your existing editor. Many developers run both: Cursor for inner-loop editing, Claude Code for larger autonomous tasks."
+  - q: "Is Cursor now Grok Build?"
+    a: "Yes. On November 30, 2026, Cursor and SpaceX's Grok coding products were unified under the Grok Build brand: the Cursor editor became the Grok Build desktop app, and Cursor's agent harness now runs inside the Grok Build terminal app. The announcement says the core experience is unchanged — the IDE, your agent sessions, and third-party models work as before — and cursor.com's pricing page now redirects to grok.com. This guide keeps the Cursor name most readers still search for."
   - q: "Is GitHub Copilot still worth it when agents exist?"
     a: "Yes, if you want AI without changing tools. Copilot now has an agent mode in addition to its inline completions, and it runs inside VS Code, Visual Studio, JetBrains, and Neovim. It's the lowest-friction option for teams already standardized on those editors."
   - q: "Is Windsurf the same as Devin Desktop?"
@@ -30,7 +32,7 @@ faq:
 related: ["tool:cursor", "tool:claude-code", "tool:github-copilot", "tool:windsurf", "guide:what-is-claude-code", "guide:choosing-the-right-model", "guide:installing-claude-code"]
 ---
 
-*Last reviewed: November 2026.* If you're choosing an AI coding tool in 2026, the headline features have converged: every serious option now offers inline completion, a chat panel, and an autonomous **agent mode** that edits multiple files and runs commands. So the question is no longer "which one has an agent" — it's **where the tool runs, how much autonomy it takes, how it handles your codebase as context, and how it charges you.** This guide compares the four most widely used as of November 2026: **Cursor** (a SpaceX company since its $60B all-stock acquisition closed on August 14, 2026), **Claude Code**, **GitHub Copilot**, and **Windsurf** (now Devin Desktop).
+*Last reviewed: December 2026.* If you're choosing an AI coding tool in 2026, the headline features have converged: every serious option now offers inline completion, a chat panel, and an autonomous **agent mode** that edits multiple files and runs commands. So the question is no longer "which one has an agent" — it's **where the tool runs, how much autonomy it takes, how it handles your codebase as context, and how it charges you.** This guide compares the four most widely used as of December 2026: **Cursor** (renamed **Grok Build** on November 30, 2026; a SpaceX company since its $60B all-stock acquisition closed on August 14, 2026), **Claude Code**, **GitHub Copilot**, and **Windsurf** (now Devin Desktop).
 
 ## The fastest way to decide: form factor
 
@@ -63,7 +65,7 @@ Cursor, Windsurf, and Claude Code all index or map your project so the model can
 
 This is a real differentiator:
 
-- **Cursor**, **Copilot**, and **Windsurf** let you **switch between frontier models** (Anthropic, OpenAI, and others) per request or per plan — and Cursor now fields its own **Composer** models (Composer 2.5), tuned for fast agentic coding, alongside them, plus Grok 4.5/4.6 variants jointly trained with SpaceXAI and sold as "Cursor Models" since the acquisition.
+- **Cursor**, **Copilot**, and **Windsurf** let you **switch between frontier models** (Anthropic, OpenAI, and others) per request or per plan — and Cursor now fields its own **Composer** models (Composer 2.5), tuned for fast agentic coding, alongside them, plus Grok 4.5, 4.6, and 4.7, which the docs now group with Composer as Grok Build's own models.
 - **Claude Code** runs **Anthropic's models** exclusively, and is tuned tightly around them — see [Choosing the Right Model](/guides/getting-started/choosing-the-right-model) for picking between Haiku, Sonnet, and Opus.
 
 If model flexibility matters to you, the three editors give you a dial Claude Code intentionally doesn't.
@@ -72,10 +74,10 @@ If model flexibility matters to you, the three editors give you a dial Claude Co
 
 Claude Code is the most extensible for power users: **MCP servers, skills and custom slash commands, subagents, and hooks** turn it into a programmable workflow, not just an assistant. Cursor, Windsurf, and Cline-style tools also support **MCP** for connecting external tools and data, and Cursor added a reviewed **plugin marketplace** in early 2026 (Atlassian, Datadog, GitLab, and more). Copilot extends through its editor ecosystem and extensions.
 
-### Pricing model (as of November 2026)
+### Pricing model (as of December 2026)
 
 - **Copilot** — subscription seats backed by **GitHub AI Credits** (since June 2026) and the unified github.com/mobile/cloud-agent Copilot experience (launched September 28, 2026): Free ($0), Pro ($10/mo), Pro+ ($39/mo), Max ($100/mo), Business ($19/user/mo), and Enterprise ($39/user/mo), plus free access for verified students and popular OSS maintainers.
-- **Cursor** — transitioned new sign-ups to **The X Subscription** tiers in October 2026: Free ($0), Plus ($8/mo, centered on Grok models), Premium ($30/mo, required to access third-party Claude/GPT/Gemini models at API rates), Super ($100/mo), and Ultra ($200/mo); legacy Pro ($20) and Pro+ ($60) remain active for existing subscribers, and BYOK works for chat models.
+- **Cursor (now Grok Build)** — sold through **The X Subscription** tiers, which new sign-ups have used since October 2026: Free ($0), Plus ($8/mo, limited to Grok Build's own Grok and Composer models), Premium ($30/mo, required to access third-party models such as Claude and Gemini at API list price), Super ($100/mo), and Ultra ($200/mo); legacy Cursor plans such as Pro and Pro+ keep working for existing subscribers, and BYOK works for chat models.
 - **Windsurf (Devin Desktop)** — freemium token-quota plans: Free ($0), Pro ($20/mo), Max ($200/mo), and Teams ($80/mo flat for up to 100 members).
 - **Claude Code** — bundled into paid Anthropic subscriptions — Pro ($20/mo or $17/mo annual), Max ($100/mo), Ultra ($200/mo, formerly Max 20x), and Team — or billed pay-as-you-go via the Anthropic API, so cost scales directly with agentic usage.
 
