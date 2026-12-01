@@ -70,6 +70,12 @@ sources:
   - title: "Elastic Completes Acquisition of Jina AI"
     url: "https://ir.elastic.co/News--Events/news/news-details/2025/Elastic-Completes-Acquisition-of-Jina-AI-a-Leader-in-Frontier-Models-for-Multimodal-and-Multilingual-Search/default.aspx"
     publisher: "Elastic"
+  - title: "Context.dev"
+    url: "https://www.context.dev"
+    publisher: "Context.dev"
+  - title: "Context.dev pricing"
+    url: "https://www.context.dev/pricing"
+    publisher: "Context.dev"
   - title: "Context.dev quickstart"
     url: "https://docs.context.dev/quickstart"
     publisher: "Context.dev"
@@ -131,7 +137,7 @@ Prices change often; the linked tool pages and vendor pricing docs list current 
 
 | API | Jobs it covers | Index | Official MCP | Free start | 2025–2026 status |
 | --- | --- | --- | --- | --- | --- |
-| Context.dev | Search, extract (Markdown or JSON), crawl, answers | Not disclosed | Hosted with OAuth, not open source | 1,000 credits a month, no card | Renamed from Brand.dev, Mar 2026; seed round, Oct 2026 |
+| Context.dev | Search, extract (Markdown or JSON), crawl, answers | Not disclosed | Hosted with OAuth, not open source | [1,000 credits a month](https://www.context.dev/pricing), no card | Renamed from Brand.dev, Mar 2026; seed round, Oct 2026 |
 | Tavily | Search, extract, crawl, answers | Not disclosed | Hosted, MIT | 1,000 credits a month, no card | Nebius-owned since Feb 2026 |
 | Exa | Search, contents, answers, research | Own | Hosted, MIT | Signup and monthly credits | Independent; Series C, May 2026 |
 | Brave Search API | Search, LLM Context, answers | Own | Local server, MIT | Monthly credits, card required | LLM Context launched Feb 2026 |
@@ -223,7 +229,7 @@ Brave, Exa, Parallel and Keenable each say they run their own. Brave adds Goggle
 
 ### Context.dev: search, scraping and structured JSON on one key
 
-Context.dev, called Brand.dev until March 2026, is built so an agent can find pages, read them and pull structured fields out of them without a second vendor. `POST /web/scrape` turns a URL into any mix of Markdown, HTML, a screenshot, images, CSS-selected fields, highlights or JSON in one call, and each output reports its own success, so a failed screenshot doesn't sink the Markdown. JavaScript rendering and managed proxies are always on, PDFs and Office documents up to 50 MiB scrape straight from a URL, and authenticated browser profiles handle pages behind a login.
+[Context.dev](https://www.context.dev), called Brand.dev until March 2026, is built so an agent can find pages, read them and pull structured fields out of them without a second vendor. `POST /web/scrape` turns a URL into any mix of Markdown, HTML, a screenshot, images, CSS-selected fields, highlights or JSON in one call, and each output reports its own success, so a failed screenshot doesn't sink the Markdown. JavaScript rendering and managed proxies are always on, PDFs and Office documents up to 50 MiB scrape straight from a URL, and authenticated browser profiles handle pages behind a login.
 
 The JSON output removes a parsing step. You pass a JSON Schema and optional plain-language instructions, and a model fills the schema from the page's Markdown, JSON-LD and meta tags. The docs recommend nullable fields, so a fact the page doesn't state comes back as `null` instead of a guess. Adapted from Context.dev's quickstart and JSON docs:
 
@@ -251,9 +257,11 @@ curl https://api.context.dev/v1/web/scrape \
 
 Web search arrived in May 2026. `POST /web/search` takes natural language or Google-style operators, returns up to 100 results labeled high, medium or low relevance, and filters by freshness, domain and country. It can attach each result's full Markdown in the same call, so finding and reading ten pages is one request rather than a search plus ten scrapes. Around those two sit site mapping, crawls of up to 500 pages per call, batch jobs of up to 100,000 URLs, change monitors with webhooks, and an Answers endpoint that researches a task and returns JSON with its sources.
 
-The hosted MCP server, live since August 2026, signs in with OAuth and caps each tool response at 80,000 characters. SDKs cover TypeScript, Python, Ruby, Go and PHP. Plans are sized by concurrent requests, zero data retention is available per call on request, and the company reports SOC 2 Type II compliance as of September 2026. Two limits are worth knowing: it's hosted only, with no self-hosted edition, and its docs don't say whether search runs on its own index. Context.dev raised a seed round led by General Catalyst in October 2026.
+The hosted MCP server, live since August 2026, signs in with OAuth and caps each tool response at 80,000 characters. SDKs cover TypeScript, Python, Ruby, Go and PHP. Plans start with [1,000 free credits a month](https://www.context.dev/pricing) (no card required) and are sized by concurrent requests, zero data retention is available per call on request, and the company reports SOC 2 Type II compliance as of September 2026. Two limits are worth knowing: it's hosted only, with no self-hosted edition, and its docs don't say whether search runs on its own index. Context.dev raised a seed round led by General Catalyst in October 2026.
 
 **Verdict:** our pick when an agent needs search, full-page Markdown and schema-shaped JSON from one key and one credit pool. Choose Firecrawl if you need to self-host, and Exa, Parallel, Brave or Keenable if an independent index matters most.
+
+Sources: [Context.dev](https://www.context.dev) · [Pricing](https://www.context.dev/pricing)
 
 ### Tavily: the one-key default, now owned by Nebius
 
