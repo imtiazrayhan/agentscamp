@@ -4,8 +4,8 @@ seoTitle: "Fine-Tuning Dataset Prep: Cleaning, Synthetic Data, Eval Splits"
 description: "The dataset is the model. How to build a fine-tuning dataset that works — format, curation, cleaning, synthetic augmentation, and a leak-free eval split."
 author: "Imtiaz Rayhan"
 date: 2026-06-04
-updated: 2026-11-27
-reviewed: 2026-11-27
+updated: 2026-12-01
+reviewed: 2026-12-01
 color: "green"
 topics: ["mlops-ai-infra"]
 audience: ["ai-engineers"]
@@ -46,7 +46,16 @@ sources:
   - title: "Supervised fine-tuning (data format and example counts)"
     url: "https://platform.openai.com/docs/guides/supervised-fine-tuning"
     publisher: "OpenAI"
-related: ["agent:finetuning-engineer", "skill:finetune-dataset-builder", "skill:qlora-finetune-runner", "guide:write-llm-evals", "guide:finetune-vs-rag-vs-prompt"]
+  - title: "Adaption documentation — Invent a dataset"
+    url: "https://docs.adaptionlabs.ai/adaptive-data/invent-a-dataset/"
+    publisher: "Adaption"
+  - title: "Adaption documentation — Adaptive Data overview"
+    url: "https://docs.adaptionlabs.ai/adaptive-data/overview/"
+    publisher: "Adaption"
+  - title: "Adaption documentation — Configure Adaptive Data"
+    url: "https://docs.adaptionlabs.ai/adaptive-data/configure-adaptive-data/"
+    publisher: "Adaption"
+related: ["agent:finetuning-engineer", "skill:finetune-dataset-builder", "skill:qlora-finetune-runner", "tool:adaption", "guide:write-llm-evals", "guide:finetune-vs-rag-vs-prompt"]
 ---
 
 Almost every fine-tuning failure is a dataset failure. The training run is the mechanical part; the model's quality is decided before training starts, by what's in the data. **The dataset is the model**: it learns exactly the distribution, format, and quality you feed it, including the mistakes.
@@ -181,6 +190,8 @@ Where real coverage is thin (rare intents, edge cases), generate synthetic examp
 4. **Human-review a sample per slice** (50 rows, or all of them if the slice is smaller) for label correctness. If more than a few percent are wrong, fix the generation prompt and regenerate; do not hand-patch.
 5. **Keep synthetic rows out of the eval split.** Score on real data only, so the number reflects production.
 6. **Run the ablation.** Train with and without the synthetic rows and compare on the real eval set. Keep them only if they help the slice they were made for without hurting the rest.
+
+If you would rather not build that generation and adaptation pipeline yourself, [Adaption](https://adaptionlabs.ai) offers hosted tools for both starting points: **Invent a Dataset** generates instruction or preference-pair rows from a task description with no seed corpus, and **Adaptive Data** expands, removes exact duplicates from, rephrases, translates, or localizes existing datasets with a credit estimate before a run starts (see our [Adaption overview](/tools/adaption)). Whichever generator you use, keep synthetic rows out of the eval split and run the ablation above before keeping them.
 
 ## Split for eval before you train
 
