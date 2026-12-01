@@ -7,9 +7,9 @@ import { OG_ACCENT_INK, OG_SURFACE } from "@/lib/palette";
 /**
  * Shared per-item OG image (1200x630). Stamps the content type, title and
  * description, tinted with the per-type accent. Each route's colocated
- * `opengraph-image.tsx` calls this; because those routes export
- * `generateStaticParams` + `dynamic="force-static"`, every PNG is rendered at
- * build time (one per item), not on request.
+ * `opengraph-image.tsx` calls this on demand (ISR via `dynamic="force-static"`
+ * without `generateStaticParams`), so PNGs are generated on first hit and cached
+ * until the next deploy instead of rendering 1,000+ images at build time.
  *
  * The card used to keep its own private accent map and the retired terminal
  * look — a near-black ground with a radial glow behind a glowing mark. The
@@ -38,11 +38,12 @@ function clamp(s: string, max: number) {
 }
 
 export function renderItemOg(item: ContentItem | undefined) {
-  const def = item ? contentTypes[item.type] : undefined;
-  const accent = def ? OG_ACCENT_INK[def.accent] : OG_ACCENT_INK.mint;
-  const eyebrow = def ? def.singular.toUpperCase() : "AGENTSCAMP";
-  const title = item ? clamp(item.title, 70) : site.name;
-  const description = clamp(item?.summary ?? item?.description ?? site.description, 150);
+  if (!item) return new Response("Not found", { status: 404 });
+  const def = contentTypes[item.type];
+  const accent = OG_ACCENT_INK[def.accent];
+  const eyebrow = def.singular.toUpperCase();
+  const title = clamp(item.title, 70);
+  const description = clamp(item.summary ?? item.description ?? site.description, 150);
   const markDataUri = `data:image/svg+xml,${encodeURIComponent(markSvg(accent))}`;
 
   return new ImageResponse(

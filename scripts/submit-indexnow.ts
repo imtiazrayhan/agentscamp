@@ -195,6 +195,13 @@ function changedPaths(files: string[], live: Set<string>): Set<string> {
 }
 
 async function main() {
+  if (!force && !dryRun && process.env.VERCEL_ENV !== "production") {
+    console.log(
+      `[indexnow] skipping submit (VERCEL_ENV=${process.env.VERCEL_ENV ?? "unset"}; pass --force to override).`,
+    );
+    return;
+  }
+
   const { origin, host } = new URL(site.url);
   const live = allLivePaths();
   const liveSet = new Set(live);
@@ -230,13 +237,6 @@ async function main() {
 
   if (urls.length === 0) {
     console.log("[indexnow] no changed URLs to submit.");
-    return;
-  }
-
-  if (!force && process.env.VERCEL_ENV !== "production") {
-    console.log(
-      `[indexnow] skipping submit (VERCEL_ENV=${process.env.VERCEL_ENV ?? "unset"}; pass --force to override).`,
-    );
     return;
   }
 

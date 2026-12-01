@@ -5,15 +5,7 @@
  * warnings are advisory. Because schemas are .strict() and this runs in
  * `prebuild`, every rule auto-applies to all current + future content.
  */
-import {
-  loadAgents,
-  loadSkills,
-  loadGuides,
-  loadTools,
-  loadCommands,
-  loadGlossary,
-} from "../src/lib/content/loaders";
-import { getCategories } from "../src/lib/content/index";
+import { getCategories, getContentByType } from "../src/lib/content/index";
 import {
   contentTypes,
   topics,
@@ -76,8 +68,10 @@ function nodeText(node: MarkdownNode): string {
   return (node.children ?? []).map(nodeText).join("");
 }
 
+const markdownParser = unified().use(remarkParse);
+
 function markdownLinksAndHeadings(body: string) {
-  const tree = unified().use(remarkParse).parse(body) as MarkdownNode;
+  const tree = markdownParser.parse(body) as MarkdownNode;
   const links: { url: string; text: string }[] = [];
   const headings = new Set<string>();
   const linkedHeadings: string[] = [];
@@ -142,12 +136,12 @@ function checkClosedGraph(label: string, graph: unknown, siteIds: Set<string>) {
 function run() {
   const groups: Record<string, ContentItem[]> = {};
   try {
-    groups.agent = loadAgents();
-    groups.skill = loadSkills();
-    groups.guide = loadGuides();
-    groups.tool = loadTools();
-    groups.command = loadCommands();
-    groups.glossary = loadGlossary();
+    groups.agent = getContentByType("agent");
+    groups.skill = getContentByType("skill");
+    groups.guide = getContentByType("guide");
+    groups.tool = getContentByType("tool");
+    groups.command = getContentByType("command");
+    groups.glossary = getContentByType("glossary");
   } catch (e) {
     err((e as Error).message);
     return;
@@ -253,6 +247,10 @@ function run() {
       warn(`${id}: image "${item.image}" is not an absolute path or URL`);
   }
 
+  const markdown = new Map(
+    all.map((item) => [item.href, markdownLinksAndHeadings(item.body ?? "")]),
+  );
+
   // guide-specific
   for (const g of groups.guide as GuideItem[]) {
     g.howtoSteps.forEach((s, i) => {
@@ -277,7 +275,7 @@ function run() {
         err(`guide/${g.slug}: cornerstone guide needs at least 4 key takeaways`);
       if (g.faq.length < 3)
         err(`guide/${g.slug}: cornerstone guide needs at least 3 FAQs`);
-      if (markdownLinksAndHeadings(g.body ?? "").headings.size < 8)
+      if ((markdown.get(g.href)?.headings.size ?? 0) < 8)
         err(`guide/${g.slug}: cornerstone guide needs at least 8 descriptive headings`);
     }
   }
@@ -352,9 +350,6 @@ function run() {
     }
   }
 
-  const markdown = new Map(
-    all.map((item) => [item.href, markdownLinksAndHeadings(item.body ?? "")]),
-  );
   const contentHrefs = new Set(all.map((item) => item.href));
   const contextualIncoming = new Map(
     all.map((item) => [item.href, new Set<string>()]),

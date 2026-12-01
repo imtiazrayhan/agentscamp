@@ -28,6 +28,11 @@ export type AgentExportId =
   | "windsurf"
   | "continue";
 
+export type AgentExportInput = Pick<
+  AgentItem,
+  "slug" | "href" | "title" | "description" | "body" | "tools"
+>;
+
 export interface AgentExportFormat {
   id: AgentExportId;
   label: string;
@@ -42,10 +47,10 @@ export interface AgentExportFormat {
   /** What this format can't carry, for the UI sub-label (rule formats only). */
   drops?: string;
   contentType: string;
-  build: (item: AgentItem) => string;
+  build: (item: AgentExportInput) => string;
 }
 
-const url = (item: AgentItem) => `${site.url}${item.href}`;
+const url = (item: AgentExportInput) => `${site.url}${item.href}`;
 
 /** Double-quoted YAML scalar (a JSON string is a valid YAML flow scalar). */
 const yamlStr = (v: string) => JSON.stringify(v);
@@ -83,7 +88,7 @@ function mapCopilotTools(tools?: string[]): {
   return { mapped: [...mapped], unmapped };
 }
 
-function buildCopilot(item: AgentItem): string {
+function buildCopilot(item: AgentExportInput): string {
   const { mapped, unmapped } = mapCopilotTools(item.tools);
   const fm: string[] = [
     "---",
@@ -107,7 +112,7 @@ function buildCopilot(item: AgentItem): string {
 //     comments (or a leading HTML comment where there is no frontmatter) so the
 //     prompt body stays verbatim. ---
 
-function buildCursor(item: AgentItem): string {
+function buildCursor(item: AgentExportInput): string {
   return (
     [
       "---",
@@ -123,7 +128,7 @@ function buildCursor(item: AgentItem): string {
   );
 }
 
-function buildContinue(item: AgentItem): string {
+function buildContinue(item: AgentExportInput): string {
   return (
     [
       "---",
@@ -139,7 +144,7 @@ function buildContinue(item: AgentItem): string {
   );
 }
 
-function buildWindsurf(item: AgentItem): string {
+function buildWindsurf(item: AgentExportInput): string {
   const body = item.body ?? "";
   const fm = [
     "---",
@@ -160,7 +165,7 @@ function buildWindsurf(item: AgentItem): string {
   return fm.join("\n") + body + "\n";
 }
 
-function buildCline(item: AgentItem): string {
+function buildCline(item: AgentExportInput): string {
   return (
     `<!-- Exported from AgentsCamp — ${url(item)}. Cline rules carry no tool/model ` +
     `scoping; this is the agent's system prompt as a rule. -->\n\n` +

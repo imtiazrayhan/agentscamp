@@ -57,6 +57,7 @@ const processor = unified()
       dark: "github-dark-high-contrast",
     },
     keepBackground: false,
+    bypassInlineCode: true,
   })
   .use(rehypeReact, {
     Fragment: prod.Fragment,

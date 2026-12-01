@@ -1,4 +1,4 @@
-import { loaders, loadAllByType } from "./loaders";
+import { loaders } from "./loaders";
 import { flatTypes } from "./paths";
 import type {
   ContentItem,
@@ -9,21 +9,50 @@ import type {
 /**
  * Server-only data access. Imports the fs-backed loaders, so never import this
  * from a client component (use ./registry + ./paths for client-safe metadata).
+ *
+ * Every collection and derived index is memoized at module scope so static
+ * generation (thousands of routes per worker) and build scripts read + Zod-parse
+ * each content type at most once per process.
  */
 
-let _cache: ContentItem[] | null = null;
+const ALL_TYPES: readonly ContentTypeId[] = [
+  "agent",
+  "skill",
+  "guide",
+  "tool",
+  "command",
+  "glossary",
+];
 
-export function getAllContent(): ContentItem[] {
-  if (_cache) return _cache;
-  const byType = loadAllByType();
-  _cache = Object.values(byType).flat();
-  return _cache;
-}
+const EMPTY: ContentItem[] = [];
+
+const _byType: Partial<Record<ContentTypeId, ContentItem[]>> = {};
+const _byKey: Partial<Record<ContentTypeId, Map<string, ContentItem>>> = {};
+const _categories: Partial<Record<ContentTypeId, { slug: string; count: number }[]>> = {};
+
+let _all: ContentItem[] | null = null;
+let _counts: Record<ContentTypeId, number> | null = null;
+let _byTopic: Map<string, ContentItem[]> | null = null;
+let _byAudience: Map<string, ContentItem[]> | null = null;
+let _byId: Map<string, ContentItem> | null = null;
+let _reverseRelated: Map<string, ContentItem[]> | null = null;
 
 export function getContentByType<T extends ContentItem = ContentItem>(
   type: ContentTypeId,
 ): T[] {
-  return loaders[type]() as T[];
+  let items = _byType[type];
+  if (!items) {
+    items = loaders[type]();
+    _byType[type] = items;
+  }
+  return items as T[];
+}
+
+export function getAllContent(): ContentItem[] {
+  if (!_all) {
+    _all = ALL_TYPES.flatMap((t) => getContentByType(t));
+  }
+  return _all;
 }
 
 export function getItem(
@@ -31,22 +60,30 @@ export function getItem(
   category: string,
   slug: string,
 ): ContentItem | undefined {
-  return getContentByType(type).find(
-    (i) =>
-      i.slug === slug && (flatTypes.has(type) || i.category === category),
-  );
+  let map = _byKey[type];
+  if (!map) {
+    map = new Map<string, ContentItem>();
+    const isFlat = flatTypes.has(type);
+    for (const item of getContentByType(type)) {
+      map.set(isFlat ? item.slug : `${item.category}/${item.slug}`, item);
+    }
+    _byKey[type] = map;
+  }
+  return map.get(flatTypes.has(type) ? slug : `${category}/${slug}`);
 }
 
 export function getCountsByType(): Record<ContentTypeId, number> {
-  const byType = loadAllByType();
-  return {
-    agent: byType.agent.length,
-    skill: byType.skill.length,
-    guide: byType.guide.length,
-    tool: byType.tool.length,
-    command: byType.command.length,
-    glossary: byType.glossary.length,
-  };
+  if (!_counts) {
+    _counts = {
+      agent: getContentByType("agent").length,
+      skill: getContentByType("skill").length,
+      guide: getContentByType("guide").length,
+      tool: getContentByType("tool").length,
+      command: getContentByType("command").length,
+      glossary: getContentByType("glossary").length,
+    };
+  }
+  return _counts;
 }
 
 export function getFeatured(type?: ContentTypeId, limit = 6): ContentItem[] {
@@ -67,23 +104,54 @@ export function getNewest(limit = 8, type?: ContentTypeId): ContentItem[] {
 export function getCategories(
   type: ContentTypeId,
 ): { slug: string; count: number }[] {
-  const counts = new Map<string, number>();
-  for (const item of getContentByType(type)) {
-    counts.set(item.category, (counts.get(item.category) ?? 0) + 1);
+  let cached = _categories[type];
+  if (!cached) {
+    const counts = new Map<string, number>();
+    for (const item of getContentByType(type)) {
+      counts.set(item.category, (counts.get(item.category) ?? 0) + 1);
+    }
+    cached = [...counts.entries()]
+      .map(([slug, count]) => ({ slug, count }))
+      .sort((a, b) => b.count - a.count);
+    _categories[type] = cached;
   }
-  return [...counts.entries()]
-    .map(([slug, count]) => ({ slug, count }))
-    .sort((a, b) => b.count - a.count);
+  return cached;
 }
 
 /** All content tagged with a given cross-type topic slug (newest-ish order kept stable). */
 export function getByTopic(topic: string): ContentItem[] {
-  return getAllContent().filter((i) => i.topics.includes(topic));
+  if (!_byTopic) {
+    _byTopic = new Map<string, ContentItem[]>();
+    for (const item of getAllContent()) {
+      for (const t of item.topics) {
+        let list = _byTopic.get(t);
+        if (!list) {
+          list = [];
+          _byTopic.set(t, list);
+        }
+        list.push(item);
+      }
+    }
+  }
+  return _byTopic.get(topic) ?? EMPTY;
 }
 
 /** All content curated onto a role path (/for/<role>) via frontmatter `audience`. */
 export function getByAudience(role: string): ContentItem[] {
-  return getAllContent().filter((i) => i.audience.includes(role));
+  if (!_byAudience) {
+    _byAudience = new Map<string, ContentItem[]>();
+    for (const item of getAllContent()) {
+      for (const a of item.audience) {
+        let list = _byAudience.get(a);
+        if (!list) {
+          list = [];
+          _byAudience.set(a, list);
+        }
+        list.push(item);
+      }
+    }
+  }
+  return _byAudience.get(role) ?? EMPTY;
 }
 
 /** Most recent ISO date across a set of items (for landing-page lastmod). */
@@ -98,6 +166,28 @@ export function latestDate(items: ContentItem[]): string | undefined {
 
 const contentId = (item: ContentItem) => `${item.type}:${item.slug}`;
 
+function getRelatedIndexes() {
+  if (!_byId || !_reverseRelated) {
+    const all = getAllContent();
+    const byId = new Map<string, ContentItem>();
+    const reverse = new Map<string, ContentItem[]>();
+    for (const item of all) {
+      byId.set(contentId(item), item);
+      for (const ref of item.related) {
+        let list = reverse.get(ref);
+        if (!list) {
+          list = [];
+          reverse.set(ref, list);
+        }
+        list.push(item);
+      }
+    }
+    _byId = byId;
+    _reverseRelated = reverse;
+  }
+  return { byId: _byId, reverse: _reverseRelated };
+}
+
 /**
  * Resolve typed related refs in both directions, then rank the candidates.
  * Direct editorial choices beat backlinks; shared taxonomy breaks ties. The
@@ -105,8 +195,7 @@ const contentId = (item: ContentItem) => `${item.type}:${item.slug}`;
  * useful resource type out of the module.
  */
 export function getRelated(item: ContentItem, limit = 8): ContentItem[] {
-  const all = getAllContent();
-  const byId = new Map(all.map((i) => [contentId(i), i]));
+  const { byId, reverse } = getRelatedIndexes();
   type RelatedCandidate = {
     item: ContentItem;
     direct: boolean;
@@ -122,8 +211,8 @@ export function getRelated(item: ContentItem, limit = 8): ContentItem[] {
   }
 
   const id = contentId(item);
-  for (const other of all) {
-    if (other.href !== item.href && other.related.includes(id)) {
+  for (const other of reverse.get(id) ?? EMPTY) {
+    if (other.href !== item.href) {
       const current = candidates.get(other.href);
       candidates.set(other.href, {
         item: other,
