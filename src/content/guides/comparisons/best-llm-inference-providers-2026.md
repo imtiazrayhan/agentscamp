@@ -1,23 +1,23 @@
 ---
 title: "The Best LLM Inference Providers in 2026: Groq vs Together vs Fireworks vs Baseten and More"
-description: "Groq, fal, Cerebras, Together AI, Fireworks AI, Baseten, Modal and Replicate compared on latency, serverless GPU compute, custom deployments and compatibility."
+description: "Groq, fal, Cerebras, Together AI, Fireworks, Applied Compute, Baseten, Modal and Replicate compared on latency, post-training, custom GPUs and compatibility."
 seoTitle: "Best LLM Inference Providers (2026): Groq Alternatives Compared"
 author: "Imtiaz Rayhan"
 date: "2026-09-11"
-updated: "2026-11-25"
-reviewed: "2026-11-25"
+updated: "2026-12-01"
+reviewed: "2026-12-01"
 color: "green"
 topics: ["mlops-ai-infra", "llm-app-dev"]
 audience: ["ai-engineers"]
 tags: ["comparison", "best-of", "inference", "llm-api", "open-models", "gpu"]
-keywords: ["groq alternatives", "groq competitors", "together ai alternatives", "fireworks ai alternatives", "baseten alternatives", "replicate alternatives", "fal alternatives", "best llm inference providers"]
-summary: "The right inference provider depends on workload: Groq and Cerebras for speed on a few open models, fal for generative media plus autoscaling custom vLLM/SGLang servers and dedicated H100 compute, Together AI and Fireworks AI for broad catalogues with fine-tuning, Baseten and Modal for custom deployments, and Replicate (Cloudflare-owned) for long-tail media."
+keywords: ["groq alternatives", "groq competitors", "together ai alternatives", "fireworks ai alternatives", "baseten alternatives", "replicate alternatives", "fal alternatives", "applied compute", "best llm inference providers"]
+summary: "The right inference provider depends on workload: Groq and Cerebras for speed on a few open models, fal for media plus custom vLLM/SGLang servers and dedicated H100s, Together AI, Fireworks AI and Applied Compute for open-model serving paired with post-training, Baseten and Modal for custom deployments, and Replicate (Cloudflare-owned) for long-tail media."
 keyTakeaways:
-  - "Choose by workload, not leaderboard: speed (Groq, Cerebras), generative media plus autoscaling custom servers and GPU compute (fal), catalogue and fine-tuning (Together AI, Fireworks AI), or custom model endpoints (Baseten, Modal)."
+  - "Choose by workload, not leaderboard: speed (Groq, Cerebras), generative media plus autoscaling custom servers and GPU compute (fal), catalogue and fine-tuning (Together AI, Fireworks AI), custom AI model training with dedicated serving (Applied Compute), or custom model endpoints (Baseten, Modal)."
   - "NVIDIA licensed Groq's inference technology in December 2025 rather than buying the company. Groq stays independent and GroqCloud keeps running, but its Llama models are now enterprise-only."
   - "Cerebras publishes the highest speeds here, about 3,000 tokens per second for GPT OSS 120B as of September 2026, on a two-model public catalogue. It went public in May 2026 and powers OpenAI's Ultrafast tier."
-  - "Cloudflare closed its acquisition of Replicate on December 1, 2025. The API is unchanged, and Replicate's models are moving onto Cloudflare infrastructure and AI Gateway."
-  - "OpenAI compatibility is common but varies by model: Groq and Cerebras document unsupported parameters, Fireworks and Baseten also speak Anthropic's Messages API, and Modal and fal Serverless expose one when you deploy your own vLLM or SGLang server."
+  - "Cloudflare closed its acquisition of Replicate on December 1, 2025, and Palo Alto Networks announced a $4.5 billion all-stock agreement to acquire Applied Compute on November 18, 2026 (expected to close in Palo Alto Networks' fiscal Q3 2027)."
+  - "OpenAI compatibility is common but varies by model: Groq and Cerebras document unsupported parameters, Fireworks, Baseten and Applied Compute's AC2 Routers also speak Anthropic's Messages API, and Modal and fal Serverless expose one when you deploy your own vLLM or SGLang server."
   - "Put a router or gateway in front of whichever provider you adopt, so a rate limit, outage or price change becomes a config edit rather than a rewrite."
 faq:
   - q: "What are the best Groq alternatives?"
@@ -25,7 +25,7 @@ faq:
   - q: "Are there free alternatives to Groq?"
     a: "Groq itself has a rate-limited free plan. Cerebras offers a free trial with credits, Fireworks and Baseten give new accounts starting credits, and Modal's Starter plan includes monthly free credits. Hugging Face Inference Providers passes provider rates through with no markup, but as of November 2026 free Hugging Face accounts get no monthly inference credits, so you buy credits or use a PRO or Team plan."
   - q: "What are the best alternatives to Together AI?"
-    a: "Fireworks AI is the most direct alternative, with a large open-model catalogue, serverless and dedicated deployments, and SFT, DPO and reinforcement fine-tuning. Baseten, fal Serverless and Modal suit teams running their own open-weight servers on dedicated or autoscaling GPUs, and Groq or Cerebras suit workloads where latency matters more than catalogue breadth."
+    a: "Fireworks AI is the most direct alternative, with a large open-model catalogue, serverless and dedicated deployments, and SFT, DPO and reinforcement fine-tuning. Applied Compute suits enterprise teams combining post-training (GRPO, SFT, OPSD) with dedicated Blackwell serving and VPC or BYOC deployments. Baseten, fal Serverless and Modal suit teams running their own open-weight servers on dedicated or autoscaling GPUs, and Groq or Cerebras suit workloads where latency matters more than catalogue breadth."
   - q: "Did NVIDIA acquire Groq?"
     a: "No. In December 2025 Groq signed a non-exclusive licensing agreement with NVIDIA for its inference technology, and its founder, president and other team members joined NVIDIA. Groq continues as an independent company and says GroqCloud continues to operate without interruption."
   - q: "What happened to Replicate?"
@@ -93,12 +93,30 @@ sources:
   - title: "OpenRouter FAQ"
     url: "https://openrouter.ai/docs/faq"
     publisher: "OpenRouter"
-related: ["tool:groq", "tool:fal", "tool:cerebras", "tool:together-ai", "tool:fireworks-ai", "tool:baseten", "tool:modal", "tool:replicate", "tool:openrouter", "guide:llm-api-pricing-2026", "guide:self-host-vs-api-llm", "guide:llm-gateways-compared"]
+  - title: "AC2 Serving documentation"
+    url: "https://docs.appliedcompute.com/platform/serving"
+    publisher: "Applied Compute"
+  - title: "AC2 Serving models"
+    url: "https://docs.appliedcompute.com/platform/serving/models"
+    publisher: "Applied Compute"
+  - title: "AC2 Routers request reference"
+    url: "https://docs.appliedcompute.com/platform/routers/requests"
+    publisher: "Applied Compute"
+  - title: "Applied Compute hits $100M run rate and raises $350M"
+    url: "https://www.appliedcompute.com/company/100m-run-rate-fundraise"
+    publisher: "Applied Compute"
+  - title: "Training a Wet Lab Protocol Reasoning Model with Benchling"
+    url: "https://www.appliedcompute.com/case-studies/benchling"
+    publisher: "Applied Compute"
+  - title: "Palo Alto Networks to Acquire Applied Compute"
+    url: "https://www.paloaltonetworks.com/company/press/2026/palo-alto-networks-to-acquire-applied-compute--bringing-secure-open-weight-ai-to-the-enterprise"
+    publisher: "Palo Alto Networks"
+related: ["tool:groq", "tool:fal", "tool:cerebras", "tool:together-ai", "tool:fireworks-ai", "tool:applied-compute", "tool:baseten", "tool:modal", "tool:replicate", "tool:openrouter", "guide:llm-api-pricing-2026", "guide:self-host-vs-api-llm", "guide:llm-gateways-compared"]
 ---
 
-The best LLM inference provider in 2026 depends on the workload you're serving. For the lowest latency on open models, use [Groq](/tools/groq) or [Cerebras](/tools/cerebras); for generative media plus autoscaling custom deployments (including your own vLLM or SGLang Docker server) and dedicated H100 compute, use [fal](/tools/fal); for the broadest managed open-model catalogue with fine-tuning, [Together AI](/tools/together-ai) or [Fireworks AI](/tools/fireworks-ai); for your own models on dedicated or programmable GPUs, [Baseten](/tools/baseten) or [Modal](/tools/modal); and for long-tail open media models, [Replicate](/tools/replicate), which Cloudflare has owned since December 2025. Most of the LLM hosts speak an OpenAI-compatible API, so you can keep two in play behind a router and switch on speed, price or availability.
+The best LLM inference provider in 2026 depends on the workload you're serving. For the lowest latency on open models, use [Groq](/tools/groq) or [Cerebras](/tools/cerebras); for generative media plus autoscaling custom deployments (including your own vLLM or SGLang Docker server) and dedicated H100 compute, use [fal](/tools/fal); for the broadest managed open-model catalogue with fine-tuning, [Together AI](/tools/together-ai) or [Fireworks AI](/tools/fireworks-ai); for custom AI model training (RL post-training) paired with dedicated Blackwell serving and workload-trained routers, [Applied Compute](/tools/applied-compute); for your own models on dedicated or programmable GPUs, [Baseten](/tools/baseten) or [Modal](/tools/modal); and for long-tail open media models, [Replicate](/tools/replicate), which Cloudflare has owned since December 2025. Most of the LLM hosts speak an OpenAI-compatible API, so you can keep two in play behind a router and switch on speed, price or availability.
 
-*Last reviewed: November 2026.*
+*Last reviewed: December 2026.*
 
 Prices change often; each tool page lists current pricing, and the [LLM API pricing guide](/guides/advanced/llm-api-pricing-2026) compares per-token rates across major models.
 
@@ -111,6 +129,7 @@ Prices change often; each tool page lists current pricing, and the [LLM API pric
 | [Cerebras](/tools/cerebras) | Wafer-scale WSE-3T | Per token; free trial | For common workflows | Enterprise services | Highest published tokens/sec |
 | [Together AI](/tools/together-ai) | NVIDIA GPUs | Per token, reserved, dedicated, clusters | Yes | LoRA and full; SFT, DPO | Broad catalogue plus fine-tuning |
 | [Fireworks AI](/tools/fireworks-ai) | NVIDIA GPUs | Per token, batch, per GPU-second | Yes, plus Anthropic API | SFT, DPO, RFT | Customized open models at scale |
+| [Applied Compute](/tools/applied-compute) | Dedicated NVIDIA Blackwell GPUs; BYOC/VPC | Contract / usage (GPU-hours, tokens, ACUs) | Yes, plus Anthropic API on Routers | GRPO, SFT, OPSD, VLM | Custom AI model training + dedicated serving |
 | [Baseten](/tools/baseten) | NVIDIA GPUs | Per-token Model APIs; per-minute GPUs | Yes, plus Anthropic API | Training product | Your own models, autoscaled |
 | [Modal](/tools/modal) | NVIDIA GPUs and CPUs | Per-second compute | Only via your own server | You run it | Custom code, batch, sandboxes |
 | [Replicate](/tools/replicate) (Cloudflare) | GPUs | Per second of hardware | Not verified | Fine-tunes | The long tail of open models |
@@ -121,9 +140,9 @@ Prices change often; each tool page lists current pricing, and the [LLM API pric
 
 Both built their own inference silicon and publish per-model speeds; the catch is catalogue size. Choose Cerebras when raw output speed on a large open model is the requirement and your model is one of its two. Choose Groq for a wider production menu, including Whisper and its compound systems, plus a free plan to prototype on.
 
-### Broad catalogue and fine-tuning: Together AI or Fireworks AI
+### Open-model serving and post-training: Together AI, Fireworks AI or Applied Compute
 
-These are the general-purpose [open-weight](/glossary/open-weights) clouds: large catalogues, per-token serverless, dedicated capacity when traffic steadies, and fine-tunes served on the same platform. Choose Together AI for more ways to buy capacity and fine-tunes you can download. Choose Fireworks AI if you'll run reinforcement fine-tuning or want Anthropic-compatible clients.
+These are the [open-weight](/glossary/open-weights) clouds built around pairing serving with post-training. Choose Together AI for a broad self-serve catalogue, flexible capacity tiers and fine-tunes you can download. Choose Fireworks AI if you want self-serve serverless tokens plus reinforcement fine-tuning or Anthropic-compatible clients. Choose Applied Compute to train, serve and own custom open-weight models — pairing RL post-training (GRPO, OPSD, bring-your-own harness) directly with dedicated Blackwell serving, VPC/BYOC deployments and workload-trained model routers.
 
 ### Dedicated or custom deployments: fal, Baseten or Modal
 
@@ -135,7 +154,7 @@ Choose fal for production image, video, audio and 3D features billed per output.
 
 ### Routing across providers
 
-[OpenRouter](/tools/openrouter) isn't a host: it sends your request to a model provider and, per its FAQ, passes provider pricing through with no inference markup, charging a fee when you buy credits instead. [Hugging Face](/tools/hugging-face) Inference Providers works similarly at `https://router.huggingface.co/v1`, with `:fastest`, `:cheapest` and `:preferred` suffixes; its partners include every provider on this page except Modal, plus DeepInfra, and since November 16, 2026 its chat models route through OpenRouter. For a self-hosted gateway, read [LiteLLM vs OpenRouter](/guides/comparisons/litellm-vs-openrouter) and [LLM gateways compared](/guides/advanced/llm-gateways-compared). DeepInfra and SambaNova, which have no page here, also turn up in evaluations.
+[OpenRouter](/tools/openrouter) isn't a host: it sends your request to a model provider and, per its FAQ, passes provider pricing through with no inference markup, charging a fee when you buy credits instead. [Hugging Face](/tools/hugging-face) Inference Providers works similarly at `https://router.huggingface.co/v1`, with `:fastest`, `:cheapest` and `:preferred` suffixes; its partners include every provider on this page except Applied Compute and Modal, plus DeepInfra, and since November 16, 2026 its chat models route through OpenRouter. For a self-hosted gateway, read [LiteLLM vs OpenRouter](/guides/comparisons/litellm-vs-openrouter) and [LLM gateways compared](/guides/advanced/llm-gateways-compared). DeepInfra and SambaNova, which have no page here, also turn up in evaluations.
 
 ## The providers, one at a time
 
@@ -184,7 +203,17 @@ The API is compatible with OpenAI's REST API and SDKs across chat, completions, 
 
 Fine-tuning is the center of gravity: SFT and DPO priced per training token, reinforcement fine-tuning per GPU hour, and fine-tuned models served at base-model prices. Fireworks says over 95% of the 40 trillion-plus tokens it serves daily come from models specialized on customers' data. The API is an OpenAI drop-in and also supports Anthropic's `/v1/messages` endpoint, streaming included, at `https://api.fireworks.ai/inference` for the Anthropic SDK.
 
-**Verdict:** the pick when you'll fine-tune or reinforcement-train an open model and serve it at scale, and one of two hosts here that accept both OpenAI- and Anthropic-style clients. Read the September 2026 pricing changes before you pin a region.
+**Verdict:** the pick when you'll fine-tune or reinforcement-train an open model and serve it at scale, and one of the hosts here that accept both OpenAI- and Anthropic-style clients. Read the September 2026 pricing changes before you pin a region.
+
+### Applied Compute: custom AI model training and inference platform
+
+[Applied Compute](https://www.appliedcompute.com) ([tool profile](/tools/applied-compute)) is a custom AI model training and inference platform that trains open models on a company's own work, serves them, and leaves the customer owning the result. Its **Applied Compute Agent Cloud (AC2)** is a training and inference cloud for open-weight models, unifying post-training, serving, routing and continuous improvement. Founded by former OpenAI researchers Yash Patil, Rhythm Garg and Linden Li, it focuses on enterprises that want to own custom-trained models rather than call static frontier APIs.
+
+As an inference provider for fine-tuned open-weight models, AC2 Inference deploys catalog open-weight models or promoted AC2 checkpoints onto dedicated reserved NVIDIA Blackwell GPUs by default, with fixed or concurrency-autoscaled replicas, speculative decoding for low-latency serving, North America and Europe region locking, 99.9% availability targets with custom SLAs, serverless/VPC/BYOC deployment options and per-deployment zero data retention (`--zdr`, which excludes request and response bodies from telemetry). Deployments serve OpenAI-compatible Chat Completions at `https://inference.appliedcompute.com/v1/chat/completions` using project-qualified `<project>/<name>` serving names. As of December 2026, the serving catalog in AC2's docs lists 9 open-weight models (GLM-5.3, GLM-5.3-Flash, DeepSeek-V4.1-Flash, Nemotron 3 Ultra, Nemotron 3.5 Lightning, GPT-OSS 120B, Qwen3.8-27B, Qwen3.6-35B-A3B, plus Kimi K3 with bring-your-own weights), while AC2 training lists 18 self-serve models across GRPO, SFT, on-policy self-distillation (OPSD) and VLM training, with Bring Your Own Harness (BYOH) and downloadable Hugging Face checkpoints. Separate **AC2 Routers** (in private beta as of December 2026) sit in front of deployments to cut inference costs at scale, with decision-model, custom classifier, weighted or shadow policies, and accept OpenAI (`https://router.appliedcompute.com/v1`) and Anthropic Messages requests (`https://router.appliedcompute.com/anthropic/rtr_<router-id>`, forwarded unchanged to targets that support that API).
+
+On November 2, 2026, Applied Compute announced it had reached a $100 million annualized revenue run rate in under 18 months, with customers including Microsoft, DoorDash, Shopify, Harvey, Cognition and Clay, and that it serves more than 1 trillion tokens a day on AC Inference. It also announced a $350 million raise at a $3.25 billion valuation with NVIDIA participating. Its published case studies report a Benchling model finishing 11 points above the strongest frontier model evaluated, Harvey reaching better quality at less than half the inference cost, and a custom router cutting Clay's inference costs by up to 47 percent, all company-reported figures. On November 18, 2026, Palo Alto Networks announced a definitive agreement to acquire Applied Compute in an all-stock transaction valued at $4.5 billion (subject to adjustments; expected to close in Palo Alto Networks' fiscal Q3 2027), saying Applied Compute will continue serving AI-native and enterprise customers while CEO Yash Patil will become Co-Chief AI Officer upon close.
+
+**Verdict:** Best for AI-native companies and enterprise AI teams that want to train, run and own models that outperform frontier models on their specific task. It pairs RL post-training and bring-your-own harnesses with dedicated Blackwell serving, VPC/BYOC control and SOC 2 / ISO 42001 certifications. There is no self-serve sign-up (AC2 cluster access goes through an Applied Compute contact), and the inference page shows only illustrative list prices, so smaller teams wanting instant pay-as-you-go tokens are better served by Together AI or Fireworks AI, and buyers signing multi-year deals should track the pending Palo Alto Networks acquisition.
 
 ### Baseten: your models, run as a production service
 
@@ -215,6 +244,7 @@ Cloudflare announced the acquisition in November 2025 and closed it on December 
 | Cerebras | `https://api.cerebras.ai/v1` | n must be 1; base64 images only |
 | Together AI | `https://api.together.ai/v1` | Chat, vision, images, TTS, embeddings |
 | Fireworks AI | See its docs | Anthropic SDK base: `https://api.fireworks.ai/inference` |
+| Applied Compute | `https://inference.appliedcompute.com/v1` | Project-qualified serving names; AC2 Routers (private beta) use `https://router.appliedcompute.com/v1` and pass through Anthropic Messages at `https://router.appliedcompute.com/anthropic/rtr_<router-id>` |
 | Baseten Model APIs | `https://inference.baseten.co/v1` | Also Anthropic-compatible |
 | Hugging Face router | `https://router.huggingface.co/v1` | Routes to partner providers |
 | Modal | Your own deployment | For example, a vLLM server |
@@ -229,6 +259,7 @@ Compatible rarely means identical: test the parameters your code actually sends,
 - **Cerebras:** the OpenAI partnership (January 2026), the Nasdaq IPO as CBRS (May 2026), and OpenAI's Ultrafast tier (August 2026).
 - **Together AI:** a Series C (July 2026), with Provisioned Throughput Units now on the pricing page.
 - **Fireworks AI:** a Series D (July 2026), then a US-only serverless premium and higher on-demand GPU rates from September 1, 2026.
+- **Applied Compute:** launched AC2 in private beta (August 2026), reported a $100M annualized run rate and a $350M raise at a $3.25B valuation with NVIDIA participating (November 2, 2026), and agreed to be acquired by Palo Alto Networks for $4.5B in stock (November 18, 2026, expected to close in Palo Alto Networks' fiscal Q3 2027).
 - **Baseten:** a Series E (January 2026) and a Series F, with Blaxel joining.
 - **Modal:** a Series C (May 2026). **fal:** a Series D (December 2025).
 
@@ -244,7 +275,7 @@ Compatible rarely means identical: test the parameters your code actually sends,
 ## How to choose
 
 - **Latency is the product:** Cerebras if your model is on its list, otherwise Groq.
-- **You need many open models and will fine-tune:** Together AI for flexible capacity, Fireworks AI for reinforcement fine-tuning and Anthropic-compatible clients.
+- **You want open models with fine-tuning or post-training:** Together AI for flexible capacity, Fireworks AI for self-serve reinforcement fine-tuning and Anthropic-compatible clients, or Applied Compute to train, run and own custom open-weight models with RL post-training (GRPO, OPSD, BYOH), dedicated Blackwell serving and VPC/BYOC deployment.
 - **You have your own model or vLLM/SGLang container:** fal Serverless for scale-to-zero Docker servers on H100–B200 (or fal Compute for dedicated H100s with SSH), Baseten for a managed endpoint, Modal for Python-first control.
 - **You generate images, video or audio:** fal for production, Replicate (Cloudflare-owned since December 2025) for breadth.
 - **You want several of them:** a router such as [OpenRouter](/tools/openrouter) or a self-hosted gateway, compared in [LiteLLM vs OpenRouter](/guides/comparisons/litellm-vs-openrouter).
