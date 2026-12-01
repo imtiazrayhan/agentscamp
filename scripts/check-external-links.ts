@@ -8,6 +8,7 @@
  * Policy (owner decision 2026-09-10):
  *   nofollow  - tool directory url/repo, owner-network cross-promo, share intents
  *   dofollow  - cited primary sources, in-body editorial links, first-party identity
+ *   sponsored - domains whose vendor requested rel="sponsored", on any surface
  *   always    - noopener noreferrer on everything off-site
  *
  * The policy is per-SURFACE, not per-URL: the same destination can legitimately be
@@ -23,6 +24,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { loadAllByType } from "../src/lib/content/loaders";
 import { site, network } from "../src/lib/site";
+import { isSponsoredHref } from "../src/lib/utils";
 
 const HTML_ROOT = ".next/server/app";
 const INTERNAL_HOST = new URL(site.url).hostname;
@@ -58,6 +60,7 @@ interface Anchor {
   href: string;
   rel: string;
   nofollow: boolean;
+  sponsored: boolean;
 }
 
 const htmlFiles: string[] = [];
@@ -83,6 +86,8 @@ if (htmlFiles.length === 0) {
 const byPage = new Map<string, Anchor[]>();
 let externalAnchors = 0;
 let nofollowed = 0;
+let sponsored = 0;
+let dofollow = 0;
 
 const problems: string[] = [];
 
@@ -100,11 +105,14 @@ for (const file of htmlFiles) {
       href,
       rel,
       nofollow: /\bnofollow\b/.test(rel),
+      sponsored: /\bsponsored\b/.test(rel),
     });
   }
   byPage.set(page, anchors);
   externalAnchors += anchors.length;
   nofollowed += anchors.filter((a) => a.nofollow).length;
+  sponsored += anchors.filter((a) => a.sponsored).length;
+  dofollow += anchors.filter((a) => !a.nofollow && !a.sponsored).length;
 }
 
 const allAnchors = [...byPage.values()].flat();
@@ -174,7 +182,7 @@ for (const t of byType.tool) {
     const hits = anchors.filter((a) => norm(a.href) === norm(value));
     if (hits.length === 0) {
       problems.push(`[tool ${field} not rendered] ${tool.href} -> ${value}`);
-    } else if (!hits.some((a) => a.nofollow)) {
+    } else if (!hits.some((a) => a.nofollow || a.sponsored)) {
       problems.push(`[directory link should be nofollow] ${tool.href} -> ${value}`);
     }
   }
@@ -210,10 +218,27 @@ for (const g of byType.guide) {
   for (const href of bad) problems.push(`[identity link should stay dofollow] ${href}`);
 }
 
+// ---- 6. Sponsored-by-request domains are rel="sponsored" everywhere -------
+{
+  const missing = new Set<string>();
+  const unexpected = new Set<string>();
+  for (const a of allAnchors) {
+    const expected = isSponsoredHref(a.href);
+    if (expected && !a.sponsored) missing.add(a.href);
+    if (!expected && a.sponsored) unexpected.add(a.href);
+  }
+  for (const href of missing) {
+    problems.push(`[sponsored domain should carry rel="sponsored"] ${href}`);
+  }
+  for (const href of unexpected) {
+    problems.push(`[non-sponsored domain should not carry rel="sponsored"] ${href}`);
+  }
+}
+
 // ---- Report ---------------------------------------------------------------
 console.log(
   `external-link policy: ${htmlFiles.length} pages, ${externalAnchors} off-site anchors ` +
-    `(${nofollowed} nofollow, ${externalAnchors - nofollowed} dofollow); ` +
+    `(${nofollowed} nofollow, ${sponsored} sponsored, ${dofollow} dofollow); ` +
     `checked ${toolsChecked} tool pages, ${sourcesChecked} citations`,
 );
 

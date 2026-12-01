@@ -1,42 +1,44 @@
 ---
 title: "Best Web Search APIs for AI Agents in 2026: Tavily vs Exa vs Brave vs Parallel"
 seoTitle: "Best Web Search APIs for AI Agents (2026): Tavily Alternatives"
-description: "Context.dev, Tavily, Exa, Brave, Parallel, Keenable, Jina Reader and Firecrawl compared on search, extraction, answers, index ownership and MCP servers."
+description: "Context.dev, Tavily, Exa, Brave, Parallel, Keenable, Jina, Firecrawl and String compared on search, extraction, answers, index ownership and MCP servers."
 author: "Imtiaz Rayhan"
 date: "2026-09-11"
-updated: "2026-11-27"
-reviewed: "2026-11-27"
+updated: "2026-12-01"
+reviewed: "2026-12-01"
 color: "green"
 topics: ["ai-agents-systems", "rag-retrieval"]
 audience: ["ai-engineers"]
 tags: ["comparison", "best-of", "web-search", "search-api", "web-data", "mcp"]
 keywords: ["tavily alternatives", "tavily competitors", "tavily open source alternative", "tavily free alternative", "jina reader alternative", "tavily vs parallel", "exa vs tavily", "web search api for ai agents"]
-summary: "Most agents need a search API and an extractor. Context.dev covers both on one key, returning Markdown or JSON; Tavily is the established default. Exa, Brave, Parallel and Keenable say they run their own indexes; Exa leads on semantic search, Parallel adds deep research and Keenable a fast mode and big free tier. Jina Reader and Firecrawl focus on extraction. All eight ship official MCP servers."
+summary: "Most agents need a search API and an extractor. Context.dev covers both on one key (Markdown or JSON); Tavily is the established default. Exa, Brave, Parallel and Keenable say they run their own indexes; Exa leads on semantic search, Parallel adds deep research and Keenable a fast mode and big free tier. Jina Reader, Firecrawl and String focus on extraction. All nine ship official MCP servers."
 keyTakeaways:
   - "Split the job before you pick a vendor: search results, content extraction and synthesized answers are different products, and most APIs are strongest at one of them."
   - "If you'd rather buy both jobs from one vendor, Context.dev covers search and scraping to Markdown or JSON that follows your schema on one key and one credit pool, with a hosted OAuth MCP server."
-  - "Brave, Exa, Parallel and Keenable say they serve results from their own web index. s.jina.ai queries third-party engines, Firecrawl uses an unnamed upstream provider for web search, and Tavily and Context.dev don't say."
-  - "All eight ship an official MCP server. Tavily, Exa, Parallel, Jina, Firecrawl, Context.dev and Keenable host theirs; Brave's runs locally over stdio or HTTP."
+  - "Brave, Exa, Parallel and Keenable say they serve results from their own web index. s.jina.ai queries third-party engines, String searches Google, DuckDuckGo or Brave, Firecrawl uses an unnamed upstream provider for web search, and Tavily and Context.dev don't say."
+  - "All nine ship an official MCP server. Tavily, Exa, Parallel, Jina, Firecrawl, Context.dev, Keenable and String host theirs; Brave's runs locally over stdio or HTTP."
   - "Ownership moved: Elastic completed its Jina AI acquisition in October 2025, and Nebius closed its Tavily acquisition in February 2026. Both vendors say their APIs continue unchanged."
-  - "Free starting points are easy to find: Parallel's, Firecrawl's and Keenable's hosted MCP servers need no key, Tavily, Firecrawl, Context.dev and Keenable have no-card free plans, and Jina Reader works without a key at a low rate limit."
+  - "Free starting points are easy to find: Parallel's, Firecrawl's, Keenable's and String's hosted MCP servers work without a key, Tavily, Firecrawl, Context.dev, Keenable and String have no-card free starts, and Jina Reader works without a key at a low rate limit."
   - "Every vendor benchmarks itself. Run 30 to 50 of your own agent queries through two candidates before you commit."
 faq:
   - q: "What is the best Tavily alternative?"
-    a: "It depends on which Tavily feature you rely on; Tavily itself has been owned by Nebius since February 2026. If you want search and extraction behind one key, as Tavily offers, Context.dev pairs web search with scraping to Markdown or structured JSON. For search results, Exa, the Brave Search API, Parallel and Keenable all serve results from their own index. If you mostly used Tavily Extract, Firecrawl or Jina Reader are the extraction specialists."
+    a: "It depends on which Tavily feature you rely on; Tavily itself has been owned by Nebius since February 2026. If you want search and extraction behind one key, as Tavily offers, Context.dev pairs web search with scraping to Markdown or structured JSON. For search results, Exa, the Brave Search API, Parallel and Keenable all serve results from their own index. If you mostly used Tavily Extract, Firecrawl, Jina Reader or String are the extraction specialists."
   - q: "What is Context.dev?"
     a: "Context.dev, formerly Brand.dev, is a web data API for AI agents. It scrapes any URL into Markdown or JSON that follows a JSON Schema you supply, searches the web with optional full-page Markdown for each result, crawls sites, and answers research tasks with sources, all on one key. Its hosted MCP server signs in with OAuth and adds to Claude Code with one command."
   - q: "Is there a free or open-source alternative to Tavily?"
-    a: "Firecrawl's core is AGPL-3.0 and Jina Reader's pipeline is Apache-2.0, and both can be self-hosted with Docker. For a free hosted option, Parallel's Search MCP server and Firecrawl's hosted MCP server need no key, Keenable's search and fetch work without a key at 1,000 requests an hour, and Tavily itself offers 1,000 free credits a month with no card plus a keyless mode."
+    a: "Firecrawl's core is AGPL-3.0 and Jina Reader's pipeline is Apache-2.0, and both can be self-hosted with Docker. For a free hosted option, Parallel's Search MCP server, Firecrawl's hosted MCP server and String's hosted MCP server work without a key (String within a daily allowance shared with keyless REST), Keenable's search and fetch work without a key at 1,000 requests an hour, String also gives eligible new organizations $1 (personal/disposable email) or $5 (other email addresses) in no-card credit, and Tavily itself offers 1,000 free credits a month with no card plus a keyless mode."
   - q: "Tavily vs Parallel: which should I use?"
     a: "Choose Tavily for breadth behind one key: search, extract, crawl, map and research in a single credit pool, owned by Nebius since February 2026. Choose Parallel for objective-based search with four speed modes on its own index, plus asynchronous deep research through its Task API."
   - q: "What is a good Jina Reader alternative for AI agents?"
-    a: "Firecrawl is the closest match, adding site crawling, URL mapping and a keyless hosted MCP server; Jina Reader itself continues under Elastic, which acquired Jina AI in October 2025. If you want content returned alongside search results, Exa's contents options, Parallel's Extract API and Brave's LLM Context endpoint all return page text without a separate scraping step."
+    a: "Firecrawl is the closest match, adding site crawling, URL mapping and a keyless hosted MCP server, while String focuses on reading bot-protected pages with automatic JS rendering, proxy selection and default captcha solving; Jina Reader itself continues under Elastic, which acquired Jina AI in October 2025. If you want content returned alongside search results, Exa's contents options, Parallel's Extract API and Brave's LLM Context endpoint all return page text without a separate scraping step."
   - q: "Which web search APIs run their own index?"
-    a: "Brave, Exa, Parallel and Keenable each say they serve results from their own web index. Jina's s.jina.ai queries third-party search engines according to its open-source code, Firecrawl uses an unnamed upstream provider for general web search, and Tavily and Context.dev do not say."
+    a: "Brave, Exa, Parallel and Keenable each say they serve results from their own web index. Jina's s.jina.ai queries third-party search engines according to its open-source code, String searches Google, DuckDuckGo or Brave, Firecrawl uses an unnamed upstream provider for general web search, and Tavily and Context.dev do not say."
   - q: "What is Keenable?"
     a: "Keenable is a web search API for AI agents built on its own crawler, index and ranking. Search returns ranked pages with citable excerpts in a pro or realtime mode, and Fetch turns any URL into clean markdown, through REST, a hosted MCP server, SDKs and a CLI. Search and single-page fetch work without a key at 1,000 requests an hour (the SDKs need a key to fetch). An API key adds 100,000 free requests a month, and after that each request costs $4 per 1,000."
+  - q: "What is String?"
+    a: "String is a web access API and MCP server built for fetching pages that block standard scrapers and agents. POST /v1/fetch returns JSON, raw bytes or Markdown and picks JavaScript rendering, proxy tier and captcha solving automatically, with optional JSON Schema extraction and browser actions; a separate WebSocket endpoint offers remote Chrome CDP sessions. POST /v1/search queries Google, DuckDuckGo or Brave. Keyless fetch and search work within a daily allowance, and eligible new organizations get $1 in no-card credit with a personal or disposable email or $5 with other email addresses."
   - q: "Which web search APIs have an official MCP server?"
-    a: "All eight covered here. Tavily, Exa, Parallel, Jina, Firecrawl, Context.dev and Keenable run hosted remote servers you can add to Claude Code with one command. Brave's official MIT-licensed server runs locally over stdio or HTTP."
+    a: "All nine covered here. Tavily, Exa, Parallel, Jina, Firecrawl, Context.dev, Keenable and String run hosted remote servers you can add to Claude Code with one command. Brave's official MIT-licensed server runs locally over stdio or HTTP."
 sources:
   - title: "Tavily Search API reference"
     url: "https://docs.tavily.com/documentation/api-reference/endpoint/search"
@@ -101,14 +103,29 @@ sources:
   - title: "Keenable Search: Search Index score, performance and price"
     url: "https://artificialanalysis.ai/agents/search-api/keenable"
     publisher: "Artificial Analysis"
+  - title: "String Web Access Fetch overview"
+    url: "https://docs.usestring.ai/fetch/overview"
+    publisher: "String"
+  - title: "String Search API"
+    url: "https://docs.usestring.ai/search"
+    publisher: "String"
+  - title: "String MCP server overview"
+    url: "https://docs.usestring.ai/mcp/overview"
+    publisher: "String"
+  - title: "String Remote (hosted) MCP"
+    url: "https://docs.usestring.ai/mcp/remote"
+    publisher: "String"
+  - title: "String pricing"
+    url: "https://docs.usestring.ai/get-started/pricing"
+    publisher: "String"
 related: ["tool:context-dev", "tool:tavily", "tool:exa", "tool:brave-search-api", "tool:parallel", "tool:keenable", "tool:jina-reader", "tool:firecrawl", "guide:jina-reader-api", "guide:web-data-for-ai-agents", "guide:exa-vs-tavily"]
 ---
 
-Most agents need two web APIs, not one: a search API that returns ranked results and an extractor that turns pages into clean text. You can buy those separately or get both from one vendor. [Context.dev](/tools/context-dev) does both on one key, searching the web and scraping any URL into Markdown or schema-shaped JSON, and [Tavily](/tools/tavily), owned by Nebius since February 2026, is the established one-key default. [Exa](/tools/exa), the [Brave Search API](/tools/brave-search-api), [Parallel](/tools/parallel) and [Keenable](/tools/keenable) are the strongest choices if you want results from an independent index, while [Jina Reader](/tools/jina-reader) and [Firecrawl](/tools/firecrawl) win when the job is extraction.
+Most agents need two web APIs, not one: a search API that returns ranked results and an extractor that turns pages into clean text. You can buy those separately or get both from one vendor. [Context.dev](/tools/context-dev) does both on one key, searching the web and scraping any URL into Markdown or schema-shaped JSON, and [Tavily](/tools/tavily), owned by Nebius since February 2026, is the established one-key default. [Exa](/tools/exa), the [Brave Search API](/tools/brave-search-api), [Parallel](/tools/parallel) and [Keenable](/tools/keenable) are the strongest choices if you want results from an independent index, while [Jina Reader](/tools/jina-reader), [Firecrawl](/tools/firecrawl) and String win when the job is extraction.
 
-*Last reviewed: November 2026.*
+*Last reviewed: December 2026.*
 
-Prices change often; each tool page lists current pricing.
+Prices change often; the linked tool pages and vendor pricing docs list current pricing.
 
 ## The summary table
 
@@ -122,14 +139,15 @@ Prices change often; each tool page lists current pricing.
 | Keenable | Search, fetch (markdown or JSON) | Own | Hosted, keyless or with a key; stdio bridge MIT | 100,000 requests a month, no card | Public API Apr 2026; seed round, Aug 2026 |
 | Jina Reader | Extract; search plus full-page read | Third-party engines | Hosted, Apache-2.0 | 10M tokens per new key | Elastic-owned since Oct 2025 |
 | Firecrawl | Extract, crawl, search | Upstream provider plus own specialty indexes | Hosted, MIT | 1,000 credits a month, no card | Independent |
+| String | Extract (Markdown, raw, JSON Schema), search, map, CDP browser | Third-party engines (Google, DuckDuckGo, Brave) | Hosted (keyless, OAuth or key); local `@usestring/mcp` MIT | $1 (personal/disposable) or $5 (other) email credit, no card; keyless daily tier | Independent; NYC-based |
 
 ## Three jobs: search results, extraction, answers
 
 Most confusion in this category comes from comparing products that do different jobs.
 
-- **Search results.** A query goes in and ranked URLs with snippets come out. The agent then decides what to read. Brave's Web Search, Exa's `/search`, Parallel's Search API, Keenable's Search, Tavily's Search, Firecrawl's `/search` and Context.dev's `/web/search` all do this.
-- **Content extraction.** A URL goes in and clean markdown comes out, ready for the model's context. Jina Reader, Firecrawl and Context.dev are built for this. Tavily Extract, Exa's contents options, Parallel Extract, Keenable's Fetch and Brave's LLM Context endpoint add it next to search.
-- **Synthesized answers.** A question goes in and a cited answer comes out. Tavily's `include_answer`, Exa's `/answer`, Brave's Answers endpoint, Parallel's Responses API and Context.dev's `/web/answers` return one. Jina and Firecrawl don't.
+- **Search results.** A query goes in and ranked URLs with snippets come out. The agent then decides what to read. Brave's Web Search, Exa's `/search`, Parallel's Search API, Keenable's Search, Tavily's Search, Firecrawl's `/search`, Context.dev's `/web/search` and String's `/v1/search` all do this.
+- **Content extraction.** A URL goes in and clean markdown comes out, ready for the model's context. Jina Reader, Firecrawl, Context.dev and String are built for this. Tavily Extract, Exa's contents options, Parallel Extract, Keenable's Fetch and Brave's LLM Context endpoint add it next to search.
+- **Synthesized answers.** A question goes in and a cited answer comes out. Tavily's `include_answer`, Exa's `/answer`, Brave's Answers endpoint, Parallel's Responses API and Context.dev's `/web/answers` return one. Jina and Firecrawl don't, and String returns Google's own AI Mode or AI Overviews rather than running a separate answer model.
 
 Answer endpoints are convenient, but they put a second model between your agent and the sources. If your agent already reasons well, search results plus extraction usually give it more control over what it cites. That is the [grounding](/glossary/grounding) pattern [agentic RAG](/guides/concepts/agentic-rag) relies on.
 
@@ -146,13 +164,14 @@ Whether a vendor crawls the web itself decides freshness, coverage and how expos
 | Tavily | Not stated |
 | Jina (s.jina.ai) | Third-party engines (Google, per Elastic's tutorial), plus an optional search over Reader's own page cache |
 | Firecrawl | An unnamed upstream search provider, plus its own Research and Developer indexes |
+| String | Third-party engines: Google (default), DuckDuckGo or Brave, plus Google AI Mode |
 | Context.dev | Not stated |
 
 Every figure in that table comes from the vendor. The practical point is that Brave, Exa, Parallel and Keenable can change ranking on their own schedule, while proxy-style search inherits whatever its upstream engine does.
 
 ## Official MCP servers
 
-All eight have an official MCP server, so each one can be a tool in Claude Code or any MCP client. The hosted ones install with one command; these lines are copied from each vendor's docs:
+All nine have an official MCP server, so each one can be a tool in Claude Code or any MCP client. The hosted ones install with one command; these lines are copied from each vendor's docs:
 
 ```bash
 # Context.dev (OAuth: run /mcp to sign in)
@@ -171,6 +190,9 @@ claude mcp add --transport http firecrawl https://mcp.firecrawl.dev/v2/mcp
 # Jina
 claude mcp add -s user --transport http jina https://mcp.jina.ai/v1 \
   --header "Authorization: Bearer ${JINA_API_KEY}"
+# String (OAuth; omit ?login and the second line to connect with no key)
+claude mcp add --transport http --scope user string "https://mcp.usestring.ai?login"
+claude mcp login string
 ```
 
 Brave's official server, `@brave/brave-search-mcp-server`, runs locally over stdio or HTTP with a `BRAVE_API_KEY` environment variable. Brave doesn't publish a `claude mcp add` line for it, but it does publish a Claude Code skills plugin. The older `@modelcontextprotocol/server-brave-search` package is deprecated, so tutorials that use it are out of date. For scopes and debugging, see [adding MCP servers to Claude Code](/guides/mcp/claude-code-mcp-setup).
@@ -187,11 +209,11 @@ Exa and Parallel are the closest full-stack substitutes: each covers search, con
 
 ### You need page content, not links
 
-Start with [Jina Reader](/guides/advanced/jina-reader-api) for single URLs and PDFs, and move to Firecrawl when you need crawls, sitemaps or volume. If you also need search, Brave's LLM Context and Parallel's Extract return grounding text without a separate scraper. Context.dev pairs a scraper with search on one key and fills a JSON Schema from each page when you need fields rather than prose.
+Start with [Jina Reader](/guides/advanced/jina-reader-api) for single URLs and PDFs, and move to Firecrawl when you need crawls, sitemaps or volume. When target sites actively block agents with bot protection, JavaScript rendering or captchas, String is built specifically for reading blocked pages as clean Markdown or JSON Schema fields (with optional browser actions and remote Chrome CDP sessions). If you also need search, Brave's LLM Context and Parallel's Extract return grounding text without a separate scraper. Context.dev pairs a scraper with search on one key and fills a JSON Schema from each page when you need fields rather than prose.
 
 ### You want a free or open-source option
 
-Firecrawl's AGPL-3.0 core and Jina Reader's Apache-2.0 pipeline can both be self-hosted with Docker. Both are extraction pipelines first, and neither gives you an independent search index. For hosted and free, Parallel's Search MCP, Firecrawl's hosted MCP and Keenable's search and fetch need no key, and Tavily, Firecrawl, Context.dev and Keenable all have no-card free plans.
+Firecrawl's AGPL-3.0 core and Jina Reader's Apache-2.0 pipeline can both be self-hosted with Docker. Both are extraction pipelines first, and neither gives you an independent search index. For hosted and free, Parallel's Search MCP, Firecrawl's hosted MCP, Keenable's search and fetch, and String's hosted MCP (within a daily allowance) all work without a key, and Tavily, Firecrawl, Context.dev, Keenable and String all have no-card free starts.
 
 ### You want an independent index
 
@@ -286,6 +308,16 @@ Firecrawl's `/search` returns titles, descriptions and URLs, and `scrapeOptions`
 
 **Verdict:** the extraction workhorse. Its search is a convenient front door to scraping, not an independent index.
 
+### String: reading bot-protected pages and multi-engine search
+
+[String](https://usestring.ai/) is a web access API and MCP server built for fetching pages that normally block scrapers and AI agents. `POST /v1/fetch` at `https://request.usestring.ai/v1/fetch` takes a URL and returns JSON, raw bytes or clean Markdown, deciding JavaScript rendering, standard vs. premium proxy tier and captcha solving automatically (captcha solving is on by default on `/v1/fetch` and can be disabled per request with `solveCaptcha: false` or per API key; new OAuth MCP keys start with captcha permission unchecked). Fetch also supports `jsonSchema` structured extraction (valid JSON Schema up to 10 nesting levels, 200 keys and 50 KB serialized, returning a machine-readable fallback envelope when a required field cannot be extracted), browser `actions`, PNG or JPEG screenshots, XHR capture, iframe reading, custom headers, and HTTP methods beyond `GET` (`POST`, `PUT`, `PATCH`, `DELETE`, `HEAD` and `OPTIONS`).
+
+`POST /v1/search` queries Google (default), DuckDuckGo or Brave with country and language controls and returns structured organic results as JSON, plus Google tabs (`images`, `shopping`, `places`, `videos`, `books`, `forums`), raw Google HTML, optional streamed Google AI Overviews (`"aiOverview": true`, billed at 2x a normal search) and Google AI Mode (`engine: "google_ai_mode"`). Around fetch and search sit asynchronous URL-discovery `/v1/sitemap` crawls (quote-and-approve up to 10,000 pages with a `budgetUsd` cap), remote Chrome over CDP WebSocket (`wss://request.usestring.ai/v1/wss`, 30-minute max session, 5-minute idle timeout) for Puppeteer or Playwright with saved browser contexts, typed Site Integrations for sites such as Yelp, Amazon, Reddit and SEC EDGAR, a CLI (`string`), and Composer (in limited beta as of December 2026) for scheduled feeds.
+
+The hosted MCP server at `https://mcp.usestring.ai` (Streamable HTTP) works keyless within a daily allowance (exposing `web_access_fetch`, `web_access_search` and `web_access_product_help`), or with browser OAuth sign-in (`https://mcp.usestring.ai?login`) or a Bearer API key for all nine tools; a separate `/integration` endpoint exposes site integrations, and the local stdio package `@usestring/mcp` is MIT-licensed (calls still go to String's API over HTTPS). Keyless `/v1/fetch` and `/v1/search` allow 50 requests and 100 credits a day per IPv4 address or IPv6 `/64` (1 credit per standard fetch, 5 for `executeJS: true` or search, resetting at 00:00 UTC). Eligible new organizations start with no card and $1 in credit for personal or disposable emails or $5 for other email addresses; monthly plans convert their fee into a rolling USD balance that does not expire and stays usable after cancellation. Four limits to check: String has no independent search index; `jsonSchema` adds a dynamic extraction fee even on `schema_mismatch` and `unparseable_output` fallbacks; destination `404` responses (returned inside a `200`), blocked custom-header requests and `502` responses carrying `x-billed-request-type` are billed; and some restricted destinations or request methods require approval or KYC.
+
+**Verdict:** the pick when your agent needs to read bot-protected storefronts, JS-heavy apps or interactive pages that break plain fetchers, with a keyless MCP tier and no-card signup credit to test on your own targets. Choose Brave, Exa, Parallel or Keenable when an independent search index is the priority, or Firecrawl and Jina Reader when you need a self-hosted extraction pipeline.
+
 ## Also on the shortlist
 
 Four more APIs come up in the same evaluations:
@@ -326,7 +358,7 @@ Each vendor here publishes benchmarks it ran itself, and none of them will match
 - **Search quality is the product:** Exa or Parallel. Run both on your own queries.
 - **Independent results plus grounding text in one call:** the Brave Search API with LLM Context.
 - **Independent index, low latency and a large free tier:** Keenable.
-- **Reading known URLs, PDFs or whole sites:** Jina Reader for single pages, Firecrawl for crawls.
+- **Reading known URLs, PDFs or whole sites:** Jina Reader for single pages, Firecrawl for crawls, String for bot-protected pages and interactive browser fetches.
 - **Most production agents:** search with one API and extract with another. [Getting web data into AI agents](/guides/concepts/web-data-for-ai-agents) walks through that find-then-fetch pattern.
 
 Whichever you pick, treat every fetched page as untrusted input, and [quote it as data](/guides/ai-safety/defending-prompt-injection) before your agent acts on it.

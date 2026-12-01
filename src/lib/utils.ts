@@ -77,11 +77,28 @@ export function isExternalHref(href: string): boolean {
  * Default is nofollow — a link we render but do not vouch for (directory listings,
  * promos, share intents). Pass { vouch: true } for links the site stands behind:
  * cited primary sources, in-body editorial links, our own identity profiles.
+ * Domains whose vendor requested rel="sponsored" always get rel="sponsored".
  */
 export function externalLinkProps(href: string, opts?: { vouch?: boolean }) {
   if (!isExternalHref(href)) return {};
   return {
     target: "_blank" as const,
-    rel: opts?.vouch ? "noopener noreferrer" : "noopener noreferrer nofollow",
+    rel: isSponsoredHref(href)
+      ? "noopener noreferrer sponsored"
+      : opts?.vouch
+        ? "noopener noreferrer"
+        : "noopener noreferrer nofollow",
   };
+}
+
+/** Domains whose vendor requested rel="sponsored"; subdomains included. */
+const SPONSORED_DOMAINS = ["usestring.ai"];
+
+export function isSponsoredHref(href: string): boolean {
+  try {
+    const host = new URL(href, site.url).hostname;
+    return SPONSORED_DOMAINS.some((d) => host === d || host.endsWith(`.${d}`));
+  } catch {
+    return false;
+  }
 }
