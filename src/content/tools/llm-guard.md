@@ -1,6 +1,7 @@
 ---
 name: "LLM Guard"
 title: "LLM Guard"
+deprecated: true
 description: "LLM Guard is Protect AI's MIT-licensed library of input and output scanners for LLM apps. The project was archived in July 2026 and is unmaintained."
 url: "https://protectai.github.io/llm-guard"
 date: 2026-06-04

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ToolItem } from "@/lib/content/types";
 import { titleCaseLabel } from "@/lib/format";
+import { Badge } from "@/components/ui/badge";
 import { label } from "@/components/ui/typography";
 
 export const pricingLabel = (p: ToolItem["pricing"]) => p.replace("-", " ");
@@ -53,6 +54,11 @@ export function AlternativesTable({
                   <Link href={t.href} className="font-medium text-primary hover:underline">
                     {t.title}
                   </Link>
+                  {t.deprecated && (
+                    <Badge variant="outline" className="ml-2">
+                      Deprecated
+                    </Badge>
+                  )}
                 </td>
                 <td className={`${td} capitalize`}>{pricingLabel(t.pricing)}</td>
                 <td className={td}>{t.license ?? "—"}</td>

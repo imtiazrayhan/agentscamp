@@ -142,6 +142,7 @@ export function loadTools(): ToolItem[] {
       alternativeTo: (fm.alternativeTo as string[]) ?? [],
       license: fm.license as string | undefined,
       sameAs: (fm.sameAs as string[]) ?? [],
+      deprecated: fm.deprecated as boolean,
       href: hrefFor("tool", "", doc.slug),
       body: doc.body,
       ...base(doc, fm),

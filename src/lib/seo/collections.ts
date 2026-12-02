@@ -12,6 +12,7 @@ import {
   type ContentTypeDef,
 } from "@/lib/content/registry";
 import { titleCaseLabel } from "@/lib/format";
+import { CATEGORY_INTROS } from "./category-intros";
 import type { Crumb } from "./jsonld";
 import type {
   ContentItem,
@@ -173,6 +174,8 @@ export interface Collection {
   items: ContentItem[];
   crumbs: Crumb[];
   noindex?: boolean;
+  /** Editorial paragraphs under the lead (category landings, see CATEGORY_INTROS). */
+  intro?: string[];
 }
 
 const tools = () => getContentByType<ToolItem>("tool");
@@ -201,6 +204,7 @@ export function categoryCollection(
       { label },
     ],
     noindex: items.length < MIN_INDEXABLE,
+    intro: CATEGORY_INTROS[`${type}/${category}`],
   };
 }
 
@@ -334,8 +338,10 @@ export function toolAlternativesCollection(
     }
   }
   // Direct alternatives (listed in tool.alternativeTo) before reverse matches;
-  // same category first within each. Stable sort keeps loader order for ties.
+  // same category first within each; deprecated tools last of all. Stable sort
+  // keeps loader order for ties.
   const rank = (t: ToolItem) =>
+    (t.deprecated ? 4 : 0) +
     (tool.alternativeTo.includes(t.slug) ? 0 : 2) +
     (t.category === tool.category ? 0 : 1);
   alts.sort((a, b) => rank(a) - rank(b));

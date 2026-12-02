@@ -1,5 +1,6 @@
 ---
 name: "Roo Code"
+deprecated: true
 description: "A discontinued open-source VS Code coding agent forked from Cline, known for its modes. Shut down on May 15, 2026; the repository is archived."
 date: 2026-06-03
 updated: "2026-11-27"

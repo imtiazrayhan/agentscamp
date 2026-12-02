@@ -1,6 +1,7 @@
 ---
 name: "Void"
 title: "Void — Open-Source AI Code Editor (VS Code Fork)"
+deprecated: true
 description: "A deprecated open-source AI code editor forked from VS Code that sent requests straight to your model provider. The repo was archived on June 2, 2026."
 url: "https://voideditor.com"
 pricing: "open-source"

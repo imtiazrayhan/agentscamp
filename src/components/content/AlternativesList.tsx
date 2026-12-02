@@ -42,6 +42,7 @@ export function AlternativesList({
                   <Badge variant="brand" className="lowercase">
                     {pricingLabel(t.pricing)}
                   </Badge>
+                  {t.deprecated && <Badge variant="outline">Deprecated</Badge>}
                 </Link>
               </li>
             ))}
@@ -61,6 +62,7 @@ export function AlternativesList({
                 </Link>
               </h3>
               <div className={`mt-2 flex flex-wrap items-center gap-2 ${meta}`}>
+                {t.deprecated && <Badge variant="outline">Deprecated</Badge>}
                 <Badge variant="brand" className="lowercase">
                   {pricingLabel(t.pricing)}
                 </Badge>

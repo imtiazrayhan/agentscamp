@@ -123,6 +123,8 @@ export interface ToolItem extends BaseContentItem {
   alternativeTo: string[];
   license?: string;
   sameAs: string[];
+  /** Discontinued or archived; sorted last and badged on alternatives pages. */
+  deprecated: boolean;
 }
 
 export interface CommandItem extends BaseContentItem {

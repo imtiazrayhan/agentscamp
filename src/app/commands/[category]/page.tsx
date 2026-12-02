@@ -38,6 +38,11 @@ export default async function Page({ params }: { params: Params }) {
       path={`/commands/${category}`}
       items={c.items}
       crumbs={c.crumbs}
+      intro={c.intro?.map((p) => (
+        <p key={p} className="measure mt-4 text-base leading-relaxed text-muted-foreground">
+          {p}
+        </p>
+      ))}
     />
   );
 }

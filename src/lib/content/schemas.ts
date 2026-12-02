@@ -164,6 +164,7 @@ export const toolFrontmatter = z
     alternativeTo: z.array(z.string()).default([]), // powers /tools/[slug]/alternatives + "X alternative" intent
     license: z.string().optional(), // CreativeWork.license (e.g. "Apache-2.0")
     sameAs: z.array(z.string().url()).default([]), // authoritative profiles for the tool
+    deprecated: z.boolean().default(false), // discontinued or archived: listed last among alternatives, with a "Deprecated" badge
     color: claudeColor.optional(),
     title: z.string().optional(),
     ...siteFields,
