@@ -1,5 +1,6 @@
 ---
 name: "Gemini Notebook (formerly NotebookLM)"
+title: "Gemini Notebook (NotebookLM)"
 description: "Google's source-grounded research notebook, renamed from NotebookLM in July 2026, that answers only from your uploaded sources and turns them into media."
 seoDescription: "Gemini Notebook (formerly NotebookLM) for founders and analysts: sources, Audio and Video Overviews, Free vs Google AI Pro and Ultra limits, September 2026."
 date: 2026-09-10

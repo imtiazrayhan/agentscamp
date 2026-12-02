@@ -1,5 +1,6 @@
 ---
 name: "Dia"
+title: "Dia Browser"
 description: "Dia is The Browser Company's Chromium browser, now part of Atlassian, with a chat sidebar that reads your tabs and connected work apps, plus local memory."
 seoDescription: "Dia browser in 2026: Atlassian ownership, free on Mac and Windows, connected work apps, local memory, paid plans as of October 2026, and Arc's status."
 date: 2026-10-15

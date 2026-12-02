@@ -23,16 +23,17 @@ export function AlternativesTable({
   return (
     <div className="mt-6">
       <p className="measure text-muted-foreground">
-        Looking for a {tool.title} alternative?{" "}
+        Looking for an alternative to {tool.title}?{" "}
         <Link href={tool.href} className="font-medium text-foreground hover:underline">
           {tool.title}
         </Link>{" "}
         is listed under {titleCaseLabel(tool.category)} (
         <span className="lowercase">{pricingLabel(tool.pricing)}</span>). The{" "}
-        {items.length} {items.length === 1 ? "tool" : "tools"} below cover
-        similar jobs, closest matches first — the table compares pricing,
-        license, and platforms so you can shortlist quickly, and each entry
-        further down adds a fuller summary and a link to the full profile.
+        {items.length} {items.length === 1 ? "tool" : "tools"} below{" "}
+        {items.length === 1 ? "covers" : "cover"} similar jobs, closest
+        matches first — the table compares pricing, license, and platforms so
+        you can shortlist quickly, and each entry further down adds a fuller
+        summary and a link to the full profile.
       </p>
       <div className="mt-6 overflow-x-auto rounded-md border border-border">
         <table className="w-full min-w-[640px] text-sm">

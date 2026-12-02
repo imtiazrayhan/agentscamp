@@ -1,5 +1,6 @@
 ---
 name: "Framer"
+title: "Framer AI"
 description: "A website design tool with AI agents that generate editable pages, wireframes, CMS content, and code components, then publish to hosting Framer runs."
 seoDescription: "Framer for designers: AI agents, Wireframer, CMS and code-component agents, site review, and Free, Basic, Pro plan pricing with AI credits as of September 2026."
 date: 2026-09-10

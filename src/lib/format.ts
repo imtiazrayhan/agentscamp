@@ -34,6 +34,11 @@ const ACRONYMS: Record<string, string> = {
   ts: "TS",
   pr: "PR",
   prs: "PRs",
+  php: "PHP",
+  rag: "RAG",
+  github: "GitHub",
+  seo: "SEO",
+  crm: "CRM",
 };
 
 /** Human-friendly date, e.g. "Jun 3, 2026". Pass an ISO yyyy-mm-dd string. */

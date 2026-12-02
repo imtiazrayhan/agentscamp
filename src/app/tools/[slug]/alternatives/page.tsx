@@ -42,6 +42,9 @@ export default async function Page({ params }: { params: Params }) {
   if (!c) notFound();
   const guides = comparisonGuidesByAlt(c.tool, c.items);
   const roundup = widestComparison(guides);
+  // Only a roundup of this tool's own alternatives is its "full comparison";
+  // any other guide (e.g. Copilot's roundup on Cursor's page) is just related.
+  const ownRoundup = roundup && `-${roundup.slug}`.includes(`-${slug}-alternatives`);
   return (
     <CollectionView
       title={c.title}
@@ -53,7 +56,7 @@ export default async function Page({ params }: { params: Params }) {
         <>
           {roundup && (
             <p className="mt-4 text-sm">
-              Full comparison:{" "}
+              {ownRoundup ? "Full comparison" : "Related roundup"}:{" "}
               <Link
                 href={roundup.href}
                 className="font-medium text-primary hover:underline"

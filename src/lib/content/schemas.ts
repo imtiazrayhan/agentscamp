@@ -41,7 +41,8 @@ const toolList = z.union([z.string(), z.array(z.string())]);
 // A single answer-first / FAQ entry (AEO). Rendered visibly AND marked up, so
 // there is never hidden-only structured data (a manual-action risk).
 export const faqEntry = z.object({ q: z.string(), a: z.string() });
-// A single procedural step (HowTo, AEO). Likewise rendered + marked up.
+// A single procedural step (AEO). Rendered visibly; no HowTo markup (Google
+// retired HowTo rich results in 2023).
 export const howtoStep = z.object({ name: z.string(), text: z.string() });
 export const sourceEntry = z.object({
   title: z.string(),
@@ -144,7 +145,7 @@ export const guideFrontmatter = z
     color: claudeColor.optional(),
     depth: z.enum(["standard", "cornerstone"]).default("standard"),
     sources: z.array(sourceEntry).default([]),
-    howtoSteps: z.array(howtoStep).default([]), // procedural guides -> HowTo (AEO)
+    howtoSteps: z.array(howtoStep).default([]), // procedural guides -> "steps at a glance" (AEO)
     ...siteFields,
   })
   .strict();

@@ -1,7 +1,12 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Fragment } from "react";
 import { toolCategoryParams } from "@/lib/seo/params";
-import { toolCategoryCollection } from "@/lib/seo/collections";
+import {
+  toolCategoryCollection,
+  toolCategoryRoundups,
+} from "@/lib/seo/collections";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import { CollectionView } from "@/components/content/CollectionView";
 
@@ -31,6 +36,7 @@ export default async function Page({ params }: { params: Params }) {
   const { category } = await params;
   const c = toolCategoryCollection(category);
   if (!c) notFound();
+  const roundups = toolCategoryRoundups(category);
   return (
     <CollectionView
       title={c.title}
@@ -38,6 +44,24 @@ export default async function Page({ params }: { params: Params }) {
       path={`/tools/category/${category}`}
       items={c.items}
       crumbs={c.crumbs}
+      intro={
+        roundups.length > 0 && (
+          <p className="mt-4 text-sm">
+            {roundups.length === 1 ? "Roundup" : "Roundups"}:{" "}
+            {roundups.map((g, i) => (
+              <Fragment key={g.href}>
+                {i > 0 && " · "}
+                <Link
+                  href={g.href}
+                  className="font-medium text-primary hover:underline"
+                >
+                  {g.title}
+                </Link>
+              </Fragment>
+            ))}
+          </p>
+        )
+      }
     />
   );
 }

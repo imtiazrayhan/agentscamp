@@ -131,7 +131,7 @@ export function loadTools(): ToolItem[] {
     return {
       type: "tool",
       category: fm.category as string,
-      title: (fm.title as string) ?? titleCase(doc.slug),
+      title: (fm.title as string) ?? (fm.name as string),
       description: fm.description as string,
       color: fm.color as ToolItem["color"],
       url: fm.url as string,

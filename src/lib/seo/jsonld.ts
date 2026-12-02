@@ -145,12 +145,16 @@ function dateFields(item: ContentItem): Node {
 /** Org author today; Person seam for when real bylines exist (no fabricated credentials). */
 function authorNode(item: ContentItem): Node {
   const author = (item as GuideItem).author;
-  if (author && author !== site.name)
+  if (author && author !== site.name) {
+    // One stable id per author (e.g. /about#imtiaz-rayhan), shared by every page they wrote.
+    const key = author.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
     return {
       "@type": "Person",
+      "@id": `${site.url}/about#${key}`,
       name: author,
       url: `${site.url}/about#who-writes-this`,
     };
+  }
   return { "@id": ORG_ID };
 }
 
@@ -164,22 +168,6 @@ function faqNode(item: ContentItem, path: string): Node | null {
       "@type": "Question",
       name: f.q,
       acceptedAnswer: { "@type": "Answer", text: f.a },
-    })),
-  };
-}
-
-function howtoNode(item: ContentItem, path: string): Node | null {
-  if (item.type !== "guide" || !item.howtoSteps.length) return null;
-  return {
-    "@type": "HowTo",
-    "@id": entityId(path, "howto"),
-    name: item.title,
-    description: item.description,
-    step: item.howtoSteps.map((s, i) => ({
-      "@type": "HowToStep",
-      position: i + 1,
-      name: s.name,
-      text: s.text,
     })),
   };
 }
@@ -325,8 +313,6 @@ export function graphFor(item: ContentItem): Node {
   ];
   const faq = faqNode(item, path);
   if (faq) nodes.push(faq);
-  const howto = howtoNode(item, path);
-  if (howto) nodes.push(howto);
 
   return { "@context": "https://schema.org", "@graph": nodes };
 }

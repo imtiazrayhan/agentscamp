@@ -66,7 +66,7 @@ const CATEGORY_OVERRIDES: Record<string, string> = {
   "command/product":
     "Slash commands for product work in Claude Code: draft a PRD from rough notes, cut it to an MVP scope, and validate an interview scorecard before it is used.",
   "command/marketing":
-    "Slash commands for marketing work in Claude Code: repurpose content, check a draft against your brand voice.",
+    "Slash commands for marketing work in Claude Code: repurpose content and check a draft against your brand voice. Copy-paste or CLI install.",
   "command/design":
     "Slash commands for design work in Claude Code: critique a UI screenshot against a fixed checklist, and extract design tokens from a stylesheet or theme.",
   "command/analytics":
@@ -78,9 +78,9 @@ const CATEGORY_OVERRIDES: Record<string, string> = {
   "agent/marketing":
     "Subagents for marketers: an editor that fixes voice and flags every unsourced claim, an SEO reviewer, and reviewers for captions, translations, and speech.",
   "agent/design":
-    "Subagents for designers: a design-systems librarian that keeps tokens, components, and Figma in sync.",
+    "Claude Code subagents for designers: a design-systems librarian that keeps tokens, components, and Figma in sync. Copy-paste or CLI install.",
   "agent/analytics":
-    "Subagents for analysts: a reviewer that checks an analysis for methodological errors before it ships.",
+    "Claude Code subagents for analysts: a reviewer that checks an analysis for methodological errors before it ships. Copy-paste or CLI install.",
   "agent/sales":
     "Subagents for sales teams: research and review agents that check prospect facts, CRM notes, and outbound drafts before anything reaches a buyer.",
 };
@@ -141,6 +141,30 @@ const TOOL_CATEGORY_OVERRIDES: Record<string, (n: number) => string> = {
     `${n} AI sales and revenue tools — prospecting, enrichment, conversation intelligence, and outbound workflows — compared on pricing and fit.`,
   voice: (n) =>
     `${n} AI voice, speech-to-text, and text-to-speech tools and APIs — latency, voice quality, pricing models, and where each fits in production.`,
+};
+
+// Roundup guides a tool category page links to, best match first. Chosen by
+// hand, not inferred: counting shared tools would send /tools/category/design
+// to the video roundup. Values are guide slugs; an unknown slug fails the build.
+const TOOL_CATEGORY_ROUNDUPS: Record<string, string[]> = {
+  "app-builder": ["best-ai-app-builders-2026"],
+  analytics: ["best-ai-tools-for-data-analysts-2026"],
+  assistant: ["best-chatgpt-alternatives-2026"],
+  browser: ["best-ai-browsers-2026"],
+  cli: ["ai-coding-agents-cli-2026"],
+  design: ["best-ai-tools-for-designers-2026"],
+  evaluation: ["best-llm-eval-tools-2026"],
+  extension: ["best-github-copilot-alternatives-2026"],
+  marketing: ["best-ai-tools-for-marketers-2026"],
+  mcp: ["best-mcp-servers-2026"],
+  observability: ["best-llm-observability-tools-2026"],
+  review: ["best-ai-code-review-tools-2026"],
+  sales: ["best-ai-sales-tools-2026"],
+  voice: [
+    "best-voice-agent-platforms-2026",
+    "best-stt-apis-2026",
+    "best-tts-apis-2026",
+  ],
 };
 
 export interface Collection {
@@ -318,7 +342,7 @@ export function toolAlternativesCollection(
   return {
     tool,
     title: `${tool.title} Alternatives`,
-    description: `${alts.length} alternatives to ${tool.title} — free and paid AI tools covering similar jobs, with pricing, trade-offs, and standout strengths.`,
+    description: `${alts.length} ${alts.length === 1 ? "alternative" : "alternatives"} to ${tool.title} — free and paid AI tools covering similar jobs, with pricing, trade-offs, and standout strengths.`,
     items: alts,
     crumbs: [
       { label: "Home", href: "/" },
@@ -358,4 +382,19 @@ export function comparisonGuidesByAlt(
     if (matches.length) byAlt.set(alt.slug, matches);
   }
   return byAlt;
+}
+
+/** The roundup guides a tool category page links to (TOOL_CATEGORY_ROUNDUPS). */
+export function toolCategoryRoundups(category: string): GuideItem[] {
+  const slugs = TOOL_CATEGORY_ROUNDUPS[category] ?? [];
+  if (!slugs.length) return [];
+  const guides = getContentByType<GuideItem>("guide");
+  return slugs.map((slug) => {
+    const guide = guides.find((g) => g.slug === slug);
+    if (!guide)
+      throw new Error(
+        `TOOL_CATEGORY_ROUNDUPS: no guide "${slug}" for tool category "${category}"`,
+      );
+    return guide;
+  });
 }

@@ -4,8 +4,8 @@ export const site = {
   tagline: "Your hub for everything AI",
   description:
     "Guides, an AI tool directory, and a plain-language glossary for developers, founders, marketers, designers, and analysts, plus installable Claude Code skills.",
-  /** Square brand mark used for schema.org Organization.logo (served at /icon.svg). */
-  logo: "/icon.svg",
+  /** Square brand mark for schema.org Organization.logo (180×180 PNG, served at /apple-icon.png). */
+  logo: "/apple-icon.png",
   /** Inbox (on Resend) that the /contact form delivers to. */
   contactEmail: "contact@agentscamp.com",
   /** Official X handle used in Twitter cards and footer/about entity links. */
