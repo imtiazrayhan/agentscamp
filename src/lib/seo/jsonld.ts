@@ -7,6 +7,7 @@ import { contentTypes } from "@/lib/content/registry";
 import { getContentByType } from "@/lib/content";
 import { titleCaseLabel } from "@/lib/format";
 import { site, locale } from "@/lib/site";
+import { authorFor } from "@/lib/authors";
 import { canonicalUrl, markdownUrl } from "./artifact";
 
 /**
@@ -148,11 +149,19 @@ function authorNode(item: ContentItem): Node {
   if (author && author !== site.name) {
     // One stable id per author (e.g. /about#imtiaz-rayhan), shared by every page they wrote.
     const key = author.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    // Same record as the visible author box (lib/authors.ts).
+    const profile = authorFor(author);
     return {
       "@type": "Person",
       "@id": `${site.url}/about#${key}`,
       name: author,
       url: `${site.url}/about#who-writes-this`,
+      ...(profile
+        ? {
+            description: profile.bio,
+            sameAs: profile.profiles.map((p) => p.url),
+          }
+        : {}),
     };
   }
   return { "@id": ORG_ID };

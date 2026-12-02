@@ -8,6 +8,7 @@ import { Toc } from "./Toc";
 import { MobileToc } from "./MobileToc";
 import { ArticleMeta } from "./ArticleMeta";
 import { FiledUnder } from "./FiledUnder";
+import { AuthorBox } from "./AuthorBox";
 import { StepsAtAGlance, KeyTakeaways } from "./ArticleBoxes";
 import { extractToc } from "@/lib/toc";
 import { breadcrumbsFor, graphFor, jsonLdHtml } from "@/lib/seo/jsonld";
@@ -122,6 +123,7 @@ export function GuideDetail({
           <Sources sources={item.sources} />
           <FaqSection faq={item.faq} />
           <FiledUnder item={item} />
+          <AuthorBox name={item.author} />
         </div>
 
         {withToc && (
