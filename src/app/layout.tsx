@@ -72,6 +72,8 @@ export default function RootLayout({
           data-site="pk_live_a43efd374f1ffb75adf9f0cf"
           data-mode="first-party"
           data-friction="true"
+          data-vitals="true"
+          data-errors="true"
         />
         <script
           async
