@@ -80,8 +80,6 @@ related: ["tool:cline", "tool:kilo-code", "tool:roo-code", "tool:continue", "too
 
 Roo Code is no longer maintained: its VS Code extension shut down on May 15, 2026, the GitHub repository is archived, and its README sends users to ZooCode, a community fork, and to [Cline](/tools/cline), the project Roo was forked from. That leaves two maintained agents from the same family tree. Pick Cline for the original Apache-2.0 agent with the widest reach; pick [Kilo Code](/tools/kilo-code) if you liked Roo's multi-mode workflow, because its agents map closest and Kilo publishes a Roo migration guide.
 
-*Last reviewed: November 2026.*
-
 ## Where each project stands in November 2026
 
 | | Cline | Kilo Code | Roo Code |

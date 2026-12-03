@@ -89,8 +89,6 @@ related: ["tool:github-copilot", "tool:cursor", "tool:windsurf", "tool:kiro", "t
 
 The best GitHub Copilot alternative for most developers in 2026 is [Cursor](/tools/cursor) if you'll switch editors, and [Cline](/tools/cline) if you won't: it's free, open source, and runs in VS Code and JetBrains with any model. Pick [Tabnine](/tools/tabnine) when code can't leave your network, and [Claude Code](/tools/claude-code) or [Codex CLI](/tools/codex-cli) when you want a terminal agent rather than autocomplete.
 
-*Last reviewed: November 2026.*
-
 Prices change often; each tool page lists current pricing.
 
 ## Why developers are looking past Copilot

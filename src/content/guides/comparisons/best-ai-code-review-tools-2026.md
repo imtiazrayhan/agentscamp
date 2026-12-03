@@ -75,8 +75,6 @@ related: ["tool:coderabbit", "tool:greptile", "tool:qodo", "tool:github-copilot"
 
 AI code review went from novelty to necessity for one reason: **AI writes the code now.** With agents producing a large share of every diff, the bottleneck moved to verification, and a reviewer that reads every line with repository-wide context, never tires, and learns your standards is the cheapest verification you can add. Here is the 2026 field, with what each is genuinely best at and where each one costs you something. Prices are on the tool pages so this page can stay accurate between reviews.
 
-*Last reviewed: September 2026.*
-
 ## The summary table
 
 | Tool | What it's for | Pricing model | Best for |
@@ -97,7 +95,7 @@ AI code review went from novelty to necessity for one reason: **AI writes the co
 
 ### Greptile — the bug-hunter that learns your taste
 
-[Greptile](/tools/greptile) builds a graph index of the repository and turns a swarm of agents loose on the diff, checking style, security, and logic against the code around it rather than the diff alone. Its distinctive feature is that it trains on your reactions: thumbs-up and thumbs-down responses and your replies teach it what matters, and Greptile's own documentation states that after two to three weeks it stops commenting on things you do not care about. It covers GitHub, GitLab and Bitbucket Cloud on all plans, adds GitHub Enterprise Server, GitLab Self-Managed, Bitbucket Data Center and Gitea on Enterprise, self-hosts inside your own AWS account with your own model providers, and is free for qualified open-source projects. TREX, an agent that writes and runs tests for each pull request in a sandbox, is in early access.
+[Greptile](/tools/greptile) builds a graph index of the repository and turns a swarm of agents loose on the diff, checking style, security, and logic against the code around it rather than the diff alone. Its distinctive feature is that it trains on your reactions: thumbs-up and thumbs-down responses and your replies teach it what matters, and Greptile's own documentation states that after two to three weeks it stops commenting on things you do not care about. It covers GitHub, GitLab and Bitbucket Cloud on all plans, adds GitHub Enterprise Server, GitLab Self-Managed, Bitbucket Data Center and Gitea on Enterprise, self-hosts inside your own AWS account with your own model providers, and is free for qualified open-source projects. TREX, an agent that writes and runs tests for each pull request in a sandbox, is in early access as of November 2026.
 
 **Verdict:** the pick when the thing you actually want is fewer bugs reaching main, and you are willing to spend a few weeks training it. The trade is a narrower platform list and a paid-only footing outside open source.
 

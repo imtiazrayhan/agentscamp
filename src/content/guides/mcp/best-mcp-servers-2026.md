@@ -30,7 +30,7 @@ related: ["guide:claude-code-mcp-setup", "guide:mcp-vs-a2a", "guide:govern-mcp-s
 audience: ["developers", "ai-engineers"]
 ---
 
-*Last reviewed: November 2026.* The official MCP Registry now lists 65,000+ server entries across 32,600+ distinct repositories under the Linux Foundation — which means the catalog is no longer the problem; **the shortlist is.** This is ours: the servers that earn a slot in real 2026 workflows, organized by what they're for, with the honest caveats. (New to the mechanics? [Adding MCP Servers to Claude Code](/guides/mcp/claude-code-mcp-setup) covers transports, scopes, and auth.)
+The official MCP Registry now lists 65,000+ server entries across 32,600+ distinct repositories under the Linux Foundation — which means the catalog is no longer the problem; **the shortlist is.** This is ours: the servers that earn a slot in real 2026 workflows, organized by what they're for, with the honest caveats. (New to the mechanics? [Adding MCP Servers to Claude Code](/guides/mcp/claude-code-mcp-setup) covers transports, scopes, and auth.)
 
 ## The default three
 

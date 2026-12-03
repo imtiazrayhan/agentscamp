@@ -73,8 +73,6 @@ related: ["tool:perplexity-comet", "tool:dia-browser", "tool:claude-for-chrome",
 
 **The best AI browser in 2026 is [Perplexity Comet](/tools/perplexity-comet) for most people**: it is free, it runs on Mac, Windows, iOS and Android, it keeps your Chrome extensions, and its assistant can read across your tabs and act. [Dia](/tools/dia-browser) is the pick when your work lives in Slack, Notion, Jira and Google Workspace and you want a browser that reads those apps rather than clicks for you. [Claude in Chrome](/tools/claude-for-chrome) is the pick for paid Claude users who want an agent inside the Chrome they already have. The assistants built into Chrome and Edge matter mainly for what they gate behind subscriptions and U.S. availability, and ChatGPT Atlas, the obvious comparison a year ago, stopped working on August 9, 2026. Prices are not quoted here; each tool page carries current plans with dates.
 
-*Last reviewed: October 2026.*
-
 An [agentic browser](/glossary/agentic-browser) is one where the assistant can read what you see and act on pages, not just chat beside them. Three shapes exist: new browsers built around the assistant (Comet, Dia, Opera Neon), assistants built into a browser you already use (Gemini in Chrome, Copilot in Edge, Brave Leo), and an extension that turns your existing browser into an agent (Claude in Chrome). The shape decides the switching cost; the agent mode decides the risk.
 
 ## The summary table

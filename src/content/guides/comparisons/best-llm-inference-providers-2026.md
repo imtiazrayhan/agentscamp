@@ -116,8 +116,6 @@ related: ["tool:groq", "tool:fal", "tool:cerebras", "tool:together-ai", "tool:fi
 
 The best LLM inference provider in 2026 depends on the workload you're serving. For the lowest latency on open models, use [Groq](/tools/groq) or [Cerebras](/tools/cerebras); for generative media plus autoscaling custom deployments (including your own vLLM or SGLang Docker server) and dedicated H100 compute, use [fal](/tools/fal); for the broadest managed open-model catalogue with fine-tuning, [Together AI](/tools/together-ai) or [Fireworks AI](/tools/fireworks-ai); for custom AI model training (RL post-training) paired with dedicated Blackwell serving and workload-trained routers, [Applied Compute](/tools/applied-compute); for your own models on dedicated or programmable GPUs, [Baseten](/tools/baseten) or [Modal](/tools/modal); and for long-tail open media models, [Replicate](/tools/replicate), which Cloudflare has owned since December 2025. Most of the LLM hosts speak an OpenAI-compatible API, so you can keep two in play behind a router and switch on speed, price or availability.
 
-*Last reviewed: December 2026.*
-
 Prices change often; each tool page lists current pricing, and the [LLM API pricing guide](/guides/advanced/llm-api-pricing-2026) compares per-token rates across major models.
 
 ## The summary table

@@ -61,8 +61,6 @@ related: ["guide:claude-code-for-marketers", "guide:claude-vs-chatgpt-for-writin
 
 The best AI writing tool in 2026 is whichever one fits the job in front of you, because the six tools here split into two kinds. Four are general assistants that write anything ([Claude](/tools/claude), [ChatGPT](/tools/chatgpt), [Gemini](/tools/gemini), [Microsoft 365 Copilot](/tools/microsoft-copilot)); two are marketing platforms that wrap a model in brand governance and workflows ([Jasper](/tools/jasper), [Copy.ai](/tools/copy-ai)). The prose quality gap between them is small. The gap in voice control, output format, and where the draft lands is not. This page compares them by job; the [marketers roundup](/guides/comparisons/best-ai-tools-for-marketers-2026) places them in the wider stack, and [Claude Code for marketers](/guides/marketing/claude-code-for-marketers) is the pillar for teams building the whole workflow on Claude.
 
-*Last reviewed: September 2026.*
-
 ## The summary table
 
 | Tool | Kind | Pricing model | Voice control | Best for |

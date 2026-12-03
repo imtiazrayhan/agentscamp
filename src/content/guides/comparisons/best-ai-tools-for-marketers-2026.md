@@ -111,8 +111,6 @@ The best AI tools for marketers in 2026 are the ones that map to a job you run e
 
 When the recurring job is finding and reusing media, start with [reviewed asset metadata](/guides/marketing/ai-digital-asset-metadata) and a [known-example asset search test](/guides/marketing/ai-asset-search-acceptance-test). These workflows help you assess whether a catalog returns the intended asset version.
 
-*Last reviewed: November 2026.*
-
 ## The summary table
 
 | Tool | Category | Pricing model | Best for |

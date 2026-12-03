@@ -30,7 +30,7 @@ faq:
 related: ["tool:cursor", "tool:claude-code", "tool:github-copilot", "tool:windsurf", "guide:what-is-claude-code", "guide:choosing-the-right-model", "guide:installing-claude-code"]
 ---
 
-*Last reviewed: November 2026.* If you're choosing an AI coding tool in 2026, the headline features have converged: every serious option now offers inline completion, a chat panel, and an autonomous **agent mode** that edits multiple files and runs commands. So the question is no longer "which one has an agent" — it's **where the tool runs, how much autonomy it takes, how it handles your codebase as context, and how it charges you.** This guide compares the four most widely used as of November 2026: **Cursor** (a SpaceX company since its $60B all-stock acquisition closed on August 14, 2026), **Claude Code**, **GitHub Copilot**, and **Windsurf** (now Devin Desktop).
+If you're choosing an AI coding tool in 2026, the headline features have converged: every serious option now offers inline completion, a chat panel, and an autonomous **agent mode** that edits multiple files and runs commands. So the question is no longer "which one has an agent" — it's **where the tool runs, how much autonomy it takes, how it handles your codebase as context, and how it charges you.** This guide compares the four most widely used as of November 2026: **Cursor** (a SpaceX company since its $60B all-stock acquisition closed on August 14, 2026), **Claude Code**, **GitHub Copilot**, and **Windsurf** (now Devin Desktop).
 
 ## The fastest way to decide: form factor
 

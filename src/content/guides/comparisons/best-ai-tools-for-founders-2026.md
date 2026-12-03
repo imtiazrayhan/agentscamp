@@ -94,8 +94,6 @@ related: ["guide:claude-code-for-non-developers", "guide:claude-for-founders", "
 
 The best AI tools for founders in 2026 are not the most powerful ones; they are the ones that map to a job you actually have this quarter. This list sorts 23 tools into five jobs, gives each a one-line reason to exist in a founder's stack, and ends every category with a verdict. Every tool links to its own page, where the current plans and limits live; this page stays deliberately free of prices so it can stay honest between reviews.
 
-*Last reviewed: November 2026.*
-
 ## The summary table
 
 | Tool | Category | Pricing model | Best for |

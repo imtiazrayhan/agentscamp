@@ -66,8 +66,6 @@ related: ["tool:vapi", "tool:retell-ai", "tool:bland-ai", "tool:livekit", "tool:
 
 For most teams shipping a phone or web voice agent in 2026, the buy-side default is [Vapi](/tools/vapi) if developers own the project and [Retell AI](/tools/retell-ai) if an operations team does; [Bland AI](/tools/bland-ai) is the pick for regulated enterprises that want one vendor running its own models. When voice is the product and you want to own the pipeline, build on [LiveKit](/tools/livekit) Agents or [Pipecat](/tools/pipecat), the two open-source frameworks. [ElevenLabs](/tools/elevenlabs) Agents (branded ElevenAgents on the site as of October 2026) is the platform to choose when its voices are the point; the OpenAI Realtime API is a model API that several of these platforms expose, not a platform.
 
-*Last reviewed: October 2026.*
-
 Every platform here is usage-priced per minute (the OpenAI API per token) and the numbers change often, so this roundup quotes no prices; see each tool page for dated figures. We quote no latency or market-share claims either; every vendor publishes its own.
 
 ## The summary table

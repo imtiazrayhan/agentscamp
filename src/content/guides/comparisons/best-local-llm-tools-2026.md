@@ -75,8 +75,6 @@ related: ["tool:ollama", "tool:lm-studio", "tool:jan", "tool:llama-cpp", "tool:v
 
 Running models locally stopped being a hobbyist stunt. Privacy-sensitive work, offline use, zero-marginal-cost experimentation and plain curiosity all justify it, and the tooling matured into a clean stack. The 2026 field is really **one ecosystem** — GGUF models on llama.cpp-lineage engines — wrapped several ways for several jobs, plus a serving engine that takes over when the job stops being local. This page describes pricing models rather than prices; the tool pages carry the current numbers.
 
-*Last reviewed: September 2026.*
-
 ## The summary table
 
 | Tool | What it's for | Pricing model | Best for |

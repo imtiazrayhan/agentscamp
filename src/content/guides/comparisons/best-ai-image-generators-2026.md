@@ -78,8 +78,6 @@ For design work in 2026, pick an image generator by what it does after the first
 
 For assets that must work in a 3D scene, the [AI mesh review workflow](/guides/design/review-ai-generated-3d-meshes) checks supplied geometry evidence and the [PBR texture import workflow](/guides/design/review-ai-pbr-texture-imports) records the target material setup and actual viewer observations.
 
-*Last reviewed: November 2026.*
-
 ## The comparison
 
 | Tool | Text in image | Vector output | Style control | Commercial use | API | Pricing model |
@@ -93,7 +91,7 @@ For assets that must work in a 3D scene, the [AI mesh review workflow](/guides/d
 
 ## Ideogram: when the words are the design
 
-Ideogram built its reputation on rendering legible text, and in 2026 it went one step further. Generate a poster, book cover, or social graphic, press Layerize Text, and every line of text becomes a separate selectable layer you can rewrite, change the font of, or resize, with the visual design left as generated. Ideogram documents it as beta, notes that it works best on clear straight type rather than curved or decorative lettering, and makes it available on every plan including the free one, as well as through a Layerize endpoint in the API.
+Ideogram built its reputation on rendering legible text, and in 2026 it went one step further. Generate a poster, book cover, or social graphic, press Layerize Text, and every line of text becomes a separate selectable layer you can rewrite, change the font of, or resize, with the visual design left as generated. Ideogram documents it as beta as of November 2026, notes that it works best on clear straight type rather than curved or decorative lettering, and makes it available on every plan including the free one, as well as through a Layerize endpoint in the API.
 
 Around that sit styles, character consistency, custom model training on higher tiers, an ad resizer, a background remover, and an MCP server, running **Ideogram 4.5** in the app and API. Pricing is credit-based: a free tier with slow credits for eligible accounts, then Plus, Pro, Team, and Enterprise plans (plus pay-as-you-go credits) that add priority credits, private generation, and larger queues, with API usage billed separately. Ideogram also released quantized **Ideogram 4.0** weights on Hugging Face under a non-commercial license with Apache-2.0 inference code, and sells a self-serve commercial license for self-hosting them.
 

@@ -75,8 +75,6 @@ related: ["tool:mastra", "tool:langchain", "tool:langgraph", "tool:vercel-ai-sdk
 
 **Pick [Mastra](/tools/mastra) if your team writes only TypeScript and wants one framework that ships agents, workflows, memory, evals and tracing together; pick [LangChain](/tools/langchain) with [LangGraph](/tools/langgraph) if you need Python parity, LangGraph's checkpointed runtime, or the [LangSmith](/tools/langsmith) platform.** Both shipped 1.0 recently (LangChain and LangGraph in October 2025, Mastra on January 20, 2026), so the decision turns on shape and licensing rather than maturity. LangChain.js and LangGraph.js are MIT throughout, while Mastra is Apache-2.0 except its `ee/` folders, governed by Mastra Enterprise Edition License v2.0 (effective September 22, 2026).
 
-*Last reviewed: November 2026.*
-
 ## What each project is in 2026
 
 ### Mastra: one TypeScript framework, batteries included

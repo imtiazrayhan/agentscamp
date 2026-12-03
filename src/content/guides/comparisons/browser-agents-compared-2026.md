@@ -72,8 +72,6 @@ related: ["tool:browser-use", "tool:stagehand", "tool:skyvern", "tool:playwright
 
 Giving AI a browser stopped being one product category. It is at least four, sorted by **who is driving**, and in 2026 it acquired a fifth entrant that most comparisons miss: the browser you are already logged into. The frameworks converged technically — everyone grounds in page structure, everyone reaches for vision when structure fails — while diverging sharply in posture. Map your job to the posture and the choice mostly makes itself. Prices live on the tool pages so this page stays accurate between reviews.
 
-*Last reviewed: November 2026.*
-
 ## The summary table
 
 | Tool | What it's for | Pricing model | Best for |

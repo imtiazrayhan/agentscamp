@@ -74,8 +74,6 @@ related: ["tool:manus", "tool:claude", "tool:claude-cowork", "tool:chatgpt", "to
 
 This roundup covers agents that take a multi-step task from a knowledge worker and finish it. Coding agents are in the [best Claude Code alternatives](/guides/comparisons/best-claude-code-alternatives-2026). Each tool page lists current plans with dates.
 
-*Last reviewed: November 2026.*
-
 ## The summary table
 
 | Agent | Where it runs | Approval controls | Documented limit |

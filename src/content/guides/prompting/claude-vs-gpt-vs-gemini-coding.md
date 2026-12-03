@@ -28,7 +28,7 @@ faq:
 related: ["tool:claude-code", "tool:codex-cli", "tool:gemini-cli", "tool:antigravity", "guide:choosing-the-right-model", "guide:claude-code-vs-codex-cli", "guide:agent-frameworks-2026"]
 ---
 
-*Last reviewed: November 2026.* The honest version of this comparison starts with a confession: **all three families write excellent code**, the benchmark gaps are narrow and perishable, and anyone declaring a permanent winner is selling something. What *doesn't* shift monthly is each family's posture — what it's optimized for, what's built around it, and how it fails. That's worth comparing.
+The honest version of this comparison starts with a confession: **all three families write excellent code**, the benchmark gaps are narrow and perishable, and anyone declaring a permanent winner is selling something. What *doesn't* shift monthly is each family's posture — what it's optimized for, what's built around it, and how it fails. That's worth comparing.
 
 ## The short answer
 

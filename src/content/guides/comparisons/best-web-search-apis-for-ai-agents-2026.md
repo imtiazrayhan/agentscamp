@@ -129,8 +129,6 @@ related: ["tool:context-dev", "tool:tavily", "tool:exa", "tool:brave-search-api"
 
 Most agents need two web APIs, not one: a search API that returns ranked results and an extractor that turns pages into clean text. You can buy those separately or get both from one vendor. [Context.dev](/tools/context-dev) does both on one key, searching the web and scraping any URL into Markdown or schema-shaped JSON, and [Tavily](/tools/tavily), owned by Nebius since February 2026, is the established one-key default. [Exa](/tools/exa), the [Brave Search API](/tools/brave-search-api), [Parallel](/tools/parallel) and [Keenable](/tools/keenable) are the strongest choices if you want results from an independent index, while [Jina Reader](/tools/jina-reader), [Firecrawl](/tools/firecrawl) and String win when the job is extraction.
 
-*Last reviewed: December 2026.*
-
 Prices change often; the linked tool pages and vendor pricing docs list current pricing.
 
 ## The summary table

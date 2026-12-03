@@ -98,8 +98,6 @@ related: ["guide:claude-design-guide", "guide:claude-design-vs-figma-make", "gui
 
 The best AI tools for designers in 2026 are the ones that map to a job you already do: getting to a clickable prototype, shipping a site, generating an image you can legally publish, or handing a design to the codebase without it being redrawn. This page sorts 16 tools into six jobs and ends every section with a verdict. Prices live on the tool pages so this list stays honest between reviews. If you are deciding whether your stack should center on Claude, start with the [Claude Design guide](/guides/design/claude-design-guide), the pillar this list hangs off.
 
-*Last reviewed: November 2026.*
-
 ## The summary table
 
 | Tool | Category | Pricing model | Best for |

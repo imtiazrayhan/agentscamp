@@ -70,8 +70,6 @@ related: ["tool:granola", "tool:otter-ai", "tool:fathom", "tool:fireflies", "gui
 
 **The best AI meeting note taker in 2026 depends on one question: do you want a bot in the call?** If not, [Granola](/tools/granola) is the answer; it captures from your device audio, works with any meeting app and stores no audio. If a visible recorder is fine, [Fathom](/tools/fathom) gives you unlimited free recordings with video, [Otter.ai](/tools/otter-ai) gives you the live transcript everyone can follow plus a layer of agents, and [Fireflies](/tools/fireflies) gives you the longest language list, the broadest integrations and the most established MCP server. tl;dv sits between them as a collaboration-first option, and the notetakers built into Zoom, Google Meet and Microsoft Teams are worth trying first if you already pay for the suite. Prices change often; each tool page lists current plans with dates.
 
-*Last reviewed: October 2026.*
-
 ## The summary table
 
 | Tool | Capture method | Platforms | Agentic extras | Integrations |

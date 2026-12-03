@@ -80,8 +80,6 @@ related: ["tool:runway", "tool:kling", "tool:veed", "tool:luma", "tool:midjourne
 
 The best AI video generator in 2026 depends on whether you want a model or a platform. [Kling](/tools/kling) has the deepest native specs from one vendor: Kling 4.0 generates 30-second clips with audio, Omni reference, and keyframes, and the 3.0 series does native 4K with multilingual dialogue. [Runway](/tools/runway) is the broadest platform: its own Gen-4.5, Aleph 2.0 editing, Act-Two capture, 54 hosted models including Kling 3.0, Adobe plugins, MCP, and an API. Google's Veo 3.1 and Gemini Omni Flash are the audio-first picks in Google's apps and API, Luma's Ray3.2 is built for post-production, MiniMax H3 and Wan2.2 are the open-weight options, Pika is an app layer over a hundred models, ChatCut puts Seedance 2.5, Kling 4.0, MiniMax H3, and Gemini Omni on one editing timeline, and OpenAI's Sora is discontinued. Prices are left to the tool pages.
 
-*Last reviewed: October 2026.*
-
 ## The comparison
 
 | Tool | Current model | Max clip / resolution | Native audio | Image-to-video | API | Commercial use / ownership |

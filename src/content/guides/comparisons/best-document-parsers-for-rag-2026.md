@@ -79,8 +79,6 @@ related: ["tool:docling", "tool:marker", "tool:llamaparse", "tool:reducto", "too
 
 For most RAG teams, the right first parser in 2026 is [Docling](/tools/docling): it is MIT-licensed, runs on your own hardware, and handles layout, reading order, tables and OCR with no vendor in the loop. Pay for a managed API when your documents or your compliance bar justify a per-page bill: [LlamaParse](/tools/llamaparse) or [Reducto](/tools/reducto) for complex layouts and private deployment, [Mistral OCR](/tools/mistral-ocr) for OCR at volume over a plain API. [Marker](/tools/marker) is the fast local alternative if its model license fits your company, and [Unstructured](/tools/unstructured) is the pick when parsing is one step in a connector-driven ingestion pipeline.
 
-*Last reviewed: September 2026.*
-
 Prices change often; each tool page lists current pricing. This page compares what decides eligibility before accuracy does: deployment, license, OCR and output.
 
 ## The summary table

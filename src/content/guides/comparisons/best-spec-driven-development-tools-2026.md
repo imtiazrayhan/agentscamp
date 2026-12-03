@@ -70,8 +70,6 @@ related: ["tool:spec-kit", "tool:kiro", "tool:taskmaster", "guide:spec-driven-de
 
 **GitHub Spec Kit is the best spec-driven development tool for most teams in 2026.** It is open source, it works inside the coding agent you already use, and it covers the whole loop from spec to plan to tasks to implementation, with a final step that checks the code against the spec. [Kiro](/tools/kiro) is the pick if you want specs built into the editor rather than added to it. OpenSpec suits teams whose work is mostly changes to an existing codebase. [Taskmaster](/tools/taskmaster) is narrower: it turns a PRD into a tracked task list. BMAD Method packages a whole agile development method for teams that want more structure. Agent OS and cc-sdd are lighter add-ons for standards and long-running implementation.
 
-*Last reviewed: November 2026.*
-
 ## The spec → plan → tasks loop
 
 [Spec-driven development](/guides/workflow/spec-driven-development) moves your effort from correcting an agent mid-flight to writing down what you want first. GitHub's launch post for Spec Kit put it as "moving from 'code is the source of truth' to 'intent is the source of truth.'" Whatever the tool, the loop has the same stages:

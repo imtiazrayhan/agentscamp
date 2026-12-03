@@ -70,8 +70,6 @@ related: ["guide:claude-for-data-analysis", "guide:text-to-sql-with-claude", "gu
 
 Text-to-SQL tools in 2026 differ far less in model quality than in how they ground the model in your data. One retrieves known-good queries, one generates Python and SQL against dataframes, one reads a governed catalog, one refuses to write free-form SQL at all, and one makes you approve every cell. That choice, not the model behind it, decides whether the answers hold up. This page compares six routes on grounding, accuracy, safety, deployment, licensing, and pricing model. The definitions live in [text-to-SQL](/glossary/text-to-sql) and [semantic layer](/glossary/semantic-layer); the Claude-specific walkthrough is [text-to-SQL with Claude](/guides/analytics/text-to-sql-with-claude), and the wider stack is in [Claude for data analysis](/guides/analytics/claude-for-data-analysis).
 
-*Last reviewed: November 2026.*
-
 ## The summary table
 
 | Tool | How it grounds the model | Deployment | License | Pricing model |

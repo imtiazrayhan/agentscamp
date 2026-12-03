@@ -78,8 +78,6 @@ audience: ["founders", "designers"]
 
 The app-builder wave is [vibe coding](/glossary/vibe-coding) productized: describe software, watch it exist. The builders that matter in 2026 are not interchangeable, because they generate **different kinds of artifact** and hand you different amounts of infrastructure along with it. Choosing well means naming which artifact you are missing, then checking what backend, hosting, and exit path come attached. This page carries no prices so it can stay honest between reviews; each tool page has the current plans.
 
-*Last reviewed: November 2026.*
-
 ## The summary table
 
 | Tool | What it's for | Pricing model | Best for |

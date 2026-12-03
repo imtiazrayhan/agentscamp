@@ -73,8 +73,6 @@ related: ["tool:docker-mcp-toolkit", "tool:composio", "tool:portkey", "guide:gov
 
 **The best MCP gateway in 2026 is the one that fits where your agents and servers already run.** If you work in Docker, start with [Docker's open-source MCP Gateway](/tools/docker-mcp-toolkit), which Docker Desktop runs for you when the MCP Toolkit is on. If you want hosted connections to SaaS apps with managed OAuth and per-team endpoints, use [Composio](/tools/composio). If you self-host on Kubernetes, look at Microsoft's MCP Gateway and IBM ContextForge. If you already live on Cloudflare, Kong, AWS or Portkey, their gateways put MCP behind the identity and logging you already run. Obot is the open-source all-in-one, and Lasso is a small local proxy whose development has stalled. One former option is gone: Smithery shut down its hosting on October 31, 2026.
 
-*Last reviewed: November 2026.*
-
 ## What an MCP gateway does
 
 An [MCP gateway](/glossary/mcp-gateway) is a proxy between your agents and the MCP servers they call. Composio's definition is "a centralized security and control layer between AI agents and the MCP servers they call", where "all agentic traffic flows through one governed control point that enforces access policy, manages credentials, and records an audit trail." Microsoft calls its version "a reverse proxy and management layer for MCP servers". Every product below does some mix of five jobs:

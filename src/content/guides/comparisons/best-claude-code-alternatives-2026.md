@@ -87,8 +87,6 @@ related: ["tool:codex-cli", "tool:opencode", "tool:aider", "tool:cline", "tool:k
 
 The best Claude Code alternative for most developers in 2026 is OpenAI's [Codex CLI](/tools/codex-cli): open source under Apache-2.0, included even in ChatGPT's Free and Go plans, and able to run local models. The right replacement still depends on why you're leaving [Claude Code](/tools/claude-code), so the picks below are sorted by reason, every product gets a verdict, and a dated changelog shows what moved in 2026.
 
-*Last reviewed: November 2026.*
-
 Prices change often; each tool page lists current pricing. For what Claude's own plans include, see [Claude plans compared](/guides/getting-started/claude-plans-compared-2026).
 
 ## The short list

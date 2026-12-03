@@ -81,8 +81,6 @@ related: ["tool:chatgpt", "tool:claude", "tool:gemini", "tool:microsoft-copilot"
 
 **The best ChatGPT alternative in 2026 depends on what you use ChatGPT for.** For writing and careful work over your own files, [Claude](/tools/claude) is the strongest replacement. For research you need to cite, [Perplexity](/tools/perplexity) puts inline citations on every answer. If you want GPT, Claude and Gemini models without three subscriptions, [ChatLLM](/tools/chatllm) from Abacus.AI puts them in one app. If your company runs on Google Workspace or Microsoft 365, [Gemini](/tools/gemini) or [Microsoft Copilot](/tools/microsoft-copilot) is already inside the apps you use. [DeepSeek](/tools/deepseek) is the free app with open weights, [Grok](/tools/grok) the one for live news from X, and [Mistral Vibe](/tools/mistral-vibe), formerly Le Chat, the European option that bundles chat with a coding agent. For privacy, Duck.ai from DuckDuckGo lets you use several models anonymously. This guide quotes no prices; each tool page lists current plans with dates.
 
-*Last reviewed: November 2026.*
-
 ## The summary table
 
 | Assistant | Best for | Standout | Watch out for |

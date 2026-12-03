@@ -72,8 +72,6 @@ related: ["tool:llamaindex", "tool:langchain", "tool:langgraph", "tool:dspy", "t
 
 A RAG framework is the wiring between your documents and your model: it loads and [chunks](/glossary/chunking) data, builds an index, retrieves the right context, and hands it to the LLM. You can hand-roll all of that against a [vector database](/glossary/vector-database) and a model SDK, and for a single index it is worth it. Frameworks earn their keep once you need multiple retrieval strategies, reranking, evaluation and [agentic retrieval](/guides/concepts/agentic-rag). If the pattern is new to you, start with [how RAG works](/guides/concepts/how-rag-works). This page describes pricing models rather than prices; the tool pages carry the numbers.
 
-*Last reviewed: September 2026.*
-
 ## The summary table
 
 | Framework | What it's for | Pricing model | Best for |

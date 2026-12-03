@@ -74,8 +74,6 @@ related: ["tool:heygen", "tool:synthesia", "tool:veed", "tool:descript", "guide:
 
 **The best AI avatar video generator in 2026 depends on what the video is for.** [HeyGen](/tools/heygen) is the broadest: Avatar 6 (November 2026), video translation with voice cloning and lip-sync across 175+ languages, and a v3 API, CLI and MCP server. [Synthesia](/tools/synthesia) is built for enterprise training, with SCORM export that carries every translated version and live-only consent for personal avatars. Colossyan is the training-first alternative, D-ID is the developer and real-time option, and Captions (by Mirage) makes a twin from 10 seconds of footage for social video. [VEED](/tools/veed) and [Descript](/tools/descript) now include avatars inside the editor. Hour One was acquired by Wix in May 2025 and its standalone site is no longer live. Prices change often, so they are left to the tool pages.
 
-*Last reviewed: November 2026.*
-
 ## The summary table
 
 | Tool | Avatar model | Custom avatar from | Translation and dubbing | API | LMS export | Consent check |
