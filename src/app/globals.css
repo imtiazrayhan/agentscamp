@@ -347,6 +347,35 @@
   line-height: 1.75;
 }
 
+/* Tables in article bodies. The typography plugin sets them at 0.875em of the
+   18px body (15.75px) on a 1.7 line height, which stacked a seven-column
+   comparison into 150–180px rows inside the 41rem column. These are 14px on
+   1.5 with tighter cells. The first column names the row, so it stays put
+   while the rest scrolls sideways on a phone, painted with the page background
+   so scrolled cells pass under it rather than through it. */
+.prose table {
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+.prose thead th {
+  padding: 0 0.75rem 0.5rem;
+  text-wrap: balance;
+}
+.prose tbody td {
+  padding: 0.5rem 0.75rem;
+}
+.prose :is(thead th, tbody td):first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  padding-left: 0;
+  background: var(--background);
+  box-shadow: inset -1px 0 var(--border);
+}
+.prose :is(thead th, tbody td):last-child {
+  padding-right: 0;
+}
+
 /* The reading measure — one token for every long-form column. ~73 characters
    per line at the article's 18px size. */
 .measure {

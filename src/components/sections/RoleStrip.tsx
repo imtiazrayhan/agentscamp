@@ -21,7 +21,7 @@ export function RoleStrip({ roles }: { roles: RoleEntry[] }) {
   return (
     <Section
       title="Start where you are"
-      description="Eight curated paths through the hub — each opens with what to read first."
+      description="One path per role — each opens with what to read first."
       browseHref="/for"
       browseLabel="All roles"
     >

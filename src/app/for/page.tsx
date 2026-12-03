@@ -12,7 +12,7 @@ import { Button } from "@/components/ui/button";
 import { ContentGrid } from "@/components/content/ContentGrid";
 
 const DESCRIPTION =
-  "Pick your role — developer, AI engineer, DevOps, security, founder, marketer, designer, or analyst — for a curated path through guides, tools, and skills.";
+  "Pick your role — developer, AI engineer, DevOps, security, sales, founder, marketer, designer, or analyst — for a curated path of guides, tools, and skills.";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Start here",

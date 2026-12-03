@@ -12,8 +12,10 @@
  * This replaces 11 distinct h2 strings — text-2xl/xl/lg crossed with
  * bold/semibold, with and without tracking — and resolves two unrelated heading
  * systems that were both being used as section titles on the same page.
+ *
+ * Labels are set in Geist Mono, sentence case, to echo the `agentscamp`
+ * wordmark. Tracked capitals were the stock label of every template.
  */
 export const sectionHeading = "text-2xl font-bold tracking-tight";
 
-export const label =
-  "text-xs font-semibold uppercase tracking-wide text-muted-foreground";
+export const label = "font-mono text-xs font-medium text-muted-foreground";

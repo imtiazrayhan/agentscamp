@@ -19,7 +19,6 @@ import { Section } from "@/components/sections/Section";
 import { ContentGrid } from "@/components/content/ContentGrid";
 import { ContentCard } from "@/components/content/ContentCard";
 import { CopyButton } from "@/components/content/CopyButton";
-import { getColorClasses, cn } from "@/lib/utils";
 import { Panel } from "@/components/ui/panel";
 import { Badge } from "@/components/ui/badge";
 import { site } from "@/lib/site";
@@ -48,24 +47,12 @@ function BentoTile({
   featured: ContentItem[];
   span: string;
 }) {
-  const Icon = def.icon;
-  const accent = getColorClasses(def.id);
   const big = span.includes("row-span-2");
   return (
     <Panel variant="interactive" asChild className={span}>
       <Link href={def.basePath} className="group relative flex flex-col">
         <div className="flex items-center justify-between">
-          <span className="inline-flex items-center gap-2">
-            <span
-              className={cn(
-                "inline-flex size-7 items-center justify-center rounded-md",
-                accent.chip,
-              )}
-            >
-              <Icon className="size-4" />
-            </span>
-            <span className="text-sm font-semibold">{def.label}</span>
-          </span>
+          <span className="text-sm font-semibold">{def.label}</span>
           <span className="text-xs tabular-nums text-muted-foreground">
             {count.toLocaleString()}
           </span>
@@ -158,10 +145,7 @@ export default function Home() {
 
       {roleEntries.length > 0 && <RoleStrip roles={roleEntries} />}
 
-      <Section
-        title="Browse by type"
-        description="Six kinds of resource, from long-form guides to installable Claude Code artifacts."
-      >
+      <Section title="Browse by type">
         <div className="grid grid-cols-1 gap-4 sm:auto-rows-[1fr] sm:grid-cols-4">
           {contentTypeList.map((def) => (
             <BentoTile
@@ -199,7 +183,6 @@ export default function Home() {
       {latestGuides.length > 0 && (
         <Section
           title="Latest guides"
-          description="New tutorials and deep-dives"
           browseHref="/guides"
           browseLabel="All guides"
         >
@@ -226,7 +209,7 @@ export default function Home() {
               Code.{" "}
               <Link
                 href="/how-to-use#cli"
-                className="font-medium text-primary hover:underline"
+                className="font-medium text-foreground underline underline-offset-4 hover:decoration-2"
               >
                 How it works →
               </Link>

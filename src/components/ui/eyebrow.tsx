@@ -9,7 +9,7 @@ type EyebrowProps<T extends React.ElementType> = {
 } & Omit<React.ComponentPropsWithoutRef<T>, "as" | "className" | "children">;
 
 /**
- * The uppercase micro-label. It was already written identically in 12 of the 13
+ * The mono micro-label. It was already written identically in 12 of the 13
  * places that used it, which is the strongest possible argument for extracting
  * it — the system existed, it just had no name.
  */

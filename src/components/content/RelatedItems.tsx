@@ -3,6 +3,7 @@ import type { ContentItem } from "@/lib/content/types";
 import { contentTypes } from "@/lib/content/registry";
 import { getColorClasses, cn } from "@/lib/utils";
 import { sectionHeading } from "@/components/ui/typography";
+import { Eyebrow } from "@/components/ui/eyebrow";
 import { ContentGrid } from "./ContentGrid";
 
 export function RelatedItems({ items }: { items: ContentItem[] }) {
@@ -14,28 +15,23 @@ export function RelatedItems({ items }: { items: ContentItem[] }) {
         <ul>
         {items.map((item) => {
           const accent = getColorClasses(item.type);
-          const Icon = contentTypes[item.type].icon;
+          const def = contentTypes[item.type];
+          const Icon = def.icon;
           return (
             <li key={item.href}>
               <Link
                 href={item.href}
-                className="flex items-start gap-3 rounded-lg bg-secondary p-4 transition-colors hover:bg-secondary-hover"
+                className="block rounded-lg bg-secondary p-4 transition-colors hover:bg-secondary-hover"
               >
-                <span
-                  className={cn(
-                    "inline-flex size-7 shrink-0 items-center justify-center rounded-md",
-                    accent.chip,
-                  )}
-                >
-                  <Icon className="size-3.5" />
+                <Eyebrow as="span" className="flex items-center gap-1.5">
+                  <Icon className={cn("size-3.5", accent.text)} />
+                  {def.singular}
+                </Eyebrow>
+                <span className="mt-1 block truncate font-medium">
+                  {item.title}
                 </span>
-                <span className="min-w-0">
-                  <span className="block truncate font-medium">
-                    {item.title}
-                  </span>
-                  <span className="block truncate text-sm text-muted-foreground">
-                    {item.description}
-                  </span>
+                <span className="line-clamp-2 text-sm text-muted-foreground">
+                  {item.description}
                 </span>
               </Link>
             </li>

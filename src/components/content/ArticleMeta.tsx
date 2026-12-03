@@ -23,47 +23,51 @@ export function ArticleMeta({
   cornerstone: boolean;
 }) {
   const dates = pageDates({ date, updated, reviewed });
+  const items: React.ReactNode[] = [];
+  if (author)
+    items.push(
+      <>
+        By{" "}
+        <Link
+          href="/about#who-writes-this"
+          className="font-medium text-foreground hover:underline"
+        >
+          {author}
+        </Link>
+      </>,
+    );
+  if (dates.date)
+    items.push(
+      <>
+        {dates.label}{" "}
+        <time dateTime={dates.date}>{formatDate(dates.date)}</time>
+      </>,
+    );
+  if (dates.reviewed)
+    items.push(
+      <>
+        Reviewed{" "}
+        <time dateTime={dates.reviewed}>{formatDate(dates.reviewed)}</time>
+      </>,
+    );
+  items.push(<>{readingTime} min read</>);
+  if (cornerstone)
+    items.push(<span className="text-foreground">In-depth guide</span>);
+
+  // Each separator travels with the item after it, so a wrapped line on a
+  // phone never ends on a dangling "·".
   return (
     <p className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted-foreground">
-      {author && (
-        <>
-          <span>
-            By{" "}
-            <Link
-              href="/about#who-writes-this"
-              className="font-medium text-foreground hover:underline"
-            >
-              {author}
-            </Link>
-          </span>
-          <span aria-hidden>·</span>
-        </>
-      )}
-      {dates.date && (
-        <>
-          <span>
-            {dates.label}{" "}
-            <time dateTime={dates.date}>{formatDate(dates.date)}</time>
-          </span>
-          <span aria-hidden>·</span>
-        </>
-      )}
-      {dates.reviewed && (
-        <>
-          <span>
-            Reviewed{" "}
-            <time dateTime={dates.reviewed}>{formatDate(dates.reviewed)}</time>
-          </span>
-          <span aria-hidden>·</span>
-        </>
-      )}
-      <span>{readingTime} min read</span>
-      {cornerstone && (
-        <>
-          <span aria-hidden>·</span>
-          <span className="text-foreground">In-depth guide</span>
-        </>
-      )}
+      {items.map((item, i) => (
+        <span key={i} className="whitespace-nowrap">
+          {i > 0 && (
+            <span aria-hidden className="mr-2">
+              ·
+            </span>
+          )}
+          {item}
+        </span>
+      ))}
     </p>
   );
 }

@@ -21,7 +21,7 @@ export function SearchResults() {
   const params = useSearchParams();
   const initial = params.get("q") ?? "";
   const [q, setQ] = useState(initial);
-  const { ready, search } = useSearch(true);
+  const { ready, error, retry, search } = useSearch(true);
 
   useEffect(() => setQ(initial), [initial]);
 
@@ -54,7 +54,14 @@ export function SearchResults() {
       </label>
 
       <div className="mt-8">
-        {!ready && q && (
+        {error && (
+          <EmptyState
+            title="Search didn’t load"
+            description="Check your connection and try again."
+            action={<Button onClick={retry}>Retry</Button>}
+          />
+        )}
+        {!ready && !error && q && (
           <p className="text-sm text-muted-foreground">Loading index…</p>
         )}
         {ready && q && results.length === 0 && (

@@ -102,7 +102,7 @@ export function ContentCard({
         {item.description}
       </p>
 
-      {footer && <div className="mt-4">{footer}</div>}
+      {footer && <div className="mt-auto pt-4">{footer}</div>}
     </Panel>
   );
 }

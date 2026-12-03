@@ -8,6 +8,7 @@ import rehypeAutolinkHeadings from "rehype-autolink-headings";
 import rehypePrettyCode from "rehype-pretty-code";
 import rehypeReact from "rehype-react";
 import * as prod from "react/jsx-runtime";
+import { Children, isValidElement } from "react";
 import type { ComponentProps, ReactNode } from "react";
 import { Pre } from "./Pre";
 import { proseClasses } from "@/components/ui/prose";
@@ -30,10 +31,39 @@ function Anchor({ href, children, ...props }: ComponentProps<"a">) {
   );
 }
 
-/** Wide tables scroll inside the column rather than widening the reading measure. */
+function textOf(node: ReactNode): string {
+  if (typeof node === "string" || typeof node === "number") return String(node);
+  if (Array.isArray(node)) return node.map(textOf).join("");
+  if (isValidElement<{ children?: ReactNode }>(node)) return textOf(node.props.children);
+  return "";
+}
+
+/** The text of every <th> under `node` — a GFM table's column headings. */
+function columnNames(node: ReactNode): string[] {
+  return Children.toArray(node).flatMap((child) => {
+    if (!isValidElement<{ children?: ReactNode }>(child)) return [];
+    if (child.type === "th") return [textOf(child.props.children).trim()];
+    return columnNames(child.props.children);
+  });
+}
+
+/**
+ * Wide tables scroll inside the column rather than widening the reading measure.
+ * The scroll box is a focusable, named region so it can be scrolled from the
+ * keyboard; the name lists the columns. Table type rules live in globals.css.
+ */
 function Table({ children, ...props }: ComponentProps<"table">) {
+  const head = Children.toArray(children).filter(
+    (c) => isValidElement(c) && c.type === "thead",
+  );
+  const columns = columnNames(head).filter(Boolean);
   return (
-    <div className="my-6 overflow-x-auto">
+    <div
+      role="region"
+      aria-label={columns.length ? `Table: ${columns.join(", ")}` : "Table"}
+      tabIndex={0}
+      className="my-6 overflow-x-auto"
+    >
       <table {...props} className="my-0">
         {children}
       </table>

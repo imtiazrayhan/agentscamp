@@ -13,8 +13,9 @@ import { ThemeProvider } from "@/components/theme-provider";
 import { Toaster } from "sonner";
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
-// Mono is code-only after the editorial redesign, so most routes render zero
-// mono glyphs — don't make every page pay for the preload.
+// Mono sets the wordmark and the small box labels on every page, but none of
+// the LCP text, so it is not preloaded: a preload would compete with the body
+// font, and next/font's metric-adjusted fallback keeps the swap from shifting.
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],

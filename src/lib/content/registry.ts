@@ -1,6 +1,6 @@
 import {
   Bot,
-  Sparkles,
+  Puzzle,
   BookOpen,
   Wrench,
   TerminalSquare,
@@ -56,7 +56,8 @@ export const contentTypes: Record<ContentTypeId, ContentTypeDef> = {
     label: "Skills",
     singular: "Skill",
     basePath: basePaths.skill,
-    icon: Sparkles,
+    // A piece Claude slots in when a task calls for it. Sparkles read as "AI magic".
+    icon: Puzzle,
     accent: "turquoise",
     tagline: "Reusable capabilities Claude loads on demand",
     description:

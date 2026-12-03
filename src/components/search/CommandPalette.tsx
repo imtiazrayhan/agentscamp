@@ -25,15 +25,16 @@ export function CommandPalette({
   onOpenChange,
 }: {
   open: boolean;
-  onOpenChange: (open: boolean) => void;
+  onOpenChange: (open: boolean, opts?: { restoreFocus?: boolean }) => void;
 }) {
   const router = useRouter();
   const [query, setQuery] = useState("");
-  const { ready, search } = useSearch(open);
+  const { ready, error, retry, search } = useSearch(open);
   const results = search(query);
 
+  // Navigating away, so focus should not go back to whatever opened the palette.
   function go(href: string) {
-    onOpenChange(false);
+    onOpenChange(false, { restoreFocus: false });
     setQuery("");
     router.push(href);
   }
@@ -50,6 +51,9 @@ export function CommandPalette({
         (a) => a.slug.includes(q) || a.label.toLowerCase().includes(q),
       )
     : [];
+  const hits = results.length + roleHits.length;
+  // Only a loaded index can say there are no matches.
+  const noMatches = Boolean(query) && ready && hits === 0;
 
   return (
     <Command.Dialog
@@ -77,10 +81,27 @@ export function CommandPalette({
       </div>
 
       <Command.List className="min-h-0 flex-1 overflow-y-auto p-2">
-        {!query && (
-          <div className="px-3 py-12 text-center text-sm text-muted-foreground">
-            {ready ? "Start typing to search the hub" : "Building search index…"}
+        {error ? (
+          <div className="px-3 py-12 text-center">
+            <p className="font-semibold">Search didn’t load</p>
+            <p className="mt-1.5 text-sm text-muted-foreground">
+              Check your connection and try again.
+            </p>
+            <Command.Item
+              value="__retry__"
+              onSelect={retry}
+              className="mt-6 inline-flex cursor-pointer items-center gap-2 rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary-hover data-[selected=true]:bg-primary-hover"
+            >
+              Retry
+              <CornerDownLeft className="size-3.5" aria-hidden />
+            </Command.Item>
           </div>
+        ) : (
+          !query && (
+            <div className="px-3 py-12 text-center text-sm text-muted-foreground">
+              {ready ? "Start typing to search the hub" : "Building search index…"}
+            </div>
+          )
         )}
 
         {roleHits.length > 0 && (
@@ -91,7 +112,7 @@ export function CommandPalette({
                 <span>Start here</span>
               </>
             }
-            className="mb-1 [&_[cmdk-group-heading]]:flex [&_[cmdk-group-heading]]:items-center [&_[cmdk-group-heading]]:gap-2 [&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:py-1.5 [&_[cmdk-group-heading]]:text-xs [&_[cmdk-group-heading]]:font-semibold [&_[cmdk-group-heading]]:uppercase [&_[cmdk-group-heading]]:tracking-wider [&_[cmdk-group-heading]]:text-muted-foreground"
+            className="mb-1 [&_[cmdk-group-heading]]:flex [&_[cmdk-group-heading]]:items-center [&_[cmdk-group-heading]]:gap-2 [&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:py-1.5 [&_[cmdk-group-heading]]:font-mono [&_[cmdk-group-heading]]:text-xs [&_[cmdk-group-heading]]:font-medium [&_[cmdk-group-heading]]:text-muted-foreground"
           >
             {roleHits.map((a) => (
               <Command.Item
@@ -118,8 +139,16 @@ export function CommandPalette({
           </Command.Group>
         )}
 
-        {query && results.length === 0 && roleHits.length === 0 && (
-          <Command.Empty className="px-3 py-12 text-center">
+        {query && !ready && !error && (
+          <div className="px-3 py-6 text-center text-sm text-muted-foreground">
+            Building search index…
+          </div>
+        )}
+
+        {/* A plain div, not Command.Empty: cmdk counts the always-mounted
+            "See all results" row as a match, so Command.Empty never rendered. */}
+        {noMatches && (
+          <div className="px-3 py-12 text-center">
             <p className="font-semibold">No matches for “{query}”</p>
             <p className="mt-1.5 text-sm text-muted-foreground">
               Try a shorter word, or open the full search.
@@ -129,10 +158,10 @@ export function CommandPalette({
               onSelect={() => go(`/search?q=${encodeURIComponent(query)}`)}
               className="mt-6 inline-flex cursor-pointer items-center gap-2 rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary-hover data-[selected=true]:bg-primary-hover"
             >
-              Search everything
+              Open full search
               <CornerDownLeft className="size-3.5" aria-hidden />
             </Command.Item>
-          </Command.Empty>
+          </div>
         )}
 
         {byType.map(({ def, items }) => {
@@ -149,7 +178,7 @@ export function CommandPalette({
                   </span>
                 </>
               }
-              className="mb-1 [&_[cmdk-group-heading]]:flex [&_[cmdk-group-heading]]:items-center [&_[cmdk-group-heading]]:gap-2 [&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:py-1.5 [&_[cmdk-group-heading]]:text-xs [&_[cmdk-group-heading]]:font-semibold [&_[cmdk-group-heading]]:uppercase [&_[cmdk-group-heading]]:tracking-wider [&_[cmdk-group-heading]]:text-muted-foreground"
+              className="mb-1 [&_[cmdk-group-heading]]:flex [&_[cmdk-group-heading]]:items-center [&_[cmdk-group-heading]]:gap-2 [&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:py-1.5 [&_[cmdk-group-heading]]:font-mono [&_[cmdk-group-heading]]:text-xs [&_[cmdk-group-heading]]:font-medium [&_[cmdk-group-heading]]:text-muted-foreground"
             >
               {items.map((r: SearchRecord) => (
                 <Command.Item
@@ -176,14 +205,12 @@ export function CommandPalette({
             </Command.Group>
           );
         })}
-        {query && (
+        {/* With no matches, the block above already offers "Search everything". */}
+        {query && !noMatches && (
           <Command.Item
             key="see-all"
             value="__see_all__"
-            onSelect={() => {
-              onOpenChange(false);
-              router.push(`/search?q=${encodeURIComponent(query)}`);
-            }}
+            onSelect={() => go(`/search?q=${encodeURIComponent(query)}`)}
             className="group flex cursor-pointer items-center gap-2 rounded-md px-3 py-2.5 text-sm text-muted-foreground data-[selected=true]:bg-secondary data-[selected=true]:text-foreground"
           >
             <SearchIcon className="size-4 shrink-0" aria-hidden />
@@ -201,9 +228,13 @@ export function CommandPalette({
       {/* keyboard-hint footer bar */}
       <div className="flex items-center justify-between border-t border-border bg-secondary px-4 py-2.5 text-xs text-muted-foreground">
         <span>
-          {query
-            ? `${results.length + roleHits.length} result${results.length + roleHits.length === 1 ? "" : "s"}`
-            : "Search AgentsCamp"}
+          {!query
+            ? "Search AgentsCamp"
+            : error
+              ? "Search didn’t load"
+              : !ready
+                ? "Loading…"
+                : `${hits} result${hits === 1 ? "" : "s"}`}
         </span>
         <span className="hidden items-center gap-3 sm:flex">
           <Hint keys="↑↓" label="navigate" />

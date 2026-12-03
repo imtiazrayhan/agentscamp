@@ -29,7 +29,7 @@ export function MobileNav({ items }: { items: NavItem[] }) {
         <button
           type="button"
           aria-label="Open menu"
-          className="inline-flex size-9 items-center justify-center rounded-md border border-border text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground md:hidden"
+          className="inline-flex size-9 items-center justify-center rounded-md border border-border text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground lg:hidden"
         >
           <Menu className="size-4" />
         </button>
