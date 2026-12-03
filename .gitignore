@@ -41,6 +41,7 @@ yarn-error.log*
 /AGENTS.md
 /docs/
 /.claude/
+/.unslop-anything/
 /scripts/freshness-refresh.sh
 
 # generated public mirror repo (awesome-agentscamp) — built from src/content,
