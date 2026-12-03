@@ -1,3 +1,102 @@
+# Design Treatment (unslop-anything `treat`) — 2026-12-03 — DONE, pushed to master (17/24 → 22/24)
+
+Goal: fix the review's Noticeable and Minor findings and the three Ask-first items the owner approved, on the home page and the comparison-guide template, then verify with lint, typecheck, `npx next build` (never `npm run build`: postbuild pings IndexNow), the review's Playwright probes, axe and the detector.
+
+## Owner decisions (2026-12-03)
+- Header: inline nav from `lg` (1024px); the drawer covers everything narrower.
+- Comparison table links: left as they are (owner's call). CSS table fix only, cell wording untouched.
+- Delete all 37 hand-written `*Last reviewed: …*` lines; the header date and frontmatter `reviewed` are the only source.
+- Ask first, all approved: Skills icon Sparkles → Puzzle; SurePrompts promo bar on home and listing pages only; type-accent identity pass (accent edge in place of tinted icon squares, Geist Mono sentence-case labels in place of tracked caps, drop subtitles that restate headings).
+
+## Done
+- Diagnosis reused: `8b2f4bc` unchanged since the review; the review's probe scripts and before shots are in the review session's scratchpad.
+- Tokens: `label` (typography.ts) is Geist Mono, sentence case; `AccentClasses.chip` replaced by `edge` (3px left rule in the type's base accent).
+- Identity pass: edge on ContentCard, Related rows (now with a type label instead of the tinted square), /search cards and the home bento (square removed); home section subtitles dropped; palette group headings use the label style; Skills icon Sparkles → Puzzle.
+- Fixes: search error state + Retry (palette and /search), focus returns to the opener, no-results block renders, aria-label count formatted; NavMenu chevron disclosure (aria-expanded, Escape incl. hover, links out of tab order when closed); inline nav from `lg`; prose table rules (14px/1.5, tighter cells, balanced headers, sticky first column) + focusable named scroll region; role count copy; CLI strip link contrast; promo bar on home + listings only.
+- Content: 37 review lines removed (32 whole lines, 5 prefixes on intro paragraphs).
+- FOUND: the review's premise was wrong. `AS_OF` in `src/lib/content/freshness.ts` accepts "last reviewed Month 20XX" as the as-of date, so 2 guides lost dating for beta/early-access claims. Owner chose to date the claims: "as of November 2026" added in code-review-tools (TREX) and image-generators (Ideogram Layerize), backed by `reviewed` 2026-11-27 / 2026-11-30.
+- Verified so far: typecheck clean; eslint clean on changed files (full-repo lint noise is all under `.claude/worktrees/`); `npm run validate` 1 warning (pre-existing); freshness hygiene 0/0/0; search index + agent index regenerate byte-identical; first `npx next build` exit 0.
+
+- Second `npx next build` exit 0 (1,526 pages, same as the 03:09 build). Served on 3001; probes in the session scratchpad (`verify.js`, plus the review's `shoot.js` and `axe-dark.js`; one shoot.js selector repointed to the drawer's "Open menu" button because the new hidden "Start here menu" chevron matched first).
+- Verified: header overflow 0 at 768–1280 (was 128px at 768); Search is tab stop 13 (was 24), 0 menu links in the tab order; menu Enter/Tab/Escape/focus-out/hover+Escape all behave; focus returns to the header button, the home box and a TOC link, not after picking a result; no-results block renders with no duplicate row; blocked index shows the error + Retry in the palette and on /search, and Retry recovers; table 1,249px tall at 1280 (was ~1,750), 14px, sticky first column + keyboard scroll at 375 in light and dark; promo bar on home + 15 listing routes, absent on 8 detail/utility routes; 12 type edges on home and they hold on hover; labels Geist Mono 12px; Skills icon `lucide-puzzle`.
+- axe WCAG 2.2 AA: 0 violations, home and guide, light and dark (was 1, light home). Lighthouse 13.5 mobile, same blocked patterns: perf 0.93 both (unchanged), a11y home 0.96 → 1.0, guide 1.0; CLS 0; +1 KB JS per page.
+- Detector: 11 → 6 hits; the 6 left are the review's triaged false positives.
+- `/for` description trimmed to 156 chars (adding "sales" made it 161).
+
+- Fresh-context look (sub-agent, after shots + one-line description only): 10 findings. Acted on 6 in one batch:
+  - The home search box said "1,069 guides, tools and terms", but the count includes installables. It now says "1,069 resources".
+  - The type edge shows only on mixed-type grids (`showType`).
+  - Card footers are pinned to the bottom.
+  - Related descriptions get 2 lines.
+  - The no-results button reads "Open full search".
+  - Byline separators stay with the next item.
+- Measured and rejected a phone min-width for table columns: on the video table, 1,438 → 1,165px. But the pricing guide's 5–6 column numeric tables went from 5–60px to 172–279px of sideways scroll.
+- The rest are owner decisions or layout and editorial calls, recorded as suggestions in the visit report.
+- Third `npx next build` exit 0; all probes re-run green (table, menu, search, promo, edges incl. 90 on a mixed topic page and 0 on /guides, byline wrap at 375); axe 0 in light and dark; overflow 0; CLS 0.
+
+- Confirming fresh look: 5 of 6 fixes resolved and nothing newly broken. The byline is partly resolved: on a phone, a wrapped line now starts with "·". That and two other nits are logged as Still open; the fix budget was spent.
+- Visit report saved: `.unslop-anything/visits/2026-12-03-0543-home-comparison-guide.md` (score, measurements, self-check, suggestions, not checked), with 21 before/after screenshots in the matching folder.
+- Owner's local review rejected the coloured left stripes ("pure AI slop").
+  - Removed from the bento, ContentCard, Related and /search, and `AccentClasses.edge` deleted.
+  - Typecheck and eslint clean; 4th `npx next build` exit 0.
+  - No left border of 2px or more remains on home, the guide, the topic page or /search, apart from the TOC scrollspy marker.
+  - Report and memory updated. The owner checked the production build locally.
+- Committed (code, content and this log as separate commits) and pushed to master after the owner's local check.
+
+## Next
+- Owner calls still open:
+  - palette (stock stone/emerald; three similar greens)
+  - home section order and bento grid
+  - answer repeated 3× above guide tables
+  - desktop table cell length
+  - table link rule
+  - the left borders that predate this work (callouts, blockquotes, the TOC rail)
+- Optional: `chart` to record brand and accepted exceptions in `.unslop-anything/chart.md`.
+
+# Design Review (unslop-anything `review`) — 2026-12-03 — DONE (report saved, no product edits)
+
+Goal: score the home page and the top landing template (`/guides/comparisons/best-ai-video-generators-2026`) on task path, truth, native fit, states, access and specificity, review only and no product edits, with the report saved to `.unslop-anything/visits/`.
+
+## Done
+- Scope set from TrimStats (Nov 29–Dec 3: 610 visitors, 82% desktop, guides are the top landing pages; 192 dead clicks and 38 rage clicks, mostly on `td`/`p`/`span`).
+- Layout loads TrimStats and AdSense Auto ads (no manual slots). Lab runs block third-party scripts so they don't create invalid ad traffic.
+
+- Lab pass done against the local production build (`.next` from 03:09, author box present), with 53 screenshots at 375, 768, 1280 and 1920, in light and dark and at 200% zoom, plus a keyboard walk, Lighthouse 13.5 (mobile) and axe (light and dark).
+- Confirmed: header overflow at 768–895px (`NavLinks.tsx:13`); 13 hover-menu links ahead of Search in tab order, and Escape doesn't close the menu (`NavMenu.tsx:44`); search close drops focus to `<body>`; "Eight curated paths" shown above 9 cards (`RoleStrip.tsx:24`); 7 comparison guides whose body "Last reviewed" contradicts the header date; the comparison table is squeezed into the prose column, and only some tool names are linked.
+- Detector: 11 hits, triaged.
+
+- Report: 17/24 Outpatient (Task path 3, Truth 3, Native fit 3, States 3, Access 3, Specificity 2). The code survey also turned up a search index failure that shows "0 results" and an empty state that never renders. Saved to `.unslop-anything/visits/2026-12-03-0441-home-comparison-guide.md` (untracked).
+
+## Next
+- Owner: choose which findings to treat (a `treat` session), and decide the Ask-first items (visual identity, the Skills icon, promo bar scope). Check AdSense Auto ads formats by hand.
+
+# Guides & Tools Surgical Content Refresh (40 Pages) — 2026-11-30 — PUSHED (28efd7d)
+
+Goal: refresh the stalest high-churn guides and tools (2 overdue June Tier-2 guides, 16 Sept Tier-2 guides, 6 June tools, 13 Sept dev/app-builder/research tools, plus Dec 1 pricing & Cyber Monday deal flips) with verified late-November 2026 primary-source facts without rewriting pages.
+
+## Done
+- **6 parallel read-only primary-source research passes** verified live vendor pricing pages, official docs, GitHub API, npm registry, PyPI, and Google Search Central as of 2026-11-30 UTC.
+- **21 guides updated (`updated: 2026-11-30`, `reviewed: 2026-11-30`):**
+  - Overdue June Tier-2 cleared: `finetune-vs-rag-vs-prompt` (OpenAI Dec 15 self-serve fine-tuning wind-down, 95% prompt caching), `ai-engineer-roadmap-2026` (AAIF MCP + Agent Skills standards, prompt caching economics).
+  - Coding agents & pricing: `llm-api-pricing-2026` (Gemini 4 Argon/Carbon $4/$20 effective Dec 1, GPT-6.2 Astra $8/$40 exact, GPT-5.6 Sol Nov 30 promo end, Gemini Flash-Lite 3.5/3.1/2.5 split, Codestral Nov 30 deprecation, live Together/Fireworks host rates), `claude-code-vs-codex-cli`, `codex-sandbox-and-approvals` (`0.172.0`, Windows MXC sandbox, `codex exec --trust`, resume permission persistence), `cline-vs-kilo-code-vs-roo-code` (`v4.1.28`/`v7.8.40` stats, ClinePass $9.99/mo, Kilo pricing/Desktop GA, Cline CLI/Desktop-only subagents).
+  - App builders & image gen: `best-ai-app-builders-2026`, `base44-vs-lovable`, `lovable-vs-claude-code` (Replit Starter retired -> 3-day Core trial, Lovable GitLab/Bitbucket sync + admin publish-blocking, Base44 Base Code + security scans, Claude Code v2.1.283+ auto-mode default & Ultra), `best-ai-image-generators-2026` (Ideogram 4.5, Recraft V4.1, Midjourney V8.2, Canva Business, FLUX 3/Klein, GPT Image 2.5/2.6, Nano Banana 2.1/Pro).
+  - Browser, frameworks & search: `browser-agents-compared-2026` (Browser Use v1.0 & ~122.4k stars, Playwright/DevTools CLI+Skills, Browserbase platform), `mastra-vs-langchain` (`@mastra/core@1.86.0`, Mastra EE License v2.0 Sep 22, paid Starter $25/mo, Mastra Gateway/Factory, LangChain `@langchain/mcp-adapters`), `exa-vs-tavily` (Exa `lite` $4/1k replacing legacy `instant`, Monitors $2/1k, Tavily 4 depths).
+  - Analytics & SQL: `claude-for-data-analysis`, `chatgpt-vs-claude-for-data-analysis` (Claude Ultra, Sep 16 Cowork merge, Claude Data/Sheets/Google Workspace beta, ChatGPT custom MCP + Snowflake/BigQuery/Power BI plugins + Codex Excel + Dec 11 custom GPT retirement), `best-text-to-sql-tools-2026` (Vanna Cloud shut down, Databricks Genie Agents 50-table limit + 150 DBU free Genie Code allowance, Hex 4.0 beta, Spotter Snowflake/dbt semantics).
+  - Marketing, GTM & Cyber Monday deals: `clay-vs-apollo` (Clay Sequencer, `api.clay.com/v3/mcp`, Apollo GTM Harness/Builder Studio/Waterfall), `surfer-vs-clearscope` (Clearscope Claude tracking + Discover/Track/Write/Monitor + public Docs/Word add-ins, fixed 404 Surfer source URL -> `surfer.ai`), `ai-content-and-search-2026` (Oct/Nov Search Central updates, deceptive authorship warning, Search Console generative AI control, Nov/Dec Core & Sep Spam updates), `ai-black-friday-deals` & `ai-video-voice-black-friday-deals` (Cyber Monday recheck: Framer, Surfer, Runway, Pika live; Otter `BANCM26...` codes; Descript Nov 30 credit bonus; VEED Dec 2; Copilot Fusion extended to Dec 31; Gemini early-access banner removed).
+- **19 tools updated (`updated: 2026-11-30`, `reviewed: 2026-11-30`):**
+  - All 6 June tools: `playwright-mcp` (`v0.0.86`, 7 `--caps`, `--extension`, HTTP/Docker, `playwright-cli` note), `github-mcp-server` (`v2.3.0`, 25 toolsets, Lockdown Mode, Insiders skills, local Docker OAuth), `stripe-mcp` (local `@stripe/mcp` & `@stripe/agent-toolkit` deprecated Nov 4 -> hosted-only `mcp.stripe.com`, 4 dynamic API meta-tools, Jan 11 2027 key cutoff, Dashboard Human Confirmation), `fastmcp` (`v4.2.6`, MCP SDK v2 `MCPServer` rename, 2026-07-28 sessionless protocol, MCP Apps/Skills), `turbopuffer` (native embeddings, v3 engine, Launch $16 / Scale $256 / Enterprise $4,096+ pricing), `pgroll` (ClickHouse acquired Xata Nov 9 2026, `v0.16.3`, PG 14–18).
+  - 13 Sept tools: `codex-cli`, `github-copilot`, `coderabbit` (Agent `$1/credit`, Deep Scan, API/MCP), `browser-use` (v1.0 REPL, cloud default, `$1` credit, `$0.06/hr`), `browserbase`, `e2b` (`e2b-dev/runtime`, Enterprise `$2,000/mo`, snapshots/forking/`e2b-desktop`), `mastra`, `lovable`, `base44` (AI model selection starts on Builder, Base Code, Business tier), `bolt` (Bolt Cloud, 2-mo rollover), `v0` (new Free `$5` one-time credits, ChatGPT linking, DeepSec), `replit-agent` (`pricing: "paid"`, Starter retired -> 3-day Core trial, Pro 2-mo rollover, Missions/Desktop), `perplexity` (10,000-file Projects, Enterprise Max $325/seat, Org File Repo retired Oct 1, Sonar -> Agent API, Model Council).
+
+## Verified
+- `npm run validate`: 1,067 items valid, 0 errors, 0 warnings on refreshed files (1 pre-existing warning on untouched `guide/best-ai-visibility-tools-2026`).
+- `npm run freshness`: 0 overdue Tier-1 or Tier-2 items; 0 hygiene flags across 233 derived-pool items.
+- `npm run build`: 4,100/4,100 static pages built cleanly, search index & agent BM25 index rebuilt (`public/search-index.json`, `data/agent-search-index.json.gz`), `check-external-links.ts` OK (1,503 pages, 12,258 off-site anchors, 264 tool pages, 1,137 citations).
+
+## Next / open
+- Working tree left uncommitted on `master` per user preference for review.
+- Note: `src/content/tools/vanna.md` (currently dated 2026-09-10) should also get the Vanna Cloud shutdown update in the next tool refresh batch.
+- Remaining Sept priced tools (`apollo`, `attio`, `bubble`, `clay`, `clearscope`, `close`, `copy-ai`, `deepnote`, `descript`, `emergent`, `factory`, `flowise`, `gamma`, `glide`, `hex`, `vanna`, etc.) are next up in `npm run freshness`.
+
 # Search for Agents (`/.well-known/search` + Discovery) — 2026-11-30 — VERIFIED
 
 Goal: implement Cloudflare's Search for Agents discovery & retrieval convention natively on Vercel without DNS/proxy migration or extra runtime dependencies.
