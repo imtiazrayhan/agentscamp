@@ -11,6 +11,7 @@ import { buildPageMetadata } from "@/lib/seo/metadata";
 import { CollectionView } from "@/components/content/CollectionView";
 import { AlternativesTable } from "@/components/content/AlternativesTable";
 import { AlternativesList } from "@/components/content/AlternativesList";
+import { SponsorSlot } from "@/components/sponsors/SponsorSlot";
 
 type Params = Promise<{ slug: string }>;
 
@@ -67,6 +68,19 @@ export default async function Page({ params }: { params: Params }) {
           )}
           <AlternativesTable tool={c.tool} items={c.items} />
         </>
+      }
+      banner={
+        <SponsorSlot
+          slot="alternatives"
+          context={{
+            path: `/tools/${slug}/alternatives`,
+            type: "tool",
+            category: c.tool.category,
+            topics: c.tool.topics,
+            slug: c.tool.slug,
+          }}
+          className="mb-8"
+        />
       }
       list={
         <AlternativesList tool={c.tool} items={c.items} guides={guides} />

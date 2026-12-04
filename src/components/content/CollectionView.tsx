@@ -30,6 +30,7 @@ export function CollectionView({
   items,
   crumbs,
   intro,
+  banner,
   list,
 }: {
   title: string;
@@ -38,6 +39,8 @@ export function CollectionView({
   items: ContentItem[];
   crumbs: Crumb[];
   intro?: React.ReactNode;
+  /** Optional horizontal sponsor/spotlight strip rendered between the header and list. */
+  banner?: React.ReactNode;
   /** Replaces the default card grid; must render the same `items` in the same order. */
   list?: React.ReactNode;
 }) {
@@ -65,6 +68,7 @@ export function CollectionView({
       <PageHeader title={title} lead={description}>
         {intro}
       </PageHeader>
+      {banner}
       {list ?? (
         <>
           {/* Keeps the outline h1 > h2 > h3: cards are h3s. */}

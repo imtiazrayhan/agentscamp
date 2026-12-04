@@ -1,21 +1,18 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
-@custom-variant dark (&:is(.dark *));
-
 /* ---------------------------------------------------------------------------
-   Editorial content hub. Warm-neutral surfaces, a single green brand accent for
-   actions, and six per-type accents (matching the OG social cards) so readers
-   can tell a guide from a tool at a glance. Monospace is for code only.
+   Editorial content hub (light-only). Warm-neutral surfaces, a single green
+   brand accent for actions, and six per-type accents (matching the OG social
+   cards) so readers can tell a guide from a tool at a glance. Monospace is
+   for code and small micro-labels only.
 
    The palette is two layers and the distinction is load-bearing:
 
-     Layer 1  the ramps below. Absolute values, no theme knowledge, defined
-              once and NEVER redefined in .dark. Components must not use them.
-     Layer 2  the semantic aliases. They point at ramp steps, they are the only
-              thing components reference, and they are the only thing .dark
-              remaps — which is what makes a full palette cost one set of
-              values instead of two.
+     Layer 1  the ramps below. Absolute values, defined once. Components must
+              not reference them directly.
+     Layer 2  the semantic aliases. They point at ramp steps and are the only
+              tokens components reference.
 
    Corollary, and the rule this file exists to enforce: a lighter or dimmer
    version of a colour is a ramp step, never an opacity. Alpha is legal only
@@ -127,6 +124,7 @@
 /* --- Layer 2: the semantic aliases --------------------------------------- */
 
 :root {
+  color-scheme: light;
   --radius: 0.5rem;
 
   /* Three surface levels, and they mean different things:
@@ -209,55 +207,6 @@
   --elevation-overlay: 0 4px 12px -2px rgb(28 25 23 / 0.1),
     0 2px 6px -3px rgb(28 25 23 / 0.08);
   --elevation-modal: 0 16px 48px -12px rgb(28 25 23 / 0.24);
-}
-
-.dark {
-  --background: var(--stone-950);
-  --foreground: var(--stone-200);
-  --card: var(--stone-900);
-  --card-foreground: var(--stone-200);
-  --popover: var(--stone-900);
-  --popover-foreground: var(--stone-200);
-  --secondary: var(--stone-800);
-  --secondary-foreground: var(--stone-200);
-  --secondary-hover: var(--stone-700);
-  --muted: var(--stone-800);
-  --muted-foreground: var(--stone-400);
-
-  --border: var(--stone-700);
-  --border-strong: var(--stone-600);
-  --input: var(--stone-500);
-
-  --primary: var(--emerald-400);
-  --primary-hover: var(--emerald-300);
-  --primary-soft: var(--emerald-950);
-  --primary-foreground: var(--emerald-950);
-
-  --ring: var(--stone-400);
-
-  --type-coral: var(--rose-400);
-  --type-coral-soft: var(--rose-950);
-  --type-coral-ink: var(--rose-300);
-  --type-turquoise: var(--teal-400);
-  --type-turquoise-soft: var(--teal-950);
-  --type-turquoise-ink: var(--teal-300);
-  --type-mint: var(--green-400);
-  --type-mint-soft: var(--green-950);
-  --type-mint-ink: var(--green-300);
-  --type-amber: var(--amber-400);
-  --type-amber-soft: var(--amber-950);
-  --type-amber-ink: var(--amber-300);
-  --type-violet: var(--violet-400);
-  --type-violet-soft: var(--violet-950);
-  --type-violet-ink: var(--violet-300);
-  --type-sky: var(--sky-400);
-  --type-sky-soft: var(--sky-950);
-  --type-sky-ink: var(--sky-300);
-
-  --elevation-raised: 0 1px 2px 0 rgb(0 0 0 / 0.4);
-  --elevation-overlay: 0 4px 12px -2px rgb(0 0 0 / 0.55),
-    0 2px 6px -3px rgb(0 0 0 / 0.45);
-  --elevation-modal: 0 16px 48px -12px rgb(0 0 0 / 0.7);
 }
 
 @theme inline {
@@ -451,16 +400,6 @@
   animation: sheet-in-left 220ms cubic-bezier(0.32, 0.72, 0, 1);
 }
 
-/* Shiki dual-theme: rehype-pretty-code emits per-token --shiki-light/--shiki-dark
-   CSS variables on the spans (no .shiki class), so apply them by theme here. */
-[data-rehype-pretty-code-figure] code,
-[data-rehype-pretty-code-figure] code span {
-  color: var(--shiki-light);
-}
-.dark [data-rehype-pretty-code-figure] code,
-.dark [data-rehype-pretty-code-figure] code span {
-  color: var(--shiki-dark);
-}
 [data-rehype-pretty-code-figure] code {
   display: grid;
 }

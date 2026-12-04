@@ -3,7 +3,6 @@ import { getCountsByType, getByAudience, audiences } from "@/lib/content";
 import { Logo } from "@/components/brand/Logo";
 import { Container } from "@/components/ui/container";
 import { SearchBar } from "@/components/search/SearchBar";
-import { ThemeToggle } from "./ThemeToggle";
 import { MobileNav } from "./MobileNav";
 import { NavLinks } from "./NavLinks";
 import { buildNav } from "./nav-items";
@@ -26,7 +25,6 @@ export function Nav() {
 
         <div className="ml-auto flex items-center gap-2">
           <SearchBar />
-          <ThemeToggle />
           <MobileNav items={items} />
         </div>
       </Container>

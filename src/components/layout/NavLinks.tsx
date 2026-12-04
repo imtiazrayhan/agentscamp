@@ -11,7 +11,7 @@ export function NavLinks({ items }: { items: NavItem[] }) {
 
   return (
     // From lg: the row needs ~896px, and between md (768) and that it pushed
-    // Search and the theme toggle off-screen. The drawer covers below lg.
+    // Search off-screen. The drawer covers below lg.
     <nav className="ml-6 hidden items-center gap-1 lg:flex">
       {items.map((item) =>
         item.children?.length ? (

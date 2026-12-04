@@ -4,6 +4,7 @@ import { topicParams } from "@/lib/seo/params";
 import { topicCollection } from "@/lib/seo/collections";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import { CollectionView } from "@/components/content/CollectionView";
+import { SponsorSlot } from "@/components/sponsors/SponsorSlot";
 
 type Params = Promise<{ slug: string }>;
 
@@ -37,6 +38,16 @@ export default async function Page({ params }: { params: Params }) {
       path={`/topics/${slug}`}
       items={c.items}
       crumbs={c.crumbs}
+      banner={
+        <SponsorSlot
+          slot="category-banner"
+          context={{
+            path: `/topics/${slug}`,
+            topics: [slug],
+          }}
+          className="mb-8"
+        />
+      }
     />
   );
 }

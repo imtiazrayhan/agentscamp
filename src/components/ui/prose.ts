@@ -12,7 +12,7 @@
  * text it introduces rather than floating between two blocks.
  */
 export const proseClasses = [
-  "prose prose-stone max-w-none dark:prose-invert",
+  "prose prose-stone max-w-none",
   "prose-headings:scroll-mt-24 prose-headings:tracking-tight",
   "prose-h2:mt-12 prose-h2:mb-4 prose-h2:text-2xl prose-h2:font-bold",
   "prose-h3:mt-8 prose-h3:mb-3 prose-h3:text-xl prose-h3:font-semibold",

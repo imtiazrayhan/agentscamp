@@ -17,6 +17,8 @@ import type { GuideItem, ContentItem } from "@/lib/content/types";
 import { sectionHeading } from "@/components/ui/typography";
 import { externalLinkProps } from "@/lib/utils";
 import { PageHeader } from "./PageHeader";
+import { SponsorCard, SponsorSlot } from "@/components/sponsors/SponsorSlot";
+import { resolveSponsor } from "@/lib/sponsors";
 
 function Sources({ sources }: { sources: GuideItem["sources"] }) {
   if (!sources.length) return null;
@@ -66,6 +68,15 @@ export function GuideDetail({
 }) {
   const toc = item.body ? extractToc(item.body) : [];
   const withToc = toc.length >= 2;
+  const sponsorContext = {
+    path: item.href,
+    type: item.type,
+    category: item.category,
+    topics: item.topics,
+    slug: item.slug,
+  };
+  const railCampaign = resolveSponsor("rail", sponsorContext);
+  const showRail = withToc || Boolean(railCampaign);
 
   return (
     <article>
@@ -94,8 +105,8 @@ export function GuideDetail({
 
       <div
         className={
-          withToc
-            ? "lg:grid lg:grid-cols-[minmax(0,41rem)_15rem] lg:gap-12"
+          showRail
+            ? "lg:grid lg:grid-cols-[minmax(0,41rem)_18rem] lg:justify-between lg:gap-12"
             : undefined
         }
       >
@@ -123,15 +134,27 @@ export function GuideDetail({
           <Sources sources={item.sources} />
           <FaqSection faq={item.faq} />
           <FiledUnder item={item} />
+          <SponsorSlot
+            slot="article-end"
+            context={sponsorContext}
+            className="mt-8"
+          />
           <AuthorBox name={item.author} />
         </div>
 
-        {withToc && (
+        {showRail && (
           <aside className="hidden lg:block">
             {/* max-h + overflow: the longest guide has 20 headings, which
                 overflowed a short viewport with no way to reach the rest. */}
-            <div className="sticky top-24 max-h-[calc(100vh-8rem)] overflow-y-auto overscroll-contain pr-2">
-              <Toc items={toc} />
+            <div className="sticky top-24 max-h-[calc(100vh-8rem)] space-y-6 overflow-y-auto overscroll-contain pr-2">
+              {railCampaign && (
+                <SponsorCard
+                  slot="rail"
+                  campaign={railCampaign}
+                  layout="rail"
+                />
+              )}
+              {withToc && <Toc items={toc} />}
             </div>
           </aside>
         )}

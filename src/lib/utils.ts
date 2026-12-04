@@ -59,17 +59,22 @@ export function isExternalHref(href: string): boolean {
  * Default is nofollow — a link we render but do not vouch for (directory listings,
  * promos, share intents). Pass { vouch: true } for links the site stands behind:
  * cited primary sources, in-body editorial links, our own identity profiles.
- * Domains whose vendor requested rel="sponsored" always get rel="sponsored".
+ * Pass { sponsored: true } for paid sponsor slots; domains whose vendor requested
+ * rel="sponsored" also always get rel="sponsored".
  */
-export function externalLinkProps(href: string, opts?: { vouch?: boolean }) {
+export function externalLinkProps(
+  href: string,
+  opts?: { vouch?: boolean; sponsored?: boolean },
+) {
   if (!isExternalHref(href)) return {};
   return {
     target: "_blank" as const,
-    rel: isSponsoredHref(href)
-      ? "noopener noreferrer sponsored"
-      : opts?.vouch
-        ? "noopener noreferrer"
-        : "noopener noreferrer nofollow",
+    rel:
+      opts?.sponsored || isSponsoredHref(href)
+        ? "noopener noreferrer sponsored"
+        : opts?.vouch
+          ? "noopener noreferrer"
+          : "noopener noreferrer nofollow",
   };
 }
 

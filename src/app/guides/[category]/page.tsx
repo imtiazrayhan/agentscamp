@@ -4,6 +4,7 @@ import { categoryParams } from "@/lib/seo/params";
 import { categoryCollection } from "@/lib/seo/collections";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import { CollectionView } from "@/components/content/CollectionView";
+import { SponsorSlot } from "@/components/sponsors/SponsorSlot";
 
 type Params = Promise<{ category: string }>;
 
@@ -38,6 +39,17 @@ export default async function Page({ params }: { params: Params }) {
       path={`/guides/${category}`}
       items={c.items}
       crumbs={c.crumbs}
+      banner={
+        <SponsorSlot
+          slot="category-banner"
+          context={{
+            path: `/guides/${category}`,
+            type: "guide",
+            category,
+          }}
+          className="mb-8"
+        />
+      }
       intro={c.intro?.map((p) => (
         <p key={p} className="measure mt-4 text-base leading-relaxed text-muted-foreground">
           {p}

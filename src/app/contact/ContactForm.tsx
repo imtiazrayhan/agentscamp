@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useEffect, useRef } from "react";
 import { CheckCircle2 } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -18,6 +18,15 @@ const control =
 
 export function ContactForm() {
   const [state, formAction, pending] = useActionState(sendContact, initialState);
+  const topicRef = useRef<HTMLSelectElement>(null);
+
+  useEffect(() => {
+    if (state.values?.topic || !topicRef.current) return;
+    const param = new URLSearchParams(window.location.search).get("topic");
+    if (param && Object.hasOwn(contactTopics, param)) {
+      topicRef.current.value = param;
+    }
+  }, [state.values?.topic]);
 
   if (state.status === "sent") {
     return (
@@ -69,6 +78,7 @@ export function ContactForm() {
 
       <FieldRow id="topic" label="Topic" error={state.errors?.topic}>
         <select
+          ref={topicRef}
           id="contact-topic"
           name="topic"
           required

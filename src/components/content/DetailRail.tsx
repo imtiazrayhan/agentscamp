@@ -6,6 +6,8 @@ import { extractToc } from "@/lib/toc";
 import { externalLinkProps } from "@/lib/utils";
 import { formatDate, pageDates } from "@/lib/format";
 import type { ContentItem } from "@/lib/content/types";
+import type { SponsorCampaign } from "@/lib/sponsors";
+import { SponsorCard } from "@/components/sponsors/SponsorSlot";
 
 const host = (url: string) => new URL(url).hostname.replace(/^www\./, "");
 
@@ -158,12 +160,16 @@ function InstallableFacts({ item }: { item: ContentItem }) {
  */
 export function DetailRail({
   item,
+  showSpecSheet = true,
+  railCampaign = null,
   categoryHref,
   pricingHref,
   alternatives = [],
   alternativesHref,
 }: {
   item: ContentItem;
+  showSpecSheet?: boolean;
+  railCampaign?: SponsorCampaign | null;
   categoryHref?: string;
   pricingHref?: string;
   alternatives?: ContentItem[];
@@ -173,34 +179,48 @@ export function DetailRail({
   const dates = pageDates(item);
 
   return (
-    <aside className="mb-8 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mb-0">
-      <div className="space-y-8 lg:sticky lg:top-24 lg:max-h-[calc(100vh-8rem)] lg:overflow-y-auto lg:overscroll-contain lg:pr-2">
-        <Panel variant="recessed" padding="sm">
-          <Eyebrow className="mb-3">At a glance</Eyebrow>
-          <dl className="space-y-2 text-sm">
-            {item.type === "tool" ? (
-              <ToolFacts
-                item={item}
-                categoryHref={categoryHref}
-                pricingHref={pricingHref}
-              />
-            ) : (
-              <InstallableFacts item={item} />
-            )}
-            {dates.date && (
-              <Fact label={dates.label}>
-                <time dateTime={dates.date}>{formatDate(dates.date)}</time>
-              </Fact>
-            )}
-            {dates.reviewed && (
-              <Fact label="Reviewed">
-                <time dateTime={dates.reviewed}>
-                  {formatDate(dates.reviewed)}
-                </time>
-              </Fact>
-            )}
-          </dl>
-        </Panel>
+    <aside
+      className={
+        showSpecSheet
+          ? "mb-8 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mb-0"
+          : "hidden lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:block"
+      }
+    >
+      <div className="space-y-6 lg:sticky lg:top-24 lg:max-h-[calc(100vh-8rem)] lg:overflow-y-auto lg:overscroll-contain lg:pr-2">
+        {showSpecSheet && (
+          <Panel variant="recessed" padding="sm">
+            <Eyebrow className="mb-3">At a glance</Eyebrow>
+            <dl className="space-y-2 text-sm">
+              {item.type === "tool" ? (
+                <ToolFacts
+                  item={item}
+                  categoryHref={categoryHref}
+                  pricingHref={pricingHref}
+                />
+              ) : (
+                <InstallableFacts item={item} />
+              )}
+              {dates.date && (
+                <Fact label={dates.label}>
+                  <time dateTime={dates.date}>{formatDate(dates.date)}</time>
+                </Fact>
+              )}
+              {dates.reviewed && (
+                <Fact label="Reviewed">
+                  <time dateTime={dates.reviewed}>
+                    {formatDate(dates.reviewed)}
+                  </time>
+                </Fact>
+              )}
+            </dl>
+          </Panel>
+        )}
+
+        {railCampaign && (
+          <div className="hidden lg:block">
+            <SponsorCard slot="rail" campaign={railCampaign} layout="rail" />
+          </div>
+        )}
 
         {alternatives.length > 0 && (
           <nav aria-label="Alternatives" className="hidden text-sm lg:block">

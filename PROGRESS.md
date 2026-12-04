@@ -1,3 +1,29 @@
+# Light-Only Mode & Direct Sponsor Banner Slots — 2026-12-04 — DONE, pushed to master
+
+Goal: remove Google AdSense (pushed earlier as `2e2bf64`), remove dark mode completely so the site is light-only, and add a non-invasive 5-slot direct sponsorship system (hybrid native cards + optional static banner graphics, quiet house fallbacks, `/sponsor` page, and `/contact?topic=listing` pre-selection).
+
+## Owner decisions (2026-12-04)
+- No Google AdSense (removed in `2e2bf64`).
+- Light mode only: completely remove dark mode (`next-themes`, `ThemeToggle`, `.dark` CSS tokens, dual-theme Shiki CSS vars). Keep static dark-ground OG social cards and existing guide PNG charts as-is; update `manifest.ts` colors to `#f5f5f4`.
+- All 5 direct sponsor slots enabled:
+  1. Sticky Right-Rail Card (`288px` desktop rail on Guides, Tools, Installables, Glossary).
+  2. Alternatives Spotlight Strip (between `<AlternativesTable />` and `<AlternativesList />` on `/tools/[slug]/alternatives`).
+  3. Top Sponsor Bar (Home + listing pages via `PromoBar`, per-campaign pre-paint dismissal key, FramesField fallback).
+  4. Category Listing Banner (above the card grid on category/topic/pricing/role collections; paid-only on top-level `TypeListing` indexes).
+  5. End-of-Article Spotlight (`656px` reading-width horizontal card after `FiledUnder` on Guides, Tools, Installables, Glossary — covers mobile readers).
+- Unsold slots show quiet house promos (FramesField / OptimizeCamp / GritShip + `"Advertise"` / `"Sponsor this spot"` link to `/sponsor`, split so no two slots on the same page repeat).
+- Hybrid creative support: native editorial `<Panel>` cards by default, with optional approved static banner image (`banner` + optional `imageOnly`).
+- Add `/sponsor` page linked from Footer, MobileNav, and sitemap, routing to `/contact?topic=listing`.
+
+## Done
+- Dark mode removed: uninstalled `next-themes`, deleted `src/components/theme-provider.tsx` and `src/components/layout/ThemeToggle.tsx`, cleaned `layout.tsx` (kept `suppressHydrationWarning` for the pre-paint `data-promo` script), `Nav.tsx`, `NavLinks.tsx`, `globals.css` (added `color-scheme: light`, kept Layer 1 ramps for `checkPaletteMirror`), `Markdown.tsx` (single `"github-light-high-contrast"` Shiki theme), `prose.ts`, and `manifest.ts`.
+- Sponsor system: `src/lib/sponsors/index.ts` (client-safe registry, `SPONSOR_SLOTS`, `PAID_CAMPAIGNS`, `HOUSE_CAMPAIGNS`, deterministic `resolveSponsor` with precedence `paid > house` and `path > slug > category > topic > type > site-wide`, OR-array match rules, UTC date windows) + `src/lib/sponsors/schema.ts` wired into `scripts/validate-content.ts`.
+- Link policy & tracking: `externalLinkProps(href, { sponsored })` in `src/lib/utils.ts`, Rule 6 updated in `scripts/check-external-links.ts` to verify `data-sponsor-paid="true"` anchors carry `rel="sponsored"`, first-party TrimStats `sponsor_click` events via `SponsorLink.tsx`.
+- Components & routes: `SponsorLink.tsx`, `SponsorSlot.tsx`, updated `PromoBar.tsx` / `PromoDismiss.tsx` / `layout.tsx`, `GuideDetail.tsx` (rail widened `15rem` → `18rem`), `ArtifactDetail.tsx` + `DetailRail.tsx` (desktop-only rail added for glossary without empty spec sheet), `CollectionView.tsx` + `TypeListing.tsx` + 9 collection route pages, `src/app/sponsor/page.tsx`, `Footer.tsx`, `MobileNav.tsx`, `sitemap.ts`, and `ContactForm.tsx` (`?topic=` prefill).
+- Verified: `npm run validate`, `npm run typecheck`, `npx eslint` on all changed files, zero new hits in `scripts/check-design-system.sh`, `npx next build` (1,527/1,527 static pages), `npx tsx scripts/check-external-links.ts` (1,509 pages, 13,652 off-site anchors, OK), plus HTML/manifest/resolver assertions.
+
+---
+
 # Design Treatment (unslop-anything `treat`) — 2026-12-03 — DONE, pushed to master (17/24 → 22/24)
 
 Goal: fix the review's Noticeable and Minor findings and the three Ask-first items the owner approved, on the home page and the comparison-guide template, then verify with lint, typecheck, `npx next build` (never `npm run build`: postbuild pings IndexNow), the review's Playwright probes, axe and the detector.

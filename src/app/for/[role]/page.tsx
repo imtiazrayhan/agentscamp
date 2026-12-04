@@ -5,6 +5,7 @@ import { audienceCollection } from "@/lib/seo/collections";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import { CollectionView } from "@/components/content/CollectionView";
 import { RolePath } from "@/components/content/RolePath";
+import { SponsorSlot } from "@/components/sponsors/SponsorSlot";
 
 type Params = Promise<{ role: string }>;
 
@@ -38,6 +39,13 @@ export default async function Page({ params }: { params: Params }) {
       path={`/for/${role}`}
       items={c.items}
       crumbs={c.crumbs}
+      banner={
+        <SponsorSlot
+          slot="category-banner"
+          context={{ path: `/for/${role}` }}
+          className="mb-8"
+        />
+      }
       list={<RolePath startHere={c.startHere} groups={c.groups} />}
     />
   );

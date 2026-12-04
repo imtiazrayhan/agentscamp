@@ -110,6 +110,11 @@ export function MobileNav({ items }: { items: NavItem[] }) {
               How to use
             </Link>
           </SheetClose>
+          <SheetClose asChild>
+            <Link href="/sponsor" className="hover:text-foreground">
+              Sponsor
+            </Link>
+          </SheetClose>
         </div>
       </SheetContent>
     </Sheet>

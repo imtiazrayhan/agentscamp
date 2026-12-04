@@ -36,6 +36,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   add("", latestDate(all));
   add("/how-to-use");
   add("/about");
+  add("/sponsor");
   add("/contact");
   add("/topics", latestDate(all));
 

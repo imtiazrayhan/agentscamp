@@ -2,16 +2,14 @@
 
 import { X } from "lucide-react";
 
-const KEY = "promo-dismissed-v1";
-
-/** The only interactive part of the promo bar, so the bar itself stays server-rendered. */
-export function PromoDismiss() {
+/** Dismisses the top announcement bar and remembers dismissal per campaign id. */
+export function PromoDismiss({ storageKey }: { storageKey: string }) {
   return (
     <button
       type="button"
       onClick={() => {
         try {
-          localStorage.setItem(KEY, "1");
+          localStorage.setItem(storageKey, "1");
         } catch {
           /* private mode — dismissal just won't persist */
         }

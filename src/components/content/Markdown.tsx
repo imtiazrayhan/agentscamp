@@ -82,10 +82,7 @@ const processor = unified()
     properties: { className: ["heading-anchor"] },
   })
   .use(rehypePrettyCode, {
-    theme: {
-      light: "github-light-high-contrast",
-      dark: "github-dark-high-contrast",
-    },
+    theme: "github-light-high-contrast",
     keepBackground: false,
     bypassInlineCode: true,
   })

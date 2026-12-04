@@ -28,6 +28,7 @@ import {
   audienceCollection,
   toolAlternativesCollection,
 } from "../src/lib/seo/collections";
+import { validateSponsorCampaigns } from "../src/lib/sponsors/schema";
 import { unified } from "unified";
 import remarkParse from "remark-parse";
 import GithubSlugger from "github-slugger";
@@ -457,6 +458,7 @@ function run() {
   console.log(`  total: ${all.length}`);
 
   checkPaletteMirror();
+  for (const problem of validateSponsorCampaigns()) err(problem);
 }
 
 /**

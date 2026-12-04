@@ -4,6 +4,7 @@ import { toolPricingParams } from "@/lib/seo/params";
 import { toolPricingCollection } from "@/lib/seo/collections";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import { CollectionView } from "@/components/content/CollectionView";
+import { SponsorSlot } from "@/components/sponsors/SponsorSlot";
 
 type Params = Promise<{ pricing: string }>;
 
@@ -38,6 +39,16 @@ export default async function Page({ params }: { params: Params }) {
       path={`/tools/pricing/${pricing}`}
       items={c.items}
       crumbs={c.crumbs}
+      banner={
+        <SponsorSlot
+          slot="category-banner"
+          context={{
+            path: `/tools/pricing/${pricing}`,
+            type: "tool",
+          }}
+          className="mb-8"
+        />
+      }
     />
   );
 }

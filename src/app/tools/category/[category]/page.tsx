@@ -9,6 +9,7 @@ import {
 } from "@/lib/seo/collections";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import { CollectionView } from "@/components/content/CollectionView";
+import { SponsorSlot } from "@/components/sponsors/SponsorSlot";
 
 type Params = Promise<{ category: string }>;
 
@@ -44,6 +45,17 @@ export default async function Page({ params }: { params: Params }) {
       path={`/tools/category/${category}`}
       items={c.items}
       crumbs={c.crumbs}
+      banner={
+        <SponsorSlot
+          slot="category-banner"
+          context={{
+            path: `/tools/category/${category}`,
+            type: "tool",
+            category,
+          }}
+          className="mb-8"
+        />
+      }
       intro={
         roundups.length > 0 && (
           <p className="mt-4 text-sm">

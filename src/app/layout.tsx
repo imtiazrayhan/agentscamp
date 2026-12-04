@@ -7,9 +7,9 @@ import { siteGraph, jsonLdHtml } from "@/lib/seo/jsonld";
 import { Nav } from "@/components/layout/Nav";
 import { Footer } from "@/components/layout/Footer";
 import { PromoBar } from "@/components/layout/PromoBar";
+import { resolveSponsor } from "@/lib/sponsors";
 import { Container } from "@/components/ui/container";
 import { SearchProvider } from "@/components/search/SearchProvider";
-import { ThemeProvider } from "@/components/theme-provider";
 import { Toaster } from "sonner";
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
@@ -61,6 +61,11 @@ const jsonLd = siteGraph();
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
+  const topBarCampaign = resolveSponsor("top-bar");
+  const promoStorageKey = topBarCampaign
+    ? `promo-dismissed:${topBarCampaign.id}`
+    : null;
+
   return (
     <html lang="en" suppressHydrationWarning>
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
@@ -77,33 +82,32 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: jsonLdHtml(jsonLd) }}
         />
-        <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
-          <SearchProvider>
-            <a
-              href="#main"
-              className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground"
-            >
-              Skip to content
-            </a>
-            {/* Applies the dismissal before first paint — same technique as
-                next-themes uses for the theme class, so there is no flash
-                and no layout shift either way. */}
+        <SearchProvider>
+          <a
+            href="#main"
+            className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground"
+          >
+            Skip to content
+          </a>
+          {/* Applies the dismissal before first paint so there is no flash
+              and no layout shift either way. */}
+          {promoStorageKey && (
             <script
               dangerouslySetInnerHTML={{
-                __html: `try{if(localStorage.getItem('promo-dismissed-v1')==='1')document.documentElement.dataset.promo='off'}catch(e){}`,
+                __html: `try{if(localStorage.getItem(${JSON.stringify(promoStorageKey)})==='1')document.documentElement.dataset.promo='off'}catch(e){}`,
               }}
             />
-            <PromoBar />
-            <Nav />
-            <main id="main" tabIndex={-1} className="focus:outline-none">
-              <Container className="min-h-[60vh] py-8 sm:py-12">
-                {children}
-              </Container>
-            </main>
-            <Footer />
-            <Toaster richColors position="bottom-right" />
-          </SearchProvider>
-        </ThemeProvider>
+          )}
+          <PromoBar campaign={topBarCampaign} storageKey={promoStorageKey} />
+          <Nav />
+          <main id="main" tabIndex={-1} className="focus:outline-none">
+            <Container className="min-h-[60vh] py-8 sm:py-12">
+              {children}
+            </Container>
+          </main>
+          <Footer />
+          <Toaster richColors position="bottom-right" />
+        </SearchProvider>
       </body>
     </html>
   );

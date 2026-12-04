@@ -18,6 +18,7 @@ import { FaqSection } from "./FaqSection";
 import type { ContentTypeId, ToolItem } from "@/lib/content/types";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { PageHeader } from "./PageHeader";
+import { SponsorSlot } from "@/components/sponsors/SponsorSlot";
 
 // Category facets become indexable (and so worth crawl-linking) at >=2 items,
 // matching MIN_INDEXABLE in lib/seo/collections.
@@ -223,6 +224,14 @@ export function TypeListing({
           </nav>
         )}
       </PageHeader>
+      {first && (
+        <SponsorSlot
+          slot="category-banner"
+          context={{ path: def.basePath, type }}
+          includeHouse={false}
+          className="mb-8"
+        />
+      )}
       {/* The cards are h3s; without this they sit under "Browse by pricing". */}
       <Eyebrow as="h2" className="mb-4">
         All {def.label.toLowerCase()}

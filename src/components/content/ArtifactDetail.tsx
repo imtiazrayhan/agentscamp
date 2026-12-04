@@ -12,6 +12,8 @@ import type { ContentItem } from "@/lib/content/types";
 import { KeyTakeaways } from "./ArticleBoxes";
 import { PageHeader } from "./PageHeader";
 import { DetailRail } from "./DetailRail";
+import { SponsorSlot } from "@/components/sponsors/SponsorSlot";
+import { resolveSponsor } from "@/lib/sponsors";
 
 /**
  * Spec-sheet template for the five non-guide types (agent, skill, command, tool,
@@ -42,8 +44,17 @@ export function ArtifactDetail({
       ? `/tools/category/${item.category}`
       : `${def.basePath}/${item.category}`;
   const dates = pageDates(item);
-  // Glossary entries are short definitions: no spec sheet, single column.
-  const withRail = item.type !== "glossary";
+  // Glossary entries have no spec sheet; they only open the desktop rail when a sponsor slot fills it.
+  const hasSpecSheet = item.type !== "glossary";
+  const sponsorContext = {
+    path: item.href,
+    type: item.type,
+    category: item.category,
+    topics: item.topics,
+    slug: item.slug,
+  };
+  const railCampaign = resolveSponsor("rail", sponsorContext);
+  const showRail = hasSpecSheet || Boolean(railCampaign);
 
   return (
     <article>
@@ -57,7 +68,7 @@ export function ArtifactDetail({
           header and body. */}
       <div
         className={
-          withRail
+          showRail
             ? "lg:grid lg:grid-cols-[minmax(0,41rem)_18rem] lg:justify-between lg:gap-x-12"
             : undefined
         }
@@ -84,8 +95,8 @@ export function ArtifactDetail({
         title={item.title}
         lead={item.description}
       >
-        {/* With a rail, the type's facts and date live in its spec sheet. */}
-        {!withRail && dates.date && (
+        {/* Without a spec sheet (glossary), keep dates inline in the header. */}
+        {!hasSpecSheet && dates.date && (
           <p className="mt-4 text-xs text-muted-foreground">
             {dates.label}{" "}
             <time dateTime={dates.date}>{formatDate(dates.date)}</time>
@@ -120,9 +131,11 @@ export function ArtifactDetail({
         </div>
       </PageHeader>
 
-      {withRail && (
+      {showRail && (
         <DetailRail
           item={item}
+          showSpecSheet={hasSpecSheet}
+          railCampaign={railCampaign}
           categoryHref={toolCategoryHref}
           pricingHref={toolPricingHref}
           alternatives={toolAlternatives}
@@ -136,6 +149,11 @@ export function ArtifactDetail({
         {item.body && <Markdown source={item.body} />}
         <FaqSection faq={item.faq} />
         <FiledUnder item={item} />
+        <SponsorSlot
+          slot="article-end"
+          context={sponsorContext}
+          className="mt-8"
+        />
       </div>
       </div>
 

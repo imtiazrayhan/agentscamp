@@ -61,6 +61,7 @@ interface Anchor {
   rel: string;
   nofollow: boolean;
   sponsored: boolean;
+  paidBanner: boolean;
 }
 
 const htmlFiles: string[] = [];
@@ -106,6 +107,7 @@ for (const file of htmlFiles) {
       rel,
       nofollow: /\bnofollow\b/.test(rel),
       sponsored: /\bsponsored\b/.test(rel),
+      paidBanner: attr(m[1], "data-sponsor-paid") === "true",
     });
   }
   byPage.set(page, anchors);
@@ -218,17 +220,17 @@ for (const g of byType.guide) {
   for (const href of bad) problems.push(`[identity link should stay dofollow] ${href}`);
 }
 
-// ---- 6. Sponsored-by-request domains are rel="sponsored" everywhere -------
+// ---- 6. Sponsored-by-request domains & paid sponsor slots carry rel="sponsored"
 {
   const missing = new Set<string>();
   const unexpected = new Set<string>();
   for (const a of allAnchors) {
-    const expected = isSponsoredHref(a.href);
+    const expected = isSponsoredHref(a.href) || a.paidBanner;
     if (expected && !a.sponsored) missing.add(a.href);
     if (!expected && a.sponsored) unexpected.add(a.href);
   }
   for (const href of missing) {
-    problems.push(`[sponsored domain should carry rel="sponsored"] ${href}`);
+    problems.push(`[sponsored link should carry rel="sponsored"] ${href}`);
   }
   for (const href of unexpected) {
     problems.push(`[non-sponsored domain should not carry rel="sponsored"] ${href}`);
