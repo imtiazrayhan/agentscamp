@@ -112,7 +112,7 @@ Tuning happens through `claude_args`, which forwards the same CLI flags you prov
           claude_args: "--max-turns 12 --model claude-sonnet-5-5"
 ```
 
-It can also load plugins and MCP servers (`plugins:`, `plugin_marketplaces:` inputs), run [skills](/guides/skills/writing-your-first-skill) with `prompt: "/skill-name"`, and authenticate via **Bedrock or Vertex** (`use_bedrock` / `use_vertex` with OIDC) instead of a static key.
+It can also load plugins and MCP servers (`plugins:`, `plugin_marketplaces:` inputs), run [custom skills](/guides/skills/writing-your-first-skill) with `prompt: "/skill-name"`, and authenticate via **Bedrock or Vertex** (`use_bedrock` / `use_vertex` with OIDC) instead of a static key.
 
 > [!NOTE]
 > Upgrading from the 2025 beta (verified November 2026)? `@beta` became `@v1`, `direct_prompt` is now `prompt`, and `mode` is gone (auto-detected). `max_turns`/`model` moved into `claude_args`.
@@ -130,11 +130,11 @@ A CI agent is code with write access to your repo. The discipline:
 > [!TIP]
 > The [Setup Claude CI](/commands/workflow/setup-claude-ci) command scaffolds all of this — workflow file, secret checklist, scoped permissions — from a one-line description of what you want the bot to do.
 
-When a workflow outgrows YAML — multi-step pipelines, custom tools, your own orchestration — the same engine is available as a library: that's the [Claude Agent SDK](/guides/advanced/claude-agent-sdk-tutorial).
+When a workflow outgrows YAML — multi-step pipelines, custom tools, your own orchestration — the same engine is available as a library through the [Claude Agent SDK](/tools/claude-agent-sdk) (see our [Claude Agent SDK tutorial](/guides/advanced/claude-agent-sdk-tutorial)). For CI/CD, containers, and platform engineering workflows together, browse the [DevOps hub](/for/devops).
 
 ## Continue exploring
 
 - [CI/CD Engineer](/agents/infrastructure-devops/ci-cd-engineer) — Use this agent to design, speed up, and harden CI/CD pipelines on any provider (GitHub Actions, GitLab CI, CircleCI, Buildkite).
 - [Git Bisect](/commands/git/git-bisect) — Drive git bisect to find the exact commit that introduced a regression.
 - [Resolve Merge Conflicts](/commands/git/resolve-conflict) — Walk through resolving the in-progress merge, rebase, or cherry-pick conflict in the current repo by understanding both sides, then verify before continuing.
-- [Setup Pre-commit Hooks](/commands/workflow/setup-precommit-hooks) — Set up fast pre-commit hooks that catch problems before they land — detect the repo's existing stack and hook mechanism, run lint/format/typecheck plus a secret scan on staged…
+- [Setup Pre-commit Hooks](/commands/workflow/setup-precommit-hooks) — Set up fast pre-commit hooks that catch problems before they land by running lint, format, typecheck, and secret scanning on staged files.

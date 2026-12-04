@@ -72,7 +72,7 @@ related: ["tool:spec-kit", "tool:kiro", "tool:taskmaster", "guide:spec-driven-de
 
 ## The spec → plan → tasks loop
 
-[Spec-driven development](/guides/workflow/spec-driven-development) moves your effort from correcting an agent mid-flight to writing down what you want first. GitHub's launch post for Spec Kit put it as "moving from 'code is the source of truth' to 'intent is the source of truth.'" Whatever the tool, the loop has the same stages:
+Our [spec-driven development workflow](/guides/workflow/spec-driven-development) moves your effort from correcting an agent mid-flight to writing down what you want first. GitHub's launch post for Spec Kit put it as "moving from 'code is the source of truth' to 'intent is the source of truth.'" Whatever the tool, the loop has the same stages:
 
 1. **Specify.** Describe what to build and why: user stories, constraints and acceptance criteria. Spec Kit's `specify` step deliberately leaves out the tech stack, and Kiro writes requirements in EARS form ("WHEN [condition/event] THE SYSTEM SHALL [expected behavior]").
 2. **Plan.** The agent proposes the how (architecture, components, data, trade-offs) and you review it before any code exists.

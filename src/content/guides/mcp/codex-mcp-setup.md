@@ -42,7 +42,7 @@ audience: ["developers", "ai-engineers"]
 
 **Model Context Protocol gives Codex a standard way to use live tools and data outside the repository.** An MCP server can expose search, issue trackers, design files, browser controls, observability data, databases, or internal APIs as typed tools the agent can select during a task.
 
-MCP is the integration layer, not the instruction layer. Use [`AGENTS.md`](/guides/configuration/codex-agents-md) to tell Codex how a repository works, and a [skill](/guides/skills/codex-skills-guide) to teach a repeatable procedure. Use MCP when that procedure needs information that changes or an action in another system.
+MCP is the integration layer, not the instruction layer. Use [`AGENTS.md` configuration](/guides/configuration/codex-agents-md) to tell Codex how a repository works, and a [Codex skill](/guides/skills/codex-skills-guide) to teach a repeatable procedure. Use MCP when that procedure needs information that changes or an action in another system.
 
 ## Choose the transport
 

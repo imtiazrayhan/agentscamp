@@ -188,4 +188,4 @@ The [Connection Pool Tuner](/skills/database/connection-pool-tuner) turns these 
 
 ## Continue exploring
 
-- [Database Architect](/agents/core-development/database-architect) — Use this agent to design data models and storage strategy from access patterns — schema design, normalization vs deliberate denormalization, relational vs document vs key-value…
+- [Database Architect](/agents/core-development/database-architect) — Design data models and storage strategy from access patterns, balancing normalization, indexing, and relational vs document trade-offs.

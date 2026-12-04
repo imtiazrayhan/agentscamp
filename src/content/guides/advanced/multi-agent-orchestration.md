@@ -262,6 +262,8 @@ The result is more trustworthy than one agent reviewing everything, for reasons 
 
 Pick the shape from the work, not the other way round. Independent slices fan out; ordered stages pipeline; dynamic, repeated decomposition wants an orchestrator-worker; anything you need to trust gets a verify/critic pass. Underneath all four, the lever is the same — give each agent a clean context and a narrow job, pass constraints in explicitly, persist what you can't afford to lose, and verify before you believe. Start with one agent. Add the next only when a pattern here obviously fits, and the coordination clearly pays for itself.
 
+To put these patterns into code, see the [Claude Code subagents reference](/guides/configuration/claude-code-subagents), [writing a custom agent](/guides/getting-started/writing-a-custom-agent), [Claude Agent SDK](/tools/claude-agent-sdk) for programmatic orchestration, or compare libraries in our [agent frameworks guide](/guides/concepts/agent-frameworks-2026). For the broader architecture track, see the [AI engineer roadmap](/guides/getting-started/ai-engineer-roadmap-2026), the [AI agent systems topic hub](/topics/ai-agents-systems), and the [AI engineers hub](/for/ai-engineers).
+
 ## Continue exploring
 
 - [Create Subagent](/commands/workflow/create-subagent) — Scaffold a Claude Code subagent with a routing-ready description, scoped tools, and a focused system prompt.

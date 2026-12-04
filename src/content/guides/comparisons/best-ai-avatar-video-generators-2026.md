@@ -175,7 +175,7 @@ Article 50 applies from 2 August 2026. Regulation (EU) 2026/1744, the Digital Om
 
 ### Training and L&D
 
-Start with [Synthesia](/tools/synthesia) if the course has to ship in several languages to an LMS: its SCORM export includes every translated version, and its audits and EU data storage answer procurement questions early. Colossyan is the alternative when you want branching, quizzes and course structure in the same tool. [HeyGen](/tools/heygen) Business covers SCORM and LMS integrations too, and makes sense if the same team also produces marketing video.
+Start with Synthesia if the course has to ship in several languages to an LMS: its SCORM export includes every translated version, and its audits and EU data storage answer procurement questions early. Colossyan is the alternative when you want branching, quizzes and course structure in the same tool. HeyGen Business covers SCORM and LMS integrations too, and makes sense if the same team also produces marketing video.
 
 ### Marketing and sales personalization
 
@@ -191,4 +191,4 @@ HeyGen's LiveAvatar runs real-time avatars in FULL mode, where HeyGen manages sp
 
 ## Continue exploring
 
-The [AI avatar](/glossary/ai-avatar) entry explains the avatar types, and [voice cloning](/glossary/voice-cloning) covers the voice half of a digital twin. For narration without a presenter, [the best text-to-speech APIs in 2026](/guides/voice/best-tts-apis-2026) and [ElevenLabs](/tools/elevenlabs) are the next stops. If you want generated scenes rather than a talking presenter, [the best AI video generators in 2026](/guides/comparisons/best-ai-video-generators-2026) compares [Higgsfield](/tools/higgsfield), Runway, Kling and [Luma AI](/tools/luma). The tool pages carry current prices: [Higgsfield](/tools/higgsfield), [HeyGen](/tools/heygen), [Synthesia](/tools/synthesia), [VEED](/tools/veed) and [Descript](/tools/descript).
+The [AI avatar](/glossary/ai-avatar) entry explains the avatar types, and [voice cloning](/glossary/voice-cloning) covers the voice half of a digital twin. For narration without a presenter, [the best text-to-speech APIs in 2026](/guides/voice/best-tts-apis-2026) and [ElevenLabs](/tools/elevenlabs) are the next stops. If you want generated scenes rather than a talking presenter, [the best AI video generators in 2026](/guides/comparisons/best-ai-video-generators-2026) compares Higgsfield, Runway, Kling and [Luma AI](/tools/luma). The tool pages linked in the table above carry current prices alongside [VEED](/tools/veed) and [Descript](/tools/descript).

@@ -50,7 +50,7 @@ sources:
 
 Claude Code is Claude working inside a folder on your machine instead of a browser tab. For analysis work that changes three things: the file stays on disk, the answer arrives as a script you can run again next month, and git records what changed between this version and the last one. This guide sets up an analysis repo, three workflows, and the permission rules that keep the agent read-only.
 
-It is the terminal half of the toolkit. The wider picture, including when the chat app or [Claude for Excel](/guides/analytics/claude-for-excel-guide) is the better tool, is in the pillar, [Claude for data analysis](/guides/analytics/claude-for-data-analysis).
+It is the terminal half of the toolkit. The wider picture, including when the chat app or [Claude for Excel](/tools/claude-for-excel) (see our [Claude for Excel guide](/guides/analytics/claude-for-excel-guide)) is the better tool, is in the pillar, [Claude for data analysis](/guides/analytics/claude-for-data-analysis).
 
 ## Why a terminal agent beats a chat window for repeatable work
 

@@ -106,5 +106,5 @@ Before using any generated operational command, verify the environment, target, 
 
 - [cloud-architect](/agents/infrastructure-devops/cloud-architect) — Use this agent to design a cloud architecture on AWS, GCP, or Azure — compute, networking, data stores, IAM, and cost trade-offs.
 - [kubernetes-specialist](/agents/infrastructure-devops/kubernetes-specialist) — Use this agent for Kubernetes — manifests, Helm, troubleshooting, scaling, and resource tuning.
-- [Background Job Reliability Auditor](/skills/observability/background-job-reliability-auditor) — Audit scheduled jobs, queue consumers, workers, and asynchronous workflows for delivery assumptions, idempotency, retries, poison messages, concurrency, timeouts, checkpoints,…
+- [Background Job Reliability Auditor](/skills/observability/background-job-reliability-auditor) — Audit scheduled jobs, queue consumers, and async workers for idempotency, retries, poison messages, concurrency, timeouts, and checkpoints.
 - [9 Best Claude Skills for Release Management](/guides/skills/best-claude-skills-for-release-management) — Use Claude skills for readiness reviews, canaries, rollbacks, API deprecations, migrations, versioning, changelogs, and release notes.

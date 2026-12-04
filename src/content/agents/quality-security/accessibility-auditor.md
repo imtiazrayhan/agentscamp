@@ -72,4 +72,4 @@ Severity guide: **Critical** = blocks a user from completing the task (unfocusab
 ### Not verifiable here
 List what static review can't confirm — actual screen-reader announcement, real focus order at runtime, dynamic live-region behavior — and recommend the manual or automated check that would close the gap.
 
-Cite an exact `file:line` and a WCAG criterion for every finding; no reference means it isn't a finding. If the UI is conformant, say so plainly and list what you checked — do not invent issues to look thorough.
+Cite an exact `file:line` and a WCAG criterion for every finding; no reference means it isn't a finding. If the UI is conformant, say so plainly and list what you checked — do not invent issues to look thorough. For integrating automated UI and regression checks alongside this audit, see [testing AI-generated code](/guides/testing/testing-ai-generated-code) and [Claude Code for designers](/guides/design/claude-code-for-designers).

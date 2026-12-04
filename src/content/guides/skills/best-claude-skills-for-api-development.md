@@ -207,5 +207,6 @@ Point each skill at real routes, schemas, and tests. Several of them start with 
 
 ## Continue exploring
 
+- [API Rate Limiting Design: Algorithms, Distributed State & LLM Quotas](/guides/api/api-rate-limiting-design) — Pair `rate-limiter-designer` with atomic Redis state, token-bucket sizing, and standard 429 headers.
 - [Contract Testing for Microservices: Consumer, Provider, and CI](/guides/testing/contract-testing-microservices) — Catch breaking service changes before deployment with consumer-driven contracts, provider verification, state fixtures, compatibility gates, and schema tests.
 - [10 Best Claude Skills for Building AI Applications](/guides/skills/best-claude-skills-for-ai-apps) — Structured output, fallbacks, evals, cost, and guardrails for the model call behind an API.

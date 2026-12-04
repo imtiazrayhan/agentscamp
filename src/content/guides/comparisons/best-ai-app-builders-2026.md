@@ -102,7 +102,7 @@ Vercel now describes [v0](/tools/v0) as an agent that creates "real code and ful
 
 [Lovable](/tools/lovable) generates the front end, the backend, the database, and the login, and this is the entry whose facts moved most this year. New projects now default to **Lovable Cloud**, a managed backend built on Supabase's open-source foundation but run by Lovable, covering database, storage, auth, realtime, and functions. Connecting your own external Supabase project is still supported, and existing Supabase-backed apps continue unchanged. Git sync also widened: projects push to GitHub, GitLab, or Bitbucket, and plans are metered by credits rather than seats.
 
-**Verdict:** the strongest default for a non-developer who needs something people can log into. The trade you are accepting is one level of managed infrastructure — convenient on day one, a migration conversation if you later want the database somewhere specific. If that trade bothers you, compare against [Base44](/guides/comparisons/base44-vs-lovable), which makes the same trade more explicitly.
+**Verdict:** the strongest default for a non-developer who needs something people can log into. The trade you are accepting is one level of managed infrastructure — convenient on day one, a migration conversation if you later want the database somewhere specific. If that trade bothers you, compare [Base44 vs Lovable](/guides/comparisons/base44-vs-lovable), which lays out the same trade more explicitly.
 
 ### Bolt — when the gap is iteration speed
 

@@ -83,7 +83,7 @@ Do not open a terminal yet. Open a blank document called `SPEC.md` and answer fi
 4. **What does it store?** List the nouns: users, listings, bookings. One line each with the fields you actually need.
 5. **What does "working" look like?** Three or four sentences a stranger could check. "A new user can sign up, create a listing with a photo, and see it on the home page."
 
-This is [spec-driven development](/guides/workflow/spec-driven-development) at its smallest useful size. The spec is where you fix mistakes cheaply: changing a sentence costs a minute, changing a built feature costs an hour of credits and confusion. If the scope keeps growing, the [MVP scope cutter skill](/skills/product/mvp-scope-cutter) or the [/scope-mvp command](/commands/product/scope-mvp) will argue you back down to one job.
+This is [the spec-driven development workflow](/guides/workflow/spec-driven-development) at its smallest useful size. The spec is where you fix mistakes cheaply: changing a sentence costs a minute, changing a built feature costs an hour of credits and confusion. If the scope keeps growing, the [MVP scope cutter skill](/skills/product/mvp-scope-cutter) or the [/scope-mvp command](/commands/product/scope-mvp) will argue you back down to one job.
 
 Add one more section to the spec, **Stack**, and write exactly what is in the next step. Claude follows a written stack decision; it drifts when you leave it open.
 

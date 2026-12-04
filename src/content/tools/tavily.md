@@ -70,7 +70,7 @@ To give Claude Code the same tools, add the hosted MCP server and sign in when t
 claude mcp add tavily --transport http https://mcp.tavily.com/mcp/
 ```
 
-In an agent stack Tavily is usually the search step in [agentic RAG](/guides/concepts/agentic-rag): the freshness layer that a static corpus lacks. Search first at `basic` depth, then extract only the two or three URLs the model wants to read in full.
+In an agent stack Tavily is usually the search step in [agentic RAG architectures](/guides/concepts/agentic-rag): the freshness layer that a static corpus lacks. Search first at `basic` depth, then extract only the two or three URLs the model wants to read in full.
 
 > [!WARNING]
 > Fetched pages are untrusted input to your model, and [indirect prompt injection](/glossary/prompt-injection) rides in on search results. Treat content as data, and gate any tool that acts on it.
@@ -98,4 +98,4 @@ Credits are not one per call. A search is 1 credit (2 at `advanced` depth), Extr
 - **Speed figures are the vendor's.** The 180 ms p50 is Tavily's own claim for `/search`; measure from your region.
 - **Open-source clients, closed service.** The SDKs and MCP server are MIT; the index and ranking are the product. Tavily's site reports 3M+ developers and a 99.99% uptime SLA as of November 2026.
 
-Against the field: [Exa](/tools/exa) is the pick when ranking by meaning matters most, [Firecrawl](/tools/firecrawl) when the job is heavy scraping and crawling, and [Keenable](/tools/keenable) and the [Brave Search API](/tools/brave-search-api) when you want a search API on the provider's own index. [Best Web Search APIs for AI Agents](/guides/comparisons/best-web-search-apis-for-ai-agents-2026) compares them, and [Getting Web Data into AI Agents](/guides/concepts/web-data-for-ai-agents) covers the pattern.
+Against the field: [Exa](/tools/exa) is the pick when ranking by meaning matters most, [Firecrawl](/tools/firecrawl) when the job is heavy scraping and crawling, and [Keenable](/tools/keenable) and the [Brave Search API](/tools/brave-search-api) when you want a search API on the provider's own index. [Best Web Search APIs for AI Agents](/guides/comparisons/best-web-search-apis-for-ai-agents-2026) compares the full field, [Exa vs Tavily](/guides/comparisons/exa-vs-tavily) compares the top two head to head, [Getting Web Data into AI Agents](/guides/concepts/web-data-for-ai-agents) covers the pattern, and [Tavily alternatives](/tools/tavily/alternatives) lists comparable APIs.

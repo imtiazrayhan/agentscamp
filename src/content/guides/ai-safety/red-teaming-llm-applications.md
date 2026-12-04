@@ -38,7 +38,7 @@ howtoSteps:
     text: "Fix the owning system control, prove the exploit no longer succeeds, and add the minimized case to automated security evaluation."
 ---
 
-**LLM red-teaming is authorized adversarial testing of a model-powered application.** It asks whether an attacker can make the system disclose data, misuse a tool, cross a tenant boundary, evade policy, corrupt memory, consume excessive resources, or cause an unsafe external action.
+**LLM [red-teaming](/glossary/red-teaming) is authorized adversarial testing of a model-powered application.** It asks whether an attacker can trigger a [jailbreak](/glossary/jailbreak), make the system disclose data, misuse a tool, cross a tenant boundary, evade policy, corrupt memory, consume excessive resources, or cause an unsafe external action.
 
 The unit under test is the application, not the base model. A chatbot with no tools has a different blast radius from an agent that reads email, queries customer records, writes code, and can deploy it. The same model behavior can be a harmless refusal failure in one system and a critical security finding in another.
 

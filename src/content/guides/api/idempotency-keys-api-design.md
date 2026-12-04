@@ -183,7 +183,7 @@ Assert the external side effect count, not only the HTTP response. The invariant
 > [!WARNING]
 > Idempotency does not mean every failure becomes success. It means repeated delivery of the same logical command converges on one recorded outcome without repeating the protected effect.
 
-Use the [Idempotency Designer](/skills/api/idempotency-designer) for an implementation-ready schema and handler, and apply the same identity discipline to [production tool calls](/guides/concepts/production-tool-calling) where agent retries can repeat real-world actions.
+Use the [Idempotency Designer](/skills/api/idempotency-designer) for an implementation-ready schema and handler, apply the same identity discipline to [production tool calls](/guides/concepts/production-tool-calling) where agent retries can repeat real-world actions, or explore more design patterns in the [architecture topic hub](/topics/architecture).
 
 ## Continue exploring
 

@@ -79,11 +79,11 @@ Run tools with constrained permissions and **validate their outputs** before the
 
 ## Test it like an attacker
 
-Defenses rot as attacks evolve, so make red-teaming continuous, not a one-time audit. Probe your own system with injection and jailbreak payloads — directly and via the indirect channels (poisoned docs, tool output) — and gate releases on the results. [promptfoo](/tools/promptfoo) automates adversarial red-teaming for prompt injection and jailbreaks; the [Red Team LLM](/commands/review/red-team-llm) command runs a structured probe and the [prompt-injection-auditor](/agents/quality-security/prompt-injection-auditor) audits the app's trust boundaries and blast radius.
+Defenses rot as attacks evolve, so make [red-teaming](/glossary/red-teaming) continuous, not a one-time audit. Probe your own system with injection and [jailbreak](/glossary/jailbreak) payloads — directly and via the indirect channels (poisoned docs, tool output) — and gate releases on the results. [promptfoo](/tools/promptfoo) automates adversarial red-teaming for prompt injection and jailbreaks; the [Red Team LLM](/commands/review/red-team-llm) command runs a structured probe and the [prompt-injection-auditor](/agents/quality-security/prompt-injection-auditor) audits the app's trust boundaries and blast radius.
 
 ## Putting it together
 
-Accept that prompt injection can't be eliminated, then make it **not matter**: least privilege, human approval for high-impact actions, strict trust boundaries on all external content, input/output guardrails, secrets kept out of context, sandboxed tools — and continuous red-teaming. The goal isn't a model that can't be fooled; it's a system where fooling the model buys an attacker almost nothing. For the broader agentic threat landscape this sits inside, see [Securing AI Agents: The OWASP Agentic Top 10 in Practice](/guides/ai-safety/owasp-agentic-top-10).
+Accept that prompt injection can't be eliminated, then make it **not matter**: least privilege, human approval for high-impact actions, strict trust boundaries on all external content, input/output guardrails, secrets kept out of context, sandboxed tools — and continuous red-teaming. The goal isn't a model that can't be fooled; it's a system where fooling the model buys an attacker almost nothing. For the broader agentic threat landscape this sits inside, see [Securing AI Agents: The OWASP Agentic Top 10 in Practice](/guides/ai-safety/owasp-agentic-top-10) and the [AI safety and security topic hub](/topics/ai-safety-security).
 
 ## Continue exploring
 

@@ -177,8 +177,8 @@ Codex has several customization layers, and reliability improves when each carri
 
 - **Prompt** — requirements that belong only to this task.
 - **[`AGENTS.md`](/guides/configuration/codex-agents-md)** — durable repository conventions, commands, boundaries, and definitions of done.
-- **[Skill](/guides/skills/codex-skills-guide)** — a reusable workflow Codex should recognize and follow for a recurring job.
-- **`.codex/config.toml`** — operational settings such as sandboxing, approvals, model defaults, and [MCP servers](/guides/mcp/codex-mcp-setup).
+- **[Codex Skill](/guides/skills/codex-skills-guide)** — a reusable workflow Codex should recognize and follow for a recurring job.
+- **`.codex/config.toml`** — operational settings such as sandboxing, approvals, model defaults, and [Codex MCP servers](/guides/mcp/codex-mcp-setup).
 - **MCP** — live context or controlled actions in systems outside the repository.
 
 Codex reads `AGENTS.md` before doing any work. It checks `~/.codex/AGENTS.md` for your global defaults, then walks from the project root down to your current directory, taking at most one file per directory and concatenating them so the closest file has the last word. An `AGENTS.override.md` in a directory replaces the `AGENTS.md` beside it. The combined text is capped at 32 KiB by default (`project_doc_max_bytes`), which is a good reason to keep it short. A minimal file for a TypeScript service:
@@ -263,7 +263,7 @@ By default `codex exec` runs in a read-only sandbox; add `--sandbox workspace-wr
 
 ## A useful first week
 
-Start with tasks whose results are easy to inspect: add a focused test, explain an unfamiliar module, fix a reproducible bug, or refactor a small boundary without changing behavior. Once that loop is predictable, encode repeated corrections in `AGENTS.md`, turn recurring procedures into [skills](/guides/skills/codex-skills-guide), and connect outside systems through [MCP](/guides/mcp/codex-mcp-setup) only when they remove a real copy-and-paste workflow.
+Start with tasks whose results are easy to inspect: add a focused test, explain an unfamiliar module, fix a reproducible bug, or refactor a small boundary without changing behavior. Once that loop is predictable, encode repeated corrections in `AGENTS.md`, turn recurring procedures into [Codex skills](/guides/skills/codex-skills-guide), and connect outside systems through [Codex MCP setup](/guides/mcp/codex-mcp-setup) only when they remove a real copy-and-paste workflow.
 
 The goal is not maximum autonomy. It is a system where you can state an outcome, let the agent work inside a clear boundary, and decide whether to accept the result from evidence. If you are choosing between agents, [Claude Code vs Codex CLI](/guides/comparisons/claude-code-vs-codex-cli) compares the two directly.
 

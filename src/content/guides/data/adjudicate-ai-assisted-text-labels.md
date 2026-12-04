@@ -64,7 +64,7 @@ Export from a named rule and decision version. Keep unresolved rows in an omitte
 
 ## Evaluate the annotation surface
 
-[Label Studio's ML guide](https://labelstud.io/guide/ml.html) describes model preannotations for review. [Argilla's annotation guide](https://docs.argilla.io/latest/how_to_guides/annotate/) describes editable suggestions, guidelines, statuses and filters. Evaluate whether your chosen version retains the response and decision records required here; do not infer an adjudication workflow from the presence of suggestions alone.
+[Label Studio](/tools/label-studio) ([ML guide](https://labelstud.io/guide/ml.html)) describes model preannotations for review. [Argilla's annotation guide](https://docs.argilla.io/latest/how_to_guides/annotate/) describes editable suggestions, guidelines, statuses and filters. Evaluate whether your chosen version retains the response and decision records required here; do not infer an adjudication workflow from the presence of suggestions alone.
 
 The [Argilla profile](/tools/argilla) includes a proposed retention test. Its [official repository](https://github.com/argilla-io/argilla) states that no new features are planned while bug fixes and patches continue. That maintenance limit matters when deciding whether a missing review capability should be solved by an existing version, a companion ledger or another workflow.
 

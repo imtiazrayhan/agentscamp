@@ -99,4 +99,5 @@ Ask Claude to report the exact command it ran, the pre-fix failure, the post-fix
 
 ## Continue exploring
 
-- [Flaky Test Diagnoser](/skills/testing/flaky-test-diagnoser) — Diagnose a test that passes and fails without relevant code changes by reproducing the instability, classifying its trigger, and isolating the shared state, timing, ordering,…
+- [Contract Testing for Microservices](/guides/testing/contract-testing-microservices) — Catch breaking provider API changes before deploy with consumer-driven contracts.
+- [Flaky Test Diagnoser](/skills/testing/flaky-test-diagnoser) — Reproduce intermittent test failures and isolate the root trigger across shared state, timing, ordering, or environment drift.

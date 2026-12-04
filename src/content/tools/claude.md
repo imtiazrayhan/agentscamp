@@ -64,3 +64,5 @@ Plans, as of November 2026 from claude.com/pricing: Free is $0 and includes chat
 Models, per the pricing page as of November 2026: Free gets Sonnet and Haiku; every paid plan adds Opus. Fable, Anthropic's top model, is reachable on Pro only through usage credits, capped at 50% of weekly limits on Max, Ultra, and Team premium seats, and included on Enterprise. The model picker varies by plan and organization settings, so check what your account shows.
 
 Two caveats. Searching past chats is paid-only even though memory itself is free. And everything here shares one usage pool: a heavy Cowork or Design session draws down the same allowance as your chats.
+
+Comparing Claude with [ChatGPT](/tools/chatgpt) and other assistants? Read [ChatGPT Projects vs Claude Projects](/guides/comparisons/chatgpt-projects-vs-claude-projects), [Claude vs ChatGPT for writing](/guides/comparisons/claude-vs-chatgpt-for-writing), [ChatGPT vs Claude for data analysis](/guides/comparisons/chatgpt-vs-claude-for-data-analysis), [the best ChatGPT alternatives](/guides/comparisons/best-chatgpt-alternatives-2026), or browse [Claude alternatives](/tools/claude/alternatives).

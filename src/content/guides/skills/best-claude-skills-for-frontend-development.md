@@ -171,5 +171,6 @@ Add `react-render-profiler` for React apps, `localization-readiness-auditor` one
 ## Continue exploring
 
 - [New Component](/commands/scaffold/new-component) — Scaffold a new UI component matching the project conventions.
+- [Core Web Vitals Optimization Guide](/guides/performance/core-web-vitals-optimization-guide) — Fix LCP, CLS, and INP regressions from real-user field data.
 - [Web Performance Budgets: Turn Speed Into a Release Gate](/guides/performance/web-performance-budgets) — Define and enforce web performance budgets for Core Web Vitals, JavaScript, images, fonts, third parties, and critical journeys in CI and production.
 - [9 Best Claude Skills for Performance Engineering](/guides/skills/best-claude-skills-for-performance) — A symptom-to-skill table and a slow-page walkthrough across the performance skills.

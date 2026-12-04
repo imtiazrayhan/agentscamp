@@ -31,7 +31,7 @@ The second generation of agentic-coding wisdom is converging on something almost
 
 ## The inversion
 
-[Vibe coding](/guides/prompting/vibe-coding-guide) steers downstream: prompt, inspect behavior, correct, repeat — every correction spent *after* implementation exists. SDD moves the steering upstream, where it's cheap. The workflow that emerged as canonical — popularized by GitHub's [Spec Kit](/tools/spec-kit) — runs in reviewed stages:
+[Vibe coding workflows](/guides/prompting/vibe-coding-guide) steer downstream: prompt, inspect behavior, correct, repeat — every correction spent *after* implementation exists. SDD moves the steering upstream, where it's cheap. The workflow that emerged as canonical — popularized by GitHub's [Spec Kit](/tools/spec-kit) — runs in reviewed stages:
 
 1. **Specify.** Author the spec: the problem, requirements, constraints, *acceptance criteria*. This is the thinking; expect it to be the hard part. The [spec-writer](/skills/workflow/spec-writer) skill drafts it in Kiro's or Spec Kit's file layout with EARS acceptance criteria.
 2. **Plan.** The agent derives a technical plan — architecture, components, trade-offs — and you review *that*, killing wrong directions while they're still paragraphs. The [system design skills](/guides/skills/best-claude-skills-for-system-design) cover the design doc, ADR, diagram, and threat model that make that review concrete.

@@ -92,7 +92,7 @@ Anthropic's own description is the cleanest: Cowork "brings Claude Code's agenti
 - **August 25, 2026**: memory works across chat and Cowork in the cloud.
 - **September 16, 2026**: Cowork merged directly into Claude chat ("one Claude"), eliminating the separate mode toggle and letting any paid conversation run agentic cloud or local tasks.
 
-The glossary entry for [Claude Cowork](/glossary/claude-cowork) has the one-paragraph version.
+The [Claude Cowork glossary entry](/glossary/claude-cowork) has the one-paragraph definition.
 
 ## Cowork vs. Claude chat vs. Claude Code
 

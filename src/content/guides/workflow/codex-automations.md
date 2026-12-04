@@ -53,7 +53,7 @@ Before scheduling anything, run the exact prompt manually. Confirm that it:
 - stops or asks for help when required context is missing
 - completes within the intended permissions
 
-If the method needs several steps, encode it as a [skill](/guides/skills/codex-skills-guide) first. The skill defines **how** to do the work; the scheduled task defines **when**, **where**, and **how often**.
+If the method needs several steps, encode it as a [Codex skill](/guides/skills/codex-skills-guide) first. The skill defines **how** to do the work; the scheduled task defines **when**, **where**, and **how often**.
 
 ## Standalone task or scheduled chat?
 

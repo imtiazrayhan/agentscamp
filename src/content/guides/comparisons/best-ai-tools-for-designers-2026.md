@@ -175,7 +175,7 @@ claude mcp add --transport http figma https://mcp.figma.com/mcp
 
 ## Design systems and handoff
 
-Whatever draws the pixels, the system has to live somewhere durable, and in 2026 that place is the repository. [Claude Code](/tools/claude-code) maintains it: extracting [design tokens](/glossary/design-tokens) from what already exists, finding the six near-identical button variants, renaming a token everywhere it appears. Claude Design, Figma Make, and Stitch all read a system rather than inventing one, so the better your tokens are, the better every generator above performs. [Maintain a design system with Claude Code](/guides/design/maintain-a-design-system-with-claude-code) is the workflow; [Claude Code for designers](/guides/design/claude-code-for-designers) is the start if you have never opened a terminal.
+Whatever draws the pixels, the system has to live somewhere durable, and in 2026 that place is the repository. Claude Code maintains it: extracting [design tokens](/glossary/design-tokens) from what already exists, finding the six near-identical button variants, renaming a token everywhere it appears. Claude Design, Figma Make, and Stitch all read a system rather than inventing one, so the better your tokens are, the better every generator above performs. [Maintain a design system with Claude Code](/guides/design/maintain-a-design-system-with-claude-code) is the workflow; [Claude Code for designers](/guides/design/claude-code-for-designers) is the start if you have never opened a terminal.
 
 **Verdict:** one system, in the repo, maintained by an agent that reads the whole codebase.
 

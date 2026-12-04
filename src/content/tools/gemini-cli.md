@@ -12,7 +12,7 @@ color: "blue"
 topics: ["coding-languages"]
 audience: ["developers"]
 tags: ["cli", "agent", "terminal"]
-related: ["tool:claude-code", "tool:codex-cli", "tool:aider", "tool:antigravity", "tool:opencode"]
+related: ["guide:claude-code-vs-gemini-cli", "tool:claude-code", "tool:codex-cli", "tool:aider", "tool:antigravity", "tool:opencode"]
 featured: false
 alternativeTo: ["claude-code", "codex-cli", "aider", "opencode", "goose"]
 summary: "Gemini CLI is Google's open-source (Apache-2.0) terminal agent for Gemini models, with file and shell tools, Google Search grounding, MCP, and GEMINI.md files. There is no free tier: since June 18, 2026 it serves only Gemini Code Assist Standard and Enterprise licenses and paid API keys. Google points everyone else, and Gemini 4 users, to Antigravity CLI."

@@ -36,9 +36,9 @@ LiteLLM and OpenRouter solve the same modern annoyance — every provider has it
 
 ## What each is
 
-**LiteLLM** is open-source software with two faces: a Python SDK that translates 100+ providers into the OpenAI format in-process, and — the heavyweight use — a **proxy server** you deploy as your org's LLM gateway: virtual keys per team, budgets and rate limits, routing and fallbacks across providers, spend tracking, callbacks into your observability. Your keys, your perimeter, your rules. [Tool profile →](/tools/litellm)
+**LiteLLM** is open-source software with two faces: a Python SDK that translates 100+ providers into the OpenAI format in-process, and — the heavyweight use — a **proxy server** you deploy as your org's LLM gateway: virtual keys per team, budgets and rate limits, routing and fallbacks across providers, spend tracking, callbacks into your observability. Your keys, your perimeter, your rules. [LiteLLM profile →](/tools/litellm)
 
-**OpenRouter** is a hosted marketplace-gateway: one account, one key, one OpenAI-compatible endpoint in front of essentially every notable model — frontier APIs and open-weight hosts alike — with unified billing, model discovery/rankings, and provider routing (including fallbacks) handled service-side for a small fee on top of provider prices. Zero infrastructure, instant breadth. [Tool profile →](/tools/openrouter)
+**OpenRouter** is a hosted marketplace-gateway: one account, one key, one OpenAI-compatible endpoint in front of essentially every notable model — frontier APIs and open-weight hosts alike — with unified billing, model discovery/rankings, and provider routing (including fallbacks) handled service-side for a small fee on top of provider prices. Zero infrastructure, instant breadth. [OpenRouter profile →](/tools/openrouter)
 
 ## Dimension by dimension
 

@@ -144,7 +144,7 @@ These are the [open-weight](/glossary/open-weights) clouds built around pairing 
 
 ### Dedicated or custom deployments: fal, Baseten or Modal
 
-Choose [fal](/tools/fal) when you want to drop an existing vLLM or SGLang Docker server straight onto autoscaling H100, H200 or B200 GPUs with scale-to-zero, or spin up dedicated H100 SXM instances with SSH alongside a media-model stack. Choose Baseten for a managed, SOC 2/HIPAA-compliant production endpoint with per-token Model APIs for popular open models. Choose Modal when the model is one part of a larger Python job and you're happy to deploy the inference server yourself.
+Choose fal when you want to drop an existing vLLM or SGLang Docker server straight onto autoscaling H100, H200 or B200 GPUs with scale-to-zero, or spin up dedicated H100 SXM instances with SSH alongside a media-model stack. Choose Baseten for a managed, SOC 2/HIPAA-compliant production endpoint with per-token Model APIs for popular open models. Choose Modal when the model is one part of a larger Python job and you're happy to deploy the inference server yourself.
 
 ### Generative media: fal or Replicate
 
@@ -168,7 +168,7 @@ The API is "mostly compatible" with OpenAI's client libraries at `https://api.gr
 
 ### fal: generative media, serverless autoscaling, and GPU compute
 
-[fal](https://fal.ai) ([tool profile](/tools/fal)) is best known for generative media, offering 1,000+ image, video, audio and 3D models behind one API with SDKs for Python, JavaScript, Swift, Kotlin/Java and Dart. Model APIs bill per output (per image or per second of video), its homepage says the fal Inference Engine is "up to 10x faster", and the platform also ships LoRA training (such as FLUX LoRA) alongside Agent, Sandbox and Workflows products.
+[fal](https://fal.ai) ([fal profile](/tools/fal)) is best known for generative media, offering 1,000+ image, video, audio and 3D models behind one API with SDKs for Python, JavaScript, Swift, Kotlin/Java and Dart. Model APIs bill per output (per image or per second of video), its homepage says the fal Inference Engine is "up to 10x faster", and the platform also ships LoRA training (such as FLUX LoRA) alongside Agent, Sandbox and Workflows products.
 
 Beyond its media gallery, fal runs two infrastructure tiers for open-weight LLMs and custom models:
 
@@ -205,7 +205,7 @@ Fine-tuning is the center of gravity: SFT and DPO priced per training token, rei
 
 ### Applied Compute: custom AI model training and inference platform
 
-[Applied Compute](https://www.appliedcompute.com) ([tool profile](/tools/applied-compute)) is a custom AI model training and inference platform that trains open models on a company's own work, serves them, and leaves the customer owning the result. Its **Applied Compute Agent Cloud (AC2)** is a training and inference cloud for open-weight models, unifying post-training, serving, routing and continuous improvement. Founded by former OpenAI researchers Yash Patil, Rhythm Garg and Linden Li, it focuses on enterprises that want to own custom-trained models rather than call static frontier APIs.
+[Applied Compute](https://www.appliedcompute.com) ([Applied Compute profile](/tools/applied-compute)) is a custom AI model training and inference platform that trains open models on a company's own work, serves them, and leaves the customer owning the result. Its **Applied Compute Agent Cloud (AC2)** is a training and inference cloud for open-weight models, unifying post-training, serving, routing and continuous improvement. Founded by former OpenAI researchers Yash Patil, Rhythm Garg and Linden Li, it focuses on enterprises that want to own custom-trained models rather than call static frontier APIs.
 
 As an inference provider for fine-tuned open-weight models, AC2 Inference deploys catalog open-weight models or promoted AC2 checkpoints onto dedicated reserved NVIDIA Blackwell GPUs by default, with fixed or concurrency-autoscaled replicas, speculative decoding for low-latency serving, North America and Europe region locking, 99.9% availability targets with custom SLAs, serverless/VPC/BYOC deployment options and per-deployment zero data retention (`--zdr`, which excludes request and response bodies from telemetry). Deployments serve OpenAI-compatible Chat Completions at `https://inference.appliedcompute.com/v1/chat/completions` using project-qualified `<project>/<name>` serving names. As of December 2026, the serving catalog in AC2's docs lists 9 open-weight models (GLM-5.3, GLM-5.3-Flash, DeepSeek-V4.1-Flash, Nemotron 3 Ultra, Nemotron 3.5 Lightning, GPT-OSS 120B, Qwen3.8-27B, Qwen3.6-35B-A3B, plus Kimi K3 with bring-your-own weights), while AC2 training lists 18 self-serve models across GRPO, SFT, on-policy self-distillation (OPSD) and VLM training, with Bring Your Own Harness (BYOH) and downloadable Hugging Face checkpoints. Separate **AC2 Routers** (in private beta as of December 2026) sit in front of deployments to cut inference costs at scale, with decision-model, custom classifier, weighted or shadow policies, and accept OpenAI (`https://router.appliedcompute.com/v1`) and Anthropic Messages requests (`https://router.appliedcompute.com/anthropic/rtr_<router-id>`, forwarded unchanged to targets that support that API).
 

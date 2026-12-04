@@ -133,7 +133,7 @@ Claude keeps its own notes per repository at `~/.claude/projects/<project>/memor
 
 ### Subagents and memory
 
-[Subagents](/guides/configuration/claude-code-subagents) do not see everything the main session does:
+[Claude Code subagents](/guides/configuration/claude-code-subagents) do not see everything the main session does:
 
 - The built-in **Explore** and **Plan** subagents start without your CLAUDE.md files and the git status snapshot, to keep research fast.
 - A custom subagent can opt out the same way with `omitClaudeMd: true` in its frontmatter (requires v2.1.271 or later). Managed policy files still load.
@@ -176,11 +176,11 @@ The corollary is the core discipline: *if it must survive, put it in a file*, an
 ## Keeping sessions lean
 
 1. **CLAUDE.md under 200 lines.** It loads every session; longer files consume more context and reduce adherence.
-2. **Skills for procedures.** A 300-line release process belongs in a [skill](/guides/skills/writing-your-first-skill) that loads when invoked, not in standing context.
+2. **Skills for procedures.** A 300-line release process belongs in a [custom skill](/guides/skills/writing-your-first-skill) that loads when invoked, not in standing context.
 3. **Rules scoped by path**, as above.
 4. **Subagents for verbose work.** A log dive or sweeping search in a subagent keeps thousands of lines in *its* context; only the summary returns to yours.
-5. **Mind MCP servers.** Connected servers add to the startup context; keep the per-project set tight ([details](/guides/mcp/claude-code-mcp-setup)).
-6. **Big windows are budget, not license.** 1M-token context windows exist on recent models, but a focused window still beats a full one. See [Context Engineering](/guides/prompting/context-engineering) for the why.
+5. **Mind MCP servers.** Connected servers add to the startup context; keep the per-project set tight (see [Claude Code MCP setup](/guides/mcp/claude-code-mcp-setup) and our [MCP server token overhead benchmark](/guides/mcp/mcp-server-token-overhead-benchmark)).
+6. **Big windows are budget, not license.** 1M-token context windows exist on recent models (see [LLM context windows compared](/guides/advanced/llm-context-windows-compared)), but a focused window still beats a full one. See [Context Engineering](/guides/prompting/context-engineering) for the why.
 
 The mental model: **context is RAM, files are disk.** CLAUDE.md, rules and auto memory are what loads at boot; `/compact` frees RAM and reloads the boot set; asking Claude to remember something, or editing through `/memory`, is how you write to disk before the power cycles.
 

@@ -90,4 +90,4 @@ Measure and attribute → cache the repeats → right-size per task → trim tok
 ## Continue exploring
 
 - [Production Model Routing: Cut Cost Without Hiding Regressions](/guides/concepts/production-model-routing) — Design an LLM model router with capability gates, difficulty signals, cascades, fallbacks, per-route evals, shadow traffic, budgets, and safe rollout.
-- [Add Caching](/commands/perf/add-caching) — Add a caching layer to one expensive function or endpoint correctly — confirm it's cacheable, design the cache key/TTL/layer/invalidation, handle stampedes, wrap the call in…
+- [Add Caching](/commands/perf/add-caching) — Add a caching layer to an expensive function or endpoint with explicit cache keys, TTL, invalidation, and stampede protection.

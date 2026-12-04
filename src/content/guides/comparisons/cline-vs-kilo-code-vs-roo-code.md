@@ -120,7 +120,7 @@ MCP is the [Model Context Protocol](/glossary/model-context-protocol), so the to
 
 ## Cline: the original, now a platform
 
-Cline's v4.0.0 release on June 26, 2026 moved the VS Code extension onto the Cline SDK. It also added ClinePass ($9.99/month as of November 2026), an optional subscription, and a Customize marketplace for [skills](/guides/skills/agent-skills-open-standard), MCP servers and plugins. Two behavior changes stuck: command auto-approval is off by default, and Cline's docs now state plainly that subagents are available in the Cline CLI and Cline Desktop only — the VS Code and JetBrains extensions do not use them.
+Cline's v4.0.0 release on June 26, 2026 moved the VS Code extension onto the Cline SDK. It also added ClinePass ($9.99/month as of November 2026), an optional subscription, and a Customize marketplace for [the Agent Skills standard](/guides/skills/agent-skills-open-standard), MCP servers and plugins. Two behavior changes stuck: command auto-approval is off by default, and Cline's docs now state plainly that subagents are available in the Cline CLI and Cline Desktop only — the VS Code and JetBrains extensions do not use them.
 
 The core loop is unchanged. **Plan and Act** separates thinking from doing: you plan the change with the model, then switch to Act, where every file edit and command waits for your approval unless you turn on auto-approve. All changes are tracked with checkpoints, so a bad step can be undone, and project rules live in `.clinerules`.
 

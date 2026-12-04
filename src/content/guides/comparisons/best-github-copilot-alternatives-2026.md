@@ -153,7 +153,7 @@ These are genuinely free, each with a catch:
 - **Codex:** included in ChatGPT's Free plan.
 - **Free tiers with quotas:** Cursor Free (limited usage), Kiro Free (50 credits a month), Devin Desktop's Free plan, Amp Hobby (your own keys) and Copilot Free itself.
 
-Nothing hosted is free and unlimited. The closest is an open-source tool on a local model, such as Cline or Kilo Code with Ollama or LM Studio, or Zed with a local model, where your hardware sets the limit.
+Nothing hosted is free and unlimited. The closest is an open-source tool on a local model, such as Cline or Kilo Code with [Ollama](/tools/ollama) or [LM Studio](/tools/lm-studio), or Zed with a local model, where your hardware sets the limit.
 
 ## The alternatives, one at a time
 
@@ -189,7 +189,7 @@ Cline (Apache-2.0) runs in VS Code, JetBrains, a CLI, a macOS and Windows deskto
 
 ### Kilo Code
 
-Kilo Code (MIT) was rebuilt on the OpenCode server for v7, GA since April 2, 2026, and its legacy Roo-derived extension reached end of life on July 31, 2026. It adds Code, Plan, Ask and Debug agents, an Agent Manager for parallel agents in worktrees, inline autocomplete and an MCP marketplace. Kilo Gateway offers 500+ models at provider rates with no markup, alongside free models, your own keys and local models.
+Kilo Code (MIT) was rebuilt on the [OpenCode](/tools/opencode) server for v7, GA since April 2, 2026, and its legacy Roo-derived extension reached end of life on July 31, 2026. It adds Code, Plan, Ask and Debug agents, an Agent Manager for parallel agents in worktrees, inline autocomplete and an MCP marketplace. Kilo Gateway offers 500+ models at provider rates with no markup, alongside free models, your own keys and local models.
 
 **Verdict:** the pick if you want Copilot-style autocomplete and parallel agents in one open-source extension.
 

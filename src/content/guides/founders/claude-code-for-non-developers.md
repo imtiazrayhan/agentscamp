@@ -229,7 +229,7 @@ Claude Code is one of several ways a non-developer now gets software made, and t
 
 **Agent-style automation** such as [Zapier Agents](/tools/zapier-agents) and [Lindy](/tools/lindy) handles the "when X happens, do Y across my apps" work of running a company. That is [workflow automation](/glossary/workflow-automation) rather than building, and it has its own guide: [Automate startup ops with AI agents](/guides/founders/automate-startup-ops-with-ai-agents).
 
-One warning: a thin product that only forwards prompts to a model is an [AI wrapper](/glossary/ai-wrapper), and Claude Code makes building one trivially easy, which is exactly why it is not a moat. The ranked list across all three categories is [Best AI tools for founders (2026)](/guides/comparisons/best-ai-tools-for-founders-2026), and everything on this site for your role is at the [founders hub](/for/founders).
+One warning: a thin product that only forwards prompts to a model is an [AI wrapper](/glossary/ai-wrapper), and Claude Code makes building one trivially easy, which is exactly why it is not a moat. The ranked list across all three categories is [Best AI tools for founders (2026)](/guides/comparisons/best-ai-tools-for-founders-2026), everything on this site for your role is at the [founders hub](/for/founders), and non-engineering workflows across every team live in the [AI at work topic hub](/topics/ai-at-work).
 
 ## Handing work to an engineer later
 

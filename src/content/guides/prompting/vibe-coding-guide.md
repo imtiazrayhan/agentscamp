@@ -78,7 +78,7 @@ Teams that get the speed without the wreckage don't read every line. They **engi
 2. **Make tests the contract.** "Done = this test passes" turns vibes into verification. The agent can write the test first, and you review *the test* (small, readable) instead of the diff. The full discipline: [Testing AI-Generated Code](/guides/testing/testing-ai-generated-code).
 3. **Bound the agent.** [Permissions](/guides/configuration/claude-code-settings-permissions) and [hooks](/guides/configuration/claude-code-hooks) define what's accept-without-asking versus gated, so you encode your risk posture once instead of deciding per prompt.
 4. **Scale review to blast radius.** Skim the script, read the middleware, *interrogate* the auth change.
-5. **Specify before big work.** For anything substantial, a written spec the agent implements against beats twenty corrective prompts. That's [spec-driven development](/guides/workflow/spec-driven-development), vibe coding's grown-up sibling.
+5. **Specify before big work.** For anything substantial, a written spec the agent implements against beats twenty corrective prompts. That's the [spec-driven development workflow](/guides/workflow/spec-driven-development), vibe coding's grown-up sibling.
 
 ## One feature, with the guardrails on
 

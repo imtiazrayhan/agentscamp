@@ -49,7 +49,7 @@ howtoSteps:
 audience: ["developers"]
 ---
 
-**`config.toml` is the operational control plane for Codex.** It sets defaults for models, reasoning effort, sandboxing, approvals, MCP servers, subagents, feature flags, shell behavior, and other runtime choices. It does not replace [`AGENTS.md`](/guides/configuration/codex-agents-md), which tells the agent how your repository works, or a [skill](/guides/skills/codex-skills-guide), which teaches a conditional workflow.
+**`config.toml` is the operational control plane for Codex.** It sets defaults for models, reasoning effort, sandboxing, approvals, MCP servers, subagents, feature flags, shell behavior, and other runtime choices. It does not replace [`AGENTS.md` setup](/guides/configuration/codex-agents-md), which tells the agent how your repository works, or a [Codex skill](/guides/skills/codex-skills-guide), which teaches a conditional workflow.
 
 The useful split is simple:
 

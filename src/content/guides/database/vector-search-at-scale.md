@@ -96,7 +96,7 @@ Quantization trades numerical precision for bytes:
 - **Product quantization (PQ)** — splits the vector into subvectors and encodes each against a learned codebook. 16–64x smaller, with a real recall hit.
 - **Binary quantization** — 1 bit per dimension, ~32x smaller, Hamming-distance search. Brutal compression, only viable for models trained for or robust to it.
 
-The pattern that makes aggressive quantization safe is **two-stage rescoring**: search the compressed index to fetch an over-large candidate set (say top-200), then re-rank those candidates with full-precision vectors to return the final top-10. You pay compressed-search latency for the bulk of the work and full-precision accuracy only on a tiny set. This is also where a [reranking](/guides/concepts/hybrid-search-reranking) stage naturally slots in.
+The pattern that makes aggressive quantization safe is **two-stage rescoring**: search the compressed index to fetch an over-large candidate set (say top-200), then re-rank those candidates with full-precision vectors to return the final top-10. You pay compressed-search latency for the bulk of the work and full-precision accuracy only on a tiny set. This is also where a [hybrid search and reranking](/guides/concepts/hybrid-search-reranking) stage naturally slots in.
 
 ## Dimensions and the embedding model's cost lever
 

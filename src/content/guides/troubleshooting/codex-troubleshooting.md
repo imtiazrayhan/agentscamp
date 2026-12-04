@@ -115,7 +115,7 @@ Scheduled tasks can create many worktrees over time. Archive old runs and avoid 
 
 ## 6. Diagnose MCP and integrations bottom-up
 
-For [MCP](/guides/mcp/codex-mcp-setup), check:
+For [Codex MCP setup](/guides/mcp/codex-mcp-setup), check:
 
 1. Can the local command start, or can the host reach the remote URL?
 2. Is the required environment variable present, or has OAuth completed?

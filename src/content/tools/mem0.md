@@ -33,7 +33,7 @@ faq:
 
 Mem0 ("mem-zero") is a memory layer for AI agents and LLM apps. Instead of replaying a whole conversation history into the context window on every turn, you hand Mem0 the messages; it uses an LLM to **extract the facts worth keeping**, stores them scoped to a user, agent or session, and returns the relevant ones when you search later. The company is Y Combinator S24, and the repository is Apache-2.0 with about 69,500 GitHub stars as of November 2026.
 
-It suits assistants that should remember a person across sessions: support bots that recall past tickets, coding agents that keep project preferences, personal assistants. It is less useful when the "memory" you need is really document retrieval, which is [RAG](/guides/concepts/how-rag-works).
+It suits assistants that should remember a person across sessions: support bots that recall past tickets, coding agents that keep project preferences, personal assistants. It is less useful when the "memory" you need is really document retrieval, which is [how RAG works](/guides/concepts/how-rag-works).
 
 ## Highlights
 

@@ -137,4 +137,4 @@ Accessibility is deliberately absent from the five. A serious pass belongs to th
 
 ## Making them yours
 
-All five are starting points. The fastest improvement is to paste your own template under the instructions: the brief format your team uses, the spec sections your engineers ask for, the words your product never uses. Edit the `SKILL.md`, re-zip, re-upload. The third time you correct the output the same way, that correction belongs in the file. The canvas side of the workflow is [Claude Design](/guides/design/claude-design-guide), and the rest of the toolkit is at the [designers hub](/for/designers).
+All five are starting points. The fastest improvement is to paste your own template under the instructions: the brief format your team uses, the spec sections your engineers ask for, the words your product never uses. Edit the `SKILL.md`, re-zip, re-upload. The third time you correct the output the same way, that correction belongs in the file. The canvas side of the workflow is covered in the [Claude Design guide](/guides/design/claude-design-guide), and the rest of the toolkit is at the [designers hub](/for/designers).

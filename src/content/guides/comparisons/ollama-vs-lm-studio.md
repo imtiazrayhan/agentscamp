@@ -36,9 +36,9 @@ Ollama vs LM Studio is less a rivalry than a fork in audience: both put open-wei
 
 ## What each is
 
-**Ollama** is the local model runtime as infrastructure: `ollama pull`, `ollama run`, an always-on local server speaking an **OpenAI-compatible API**, Modelfiles for packaging customized variants. Open source, cross-platform, scriptable — which is why it's the documented local backend for virtually every BYO-model tool, from [OpenCode](/tools/opencode) and Cline to RAG pipelines in CI. [Tool profile →](/tools/ollama)
+**Ollama** is the local model runtime as infrastructure: `ollama pull`, `ollama run`, an always-on local server speaking an **OpenAI-compatible API**, Modelfiles for packaging customized variants. Open source, cross-platform, scriptable — which is why it's the documented local backend for virtually every BYO-model tool, from [OpenCode](/tools/opencode) and Cline to RAG pipelines in CI. [Ollama profile →](/tools/ollama)
 
-**LM Studio** is the local model experience as a product: a desktop app where you browse a model catalog with hardware-fit guidance, download with a click, chat in a clean UI, and tune visible knobs — context length, GPU offload, sampling. It's freemium and closed-source, and it too can expose a local server when an app needs it. The on-ramp is unmatched; the ceiling for automation is lower. [Tool profile →](/tools/lm-studio)
+**LM Studio** is the local model experience as a product: a desktop app where you browse a model catalog with hardware-fit guidance, download with a click, chat in a clean UI, and tune visible knobs — context length, GPU offload, sampling. It's freemium and closed-source, and it too can expose a local server when an app needs it. The on-ramp is unmatched; the ceiling for automation is lower. [LM Studio profile →](/tools/lm-studio)
 
 ## Dimension by dimension
 

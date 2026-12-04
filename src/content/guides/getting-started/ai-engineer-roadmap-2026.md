@@ -31,26 +31,47 @@ audience: ["developers", "ai-engineers"]
 
 ## Stage 1 — The model as a component
 
-Treat the LLM as an API you engineer around. Learn: calling models well (system vs user roles, [temperature and sampling](/glossary/temperature), streaming), [tokens](/glossary/llm-token) and [context windows](/glossary/context-window) as the cost/limit model, and — non-negotiably — **[structured output](/guides/concepts/structured-output-2026)**: schema-constrained results your code consumes. Build an extractor or classifier that's boringly reliable. The [glossary](/glossary) is your companion through this stage's vocabulary.
+Treat the LLM as an API you engineer around. Start with the [AI glossary](/glossary) for the baseline vocabulary:
+
+- Calling models cleanly: system vs user roles, [temperature and sampling](/glossary/temperature), and streaming.
+- Cost and limits: [tokens](/glossary/llm-token) and [context windows](/glossary/context-window) as your operational budget.
+- Schema-constrained outputs: read our [structured output guide](/guides/concepts/structured-output-2026) and build an extractor or classifier that is boringly reliable.
 
 ## Stage 2 — Context and prompting that survives contact
 
-The skill isn't clever wording; it's **what the model sees**. Learn [context engineering](/guides/prompting/context-engineering) (the window as budget, signal over noise), the [prompt patterns](/guides/prompting/prompt-patterns) that compound (chaining, few-shot, verify-then-act), and [when each technique pays](/guides/prompting/prompting-techniques-2026). Adopt a coding agent now — [Claude Code](/guides/getting-started/what-is-claude-code) plus a [starter kit](/guides/getting-started/best-claude-code-agents-skills) — partly for leverage, partly because using a well-built agent daily teaches agent design from the consumer side.
+The skill isn't clever wording; it's **what the model sees**:
+
+- Core craft: [context engineering](/guides/prompting/context-engineering) (the window as budget, signal over noise), compounding [prompt patterns](/guides/prompting/prompt-patterns) (chaining, few-shot, verify-then-act), and [when each prompting technique pays](/guides/prompting/prompting-techniques-2026).
+- Daily driver: adopt [Claude Code](/tools/claude-code) (start with [what Claude Code is](/guides/getting-started/what-is-claude-code) and our [starter kit](/guides/getting-started/best-claude-code-agents-skills)) — using a well-built agent daily teaches agent design from the consumer side.
 
 ## Stage 3 — Retrieval (RAG), properly
 
-The #1 production pattern: models answering from *your* data. Learn the [pipeline end to end](/guides/concepts/how-rag-works) — [embeddings](/glossary/embedding), [vector databases](/guides/database/best-vector-database-2026), [chunking](/skills/data/chunking-strategy-optimizer) — then the quality stack: [hybrid search and reranking](/guides/concepts/hybrid-search-reranking). Build a docs-QA system and **debug it with the [checklist](/guides/troubleshooting/rag-debugging-checklist)** — localizing RAG failures teaches more than building three demos. Know the frontier variants exist ([agentic RAG](/guides/concepts/agentic-rag), [GraphRAG](/guides/concepts/graph-rag)) and when they're warranted; the glossary defines [agentic RAG](/glossary/agentic-rag) and [GraphRAG](/glossary/graphrag) in a paragraph each.
+The #1 production pattern: models answering from *your* data.
+
+- Foundation: learn the [RAG pipeline end to end](/guides/concepts/how-rag-works) — [embeddings](/glossary/embedding), choosing the [best vector database](/guides/database/best-vector-database-2026), and tuning a [chunking strategy](/skills/data/chunking-strategy-optimizer).
+- Quality stack: add [hybrid search and reranking](/guides/concepts/hybrid-search-reranking), build a docs-QA system, and localize misses with the [RAG debugging checklist](/guides/troubleshooting/rag-debugging-checklist).
+- Frontier variants: know when [agentic RAG](/glossary/agentic-rag) ([agentic RAG guide](/guides/concepts/agentic-rag)) or [GraphRAG](/glossary/graphrag) ([GraphRAG guide](/guides/concepts/graph-rag)) actually earns its complexity.
 
 ## Stage 4 — Agents and tools
 
-The loop that defines the era: decide → act → observe → iterate. Learn [what agents are](/glossary/ai-agent) mechanically, **[tool design](/guides/concepts/production-tool-calling)** (the highest-leverage skill in the stack — errors as observations, schemas as contracts), the two open portability standards under the Linux Foundation's Agentic AI Foundation (**[MCP](/glossary/model-context-protocol)** for tool/data connectivity and **[Agent Skills](/guides/skills/agent-skills-open-standard)** for reusable `SKILL.md` workflows), [framework trade-offs](/guides/concepts/agent-frameworks-2026) (pick one: the Claude Agent SDK, LangChain/LangGraph, or Pydantic AI — depth beats tourism), and [agent memory](/guides/concepts/agent-memory-architecture). Build one agent that does one job with three tools, then make it *not* fail — the [debugging guide](/guides/troubleshooting/debugging-ai-agents) is the curriculum.
+The loop that defines the era: decide → act → observe → iterate.
+
+- Core loop: learn [what AI agents are](/glossary/ai-agent) mechanically and master **[production tool design](/guides/concepts/production-tool-calling)** (errors as observations, schemas as contracts).
+- Portability standards: **[MCP](/glossary/model-context-protocol)** for tool/data connectivity and the **[Agent Skills open standard](/guides/skills/agent-skills-open-standard)** for reusable `SKILL.md` workflows.
+- Frameworks & state: compare [agent framework trade-offs](/guides/concepts/agent-frameworks-2026) (pick one — the [Claude Agent SDK](/tools/claude-agent-sdk), LangGraph, or Pydantic AI — depth beats tourism) and design [agent memory architecture](/guides/concepts/agent-memory-architecture).
+- Practice: build one agent that does one job with three tools, then use the [AI agent debugging guide](/guides/troubleshooting/debugging-ai-agents) to harden it.
 
 ## Stage 5 — The reliability layer
 
-Where professionals separate. **[Evals](/guides/evaluation/write-llm-evals)**: datasets, metrics, [LLM-as-judge](/glossary/llm-as-judge) with calibration, CI gates — if quality isn't measured, it isn't engineered. **Observability**: [tracing](/guides/evaluation/best-llm-eval-tools-2026) every step in production. **Safety**: [prompt injection](/guides/ai-safety/defending-prompt-injection) and [guardrails](/glossary/guardrails) as architecture. **Economics**: [cost and latency engineering](/guides/advanced/llm-cost-latency-engineering), [prompt caching](/glossary/prompt-caching) (90–95% cached-input discounts across frontier APIs as of November 2026), and model right-sizing. This stage converts demos into systems — and job interviews into offers.
+Where professionals separate demos from production systems:
+
+- **Evaluation:** [write LLM evals](/guides/evaluation/write-llm-evals) with fixed datasets, metrics, calibrated [LLM-as-judge](/glossary/llm-as-judge) rubrics, and CI gates.
+- **Observability:** trace every step in production using modern [LLM eval and observability tools](/guides/evaluation/best-llm-eval-tools-2026).
+- **Safety:** treat [defending prompt injection](/guides/ai-safety/defending-prompt-injection) and [guardrails](/glossary/guardrails) as system architecture.
+- **Economics:** apply [cost and latency engineering](/guides/advanced/llm-cost-latency-engineering), [prompt caching](/glossary/prompt-caching) (90–95% cached-input discounts across frontier APIs as of November 2026), and model right-sizing.
 
 ## Stage 6 — Specialize
 
-The stack now forks by interest: **voice** ([the realtime pipeline](/guides/voice/build-a-voice-agent)), **multimodal/documents** ([VLMs](/guides/vision/vlm-ocr-documents)), **infra** ([self-hosting](/guides/mlops/self-host-vs-api-llm), [fine-tuning](/guides/mlops/finetune-vs-rag-vs-prompt)), **safety/security** ([the agentic top 10](/guides/ai-safety/owasp-agentic-top-10)), or the emerging meta-discipline itself — [agent engineering](/glossary/agent-engineering). Specialization is where generic roadmaps end and your judgment starts.
+The stack now forks by interest: **voice** ([the realtime pipeline](/guides/voice/build-a-voice-agent)), **multimodal/documents** ([VLMs](/guides/vision/vlm-ocr-documents)), **infra** ([self-hosting](/guides/mlops/self-host-vs-api-llm), [fine-tuning vs RAG](/guides/mlops/finetune-vs-rag-vs-prompt)), **safety/security** ([the agentic top 10](/guides/ai-safety/owasp-agentic-top-10)), or the emerging meta-discipline itself — [agent engineering](/glossary/agent-engineering). Specialization is where generic roadmaps end and your judgment starts.
 
 **What to skip in 2026:** training models from scratch (a different career), benchmark connoisseurship (test on your tasks), and collecting frameworks (one deeply). The throughline of every stage is the same engineering instinct: *make the system's behavior verifiable, then make it good.*

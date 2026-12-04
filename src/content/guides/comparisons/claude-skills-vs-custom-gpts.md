@@ -164,7 +164,7 @@ If the GPT was only a way to keep instructions and files together for your own o
 
 **Skills have no storefront.** The GPT Store gave a tutor or a niche assistant a public page that anyone could open. Skills are shared as files, through a workspace library, or inside plugins. If your goal was reach, not reuse, a skill does not replace that.
 
-**Skills on the API are sandboxed.** A skill attached to a Claude API request runs in a container with no network access and no runtime package installs. A GPT with custom actions could call your live API mid-conversation. In claude.ai and Claude Code you close that gap with connectors or [MCP servers](/guides/skills/skills-vs-mcp-servers).
+**Skills on the API are sandboxed.** A skill attached to a Claude API request runs in a container with no network access and no runtime package installs. A GPT with custom actions could call your live API mid-conversation. In claude.ai and Claude Code you close that gap with connectors or [skills paired with MCP servers](/guides/skills/skills-vs-mcp-servers).
 
 **Skills ask more of the author.** A GPT's description was marketing copy. A skill's `description` is the trigger: if it does not say when to use the skill, the skill never loads. Expect to rewrite it a couple of times.
 

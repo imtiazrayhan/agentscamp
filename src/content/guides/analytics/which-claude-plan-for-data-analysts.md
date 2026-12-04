@@ -50,7 +50,7 @@ Every paid Claude plan opens the same doors, so the plan question for an analyst
 
 ## What each tier unlocks
 
-Three facts set the boundaries. Code execution and file creation, the thing that lets Claude actually compute over your CSV, is available to all users including Free, on the web, desktop, and mobile. [Claude for Excel](/guides/analytics/claude-for-excel-guide) is generally available on Pro, Max, Ultra, Team, and Enterprise, and not on Free. Claude Code requires a subscription or an Anthropic Console account, and Cowork requires a paid plan (Pro, Max, Ultra, Team, or Enterprise).
+Three facts set the boundaries. Code execution and file creation, the thing that lets Claude actually compute over your CSV, is available to all users including Free, on the web, desktop, and mobile. [Claude for Excel](/tools/claude-for-excel) (walkthrough in our [Claude for Excel guide](/guides/analytics/claude-for-excel-guide)) is generally available on Pro, Max, Ultra, Team, and Enterprise, and not on Free. Claude Code requires a subscription or an Anthropic Console account, and Cowork requires a paid plan (Pro, Max, Ultra, Team, or Enterprise).
 
 Everything above Pro is a usage multiplier, not a new capability. The feature-by-feature grid and the current prices are in [Claude plans compared (2026)](/guides/getting-started/claude-plans-compared-2026).
 

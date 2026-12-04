@@ -8,7 +8,7 @@ title: "Breakdown Task"
 color: "purple"
 topics: ["workflow-prompting"]
 audience: ["developers"]
-related: ["command:plan-feature", "agent:workflow-orchestrator"]
+related: ["command:plan-feature", "agent:workflow-orchestrator", "tool:sequential-thinking-mcp"]
 featured: false
 summary: "A slash command that decomposes a task into a dependency-ordered Markdown checklist of small, verifiable steps: it reads the code to ground the plan, splits work into atomic, reversible steps, marks which can run in parallel, and gives each a one-line definition of done — a planning pass only, with no files edited."
 ---

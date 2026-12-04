@@ -153,7 +153,7 @@ Most confusion in this category comes from comparing products that do different 
 - **Content extraction.** A URL goes in and clean markdown comes out, ready for the model's context. Jina Reader, Firecrawl, Context.dev and String are built for this. Tavily Extract, Exa's contents options, Parallel Extract, Keenable's Fetch and Brave's LLM Context endpoint add it next to search.
 - **Synthesized answers.** A question goes in and a cited answer comes out. Tavily's `include_answer`, Exa's `/answer`, Brave's Answers endpoint, Parallel's Responses API and Context.dev's `/web/answers` return one. Jina and Firecrawl don't, and String returns Google's own AI Mode or AI Overviews rather than running a separate answer model.
 
-Answer endpoints are convenient, but they put a second model between your agent and the sources. If your agent already reasons well, search results plus extraction usually give it more control over what it cites. That is the [grounding](/glossary/grounding) pattern [agentic RAG](/guides/concepts/agentic-rag) relies on.
+Answer endpoints are convenient, but they put a second model between your agent and the sources. If your agent already reasons well, search results plus extraction usually give it more control over what it cites. That is the [grounding](/glossary/grounding) pattern our [agentic RAG guide](/guides/concepts/agentic-rag) builds around.
 
 ## Own index or someone else's
 
@@ -213,7 +213,7 @@ Exa and Parallel are the closest full-stack substitutes: each covers search, con
 
 ### You need page content, not links
 
-Start with [Jina Reader](/guides/advanced/jina-reader-api) for single URLs and PDFs, and move to Firecrawl when you need crawls, sitemaps or volume. When target sites actively block agents with bot protection, JavaScript rendering or captchas, String is built specifically for reading blocked pages as clean Markdown or JSON Schema fields (with optional browser actions and remote Chrome CDP sessions). If you also need search, Brave's LLM Context and Parallel's Extract return grounding text without a separate scraper. Context.dev pairs a scraper with search on one key and fills a JSON Schema from each page when you need fields rather than prose.
+Start with our [Jina Reader API guide](/guides/advanced/jina-reader-api) for single URLs and PDFs, and move to Firecrawl when you need crawls, sitemaps or volume. When target sites actively block agents with bot protection, JavaScript rendering or captchas, String is built specifically for reading blocked pages as clean Markdown or JSON Schema fields (with optional browser actions and remote Chrome CDP sessions). If you also need search, Brave's LLM Context and Parallel's Extract return grounding text without a separate scraper. Context.dev pairs a scraper with search on one key and fills a JSON Schema from each page when you need fields rather than prose.
 
 ### You want a free or open-source option
 

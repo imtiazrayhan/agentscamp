@@ -95,8 +95,8 @@ Those checks do not establish that a shot represents its beat, that an image obe
 
 ## Watch the timing proposal as a sequence
 
-An [animatic](/glossary/animatic) gives storyboard frames durations and may include audio to preview pacing. Frame notes can retain action, dialogue, camera, and timing information. [Boords' concepts documentation](https://boords.com/docs/concepts) explains this planning stage.
+An [animatic](/glossary/animatic) gives storyboard frames durations and may include audio to preview pacing. Frame notes can retain action, dialogue, camera, and timing information. [Boords](/tools/boords) ([concepts documentation](https://boords.com/docs/concepts)) explains this planning stage.
 
 For the fictional three-shot plan, watch whether the blue book's placement is clear, the receipt has time to be read visually, and the pocket action completes. If S2 feels too short or too long, record a revised duration and replay the sequence. Do not accept timing solely because its sum is correct.
 
-Finish with the governing script version, reviewed shot briefs, continuity issues, and director decisions. The script owner confirms that approved actions are preserved. The director reviews sequencing and animatic pacing before image generation, sharing for approval, or production. Keep unresolved changes visible until those decisions are made.
+Finish with the governing script version, reviewed shot briefs, continuity issues, and director decisions. The script owner confirms that approved actions are preserved. The director reviews sequencing and animatic pacing before image generation, sharing for approval, or production. Keep unresolved changes visible until those decisions are made. For broader visual review and prototyping workflows with AI, see the [Claude Design guide](/guides/design/claude-design-guide) and [best AI image generators](/guides/comparisons/best-ai-image-generators-2026).

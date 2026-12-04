@@ -167,6 +167,7 @@ Review the two code-editing skills like any other diff: check that the redaction
 
 - [10 Best Claude Skills for DevOps and SRE](/guides/skills/best-claude-skills-for-devops-sre) — The wider operational loop: incidents, rollbacks, canaries, Dockerfiles, and CI.
 - [SLOs and Error Budgets](/guides/observability/slo-error-budget-guide) — The reliability concepts behind slo-definer and burn-rate alerting.
+- [Distributed Tracing with OpenTelemetry](/guides/observability/distributed-tracing-opentelemetry) — Follow slow or failing requests end to end across services, queues, and LLM calls.
 - [LLM observability in production](/guides/mlops/llm-observability-production) — Tracing, online evals, and cost monitoring for LLM applications.
 - [9 Best Claude Skills for Performance Engineering](/guides/skills/best-claude-skills-for-performance) — Caching, Web Vitals, bundles, load tests, profiles, and memory.
 - [How to install Claude skills](/guides/skills/how-to-install-claude-skills) — Every install path: manual copy, the agentscamp CLI, GitHub repos, plugins, and team distribution.

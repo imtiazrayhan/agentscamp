@@ -78,7 +78,7 @@ wsh ai main.go -m "find bugs"            # attach a file with a message
 
 Note that `ai:endpoint` is the full chat-completions URL, not a base URL. For hosted providers, set `ai:provider` (for example `openai` or `openrouter`) and Wave fills in the endpoint and the name of the secret that holds your key.
 
-If your agent is [Claude Code](/guides/getting-started/installing-claude-code) rather than Wave AI, the block layout is still useful: run the agent in one block, a dev server in a second, and a browser preview of the result in a third.
+If your agent is [Claude Code](/tools/claude-code) ([setup guide](/guides/getting-started/installing-claude-code)) rather than Wave AI, the block layout is still useful: run the agent in one block, a dev server in a second, and a browser preview of the result in a third.
 
 ## Good to know
 

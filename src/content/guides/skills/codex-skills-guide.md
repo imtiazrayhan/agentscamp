@@ -51,7 +51,7 @@ These surfaces solve different problems:
 | A requirement for this task only | Prompt |
 | A rule that should shape almost every change in this repository | [`AGENTS.md`](/guides/configuration/codex-agents-md) |
 | A repeatable procedure that applies to a recognizable class of tasks | **Skill** |
-| Live data or an action in an external system | [MCP](/guides/mcp/codex-mcp-setup) |
+| Live data or an action in an external system | [Codex MCP setup](/guides/mcp/codex-mcp-setup) |
 | Installable packaging for multiple skills and integrations | Plugin |
 
 A release-note workflow is a skill. “Run lint before finishing” is repository guidance. Pulling the current issues from Linear needs MCP; the skill can define how to turn those issues into the release notes.

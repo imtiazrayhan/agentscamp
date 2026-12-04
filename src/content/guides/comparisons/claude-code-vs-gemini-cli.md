@@ -165,7 +165,7 @@ Remote servers in Claude Code are one command: `claude mcp add --transport http 
 
 ## Where each one loses
 
-**Claude Code** costs money from the first prompt and runs only Claude models. If you want to switch providers per task, look at [OpenCode](/guides/comparisons/claude-code-vs-opencode) instead.
+**Claude Code** costs money from the first prompt and runs only Claude models. If you want to switch providers per task, compare [Claude Code vs OpenCode](/guides/comparisons/claude-code-vs-opencode) instead.
 
 **Gemini CLI** is a narrowing target. Google points individuals elsewhere, says the harness is not tuned for its newest model generation, and tells people not to benchmark Gemini models with it. Choosing it today is a decision to stay on an enterprise licence or a paid key, in exchange for an Apache-2.0 codebase you can read and fork.
 

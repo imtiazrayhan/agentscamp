@@ -107,11 +107,11 @@ The compounding tier — each one makes every future session better:
 
 ## How to choose from the other 138
 
-This page names 30 skills. The full library is at [/skills](/skills): 168 skills across seventeen categories as of November 2026, including analytics, design, marketing, product, and sales categories this developer-focused list does not cover. The selection rule that holds up: install for friction you've felt twice, and check the new skill's description doesn't overlap one you already have. Overlapping descriptions are the main failure mode — Claude routes by description, and two skills claiming the same job means the wrong one fires half the time. When you outgrow the library versions, [edit them](/guides/skills/claude-code-skills-best-practices) — they're plain Markdown, and the frontmatter `description` is the tuning knob.
+This page names 30 skills. The full library is in the [Claude skills catalog](/skills): 168 skills across seventeen categories as of November 2026, including analytics, design, marketing, product, and sales categories this developer-focused list does not cover. The selection rule that holds up: install for friction you've felt twice, and check the new skill's description doesn't overlap one you already have. Overlapping descriptions are the main failure mode — Claude routes by description, and two skills claiming the same job means the wrong one fires half the time. When you outgrow the library versions, [edit them](/guides/skills/claude-code-skills-best-practices) — they're plain Markdown, and the frontmatter `description` is the tuning knob.
 
 ## Continue exploring
 
-- [Dev Container Designer](/skills/workflow/devcontainer-designer) — Design a reproducible dev environment (Dev Container / Docker) so onboarding is one command and 'works on my machine' dies — by detecting the project's real stack and versions,…
+- [Dev Container Designer](/skills/workflow/devcontainer-designer) — Design a reproducible Dev Container or Docker environment pinned to the repo's real stack, services, and dependency caching.
 - [8 Best Claude Skills for Database Work](/guides/skills/best-claude-skills-for-database-work) — Compare Claude skills for safe migrations, data backfills, indexes, query plans, pooling, deadlocks, vector search, and SQL tuning.
 - [7 Best Claude Skills for Documentation](/guides/skills/best-claude-skills-for-documentation) — Use Claude skills to verify code examples and create accurate READMEs, API docs, runbooks, onboarding guides, ADRs, and diagrams.
 - [9 Best Claude Skills for Software Testing](/guides/skills/best-claude-skills-for-testing) — Compare Claude skills for regression, unit, integration, contract, property, mutation, prompt, and test-data workflows.

@@ -113,23 +113,23 @@ If you only glance at `/mcp` tool counts, you will misjudge which servers are ac
 
 | Server | Tools | Total `o200k` Tokens | Avg Tokens / Tool |
 | --- | ---: | ---: | ---: |
-| [Context7](/tools/context7) | 2 | 1,138 | **569** |
-| [Sequential Thinking MCP](/tools/sequential-thinking-mcp) | 1 | 491 | **491** |
-| [Repomix MCP](/tools/repomix) | 6 | 2,519 | **420** |
+| Context7 | 2 | 1,138 | **569** |
+| Sequential Thinking MCP | 1 | 491 | **491** |
+| Repomix MCP | 6 | 2,519 | **420** |
 | Fetch MCP *(reference)* | 1 | 298 | **298** |
-| [Exa MCP](/tools/exa) | 2 | 466 | **233** |
+| Exa MCP | 2 | 466 | **233** |
 
-Servers that embed long prompt-engineering instructions inside `description` fields — telling the model when to call the tool, how to format queries, and what not to do — pay that prompt tax on **every turn of every session**, even when the tool is never called. By contrast, [Ref Context](/tools/ref-tools) (86 tokens/tool) and [DeepWiki](/tools/deepwiki-mcp) (85 tokens/tool) keep tool descriptions short and let tool responses carry the guidance.
+Servers that embed long prompt-engineering instructions inside `description` fields — telling the model when to call the tool, how to format queries, and what not to do — pay that prompt tax on **every turn of every session**, even when the tool is never called. By contrast, Ref Context (86 tokens/tool) and DeepWiki (85 tokens/tool) keep tool descriptions short and let tool responses carry the guidance.
 
 ### 2. Docs-context servers vary by 6.6× for the same job
 
 All four library/repo documentation servers solve the same core problem — stopping hallucinated APIs — yet their fixed context cost differs sharply:
 
-- **[Ref Context MCP](/tools/ref-tools):** 172 tokens (2 tools)
-- **[Cloudflare Docs MCP](/tools/cloudflare-mcp):** 252 tokens (2 tools)
-- **[DeepWiki MCP](/tools/deepwiki-mcp):** 256 tokens (3 tools)
-- **[GitMCP](/tools/gitmcp):** 612 tokens (5 tools)
-- **[Context7](/tools/context7):** 1,138 tokens (2 tools)
+- **Ref Context MCP:** 172 tokens (2 tools)
+- **Cloudflare Docs MCP:** 252 tokens (2 tools)
+- **DeepWiki MCP:** 256 tokens (3 tools)
+- **GitMCP:** 612 tokens (5 tools)
+- **Context7:** 1,138 tokens (2 tools)
 
 Context7's 1,138 tokens is still modest in isolation (0.57% of a 200K window), and its version-pinned library coverage is why it leads adoption. Still, teams running tight context budgets — or stacking multiple doc endpoints — can see immediately why lightweight remote servers like Ref and DeepWiki barely register in the window.
 
@@ -137,8 +137,8 @@ Context7's 1,138 tokens is still modest in isolation (0.57% of a 200K window), a
 
 Both official browser servers are heavy because browser control requires dozens of discrete actions, but they are not equal:
 
-- **[Chrome DevTools MCP](/tools/chrome-devtools-mcp) (`v1.14.0`):** 33 tools, **6,924 tokens** (3.46% of 200K)
-- **[Playwright MCP](/tools/playwright-mcp) (`v1.66.0-alpha-2026-11-18`):** 25 tools, **3,940 tokens** (1.97% of 200K)
+- **Chrome DevTools MCP (`v1.14.0`):** 33 tools, **6,924 tokens** (3.46% of 200K)
+- **Playwright MCP (`v1.66.0-alpha-2026-11-18`):** 25 tools, **3,940 tokens** (1.97% of 200K)
 
 Mounting both simultaneously — common on frontend repos — consumes **10,864 tokens (5.43% of 200K)** before a single page opens. Pick Playwright when you need cross-browser flows and UI automation; mount Chrome DevTools specifically when debugging console errors, network traces, or performance profiles.
 
@@ -162,16 +162,16 @@ Across all 183 tools measured, token overhead follows a sharp Pareto curve: just
 
 | Rank | Server | Tool Name | `o200k` Tokens | Raw JSON Bytes |
 | ---: | --- | --- | ---: | ---: |
-| 1 | [Supabase MCP](/tools/supabase-mcp) | `create_notebook` | **1,263** | 4,405 |
-| 2 | [Supabase MCP](/tools/supabase-mcp) | `query_logs` | **829** | 2,659 |
-| 3 | [Repomix MCP](/tools/repomix) | `pack_remote_repository` | **715** | 3,461 |
-| 4 | [Repomix MCP](/tools/repomix) | `pack_codebase` | **676** | 3,350 |
-| 5 | [Chrome DevTools MCP](/tools/chrome-devtools-mcp) | `emulate` | **577** | 2,422 |
-| 6 | [Context7](/tools/context7) | `resolve-library-id` | **572** | 2,729 |
-| 7 | [Context7](/tools/context7) | `query-docs` | **564** | 2,517 |
-| 8 | [Supabase MCP](/tools/supabase-mcp) | `run_notebook` | **516** | 2,402 |
-| 9 | [Supabase MCP](/tools/supabase-mcp) | `search_docs` | **497** | 2,278 |
-| 10 | [Sequential Thinking MCP](/tools/sequential-thinking-mcp) | `sequentialthinking` | **489** | 2,228 |
+| 1 | Supabase MCP | `create_notebook` | **1,263** | 4,405 |
+| 2 | Supabase MCP | `query_logs` | **829** | 2,659 |
+| 3 | Repomix MCP | `pack_remote_repository` | **715** | 3,461 |
+| 4 | Repomix MCP | `pack_codebase` | **676** | 3,350 |
+| 5 | Chrome DevTools MCP | `emulate` | **577** | 2,422 |
+| 6 | Context7 | `resolve-library-id` | **572** | 2,729 |
+| 7 | Context7 | `query-docs` | **564** | 2,517 |
+| 8 | Supabase MCP | `run_notebook` | **516** | 2,402 |
+| 9 | Supabase MCP | `search_docs` | **497** | 2,278 |
+| 10 | Sequential Thinking MCP | `sequentialthinking` | **489** | 2,228 |
 
 Inspecting those ten JSON schemas reveals three recurring design patterns that inflate context cost across the ecosystem:
 

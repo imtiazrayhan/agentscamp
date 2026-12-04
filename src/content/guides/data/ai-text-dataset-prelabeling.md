@@ -58,7 +58,7 @@ Compare the model proposal with reviewed responses and list error types supporte
 
 A mismatch can come from a model error, an unclear rule, altered text or a wrong record mapping. Check the raw text and versions before changing the prompt. If U1’s response was accidentally attached to U2, a better prompt will not repair the ledger. Correct the mapping while preserving the original erroneous association in the audit note.
 
-[Argilla's annotation guide](https://docs.argilla.io/latest/how_to_guides/annotate/) describes suggestions that annotators can change and submit. Regardless of surface, compare the stored records with the intended separation between model proposal and human response. If the selected export collapses them, preserve a companion ledger rather than mislabeling the result as independently reviewed.
+[Argilla](/tools/argilla) ([annotation guide](https://docs.argilla.io/latest/how_to_guides/annotate/)) describes suggestions that annotators can change and submit. Regardless of surface, compare the stored records with the intended separation between model proposal and human response. If the selected export collapses them, preserve a companion ledger rather than mislabeling the result as independently reviewed.
 
 ## Resolve gaps and export accepted records
 
@@ -66,4 +66,4 @@ Use the [annotation adjudication workflow](/guides/data/adjudicate-ai-assisted-t
 
 Use [check-annotation-batch](/commands/review/check-annotation-batch) only with its exact local input schema. Its structural and ledger checks cannot establish that reviewers read the text independently or that a label is substantively correct. Keep its result separate from the evidence review and owner decision.
 
-Deliver the raw inventory version, task specification, suggestion provenance, human responses, resolution ledger, accepted export version and omitted-record list. The owner should approve the accepted subset and its intended use before training or publication. For U1, the handoff should still show statement as the original AI proposal and request as the reviewed value. That preserved difference is the evidence that review corrected the example.
+Deliver the raw inventory version, task specification, suggestion provenance, human responses, resolution ledger, accepted export version and omitted-record list. The owner should approve the accepted subset and its intended use before training or publication — whether the export feeds [a fine-tuning dataset](/guides/mlops/finetune-dataset-prep) or an [LLM evaluation suite](/guides/evaluation/write-llm-evals). For U1, the handoff should still show statement as the original AI proposal and request as the reviewed value. That preserved difference is the evidence that review corrected the example.

@@ -67,3 +67,5 @@ OpenCode is MIT-licensed and runs on macOS, Linux, and Windows. Install OpenCode
 
 > [!NOTE]
 > Naming traps: the canonical repo is `anomalyco/opencode` (moved from `sst/opencode` in January 2026), while `opencode-ai/opencode` on GitHub is a **different, archived** project. On npm, OpenCode 2 is `@opencode/cli`; the older `opencode-ai` package is the 1.x line, which is what most pre-V2 tutorials install. That archived project lives on as [Crush](/tools/crush), Charm's source-available agent. Check you're installing from opencode.ai's own docs.
+
+Comparing terminal coding agents? Read [Claude Code vs OpenCode](/guides/comparisons/claude-code-vs-opencode), our roundup of [open-source CLI coding agents](/guides/prompting/ai-coding-agents-cli-2026) alongside [Claude Code](/tools/claude-code) and [Aider](/tools/aider), [the best Claude Code alternatives](/guides/comparisons/best-claude-code-alternatives-2026), or the [OpenCode alternatives directory](/tools/opencode/alternatives).

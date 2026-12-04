@@ -151,7 +151,7 @@ Current Go prices are on the [OpenCode tool page](/tools/opencode).
 
 ## How to choose
 
-Ask who pays for inference today. If your company already buys Claude seats, Claude Code costs nothing extra to try and gives you the features Anthropic documents and supports: [subagents](/guides/getting-started/getting-started-with-agents), [CI runs](/guides/advanced/claude-code-ci-github-actions), and the [Agent SDK](/guides/advanced/claude-agent-sdk-tutorial) built on the same loop.
+Ask who pays for inference today. If your company already buys Claude seats, Claude Code costs nothing extra to try and gives you the features Anthropic documents and supports: [custom subagents](/guides/getting-started/getting-started-with-agents), [CI runs](/guides/advanced/claude-code-ci-github-actions), and the [Agent SDK](/guides/advanced/claude-agent-sdk-tutorial) built on the same loop.
 
 If the constraint is control, OpenCode is the pick: an air-gapped repository, a client who forbids sending code to a US provider, a budget that only covers the Copilot seats you already have, or a wish to try each new model the week it ships.
 

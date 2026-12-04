@@ -161,7 +161,7 @@ The root README drifts too: its structure diagram still shows `commands/` for ev
 
 ## Cowork or Claude Code
 
-Both, with a stated preference — the sales README calls it "primarily designed for Cowork, Anthropic's agentic desktop application — though it also works in Claude Code." The only behavioural difference documented is where `settings.local.json` lives. If your reps are not in a terminal, [Cowork](/guides/getting-started/claude-cowork-guide) is the host; if you are wiring this into repos, Claude Code is.
+Both, with a stated preference — the sales README calls it "primarily designed for Cowork, Anthropic's agentic desktop application — though it also works in Claude Code." The only behavioural difference documented is where `settings.local.json` lives. If your reps are not in a terminal, [Claude Cowork](/tools/claude-cowork) (see our [Cowork guide](/guides/getting-started/claude-cowork-guide)) is the host; if you are wiring this into repos, Claude Code is.
 
 ## Where the plugin stops
 

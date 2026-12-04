@@ -55,4 +55,4 @@ Query time then has two new moves unavailable to vector search:
 4. **Plan the update path.** Incremental re-extraction on changed documents is the difference between a system and a demo.
 5. **Keep the vector index.** You'll still want it for the lookup-shaped majority; the win is the router.
 
-GraphRAG is the most substantive extension of the RAG pattern since [reranking](/glossary/reranking) — and the most oversold. The test is your queries: if their answers live in connections, the graph pays; if they live in passages, you already have the right architecture — see [How RAG Actually Works](/guides/concepts/how-rag-works) and, for the other 2026 evolution of the pattern, [Agentic RAG](/guides/concepts/agentic-rag).
+GraphRAG is the most substantive extension of the RAG pattern since [reranking](/glossary/reranking) — and the most oversold. The test is your queries: if their answers live in connections, the graph pays; if they live in passages, you already have the right architecture — see [How RAG Actually Works](/guides/concepts/how-rag-works) and, for the other 2026 evolution of the pattern, our [Agentic RAG guide](/guides/concepts/agentic-rag).

@@ -60,7 +60,7 @@ Four jobs make it worth the setup, and they are all jobs where a static mockup l
 - **Critique against the built product.** You can point it at the running app rather than at a screenshot of the design and ask what drifted.
 - **Handoff that survives.** A spec written from the code, with real component names in it, does not go stale between the review and the sprint.
 
-If none of those describe your week, stay on the canvas. [Claude Design](/guides/design/claude-design-guide) covers everything up to the handoff, and it is the faster tool for exploration, decks, and one-pagers.
+If none of those describe your week, stay on the canvas. Our [Claude Design guide](/guides/design/claude-design-guide) covers everything up to the handoff, and it is the faster tool for exploration, decks, and one-pagers.
 
 ## Setup, in plain language
 
@@ -153,4 +153,4 @@ The other direction matters too. When a design starts on the canvas, `/design-sy
 
 ## Where to go next
 
-Start with one component you know is inconsistent, in a branch, with `/critique-screen` first and a fix second. The skills used above, plus two more, are collected with upload steps in [Claude Skills for Designers](/guides/design/claude-skills-for-designers), and the canvas side of the workflow is the pillar, [Claude Design](/guides/design/claude-design-guide). Everything for your role is at the [designers hub](/for/designers).
+Start with one component you know is inconsistent, in a branch, with `/critique-screen` first and a fix second. The skills used above, plus two more, are collected with upload steps in [Claude Skills for Designers](/guides/design/claude-skills-for-designers), and the canvas side of the workflow is the pillar, [the Claude Design guide](/guides/design/claude-design-guide). Everything for your role is at the [designers hub](/for/designers).

@@ -78,7 +78,7 @@ client.thread.add_messages(thread.uuid_, messages=[
 context_block = client.thread.get_context(thread.uuid_).context
 ```
 
-Store the user and thread UUIDs beside your own IDs, add each incoming message, fetch the Context Block before the model call, then add the assistant's reply. The agent gets a compact, current view of the user instead of a replayed transcript. See [agent memory](/glossary/agent-memory) for the concept and [GraphRAG](/guides/concepts/graph-rag) for the related retrieval pattern.
+Store the user and thread UUIDs beside your own IDs, add each incoming message, fetch the Context Block before the model call, then add the assistant's reply. The agent gets a compact, current view of the user instead of a replayed transcript. See [agent memory](/glossary/agent-memory) for the concept and [our GraphRAG guide](/guides/concepts/graph-rag) for the related retrieval pattern.
 
 To self-host the engine instead, `pip install graphiti-core` and point it at Neo4j, FalkorDB, Amazon Neptune or the embedded Relate backend. Graphiti defaults to OpenAI for extraction and embeddings and also supports Anthropic, Gemini and Groq.
 

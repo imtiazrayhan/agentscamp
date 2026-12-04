@@ -189,10 +189,10 @@ Do not tighten the target merely because the service happened to outperform it. 
 > [!TIP]
 > An SLO is a decision tool, not a vanity percentage. If nobody changes a release, incident, or investment decision when the budget moves, the program is measuring without governing.
 
-Use the [SLO Definer](/skills/observability/slo-definer) to produce the initial spec and the [Alerting Rules Tuner](/skills/observability/alerting-rules-tuner) to convert burn thresholds into actionable alerts. The [observability skills roundup](/guides/skills/best-claude-skills-for-observability) covers the logging, tracing, and dashboard skills that complete the setup.
+Use the [SLO Definer](/skills/observability/slo-definer) to produce the initial spec and the [Alerting Rules Tuner](/skills/observability/alerting-rules-tuner) to convert burn thresholds into actionable alerts. The [observability skills roundup](/guides/skills/best-claude-skills-for-observability) covers the logging, tracing, and dashboard skills that complete the setup, and the [DevOps and infrastructure topic hub](/topics/devops-infra) collects all operational guides and agents.
 
 ## Continue exploring
 
 - [Distributed Tracing with OpenTelemetry: End-to-End Request Visibility](/guides/observability/distributed-tracing-opentelemetry) — Follow slow or failing requests across services, queues, and LLM calls once an error-budget alert fires.
-- [Incident Responder](/agents/infrastructure-devops/incident-responder) — Use this agent during a live production incident to restore service fast and learn from it — triage and severity, mitigation-first action (roll back, fail over, shed load),…
+- [Incident Responder](/agents/infrastructure-devops/incident-responder) — Triage a live production incident, take mitigation-first action (roll back, fail over, shed load), and capture structured post-incident follow-ups.
 - [sre-engineer](/agents/infrastructure-devops/sre-engineer) — Use this agent to make reliability measurable: SLIs/SLOs and error budgets, observability, symptom-based alerting, incident response, and capacity.

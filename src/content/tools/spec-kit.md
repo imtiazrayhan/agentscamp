@@ -30,7 +30,7 @@ faq:
     a: "No — your agent does. Spec Kit's contribution is structure: phase templates, the artifacts each phase emits, and gates like /speckit.clarify (de-vague the spec before planning), /speckit.analyze (consistency check between tasks and implementation), and /speckit.checklist ('unit tests for English'). It's the workflow layer; the model and agent stay yours."
 ---
 
-Spec Kit is GitHub's answer to the chaos question of agentic coding — *piecemeal prompting produces piecemeal software* — and the answer landed: about 152,000 stars by November 2026 made it the standard expression of [spec-driven development](/guides/workflow/spec-driven-development). It doesn't replace your agent; it gives your agent a process.
+Spec Kit is GitHub's answer to the chaos question of agentic coding — *piecemeal prompting produces piecemeal software* — and the answer landed: about 152,000 stars by November 2026 made it the standard expression of [spec-driven development workflows](/guides/workflow/spec-driven-development). It doesn't replace your agent; it gives your agent a process.
 
 ## Highlights
 

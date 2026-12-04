@@ -66,7 +66,7 @@ Normalize copies of fields for comparison. Record each rule: trim surrounding wh
 
 Build a small comparison set before processing the whole roster. Include obvious duplicates, obvious different entities, and ambiguous cases selected by the owner. It is more useful to discover that a rule erases meaningful distinctions here than after hundreds of proposals have inherited it.
 
-[Blocking](/glossary/blocking-record-matching) narrows which records become candidate pairs. [Dedupe’s comparison documentation](https://docs.dedupe.io/en/latest/how-it-works/Making-smart-comparisons.html) describes selecting comparisons through shared features. Keep your blocking rules explicit and test known pairs that lack a feature, such as a missing postcode. Being excluded from comparison is not evidence that a record is unique.
+[Blocking](/glossary/blocking-record-matching) narrows which records become candidate pairs. [Dedupe](/tools/dedupe) ([comparison docs](https://docs.dedupe.io/en/latest/how-it-works/Making-smart-comparisons.html)) describes selecting comparisons through shared features. Keep your blocking rules explicit and test known pairs that lack a feature, such as a missing postcode. Being excluded from comparison is not evidence that a record is unique.
 
 ## Generate candidates without changing the roster
 
@@ -102,4 +102,4 @@ Run [Check Entity Match Ledger](/commands/review/check-entity-match-ledger) on t
 
 Produce a review packet with source versions, original keys, normalization and candidate-generation settings, field evidence, decision states, reviewer provenance, unresolved cases, and group conflicts. For accepted matches, propose a retained entity key and a field-by-field survivor rule. Explain what happens to each source key and how the proposal can be reversed.
 
-Have the owner approve the proposal before another workflow applies it. Then compare counts and spot-check affected records after implementation. If a field conflict remains unresolved, keep both values with their sources or postpone the merge. Finishing the review means the decisions are inspectable; it does not require forcing every candidate into a match or nonmatch.
+Have the owner approve the proposal before another workflow applies it. Then compare counts and spot-check affected records after implementation. If a field conflict remains unresolved, keep both values with their sources or postpone the merge. Finishing the review means the decisions are inspectable; it does not require forcing every candidate into a match or nonmatch. For broader spreadsheet and SQL verification habits around AI-assisted tables, see [checking an AI data analysis](/guides/analytics/check-an-ai-data-analysis) and our [Claude for data analysis guide](/guides/analytics/claude-for-data-analysis).

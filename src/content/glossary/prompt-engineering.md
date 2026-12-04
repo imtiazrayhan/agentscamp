@@ -20,4 +20,4 @@ The core levers are few and learnable. Write clear, specific instructions and pu
 
 Prompt engineering is empirical, not theoretical: small wording changes shift behavior in ways you can't fully predict, so you iterate and test against real examples rather than reasoning your way to the perfect prompt. It contrasts with [fine-tuning](/glossary/fine-tuning), which alters the model itself; prompting leaves the model untouched and is faster, cheaper, and reversible.
 
-As applications grew into agents, the focus expanded from wording one prompt to curating everything that enters the model's window — a shift toward [context engineering](/glossary/context-engineering). For a catalog of reusable techniques, see the [prompt patterns guide](/guides/prompting/prompt-patterns).
+As applications grew into agents, the focus expanded from wording one prompt to curating everything that enters the model's window — a shift toward [context engineering concepts](/glossary/context-engineering). For a catalog of reusable techniques, see the [prompt patterns guide](/guides/prompting/prompt-patterns).

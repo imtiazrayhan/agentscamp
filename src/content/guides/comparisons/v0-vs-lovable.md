@@ -36,9 +36,9 @@ v0 vs Lovable is the app-builder wave's defining matchup, and the comparison res
 
 ## What each is
 
-**v0** is Vercel's generative UI tool: describe an interface and get React/Next.js/Tailwind/[shadcn-style](/tools/v0) components rendered live, iterated conversationally, and exported as code that looks like a good frontend engineer wrote it. Its center of gravity is the Vercel ecosystem — the components assume the modern Next.js idiom and the deploy path is naturally Vercel. It's a *developer's* accelerant: the output expects a codebase to land in. [Tool profile →](/tools/v0)
+**v0** is Vercel's generative UI tool: describe an interface and get React/Next.js/Tailwind/shadcn-style components rendered live, iterated conversationally, and exported as code that looks like a good frontend engineer wrote it. Its center of gravity is the Vercel ecosystem — the components assume the modern Next.js idiom and the deploy path is naturally Vercel. It's a *developer's* accelerant: the output expects a codebase to land in. [v0 profile →](/tools/v0)
 
-**Lovable** is the prompt-to-product builder: describe an app and get a running full-stack application — UI, [Supabase](/tools/supabase-mcp)-backed database, auth, hosting — editable by further conversation, with GitHub sync so the code is genuinely yours. Its center of gravity is *completeness*: the demo isn't a mockup, it's software people can log into. That's why it became the [vibe-coding](/glossary/vibe-coding) era's flagship for non-developers and speed-running founders. [Tool profile →](/tools/lovable)
+**Lovable** is the prompt-to-product builder: describe an app and get a running full-stack application — UI, [Supabase](/tools/supabase-mcp)-backed database, auth, hosting — editable by further conversation, with GitHub sync so the code is genuinely yours. Its center of gravity is *completeness*: the demo isn't a mockup, it's software people can log into. That's why it became the [vibe-coding](/glossary/vibe-coding) era's flagship for non-developers and speed-running founders. [Lovable profile →](/tools/lovable)
 
 ## Dimension by dimension
 

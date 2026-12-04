@@ -73,7 +73,7 @@ for result in results.results:
     print(result.title, result.url)
 ```
 
-A workable pattern for [RAG](/guides/concepts/how-rag-works) and research agents: run `lite` inside tight loops where latency matters, switch to `auto` or `deep` when one query has to be right, and hand anything that needs many searches to Exa Agent so your own agent's context is not spent on intermediate pages.
+A workable pattern for [RAG pipelines](/guides/concepts/how-rag-works) and research agents: run `lite` inside tight loops where latency matters, switch to `auto` or `deep` when one query has to be right, and hand anything that needs many searches to Exa Agent so your own agent's context is not spent on intermediate pages.
 
 > [!WARNING]
 > Whatever Exa fetches enters your model's context. Treat retrieved pages as untrusted input, especially in agents that can act on what they read: see [defending against prompt injection](/guides/ai-safety/defending-prompt-injection).

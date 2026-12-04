@@ -40,7 +40,7 @@ related:
 
 A **multimodal embedding model maps images and text into the same vector space**, trained so that a photo and a sentence describing it land close together. Once your images live in that space, search is just nearest-neighbor lookup: type "red running shoes on a beach" and the closest image vectors come back ranked by meaning, not by filename or tags. Feed it an image instead of text, and you get visually similar images. Same index, same math — only the query type changes.
 
-This is the same machinery as text [retrieval-augmented generation](/guides/concepts/how-embeddings-work), extended so that one model speaks both pictures and words. If you've built text RAG, you already know 80% of this. The new 20% is the part that bites: choosing a model that actually works on *your* images, and understanding why cross-modal scores behave the way they do.
+This is the same [embedding machinery](/guides/concepts/how-embeddings-work) behind text [retrieval-augmented generation](/glossary/rag), extended so that one model speaks both pictures and words. If you've built text RAG, you already know 80% of this. The new 20% is the part that bites: choosing a model that actually works on *your* images, and understanding why cross-modal scores behave the way they do.
 
 ## What a shared embedding space actually means
 

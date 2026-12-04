@@ -150,4 +150,4 @@ Give it a clear identity, the workflow it should follow, and the shape of its ou
 
 Create the file, restart or reload Claude Code so it picks up the new agent, and try a task that should trigger it. If Claude doesn't delegate, your `description` is the first thing to tighten — it's the lever that controls routing.
 
-Start small and iterate. The best custom agents grow slowly: a tight description, a minimal toolset, the right model, and a system prompt that says only what the model couldn't already guess.
+Start small and iterate. The best custom agents grow slowly: a tight description, a minimal toolset (see [effective tool use](/guides/prompting/effective-tool-use)), the right model, and a system prompt that says only what the model couldn't already guess. If you are deciding whether a capability fits better as a skill or command instead, read [skills vs agents vs commands](/guides/skills/skills-vs-agents-vs-commands) or [writing your first skill](/guides/skills/writing-your-first-skill); when one agent is no longer enough, move to [multi-agent orchestration](/guides/advanced/multi-agent-orchestration) or browse our [AI engineers hub](/for/ai-engineers).

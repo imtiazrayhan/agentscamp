@@ -97,10 +97,10 @@ Finally, the model gets the question plus the top passages. Instruct it to **ans
 
 ## How to build it well
 
-The throughline: treat RAG as a measured system. Build a small eval set of real questions with their gold passages, get **retrieval** right against it first, then layer reranking and grounded generation, and re-run the eval as a regression gate. For the end-to-end build, the [rag-pipeline-engineer](/agents/data-ai/rag-pipeline-engineer) agent owns exactly this workflow; for tuning the retrieval half in isolation, the [retrieval-engineer](/agents/data-ai/retrieval-engineer) does.
+The throughline: treat RAG as a measured system. Build a small eval set of real questions with their gold passages, get **retrieval** right against it first, then layer reranking and grounded generation, and re-run the eval as a regression gate. For the end-to-end build, the [rag-pipeline-engineer](/agents/data-ai/rag-pipeline-engineer) agent owns exactly this workflow; for tuning the retrieval half in isolation, the [retrieval-engineer](/agents/data-ai/retrieval-engineer) does. Every embedding, chunking, vector database, and reranking resource sits together in the [RAG and retrieval topic hub](/topics/rag-retrieval).
 
 ## Continue exploring
 
 - [data-engineer](/agents/data-ai/data-engineer) — Use this agent to build and maintain data pipelines — ingestion, ELT/ETL, warehouse modeling, orchestration, and data-quality tests.
 - [ml-engineer](/agents/data-ai/ml-engineer) — Use this agent for production ML — pipelines, training, serving, evaluation, and MLOps.
-- [Scaffold RAG Pipeline](/commands/scaffold/scaffold-rag-pipeline) — Scaffold a Retrieval-Augmented Generation pipeline — ingestion (load, chunk, embed, upsert) and retrieval (search, rerank, grounded prompt with citations) — fitted to the…
+- [Scaffold RAG Pipeline](/commands/scaffold/scaffold-rag-pipeline) — Scaffold a Retrieval-Augmented Generation pipeline covering ingestion (load, chunk, embed, upsert) and retrieval (search, rerank, grounded prompt with citations).

@@ -272,6 +272,8 @@ Map the request to the question it answers. *Who pulls the trigger* — you (com
 
 The three compose well. A slash command can lay out a sequence that delegates a noisy step to a subagent and leans on a skill for house conventions along the way. Start with the one that fixes your most repeated friction — usually a slash command for a workflow you retype, or a subagent for a task that keeps drowning your context — then layer the others as your setup matures.
 
+Once you know which primitive fits, dive deeper with [what Claude skills are](/guides/skills/what-are-claude-skills), [writing your first skill](/guides/skills/writing-your-first-skill), [real-world Claude skills use cases](/guides/skills/claude-skills-use-cases), [getting started with agents](/guides/getting-started/getting-started-with-agents), or our [MCP server token overhead benchmark](/guides/mcp/mcp-server-token-overhead-benchmark) when comparing skills against MCP servers. To install ready-made files in one step, see [how to use AgentsCamp](/how-to-use#cli) or explore the [developers hub](/for/developers).
+
 ## Continue exploring
 
-- [Create Slash Command](/commands/workflow/create-slash-command) — Scaffold a new Claude Code slash command into .claude/commands/ — a valid Markdown file with frontmatter, a least-privilege allowed-tools allowlist, and a $ARGUMENTS-driven…
+- [Create Slash Command](/commands/workflow/create-slash-command) — Scaffold a new Claude Code slash command into `.claude/commands/` with valid frontmatter, a least-privilege `allowed-tools` list, and `$ARGUMENTS` handling.

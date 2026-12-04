@@ -13,7 +13,7 @@ topics: ["ai-at-work", "multimodal-ai"]
 audience: ["developers", "founders", "marketers"]
 tags: ["claude", "design", "anthropic-labs", "prototypes", "decks", "design-system"]
 featured: false
-related: ["tool:claude", "tool:claude-cowork", "tool:claude-code", "tool:figma-mcp", "tool:v0", "tool:lovable", "guide:claude-plans-compared-2026", "guide:screenshot-to-code-with-ai"]
+related: ["tool:claude", "tool:claude-cowork", "tool:claude-code", "tool:figma-mcp", "tool:v0", "tool:lovable", "guide:claude-plans-compared-2026", "guide:which-claude-plan-for-designers", "guide:screenshot-to-code-with-ai"]
 alternativeTo: ["figma-mcp", "v0", "lovable"]
 os: ["Web", "macOS", "Windows"]
 sameAs: ["https://www.anthropic.com/news/claude-design-anthropic-labs"]
@@ -64,4 +64,4 @@ For a deck, the same flow ends in PPTX or Canva instead of code. The [Cowork](/t
 
 Availability, as of November 2026: Claude Design comes with every plan, Free included, and its work counts toward your plan's usage limits. In organizations it is on by default, except HIPAA-enabled ones and those with organization-wide zero data retention. The [plans comparison](/guides/getting-started/claude-plans-compared-2026) covers what each tier includes. Access is at claude.ai/design on the web or from the Claude Desktop sidebar; there is no mobile version. Design is web and desktop only.
 
-How it compares: [v0](/tools/v0) and [Lovable](/tools/lovable) generate working apps from prompts and are the closer fit when the goal is shippable code from the start. [Figma MCP](/tools/figma-mcp) is the route when the design already lives in Figma and you want an agent to read it. Claude Design sits between: faster than an app builder for exploration, decks, and documents, with a bundle you hand to Claude Code when it is time to build. Because it is early and Anthropic ships changes often, expect the export list and editing controls to keep moving.
+How it compares: [v0](/tools/v0) and [Lovable](/tools/lovable) generate working apps from prompts and are the closer fit when the goal is shippable code from the start. [Figma MCP](/tools/figma-mcp) is the route when the design already lives in Figma and you want an agent to read it. Claude Design sits between: faster than an app builder for exploration, decks, and documents, with a bundle you hand to Claude Code when it is time to build. For a direct UI-prototyping comparison, see [Claude Design vs Figma Make](/guides/comparisons/claude-design-vs-figma-make) or browse [Claude Design alternatives](/tools/claude-design/alternatives). Because it is early and Anthropic ships changes often, expect the export list and editing controls to keep moving.

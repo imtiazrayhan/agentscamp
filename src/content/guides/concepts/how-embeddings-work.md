@@ -39,7 +39,7 @@ howtoSteps:
 audience: ["ai-engineers", "analysts"]
 ---
 
-**An embedding turns a piece of text (or an image) into a vector — a list of numbers — positioned so that things with similar meaning land close together in that space.** That single property is what powers semantic search, [RAG](/guides/concepts/how-rag-works), clustering, dedup, and recommendations: instead of matching exact words, you compare geometry.
+**An embedding turns a piece of text (or an image) into a vector — a list of numbers — positioned so that things with similar meaning land close together in that space.** That single property is what powers semantic search, [RAG](/glossary/rag) (see [how RAG works](/guides/concepts/how-rag-works)), clustering, dedup, and recommendations: instead of matching exact words, you compare geometry.
 
 ## What an embedding actually is
 

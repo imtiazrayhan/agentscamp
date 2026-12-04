@@ -46,7 +46,7 @@ Claude Code hooks are user-defined commands that run automatically at specific p
 
 ## Instructions ask. Hooks guarantee.
 
-You can write "always run prettier after editing a file" in [CLAUDE.md](/guides/configuration/claude-md-best-practices), and Claude will usually do it. But "usually" is doing real work in that sentence: instructions compete with everything else in context, and in a long session they can be deprioritized or compacted away. A hook removes the model from the loop entirely — the formatter runs after every edit because the harness runs it, not because the model remembered to.
+You can write "always run prettier after editing a file" in your [CLAUDE.md file](/guides/configuration/claude-md-best-practices), and Claude will usually do it. But "usually" is doing real work in that sentence: instructions compete with everything else in context, and in a long session they can be deprioritized or compacted away. A hook removes the model from the loop entirely — the formatter runs after every edit because the harness runs it, not because the model remembered to.
 
 That's the mental model for what belongs where:
 

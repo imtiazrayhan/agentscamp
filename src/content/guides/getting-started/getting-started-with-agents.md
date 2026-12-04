@@ -165,10 +165,10 @@ Claude will delegate to `greeter`, which runs on Haiku in its own context and re
 
 ## Where to go next
 
-You now have the full mental model: a subagent is a Markdown file with frontmatter and a system prompt, it runs in an isolated context, and Claude delegates to it based on the `description`. From here, the natural next steps are:
+You now have the full mental model: a [subagent](/glossary/subagent) is a Markdown file with frontmatter and a system prompt, it runs in an isolated context, and Claude delegates to it based on the `description`. From here, the natural next steps are:
 
-- Write a real agent for a task you do often, such as code review or test running.
-- Tune the `model` field per agent to balance cost and capability.
-- Add a `tools` allowlist once an agent's job is well defined.
+- Follow [writing a custom agent](/guides/getting-started/writing-a-custom-agent) for a task you do often, such as code review or test running, and check the [Claude Code subagents reference](/guides/configuration/claude-code-subagents) for all frontmatter options.
+- Decide when a job belongs in a subagent versus a skill or slash command in [skills vs agents vs commands](/guides/skills/skills-vs-agents-vs-commands), or scale up to [multi-agent orchestration](/guides/advanced/multi-agent-orchestration).
+- Add a `tools` allowlist once an agent's job is well defined (see [effective tool use](/guides/prompting/effective-tool-use)).
 
-Browse the agents in the AgentsCamp library for ready-made examples you can copy into `.claude/agents/` and adapt. The fastest way to learn is to drop a working agent into your project and start editing the system prompt to fit your workflow.
+Browse the [AgentsCamp agents library](/agents) for ready-made examples you can copy into `.claude/agents/` (or install via our [how-to-use guide](/how-to-use#cli)), and explore the full [developer workflow hub](/for/developers). The fastest way to learn is to drop a working agent into your project and start editing the system prompt to fit your workflow.

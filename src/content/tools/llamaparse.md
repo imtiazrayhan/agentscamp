@@ -33,7 +33,7 @@ faq:
 audience: ["ai-engineers", "analysts"]
 ---
 
-[LlamaParse](https://www.llamaindex.ai/llamaparse) is the document-processing platform from LlamaIndex, and the name of its best-known product, Parse. Parse solves the unglamorous first step of [RAG](/guides/concepts/how-rag-works): getting clean, structured text out of messy files. You upload a PDF, scan, slide deck, spreadsheet or image and get back Markdown, plain text or JSON in which tables, headings and reading order survive. It is a hosted, proprietary service with open-source SDK clients. The platform was previously called LlamaCloud.
+[LlamaParse](https://www.llamaindex.ai/llamaparse) is the document-processing platform from LlamaIndex, and the name of its best-known product, Parse. Parse solves the unglamorous first step of [building a RAG pipeline](/guides/concepts/how-rag-works): getting clean, structured text out of messy files. You upload a PDF, scan, slide deck, spreadsheet or image and get back Markdown, plain text or JSON in which tables, headings and reading order survive. It is a hosted, proprietary service with open-source SDK clients. The platform was previously called LlamaCloud.
 
 ## Highlights
 

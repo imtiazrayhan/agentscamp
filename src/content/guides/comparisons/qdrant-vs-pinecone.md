@@ -37,9 +37,9 @@ Qdrant vs Pinecone is the open-vs-managed question wearing a vector-database cos
 
 ## What each is
 
-**Pinecone** is the managed pioneer: proprietary, serverless, designed so you never think about shards, replicas, or memory. Upsert vectors, query, pay the meter. Its serverless architecture made small-and-spiky workloads economical, and the operational surface is as close to zero as the category gets. [Tool profile →](/tools/pinecone)
+**Pinecone** is the managed pioneer: proprietary, serverless, designed so you never think about shards, replicas, or memory. Upsert vectors, query, pay the meter. Its serverless architecture made small-and-spiky workloads economical, and the operational surface is as close to zero as the category gets. [Pinecone profile →](/tools/pinecone)
 
-**Qdrant** is the open-source performance play: Apache-2.0, written in Rust, with filtering that's integrated into the HNSW index rather than bolted on, solid hybrid search, aggressive quantization options for memory, and deployment anywhere — Docker on a laptop, your Kubernetes, or Qdrant Cloud when you want managed without losing the exit door. [Tool profile →](/tools/qdrant)
+**Qdrant** is the open-source performance play: Apache-2.0, written in Rust, with filtering that's integrated into the HNSW index rather than bolted on, solid hybrid search, aggressive quantization options for memory, and deployment anywhere — Docker on a laptop, your Kubernetes, or Qdrant Cloud when you want managed without losing the exit door. [Qdrant profile →](/tools/qdrant)
 
 ## Dimension by dimension
 

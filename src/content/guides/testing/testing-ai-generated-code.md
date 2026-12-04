@@ -228,8 +228,11 @@ That list is the rubric for the human pass in your [review workflow](/guides/wor
 ## Continue exploring
 
 - [TDD with AI Agents: Red-Green as an Agent Loop](/guides/testing/tdd-with-ai-agents) — How write-the-test-first turns AI coding into a verifiable loop, and the workflow that makes it stick.
+- [Contract Testing for Microservices](/guides/testing/contract-testing-microservices) — Verify service boundaries with consumer-driven contracts before integration regressions ship.
 - [Mutation Test Runner](/skills/testing/mutation-test-runner) — Run mutation testing on changed code and get the exact assertions that would kill each surviving mutant.
 - [Review Tests](/commands/review/review-tests) — Review the quality of a test suite, not just whether it passes — find weak assertions, missing edge cases, and tests coupled to implementation.
 - [Coverage Gap Finder](/skills/testing/coverage-gap-finder) — Run the project's coverage tool and identify the highest-value untested paths, then propose specific test cases for each gap.
 - [Test Engineer](/agents/quality-security/test-engineer) — Use this agent to write and improve automated tests — unit, integration, and edge cases.
 - [QA Automation Engineer](/agents/quality-security/qa-automation-engineer) — Use this agent for end-to-end and UI test automation — building flake-resistant Playwright/Cypress suites and stabilizing flaky browser tests.
+
+Browse the full [review and QA topic hub](/topics/review-qa) for every testing guide, skill, and review agent.

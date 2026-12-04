@@ -69,10 +69,10 @@ Use a bounded instruction that keeps the owner’s rules visible:
 
 A builder may represent identifiers differently from the packet. In that case, keep a mapping table from packet IDs to the builder’s labels or internal references. Never assume that a renamed block or copied question retained its original route. If a platform cannot represent a rule, the owner must choose an approved simplification or a different workflow.
 
-The [Typeform logic reference](https://www.typeform.com/developers/create/logic-jumps/) also discusses multiple-selection combinations. That is a reason to keep this first packet single-choice: combinations create requirements that a simple list of individual choices does not settle.
+The [Typeform](/tools/typeform) [logic reference](https://www.typeform.com/developers/create/logic-jumps/) also discusses multiple-selection combinations. That is a reason to keep this first packet single-choice: combinations create requirements that a simple list of individual choices does not settle.
 
 ## Approve the implemented version
 
 After drafting, compare each implemented transition with the table rather than rereading the form from top to bottom once. Capture the builder version, configuration date, ID mapping and unresolved items. Use the [survey path test builder](/skills/product/survey-path-test-builder) to prepare response cases from the approved packet, then follow the [survey logic test workflow](/guides/workflow/test-ai-survey-logic) in the actual preview.
 
-The owner’s release record should name the route version, the corresponding form draft, the cases reviewed and the remaining limitations. Approval means those specific paths behaved as intended in the checked draft. Any later choice addition, question copy or route edit reopens the affected checks before collection begins.
+The owner’s release record should name the route version, the corresponding form draft, the cases reviewed and the remaining limitations. Approval means those specific paths behaved as intended in the checked draft. Any later choice addition, question copy or route edit reopens the affected checks before collection begins. For non-engineering teams managing similar AI-assisted operational handoffs, see [Claude Code for non-developers](/guides/founders/claude-code-for-non-developers).

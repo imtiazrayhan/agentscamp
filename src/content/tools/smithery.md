@@ -29,7 +29,7 @@ faq:
 
 Smithery is now a **public directory** of Model Context Protocol servers, run by Arcade.dev, which acquired it on August 5, 2026. Until October 31, 2026 it was also a hosting platform that ran remote servers, proxied connections and installed servers into clients through its CLI. Those services shut down on that date, and Smithery says it "will remain as a public (non-proxied) MCP registry."
 
-Use it to discover servers and see who published them. To run them, use your client's own configuration or an [MCP gateway](/guides/comparisons/best-mcp-gateways-2026).
+Use it to discover servers and see who published them. To run them, use your client's own configuration or one of the [best MCP gateways](/guides/comparisons/best-mcp-gateways-2026).
 
 ## Highlights
 

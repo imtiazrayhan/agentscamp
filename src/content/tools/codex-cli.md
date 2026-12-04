@@ -59,3 +59,5 @@ codex "Add a retry with backoff to the API client and a test for it"
 ## Good to know
 
 Codex CLI is free and open source under the Apache-2.0 license (`v0.172.0`, ~137k GitHub stars as of November 2026), available on macOS and Linux natively and on Windows (natively via PowerShell or under WSL2). Model usage draws on your paid ChatGPT plan's Codex CLI allowance (Plus, Pro, Business, Edu, or Enterprise; Free and Go cover GPT-6 Luna in the desktop app only) or is billed per token with an API key. The `danger-full-access` sandbox mode removes network and filesystem guardrails — use it only on repositories and tasks you fully trust.
+
+For setup, `AGENTS.md`, and sandboxing walkthroughs, read our [OpenAI Codex guide](/guides/getting-started/openai-codex-guide). Comparing agents? See [Claude Code vs Codex CLI](/guides/comparisons/claude-code-vs-codex-cli), [the best Claude Code alternatives](/guides/comparisons/best-claude-code-alternatives-2026), [Claude vs GPT vs Gemini for coding](/guides/prompting/claude-vs-gpt-vs-gemini-coding), or browse [Codex CLI alternatives](/tools/codex-cli/alternatives).

@@ -36,9 +36,9 @@ vLLM vs Ollama looks like a versus and is really a **graduation path**. Both ser
 
 ## What each is
 
-**Ollama** wraps llama.cpp-lineage inference in the smoothest possible developer experience: `ollama run llama3.1`, GGUF [quantizations](/glossary/quantization) that fit consumer hardware, a local API every BYO-model tool already targets. Its design center is *one machine, one-ish user, no friction* — development, demos, personal agents, edge boxes. [Tool profile →](/tools/ollama)
+**Ollama** wraps llama.cpp-lineage inference in the smoothest possible developer experience: `ollama run llama3.1`, GGUF [quantizations](/glossary/quantization) that fit consumer hardware, a local API every BYO-model tool already targets. Its design center is *one machine, one-ish user, no friction* — development, demos, personal agents, edge boxes. [Ollama profile →](/tools/ollama)
 
-**vLLM** is a production [inference](/glossary/inference) engine from the research that introduced **PagedAttention** — virtual-memory-style management of the [KV cache](/glossary/kv-cache) that, combined with **continuous batching** (requests join and leave the batch mid-flight), keeps GPUs saturated under concurrent load. The result is several-fold aggregate throughput versus naive serving, plus the production trimmings: tensor parallelism across GPUs, quantization support, metrics, an OpenAI-compatible server. Its design center is *many users, expensive GPUs, every percent of utilization matters*. [Tool profile →](/tools/vllm)
+**vLLM** is a production [inference](/glossary/inference) engine from the research that introduced **PagedAttention** — virtual-memory-style management of the [KV cache](/glossary/kv-cache) that, combined with **continuous batching** (requests join and leave the batch mid-flight), keeps GPUs saturated under concurrent load. The result is several-fold aggregate throughput versus naive serving, plus the production trimmings: tensor parallelism across GPUs, quantization support, metrics, an OpenAI-compatible server. Its design center is *many users, expensive GPUs, every percent of utilization matters*. [vLLM profile →](/tools/vllm)
 
 ## Dimension by dimension
 

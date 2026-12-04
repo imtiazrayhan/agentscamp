@@ -98,4 +98,4 @@ Claude Code rewards depth: the default chat loop works on day one, but the opera
 
 - [documentation-engineer](/agents/developer-tools/documentation-engineer) — Use this agent to write and maintain technical docs that stay true to the code — READMEs, how-to guides, API references, and runbooks.
 - [Commit](/commands/git/commit) — Stage changes and write a Conventional Commits message describing them.
-- [Git Undo](/commands/git/git-undo) — Safely reverse the last Git operation in the current repo — pick the right tool (restore, reset --soft/--mixed, revert, or reflog recovery) based on what happened and whether…
+- [Git Undo](/commands/git/git-undo) — Safely reverse the last Git operation using the right mechanism (`restore`, `reset`, `revert`, or `reflog` recovery) for your branch state.

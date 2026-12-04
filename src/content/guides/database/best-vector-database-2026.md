@@ -102,4 +102,4 @@ For the end-to-end retrieval build, the [vector-search-engineer](/agents/data-ai
 
 ## Continue exploring
 
-- [Seed Data](/commands/db/seed-data) — Generate realistic, referentially-consistent seed data and a re-runnable seed script from your actual schema — types and constraints respected, plausible values, FK-dependency…
+- [Seed Data](/commands/db/seed-data) — Generate realistic, referentially consistent seed data and a re-runnable seed script from your schema with types, constraints, and foreign-key ordering respected.

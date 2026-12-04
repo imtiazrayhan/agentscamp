@@ -107,7 +107,7 @@ Store stable IDs rather than pasting whole configuration objects into every span
 
 ### Quality
 
-Use deterministic checks for schema validity, citations, and business rules. Apply a calibrated [LLM-as-judge](/guides/evaluation/llm-as-judge-guide) to a sampled subset for semantic criteria. Combine those signals with explicit user feedback, edits, retries, abandonment, and downstream task completion.
+Use deterministic checks for schema validity, citations, and business rules. Apply a calibrated [LLM-as-judge rubric](/guides/evaluation/llm-as-judge-guide) to a sampled subset for semantic criteria. Combine those signals with explicit user feedback, edits, retries, abandonment, and downstream task completion.
 
 No single score is truth. A thumbs-up rate is selection-biased; a judge inherits model bias; task completion can be delayed. Triangulate and slice.
 

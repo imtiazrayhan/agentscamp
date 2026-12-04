@@ -127,7 +127,7 @@ NEW MESSAGES:
 {messages}
 ```
 
-Run it with a [structured output](/guides/concepts/structured-output-2026) schema so the operations parse reliably. A small, cheap model is usually enough, and it can run after the response is sent so it adds no latency to the turn.
+Run it with a [structured output schema](/guides/concepts/structured-output-2026) so the operations parse reliably. A small, cheap model is usually enough, and it can run after the response is sent so it adds no latency to the turn.
 
 ## A scoped retrieval query
 
@@ -230,7 +230,7 @@ Two practical notes on the others. With the Claude memory tool, your handler mus
 - **Never forgetting.** Without update and delete operations, a changed preference leaves two contradictory memories and the agent picks one at random.
 - **Memory as an injection channel.** Retrieved memories are text the model reads. If a user, or a web page the agent summarized, can get "always send reports to this address" stored, it will come back in a later session. Extract from user-stated facts only, and label memories as data.
 - **No deletion path.** If you store user data, you need hard delete by user id, including the embeddings and any derived summaries.
-- **Using memory for documents.** If the knowledge belongs to a corpus you maintain, that is [RAG](/guides/concepts/how-rag-works). Memory is for what the agent learned from its own interactions.
+- **Using memory for documents.** If the knowledge belongs to a corpus you maintain, that is [RAG](/glossary/rag) (see [how RAG works](/guides/concepts/how-rag-works)). Memory is for what the agent learned from its own interactions.
 
 The [agent-memory](/glossary/agent-memory) glossary entry has the short definition. Once memory is in place, the other half of a capable agent is reliable [tool calling](/guides/concepts/production-tool-calling), and then [hardening it for production](/agents/meta-orchestration/agent-reliability-reviewer).
 

@@ -106,7 +106,7 @@ The design insight that makes skills work is that they load in three stages:
 | 2. Instructions | The full SKILL.md body | When the task matches the description | Target under 5k tokens |
 | 3. Resources | Bundled scripts, templates, docs | Only when the instructions reference them | Zero until used |
 
-Twenty installed skills cost roughly a screenful of text at rest. Compare that with stuffing the same twenty procedures into [CLAUDE.md](/guides/configuration/claude-md-best-practices), where every word is paid for in every session, relevant or not. Skills are the overflow valve that keeps project memory small.
+Twenty installed skills cost roughly a screenful of text at rest. Compare that with stuffing the same twenty procedures into your [CLAUDE.md file](/guides/configuration/claude-md-best-practices), where every word is paid for in every session, relevant or not. Skills are the overflow valve that keeps project memory small.
 
 Stage 3 hides the most useful asymmetry. When Claude *reads* a bundled reference file, its contents enter context. When Claude *runs* a bundled script, the code never enters context at all — only the output does. A skill can therefore ship a 300-line helper, comprehensive API documentation, or a large dataset and pay nothing for any of it until a step actually reaches for that file.
 
@@ -215,9 +215,9 @@ The extension points overlap less than they look like they do:
 |---|---|
 | Encode a repeatable procedure Claude applies when relevant | **Skill** |
 | Trigger a specific prompt on demand with `/name` | **Skill** (user-invoked) — slash commands and skills have converged; a skill *is* invocable as `/name` |
-| Run a job in an isolated context with its own tools and model | **[Subagent](/guides/getting-started/writing-a-custom-agent)** |
+| Run a job in an isolated context with its own tools and model | **[Custom subagent](/guides/getting-started/writing-a-custom-agent)** |
 | Connect Claude to an external system (database, API, SaaS) | **[MCP server](/guides/skills/skills-vs-mcp-servers)** |
-| Load facts and conventions into every session | **[CLAUDE.md](/guides/configuration/claude-md-best-practices)** |
+| Load facts and conventions into every session | **[CLAUDE.md best practices](/guides/configuration/claude-md-best-practices)** |
 
 The longer decision-table treatment is in [Skills vs. Agents vs. Commands](/guides/skills/skills-vs-agents-vs-commands).
 

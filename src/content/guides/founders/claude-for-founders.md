@@ -100,7 +100,7 @@ Use it for the investor deck, the one-pager, and the clickable prototype you wan
 
 The mental model is a capable operations hire who works in your actual folders. "Go through every signed contract in this folder and build a renewal-date tracker." "Every Monday, pull last week's support tickets and write me a one-page summary." "Take this folder of receipts and produce an expense sheet." Each of those is a Cowork task, not a Claude Code task, because the output is a document or an updated system rather than software.
 
-Cowork is also where Anthropic's knowledge-work plugins were built to run first, which is how you get a sales, product-management, or finance specialist rather than a generalist; see [Claude's knowledge work plugins](/guides/getting-started/claude-knowledge-work-plugins). The full setup walkthrough is [the Claude Cowork guide](/guides/getting-started/claude-cowork-guide), and the glossary defines [Cowork](/glossary/claude-cowork) and [connectors](/glossary/ai-connectors).
+Cowork is also where Anthropic's knowledge-work plugins were built to run first, which is how you get a sales, product-management, or finance specialist rather than a generalist; see [Claude's knowledge work plugins](/guides/getting-started/claude-knowledge-work-plugins). The full setup walkthrough is [the Claude Cowork guide](/guides/getting-started/claude-cowork-guide), and the glossary defines [what Cowork is](/glossary/claude-cowork) and [connectors](/glossary/ai-connectors).
 
 ## Claude Code: building and data
 

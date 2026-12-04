@@ -123,7 +123,7 @@ The second set affects search paths, implementation decisions, and verification.
 
 `AGENTS.md` is not a substitute for a good prompt. “Add an export button without changing the mobile layout” belongs to one task. “All new icon-only controls require an accessible name” is a durable engineering rule and may belong in the repository file.
 
-Likewise, a multi-step release or incident workflow belongs in a [skill](/guides/skills/codex-skills-guide), where it can carry detailed procedure and supporting files. Operational settings such as approval policy and MCP configuration belong in `.codex/config.toml`, not Markdown instructions.
+Likewise, a multi-step release or incident workflow belongs in a [Codex skill](/guides/skills/codex-skills-guide), where it can carry detailed procedure and supporting files. Operational settings such as approval policy and MCP configuration belong in `.codex/config.toml`, not Markdown instructions.
 
 ## Verify what Codex loaded
 

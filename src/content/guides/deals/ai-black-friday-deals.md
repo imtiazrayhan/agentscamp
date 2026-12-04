@@ -123,39 +123,39 @@ These promotions were live between November 23 and December 2, 2026, and have no
 
 | Tool | What the deal was | Status (Dec 4, 2026) | Where to compare alternatives |
 | --- | --- | --- | --- |
-| [ElevenLabs](/tools/elevenlabs) (annual) | 55% off Creator/Pro annual | **Ended Dec 1** (replaced by $1/$11 monthly promo above) | [Best TTS APIs](/guides/voice/best-tts-apis-2026) |
-| [Runway](/tools/runway) (individual) | Extra 30% off annual Standard, Pro, Max + Kling 4.0 promo | **Ended** (back to $12 / $28 / $76 annual) | [Best AI video generators](/guides/comparisons/best-ai-video-generators-2026) |
-| [Pika](https://pika.art/pricing) | 60% off Black Friday banner | **Ended** (back to $8 / $28 / $76 annual) | [Best AI video generators](/guides/comparisons/best-ai-video-generators-2026) |
-| [VEED](/tools/veed) | 30% off with `BLACKFRIDAY30` | **Ended Dec 2** | [Best AI video generators](/guides/comparisons/best-ai-video-generators-2026) |
-| [Fliki](https://fliki.ai/pricing) | 50% off annual with `FLIKIBFCM50` | **Ended** (banner removed) | [Best AI video generators](/guides/comparisons/best-ai-video-generators-2026) |
+| ElevenLabs (annual) | 55% off Creator/Pro annual | **Ended Dec 1** (replaced by $1/$11 monthly promo above) | [Best TTS APIs](/guides/voice/best-tts-apis-2026) |
+| Runway (individual) | Extra 30% off annual Standard, Pro, Max + Kling 4.0 promo | **Ended** (back to $12 / $28 / $76 annual) | Best AI video generators (linked above) |
+| [Pika](https://pika.art/pricing) | 60% off Black Friday banner | **Ended** (back to $8 / $28 / $76 annual) | Best AI video generators |
+| [VEED](/tools/veed) | 30% off with `BLACKFRIDAY30` | **Ended Dec 2** | Best AI video generators |
+| [Fliki](https://fliki.ai/pricing) | 50% off annual with `FLIKIBFCM50` | **Ended** (banner removed) | Best AI video generators |
 | [Suno](https://suno.com/pricing) | Extra 30% off annual plans | **Ended Dec 1, 02:00 UTC** | [AI video & voice deals](/guides/deals/ai-video-voice-black-friday-deals) |
-| [Descript](/tools/descript) | +1,000 / +1,500 Cyber Monday AI credits | **Ended Nov 30, 11:59 p.m. PT** | [AI video & voice deals](/guides/deals/ai-video-voice-black-friday-deals) |
+| [Descript](/tools/descript) | +1,000 / +1,500 Cyber Monday AI credits | **Ended Nov 30, 11:59 p.m. PT** | AI video & voice deals |
 | [Framer](/tools/framer-ai) | 50% off yearly Pro + 2,000 Agent credits (`BLACKFRIDAY26`) | **Ended Dec 1, 09:00 CET** (`/black-friday` now 404) | [Best AI app builders](/guides/comparisons/best-ai-app-builders-2026) |
-| [Recraft](/tools/recraft) | 40% off first year of new yearly plans | **Ended Dec 1, 11:59 p.m. PT** | [Best AI image generators](/guides/comparisons/best-ai-image-generators-2026) |
-| [OpenArt](https://openart.ai/promotions/black-friday/) | Up to 40% off annual + up to 50% off select models | **Ended Nov 30, 11:59 p.m. PT** | [Best AI image generators](/guides/comparisons/best-ai-image-generators-2026) |
-| [Magnific](https://www.magnific.com/pricing) | Up to 62% off annual + gift credits | **Ended Dec 1, 08:00 CET** | [Best AI image generators](/guides/comparisons/best-ai-image-generators-2026) |
+| [Recraft](/tools/recraft) | 40% off first year of new yearly plans | **Ended Dec 1, 11:59 p.m. PT** | Best AI image generators (linked above) |
+| [OpenArt](https://openart.ai/promotions/black-friday/) | Up to 40% off annual + up to 50% off select models | **Ended Nov 30, 11:59 p.m. PT** | Best AI image generators |
+| [Magnific](https://www.magnific.com/pricing) | Up to 62% off annual + gift credits | **Ended Dec 1, 08:00 CET** | Best AI image generators |
 | [Manus](/tools/manus) | Up to 33% off Pro and Max | **Ended** (`/black-friday` redirects to homepage) | [Best AI agents](/guides/comparisons/best-ai-agents-2026) |
 | [ChatGPT](/tools/chatgpt) Business | 2x usage + free fast mode on new workspaces | **Signup cutoff ended Nov 30** | [Best ChatGPT alternatives](/guides/comparisons/best-chatgpt-alternatives-2026) |
 
 ## Video, avatars and voice
 
-Most of the steep annual Black Friday discounts here have wrapped up: [ElevenLabs](/tools/elevenlabs)' 55% annual sale, Suno, [VEED](/tools/veed), [Runway](/tools/runway) (individual plans), Pika, Fliki, and [Descript](/tools/descript)'s Cyber Monday bonus are all over.
+Most of the steep annual Black Friday discounts here have wrapped up: ElevenLabs' 55% annual sale, Suno, VEED, Runway (individual plans), Pika, Fliki, and Descript's Cyber Monday bonus are all over.
 
 Three offers remain relevant as of December 4, 2026:
-- **[Synthesia](/tools/synthesia) (live through December 7, 07:59 GMT):** Cyber Week pricing still puts Pro at $19 for the first month (then $89/month) or $44/month billed yearly ($528 vs $708 regular), for new customers and free-plan users.
-- **[ElevenLabs](/tools/elevenlabs) (new promo through December 15):** Replaced its Black Friday annual sale with **$1 for the first month on monthly Starter** (then $6/month) and **$11 for the first month on monthly Creator** (then $22/month), one-time per account. Annual plans are back to their standing 2-months-free rates ($60/year Starter, $220/year Creator, $990/year Pro).
+- **Synthesia (live through December 7, 07:59 GMT):** Cyber Week pricing still puts Pro at $19 for the first month (then $89/month) or $44/month billed yearly ($528 vs $708 regular), for new customers and free-plan users.
+- **ElevenLabs (new promo through December 15):** Replaced its Black Friday annual sale with **$1 for the first month on monthly Starter** (then $6/month) and **$11 for the first month on monthly Creator** (then $22/month), one-time per account. Annual plans are back to their standing 2-months-free rates ($60/year Starter, $220/year Creator, $990/year Pro).
 - **Adobe Firefly Pro (stated through December 6) and InVideo (no end date):** Firefly Pro was advertised at 50% off for six months including [Adobe Podcast](/tools/adobe-podcast) Premium; InVideo's pricing page still advertises 60% off annual plans.
 
-Full terms, eligibility rules, and ended-deal details live on the [AI video and voice deals](/guides/deals/ai-video-voice-black-friday-deals) page. If you're choosing a tool outside sale season, compare them in [best AI video generators](/guides/comparisons/best-ai-video-generators-2026) and [best AI avatar video generators](/guides/comparisons/best-ai-avatar-video-generators-2026).
+Full terms, eligibility rules, and ended-deal details live on the AI video and voice deals archive linked above. If you're choosing a tool outside sale season, compare them in the video and avatar generator guides linked at the top of this page.
 
 ## Image and design
 
-All dedicated Black Friday offers in this category — **[Framer](/tools/framer-ai)**, **[Recraft](/tools/recraft)**, **OpenArt**, and **Magnific** — ended between November 30 and December 1, 2026.
+All dedicated Black Friday offers in this category — **Framer**, **Recraft**, **OpenArt**, and **Magnific** — ended between November 30 and December 1, 2026.
 
 - **[Canva](/tools/canva)** wasn't labeled Black Friday, and previously offered "50% off first 3 months" on monthly Pro and Business for new subscriptions in select countries (verify on your local checkout screen).
 - [Ideogram](/tools/ideogram), Leonardo, and [Midjourney](/tools/midjourney) ran no public Black Friday promotion.
 
-For which generator fits your workflow (and which ones have the strongest standing free tiers), see the [best AI image generators](/guides/comparisons/best-ai-image-generators-2026).
+For which generator fits your workflow (and which ones have the strongest standing free tiers), see the AI image generators guide linked at the top of this page.
 
 ## Writing and SEO
 

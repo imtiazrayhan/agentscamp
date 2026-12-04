@@ -115,7 +115,7 @@ Notes on the rows that trip people up:
 
 These are the plans we would pick for each role's typical workload. The [Start here](/for) page has the full workflow for each.
 
-**Founder.** Pro, until you hit limits. [Cowork](/guides/getting-started/claude-cowork-guide) for the operational grind, Claude Code for the product, and the [knowledge-work plugins](/guides/getting-started/claude-knowledge-work-plugins) for sales and finance. Move to Max 5x the first week you get rate-limited twice; move to Team the day you hire someone who needs a shared project and a single bill.
+**Founder.** Pro, until you hit limits. [Claude Cowork](/tools/claude-cowork) (see our [Cowork setup guide](/guides/getting-started/claude-cowork-guide)) for the operational grind, Claude Code for the product, and the [knowledge-work plugins](/guides/getting-started/claude-knowledge-work-plugins) for sales and finance. Move to Max 5x the first week you get rate-limited twice; move to Team the day you hire someone who needs a shared project and a single bill.
 
 **Marketer.** Pro. The marketing plugin, Projects to hold brand guidelines and past campaigns, and Claude in Chrome for research on live pages. Max only if you run long Cowork campaign builds daily. Team once two people need the same project.
 
@@ -123,7 +123,7 @@ These are the plans we would pick for each role's typical workload. The [Start h
 
 **Analyst.** Pro, plus the Excel add-in and the data or finance plugin. If your warehouse is Snowflake, Databricks, or BigQuery, the plugin's connectors need credentials, and Team's admin controls for connectors make those easier to manage than personal accounts. Enterprise if you need the 500K context on the default model for very large documents.
 
-**Developer.** Pro is enough to learn [Claude Code](/guides/getting-started/what-is-claude-code); Max is the realistic floor for daily agentic coding, and Ultra (formerly Max 20x) if you run parallel sessions. Compare the monthly figure with what you would spend at API rates in [LLM API pricing in 2026](/guides/advanced/llm-api-pricing-2026); usage credits let you top up without leaving the plan. Then [install Claude Code](/guides/getting-started/installing-claude-code).
+**Developer.** Pro is enough to learn [what Claude Code can do](/guides/getting-started/what-is-claude-code); Max is the realistic floor for daily agentic coding, and Ultra (formerly Max 20x) if you run parallel sessions. Compare the monthly figure with what you would spend at API rates in [LLM API pricing in 2026](/guides/advanced/llm-api-pricing-2026); usage credits let you top up without leaving the plan. Then [install Claude Code](/guides/getting-started/installing-claude-code).
 
 ## Weighing Claude against the others
 

@@ -110,7 +110,7 @@ Prices change often; each tool page lists current pricing. For what Claude's own
 | [Kilo Code](/tools/kilo-code) | Extension, CLI | Yes (MIT) | 500+ via gateway; local | Parallel agents in the editor |
 | [Devin](/tools/devin) | Cloud agent, CLI | No | Anthropic, OpenAI, Google, Cognition | Handing off whole tasks |
 | [Jules](/tools/jules) (quiet since Mar 2026) | Async cloud agent | No | Gemini | Free async GitHub tasks |
-| [OpenHands](/tools/openhands) | Web canvas, CLI, cloud | Yes (MIT) | Any via LiteLLM; local | Self-hosted platform |
+| [OpenHands](/tools/openhands) | Web canvas, CLI, cloud | Yes (MIT) | Any via [LiteLLM](/tools/litellm); local | Self-hosted platform |
 
 [Gemini CLI](/tools/gemini-cli) is left out on purpose: it lost consumer access in June 2026, and its current status is in the Google pick below.
 
@@ -128,7 +128,7 @@ Claude Code isn't on Claude's Free plan, and paid plans share one usage pool wit
 
 ### If you want open source or your own model
 
-**Pick OpenCode:** MIT, 75+ providers, local models, and sign-in with an existing GitHub Copilot or ChatGPT subscription. The alternatives are Aider for git-committed edits, goose for non-code work under Linux Foundation governance, Qwen Code for four API protocols in one agent, OpenHands to self-host the whole platform, and Cline or Kilo Code inside VS Code.
+**Pick OpenCode:** MIT, 75+ providers, local models, and sign-in with an existing [GitHub Copilot](/tools/github-copilot) or ChatGPT subscription. The alternatives are Aider for git-committed edits, goose for non-code work under Linux Foundation governance, Qwen Code for four API protocols in one agent, OpenHands to self-host the whole platform, and Cline or Kilo Code inside VS Code.
 
 > [!NOTE]
 > Two licenses need care. Crush is source-available under FSL-1.1-MIT: it permits any use except a "Competing Use", and each release becomes MIT on its second anniversary. Warp's client has been AGPL-3.0 since April 2026, but Oz, its cloud orchestration layer, stays proprietary.
@@ -138,7 +138,7 @@ Claude Code isn't on Claude's Free plan, and paid plans share one usage pool wit
 Every open-source tool above runs local models, and so do Crush and Factory. The specifics:
 
 - **Codex CLI:** `--oss` ("Use open-source provider"), with `--local-provider` set to `lmstudio` or `ollama`.
-- **OpenHands:** LM Studio, Ollama, SGLang or vLLM, and its docs suggest Qwen3.6-35B-A3B as a starting model.
+- **OpenHands:** [LM Studio](/tools/lm-studio), [Ollama](/tools/ollama), SGLang or [vLLM](/tools/vllm), and its docs suggest Qwen3.6-35B-A3B as a starting model.
 - **Crush:** auto-discovers Ollama, LM Studio and llama.cpp; turn off its pseudonymous metrics with `CRUSH_DISABLE_METRICS=1`.
 - **Factory:** point BYOK at `http://localhost:11434/v1` (Ollama) or `http://localhost:1234/v1` (LM Studio), in the CLI and desktop app only.
 
@@ -328,4 +328,4 @@ curl -fsSL https://opencode.ai/install | bash
 curl -fsSL https://antigravity.google/cli/install.sh | bash
 ```
 
-Run `codex`, `opencode` or `agy` from your project root. For the wider field, read [the open-source and CLI agents overview](/guides/prompting/ai-coding-agents-cli-2026). If you're evaluating headless cloud VMs that turn issues into pull requests in the background, see [the best background and async coding agents](/guides/comparisons/best-background-async-coding-agents-2026). If you're replacing an editor assistant rather than a terminal agent, see the [best GitHub Copilot alternatives](/guides/comparisons/best-github-copilot-alternatives-2026).
+Run `codex`, `opencode` or `agy` from your project root. For the wider field, read [the open-source and CLI agents overview](/guides/prompting/ai-coding-agents-cli-2026). If you're evaluating headless cloud VMs that turn issues into pull requests in the background, see [the best background and async coding agents](/guides/comparisons/best-background-async-coding-agents-2026). If you're replacing an editor assistant rather than a terminal agent, see the [best GitHub Copilot alternatives](/guides/comparisons/best-github-copilot-alternatives-2026), or browse every coding agent, editor, and language specialist in the [coding and languages topic hub](/topics/coding-languages).
