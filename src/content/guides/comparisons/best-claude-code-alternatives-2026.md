@@ -328,4 +328,4 @@ curl -fsSL https://opencode.ai/install | bash
 curl -fsSL https://antigravity.google/cli/install.sh | bash
 ```
 
-Run `codex`, `opencode` or `agy` from your project root. For the wider field, read [the open-source and CLI agents overview](/guides/prompting/ai-coding-agents-cli-2026). If you're replacing an editor assistant rather than a terminal agent, see the [best GitHub Copilot alternatives](/guides/comparisons/best-github-copilot-alternatives-2026).
+Run `codex`, `opencode` or `agy` from your project root. For the wider field, read [the open-source and CLI agents overview](/guides/prompting/ai-coding-agents-cli-2026). If you're evaluating headless cloud VMs that turn issues into pull requests in the background, see [the best background and async coding agents](/guides/comparisons/best-background-async-coding-agents-2026). If you're replacing an editor assistant rather than a terminal agent, see the [best GitHub Copilot alternatives](/guides/comparisons/best-github-copilot-alternatives-2026).

@@ -126,4 +126,4 @@ Independent of the gate design, log every decision immutably: the proposed actio
 5. **Capture decisions as feedback** — log approvals, rejections, and edits into evals and tuning.
 6. **Audit and tune the gates** — keep an immutable trail and relax gates that humans always approve.
 
-Done well, HITL isn't a brake on automation — it's what lets you ship more of it. You expand the agent's autonomy precisely because you've built a trustworthy place for a human to catch the cases that matter.
+Done well, HITL isn't a brake on automation — it's what lets you ship more of it. You expand the agent's autonomy precisely because you've built a trustworthy place for a human to catch the cases that matter. To run multi-day approval gates in production without holding threads or burning idle serverless compute, see [the best durable execution engines for AI agents](/guides/comparisons/best-durable-execution-engines-for-ai-agents-2026).

@@ -149,6 +149,7 @@ The throughline is simple: plan in plain text, run independent work in parallel 
 
 ## Continue exploring
 
+- [Best durable execution engines for AI agents (2026)](/guides/comparisons/best-durable-execution-engines-for-ai-agents-2026) — Compare Temporal, Restate, DBOS, Inngest, Trigger.dev, Cloudflare Workflows, and Hatchet when moving multi-step agents from local sessions into crash-proof backend runtimes.
 - [context-engineer](/agents/meta-orchestration/context-engineer) — Use this agent to engineer what an LLM agent carries in its context window — deciding what to include vs exclude vs retrieve on demand, designing project/agent memory…
 - [workflow-orchestrator](/agents/meta-orchestration/workflow-orchestrator) — Use this agent to break large tasks into coordinated multi-step plans and delegate to other agents.
 - [Scaffold GitHub Action](/commands/scaffold/scaffold-github-action) — Scaffold a hardened GitHub Actions workflow for a stated goal, wired to the project's real test/lint/build commands.

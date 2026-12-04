@@ -100,6 +100,7 @@ New to running a model locally or wiring up your own keys? The MCP and configura
 
 ## Continue exploring
 
+- [Best Background & Async Coding Agents (2026)](/guides/comparisons/best-background-async-coding-agents-2026) — Compare Devin, Claude Code Cloud, Codex Cloud, Cursor (Grok Build), GitHub Copilot, Factory, OpenHands, and Amp Orbs for headless issue-to-PR workflows.
 - [Claude Code vs OpenCode: First-Party vs Open Source (2026)](/guides/comparisons/claude-code-vs-opencode) — Claude Code vs OpenCode — Anthropic's tuned first-party agent vs the most-starred open-source one with 75+ providers. Control vs polish, decided honestly.
 - [OpenHands](/tools/openhands) — Open-source autonomous AI software-development agent (formerly OpenDevin) — writes code, runs commands, and browses the web in a sandbox.
 - [Crush](/tools/crush) — Charm's terminal coding agent: nearly any model, including local ones, switched mid-session, with LSP context, MCP and Agent Skills. Source-available (FSL).
