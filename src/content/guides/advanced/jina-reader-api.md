@@ -109,6 +109,9 @@ Limits are counted per IP without a key and per key with one, in requests and to
 
 Billing is prepaid in tokens. Every new key comes with 10 million free tokens, a tier Jina's price table labels "Non-commercial use only (CC-BY-NC)." Failed requests aren't charged, and ReaderLM-v2 requests cost three times the tokens. Paid token packs are listed on Jina's Reader page.
 
+> [!TIP]
+> **Evaluating alternatives for production agents?** Reader is built for fast URL-to-markdown extraction, while `s.jina.ai` wraps third-party search engines and doesn't bypass site bot protection. See [the best web search APIs for AI agents](/guides/comparisons/best-web-search-apis-for-ai-agents-2026) to compare it side by side with all-in-one search + scraping ([Context.dev](/tools/context-dev), [Tavily](/tools/tavily)), independent indexes ([Exa](/tools/exa), [Brave](/tools/brave-search-api), [Parallel](/tools/parallel), [Keenable](/tools/keenable)), and full-site crawlers ([Firecrawl](/tools/firecrawl)).
+
 ## r.jina.ai header reference
 
 Every option below is a request header. Header names are case-insensitive (Jina's own examples mix `X-Respond-With` and `x-respond-with`), most have a camelCase twin for POST bodies, and `s.jina.ai` accepts the same set. A dash in the Values column means Jina's reference lists no values.
