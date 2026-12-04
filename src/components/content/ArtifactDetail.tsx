@@ -8,6 +8,7 @@ import { FiledUnder } from "./FiledUnder";
 import { contentTypes } from "@/lib/content/registry";
 import { titleCaseLabel, formatDate, pageDates } from "@/lib/format";
 import { breadcrumbsFor, graphFor, jsonLdHtml } from "@/lib/seo/jsonld";
+import { categoryCollection } from "@/lib/seo/collections";
 import type { ContentItem } from "@/lib/content/types";
 import { KeyTakeaways } from "./ArticleBoxes";
 import { PageHeader } from "./PageHeader";
@@ -43,6 +44,11 @@ export function ArtifactDetail({
     item.type === "tool"
       ? `/tools/category/${item.category}`
       : `${def.basePath}/${item.category}`;
+  const hasIndexableCategory =
+    item.type !== "tool" &&
+    item.type !== "glossary" &&
+    Boolean(item.category) &&
+    !categoryCollection(item.type, item.category)?.noindex;
   const dates = pageDates(item);
   // Glossary entries have no spec sheet; they only open the desktop rail when a sponsor slot fills it.
   const hasSpecSheet = item.type !== "glossary";
@@ -85,9 +91,13 @@ export function ArtifactDetail({
             {item.type !== "tool" && item.type !== "glossary" && item.category && (
               <>
                 {" · "}
-                <Link href={categoryHref} className="hover:text-foreground">
-                  {titleCaseLabel(item.category)}
-                </Link>
+                {hasIndexableCategory ? (
+                  <Link href={categoryHref} className="hover:text-foreground">
+                    {titleCaseLabel(item.category)}
+                  </Link>
+                ) : (
+                  <span>{titleCaseLabel(item.category)}</span>
+                )}
               </>
             )}
           </span>

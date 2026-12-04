@@ -1,4 +1,5 @@
 import type { AgentItem } from "@/lib/content/types";
+import { sanitizeArtifactBody } from "@/lib/seo/artifact";
 import { site } from "@/lib/site";
 
 /**
@@ -7,8 +8,11 @@ import { site } from "@/lib/site";
  * tool's REAL, ingestible config file.
  *
  * Anti-slop contract:
- *   - The system prompt (item.body) passes through VERBATIM. We never reshape or
- *     decompose it (which is why CrewAI role/goal/backstory is intentionally absent).
+ *   - The system prompt (item.body) passes through intact — only root-relative
+ *     website links (`[label](/...)`) are unwrapped to plain labels via
+ *     `sanitizeArtifactBody()` so exported prompts never carry dead web paths.
+ *     We never reshape or decompose it (which is why CrewAI role/goal/backstory
+ *     is intentionally absent).
  *   - We only emit a format when a Claude Code subagent maps onto it deterministically.
  *   - Where a format can't carry the agent's tools/model, we say so in a frontmatter
  *     `#` comment (kept OUT of the prompt body) and label fidelity in the UI.
@@ -105,12 +109,12 @@ function buildCopilot(item: AgentExportInput): string {
     );
   }
   fm.push("# Model not carried; Copilot uses your selected model.", "---", "");
-  return fm.join("\n") + (item.body ?? "") + "\n";
+  return fm.join("\n") + sanitizeArtifactBody(item.body ?? "") + "\n";
 }
 
 // --- Rules systems: prompt-only. Provenance/fidelity notes go in frontmatter `#`
 //     comments (or a leading HTML comment where there is no frontmatter) so the
-//     prompt body stays verbatim. ---
+//     prompt body stays intact. ---
 
 function buildCursor(item: AgentExportInput): string {
   return (
@@ -123,7 +127,7 @@ function buildCursor(item: AgentExportInput): string {
       "---",
       "",
     ].join("\n") +
-    (item.body ?? "") +
+    sanitizeArtifactBody(item.body ?? "") +
     "\n"
   );
 }
@@ -139,13 +143,13 @@ function buildContinue(item: AgentExportInput): string {
       "---",
       "",
     ].join("\n") +
-    (item.body ?? "") +
+    sanitizeArtifactBody(item.body ?? "") +
     "\n"
   );
 }
 
 function buildWindsurf(item: AgentExportInput): string {
-  const body = item.body ?? "";
+  const body = sanitizeArtifactBody(item.body ?? "");
   const fm = [
     "---",
     "trigger: model_decision",
@@ -169,7 +173,7 @@ function buildCline(item: AgentExportInput): string {
   return (
     `<!-- Exported from AgentsCamp — ${url(item)}. Cline rules carry no tool/model ` +
     `scoping; this is the agent's system prompt as a rule. -->\n\n` +
-    (item.body ?? "") +
+    sanitizeArtifactBody(item.body ?? "") +
     "\n"
   );
 }

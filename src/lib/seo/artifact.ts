@@ -21,6 +21,48 @@ function yamlLine(key: string, value?: string | string[]): string | null {
   return `${key}: ${JSON.stringify(v)}`;
 }
 
+/**
+ * Strip root-relative website links (`[label](/guides/...)`) from installable
+ * artifact bodies so copied/CLI-installed/exported prompts never contain dead
+ * web paths, while preserving external URLs, same-doc `#anchors`, images, and
+ * code blocks/spans verbatim.
+ */
+const INLINE_CODE_OR_SITE_LINK =
+  /(`+[^`]*`+)|(!?)\[((?:`[^`]*`|[^\]])+)\]\(\/(?!\/)[^)\s]*(?:\s+"[^"]*")?\)/g;
+
+export function sanitizeArtifactBody(body: string): string {
+  if (!body || !body.includes("](/")) return body;
+  let inFence = false;
+  let fenceChar = "";
+  let fenceLen = 0;
+
+  return body
+    .split("\n")
+    .map((line) => {
+      const fenceMatch = line.match(/^\s*(`{3,}|~{3,})/);
+      if (fenceMatch) {
+        const marker = fenceMatch[1];
+        if (!inFence) {
+          inFence = true;
+          fenceChar = marker[0];
+          fenceLen = marker.length;
+        } else if (marker[0] === fenceChar && marker.length >= fenceLen) {
+          inFence = false;
+        }
+        return line;
+      }
+      if (inFence || !line.includes("](/")) return line;
+      return line.replace(
+        INLINE_CODE_OR_SITE_LINK,
+        (match, codeSpan: string | undefined, bang: string, label: string) => {
+          if (codeSpan || bang === "!") return match;
+          return label;
+        },
+      );
+    })
+    .join("\n");
+}
+
 /** Reconstruct the install-ready artifact file from a fixed key allowlist. */
 export function buildArtifact(item: ContentItem): string | null {
   const lines: (string | null)[] = ["---"];
@@ -49,7 +91,7 @@ export function buildArtifact(item: ContentItem): string | null {
   } else {
     return null;
   }
-  lines.push("---", "", item.body ?? "");
+  lines.push("---", "", sanitizeArtifactBody(item.body ?? ""));
   return lines.filter((l) => l !== null).join("\n");
 }
 

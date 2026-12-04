@@ -140,6 +140,10 @@ export const listingSeo: Record<ContentTypeId, ListingSeo> = {
     ],
   },
   command: {
+    startHere: {
+      href: "/guides/configuration/claude-code-slash-commands",
+      label: "Claude Code Slash Commands: Built-in List & Custom Commands",
+    },
     seoTitle: "Claude Code Slash Commands",
     seoDescription:
       "Browse {count} free Claude Code slash commands — reusable prompts you trigger with /name to automate workflows. Copy-paste install into ~/.claude/commands.",

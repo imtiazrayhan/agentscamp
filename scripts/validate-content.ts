@@ -318,6 +318,9 @@ function run() {
   // --- rendered Markdown link integrity ---
   const validRoutes = new Set<string>([
     "/",
+    "/about",
+    "/contact",
+    "/sponsor",
     "/how-to-use",
     "/topics",
     "/for",
@@ -325,6 +328,7 @@ function run() {
     "/llms.txt",
     "/llms-full.txt",
     "/feed.xml",
+    "/guides/feed.xml",
     "/sitemap.xml",
   ]);
   for (const def of Object.values(contentTypes)) validRoutes.add(def.basePath);

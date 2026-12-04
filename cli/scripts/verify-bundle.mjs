@@ -37,9 +37,22 @@ for (const [plural, count] of Object.entries(counts)) {
 if (!Array.isArray(items) || items.length !== total) {
   fail(`items length ${items?.length} != sum of counts ${total}`);
 }
+const SITE_LINK_RE = /(?<!!)\[[^\]]+\]\(\/(?!\/)[^)\s]+/;
 for (const item of items) {
-  if (!fs.existsSync(path.join(root, "content", item.file))) {
+  const fullPath = path.join(root, "content", item.file);
+  if (!fs.existsSync(fullPath)) {
     fail(`missing content file ${item.file}`);
+  }
+  const text = fs.readFileSync(fullPath, "utf8");
+  let inFence = false;
+  for (const line of text.split("\n")) {
+    if (/^\s*(`{3,}|~{3,})/.test(line)) {
+      inFence = !inFence;
+      continue;
+    }
+    if (!inFence && SITE_LINK_RE.test(line)) {
+      fail(`${item.file} still contains a relative site link: ${line.trim().slice(0, 100)}`);
+    }
   }
 }
 

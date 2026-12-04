@@ -148,19 +148,28 @@ const TOOL_CATEGORY_OVERRIDES: Record<string, (n: number) => string> = {
 // hand, not inferred: counting shared tools would send /tools/category/design
 // to the video roundup. Values are guide slugs; an unknown slug fails the build.
 const TOOL_CATEGORY_ROUNDUPS: Record<string, string[]> = {
+  agent: ["best-claude-code-alternatives-2026", "ai-coding-agents-cli-2026"],
   "app-builder": ["best-ai-app-builders-2026"],
   analytics: ["best-ai-tools-for-data-analysts-2026"],
   assistant: ["best-chatgpt-alternatives-2026"],
+  automation: ["best-ai-agents-2026"],
   browser: ["best-ai-browsers-2026"],
   cli: ["ai-coding-agents-cli-2026"],
   design: ["best-ai-tools-for-designers-2026"],
   evaluation: ["best-llm-eval-tools-2026"],
   extension: ["best-github-copilot-alternatives-2026"],
+  ide: ["best-github-copilot-alternatives-2026", "cursor-vs-windsurf"],
   marketing: ["best-ai-tools-for-marketers-2026"],
   mcp: ["best-mcp-servers-2026"],
   observability: ["best-llm-observability-tools-2026"],
+  platform: [
+    "best-llm-inference-providers-2026",
+    "best-web-search-apis-for-ai-agents-2026",
+    "best-rag-frameworks-2026",
+  ],
   review: ["best-ai-code-review-tools-2026"],
   sales: ["best-ai-sales-tools-2026"],
+  sdk: ["agent-frameworks-2026", "best-rag-frameworks-2026"],
   voice: [
     "best-voice-agent-platforms-2026",
     "best-stt-apis-2026",
