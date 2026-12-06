@@ -1,3 +1,20 @@
+# Wave F — Underserved Advanced AI Workflows (Guides-Only) — 2026-12-06 — DONE, pushed to master
+
+Goal: research genuine late-2026 underserved advanced AI workflows online (outside the 306 existing guides and 17 pending guides in `docs/advanced-ai-waves-2026-12/MANIFEST.md`) and publish 4 cornerstone technical guides strengthening AgentsCamp's thinnest clusters (`ai-safety-security`, `llm-evals`, `mlops-ai-infra`, `rag-retrieval`, `architecture`) under the 2026-12-04 guides-only rule.
+
+## Done
+- 4 parallel primary-source research packs (`docs/advanced-ai-waves-2026-12/wave-f-deep-workflows/research/*.md`), 48/48 cited primary URLs live HTTP-200 verified.
+- 4 new cornerstone guides (`1,075 → 1,079` total items; `306 → 310` guides):
+  1. `src/content/guides/ai-safety/camel-dual-llm-prompt-injection-defense.md` (~4,860 words, 12 sources)
+  2. `src/content/guides/advanced/prompt-caching-kv-cache-agent-loops.md` (~4,040 words, 12 sources)
+  3. `src/content/guides/ai-safety/permission-aware-rag-rebac-openfga-spicedb.md` (~3,510 words, 12 sources)
+  4. `src/content/guides/evaluation/statistical-agent-reliability-pass-k-trace-error-analysis.md` (~3,070 words, 12 sources)
+- 8 existing anchor guides updated with contextual inbound body links (`defending-prompt-injection`, `owasp-agentic-top-10`, `llm-cost-latency-engineering`, `context-engineering`, `hybrid-search-reranking`, `data-privacy-for-llm-apps`, `write-llm-evals`, `llm-evaluation-metrics-explained`).
+- Independent adversarial fact-check pass caught and resolved 10 technical/code/math defects + 9 polish items; verified Python snippets execute cleanly.
+- Verified clean: `npm run validate` (0 errors, 0 Wave F warnings), `npm run freshness` (0/0/0 hygiene), `npm run typecheck`, `npm run build` (1,538/1,538 static pages), and `scripts/check-external-links.ts` (OK). No CLI republish needed (guides-only).
+
+---
+
 # Light-Only Mode & Direct Sponsor Banner Slots — 2026-12-04 — DONE, pushed to master
 
 Goal: remove Google AdSense (pushed earlier as `2e2bf64`), remove dark mode completely so the site is light-only, and add a non-invasive 5-slot direct sponsorship system (hybrid native cards + optional static banner graphics, quiet house fallbacks, `/sponsor` page, and `/contact?topic=listing` pre-selection).

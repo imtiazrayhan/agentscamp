@@ -221,7 +221,7 @@ Offline evals prevent regressions; they can't predict every real-world input. Af
 - **Only happy paths.** If no case is empty, hostile or ambiguous, the suite measures the demo.
 - **Aggregates hide slices.** 0.92 overall can be 1.00 on English and 0.60 on everything else. Tag cases and print per-tag scores when the set grows.
 
-For which tool to build all this on, see [Best LLM & RAG Evaluation Tools in 2026](/guides/evaluation/best-llm-eval-tools-2026), or browse all benchmarks, judges, and observability guides in the [LLM evals topic hub](/topics/llm-evals).
+For which tool to build all this on, see [Best LLM & RAG Evaluation Tools in 2026](/guides/evaluation/best-llm-eval-tools-2026). When you graduate from single-turn prompts to stochastic multi-turn tool agents, see [Statistical Agent Reliability: pass@k vs pass^k, Trace Error Analysis, and Variance-Aware CI Gates](/guides/evaluation/statistical-agent-reliability-pass-k-trace-error-analysis) for multi-trial consistency metrics, out-of-band grading, open/axial trace coding, and Rogan-Gladen judge calibration, or browse all benchmarks, judges, and observability guides in the [LLM evals topic hub](/topics/llm-evals).
 
 ## Continue exploring
 

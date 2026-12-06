@@ -130,4 +130,4 @@ A judge is only trustworthy after you've checked its agreement against human lab
 
 Pick the two or three metrics the feature is actually graded on, baseline them, and wire them into CI. More metrics is not more rigor — the right metric on a real dataset is.
 
-Public leaderboards are a different instrument from your own evals; [LLM Benchmarks Explained](/guides/evaluation/llm-benchmarks-explained-2026) covers what SWE-bench, Terminal-Bench, Arena and ARC-AGI actually score and how to read pass@k.
+Public leaderboards are a different instrument from your own evals; [LLM Benchmarks Explained](/guides/evaluation/llm-benchmarks-explained-2026) covers what SWE-bench, Terminal-Bench, Arena and ARC-AGI actually score and how to read pass@k. For multi-turn agent consistency (`pass^k`), TPR/TNR judge calibration with Rogan-Gladen or PPI++, and paired statistical CI gates, see [Statistical Agent Reliability: pass@k vs pass^k, Trace Error Analysis, and Variance-Aware CI Gates](/guides/evaluation/statistical-agent-reliability-pass-k-trace-error-analysis).

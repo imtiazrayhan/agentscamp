@@ -168,4 +168,4 @@ A whole-repo dump feels thorough but trades a small, sharp working set for a lar
 - Dump the repo "for context" and hope the model sorts it out.
 - Let one session run all day across five unrelated tasks.
 
-Context is the one resource you control completely on every turn. Spend it on signal, evict noise the moment it stops paying rent, and reset without hesitation when the task changes — and the model will reward you with sharper, more reliable work on a smaller, cleaner window.
+Context is the one resource you control completely on every turn. Spend it on signal, evict noise the moment it stops paying rent, and reset without hesitation when the task changes — and the model will reward you with sharper, more reliable work on a smaller, cleaner window. When you automate those compaction and subagent-offloading boundaries in production loops, see [Prompt Caching and KV-Cache Engineering in Multi-Turn Agent Loops](/guides/advanced/prompt-caching-kv-cache-agent-loops) to avoid invalidating cached prefixes or breaking preserved reasoning blocks.

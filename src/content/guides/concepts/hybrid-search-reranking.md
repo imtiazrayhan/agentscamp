@@ -79,7 +79,7 @@ A **reranker** is a cross-encoder: it reads the query and a candidate passage to
 
 Both hybrid search and reranking add latency and cost, so don't add them on faith — measure. On a labeled eval set, track **recall@k after fusion** (did hybrid search get the answer into the candidate set?) and **nDCG@k after reranking** (did reranking move it to the top?). The [Benchmark Rerankers](/commands/review/benchmark-rerankers) command runs exactly this comparison, and the [retrieval-engineer](/agents/data-ai/retrieval-engineer) agent owns tuning the whole retrieval stage against the numbers.
 
-For where these stages sit in the full pipeline, see [How RAG Actually Works](/guides/concepts/how-rag-works).
+For where these stages sit in the full pipeline, see [How RAG Actually Works](/guides/concepts/how-rag-works). If your corpus mixes private and shared documents across users or tenants, see [Permission-Aware RAG and Agentic Search: ReBAC with OpenFGA and SpiceDB](/guides/ai-safety/permission-aware-rag-rebac-openfga-spicedb) for enforcing identical ACL filters across both dense and BM25 legs before reranking.
 
 ## Continue exploring
 

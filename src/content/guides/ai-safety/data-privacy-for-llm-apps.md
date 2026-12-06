@@ -98,7 +98,7 @@ If your app retrieves documents, emails, or web pages, that content can carry in
 - Keep secrets out of the [system prompt](/glossary/system-prompt) and context entirely — a key the model never sees can't be exfiltrated.
 - Filter outputs for leaked secrets and apply egress controls on tool calls (don't let a model freely POST context to an arbitrary URL).
 
-See [Defending Against Prompt Injection](/guides/ai-safety/defending-prompt-injection) and the [OWASP Agentic Top 10](/guides/ai-safety/owasp-agentic-top-10) for the full threat model.
+See [Defending Against Prompt Injection](/guides/ai-safety/defending-prompt-injection) and the [OWASP Agentic Top 10](/guides/ai-safety/owasp-agentic-top-10) for the full threat model. For document-level authorization across multi-tenant RAG corpora, hybrid search, and semantic caches, see [Permission-Aware RAG and Agentic Search: ReBAC with OpenFGA and SpiceDB](/guides/ai-safety/permission-aware-rag-rebac-openfga-spicedb).
 
 ## Minimize the data in context
 

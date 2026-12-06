@@ -83,7 +83,7 @@ Defenses rot as attacks evolve, so make [red-teaming](/glossary/red-teaming) con
 
 ## Putting it together
 
-Accept that prompt injection can't be eliminated, then make it **not matter**: least privilege, human approval for high-impact actions, strict trust boundaries on all external content, input/output guardrails, secrets kept out of context, sandboxed tools — and continuous red-teaming. The goal isn't a model that can't be fooled; it's a system where fooling the model buys an attacker almost nothing. For the broader agentic threat landscape this sits inside, see [Securing AI Agents: The OWASP Agentic Top 10 in Practice](/guides/ai-safety/owasp-agentic-top-10) and the [AI safety and security topic hub](/topics/ai-safety-security).
+Accept that prompt injection can't be eliminated, then make it **not matter**: least privilege, human approval for high-impact actions, strict trust boundaries on all external content, input/output guardrails, secrets kept out of context, sandboxed tools — and continuous red-teaming. The goal isn't a model that can't be fooled; it's a system where fooling the model buys an attacker almost nothing. When you need deterministic control- and data-flow isolation beyond probabilistic guardrails, see our deep dive on [capability-based prompt injection defense with CaMeL, Dual-LLM isolation, and information-flow control](/guides/ai-safety/camel-dual-llm-prompt-injection-defense). For the broader agentic threat landscape this sits inside, see [Securing AI Agents: The OWASP Agentic Top 10 in Practice](/guides/ai-safety/owasp-agentic-top-10) and the [AI safety and security topic hub](/topics/ai-safety-security).
 
 ## Continue exploring
 
