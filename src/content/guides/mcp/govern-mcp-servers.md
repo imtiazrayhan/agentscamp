@@ -91,7 +91,7 @@ Two installables make these checks routine: the [mcp-config-auditor](/skills/sec
 
 At one server, you connect. At twenty, you **govern**: a registry for discovery and provenance, a gateway for central auth, allow-listing, audit, and tool filtering, and a discipline of curating the tool list down to what each task needs. Do that and MCP's "plug in everywhere" stays an asset instead of becoming an unbounded, unaudited attack surface.
 
-To build and harden the servers themselves, see the [mcp-server-engineer](/agents/developer-tools/mcp-server-engineer); to deploy one remotely and at scale, [Deploying a Remote MCP Server](/guides/mcp/deploy-remote-mcp-server); and to add one to a project the safe way, the [Add MCP Server](/commands/workflow/add-mcp-server) command.
+To build and harden the servers themselves, see the [mcp-server-engineer](/agents/developer-tools/mcp-server-engineer); for the exact `2026-07-28` OAuth 2.1, RFC 8693 Token Exchange, Confused Deputy, and 10-point third-party server vetting playbook, read [MCP OAuth 2.1, Token Exchange, and Vetting Third-Party MCP Servers](/guides/ai-safety/mcp-oauth-2-1-and-vetting-mcp-servers); to deploy one remotely and at scale, [Deploying a Remote MCP Server](/guides/mcp/deploy-remote-mcp-server); and to add one to a project the safe way, the [Add MCP Server](/commands/workflow/add-mcp-server) command.
 
 ## Continue exploring
 

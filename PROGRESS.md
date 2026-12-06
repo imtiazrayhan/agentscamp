@@ -1,3 +1,20 @@
+# Wave H — Production Agent Execution, Security & Inference Systems (Guides-Only) — 2026-12-06 — DONE, pushed to master
+
+Goal: finish #9–#10 from the underserved advanced AI workflows shortlist (browser/computer-use reliability & deterministic-first ACI tool architecture) and pull forward two high-leverage cornerstone guides from `MANIFEST.md` (Wave B MCP OAuth 2.1 + vetting, Wave D Disaggregated P/D KV-cache routing) under the 2026-12-04 guides-only rule (0 net-new `/tools/<slug>` pages).
+
+## Done
+- 4 parallel primary-source research packs (`docs/advanced-ai-waves-2026-12/wave-h-deep-workflows/research/*.md`, gitignored), 65/65 cited primary URLs live HTTP-200 verified with 100% bidirectional inline parity.
+- 4 new cornerstone guides (`1,083 → 1,087` total items; `314 → 318` guides):
+  1. `src/content/guides/advanced/browser-computer-use-agent-reliability.md` (3,380 words, 12 headings, 16 sources)
+  2. `src/content/guides/concepts/deterministic-first-agent-architecture-aci.md` (3,032 words, 11 headings, 16 sources)
+  3. `src/content/guides/ai-safety/mcp-oauth-2-1-and-vetting-mcp-servers.md` (2,633 words, 11 headings, 17 sources)
+  4. `src/content/guides/mlops/disaggregated-prefill-decode-kv-cache-routing.md` (2,681 words, 11 headings, 16 sources)
+- 8 existing anchor guides updated with contextual inbound body links (`how-computer-use-agents-work`, `browser-agents-compared-2026`, `production-tool-calling`, `building-multi-step-workflows`, `govern-mcp-servers`, `deploy-remote-mcp-server`, `self-host-vs-api-llm`, `llm-cost-latency-engineering`).
+- Independent adversarial fact-check pass (46/46 `DO NOT CLAIM` compliance) caught and resolved 13 technical/code/CLI/hygiene defects + 19 polish items; all 6 Python blocks verified with edge-case unit tests.
+- Verified clean: `npm run validate` (0 errors, 0 Wave H warnings), `npm run freshness` (0/0/0 hygiene), `npm run typecheck`, `npm run build` (1,547/1,547 static pages), and `scripts/check-external-links.ts` (OK across 1,529 pages, 14,381 off-site anchors, 1,384 citations). No CLI republish needed (guides-only).
+
+---
+
 # Wave G — Underserved Advanced AI Workflows #5–#8 (Guides-Only) — 2026-12-06 — DONE, pushed to master
 
 Goal: continue the underserved late-2026 advanced AI workflows series (#5–#8 from the 10-topic shortlist) under the 2026-12-04 guides-only rule (0 net-new `/tools/<slug>` pages), shipping 4 primary-source-grounded cornerstone guides across `mlops-ai-infra`, `llm-app-dev`, `ai-agents-systems`, `review-qa`, `architecture`, and `data-ml`.
