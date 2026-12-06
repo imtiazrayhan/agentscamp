@@ -125,7 +125,7 @@ Before you flip a feature on for real traffic, confirm:
 - **Rate limits & quotas** — your throughput modeled against the provider's limits, with backpressure (a queue) so a spike degrades gracefully instead of mass-429ing.
 - **Secrets** — API keys in a secrets manager (never in code, env files in the repo, or client bundles), scoped and rotatable; per-environment keys so a leak is contained.
 
-The prompt got you the demo. This list gets you to production.
+The prompt got you the demo. This list gets you to production. Once you are live and facing quarterly snapshot retirements or subtle serving-layer changes, follow the [Production LLM Model Migration and Silent Behavioral Drift Playbook](/guides/mlops/production-llm-model-migration-drift-playbook) for decoupled raw-swap evals, write-isolated shadow diffing, and sticky canary rollbacks.
 
 ## Continue exploring
 

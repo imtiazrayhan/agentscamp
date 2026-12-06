@@ -227,6 +227,7 @@ That list is the rubric for the human pass in your [review workflow](/guides/wor
 
 ## Continue exploring
 
+- [AI-Assisted Legacy Codebase Modernization: Characterization Tests and Strangler Fig Parity](/guides/workflow/ai-legacy-codebase-modernization-characterization-strangler) — Pair locked golden-master characterization tests, AST codemods, and live shadow parity when migrating legacy systems with coding agents.
 - [TDD with AI Agents: Red-Green as an Agent Loop](/guides/testing/tdd-with-ai-agents) — How write-the-test-first turns AI coding into a verifiable loop, and the workflow that makes it stick.
 - [Contract Testing for Microservices](/guides/testing/contract-testing-microservices) — Verify service boundaries with consumer-driven contracts before integration regressions ship.
 - [Mutation Test Runner](/skills/testing/mutation-test-runner) — Run mutation testing on changed code and get the exact assertions that would kill each surviving mutant.

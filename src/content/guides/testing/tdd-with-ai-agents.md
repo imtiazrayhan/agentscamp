@@ -53,7 +53,7 @@ An [AI coding agent](/guides/getting-started/what-is-claude-code) works by actin
 
 Honesty clause: TDD presumes you can state the contract first. **Exploration** (you don't know what you want yet — [vibe-code](/guides/prompting/vibe-coding-guide) the spike, then TDD the real build), **UI taste** (the test is your eyes), and **glue with trivial logic** all resist it. The heuristic: if you can finish the sentence "done means…" with something checkable, lead with the test; if you can't, that sentence is the work — go find it first.
 
-For the wider verification stack around this loop — reviewing agent-written tests, the self-grading trap, what tests can't see — continue with [How to Test AI-Generated Code](/guides/testing/testing-ai-generated-code).
+For the wider verification stack around this loop — reviewing agent-written tests, the self-grading trap, what tests can't see — continue with [How to Test AI-Generated Code](/guides/testing/testing-ai-generated-code). When you are applying locked tests to untangle an untested monolith rather than greenfield features, see [AI-Assisted Legacy Codebase Modernization: Characterization Tests and Strangler Fig Parity](/guides/workflow/ai-legacy-codebase-modernization-characterization-strangler).
 
 ## Continue exploring
 

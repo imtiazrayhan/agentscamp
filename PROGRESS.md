@@ -1,3 +1,20 @@
+# Wave G — Underserved Advanced AI Workflows #5–#8 (Guides-Only) — 2026-12-06 — DONE, pushed to master
+
+Goal: continue the underserved late-2026 advanced AI workflows series (#5–#8 from the 10-topic shortlist) under the 2026-12-04 guides-only rule (0 net-new `/tools/<slug>` pages), shipping 4 primary-source-grounded cornerstone guides across `mlops-ai-infra`, `llm-app-dev`, `ai-agents-systems`, `review-qa`, `architecture`, and `data-ml`.
+
+## Done
+- 4 parallel primary-source research packs (`docs/advanced-ai-waves-2026-12/wave-g-deep-workflows/research/*.md`, gitignored), 48/48 cited primary URLs live HTTP-200 verified with 100% inline body parity.
+- 4 new cornerstone guides (`1,079 → 1,083` total items; `310 → 314` guides):
+  1. `src/content/guides/mlops/production-llm-model-migration-drift-playbook.md` (3,214 words, 10 headings, 12 sources)
+  2. `src/content/guides/advanced/reasoning-effort-test-time-compute-budgeting.md` (3,028 words, 13 headings, 12 sources)
+  3. `src/content/guides/workflow/ai-legacy-codebase-modernization-characterization-strangler.md` (2,648 words, 11 headings, 12 sources)
+  4. `src/content/guides/mlops/frontier-to-small-model-distillation-synthetic-flywheel.md` (2,778 words, 12 headings, 12 sources)
+- 8 existing anchor guides updated with contextual inbound body links (`deploying-llms-to-production`, `llm-observability-production`, `choosing-the-right-model`, `production-model-routing`, `testing-ai-generated-code`, `tdd-with-ai-agents`, `finetune-dataset-prep`, `finetune-vs-rag-vs-prompt`).
+- Independent adversarial fact-check pass caught and resolved 8 technical/code/attribution defects + 10 polish items; extracted Python blocks and YAML configs verified with automated edge-case tests.
+- Verified clean: `npm run validate` (0 errors, 0 Wave G warnings), `npm run freshness` (0/0/0 hygiene), `npm run typecheck`, `npm run build` (1,543/1,543 static pages), and `scripts/check-external-links.ts` (OK across 1,525 pages, 14,190 off-site anchors, 1,319 citations). No CLI republish needed (guides-only).
+
+---
+
 # Wave F — Underserved Advanced AI Workflows (Guides-Only) — 2026-12-06 — DONE, pushed to master
 
 Goal: research genuine late-2026 underserved advanced AI workflows online (outside the 306 existing guides and 17 pending guides in `docs/advanced-ai-waves-2026-12/MANIFEST.md`) and publish 4 cornerstone technical guides strengthening AgentsCamp's thinnest clusters (`ai-safety-security`, `llm-evals`, `mlops-ai-infra`, `rag-retrieval`, `architecture`) under the 2026-12-04 guides-only rule.
