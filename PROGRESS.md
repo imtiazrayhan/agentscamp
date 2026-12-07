@@ -1,3 +1,21 @@
+# Crawl-Budget Hygiene & Thin Unindexed Content Upgrades — 2026-12-07 — DONE, pushed to master
+
+Goal: focus Googlebot crawl budget on canonical HTML pages instead of duplicate raw-Markdown/agent-export twins, and deepen/cite the 7 genuinely thin guides and tools that remained in `Crawled - currently not indexed`.
+
+## Done
+- **Googlebot-only duplicate crawl guard (`src/app/robots.ts`):** Added a `User-Agent: Googlebot` rule disallowing `/*.md`, `/*.cursor.mdc`, `/raw/`, and `/export/` while keeping `Allow: /` for `*`, all 15 welcomed AI retrieval/training crawlers (including `Google-Extended`), `/_next/static/*`, and `/opengraph-image`. Verified zero sitemap URLs match any disallow rule.
+- **Deepened & cited 7 thin unindexed guides and tools (all stamped `updated`/`reviewed: "2026-12-07"` for fresh sitemap `<lastmod>`):**
+  - `src/content/guides/troubleshooting/debugging-ai-agents.md` (`495w → 1,477w`, +4 verified primary sources from Anthropic & MCP spec, failure-signature matrix, JSON error/verification/triage patterns)
+  - `src/content/guides/concepts/web-data-for-ai-agents.md` (`539w → 1,006w`, +1 primary source → 6 total, inline doc citations, composition/caching/injection boundaries)
+  - `src/content/tools/docling.md` (`573w → 806w`, added `os` & `sameAs`, local vs hosted trade-offs, structure-aware RAG chunking guidance)
+  - `src/content/tools/browserbase.md` (`523w → 765w`, structured Pricing breakdown, Browserbase vs local Playwright vs data APIs, safe session teardown)
+  - `src/content/tools/fastmcp.md` (`455w → 745w`, FastMCP 4.x vs official MCP Python SDK comparison, Streamable HTTP + testing guidance)
+  - `src/content/tools/goose.md` (`495w → 696w`, added `license`, `os`, `sameAs`, Goose vs Claude Code/Codex CLI/Aider trade-offs)
+  - `src/content/tools/flowise.md` (`490w → 647w`, set `deprecated: true` matching the August 2026 repo archive, added migration paths to Dify/n8n/LangGraph)
+- **Verification:** `npm run validate` (**0 errors, 0 warnings** across 1,088 items), `npx tsc --noEmit`, `npx eslint src/ scripts/`, `npm run build` (`1,548/1,548` static pages + `postbuild` `check-external-links.ts` OK across 1,530 pages / 14,794 anchors / 1,525 citations), and built `robots.txt` / `sitemap.xml` / HTML assertions passed.
+
+---
+
 # Commercial Disclosure Primitive, Ownership Transparency & Comparison Link Parity — 2026-12-07 — DONE, pushed to master
 
 Goal: add a clean frontmatter `disclosure` primitive for on-page ownership/sponsorship notes, align `/about` and `/sponsor` commercial disclosure standards, disclose DotCamp ownership of OptimizeCamp and neutralize its self-ranked placement, and balance inline primary-source citations across all 8 comparison guides.

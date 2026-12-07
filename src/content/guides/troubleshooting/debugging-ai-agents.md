@@ -3,6 +3,8 @@ title: "Why Your Agent Loops: Debugging AI Agents"
 description: "The recurring agent failure modes — loops, premature victory, tool misuse, context poisoning, scope creep — diagnosed by their signatures, with fixes."
 author: "Imtiaz Rayhan"
 date: 2026-06-12
+updated: "2026-12-07"
+reviewed: "2026-12-07"
 color: "green"
 topics: ["ai-agents-systems"]
 audience: ["developers"]
@@ -24,31 +26,118 @@ faq:
     a: "Tool choice is semantic matching against names and descriptions — overlapping or vague ones make the model guess. Make each tool's purpose disjoint and explicit ('use for X; NOT for Y'), name with verb-object precision, and when two tools genuinely overlap, remove one. If it ignores tools entirely and answers from memory, instruct verification-first behavior explicitly."
   - q: "How do I debug a long agent run that went sideways?"
     a: "Find the divergence point, not the crash point: walk the trace to the first step where an assumption went wrong — everything after is usually faithful execution of that mistake. Then fix the class (the tool output, the missing constraint, the ambiguous instruction) and rerun from a checkpoint before the divergence rather than patching downstream symptoms."
+sources:
+  - title: "Building effective agents"
+    url: "https://www.anthropic.com/research/building-effective-agents"
+    publisher: "Anthropic"
+  - title: "Effective context engineering for AI agents"
+    url: "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents"
+    publisher: "Anthropic"
+  - title: "Writing effective tools for agents — with agents"
+    url: "https://www.anthropic.com/research/writing-tools-for-agents"
+    publisher: "Anthropic"
+  - title: "Model Context Protocol Specification — Tools"
+    url: "https://modelcontextprotocol.io/specification/2025-11-25/server/tools"
+    publisher: "Model Context Protocol"
 related: ["agent:agent-reliability-reviewer", "guide:production-tool-calling", "glossary:agent-engineering", "guide:claude-code-troubleshooting", "guide:write-llm-evals", "guide:multi-agent-orchestration", "guide:effective-tool-use"]
 ---
 
-Agent failures look chaotic — forty turns of confident wrongness — but they're systematic underneath. A handful of failure modes account for nearly everything, each with a recognizable **signature in the trace** and a fix at the *class* level. Debugging agents is mostly learning to read those signatures. (This page covers agents you're *building*; for Claude Code product issues, see [its troubleshooting guide](/guides/troubleshooting/claude-code-troubleshooting).)
+Agent failures look chaotic — forty turns of confident wrongness — but they are systematic underneath. A handful of failure modes account for nearly everything, each with a recognizable **signature in the trace** and a fix at the *class* level. Debugging agents is mostly learning to read those signatures before touching the prompt or blaming the model. (This guide covers agents you are *building*; for Claude Code product issues, see [its troubleshooting guide](/guides/troubleshooting/claude-code-troubleshooting).)
 
-## The loop
+## Failure signatures at a glance
 
-**Signature:** the same tool call (or trivial variations) repeating; token spend climbing; no state change. **Cause:** broken feedback — the agent either can't tell the action failed (uninformative errors) or can't tell it succeeded (no confirmation in the observation), so its policy never updates. **Fix, in order:** make tools return *informative, differentiated* errors and *changed-state confirmation* ([the tool-calling discipline](/guides/concepts/production-tool-calling)); add loop detection (identical call twice → inject "this approach is failing, change strategy"); cap turns as the backstop, treating the cap as a failed run to diagnose, not retry blindly.
+Start with the full execution trace — every system prompt, tool definition, tool call, raw tool response, and assistant turn — rather than only the final answer. Match what you see in the transcript to the underlying class:
 
-## Premature victory
+| Failure mode | Trace signature | Root cause | First fix to ship |
+| --- | --- | --- | --- |
+| **Action loop** | Same tool + near-identical args repeating; tokens climb, state never changes | Uninformative errors or silent success — the model gets no new signal | Return actionable errors and changed-state confirmation; add a repeat-call circuit breaker |
+| **Premature victory** | Final message claims "fixed" or "verified" with no passing test or check | Optimism bias in the absence of an executable stop condition | Require a verifiable check (`test`, schema check, HTTP probe) before completion |
+| **Tool misuse** | Valid intent routed to the wrong tool, or skipped in favor of memorized facts | Overlapping names, vague schemas, or too many near-duplicate tools | Make descriptions disjoint (`Use when` / `Do NOT use when`); prune overlapping tools |
+| **Context poisoning** | An early false assumption echoes across turns despite later corrections | Repeated wrong claims outweigh a single correction in attention | Checkpoint state to disk, clear context, restart with ground truth at the top |
+| **Scope creep** | Target task done plus unrequested refactors, new packages, or extra edits | Helpfulness bias + broad read/write surface | Narrow tool permissions and define explicit negative boundaries ("do not touch Y") |
 
-**Signature:** "I've successfully…" over work that doesn't compile, a test never run, a file never written. **Cause:** no verifiable completion condition — optimism fills the vacuum. **Fix:** define done as something executable and *require the agent to run it* before concluding ("done = `npm test` exits 0"). For tasks without a natural check, bolt one on: a [fresh-context critic](/guides/advanced/multi-agent-orchestration) judging output against the original ask catches the self-grading bias.
+## 1. The loop
 
-## Tool misuse
+**Signature:** the same tool call (or trivial variations of its arguments) repeats three or more times, token spend climbs steeply, and repository or database state never advances.
 
-**Signature:** right intention, wrong tool — or tools ignored in favor of training-data guesses. **Cause:** routing happens by matching intent against tool names/descriptions; overlap and vagueness break it. **Fix:** [disjoint, use-when/not-when descriptions](/guides/prompting/effective-tool-use), verb-object names, fewer overlapping tools. The test: read only your tool list — if *you* couldn't route correctly from it, the model can't.
+**Cause:** broken feedback. As Anthropic notes in [Building effective agents](https://www.anthropic.com/research/building-effective-agents), agents rely on environmental ground truth at every step to assess progress. When a tool returns a terse `"error"` or an empty `200 OK`, the agent cannot tell whether it passed bad parameters, hit a permission boundary, or already succeeded — so its next guess looks just like its last one.
 
-## Context poisoning
+**Fix, in order:**
 
-**Signature:** an early wrong fact ("the DB is MySQL") restated turn after turn, surviving corrections, steering everything. **Cause:** transformer attention treats repeated context as established truth; corrections compete with N restatements. **Fix:** don't argue — **restart**. Checkpoint before long runs, and on poisoning, clear and relaunch with the correction stated *first*. Prevention: pass constraints explicitly at task start (subagents inherit nothing), and persist ground truth to files the agent re-reads rather than trusting conversational memory.
+1. **Upgrade tool observations first.** Follow the [MCP tools specification](https://modelcontextprotocol.io/specification/2025-11-25/server/tools) pattern of returning structured tool errors inside the result payload so the model can self-correct rather than failing blindly:
 
-## Scope creep and the silent extras
+```json
+// Bad: triggers retries with identical inputs
+{ "ok": false, "error": "Not found" }
 
-**Signature:** the task done — plus a refactor nobody asked for, three "improved" files, a new dependency. **Cause:** helpfulness bias plus visible-but-irrelevant context. **Fix:** explicit boundaries in the task ("change only X; do not touch Y"), [permission rules](/guides/configuration/claude-code-settings-permissions) that make out-of-scope edits impossible, and diff review that treats unrequested changes as defects regardless of quality.
+// Good: tells the model what failed and what valid next move exists
+{
+  "ok": false,
+  "error": "File not found: src/auth.ts",
+  "suggestion": "Similar paths in repo: src/lib/auth.ts, src/app/api/auth/route.ts"
+}
+```
+
+2. **Confirm state changes on writes.** Return the resulting diff, row count, or new resource ID so the model knows the action landed and moves on ([the tool-calling discipline](/guides/concepts/production-tool-calling)).
+3. **Add a loop detector in the harness.** Hash `(tool_name, normalized_args)` across recent turns. On the second identical failure, inject a hard system observation: `"This exact call already failed with the same error. Do not retry it; inspect the underlying state or choose a different approach."`
+4. **Enforce a hard turn and token budget** as the backstop, and log cap hits as failed traces to diagnose rather than retrying the same prompt automatically.
+
+## 2. Premature victory
+
+**Signature:** `"I've successfully updated the migration and fixed the failing test"` — followed by code that does not compile, a command never executed, or a mock that only passes trivially.
+
+**Cause:** no verifiable completion condition. Language models are trained to conclude helpfully, so when the harness allows them to emit a final response without proving the outcome, plausible-looking prose fills the vacuum.
+
+**Fix:** convert "done" from a prose claim into an executable gate:
+
+- **Deterministic tasks (code, SQL, APIs):** require the agent to run a real check (`npm test`, `tsc --noEmit`, schema validation, or an HTTP health check) and include the observed exit status before concluding. Better yet, enforce the check in the outer harness so the loop refuses to terminate until the verifier passes or the step budget expires.
+- **Open-ended tasks (research, writing, UI reviews):** bolt on a [fresh-context critic](/guides/advanced/multi-agent-orchestration) that receives only the original specification and the produced artifact — never the author agent's rationalizations — and grades each requirement explicitly.
+
+## 3. Tool misuse
+
+**Signature:** right intention, wrong tool (`search_docs` called when `read_file` was needed; shell commands used to poke an API that has a dedicated tool), malformed arguments, or tools ignored entirely in favor of training-data guesses.
+
+**Cause:** tool selection is semantic matching over tool names, parameter schemas, and descriptions. When ten tools have overlapping descriptions or generic names like `query` and `fetch`, the model guesses. Anthropic's guidance on [writing tools for agents](https://www.anthropic.com/research/writing-tools-for-agents) emphasizes that ambiguous or bloated tool surfaces are one of the highest-leverage failure points you can fix without changing the underlying model.
+
+**Fix:**
+
+- **Write disjoint descriptions** with explicit boundaries: state *when to use* the tool, *when not to use it*, and what it returns ([effective tool use](/guides/prompting/effective-tool-use)).
+- **Use verb-object names and strict enums.** Prefer `list_open_pull_requests(repo, limit)` over `github_query(action, params)`. Constrain valid values in JSON Schema so invalid calls cannot be constructed.
+- **Prune overlapping tools.** If two tools solve 80% of the same jobs, merge them or drop one.
+- **Run the blind-routing test:** hand the tool list — with no implementation code — to a colleague (or a fresh model) along with ten real user prompts. If a human cannot route reliably from the tool definitions alone, the agent will not either.
+
+## 4. Context poisoning
+
+**Signature:** an early wrong assumption (`"this project uses MySQL"`, `"the endpoint lives in v1"`) gets restated in turn 4, baked into a plan in turn 7, and keeps steering tool calls at turn 20 even after a tool response contradicted it.
+
+**Cause:** long transcripts accumulate stale errors, superseded plans, and dead-end stack traces. As Anthropic documents in [effective context engineering for AI agents](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents), repeated tokens in conversation history carry disproportionate weight — a single correction at turn 18 has to outvote ten earlier restatements of the wrong fact.
+
+**Fix:** stop arguing with a poisoned thread. **Checkpoint and restart clean:**
+
+1. Write verified state (discovered schema, confirmed file paths, passing checks, remaining checklist) to a structured note or file on disk.
+2. Clear the conversation history and relaunch with the verified facts at the top of a fresh context window.
+3. Prevent re-poisoning by passing explicit constraints when spawning subagents (subagents inherit no conversational memory) and compacting noisy tool output (truncate 500-line stack traces and raw HTML dumps before appending them to message history).
+
+## 5. Scope creep and silent extras
+
+**Signature:** the requested bug is fixed, along with an unasked-for rename across four files, a reformatted lockfile, and a newly added helper library.
+
+**Cause:** helpfulness bias combined with unrestricted write access and broad visible context.
+
+**Fix:** combine prompt boundaries with mechanical enforcement:
+
+- State **explicit negative boundaries** in the task prompt (`"Edit only src/billing/tax.ts and its unit test; do not modify formatting or unrelated modules"`).
+- Enforce least privilege in the runtime with [permission rules](/guides/configuration/claude-code-settings-permissions) or read-only tool scopes so out-of-bounds edits fail before they land.
+- Treat unrequested diffs as defects in code review and automated CI checks, even when the extra changes look reasonable in isolation.
+
+## How to triage a broken trace
+
+When a multi-step run goes sideways, resist patching the final crash:
+
+1. **Find the divergence point, not the crash point.** Walk the trace forward from turn 1 until the *first* turn where an observation was missing, misread, or wrongly inferred. Everything downstream is usually faithful execution of that initial error.
+2. **Classify the root cause** against the five classes above (feedback gap, missing verifier, tool routing ambiguity, polluted context, or unconstrained scope).
+3. **Measure repeatability.** A single lucky rerun proves nothing; track pass rate across multiple runs (`pass^k`) using [statistical agent reliability analysis](/guides/evaluation/statistical-agent-reliability-pass-k-trace-error-analysis) and capture full spans in [production LLM observability](/guides/mlops/llm-observability-production) so failures stay searchable.
 
 ## Make it stay fixed
 
-Single-run fixes decay; the durable loop is: **trace → classify → fix the class → encode the lesson** — the tool description sharpened, the constraint added to the standing prompt, the verification step made mandatory, the [eval case](/guides/evaluation/write-llm-evals) added so the regression is caught next time. That discipline — failure modes as a checklist applied *before* production — is exactly what the [agent-reliability-reviewer](/agents/meta-orchestration/agent-reliability-reviewer) automates.
+Single-run prompt tweaks decay the next time a tool changes or a model updates. The durable loop is **trace → classify → fix the class → encode the lesson**: sharpen the tool error or schema, add the missing verification step to the harness, tighten the permission rule, and promote the failing trace into a permanent [eval case](/guides/evaluation/write-llm-evals) so regressions fail in CI before production. That exact discipline — checking failure modes systematically before shipping — is what the [agent-reliability-reviewer](/agents/meta-orchestration/agent-reliability-reviewer) automates.
