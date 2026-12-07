@@ -194,6 +194,6 @@ The still-image step usually comes first, and [the best AI image generators in 2
 
 ## Continue exploring
 
-- Higgsfield, [Runway](/tools/runway), and [Kling](/tools/kling): the tool pages, with plans, credit rules, and worked agent workflows.
+- Higgsfield, [Runway](/tools/runway), and [Kling](/tools/kling): the tool pages, with plans, credit rules, and worked agent workflows (plus our dedicated walkthrough on [automating AI video ads with Claude](/guides/marketing/automate-ai-video-ads-with-claude)).
 - [The best AI image generators in 2026](/guides/comparisons/best-ai-image-generators-2026) and [the best AI tools for designers in 2026](/guides/comparisons/best-ai-tools-for-designers-2026): the rest of a designer's stack.
 - [The best AI tools for marketers in 2026](/guides/comparisons/best-ai-tools-for-marketers-2026): where video sits in the repurposing chain.
