@@ -100,6 +100,7 @@ const siteFields = {
 
   // --- SEO/AEO/GEO additions (optional escape hatches; templates cover the rest) ---
   noindex: z.boolean().default(false), // keep page live for users/links while excluding from Search & sitemap
+  disclosure: z.string().max(320).optional(), // quiet on-page ownership or sponsorship disclosure under PageHeader
   seoTitle: z.string().max(70).optional(), // override the <title> (brand appended only while the result stays <= 70 chars)
   seoDescription: z.string().max(160).optional(), // override the meta/OG description
   keywords: z.array(z.string()).default([]), // feeds JSON-LD keywords ONLY (never <meta keywords>)

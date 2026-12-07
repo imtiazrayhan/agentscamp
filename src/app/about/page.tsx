@@ -136,9 +136,19 @@ export default function AboutPage() {
 
         <h3>Commercial independence</h3>
         <p>
-          Some tool pages, guide entries, and guides are paid placements. AgentsCamp
-          writes and fact-checks them itself against the vendor&apos;s own
-          documentation.
+          AgentsCamp is funded by direct banner sponsorships and occasional paid
+          product placements. Banner slots carry a visible <code>Sponsor</code>{" "}
+          label and <code>rel=&quot;sponsored&quot;</code> links. New paid
+          editorial placements and sponsored guides carry{" "}
+          <code>rel=&quot;sponsored&quot;</code> links and an on-page disclosure
+          note, and AgentsCamp writes and fact-checks every entry itself against
+          primary vendor documentation.
+        </p>
+        <p>
+          DotCamp LLC, the team behind AgentsCamp, also builds sibling products
+          including OptimizeCamp, GritShip, SurePrompts, and FramesField. When a
+          sibling product is covered in a guide or tool profile, we disclose
+          that relationship directly on the page.
         </p>
 
         <h2>Use the library</h2>

@@ -133,7 +133,7 @@ Caching and routing are a separate gateway decision; see [LLM gateways compared]
 
 ### Langfuse: the open-source default, now owned by ClickHouse
 
-ClickHouse announced its acquisition of Langfuse on January 16, 2026, and Langfuse's own post was explicit: "Langfuse stays open source and self‑hostable" and "No licensing changes planned." Development has stayed very active. The v4 platform release reached GitHub on July 29, 2026 and brought three features to self-hosted deployments:
+ClickHouse announced its [acquisition of Langfuse](https://clickhouse.com/blog/clickhouse-acquires-langfuse-open-source-llm-observability) on January 16, 2026, and Langfuse's own post was explicit: "Langfuse stays open source and self‑hostable" ([self-hosting docs](https://langfuse.com/self-hosting)) and "No licensing changes planned." Development has stayed very active. The v4 platform release reached GitHub on July 29, 2026 and brought three features to self-hosted deployments:
 - full-text search;
 - monitors and alerts;
 - v2 Observations and Metrics APIs.
@@ -162,7 +162,7 @@ Read the license before you build on enterprise features. Everything is MIT exce
 
 ### LangSmith: native tracing for LangChain and LangGraph
 
-LangSmith is LangChain's proprietary platform; its SDK is MIT. It traces the full tree of LLM, tool and intermediate steps. Tracing is native for LangChain and LangGraph, and the docs name OpenAI, Anthropic, CrewAI, the Vercel AI SDK and Pydantic AI among supported frameworks and providers. Dashboards, alerts, rules, webhooks, online evaluations and annotation queues cover production monitoring. Costs come from token usage and a built-in price table for most OpenAI, Anthropic and Gemini models. Tool and retrieval steps can carry their own cost through `usage_metadata.total_cost`.
+[LangSmith](https://docs.langchain.com/langsmith/trace-with-opentelemetry) is LangChain's proprietary platform; its SDK is MIT. It traces the full tree of LLM, tool and intermediate steps. Tracing is native for LangChain and LangGraph, and the docs name OpenAI, Anthropic, CrewAI, the Vercel AI SDK and Pydantic AI among supported frameworks and providers. Dashboards, alerts, rules, webhooks, online evaluations and annotation queues cover production monitoring. Costs come from token usage and a built-in price table for most OpenAI, Anthropic and Gemini models. Tool and retrieval steps can carry their own cost through `usage_metadata.total_cost`.
 
 For agents, the August–September 2026 changelog added thread-level operations and extended thread evaluations. LangSmith Engine launched as a public beta on May 13, 2026. It "watches your production traces, clusters failures into named issues, diagnoses root causes against your code, and proposes fixes and eval coverage," including opening pull requests. Tracing starts with two environment variables:
 
@@ -177,7 +177,7 @@ Pricing is per seat plus usage, with a free single-seat Developer plan. Self-hos
 
 ### Braintrust: evals first, now selling "active observability"
 
-Braintrust built its product around evaluation, and experiments, scorers, playgrounds and online scoring remain its core. Its docs now call it "the active observability platform for instrumenting, understanding, and improving agents." It announced a Series B in February 2026. The platform is proprietary. The JavaScript SDK is Apache-2.0, and the autoevals library is MIT.
+[Braintrust](https://www.braintrust.dev/docs) built its product around evaluation, and experiments, scorers, playgrounds and online scoring remain its core. Its docs now call it "the active observability platform for instrumenting, understanding, and improving agents." It announced a Series B in February 2026. The platform is proprietary. The JavaScript SDK is Apache-2.0, and the autoevals library is MIT.
 
 Production features include:
 - a thread view and multi-turn agent scoring;
@@ -198,7 +198,7 @@ The free Starter plan has unlimited users. Self-hosting means an Enterprise depl
 
 ### Arize Phoenix: free, source-available and OTel-native
 
-Phoenix is built on OpenTelemetry and OpenInference. Since May 15, 2026, it converts OTel GenAI semantic-convention attributes automatically at ingest. Releases come often: PyPI shows 20.9.0 on September 8, 2026. Mid-2026 added:
+[Phoenix](https://arize.com/docs/phoenix/release-notes) is built on OpenTelemetry and OpenInference. Since May 15, 2026, it converts OTel GenAI semantic-convention attributes automatically at ingest. Releases come often: PyPI shows 20.9.0 on September 8, 2026. Mid-2026 added:
 - PXI, "the AI engineering agent built into Phoenix" (June 2);
 - a remote MCP server with OAuth2 (July 17);
 - persistent agent sessions (August 11);
@@ -245,7 +245,7 @@ Pricing counts records, where one span, log or metric is one record. As of Novem
 
 ### Helicone: maintenance mode since March 2026
 
-Mintlify acquired Helicone on March 3, 2026. Helicone said at the time (in a post since removed from its blog) that its services "will remain live for the foreseeable future in maintenance mode," with "security updates, new models, bug & performance fixes" continuing and no shutdown date announced. Mintlify says it will "work closely with every customer to support a smooth migration to another platform." As of November 2026, a banner on helicone.ai reads "Helicone is now part of Experiential Labs. Details to come soon," with no terms or roadmap published.
+[Mintlify acquired Helicone](https://www.mintlify.com/blog/mintlify-acquires-helicone) on March 3, 2026. Helicone said at the time (in a post since removed from its blog) that its services "will remain live for the foreseeable future in maintenance mode," with "security updates, new models, bug & performance fixes" continuing and no shutdown date announced. Mintlify says it will "work closely with every customer to support a smooth migration to another platform." As of November 2026, a banner on helicone.ai reads "Helicone is now part of Experiential Labs. Details to come soon," with no terms or roadmap published.
 
 The repository tells the same story:
 - The last GitHub release dates from August 21, 2025.
@@ -260,7 +260,7 @@ In practice, an existing deployment keeps working and getting security fixes, bu
 
 ### AgentOps: agent replay with a development stall
 
-AgentOps calls itself "the leading developer platform for building AI agents and LLM apps." Its product is built around agent sessions:
+[AgentOps](https://docs.agentops.ai/v2/introduction) calls itself "the leading developer platform for building AI agents and LLM apps." Its product is built around agent sessions:
 - "Time Travel Debugging," which rewinds and replays runs;
 - a session waterfall;
 - cost tracking;

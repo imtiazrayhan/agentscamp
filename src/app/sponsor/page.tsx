@@ -226,12 +226,15 @@ export default function SponsorPage() {
             <strong className="font-medium text-foreground">
               Editorial listings:
             </strong>{" "}
-            We also offer fact-checked tool profiles and comparison entries —
-            see{" "}
+            We also offer fact-checked tool profiles and comparison entries for
+            AI search visibility and developer discovery — new paid placements
+            carry on-page disclosure and{" "}
+            <code className="font-mono text-xs">rel=&quot;sponsored&quot;</code>{" "}
+            links. See{" "}
             <Link href="/about" className="font-medium text-primary hover:underline">
               About &amp; editorial standards
             </Link>{" "}
-            for how we review product claims.
+            for how we verify product claims.
           </li>
         </ul>
       </section>

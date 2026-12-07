@@ -5,6 +5,7 @@ description: "Closed-loop AI visibility platform that tracks a brand across Chat
 seoDescription: "OptimizeCamp for marketers: prompt tracking on ChatGPT, AI Overviews, Perplexity and Claude, page audits, drafts, Impact Cards, API, MCP, and pricing."
 date: 2026-11-30
 reviewed: 2026-11-30
+disclosure: "Ownership disclosure: OptimizeCamp is built by DotCamp LLC, the same team behind AgentsCamp. Facts below are verified against OptimizeCamp's public documentation."
 url: "https://optimizecamp.com"
 pricing: "paid"
 category: "marketing"
@@ -32,7 +33,7 @@ faq:
 
 [OptimizeCamp](https://optimizecamp.com/) describes itself as "a closed-loop AI visibility platform." You give it a website, it drafts a brand profile, a competitor list, and a set of prompts, and it runs those prompts on ChatGPT, Google AI Overviews, Perplexity, and Claude on a schedule. Each answer is parsed for mentions, citations, position, and sentiment, for your brand and every tracked competitor. The part that sets it apart from a plain tracker is what follows the report: it audits the pages that lose prompts, drafts the pages that are missing, publishes to WordPress, and compares tracking runs before and after the change.
 
-It is a DotCamp product; the site says DotCamp LLC "has been building for WordPress since 2017." Billing runs through Freemius as merchant of record.
+It is built by DotCamp LLC, the same team behind AgentsCamp (its site notes that DotCamp has been building for WordPress since 2017). Billing runs through Freemius as merchant of record.
 
 ## Highlights
 
@@ -48,7 +49,7 @@ It is a DotCamp product; the site says DotCamp LLC "has been building for WordPr
 
 ## In an AI-assisted workflow
 
-With the MCP server connected, the weekly review becomes a prompt. Take a fictional example: Tidewater Desk, an invented standing-desk brand on the Pro plan, adds the server to Claude Code with an API key and asks for a Monday report.
+With the MCP server connected, the weekly review becomes a prompt. For example, an e-commerce team on the Pro plan can add the server to Claude Code with an API key and ask for a Monday report.
 
 ```text
 Using the OptimizeCamp MCP tools, show how our Visibility Score and Share

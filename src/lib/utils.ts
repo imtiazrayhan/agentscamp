@@ -78,7 +78,12 @@ export function externalLinkProps(
   };
 }
 
-/** Domains whose vendor requested rel="sponsored"; subdomains included. */
+/**
+ * Domains receiving `rel="sponsored"` across every surface (body links, cited
+ * sources, and directory buttons; subdomains included). Policy effective
+ * 2026-12-08: add every new paid-placement vendor domain here by default, while
+ * honoring pre-existing legacy obligations through their active term.
+ */
 const SPONSORED_DOMAINS = ["usestring.ai"];
 
 export function isSponsoredHref(href: string): boolean {

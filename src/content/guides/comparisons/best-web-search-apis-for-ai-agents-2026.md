@@ -263,7 +263,7 @@ Sources: [Context.dev](https://www.context.dev) · [Pricing](https://www.context
 
 ### Tavily: the one-key default, now owned by Nebius
 
-Tavily bundles Search, Extract, Crawl, Map and an asynchronous Research endpoint behind one key and one credit pool. Search returns ranked results with short content chunks. `include_answer` adds an LLM-generated answer and `include_raw_content` adds the cleaned page, so one call can cover all three jobs. Depth runs from `ultra-fast` and `fast` to `basic` (the default) and `advanced`, and Tavily claims 180 ms p50 on search. A keyless mode for Search and Extract, set with the `X-Tavily-Access-Mode: keyless` header, is free and rate-limited.
+[Tavily](https://docs.tavily.com/documentation/api-reference/endpoint/search) bundles Search, Extract, Crawl, Map and an asynchronous Research endpoint behind one key and one credit pool. Search returns ranked results with short content chunks. `include_answer` adds an LLM-generated answer and `include_raw_content` adds the cleaned page, so one call can cover all three jobs. Depth runs from `ultra-fast` and `fast` to `basic` (the default) and `advanced`, and Tavily claims 180 ms p50 on search. A keyless mode for Search and Extract, set with the `X-Tavily-Access-Mode: keyless` header, is free and rate-limited.
 
 Nebius announced the acquisition on February 10, 2026 and closed it on February 19, 2026. Tavily says its API, data policies and zero data retention are unchanged, and the product now carries the "Tavily by Nebius" brand. Tavily hasn't said anything about pricing after the deal, or whether it runs its own index.
 
@@ -271,13 +271,13 @@ Nebius announced the acquisition on February 10, 2026 and closed it on February 
 
 ### Exa: semantic search on its own index
 
-Exa runs its own curated index and ranks results by meaning rather than keywords. `/search` takes a `type`: Exa recommends `lite` (cheap, fast, cache-only content), `auto` (the default) and `deep`, with `deep-lite` between the last two. Since October 19, 2026 the older `instant`, `fast` and `deep-reasoning` types are legacy; they still work. Each result can carry full `text`, LLM-picked `highlights` or a `summary`. `outputSchema` returns structured output, and `/answer` returns a cited answer. Around the core sit Websets, Monitors and Exa Agent; Exa retired its older Research API in April 2026 in favor of deep search and Exa Agent. The hosted MCP server exposes `web_search_exa` and `web_fetch_exa` by default and covers casual use without a key. Exa raised a Series C led by a16z in May 2026 and remains independent.
+[Exa](https://exa.ai/docs/reference/search) runs its own curated index and ranks results by meaning rather than keywords. `/search` takes a `type`: Exa recommends `lite` (cheap, fast, cache-only content), `auto` (the default) and `deep`, with `deep-lite` between the last two. Since October 19, 2026 the older `instant`, `fast` and `deep-reasoning` types are legacy; they still work. Each result can carry full `text`, LLM-picked `highlights` or a `summary`. `outputSchema` returns structured output, and `/answer` returns a cited answer. Around the core sit Websets, Monitors and Exa Agent; Exa retired its older Research API in April 2026 in favor of deep search and Exa Agent. The hosted MCP server exposes `web_search_exa` and `web_fetch_exa` by default and covers casual use without a key. Exa raised a Series C led by a16z in May 2026 and remains independent.
 
 **Verdict:** the pick for research-shaped agents where finding the right sources is the hard part. [Exa vs Tavily](/guides/comparisons/exa-vs-tavily) compares the two in depth.
 
 ### Brave Search API: an independent index with LLM Context
 
-Brave sells search over what it describes as its own independent index, the same one behind Brave Search. One Search plan covers Web Search, which returns ranked URLs with up to five extra snippets plus Goggles for custom re-ranking. The same plan covers LLM Context, launched in February 2026, which returns pre-extracted text, table and code chunks sized to a token budget. A separate Answers plan exposes an OpenAI-compatible chat-completions endpoint with citations and streaming. From Brave's quickstart:
+[Brave](https://brave.com/search/api/) sells search over what it describes as its own independent index, the same one behind Brave Search. One Search plan covers Web Search, which returns ranked URLs with up to five extra snippets plus Goggles for custom re-ranking. The same plan covers LLM Context, launched in February 2026, which returns pre-extracted text, table and code chunks sized to a token budget. A separate Answers plan exposes an OpenAI-compatible chat-completions endpoint with citations and streaming. From Brave's quickstart:
 
 ```bash
 curl "https://api.search.brave.com/res/v1/llm/context?q=artificial+intelligence" \
@@ -290,7 +290,7 @@ There's no official SDK, the MCP server runs locally rather than hosted, and new
 
 ### Parallel: objective-based search and deep research
 
-Parallel, from Parallel Web Systems, takes a natural-language `objective` instead of a keyword string and returns ranked URLs with LLM-ready excerpts. Search has four modes, from `turbo` at about 200 ms to `advanced` (the default) at about 3 seconds. Extract turns URLs, including JavaScript-heavy pages and PDFs, into markdown. The asynchronous Task API runs research and enrichment jobs lasting from 10 seconds to two hours, returning citations, reasoning and confidence. OpenAI-compatible Responses and Chat endpoints return cited answers. Search and Extract are generally available on v1, while FindAll, Entity Search and Chat are in beta as of September 2026. Parallel says every query is served from its own index, and its hosted Search MCP is free and anonymous.
+[Parallel](https://docs.parallel.ai/search/search-quickstart), from Parallel Web Systems, takes a natural-language `objective` instead of a keyword string and returns ranked URLs with LLM-ready excerpts. Search has four modes, from `turbo` at about 200 ms to `advanced` (the default) at about 3 seconds. Extract turns URLs, including JavaScript-heavy pages and PDFs, into markdown. The asynchronous Task API runs research and enrichment jobs lasting from 10 seconds to two hours, returning citations, reasoning and confidence. OpenAI-compatible Responses and Chat endpoints return cited answers. Search and Extract are generally available on v1, while FindAll, Entity Search and Chat are in beta as of September 2026. Parallel says every query is served from its own index, and its hosted Search MCP is free and anonymous.
 
 **Verdict:** the strongest answer to "Tavily vs Parallel" if you want latency modes and deep research from one vendor. For Search and Extract, build on the v1 endpoints, not the legacy `/v1beta` ones.
 
@@ -304,13 +304,13 @@ Search and fetch share one list price: with an API key and no card, 100,000 free
 
 ### Jina Reader: extraction first, search on top
 
-Jina Reader turns any URL into markdown through a URL prefix, and `s.jina.ai` searches and then reads each top result in full. It's the simplest extractor here, with dozens of headers for selectors, timing, caching and token caps. It relies on third-party engines for web results, has no answer endpoint, and search needs an API key. Elastic completed its acquisition of Jina AI on October 9, 2025, and says the API continues as before. The [Jina Reader API guide](/guides/advanced/jina-reader-api) documents every header.
+[Jina Reader](https://github.com/jina-ai/reader/blob/main/README.md) turns any URL into markdown through a URL prefix, and `s.jina.ai` searches and then reads each top result in full. It's the simplest extractor here, with dozens of headers for selectors, timing, caching and token caps. It relies on third-party engines for web results, has no answer endpoint, and search needs an API key. Elastic completed its acquisition of Jina AI on October 9, 2025, and says the API continues as before. The [Jina Reader API guide](/guides/advanced/jina-reader-api) documents every header.
 
 **Verdict:** the zero-integration extractor. Pair it with a search API that runs its own index.
 
 ### Firecrawl: extraction and crawling at scale
 
-Firecrawl's `/search` returns titles, descriptions and URLs, and `scrapeOptions` adds full-page markdown, HTML, links or screenshots for each result. Its real strength is `/scrape`, `/crawl` and `/map`, which turn a page or a whole site into clean markdown. General web search runs on an unnamed upstream provider, alongside Firecrawl's own Research and Developer indexes. Firecrawl now calls `/agent` the successor to `/extract`. The AGPL-3.0 core had about 179,000 GitHub stars as of September 2026, and the hosted MCP server works without a key.
+Firecrawl's [`/search`](https://docs.firecrawl.dev/features/search) returns titles, descriptions and URLs, and `scrapeOptions` adds full-page markdown, HTML, links or screenshots for each result. Its real strength is `/scrape`, `/crawl` and `/map`, which turn a page or a whole site into clean markdown. General web search runs on an unnamed upstream provider, alongside Firecrawl's own Research and Developer indexes. Firecrawl now calls `/agent` the successor to `/extract`. The AGPL-3.0 core had about 179,000 GitHub stars as of September 2026, and the hosted MCP server works without a key.
 
 **Verdict:** the extraction workhorse. Its search is a convenient front door to scraping, not an independent index.
 

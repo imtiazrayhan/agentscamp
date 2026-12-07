@@ -1,3 +1,16 @@
+# Commercial Disclosure Primitive, Ownership Transparency & Comparison Link Parity — 2026-12-07 — DONE, pushed to master
+
+Goal: add a clean frontmatter `disclosure` primitive for on-page ownership/sponsorship notes, align `/about` and `/sponsor` commercial disclosure standards, disclose DotCamp ownership of OptimizeCamp and neutralize its self-ranked placement, and balance inline primary-source citations across all 8 comparison guides.
+
+## Done
+- **Frontmatter `disclosure` primitive:** Added optional `disclosure: z.string().max(320).optional()` to `siteFields` in `src/lib/content/schemas.ts` (stripped from installable artifacts by `buildArtifact`), wired through `types.ts`, `loaders.ts`, `GuideDetail.tsx`, and `ArtifactDetail.tsx`.
+- **Policy alignment:** Updated `/about` (`src/app/about/page.tsx`), `/sponsor` (`src/app/sponsor/page.tsx`), and `SPONSORED_DOMAINS` documentation in `src/lib/utils.ts` so new paid placements default to `rel="sponsored"` + on-page disclosure and sibling DotCamp products are explicitly disclosed on-page.
+- **OptimizeCamp ownership disclosure:** Added `disclosure` frontmatter and prose ownership disclosure to `src/content/tools/optimizecamp.md` and `src/content/guides/comparisons/best-ai-visibility-tools-2026.md`, reordered `best-ai-visibility-tools-2026.md` so neutral market leaders (`Profound`, `Peec AI`) lead ahead of `OptimizeCamp`, aligned `updated`/`reviewed` (`2026-12-07`), and removed the `"fictional example"` artifact from `tools/optimizecamp.md`.
+- **Comparison inline citation parity:** Added inline primary-source links (from each guide's existing verified `sources:` frontmatter) for unpaid compared tools across all 8 comparison guides (`best-ai-visibility-tools-2026`, `best-ai-meeting-note-takers-2026`, `best-web-search-apis-for-ai-agents-2026`, `best-llm-inference-providers-2026`, `best-ai-video-generators-2026`, `best-ai-avatar-video-generators-2026`, `best-chatgpt-alternatives-2026`, `best-llm-observability-tools-2026`).
+- **Verification:** `npm run validate` (**0 errors, 0 warnings** across 1,088 items), `npx tsc --noEmit`, `npx eslint src/ scripts/`, `npm run build` (`1548/1548` pages + `check-external-links.ts` OK across 1,530 pages / 14,764 anchors / 1,520 citations), and built-HTML assertions passed.
+
+---
+
 # SEO Index Hygiene, Alternatives Editorial & Skill Roundup Citations — 2026-12-08 — DONE, pushed to master
 
 Goal: tighten search index quality and sitemap footprint, harden non-HTML crawl surfaces, fix schema/template parity, enrich top `/tools/[slug]/alternatives` pages with switching guidance, and add upfront scope disclosures plus primary-source citations across all 24 `best-claude-skills-*` guides.

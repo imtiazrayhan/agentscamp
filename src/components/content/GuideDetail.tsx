@@ -101,6 +101,11 @@ export function GuideDetail({
           readingTime={item.readingTime}
           cornerstone={item.depth === "cornerstone"}
         />
+        {item.disclosure && (
+          <p className="mt-4 rounded-md border border-border bg-secondary/50 px-3.5 py-2.5 text-xs leading-relaxed text-muted-foreground">
+            {item.disclosure}
+          </p>
+        )}
       </PageHeader>
 
       <div

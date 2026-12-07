@@ -158,7 +158,7 @@ Choose fal for production image, video, audio and 3D features billed per output.
 
 ### Groq: LPU speed, now with an NVIDIA partnership
 
-[Groq](/tools/groq) serves open models on its LPU chips through GroqCloud. As of September 2026 its production models are `openai/gpt-oss-120b` (500 tokens per second on its models page), `openai/gpt-oss-20b` (1,000), Whisper Large v3 and v3 Turbo, plus `llama-3.1-8b-instant` and `llama-3.3-70b-versatile`, which are now labeled Enterprise with contact-sales pricing. Qwen, MiniMax and text-to-speech models are in preview as of September 2026, and no Mistral model is listed.
+[Groq](/tools/groq) serves open models on its LPU chips through [GroqCloud](https://console.groq.com/docs/models). As of September 2026 its production models are `openai/gpt-oss-120b` (500 tokens per second on its models page), `openai/gpt-oss-20b` (1,000), Whisper Large v3 and v3 Turbo, plus `llama-3.1-8b-instant` and `llama-3.3-70b-versatile`, which are now labeled Enterprise with contact-sales pricing. Qwen, MiniMax and text-to-speech models are in preview as of September 2026, and no Mistral model is listed.
 
 In December 2025 Groq signed a non-exclusive licensing agreement with NVIDIA for its inference technology; founder Jonathan Ross, president Sunny Madra and other team members joined NVIDIA. Groq said it "will continue to operate as an independent company" and that "GroqCloud will continue to operate without interruption." It was a license, not an acquisition. Since then Groq has named a new CEO (Adam Winter, as of June 2026), raised new funding in June and August 2026, become an NVIDIA Cloud Partner (August 2026), and said it will be among the first to deploy NVIDIA Groq 3 LPX, with no date given. How LPU and NVIDIA capacity will mix hasn't been stated.
 
@@ -179,7 +179,7 @@ Beyond its media gallery, fal runs two infrastructure tiers for open-weight LLMs
 
 ### Cerebras: wafer-scale speed, small menu
 
-[Cerebras](/tools/cerebras) describes its WSE-3T processor as "Four trillion transistors. 250 petaflops. One silicon wafer." Each chip holds model weights in 44 GB of on-chip SRAM, which the company credits for its speed. Cerebras Inference lists two production models as of September 2026: `gpt-oss-120b` at about 3,000 tokens per second and `qwen-3.8-27b` at about 1,500. Public endpoints serve "the original, unpruned versions", with weight-only quantization used only in storage.
+[Cerebras](/tools/cerebras) ([model overview](https://inference-docs.cerebras.ai/models/overview)) describes its WSE-3T processor as "Four trillion transistors. 250 petaflops. One silicon wafer." Each chip holds model weights in 44 GB of on-chip SRAM, which the company credits for its speed. Cerebras Inference lists two production models as of September 2026: `gpt-oss-120b` at about 3,000 tokens per second and `qwen-3.8-27b` at about 1,500. Public endpoints serve "the original, unpruned versions", with weight-only quantization used only in storage.
 
 The company went public on Nasdaq as CBRS in May 2026. In January 2026 it announced that OpenAI will deploy 750 megawatts of Cerebras systems in stages starting in 2026, and since August 2026 it has powered Ultrafast, an OpenAI API tier that runs GPT-5.6 Sol at up to 750 output tokens per second; OpenAI sells that tier, which launched in limited preview in August 2026. Its Q2 2026 results named customers including OpenAI, AWS, Cognition and Figma.
 
@@ -189,7 +189,7 @@ The API is OpenAI-compatible "for many common workflows" at `https://api.cerebra
 
 ### Together AI: the open-model cloud with the most ways to buy
 
-[Together AI](/tools/together-ai) serves open-weight chat, vision, image, audio, video, transcription, embedding, rerank and moderation models on NVIDIA GPUs up to GB200 NVL72. It sells capacity four ways: serverless per-token with a Batch API, Provisioned Throughput Units (fixed reserved capacity, priced per unit), Dedicated Inference on single-tenant GPUs, and GPU clusters.
+[Together AI](/tools/together-ai) ([OpenAI API docs](https://docs.together.ai/docs/openai-api-compatibility)) serves open-weight chat, vision, image, audio, video, transcription, embedding, rerank and moderation models on NVIDIA GPUs up to GB200 NVL72. It sells capacity four ways: serverless per-token with a Batch API, Provisioned Throughput Units (fixed reserved capacity, priced per unit), Dedicated Inference on single-tenant GPUs, and GPU clusters.
 
 The API is compatible with OpenAI's REST API and SDKs across chat, completions, vision, image generation, text-to-speech and embeddings at `https://api.together.ai/v1`. Fine-tuning covers LoRA (the default) and full fine-tuning with SFT and DPO, and you can deploy the result on a dedicated endpoint or download it. There's no free trial: the platform is prepaid and requires a minimum credit purchase before your first call.
 
@@ -197,7 +197,7 @@ The API is compatible with OpenAI's REST API and SDKs across chat, completions, 
 
 ### Fireworks AI: built for customized open models
 
-[Fireworks AI](/tools/fireworks-ai) lists 100+ supported models across text, vision, audio, image and embeddings. Serverless bills per token across Standard, Priority and Fast tiers, batch at 50% of serverless, and dedicated deployments per GPU second with no charge for start-up time. From September 1, 2026, US-only serverless models carry a 50% premium and on-demand GPU rates went up; region-restricted deployments cost 1.5x.
+[Fireworks AI](/tools/fireworks-ai) ([serverless pricing docs](https://docs.fireworks.ai/serverless/pricing)) lists 100+ supported models across text, vision, audio, image and embeddings. Serverless bills per token across Standard, Priority and Fast tiers, batch at 50% of serverless, and dedicated deployments per GPU second with no charge for start-up time. From September 1, 2026, US-only serverless models carry a 50% premium and on-demand GPU rates went up; region-restricted deployments cost 1.5x.
 
 Fine-tuning is the center of gravity: SFT and DPO priced per training token, reinforcement fine-tuning per GPU hour, and fine-tuned models served at base-model prices. Fireworks says over 95% of the 40 trillion-plus tokens it serves daily come from models specialized on customers' data. The API is an OpenAI drop-in and also supports Anthropic's `/v1/messages` endpoint, streaming included, at `https://api.fireworks.ai/inference` for the Anthropic SDK.
 
@@ -215,19 +215,19 @@ On November 2, 2026, Applied Compute announced it had reached a $100 million ann
 
 ### Baseten: your models, run as a production service
 
-[Baseten](/tools/baseten) sells Dedicated Inference for models you bring, Model APIs for popular open models, and Training. The Model APIs are OpenAI- and Anthropic-compatible, per token, at `https://inference.baseten.co/v1`. Dedicated deployments bill per minute of GPU time, T4 through B200; you package models with Truss, its open-source (MIT) framework, and deployments autoscale down to zero. New accounts get credits to experiment, and Baseten is SOC 2 Type II certified and HIPAA compliant.
+[Baseten](/tools/baseten) sells Dedicated Inference for models you bring, [Model APIs](https://docs.baseten.co/development/model-apis/overview) for popular open models, and Training. The Model APIs are OpenAI- and Anthropic-compatible, per token, at `https://inference.baseten.co/v1`. Dedicated deployments bill per minute of GPU time, T4 through B200; you package models with Truss, its open-source (MIT) framework, and deployments autoscale down to zero. New accounts get credits to experiment, and Baseten is SOC 2 Type II certified and HIPAA compliant.
 
 **Verdict:** the managed middle ground between a token API and your own Kubernetes: bring a fine-tuned or custom model and get an autoscaling, compliant endpoint, with Model APIs for everything you don't need to host.
 
 ### Modal: programmable GPUs for everything around the model
 
-[Modal](/tools/modal) is serverless compute billed per second, from T4 to B300 GPUs plus CPU and memory. You declare the container image and GPU in Python, and Modal runs functions, web endpoints, batch jobs and Sandboxes for untrusted code. There's no hosted model catalogue: you deploy an inference server such as vLLM yourself, and the [scaffold-vllm-config](/commands/scaffold/scaffold-vllm-config) command generates a serving config with an OpenAI-compatible endpoint. Plans are Starter (with monthly free credits), Team and Enterprise.
+[Modal](/tools/modal) ([pricing](https://modal.com/pricing)) is serverless compute billed per second, from T4 to B300 GPUs plus CPU and memory. You declare the container image and GPU in Python, and Modal runs functions, web endpoints, batch jobs and Sandboxes for untrusted code. There's no hosted model catalogue: you deploy an inference server such as vLLM yourself, and the [scaffold-vllm-config](/commands/scaffold/scaffold-vllm-config) command generates a serving config with an OpenAI-compatible endpoint. Plans are Starter (with monthly free credits), Team and Enterprise.
 
 **Verdict:** the choice when the model sits inside a larger Python workload, such as batch embedding, evaluation, RL loops or agent sandboxes, and you want per-second GPUs without Kubernetes. For plain tokens from a popular open model, a per-token host is less work.
 
 ### Replicate: the long tail, now part of Cloudflare
 
-[Replicate](/tools/replicate) runs community and official image, video, audio and language models behind one API; Cloudflare cites 50,000+ models and fine-tunes. You package your own with Cog (Apache-2.0), and billing is per second of hardware, from CPU to H100.
+[Replicate](/tools/replicate) ([now part of Cloudflare](https://replicate.com/blog/replicate-cloudflare)) runs community and official image, video, audio and language models behind one API; Cloudflare cites 50,000+ models and fine-tunes. You package your own with Cog (Apache-2.0), and billing is per second of hardware, from CPU to H100.
 
 Cloudflare announced the acquisition in November 2025 and closed it on December 1, 2025. Replicate said it would carry on as a distinct brand and that "The API isn't changing." By April 2026 the team had joined Cloudflare's AI Platform team, and Cloudflare is moving Replicate's models onto its own infrastructure and into AI Gateway, with Workers AI deployment promised "soon". Watch private models: most run on dedicated hardware and bill for setup and idle time, except "fast booting fine-tunes".
 

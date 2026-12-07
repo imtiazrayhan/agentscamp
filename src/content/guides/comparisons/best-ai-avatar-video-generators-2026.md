@@ -109,7 +109,7 @@ Voice and dubbing live in Higgsfield Audio: built-in presets, custom voice cloni
 
 ## HeyGen: the broadest platform
 
-HeyGen's newest model, Avatar 6, arrived in November 2026; HeyGen says it "understands your script and performs it the way you want," renders "native 2K," gestures to match the words, and can put two avatars in one frame. Paid plans list 700+ stock presenters, and a digital twin trains on 15 to 600 seconds of footage (about two minutes recommended), cloning the voice from the same recording. A photo avatar needs only one image.
+HeyGen's newest model, [Avatar 6](https://www.heygen.com/models/heygen-avatar-6), arrived in November 2026; HeyGen says it "understands your script and performs it the way you want," renders "native 2K," gestures to match the words, and can put two avatars in one frame. Paid plans list 700+ stock presenters, and a digital twin trains on 15 to 600 seconds of footage (about two minutes recommended), cloning the voice from the same recording. A photo avatar needs only one image.
 
 Translation is HeyGen's strongest suit: voice cloning and lip-sync across 175+ languages on paid plans, in a fast Speed mode or a Precision mode with editable proofread sessions before the final render. Developers get the v3 API (v1 and v2 reached end of support on October 31, 2026), a CLI, an MCP server and an MIT-licensed skills repository; the Business plan adds SCORM export and LMS integrations. Real-time, conversational avatars now live in LiveAvatar, a separate HeyGen product with its own platform and credits.
 
@@ -117,7 +117,7 @@ Translation is HeyGen's strongest suit: voice cloning and lip-sync across 175+ l
 
 ## Synthesia: built for enterprise training
 
-Synthesia's Express-3 model, launched July 15, 2026, is "our most advanced avatar model for lip sync, natural body movement and gestures," available on all plans. Stock avatars come from actors who gave consent. Personal avatars start from a photo on paid plans or, the legacy way, a 1 to 5-minute single take, and Studio avatars need three 2 to 3-minute recordings. The platform offers "over 140 languages and voices," AI dubbing that preserves the speaker's own voice, with lip sync at twice the credits, and one-click translation on Business.
+Synthesia's Express-3 model ([personal avatar docs](https://docs.synthesia.io/docs/personal-avatars.md)), launched July 15, 2026, is "our most advanced avatar model for lip sync, natural body movement and gestures," available on all plans. Stock avatars come from actors who gave consent. Personal avatars start from a photo on paid plans or, the legacy way, a 1 to 5-minute single take, and Studio avatars need three 2 to 3-minute recordings. The platform offers "over 140 languages and voices," AI dubbing that preserves the speaker's own voice, with lip sync at twice the credits, and one-click translation on Business.
 
 What training buyers notice is the paperwork. SCORM export packages a course "with all translated versions," Synthesia reports ISO 42001, ISO 27001 and SOC 2 Type II audits, and customer data is stored in the EU. Interactive Avatars, real-time avatars that hold a live conversation, are in beta as of November 2026, and Syren, an AI video agent that writes a video as code and renders it, is labelled new on the pricing page.
 
@@ -125,7 +125,7 @@ What training buyers notice is the paperwork. SCORM export packages a course "wi
 
 ## Colossyan: the L&D alternative
 
-Colossyan is built around courses. Its pricing page says it "supports 120+ languages," with avatar narration, on-screen text and interactive elements localizing together "with lip-sync in every language." It offers 300+ stock avatars on its NEO 2 model, instant custom avatars from about 20 seconds of footage or from a single photo or video, and Studio avatars that take about five working days. A custom avatar speaks 30+ languages in your own voice and 120+ with stock voices. Courses (Colossyan Learn), interactive branching and quizzes, and conversational avatars for real-time sessions round it out.
+Colossyan is built around courses. Its [pricing page](https://www.colossyan.com/pricing) says it "supports 120+ languages," with avatar narration, on-screen text and interactive elements localizing together "with lip-sync in every language." It offers 300+ stock avatars on its NEO 2 model, instant custom avatars from about 20 seconds of footage or from a single photo or video, and Studio avatars that take about five working days. A custom avatar speaks 30+ languages in your own voice and 120+ with stock voices. Courses (Colossyan Learn), interactive branching and quizzes, and conversational avatars for real-time sessions round it out.
 
 SCORM is the draw for training teams: Professional includes five SCORM exports a month, and Enterprise includes unlimited SCORM "compatible with any SCORM 1.2 or 2004 LMS," naming Workday, Cornerstone, Docebo, Litmos and Absorb. Colossyan is SOC 2 Type II certified, with EU or US data residency on Enterprise. The catch for developers: "API video generation is available on the NEO 1 model only."
 
@@ -133,7 +133,7 @@ SCORM is the draw for training teams: Professional includes five SCORM exports a
 
 ## D-ID: developers and real time
 
-D-ID's custom avatars come from at least one minute of footage on its V3 Instant model, and it now offers V4 Expressive avatars. Its homepage says it "supports video creation and real-time interactions in 120+ languages," while its pricing page lists 30+ output languages for Video Translate on every plan, so check that your target languages are covered. The API covers real-time streaming as well as rendered video, and D-ID launched what it calls Agentic Videos on April 23, 2026.
+D-ID's custom avatars ([consent requirements](https://help.d-id.com/hc/en-us/articles/31467532751889)) come from at least one minute of footage on its V3 Instant model, and it now offers V4 Expressive avatars. Its homepage says it "supports video creation and real-time interactions in 120+ languages," while its pricing page lists 30+ output languages for Video Translate on every plan, so check that your target languages are covered. The API covers real-time streaming as well as rendered video, and D-ID launched what it calls Agentic Videos on April 23, 2026.
 
 Its consent flow is documented step by step. Consent "must be recorded via webcam — uploads are not allowed for security reasons," a dynamic passcode appears on screen and must be read aloud, and D-ID checks the transcript, matches the face against the avatar footage, and verifies the voice. Through the API, you upload a recording of the subject reading the consent text instead, and the consent challenge expires 30 minutes after it is created.
 
@@ -141,7 +141,7 @@ Its consent flow is documented step by step. Consent "must be recorded via webca
 
 ## Captions (by Mirage): a twin for social video
 
-The Captions company renamed itself Mirage on September 4, 2025; the app is still called Captions. Its AI twin is generated from a short recording, and "Mirage Avatar X only needs 10 seconds of footage to make your twin." The homepage claims 100+ languages, the app translates videos with subtitles or a dub, and the twin can switch languages. Mirage sells APIs separately for teams that want to "bring video into your product."
+The Captions company renamed itself [Mirage](https://captions.ai/blog/introducing-mirage-the-future-video-starts-now) on September 4, 2025; the app is still called Captions. Its AI twin is generated from a short recording, and "Mirage Avatar X only needs 10 seconds of footage to make your twin." The homepage claims 100+ languages, the app translates videos with subtitles or a dub, and the twin can switch languages. Mirage sells APIs separately for teams that want to "bring video into your product."
 
 We found no published consent procedure for Captions' AI twins, so ask before you clone anyone but yourself.
 
@@ -149,7 +149,7 @@ We found no published consent procedure for Captions' AI twins, so ask before yo
 
 ## VEED and Descript: avatars inside the editor
 
-Both editors now ship avatars, which changes the advice for teams that only need a presenter occasionally. VEED has its own model: "Fabric 1.0 is VEED's proprietary model for creating affordable, AI lip sync videos from text or an image and audio file." Its avatar tool offers 60+ stock avatars or a digital clone of you, recorded from a pre-set script and ready "in just a few hours," and its avatars speak 120+ languages. Fabric 1.0 is also sold as an API. We found no published consent procedure for VEED's custom avatars.
+Both editors now ship avatars, which changes the advice for teams that only need a presenter occasionally. VEED has its own model ([Fabric 1.0](https://www.veed.io/ai-models/video/fabric-1.0)): "Fabric 1.0 is VEED's proprietary model for creating affordable, AI lip sync videos from text or an image and audio file." Its avatar tool offers 60+ stock avatars or a digital clone of you, recorded from a pre-set script and ready "in just a few hours," and its avatars speak 120+ languages. Fabric 1.0 is also sold as an API. We found no published consent procedure for VEED's custom avatars.
 
 Descript lets you "create your avatar from a photo, a text prompt, or Descript's stock gallery," assign it to a speaker, and have it lip-sync to your audio. The gallery has 35+ avatars, prompts must describe "a realistic, adult, non-celebrity, human-like figure," and uploaded photos may be rejected if they contain celebrities, minors or explicit content. Descript also translates and dubs video in 30+ languages with a proofread step.
 
