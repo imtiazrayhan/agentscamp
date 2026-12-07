@@ -29,11 +29,32 @@ faq:
   - q: "Do these skills change code automatically?"
     a: "Four can edit: web-vitals-optimizer, react-render-profiler, and cold-start-optimizer apply targeted fixes, and prompt-cache-optimizer restructures prompts. load-test-designer writes new test files. bundle-analyzer, flamegraph-analyzer, memory-leak-hunter, and cache-policy-designer report a diagnosis and a proposed fix without editing."
 related: ["guide:best-claude-skills-for-frontend-development", "skill:cache-policy-designer", "skill:web-vitals-optimizer", "skill:load-test-designer", "skill:flamegraph-analyzer", "skill:memory-leak-hunter"]
+sources:
+  - title: "Extend Claude with skills"
+    url: "https://code.claude.com/docs/en/skills"
+    publisher: "Anthropic"
+  - title: "anthropics/skills (official skills repository)"
+    url: "https://github.com/anthropics/skills"
+    publisher: "Anthropic"
+  - title: "Core Web Vitals"
+    url: "https://web.dev/articles/vitals"
+    publisher: "web.dev"
+  - title: "React Profiler API"
+    url: "https://react.dev/reference/react/Profiler"
+    publisher: "React"
+  - title: "k6 documentation"
+    url: "https://k6.io/docs/"
+    publisher: "Grafana Labs"
+  - title: "pg_stat_statements"
+    url: "https://www.postgresql.org/docs/current/pgstatstatements.html"
+    publisher: "PostgreSQL"
 ---
 
 Performance work goes wrong when the fix is chosen before the measurement. A field metric, a bundle report, a React trace, a load-test curve, a flamegraph, a heap diff, and a cold-start timeline each describe a different system, and each of the nine skills below is built around exactly one of them.
 
 They were chosen because each one refuses to act without its measurement, names the bottleneck with evidence, makes one targeted change, and re-measures. Use the table to route a symptom to a skill.
+
+Scope note: the nine installable picks below come from AgentsCamp's open-source catalog in [Anthropic's Claude Code skills format](https://code.claude.com/docs/en/skills); see [anthropics/skills](https://github.com/anthropics/skills) for Anthropic's official starter skills.
 
 ## Symptom, measurement, skill
 
@@ -179,6 +200,10 @@ npx agentscamp add skills/cache-policy-designer
 For a backend service, swap the first two for `flamegraph-analyzer` and `memory-leak-hunter`, and add `cold-start-optimizer` if it runs on serverless.
 
 A finished performance report states the baseline, the workload, the evidence for the bottleneck, the exact change, the measurement after, and what got worse. Each of these skills produces most of that list by design.
+
+## Official profiling and performance references
+
+Every performance skill requires a real measurement from primary tooling: [Core Web Vitals](https://web.dev/articles/vitals) for real-user p75 field data, [React Profiler](https://react.dev/reference/react/Profiler) for component render traces, [Grafana k6](https://k6.io/docs/) for SLO-gated load tests, and [PostgreSQL `EXPLAIN`](https://www.postgresql.org/docs/current/using-explain.html) plus [`pg_stat_statements`](https://www.postgresql.org/docs/current/pgstatstatements.html) for database bottlenecks.
 
 ## Continue exploring
 

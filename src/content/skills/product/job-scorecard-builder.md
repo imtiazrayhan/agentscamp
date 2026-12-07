@@ -12,6 +12,7 @@ seoDescription: "Draft a job-task interview scorecard with evidence-linked crite
 name: "job-scorecard-builder"
 allowed-tools: "Read, Write"
 version: "1.0.0"
+noindex: true
 ---
 
 Draft a pre-interview job scorecard from supplied role tasks and human-selected priorities. Use this skill before interviewing, without applicant records. Its output is a proposed rubric and question map, with the source of each criterion visible and unresolved owner choices preserved.

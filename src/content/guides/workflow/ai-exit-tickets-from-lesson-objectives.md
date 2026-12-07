@@ -36,6 +36,7 @@ keyTakeaways:
 - Map each exit-ticket prompt and answer key to a supplied objective and taught passage.
 - Flag untaught concepts and ambiguous keys before giving questions to learners.
 - The educator interprets learning feedback and decides next instruction; the AI draft does not grade or diagnose.
+noindex: true
 ---
 
 An AI-assisted exit ticket should ask about the lesson learners actually received. Start with educator-approved objectives and taught material, draft the smallest useful question set, and review both prompts and answers before classroom use. The output is an objective-question map and a short learner-facing ticket, with unresolved issues kept beside the draft.

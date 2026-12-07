@@ -55,12 +55,20 @@ sources:
   - title: "Alertmanager"
     url: "https://prometheus.io/docs/alerting/latest/alertmanager/"
     publisher: "Prometheus"
+  - title: "Extend Claude with skills"
+    url: "https://code.claude.com/docs/en/skills"
+    publisher: "Anthropic"
+  - title: "anthropics/skills (official skills repository)"
+    url: "https://github.com/anthropics/skills"
+    publisher: "Anthropic"
 related: ["skill:slo-definer", "skill:structured-logging-designer", "skill:distributed-tracing-instrumenter", "skill:alerting-rules-tuner", "skill:dashboard-designer", "skill:background-job-reliability-auditor", "skill:incident-postmortem-writer", "skill:load-test-designer", "skill:flamegraph-analyzer", "skill:memory-leak-hunter", "skill:runbook-writer", "agent:sre-engineer", "agent:incident-responder", "agent:llm-observability-engineer", "guide:best-claude-skills-for-devops-sre", "guide:slo-error-budget-guide", "guide:llm-observability-production", "guide:best-llm-observability-tools-2026", "guide:how-to-install-claude-skills", "glossary:tracing"]
 ---
 
 The best Claude skills for observability each own one signal, or one decision about a signal: what healthy means, how a request is reconstructed across services, what reaches a human, what that human looks at, and how an outage becomes tracked fixes. Install them in that order. Alerts and dashboards built before an SLO exists tend to measure whatever metric was easiest to export.
 
 This list goes deeper than the [DevOps and SRE roundup](/guides/skills/best-claude-skills-for-devops-sre), which also covers containers, CI, canaries, and rollbacks. The subject here is the telemetry itself: which skills write code, which only return a spec, and how their outputs connect. Picks 6, 8, and 9 handle async jobs, capacity, and CPU-bound code.
+
+Scope note: the nine installables below are curated from AgentsCamp's open-source `SKILL.md` library for [Anthropic's Claude Code skills format](https://code.claude.com/docs/en/skills), alongside Anthropic's first-party examples in [anthropics/skills](https://github.com/anthropics/skills).
 
 ## The summary table
 
@@ -162,6 +170,10 @@ npx agentscamp add agents/sre-engineer
 Each command installs into the current project's `.claude/` directory; add `-g` to install into `~/.claude/` for every project. Manual copying, plugins, and team distribution are covered in [how to install Claude skills](/guides/skills/how-to-install-claude-skills).
 
 Review the two code-editing skills like any other diff: check that the redaction list covers your own secret field names and that no span attribute carries a token, a request body, or personal data before spans reach a third-party backend.
+
+## Official observability specifications and references
+
+The patterns enforced by these skills come from primary reliability and telemetry standards: [Google SRE Workbook on SLOs](https://sre.google/workbook/implementing-slos/) and [alerting on SLOs](https://sre.google/workbook/alerting-on-slos/), [OpenTelemetry context propagation](https://opentelemetry.io/docs/concepts/context-propagation/) and [sampling](https://opentelemetry.io/docs/concepts/sampling/), the [W3C Trace Context recommendation](https://www.w3.org/TR/trace-context/), and [Prometheus Alertmanager](https://prometheus.io/docs/alerting/latest/alertmanager/).
 
 ## Continue exploring
 

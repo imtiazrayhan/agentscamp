@@ -28,6 +28,7 @@ import {
   audienceCollection,
   toolAlternativesCollection,
 } from "../src/lib/seo/collections";
+import { ALTERNATIVES_EDITORIAL } from "../src/lib/seo/alternatives-editorial";
 import { validateSponsorCampaigns } from "../src/lib/sponsors/schema";
 import { unified } from "unified";
 import remarkParse from "remark-parse";
@@ -457,6 +458,30 @@ function run() {
   for (const a of audiences) {
     if (!audienceCollection(a.slug))
       warn(`audience "${a.slug}" has no content yet (no /for/${a.slug} page)`);
+  }
+
+  // alternatives-editorial: every tool slug and referenced alternative must resolve
+  for (const [slug, ed] of Object.entries(ALTERNATIVES_EDITORIAL)) {
+    const col = toolAlternativesCollection(slug);
+    if (!col) {
+      err(`alternatives-editorial: unknown tool "${slug}"`);
+      continue;
+    }
+    const validAlts = new Set(col.items.map((t) => t.slug));
+    for (const pick of ed.picks) {
+      if (!validAlts.has(pick.slug)) {
+        err(
+          `alternatives-editorial[${slug}]: pick "${pick.slug}" is not in its alternatives list`,
+        );
+      }
+    }
+    for (const altSlug of Object.keys(ed.notes ?? {})) {
+      if (!validAlts.has(altSlug)) {
+        err(
+          `alternatives-editorial[${slug}]: note "${altSlug}" is not in its alternatives list`,
+        );
+      }
+    }
   }
 
   console.log(`  total: ${all.length}`);

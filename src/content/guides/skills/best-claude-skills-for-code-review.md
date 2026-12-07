@@ -29,11 +29,32 @@ faq:
   - q: "How do I install a Claude code-review skill?"
     a: "Run npx agentscamp add skills/<slug> for a skill or npx agentscamp add commands/<slug> for a command. Both install at project scope by default; add -g for your personal Claude directory. Each linked page also shows the complete file to copy by hand."
 related: ["guide:best-claude-skills-2026", "guide:best-claude-skills-for-testing", "skill:least-privilege-auditor", "skill:dependency-audit", "skill:coverage-gap-finder", "skill:auth-flow-reviewer"]
+sources:
+  - title: "Extend Claude with skills"
+    url: "https://code.claude.com/docs/en/skills"
+    publisher: "Anthropic"
+  - title: "anthropics/skills (official skills repository)"
+    url: "https://github.com/anthropics/skills"
+    publisher: "Anthropic"
+  - title: "Best practices for Claude Code"
+    url: "https://code.claude.com/docs/en/best-practices"
+    publisher: "Anthropic"
+  - title: "OWASP Top Ten"
+    url: "https://owasp.org/www-project-top-ten/"
+    publisher: "OWASP"
+  - title: "Gitleaks"
+    url: "https://github.com/gitleaks/gitleaks"
+    publisher: "GitHub"
+  - title: "Knip documentation"
+    url: "https://knip.dev/"
+    publisher: "Knip"
 ---
 
 A useful review setup is one general pass over the whole diff plus specialists chosen by what the diff touches. A dependency review needs advisory data and a reachability check; a permissions review needs a map of who can do what; a test review needs the production code next to the assertions. One prompt that says "review this PR" does all three shallowly.
 
 The nine picks were selected on three rules: each ends in a report instead of a fix (review-pr checks out the PR branch and dependency-audit trial-applies version bumps to verify them, but neither commits anything), each cites a file and line or a package and version for every finding, and each has a trigger you can read off the changed files. Six are skills and three are slash commands.
+
+Scope note: the nine installable skills and commands below are curated from AgentsCamp's open-source library in [Anthropic's Claude Code skills format](https://code.claude.com/docs/en/skills). You can pair them with Anthropic's own starter skills in [anthropics/skills](https://github.com/anthropics/skills) or custom team review rules.
 
 | Pick | Run it when the diff touches | Needs | Finding labels |
 | --- | --- | --- | --- |
@@ -170,6 +191,10 @@ npx agentscamp add skills/coverage-gap-finder
 ```
 
 Add `least-privilege-auditor` if the repo holds infrastructure or CI configuration, `secret-scanner` if no scanner runs in pre-commit, and `license-compliance-checker` if you ship a binary or a closed-source service.
+
+## Official Anthropic docs and underlying review tools
+
+The review skills work best when backed by deterministic scanners and official guidance: [Anthropic's Claude Code best practices](https://code.claude.com/docs/en/best-practices) for scoping review prompts, [OWASP Top Ten](https://owasp.org/www-project-top-ten/) for security review baselines, [Gitleaks](https://github.com/gitleaks/gitleaks) for secret scanning, and [Knip](https://knip.dev/) for proving unused exports and dependencies in JavaScript and TypeScript repositories.
 
 ## Continue exploring
 

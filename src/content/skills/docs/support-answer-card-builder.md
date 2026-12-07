@@ -12,6 +12,7 @@ seoDescription: "Draft sourced support answer cards with policy scope, required 
 name: "support-answer-card-builder"
 allowed-tools: "Read, Write"
 version: "1.0.0"
+noindex: true
 ---
 
 Draft reusable support answer cards from supplied approved policies. Use one card per recognizable policy question, retaining the facts that determine whether its answer applies. The deliverable is a draft library and synthetic case records for owner review; it is not a customer reply or an automated support workflow.

@@ -16,6 +16,7 @@ category: "design"
 alternativeTo: ["canva", "napkin-ai", "figma-make"]
 os: ["Web"]
 seoDescription: "Miro is a collaborative whiteboard whose AI drafts editable diagrams and mind maps. How to test it as a team review surface for a source-backed concept map."
+noindex: true
 ---
 
 Evaluate Miro when a team needs to inspect and revise the arrangement of a conceptual explanation together. The useful question is whether reviewers can connect each visible relationship to the approved source packet and preserve that evidence as the layout changes. Treat the canvas as a drafting and review surface, with an evidence ledger beside it.

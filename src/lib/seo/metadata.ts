@@ -6,6 +6,7 @@ import type {
 } from "@/lib/content/types";
 import { titleCaseLabel } from "@/lib/format";
 import { site } from "@/lib/site";
+import { isItemIndexable } from "./indexability";
 
 /**
  * THE single per-item Metadata builder — replaces 5 byte-duplicated
@@ -68,6 +69,7 @@ export function buildMetadata(item: ContentItem): Metadata {
       title,
       description,
     },
+    ...(!isItemIndexable(item) ? { robots: { index: false, follow: true } } : {}),
   };
 }
 

@@ -25,6 +25,7 @@ sources:
   - title: "Ask Spellbook"
     url: "https://spellbook.com/features/ask"
     publisher: "Spellbook"
+noindex: true
 ---
 
 A contract review packet should make the evidence easy to find and the unanswered questions hard to miss. AI can propose structured rows, but a confident summary can erase the trigger or exception that determines what a clause says.

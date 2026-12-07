@@ -8,6 +8,7 @@ audience: ["founders"]
 tags: ["contract-abstraction", "knowledge-work"]
 featured: false
 related: ["guide:ai-vendor-contract-review-packet", "tool:spellbook", "agent:contract-obligation-reviewer", "skill:contract-obligation-register", "command:check-obligation-dates"]
+noindex: true
 ---
 
 Contract abstraction extracts selected information from an agreement into a structured summary, including parties, dates, obligations, and terms. It is an evidence-organizing task distinct from negotiating terms or deciding legal risk. [SpotDraft definition](https://www.spotdraft.com/glossary/contract-abstraction).

@@ -30,11 +30,29 @@ faq:
   - q: "Do these skills only work with Claude models?"
     a: "No. prompt-regression-tester reads the model ID and generation parameters from your code and tests that exact configuration, whatever the provider. prompt-cache-optimizer checks how the target provider caches before restructuring the prompt, and the schema generators emit Pydantic, Zod, BAML, or JSON Schema for whichever structured-output library you use."
 related: ["skill:prompt-optimizer", "skill:prompt-regression-tester", "skill:llm-output-schema-generator", "skill:tool-definition-generator", "skill:prompt-cache-optimizer", "skill:prompt-pii-redactor", "skill:agent-memory-designer", "command:run-evals", "command:red-team-llm", "agent:prompt-engineer", "agent:context-engineer", "guide:designing-system-prompts", "guide:prompt-patterns"]
+sources:
+  - title: "Extend Claude with skills"
+    url: "https://code.claude.com/docs/en/skills"
+    publisher: "Anthropic"
+  - title: "anthropics/skills (official skills repository)"
+    url: "https://github.com/anthropics/skills"
+    publisher: "Anthropic"
+  - title: "Prompt caching"
+    url: "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+    publisher: "Anthropic"
+  - title: "Structured outputs"
+    url: "https://platform.claude.com/docs/en/build-with-claude/structured-outputs"
+    publisher: "Anthropic"
+  - title: "promptfoo documentation"
+    url: "https://www.promptfoo.dev/docs/intro/"
+    publisher: "promptfoo"
 ---
 
 The best Claude skills for prompt engineering treat a prompt as production code: diagnose before rewriting, measure before shipping, and move any contract that code depends on out of prose and into a schema. Most prompt failures that look like model weakness are structure problems, and most "improvements" shipped without an eval set are regressions nobody measured.
 
 Seven are skills and two are slash commands, in the order a prompt usually moves through: a first rewrite, a regression harness, structured output, tool schemas, cost, privacy, and the project memory Claude Code reads on every turn. Each entry names the allowed tools, what it writes, and when to pick it over its neighbours.
+
+Scope note: the nine installable picks below come from AgentsCamp's open-source skill and command catalog, authored in [Anthropic's Claude Code skills format](https://code.claude.com/docs/en/skills) alongside Anthropic's official reference skills at [anthropics/skills](https://github.com/anthropics/skills).
 
 | Skill | Best for | Typical artifact | Writes files? |
 | --- | --- | --- | --- |
@@ -123,6 +141,10 @@ npx agentscamp add skills/agent-memory-designer
 ```
 
 Whichever you run, ask Claude for the diagnosed failure mode, the single change it made, and the before-and-after numbers on the frozen set. When hand-tuning stops paying off, [Programmatic Prompt Optimization with DSPy](/guides/prompting/dspy-prompt-optimization) covers compiling prompts against a metric instead.
+
+## Official Anthropic prompting and evaluation references
+
+Ground prompt changes in primary platform documentation and repeatable test harnesses: [Anthropic's prompt caching guide](https://platform.claude.com/docs/en/build-with-claude/prompt-caching), [Anthropic structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs), [Claude Code best practices](https://code.claude.com/docs/en/best-practices), and [promptfoo](https://www.promptfoo.dev/docs/intro/) for committed prompt regression suites.
 
 ## Continue exploring
 

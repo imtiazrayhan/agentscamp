@@ -9,6 +9,7 @@ audience: ["sales", "founders"]
 tags: ["compliance-matrix", "knowledge-work"]
 featured: false
 related: ["guide:ai-rfp-compliance-matrix", "tool:loopio", "agent:rfp-completeness-reviewer", "skill:rfp-requirement-mapper", "command:check-rfp-coverage"]
+noindex: true
 ---
 
 An RFP compliance matrix maps buyer requirements and their source locators to proposal responses, owners, and reviewed status. It preserves traceability throughout response preparation. [Loopio matrix guidance](https://loopio.com/blog/proposal-compliance-matrix/).

@@ -18,6 +18,7 @@ related:
 summary: Explains the recall-and-rating loop a scheduler uses to space reviews over time, and why scheduling is a separate decision from checking an answer. A scheduler will keep presenting a badly worded or unsupported card, so accept each card against its source first. Guessed or disputed answers stay out of the practice set until the note owner resolves them.
 term: Spaced repetition
 seoTitle: "What Is Spaced Repetition?"
+noindex: true
 ---
 
 **Spaced repetition is a practice method that schedules reviews across time rather than presenting the same material in one continuous session.** A learner attempts recall and provides feedback about difficulty; a scheduler can use that feedback to choose later reviews. [RemNote's introduction](https://help.remnote.com/en/articles/6022755-getting-started-with-spaced-repetition) describes this recall-and-rating loop.

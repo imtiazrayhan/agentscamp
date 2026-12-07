@@ -12,6 +12,7 @@ url: "https://scribe.com/"
 pricing: "freemium"
 category: "platform"
 os: ["Web"]
+noindex: true
 ---
 
 Scribe is useful when a teammate needs to see how a task was performed on screen. Consider it for a routine procedure where screenshots clarify the sequence and the team can review the captured record before others follow it.

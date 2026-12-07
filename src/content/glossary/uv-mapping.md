@@ -23,6 +23,7 @@ summary: A fictional lantern texture illustrates the need to preserve asset pair
 term: UV Mapping
 seoDescription: UV mapping ties a 3D model's surface to 2D texture coordinates. A lantern example shows why mesh,
   UV layout and texture versions stay paired.
+noindex: true
 ---
 
 UV mapping associates surface positions with texture coordinates, determining where image details appear on a model.

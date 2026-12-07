@@ -27,11 +27,29 @@ faq:
   - q: "Should I use an eval skill or the llm-evaluation-engineer agent?"
     a: "Use a skill for one bounded job: a judge rubric, a groundedness score, a trajectory diff. Use llm-evaluation-engineer to own the whole suite from dataset to CI gate, and eval-driven-developer when you want the day-to-day loop of changing a prompt, re-scoring, and keeping or reverting driven for you."
 related: ["skill:llm-eval-suite-scaffolder", "skill:prompt-regression-tester", "skill:llm-as-judge-scorer", "skill:hallucination-evaluator", "skill:agent-trajectory-evaluator", "command:run-evals", "command:red-team-llm", "command:benchmark-rerankers", "agent:llm-evaluation-engineer", "agent:eval-driven-developer", "guide:write-llm-evals", "guide:llm-as-judge-guide"]
+sources:
+  - title: "Extend Claude with skills"
+    url: "https://code.claude.com/docs/en/skills"
+    publisher: "Anthropic"
+  - title: "anthropics/skills (official skills repository)"
+    url: "https://github.com/anthropics/skills"
+    publisher: "Anthropic"
+  - title: "promptfoo documentation"
+    url: "https://www.promptfoo.dev/docs/intro/"
+    publisher: "promptfoo"
+  - title: "DeepEval documentation"
+    url: "https://docs.confident-ai.com/"
+    publisher: "Confident AI"
+  - title: "RAGAS documentation"
+    url: "https://docs.ragas.io/"
+    publisher: "RAGAS"
 ---
 
 The best Claude skills for LLM evals share one discipline: a frozen eval set, a committed baseline, and one change at a time. LLM features regress silently, since a prompt tweak that fixes three cases can break twenty others, and the only defense is a fixed set of inputs that every change is scored against. Each pick below enforces that rule in a different setting: a feature with no evals, a single prompt edit, open-ended output, grounded answers, or a multi-step agent.
 
 Five are skills and three are slash commands. Each entry names the allowed tools, what it writes versus reports, and when to choose it over its neighbours. If the vocabulary is new, [Write Evals for an LLM App](/guides/evaluation/write-llm-evals) explains the dataset, baseline, and gate in order.
+
+Scope note: all eight installable picks below come from AgentsCamp's open-source `SKILL.md` catalog, compatible with [Anthropic's Claude Code skills format](https://code.claude.com/docs/en/skills) and Anthropic's reference examples at [anthropics/skills](https://github.com/anthropics/skills).
 
 | Skill | Best for | Typical artifact | Writes files? |
 | --- | --- | --- | --- |
@@ -119,6 +137,10 @@ npx agentscamp add commands/red-team-llm
 ```
 
 Whichever you install, ask Claude for the path of the frozen eval set, the baseline score, and the per-case regression list; a pass rate on its own hides swaps. For choosing between accuracy, faithfulness, relevancy, and the rest, see [LLM Evaluation Metrics Explained](/guides/evaluation/llm-evaluation-metrics-explained).
+
+## Official evaluation frameworks and docs
+
+These skills scaffold and audit real open-source evaluation frameworks rather than replacing them: [promptfoo](https://www.promptfoo.dev/docs/intro/) for CLI regression matrices and red-teaming, [DeepEval](https://docs.confident-ai.com/) for pytest-style LLM assertions, [RAGAS](https://docs.ragas.io/) for RAG faithfulness and context recall, and [Anthropic's Agent Skills overview](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview) for testing your own skills.
 
 ## Continue exploring
 

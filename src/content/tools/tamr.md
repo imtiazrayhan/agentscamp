@@ -30,6 +30,7 @@ os:
 - Web
 seoDescription: Tamr is an AI-native master data management platform. How to test it with a source-preserving
   pilot, named reviewers and a scope-specific quote.
+noindex: true
 ---
 
 Tamr is worth evaluating when entity identity needs ongoing ownership across several sources. Its [mastering documentation](https://cloud.docs.tamr.com/docs/welcome-to-tamr) describes golden records, persistent IDs, and human curation. A selection decision should focus on whether that operating model fits your team, including how uncertain records reach the right reviewer.

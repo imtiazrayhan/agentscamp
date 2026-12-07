@@ -45,6 +45,7 @@ faq:
 - q: What if the chart image is available but the original data is missing?
   a: State that exact values are unavailable. Use only observations that actual inspection supports, preserve
     uncertainty, and ask the chart owner for source data before presenting numerical claims as verified.
+noindex: true
 ---
 
 AI can organize verified values and observations into prose, but it must not estimate exact numbers from inaccessible pixels or turn a visual trend into an unsupported causal claim. Begin with the chart’s source table and the actual displayed version.

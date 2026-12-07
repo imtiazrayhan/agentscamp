@@ -26,11 +26,32 @@ faq:
   - q: "Should I use branch-rebaser or the sync-branch command?"
     a: "Both rebase onto the detected base, resolve conflicts by intent, and verify the build and tests. sync-branch accepts a base branch argument and will commit or stash a dirty tree itself, popping the stash afterward, while branch-rebaser stops and asks you to commit or stash first."
 related: ["guide:best-claude-skills-2026", "guide:best-claude-skills-for-release-management", "skill:conventional-commits", "skill:pr-description", "skill:commit-splitter", "skill:branch-rebaser"]
+sources:
+  - title: "Extend Claude with skills"
+    url: "https://code.claude.com/docs/en/skills"
+    publisher: "Anthropic"
+  - title: "anthropics/skills (official skills repository)"
+    url: "https://github.com/anthropics/skills"
+    publisher: "Anthropic"
+  - title: "Conventional Commits 1.0.0"
+    url: "https://www.conventionalcommits.org/en/v1.0.0/"
+    publisher: "Conventional Commits"
+  - title: "git-rebase Documentation"
+    url: "https://git-scm.com/docs/git-rebase"
+    publisher: "Git"
+  - title: "git-blame Documentation"
+    url: "https://git-scm.com/docs/git-blame"
+    publisher: "Git"
+  - title: "git-bisect Documentation"
+    url: "https://git-scm.com/docs/git-bisect"
+    publisher: "Git"
 ---
 
 The best Claude git skills handle the moments where git is easy to get wrong: writing a useful commit message, undoing the right thing, explaining a branch to reviewers, rebasing without dropping a change, and reading history before deleting code. Each pick below inspects repository state before it acts, and the ones that force-push or discard work stop for confirmation.
 
 The list runs from the git tasks you do several times a day to the ones you do once per release. Six are skills; three are slash commands.
+
+Scope note: the nine installable skills and slash commands below are from AgentsCamp's open-source catalog, authored in [Anthropic's Claude Code skills format](https://code.claude.com/docs/en/skills) alongside Anthropic's first-party examples in [anthropics/skills](https://github.com/anthropics/skills).
 
 | Skill | Best for | Typical artifact | Writes files? |
 | --- | --- | --- | --- |
@@ -121,6 +142,10 @@ npx agentscamp add skills/changelog-from-prs
 ```
 
 Before approving any step that rewrites history or deletes branches, ask Claude to state what was pushed, what could be lost, and the command that undoes it. git-undo and the git-github-expert agent report all three; with the other picks, make sure the answers appear before the command runs.
+
+## Official Git and commit specifications
+
+These workflows wrap standard Git commands and release conventions rather than inventing proprietary rules: the [Conventional Commits 1.0.0 specification](https://www.conventionalcommits.org/en/v1.0.0/), [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the official Git documentation for [`git-rebase`](https://git-scm.com/docs/git-rebase), [`git-blame`](https://git-scm.com/docs/git-blame), and [`git-bisect`](https://git-scm.com/docs/git-bisect).
 
 ## Continue exploring
 

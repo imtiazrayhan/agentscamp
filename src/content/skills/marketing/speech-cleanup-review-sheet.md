@@ -12,6 +12,7 @@ name: "speech-cleanup-review-sheet"
 title: "Speech Cleanup Review Sheet"
 version: "1.0.0"
 allowed-tools: ["Read"]
+noindex: true
 ---
 
 Build a timed comparison sheet from supplied listener observations of an original recording and one processed variant. Use this skill when cleanup has already happened and the listener needs an organized handoff for keep, retry or rerecord decisions. It arranges evidence; it does not transcribe or process audio. The [speech-cleanup workflow](/guides/voice/review-ai-speech-cleanup) explains how to collect paired notes.

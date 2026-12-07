@@ -9,6 +9,7 @@ import { titleCaseLabel } from "@/lib/format";
 import { site, locale } from "@/lib/site";
 import { authorFor } from "@/lib/authors";
 import { canonicalUrl, markdownUrl } from "./artifact";
+import { MIN_INDEXABLE, isItemIndexable } from "./indexability";
 
 /**
  * One @id-linked schema.org @graph per page. Every node references the shared
@@ -103,13 +104,13 @@ export function breadcrumbsFor(item: ContentItem): Crumb[] {
     crumbs.push({ label: item.title });
     return crumbs;
   }
-  // Only link the category page when it is indexable (>= 2 items, matching
-  // collections' MIN_INDEXABLE); otherwise an indexable page's breadcrumb would
-  // point at a noindex page. Single-item categories simply drop the crumb.
+  // Only link the category page when it is indexable (>= MIN_INDEXABLE
+  // indexable items, matching lib/seo/indexability); otherwise an indexable
+  // page's breadcrumb would point at a noindex page. Thin categories drop it.
   const count = getContentByType(item.type).filter(
-    (i) => i.category === item.category,
+    (i) => i.category === item.category && isItemIndexable(i),
   ).length;
-  if (count >= 2) {
+  if (count >= MIN_INDEXABLE) {
     crumbs.push({
       label: titleCaseLabel(item.category),
       href:
@@ -422,7 +423,7 @@ export function glossaryHubGraph(
           "@type": "DefinedTerm",
           name: i.title,
           description: i.description,
-          url: canonicalUrl(i),
+          ...(isItemIndexable(i) ? { url: canonicalUrl(i) } : {}),
         })),
       },
       ...(faq.length ? [hubFaqNode(path, faq)] : []),

@@ -23,6 +23,7 @@ summary: A fictional refill-station image illustrates why the same asset can nee
 term: Alternative Text
 seoDescription: Understand alternative text through a fictional image reused in different page roles, with
   inspected observations and human wording review.
+noindex: true
 ---
 
 Alternative text communicates image meaning or function in context.

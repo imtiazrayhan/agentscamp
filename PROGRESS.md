@@ -1,3 +1,20 @@
+# SEO Index Hygiene, Alternatives Editorial & Skill Roundup Citations — 2026-12-08 — DONE, pushed to master
+
+Goal: tighten search index quality and sitemap footprint, harden non-HTML crawl surfaces, fix schema/template parity, enrich top `/tools/[slug]/alternatives` pages with switching guidance, and add upfront scope disclosures plus primary-source citations across all 24 `best-claude-skills-*` guides.
+
+## Done
+- **Single-source indexability policy (`src/lib/seo/indexability.ts`):** Added `MIN_INDEXABLE = 5`, `MIN_GLOSSARY_INDEXABLE_WORDS = 350`, `INDEXABLE_GLOSSARY_SLUGS`, and `INDEXABLE_ALTERNATIVE_SLUGS` (74 gated alternatives pages).
+- **Frontmatter `noindex` primitive:** Added optional `noindex: z.boolean().default(false)` to `siteFields` in `src/lib/content/schemas.ts` (stripped from installable artifacts by `buildArtifact`), wired through `types.ts`, `loaders.ts`, `metadata.ts`, and `sitemap.ts`.
+- **Non-HTML crawl controls:** Added `X-Robots-Tag: noindex` on `/llms.txt`, `/llms-full.txt`, and `/llms-index/[type]`; added `rel="nofollow"` to `View as Markdown` (`InstallActions.tsx`) and third-party agent export download links (`AgentExport.tsx`), keeping `Link: rel="canonical"` clean on `/raw/*` & `/export/*`.
+- **Schema & template fixes:** Fixed page-1 `ItemList` render parity in `TypeListing.tsx` (24 items matching SSR cards); defined `#imtiaz-rayhan` `Person` node + `BreadcrumbList` + visible bio/profiles on `/about`; removed redundant `summary` rendering on glossary detail pages (`ArtifactDetail.tsx`).
+- **Taxonomy, pagination & facet pruning:** Marked `noindex, follow` and dropped from `sitemap.xml` all 36 `/[base]/page/[n]` archive routes, `/topics` + 15 `/topics/[slug]` pages, 5 `/tools/pricing/*` facets, and categories/tool-categories below 5 indexable items (`collections.ts`, `jsonld.ts`, `sitemap.ts`, `TypeListing.tsx`).
+- **Thin/off-niche quarantine:** Marked 107 low-signal/off-niche entries `noindex: true` in frontmatter (without bumping `updated` dates), preserving internal link integrity and 13 rewritten/clean entries.
+- **Bespoke `/tools/[slug]/alternatives` editorial (`src/lib/seo/alternatives-editorial.ts`):** Added hand-written `whySwitch` framing, quick-pick verdicts, and per-alternative `"Compared to [Tool]:"` notes for the top 35 tools, wired into `AlternativesTable.tsx`, `AlternativesList.tsx`, and `tools/[slug]/alternatives/page.tsx`, upgraded fallback intros, and enforced slug validation in `scripts/validate-content.ts`.
+- **Skill roundups (`best-claude-skills*.md`, 24 guides):** Added upfront library scope disclosures, 56/56 HTTP-200 verified primary external `sources:` (+119 citations: `1,401 → 1,520`), and domain-specific external documentation links in prose.
+- **Verification:** `npm run validate` (0 errors, 1,088 valid), `npx tsc --noEmit`, `npx eslint src/ scripts/`, `npx tsx scripts/audit-links.ts`, `npm run build` (1,548/1,548 static pages + `postbuild` external-link gate OK across 1,530 pages / 14,706 anchors / 1,520 citations), and built-HTML assertions (`sitemap.xml`: `1,507 → 1,011` URLs, −496 / −32.9%).
+
+---
+
 # Wave H — Production Agent Execution, Security & Inference Systems (Guides-Only) — 2026-12-06 — DONE, pushed to master
 
 Goal: finish #9–#10 from the underserved advanced AI workflows shortlist (browser/computer-use reliability & deterministic-first ACI tool architecture) and pull forward two high-leverage cornerstone guides from `MANIFEST.md` (Wave B MCP OAuth 2.1 + vetting, Wave D Disaggregated P/D KV-cache routing) under the 2026-12-04 guides-only rule (0 net-new `/tools/<slug>` pages).

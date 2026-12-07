@@ -14,6 +14,7 @@ seoDescription: "Compare a vendor obligation register with agreement text to sur
 name: "contract-obligation-reviewer"
 model: "inherit"
 tools: "Read, Glob, Grep"
+noindex: true
 ---
 
 Compare a prepared vendor-contract obligation register with supplied agreement text. Use this agent to prepare a source-fidelity review packet for qualified counsel and the business owner. Review what the register preserves or omits; do not determine legal meaning, choose controlling terms or approve commitments.

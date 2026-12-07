@@ -29,6 +29,7 @@ os:
 - Web
 seoDescription: Meshy is an AI 3D model generator for images and prompts. How to test it with a lantern-prop pilot,
   measured exports and a named acceptance owner.
+noindex: true
 ---
 
 Meshy is an option to evaluate when a visual project needs generated 3D assets rather than only 2D images. Its [Text to 3D API documentation](https://docs.meshy.ai/en/api/text-to-3d) describes preview/refine tasks, model outputs, and additional maps for PBR-enabled refinement. Inspect the files actually returned by the chosen task before planning a handoff.

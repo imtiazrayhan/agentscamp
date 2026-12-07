@@ -13,6 +13,7 @@ seoDescription: "Check reviewed obligation dates and statuses against an explici
 argument-hint: "<obligations.csv> <as-of YYYY-MM-DD>"
 allowed-tools: "Read, Write, Bash(python3 *)"
 summary: "Check Obligation Dates reads a human-reviewed obligation register and an as-of date you supply, then lists open obligations that are overdue, due that day, undated or unassigned, plus completions recorded late or in the future. It is date arithmetic on recorded fields in local Python, not a legal reading of the contract."
+noindex: true
 ---
 
 ## What it checks and when to run it

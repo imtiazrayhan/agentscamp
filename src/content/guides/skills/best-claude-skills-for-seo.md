@@ -37,12 +37,23 @@ sources:
   - title: "Schema Markup Validator"
     url: "https://validator.schema.org/"
     publisher: "Schema.org"
+  - title: "Extend Claude with skills"
+    url: "https://code.claude.com/docs/en/skills"
+    publisher: "Anthropic"
+  - title: "anthropics/skills (official skills repository)"
+    url: "https://github.com/anthropics/skills"
+    publisher: "Anthropic"
+  - title: "Core Web Vitals"
+    url: "https://web.dev/articles/vitals"
+    publisher: "web.dev"
 related: ["skill:seo-technical-auditor", "skill:schema-markup-generator", "skill:geo-content-auditor", "skill:llms-txt-generator", "skill:seo-content-brief-writer", "skill:landing-page-copywriter", "skill:content-repurposer", "skill:web-vitals-optimizer", "skill:brand-voice-profiler", "agent:seo-specialist", "agent:content-editor", "command:seo-check", "command:llms-txt", "command:brand-check", "guide:seo-content-workflow-with-claude-code", "guide:ai-content-and-search-2026", "guide:claude-skills-for-marketers", "glossary:answer-engine-optimization", "glossary:generative-engine-optimization", "glossary:llms-txt"]
 ---
 
 The best Claude skill for SEO depends on which layer of the job is broken. Crawl hygiene (canonicals, sitemaps, redirects) is a different problem from structured data, which is different again from whether the prose on a page can be lifted by an AI answer feature and attributed to you. Asking Claude to "improve SEO" without naming the layer gets you generic advice; naming it gets you a findings table.
 
 The nine picks below cover those layers in order: the technical plumbing, the markup, the prose, the model-facing site map, and then the content skills that feed all four. Four of them were added this month for the technical and [AI search](/guides/marketing/ai-content-and-search-2026) side; five come from the existing marketing and performance sets. Commands and agents that tie them together follow the list.
+
+Scope note: the nine installable skills and slash commands below are curated from AgentsCamp's open-source catalog in [Anthropic's Claude Code skills format](https://code.claude.com/docs/en/skills), alongside Anthropic's reference skill repository at [anthropics/skills](https://github.com/anthropics/skills).
 
 | Skill | Best for | Typical artifact | Writes files? |
 | --- | --- | --- | --- |
@@ -132,6 +143,10 @@ npx agentscamp add commands/brand-check
 ```
 
 Whichever set you run, ask for the evidence behind each verdict: the measured length, the quoted lead, the validator result, the `curl` status. A finding without evidence is an opinion, and these skills are built to avoid producing those.
+
+## Official search and markup references
+
+Verify every audit finding directly against search-engine documentation and validators: [Google Search Central's structured data guidelines](https://developers.google.com/search/docs/appearance/structured-data/sd-policies), the [Schema Markup Validator](https://validator.schema.org/), [Core Web Vitals on web.dev](https://web.dev/articles/vitals), and the [llmstxt.org specification](https://llmstxt.org/).
 
 ## Continue exploring
 

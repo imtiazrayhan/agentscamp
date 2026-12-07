@@ -14,6 +14,7 @@ title: "Annotation Task Spec Builder"
 allowed-tools: "Read, Glob, Grep"
 user-invocable: true
 version: "1.0.0"
+noindex: true
 ---
 
 Specify one supervised text-labeling task’s record and interface contract from an owner-approved label policy. This job defines the interface; it does not label records or invent a thematic taxonomy.

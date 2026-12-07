@@ -12,6 +12,7 @@ seoDescription: "Build a sourced bilingual glossary with protected terms, approv
 name: "localization-glossary-builder"
 allowed-tools: "Read, Write"
 version: "1.0.0"
+noindex: true
 ---
 
 Build a draft bilingual terminology glossary from supplied product references and paired samples. Use this skill before localized marketing or help text is reviewed. Extract terms and their evidence, keeping observed equivalents distinct from approved publication rules; do not translate a whole document.

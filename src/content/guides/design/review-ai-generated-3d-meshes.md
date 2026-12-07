@@ -43,6 +43,7 @@ faq:
 - q: Does a good generation preview show that the exported mesh meets the brief?
   a: No. Import the exact export into the named target, obtain the required technical measurements, and record
     human viewer evidence. Approval applies only to the inspected version and intended use.
+noindex: true
 ---
 
 An attractive generated preview does not establish that a mesh will work in the application where someone needs it. Review the exported asset against a named use, measurable requirements, a real technical report, and human observations in the target viewer. The final decision belongs to the asset owner and applies to a particular version.

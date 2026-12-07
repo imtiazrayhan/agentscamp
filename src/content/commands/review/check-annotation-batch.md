@@ -14,6 +14,7 @@ model: "inherit"
 allowed-tools: "Bash(python3:*)"
 argument-hint: "No arguments; reads the fixed JSON basename in a confirmed working directory."
 seoDescription: "Check annotation-batch.json for approved labels, distinct response reviewers, exact text evidence and unresolved disagreements while preserving the input."
+noindex: true
 ---
 
 ## What it checks and when to run it

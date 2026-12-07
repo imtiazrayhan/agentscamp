@@ -15,6 +15,7 @@ category: "workflow"
 alternativeTo: ["surveymonkey"]
 os: ["Web"]
 seoDescription: "Use a small approved route packet to review a Typeform form draft, its account limits and actual preview paths."
+noindex: true
 ---
 
 Typeform is worth evaluating when the deliverable is a form whose question sequence needs a clear approval record. Begin with a bounded questionnaire and a destination table, then judge the resulting draft against those requirements. A polished preview is useful only when the owner can explain which response leads to each question or ending.

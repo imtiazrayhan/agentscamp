@@ -12,6 +12,7 @@ seoDescription: "Map RFP text into a source-linked requirement and evidence matr
 name: "rfp-requirement-mapper"
 allowed-tools: "Read, Write"
 version: "1.0.0"
+noindex: true
 ---
 
 Turn supplied RFP instructions into a draft atomic requirement matrix. Use this skill before assembling a bid, preserving original wording and making every subpart visible. Map existing response evidence when supplied; do not write persuasive answers, invent capabilities, choose prices or submit a package.

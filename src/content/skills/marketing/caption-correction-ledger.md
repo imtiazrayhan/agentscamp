@@ -12,6 +12,7 @@ name: "caption-correction-ledger"
 title: "Caption Correction Ledger"
 version: "1.0.0"
 allowed-tools: ["Read"]
+noindex: true
 ---
 
 Build a caption correction ledger from an original track and verified listening notes for one frozen media cut. Use this skill after transcription when a listener needs a precise edit handoff. Preserve every original cue and distinguish proposed wording from accepted changes. The [caption-review workflow](/guides/voice/review-ai-captions-before-publishing) explains when to freeze and replay the cut.

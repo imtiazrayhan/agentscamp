@@ -9,6 +9,7 @@ import {
   listingSeo,
 } from "@/lib/seo/listing";
 import { buildPageMetadata } from "@/lib/seo/metadata";
+import { MIN_INDEXABLE, isItemIndexable } from "@/lib/seo/indexability";
 import { listingPageHref } from "@/lib/content/paths";
 import { titleCaseLabel } from "@/lib/format";
 import { Breadcrumbs } from "./Breadcrumbs";
@@ -20,9 +21,9 @@ import { Eyebrow } from "@/components/ui/eyebrow";
 import { PageHeader } from "./PageHeader";
 import { SponsorSlot } from "@/components/sponsors/SponsorSlot";
 
-// Category facets become indexable (and so worth crawl-linking) at >=2 items,
-// matching MIN_INDEXABLE in lib/seo/collections.
-const MIN_LINKABLE = 2;
+// Category facets become indexable (and so worth crawl-linking) at >= MIN_INDEXABLE
+// indexable items, matching lib/seo/indexability and lib/seo/collections.
+const MIN_LINKABLE = MIN_INDEXABLE;
 
 /**
  * Guides are a feed, so they lead with the newest. The catalog types were
@@ -64,7 +65,7 @@ export function listingPageParams(type: ContentTypeId): { n: string }[] {
   return Array.from({ length: pages - 1 }, (_, i) => ({ n: String(i + 2) }));
 }
 
-/** Metadata for listing page `page` (>= 2): self-canonical, never the page-1 copy. */
+/** Metadata for listing page `page` (>= 2): noindex, follow (kept out of sitemap). */
 export function listingPageMetadata(type: ContentTypeId, page: number): Metadata {
   const def = contentTypes[type];
   const count = getContentByType(type).length;
@@ -73,6 +74,7 @@ export function listingPageMetadata(type: ContentTypeId, page: number): Metadata
     title: `${listingSeo[type].seoTitle}, Page ${page}`,
     description: `Page ${page} of ${pages} of AgentsCamp's ${count} ${def.label.toLowerCase()}, ${SORT_PHRASE[SORTS[type].default]}. ${def.description}`,
     path: listingPageHref(def.basePath, page),
+    noindex: true,
     ...(type === "guide" ? { feed: "/guides/feed.xml" } : {}),
   });
 }
@@ -100,9 +102,15 @@ export function TypeListing({
   // Real <a> links to indexable category landing pages — internal-linking /
   // crawl depth the client-side filter toggles can't provide.
   const counts = new Map<string, number>();
-  for (const it of all) counts.set(it.category, (counts.get(it.category) ?? 0) + 1);
+  const indexableCounts = new Map<string, number>();
+  for (const it of all) {
+    counts.set(it.category, (counts.get(it.category) ?? 0) + 1);
+    if (isItemIndexable(it)) {
+      indexableCounts.set(it.category, (indexableCounts.get(it.category) ?? 0) + 1);
+    }
+  }
   const categoryLinks = [...counts.entries()]
-    .filter(([, n]) => n >= MIN_LINKABLE)
+    .filter(([cat]) => (indexableCounts.get(cat) ?? 0) >= MIN_LINKABLE)
     .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
     .map(([cat, n]) => ({
       label: titleCaseLabel(cat),
@@ -116,7 +124,7 @@ export function TypeListing({
     }
   }
   const pricingLinks = [...pricingCounts.entries()]
-    .filter(([, n]) => n >= MIN_LINKABLE)
+    .filter(([, n]) => n >= 2)
     .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
     .map(([pricing, n]) => ({
       label: titleCaseLabel(pricing),
@@ -124,11 +132,12 @@ export function TypeListing({
       href: `/tools/pricing/${pricing}`,
     }));
 
-  // Page 1 describes the whole list (and carries the FAQ); page n describes
-  // only the cards it renders.
-  const slice = first
-    ? all
-    : all.slice((page - 1) * LISTING_PAGE_SIZE, page * LISTING_PAGE_SIZE);
+  // Render parity: every listing page's ItemList JSON-LD describes only the
+  // cards rendered in static HTML for that page (24 per page).
+  const slice = all.slice(
+    (page - 1) * LISTING_PAGE_SIZE,
+    page * LISTING_PAGE_SIZE,
+  );
   const crumbs = first
     ? [{ label: "Home", href: "/" }, { label: def.label }]
     : [
@@ -142,7 +151,7 @@ export function TypeListing({
     description: def.description,
     items: slice,
     crumbs,
-    lastModified: latestDate(slice),
+    lastModified: latestDate(first ? all : slice),
     ...(first ? { faq: seo.faq } : {}),
   });
 
@@ -209,6 +218,7 @@ export function TypeListing({
                 <li key={pricing.href}>
                   <Link
                     href={pricing.href}
+                    rel="nofollow"
                     className="inline-flex items-baseline gap-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
                   >
                     <span className="underline-offset-4 hover:underline">

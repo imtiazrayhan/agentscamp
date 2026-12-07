@@ -15,6 +15,7 @@ sources: [{"title": "Use Typeform AI", "url": "https://help.typeform.com/hc/en-u
 seoDescription: "Create complete response-path cases for an AI-built survey, check a local route model, then preview the actual form before collection."
 keyTakeaways: ["Write expected response paths from the approved route table before opening the builder preview.", "Keep local route-model checks separate from observations of the actual hosted form.", "Record unexpected questions as failures even when the eventual ending is correct."]
 faq: [{"q": "Does a passing local path check mean the survey is ready to distribute?", "a": "No. It checks the supplied model and cases. Preview the corresponding form draft, record the displayed questions and ending for each case, and obtain the owner’s decision on that version."}]
+noindex: true
 ---
 
 A survey can look complete while sending one group of respondents to the wrong ending. Test navigation with predetermined responses and expected paths. The requirement belongs in the case before anyone opens the preview; the observed result belongs in a separate column afterward.

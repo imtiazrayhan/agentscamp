@@ -27,11 +27,32 @@ faq:
   - q: "Is a canary plan the same as a rollback plan?"
     a: "No. A canary plan controls exposure and promotion; a rollback plan defines how to restore a known-safe state, including compatibility checks, triggers, commands, owners, and verification. Use both for risky changes."
 related: ["guide:best-claude-skills-2026", "skill:incident-postmortem-writer", "skill:rollback-plan-writer", "skill:slo-definer", "skill:alerting-rules-tuner", "skill:canary-release-planner"]
+sources:
+  - title: "Extend Claude with skills"
+    url: "https://code.claude.com/docs/en/skills"
+    publisher: "Anthropic"
+  - title: "anthropics/skills (official skills repository)"
+    url: "https://github.com/anthropics/skills"
+    publisher: "Anthropic"
+  - title: "Implementing SLOs"
+    url: "https://sre.google/workbook/implementing-slos/"
+    publisher: "Google SRE"
+  - title: "Alerting on SLOs"
+    url: "https://sre.google/workbook/alerting-on-slos/"
+    publisher: "Google SRE"
+  - title: "Context propagation"
+    url: "https://opentelemetry.io/docs/concepts/context-propagation/"
+    publisher: "OpenTelemetry"
+  - title: "Security hardening for GitHub Actions"
+    url: "https://docs.github.com/en/actions/reference/security/secure-use"
+    publisher: "GitHub"
 ---
 
 The best Claude skills for DevOps and SRE support a cycle: set reliability targets, collect useful signals, detect actionable failures, release gradually, recover safely, and learn from incidents. Installing only a Docker or CI helper leaves most of that cycle uncovered.
 
 The skills below produce plans and artifacts you can review. Production actions should remain explicit, scoped, and human-approved.
+
+Scope note: the ten installables below come from AgentsCamp's open-source `SKILL.md` library (`npx agentscamp add`), authored for [Anthropic's Claude Code skills format](https://code.claude.com/docs/en/skills) and paired with Anthropic's reference skills at [anthropics/skills](https://github.com/anthropics/skills).
 
 | Skill | Best for | Main output | Production mutation? |
 | --- | --- | --- | --- |
@@ -101,6 +122,10 @@ npx agentscamp add skills/incident-postmortem-writer
 ```
 
 Before using any generated operational command, verify the environment, target, credentials, expected blast radius, abort condition, and recovery path. Claude can make the procedure clearer; authorization still belongs to the operator.
+
+## Official SRE, CI, and Claude Code references
+
+These skills operationalize established reliability and supply-chain practices from primary sources: the [Google SRE Workbook on implementing SLOs](https://sre.google/workbook/implementing-slos/) and [alerting on SLOs](https://sre.google/workbook/alerting-on-slos/), [OpenTelemetry context propagation](https://opentelemetry.io/docs/concepts/context-propagation/), and [GitHub Actions security hardening](https://docs.github.com/en/actions/reference/security/secure-use). See [Anthropic's Claude Code skills docs](https://code.claude.com/docs/en/skills) to scope tool permissions for SRE workflows.
 
 ## Continue exploring
 

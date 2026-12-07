@@ -26,11 +26,32 @@ faq:
   - q: "Why not use find-and-replace to rename a symbol?"
     a: "A blind replace also changes substrings and unrelated symbols with the same name, such as user inside username or currentUser. The rename-symbol command matches whole words, checks each hit against the definition's scope, prefers language-server rename, and finishes with typecheck, build, and tests."
 related: ["guide:best-claude-skills-for-code-review", "guide:best-claude-skills-2026", "command:refactor", "skill:extract-module", "skill:dead-code-finder", "skill:circular-dependency-breaker"]
+sources:
+  - title: "Extend Claude with skills"
+    url: "https://code.claude.com/docs/en/skills"
+    publisher: "Anthropic"
+  - title: "anthropics/skills (official skills repository)"
+    url: "https://github.com/anthropics/skills"
+    publisher: "Anthropic"
+  - title: "Knip documentation"
+    url: "https://knip.dev/"
+    publisher: "Knip"
+  - title: "Madge"
+    url: "https://github.com/pahen/madge"
+    publisher: "GitHub"
+  - title: "TypeScript TSConfig strict"
+    url: "https://www.typescriptlang.org/tsconfig/#strict"
+    publisher: "TypeScript"
+  - title: "Strangler Fig Application"
+    url: "https://martinfowler.com/bliki/StranglerFigApplication.html"
+    publisher: "martinfowler.com"
 ---
 
 The best Claude refactoring skill depends on the smell, not on how bad the code looks. A muddled function, a misleading name, a 1,200-line file, an import cycle, a stale flag, and a loosely typed codebase each need a different procedure, and a vague "clean this up" prompt tends to change behavior along with structure.
 
 The picks below start with the refactors developers run every week and end with system-level restructuring. Two are slash commands; the other eight are skills.
+
+Scope note: the ten installable skills and slash commands below are curated from AgentsCamp's open-source catalog for [Anthropic's Claude Code skills format](https://code.claude.com/docs/en/skills), alongside Anthropic's first-party examples in [anthropics/skills](https://github.com/anthropics/skills).
 
 | Skill | Best for | Typical artifact | Writes files? |
 | --- | --- | --- | --- |
@@ -127,6 +148,10 @@ npx agentscamp add skills/type-coverage-improver
 ```
 
 Keep each refactor on its own branch with one change per commit, and ask Claude to report the baseline test command, each named change, and the final green run. If a test assertion had to change, treat the result as a behavior change and review it that way.
+
+## Official docs and static-analysis tools
+
+These refactoring skills rely on deterministic static-analysis tools rather than model guesswork: [Knip](https://knip.dev/) for finding unused exports and dependencies, [Madge](https://github.com/pahen/madge) for mapping import cycles, [TypeScript's `--strict` compiler reference](https://www.typescriptlang.org/tsconfig/#strict) for incremental type coverage, and Martin Fowler's [Strangler Fig Application](https://martinfowler.com/bliki/StranglerFigApplication.html) pattern for legacy replacement.
 
 ## Continue exploring
 

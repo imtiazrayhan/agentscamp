@@ -13,6 +13,7 @@ title: "Asset Metadata Review Ledger"
 allowed-tools: "Read, Glob, Grep"
 user-invocable: true
 version: "1.0.0"
+noindex: true
 ---
 
 Build a tag review ledger for a fixed set of media asset versions. Keep model suggestions separate from the facts and controlled terms a catalog owner approves.

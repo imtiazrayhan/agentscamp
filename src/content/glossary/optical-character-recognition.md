@@ -19,6 +19,7 @@ related:
 summary: Defines OCR as the narrow character-conversion task, separate from a vision-language model's broader abilities and from interpreting or modernizing a document. A flyer example shows a single-span correction confirmed against the enlarged source region while a torn word stays unresolved. A checker can validate spans, but only a human confirms the reading.
 term: Optical character recognition (OCR)
 seoTitle: "What Is Optical Character Recognition (OCR)?"
+noindex: true
 ---
 
 **Optical character recognition, or OCR, converts text pictured in an image or scan into machine-readable characters.** The recognized text can support search or editing, while checking it against the image remains a separate action. [ABBYY's OCR overview](https://pdf.abbyy.com/) describes that digitization task.

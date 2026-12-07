@@ -10,6 +10,7 @@ related: ["guide:ai-survey-branching-plan", "guide:test-ai-survey-logic", "tool:
 summary: "Specify answer-keyed destinations and compare the questions a respondent actually sees with an approved route."
 term: "Skip Logic"
 seoDescription: "Understand a survey route table through a single-choice example, explicit destinations and actual preview checks."
+noindex: true
 ---
 
 Skip logic specifies which question or ending follows an answer. The route needs a stated condition and a specific destination; “skip irrelevant questions” is an intention, not an implementable rule.

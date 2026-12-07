@@ -13,6 +13,7 @@ seoDescription: "Check interview rubric JSON fields, three anchor slots, criteri
 argument-hint: "<scorecard.json>"
 allowed-tools: "Read, Write, Bash(python3 *)"
 summary: "Check Scorecard validates the structure of a draft interview scorecard before any interview happens: unique criteria, three written anchor levels per criterion, a task source and question IDs for each, and human-set weights that total exactly one. It runs local Python on one JSON file and never reads or computes candidate scores."
+noindex: true
 ---
 
 ## What it checks and when to run it

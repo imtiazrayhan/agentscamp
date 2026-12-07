@@ -12,6 +12,7 @@ url: "https://loopio.com/"
 pricing: "paid"
 category: "sales"
 os: ["Web"]
+noindex: true
 ---
 
 Loopio is a candidate for teams repeatedly preparing collaborative RFP responses and maintaining reusable answer content. Evaluate it with a real requirement record and an approved evidence subset so you can inspect how a draft relates to the buyer's question.

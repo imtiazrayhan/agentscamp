@@ -13,6 +13,7 @@ title: "Annotation Disagreement Ledger"
 allowed-tools: "Read, Glob, Grep"
 user-invocable: true
 version: "1.0.0"
+noindex: true
 ---
 
 Build an adjudication ledger for conflicting responses in an existing supervised text-labeling task. Preserve what each reviewer submitted and ask the named adjudicator to resolve the rule question.

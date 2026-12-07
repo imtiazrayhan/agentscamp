@@ -28,11 +28,32 @@ faq:
   - q: "Why is a backfill not just a migration?"
     a: "A backfill may scan and update millions of live rows over hours or days. It needs batching, restart checkpoints, rate limits, progress metrics, reconciliation, and application compatibility beyond the schema transition itself."
 related: ["guide:best-claude-skills-2026", "skill:safe-data-backfill-planner", "skill:migration-writer", "skill:query-plan-analyzer", "skill:postgres-index-strategist", "skill:deadlock-diagnoser"]
+sources:
+  - title: "Extend Claude with skills"
+    url: "https://code.claude.com/docs/en/skills"
+    publisher: "Anthropic"
+  - title: "anthropics/skills (official skills repository)"
+    url: "https://github.com/anthropics/skills"
+    publisher: "Anthropic"
+  - title: "Using EXPLAIN"
+    url: "https://www.postgresql.org/docs/current/using-explain.html"
+    publisher: "PostgreSQL"
+  - title: "Index Types"
+    url: "https://www.postgresql.org/docs/current/indexes-types.html"
+    publisher: "PostgreSQL"
+  - title: "pg_stat_statements"
+    url: "https://www.postgresql.org/docs/current/pgstatstatements.html"
+    publisher: "PostgreSQL"
+  - title: "Explicit Locking"
+    url: "https://www.postgresql.org/docs/current/explicit-locking.html"
+    publisher: "PostgreSQL"
 ---
 
 The best Claude database skills make risky work reviewable before anything touches production. They inspect repository conventions, ask for the actual engine and workload, produce explicit verification queries, and distinguish a reversible file change from a live data operation.
 
 Start with the failure mode you face rather than asking Claude to “optimize the database.”
+
+Scope note: all eight installable picks below come from AgentsCamp's open-source skill library (`npx agentscamp add`), following [Anthropic's Claude Code skills format](https://code.claude.com/docs/en/skills). See [anthropics/skills](https://github.com/anthropics/skills) for Anthropic's official general-purpose skill examples.
 
 | Skill | Best for | Evidence needed | Writes or executes? |
 | --- | --- | --- | --- |
@@ -93,3 +114,7 @@ npx agentscamp add skills/postgres-index-strategist
 ```
 
 Before execution, require Claude to state the database target, lock or load risks, compatibility window, abort threshold, verification query, and recovery path. If any of those are unknown, the next output should be a question or rehearsal plan—not a production command.
+
+## Official database and Claude Code references
+
+Verify every proposed index, lock behavior, and query rewrite against your database engine's primary documentation—for PostgreSQL, start with [`EXPLAIN` usage](https://www.postgresql.org/docs/current/using-explain.html), [PostgreSQL index types](https://www.postgresql.org/docs/current/indexes-types.html), [`pg_stat_statements`](https://www.postgresql.org/docs/current/pgstatstatements.html), and [explicit locking and deadlocks](https://www.postgresql.org/docs/current/explicit-locking.html). For customizing how these skills load or restricting shell tools, see [Anthropic's Claude Code skills docs](https://code.claude.com/docs/en/skills).

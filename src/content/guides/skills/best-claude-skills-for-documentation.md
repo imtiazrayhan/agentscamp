@@ -28,9 +28,27 @@ faq:
   - q: "Should generated docs be committed automatically?"
     a: "Documentation file edits are usually reviewable, but commits and pushes should remain explicit. Inspect accuracy, generated diffs, links, and verification results before publishing."
 related: ["guide:best-claude-skills-2026", "skill:code-example-verifier", "skill:readme-generator", "skill:openapi-doc-writer", "skill:runbook-writer", "skill:adr-writer"]
+sources:
+  - title: "Extend Claude with skills"
+    url: "https://code.claude.com/docs/en/skills"
+    publisher: "Anthropic"
+  - title: "anthropics/skills (official skills repository)"
+    url: "https://github.com/anthropics/skills"
+    publisher: "Anthropic"
+  - title: "OpenAPI Specification"
+    url: "https://spec.openapis.org/oas/latest.html"
+    publisher: "OpenAPI Initiative"
+  - title: "Documenting Architecture Decisions"
+    url: "https://www.cognitect.com/blog/2011/11/15/documenting-architecture-decisions"
+    publisher: "Cognitect"
+  - title: "About Mermaid"
+    url: "https://mermaid.js.org/intro/"
+    publisher: "Mermaid"
 ---
 
 The best Claude documentation skills are artifact-specific and evidence-driven. A README, API contract, incident runbook, onboarding path, architecture decision, and system diagram have different readers and truth sources. Pair the relevant writer with a verification skill instead of asking for “complete docs” in one pass.
+
+Scope note: all seven installable picks below come from AgentsCamp's open-source library (`npx agentscamp add`), built on [Anthropic's Claude Code skills format](https://code.claude.com/docs/en/skills). For Anthropic's own first-party document skills (such as PDF, DOCX, and PPTX workflows), see [anthropics/skills](https://github.com/anthropics/skills).
 
 | Skill | Best for | Primary evidence | Main artifact |
 | --- | --- | --- | --- |
@@ -85,6 +103,10 @@ npx agentscamp add skills/openapi-doc-writer
 ```
 
 A useful completion report lists changed files, evidence consulted, commands executed, examples that passed, and anything left unverified. That makes the documentation auditable and gives maintainers a precise follow-up list.
+
+## Official standards and Anthropic document skills
+
+Anthropic publishes its own document-processing skills in [anthropics/skills](https://github.com/anthropics/skills) (useful if you need Office or PDF manipulation alongside software docs). For the engineering formats covered here, the underlying primary references are the [OpenAPI Specification](https://spec.openapis.org/oas/latest.html), Michael Nygard's original [Architecture Decision Records post](https://www.cognitect.com/blog/2011/11/15/documenting-architecture-decisions), and [Mermaid's diagram documentation](https://mermaid.js.org/intro/).
 
 ## Continue exploring
 

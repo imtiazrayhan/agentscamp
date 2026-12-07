@@ -29,11 +29,32 @@ faq:
   - q: "Is there a skill for writing tool definitions for an agent?"
     a: "Yes, tool-definition-generator, which derives JSON Schema tool definitions from real function signatures. It is covered in the API development roundup because it sits at the API boundary. Pair it with llm-guardrails-designer when the tools have side effects."
 related: ["guide:best-claude-skills-for-api-development", "guide:best-claude-skills-for-security", "skill:llm-output-schema-generator", "skill:llm-eval-suite-scaffolder", "skill:model-router-designer", "skill:llm-guardrails-designer"]
+sources:
+  - title: "Extend Claude with skills"
+    url: "https://code.claude.com/docs/en/skills"
+    publisher: "Anthropic"
+  - title: "anthropics/skills (official skills repository)"
+    url: "https://github.com/anthropics/skills"
+    publisher: "Anthropic"
+  - title: "Structured outputs"
+    url: "https://platform.claude.com/docs/en/build-with-claude/structured-outputs"
+    publisher: "Anthropic"
+  - title: "Pydantic documentation"
+    url: "https://docs.pydantic.dev/latest/"
+    publisher: "Pydantic"
+  - title: "NeMo Guardrails"
+    url: "https://github.com/NVIDIA/NeMo-Guardrails"
+    publisher: "NVIDIA"
+  - title: "Microsoft Presidio"
+    url: "https://github.com/microsoft/presidio"
+    publisher: "Microsoft"
 ---
 
 The useful Claude skills for AI applications cover the engineering around the model call: a typed response, a failure path, a way to measure a change, a way to see the bill, and limits on what data goes in and what comes out.
 
 These ten were picked from the AgentsCamp library on three criteria: each owns one job with no overlap in its trigger, each states a concrete output (a file, a table, a threshold) instead of advice, and together they follow the order a feature matures in. Skills that only matter for retrieval are in the [RAG roundup](/guides/skills/best-claude-skills-for-rag).
+
+Scope note: the ten installables below are curated from AgentsCamp's open-source library using [Anthropic's Claude Code skills format](https://code.claude.com/docs/en/skills); for first-party skill examples from Anthropic itself, see [anthropics/skills](https://github.com/anthropics/skills).
 
 | Skill | What you hand it | What you get back | Edits code? |
 | --- | --- | --- | --- |
@@ -161,6 +182,10 @@ npx agentscamp add skills/prompt-pii-redactor
 ```
 
 Add `token-usage-profiler` after the first week of traffic, and the router and cache skills only if its table says the spend is there.
+
+## Official specs and external libraries
+
+These skills wire Claude Code to established open-source and provider primitives rather than replacing them: [Anthropic structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) and [Pydantic](https://docs.pydantic.dev/latest/) for typed responses, [promptfoo](https://www.promptfoo.dev/docs/intro/) and [DeepEval](https://docs.confident-ai.com/) for eval suites, [Microsoft Presidio](https://github.com/microsoft/presidio) for PII detection, and [NVIDIA NeMo Guardrails](https://github.com/NVIDIA/NeMo-Guardrails) for layered input/output rails.
 
 ## Continue exploring
 

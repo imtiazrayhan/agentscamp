@@ -34,6 +34,7 @@ keyTakeaways:
 - Keep a fixed scan and OCR text copy, with page/region evidence for every proposed repair.
 - Use Unicode code-point spans instead of a global replacement and keep unreadable characters unresolved.
 - A reviewer checks image fidelity before applying accepted repairs to a separate transcription copy.
+noindex: true
 ---
 
 Review OCR output against the original scan before creating a corrected transcription. Keep the scan and raw OCR text unchanged, identify each proposed repair by an exact span in a frozen text copy, and retain unreadable regions as unresolved. The output is a correction ledger that a reviewer can verify and apply to a separate copy.

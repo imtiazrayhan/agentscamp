@@ -15,6 +15,7 @@ sources: [{"title": "Bynder Digital Asset Management", "url": "https://www.bynde
 seoDescription: "Evaluate asset discovery with a small set of known examples, expected exclusions and reviewed results before relying on natural-language catalog search."
 keyTakeaways: ["Write queries, expected asset IDs and version/status exclusions before running the search.", "Record actual ranks, misses and selections in a fixed workspace without inferring global recall.", "Rerun the same cases after approved metadata changes and state acceptance for the bounded user task."]
 faq: [{"q": "Can I calculate catalog-wide recall from a few known assets?", "a": "No. A small known-example set can establish observations for its chosen queries and workspace. It does not represent every relevant asset or user query, so report ranks, misses and bounded acceptance instead."}]
+noindex: true
 ---
 
 Test asset search by starting with a real catalog task and files whose intended roles are already known. Write queries, expected asset IDs and exclusions before searching. Then record what the selected workspace actually returns. This gives the owner evidence about one retrieval task without claiming to measure the entire catalog.

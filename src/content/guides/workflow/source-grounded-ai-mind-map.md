@@ -15,6 +15,7 @@ sources: [{"title": "Miro AI with Diagrams and mindmaps", "url": "https://help.m
 seoDescription: "Turn a bounded document set into a reviewed concept hierarchy with evidence for each branch and visible unresolved relationships."
 keyTakeaways: ["Extract concept IDs and source locations before arranging a visual hierarchy.", "Label crosslinks with their actual relationship and retain qualifications such as staffed hours.", "Deliver the map with a source register, plain-text outline and unresolved relationship ledger."]
 faq: [{"q": "Should every related concept have an arrow?", "a": "No. Add an edge only when the source supports a stated relationship that helps the focal question. Keep unsupported or disputed connections in the open-question ledger rather than implying them through an unlabeled arrow."}]
+noindex: true
 ---
 
 A source-grounded mind map is an overview whose branches can be traced to a bounded document set. Its purpose is to help someone navigate concepts and find the evidence behind a relationship. The visual arrangement should make the material easier to inspect without turning proximity, color or arrows into claims the documents never made.

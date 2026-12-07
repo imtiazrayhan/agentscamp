@@ -15,6 +15,7 @@ category: "workflow"
 alternativeTo: ["typeform"]
 os: ["Web"]
 seoDescription: "Evaluate a SurveyMonkey form using approved routes, known response cases and the chosen account’s actual availability."
+noindex: true
 ---
 
 Evaluate SurveyMonkey around a concrete questionnaire and an owner who will maintain its routes. Separate acceptance of drafted questions from acceptance of respondent navigation. The first asks whether the text expresses the approved questions; the second asks whether a known answer path shows the intended questions and ending.

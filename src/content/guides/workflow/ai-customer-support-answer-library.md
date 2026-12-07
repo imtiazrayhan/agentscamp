@@ -25,6 +25,7 @@ sources:
   - title: "Zendesk glossary"
     url: "https://support.zendesk.com/hc/en-us/articles/4408883411354-Zendesk-glossary"
     publisher: "Zendesk"
+noindex: true
 ---
 
 A reusable support answer needs more than good wording. It needs an approved source, a clear eligibility boundary, and a behavior for questions the source cannot answer. Build that record before placing an answer in a customer-facing system.

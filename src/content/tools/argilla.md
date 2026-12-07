@@ -17,6 +17,7 @@ repo: "https://github.com/argilla-io/argilla"
 license: "Apache-2.0"
 os: ["Web"]
 seoDescription: "Evaluate Argilla with a small text-label batch, a disagreement ledger and its stated maintenance boundary."
+noindex: true
 ---
 
 Evaluate Argilla for an existing supervised text task with supplied label rules and an owner who will retain review evidence. The useful question is whether the chosen version and companion records preserve the difference between a model suggestion, a human response and an adjudicated value. A finished queue alone does not settle disputed labels.

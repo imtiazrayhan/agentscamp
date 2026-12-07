@@ -13,6 +13,11 @@ import {
 } from "@/lib/content/registry";
 import { titleCaseLabel } from "@/lib/format";
 import { CATEGORY_INTROS } from "./category-intros";
+import {
+  MIN_INDEXABLE,
+  isAlternativeIndexable,
+  isItemIndexable,
+} from "./indexability";
 import type { Crumb } from "./jsonld";
 import type {
   ContentItem,
@@ -20,9 +25,6 @@ import type {
   GuideItem,
   ToolItem,
 } from "@/lib/content/types";
-
-/** Facets with fewer than this many items are generated but kept out of the index. */
-const MIN_INDEXABLE = 2;
 
 /**
  * Most items a role path shows per type. Role pages are curated entry points,
@@ -212,7 +214,7 @@ export function categoryCollection(
       { label: def.label, href: def.basePath },
       { label },
     ],
-    noindex: items.length < MIN_INDEXABLE,
+    noindex: items.filter(isItemIndexable).length < MIN_INDEXABLE,
     intro: CATEGORY_INTROS[`${type}/${category}`],
   };
 }
@@ -234,6 +236,9 @@ export function topicCollection(slug: string): Collection | null {
       { label: "Topics", href: "/topics" },
       { label: topic.label },
     ],
+    // Topic pages are unpaginated cross-type browsing walls (up to 350+ cards)
+    // with zero search clicks — keep live for navigation, out of the index.
+    noindex: true,
   };
 }
 
@@ -311,7 +316,7 @@ export function toolCategoryCollection(category: string): Collection | null {
       `${items.length} curated ${label.toLowerCase()} tools for AI coding — compare what each one does, how it's priced, and where it fits in an AI-assisted development stack.`,
     items,
     crumbs: [{ label: "Home", href: "/" }, toolsCrumb, { label }],
-    noindex: items.length < MIN_INDEXABLE,
+    noindex: items.filter(isItemIndexable).length < MIN_INDEXABLE,
   };
 }
 
@@ -324,7 +329,8 @@ export function toolPricingCollection(pricing: string): Collection | null {
     description: `${label} AI tools — ${items.length} curated assistants, coding agents, MCP servers, design, marketing, and data tools with notes on strengths and fit.`,
     items,
     crumbs: [{ label: "Home", href: "/" }, toolsCrumb, { label }],
-    noindex: items.length < MIN_INDEXABLE,
+    // Pricing facets duplicate /tools filter state with negligible search demand.
+    noindex: true,
   };
 }
 
@@ -365,7 +371,7 @@ export function toolAlternativesCollection(
       { label: tool.title, href: tool.href },
       { label: "Alternatives" },
     ],
-    noindex: alts.length < MIN_INDEXABLE,
+    noindex: !isAlternativeIndexable(slug, alts.length),
   };
 }
 

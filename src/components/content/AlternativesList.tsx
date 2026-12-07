@@ -14,10 +14,12 @@ export function AlternativesList({
   tool,
   items,
   guides,
+  notes,
 }: {
   tool: ToolItem;
   items: ToolItem[];
   guides: Map<string, GuideItem[]>;
+  notes?: Record<string, string>;
 }) {
   if (items.length === 0) return null;
   const free = items.filter(
@@ -70,6 +72,14 @@ export function AlternativesList({
                 {t.os.length > 0 && <span>{t.os.join(", ")}</span>}
                 <span>{titleCaseLabel(t.category)}</span>
               </div>
+              {notes?.[t.slug] && (
+                <p className="measure mt-3 text-sm leading-relaxed text-foreground">
+                  <span className="font-semibold">
+                    Compared to {tool.title}:{" "}
+                  </span>
+                  {notes[t.slug]}
+                </p>
+              )}
               <p className="measure mt-3 text-muted-foreground">
                 {t.summary ?? t.description}
               </p>

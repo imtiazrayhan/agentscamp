@@ -47,6 +47,7 @@ faq:
 - q: Can a text-only agent write final alt text from a filename?
   a: No. Supply verified observations from actual inspection or genuinely available supported vision. Without
     that evidence, the agent should identify what is missing and keep the wording unresolved.
+noindex: true
 ---
 
 A useful image description starts with evidence and page purpose. Ask AI to draft only after you know which asset is used, what an actual inspection established, and what the surrounding page already explains. The final deliverable is a reviewed wording decision tied to that placement, not one universal string attached to the image forever.

@@ -12,6 +12,7 @@ url: "https://www.workable.com/"
 pricing: "paid"
 category: "platform"
 os: ["Web"]
+noindex: true
 ---
 
 Workable is worth evaluating when a hiring team needs a shared interview kit within its recruiting workflow. Begin with an approved role rubric so the evaluation tests whether the team's questions and evidence can be recorded as intended.

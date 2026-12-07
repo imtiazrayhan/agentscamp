@@ -26,11 +26,32 @@ faq:
   - q: "Can these skills debug production systems safely?"
     a: "The production skills work from evidence such as EXPLAIN ANALYZE output, heap snapshots, CPU profiles, and deadlock reports, and their allowed tools include Bash but not Edit. Review each command before it runs against a live system; query-plan-analyzer wraps write queries in a rolled-back transaction because EXPLAIN ANALYZE executes them."
 related: ["guide:best-claude-skills-for-testing", "guide:debugging-ai-agents", "command:explain-error", "skill:flaky-test-diagnoser", "skill:memory-leak-hunter", "skill:deadlock-diagnoser"]
+sources:
+  - title: "Extend Claude with skills"
+    url: "https://code.claude.com/docs/en/skills"
+    publisher: "Anthropic"
+  - title: "anthropics/skills (official skills repository)"
+    url: "https://github.com/anthropics/skills"
+    publisher: "Anthropic"
+  - title: "git-bisect Documentation"
+    url: "https://git-scm.com/docs/git-bisect"
+    publisher: "Git"
+  - title: "Using EXPLAIN"
+    url: "https://www.postgresql.org/docs/current/using-explain.html"
+    publisher: "PostgreSQL"
+  - title: "Explicit Locking"
+    url: "https://www.postgresql.org/docs/current/explicit-locking.html"
+    publisher: "PostgreSQL"
+  - title: "React Profiler API"
+    url: "https://react.dev/reference/react/Profiler"
+    publisher: "React"
 ---
 
 The best Claude debugging skill is the one that matches the evidence in front of you. A stack trace, a failing test, a flaky CI run, a known-good commit, a slow query plan, a growing heap, a hot CPU profile, and a deadlock report each call for a different method, and asking Claude to "find the bug" without that evidence invites guesses.
 
 The picks below run from the problems developers hit daily to rarer production incidents. Three are slash commands; the other seven are skills.
+
+Scope note: the ten picks below are curated from AgentsCamp's open-source skill and slash-command catalog for [Anthropic's Claude Code skills format](https://code.claude.com/docs/en/skills), alongside Anthropic's official examples in [anthropics/skills](https://github.com/anthropics/skills).
 
 | Skill | Best for | Typical artifact | Writes files? |
 | --- | --- | --- | --- |
@@ -133,6 +154,10 @@ npx agentscamp add skills/deadlock-diagnoser
 ```
 
 Whichever you run, ask Claude for the reproduction command, the evidence that confirmed the cause, and the before-and-after result. Without a reproduction, a diagnosis is still a hypothesis.
+
+## Official debugging references and underlying tools
+
+Each debugging skill guides Claude over real evidence produced by standard tools: [`git bisect`](https://git-scm.com/docs/git-bisect) for binary-searching regressions, [PostgreSQL `EXPLAIN` docs](https://www.postgresql.org/docs/current/using-explain.html) and [explicit locking](https://www.postgresql.org/docs/current/explicit-locking.html) for query plans and deadlocks, [React Profiler](https://react.dev/reference/react/Profiler) for render bottlenecks, and [Anthropic's Claude Code commands reference](https://code.claude.com/docs/en/commands) for customizing slash commands.
 
 ## Continue exploring
 

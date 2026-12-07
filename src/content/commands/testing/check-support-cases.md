@@ -13,6 +13,7 @@ seoDescription: "Validate support-answer testset IDs, fields, card and source re
 argument-hint: "<cases.jsonl>"
 allowed-tools: "Read, Write, Bash(python3 *)"
 summary: "Check Support Cases is a schema lint for a support-answer test set stored as JSONL. It confirms each case has a unique ID, exactly the expected fields, a valid answer, clarify or escalate expectation, and the card, sources or reason that expectation requires, then counts cases by behavior. It never runs a support bot or grades an answer."
+noindex: true
 ---
 
 ## What it checks and when to run it

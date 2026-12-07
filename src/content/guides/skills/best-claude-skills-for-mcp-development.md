@@ -53,12 +53,20 @@ sources:
   - title: "Plugins overview"
     url: "https://code.claude.com/docs/en/plugins"
     publisher: "Anthropic"
+  - title: "Extend Claude with skills"
+    url: "https://code.claude.com/docs/en/skills"
+    publisher: "Anthropic"
+  - title: "anthropics/skills (official skills repository)"
+    url: "https://github.com/anthropics/skills"
+    publisher: "Anthropic"
 related: ["skill:mcp-server-scaffolder", "skill:tool-definition-generator", "skill:mcp-server-tester", "skill:mcp-config-auditor", "skill:plugin-scaffolder", "skill:claude-settings-auditor", "command:add-mcp-server", "command:mcp-audit", "command:test-mcp-server", "agent:mcp-server-engineer", "agent:mcp-security-reviewer", "agent:agent-tool-integration-engineer", "guide:building-an-mcp-server", "guide:claude-code-mcp-setup", "guide:mcp-troubleshooting", "guide:deploy-remote-mcp-server", "guide:govern-mcp-servers", "guide:skills-vs-mcp-servers", "guide:how-to-install-claude-skills", "tool:mcp-inspector", "tool:fastmcp", "glossary:model-context-protocol", "glossary:tool-poisoning"]
 ---
 
 The best Claude skills for MCP development follow a server from its first file to a shared config: scaffold it, shape its tools, test it, register it, and review it before anyone else connects. Getting a [Model Context Protocol](/glossary/model-context-protocol) server to respond is the easy part. As the mcp-server-engineer agent's own brief puts it, the hard part is design (which capabilities to expose, and how to name and shape them so the model uses them correctly) and hardening once the server runs somewhere other than one laptop.
 
 The seven picks below, five skills and two slash commands, cover that path in order. Two agents for larger builds and security review follow the list. If you are new to the protocol, read [Building an MCP Server](/guides/advanced/building-an-mcp-server) first; this page assumes you know what a tool, a resource, and a transport are.
+
+Scope note: the seven installable picks below come from AgentsCamp's open-source library (`npx agentscamp add`), built on [Anthropic's Claude Code skills format](https://code.claude.com/docs/en/skills) and paired with [Anthropic's official MCP docs](https://code.claude.com/docs/en/mcp) and [anthropics/skills](https://github.com/anthropics/skills).
 
 ## The summary table
 
@@ -145,6 +153,10 @@ npx agentscamp add agents/mcp-security-reviewer
 Each command installs into the current project's `.claude/` directory; add `-g` for `~/.claude/`. Manual copying, plugins, and team distribution are covered in [how to install Claude skills](/guides/skills/how-to-install-claude-skills).
 
 When a team runs many servers, discovery and access control become a fleet problem. [Connecting and Governing MCP Servers](/guides/mcp/govern-mcp-servers) covers registries, gateways, and tool sprawl, and the [MCP gateways roundup](/guides/comparisons/best-mcp-gateways-2026) compares options including the [Docker MCP Toolkit](/tools/docker-mcp-toolkit) and [Composio](/tools/composio); the [MCP gateway](/glossary/mcp-gateway) entry defines the term.
+
+## Official MCP and Anthropic references
+
+Always validate protocol behavior directly against the primary specs: the [Model Context Protocol specification](https://modelcontextprotocol.io/specification/2026-07-28), the [MCP server tools spec](https://modelcontextprotocol.io/specification/2026-07-28/server/tools), [MCP Security Best Practices](https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices), the [MCP Inspector repository](https://github.com/modelcontextprotocol/inspector), and [Anthropic's Claude Code MCP guide](https://code.claude.com/docs/en/mcp).
 
 ## Continue exploring
 

@@ -9,6 +9,7 @@ audience: ["marketers", "designers"]
 tags: ["machine-translation-post-editing", "knowledge-work"]
 featured: false
 related: ["guide:ai-localization-review-workflow", "tool:deepl", "agent:localization-copy-reviewer", "skill:localization-glossary-builder", "command:check-translation-tokens"]
+noindex: true
 ---
 
 Machine translation post-editing is human revision of machine output against its source and intended use. ISO 18587:2017's public abstract covers full human post-editing and post-editor competences. [ISO public abstract](https://www.iso.org/standard/62970.html).

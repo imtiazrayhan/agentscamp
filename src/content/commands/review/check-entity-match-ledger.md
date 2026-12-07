@@ -14,6 +14,7 @@ model: "inherit"
 allowed-tools: "Bash(python3:*)"
 argument-hint: "No arguments; reads the fixed JSON basename in a confirmed working directory."
 seoDescription: "Check entity-match-ledger.json for source-linked evidence values, duplicate pairs, reviewer presence and contradictory match groups without merging records."
+noindex: true
 ---
 
 ## What it checks and when to run it

@@ -7,6 +7,7 @@ import {
   comparisonGuidesByAlt,
   toolAlternativesCollection,
 } from "@/lib/seo/collections";
+import { ALTERNATIVES_EDITORIAL } from "@/lib/seo/alternatives-editorial";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import { CollectionView } from "@/components/content/CollectionView";
 import { AlternativesTable } from "@/components/content/AlternativesTable";
@@ -42,6 +43,7 @@ export default async function Page({ params }: { params: Params }) {
   const c = toolAlternativesCollection(slug);
   if (!c) notFound();
   const guides = comparisonGuidesByAlt(c.tool, c.items);
+  const editorial = ALTERNATIVES_EDITORIAL[slug];
   const roundup = widestComparison(guides);
   // Only a roundup of this tool's own alternatives is its "full comparison";
   // any other guide (e.g. Copilot's roundup on Cursor's page) is just related.
@@ -66,7 +68,7 @@ export default async function Page({ params }: { params: Params }) {
               </Link>
             </p>
           )}
-          <AlternativesTable tool={c.tool} items={c.items} />
+          <AlternativesTable tool={c.tool} items={c.items} editorial={editorial} />
         </>
       }
       banner={
@@ -83,7 +85,12 @@ export default async function Page({ params }: { params: Params }) {
         />
       }
       list={
-        <AlternativesList tool={c.tool} items={c.items} guides={guides} />
+        <AlternativesList
+          tool={c.tool}
+          items={c.items}
+          guides={guides}
+          notes={editorial?.notes}
+        />
       }
     />
   );

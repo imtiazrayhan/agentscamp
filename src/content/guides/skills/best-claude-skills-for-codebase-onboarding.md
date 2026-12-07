@@ -52,12 +52,20 @@ sources:
   - title: "About Mermaid"
     url: "https://mermaid.js.org/intro/"
     publisher: "Mermaid"
+  - title: "Extend Claude with skills"
+    url: "https://code.claude.com/docs/en/skills"
+    publisher: "Anthropic"
+  - title: "anthropics/skills (official skills repository)"
+    url: "https://github.com/anthropics/skills"
+    publisher: "Anthropic"
 related: ["skill:claude-settings-auditor", "skill:devcontainer-designer", "skill:agent-memory-designer", "skill:architecture-diagram-generator", "command:explain-code", "command:trace-data-flow", "skill:git-blame-investigator", "skill:monorepo-boundary-auditor", "skill:onboarding-guide-writer", "skill:instruction-file-migrator", "agent:context-engineer", "agent:documentation-engineer", "guide:claude-md-best-practices", "guide:best-claude-skills-for-git", "guide:best-claude-skills-for-documentation", "guide:how-to-install-claude-skills", "glossary:claude-md"]
 ---
 
 The best Claude skills for onboarding to a new codebase answer the questions a newcomer asks in order: is it safe to open, can I run it, what are the real commands, how do the pieces fit, what does this code do, where does this value go, and why is this line here. Asking Claude to "explain the repo" in one prompt gets you a tour of folder names. Asking each of those questions with the right skill gets you evidence: a verified environment, a diagram drawn from the code, and explanations that cite files and commits.
 
 The nine picks below follow a first day in an unfamiliar repository. Seven are skills and two are slash commands. None of them edits application code; the ones that write produce configuration, documentation, or diagrams you review before committing.
+
+Scope note: the nine installables below come from AgentsCamp's open-source `SKILL.md` and slash-command catalog, built for [Anthropic's Claude Code skills format](https://code.claude.com/docs/en/skills) and compatible with Anthropic's first-party examples in [anthropics/skills](https://github.com/anthropics/skills).
 
 ## The summary table
 
@@ -154,6 +162,10 @@ npx agentscamp add skills/onboarding-guide-writer
 Each command installs into the current project's `.claude/` directory; add `-g` to install into `~/.claude/` so the set follows you to the next repository. Manual copying, plugins, and team distribution are covered in [how to install Claude skills](/guides/skills/how-to-install-claude-skills).
 
 The settings auditor is the one worth installing with `-g`, so it is already available the next time you clone something. Run it on a fresh clone before you start working in it.
+
+## Official docs and external references
+
+Pair these skills with the primary docs for the workflows they automate: [Claude Code common workflows](https://code.claude.com/docs/en/common-workflows) and [CLAUDE.md memory precedence](https://code.claude.com/docs/en/memory), the [Dev Container metadata specification](https://containers.dev/implementors/json_reference/), [Git's `git-blame` documentation](https://git-scm.com/docs/git-blame), and [Mermaid's diagram syntax guide](https://mermaid.js.org/intro/).
 
 ## Continue exploring
 

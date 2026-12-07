@@ -18,6 +18,7 @@ related:
 summary: Explains how formative assessment differs from summative assessment by purpose and timing, and why it often carries low or no point value. A map-lesson exit ticket shows the rule for AI drafts. A wrong answer key is a draft defect to fix before use, not evidence about learners. The educator interprets responses and chooses the follow-up.
 term: Formative assessment
 seoTitle: "What Is Formative Assessment?"
+noindex: true
 ---
 
 **Formative assessment gathers feedback during learning so teachers and learners can adjust what happens next.** It often has low or no point value. Summative assessment evaluates learning at the end of a unit against a standard, although that feedback may later inform learning too. [Carnegie Mellon's overview](https://www.cmu.edu/teaching/assessment/basics/formative-summative.html) explains the distinction by purpose and use.

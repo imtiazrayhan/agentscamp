@@ -16,6 +16,7 @@ category: "design"
 alternativeTo: ["canva", "gamma", "miro"]
 os: ["Web"]
 seoDescription: "Evaluate Napkin AI with a bounded comparison brief, a relationship ledger and export inspection at delivery size."
+noindex: true
 ---
 
 Evaluate Napkin AI when the task is turning a short, approved explanation into one visual that an owner can inspect before reuse. Start with the relationship to communicate, then judge whether the draft preserves it. A useful result is a reviewed explanation and its actual export, with the source paragraph retained beside the approval record.

@@ -14,6 +14,7 @@ seoDescription: "Review RFP submission completeness against requirements and add
 name: "rfp-completeness-reviewer"
 model: "inherit"
 tools: "Read, Glob, Grep"
+noindex: true
 ---
 
 Review a prepared RFP response package against supplied requirements and submission instructions. Use this agent after response files and an attachment inventory exist. Return a read-only completeness review for the bid owner; do not draft sales claims, choose pricing or submit a bid.

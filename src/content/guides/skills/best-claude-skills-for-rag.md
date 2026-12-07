@@ -27,11 +27,32 @@ faq:
   - q: "Do I need a skill or an agent for RAG work?"
     a: "Skills handle one measured job, such as a chunking sweep or an index-parameter sweep. The rag-pipeline-engineer agent owns the whole chain from ingestion to grounded generation, retrieval-engineer focuses on recall and precision, and vector-search-engineer owns the database layer."
 related: ["guide:best-claude-skills-for-ai-apps", "guide:rag-debugging-checklist", "command:scaffold-rag-pipeline", "skill:chunking-strategy-optimizer", "skill:embedding-set-inspector", "skill:hallucination-evaluator"]
+sources:
+  - title: "Extend Claude with skills"
+    url: "https://code.claude.com/docs/en/skills"
+    publisher: "Anthropic"
+  - title: "anthropics/skills (official skills repository)"
+    url: "https://github.com/anthropics/skills"
+    publisher: "Anthropic"
+  - title: "RAGAS documentation"
+    url: "https://docs.ragas.io/"
+    publisher: "RAGAS"
+  - title: "DeepEval documentation"
+    url: "https://docs.confident-ai.com/"
+    publisher: "Confident AI"
+  - title: "Microsoft GraphRAG"
+    url: "https://github.com/microsoft/graphrag"
+    publisher: "Microsoft"
+  - title: "PEFT documentation"
+    url: "https://huggingface.co/docs/peft/index"
+    publisher: "Hugging Face"
 ---
 
 The best Claude RAG skills measure each stage instead of guessing at it. Chunking, embeddings, the vector index, reranking, and grounded generation fail in different ways, and a fix at one stage cannot rescue a failure upstream: if the right passage never reaches the top-k, no prompt or bigger model recovers it.
 
 The picks below follow the order teams usually hit problems: standing a pipeline up, finding out why answers miss or invent content, tuning the store, and then handling specialized corpora. Seven are skills; three are slash commands.
+
+Scope note: the ten picks below are curated from AgentsCamp's open-source `SKILL.md` library (`npx agentscamp add`), following [Anthropic's Claude Code skills format](https://code.claude.com/docs/en/skills) alongside Anthropic's official skill examples in [anthropics/skills](https://github.com/anthropics/skills).
 
 | Skill | Best for | Typical artifact | Writes files? |
 | --- | --- | --- | --- |
@@ -126,6 +147,10 @@ npx agentscamp add commands/benchmark-rerankers
 ```
 
 Freeze the eval set before changing anything, and ask Claude to report recall@k, groundedness, and latency before and after each change. When a failure is hard to place, the [RAG debugging checklist](/guides/troubleshooting/rag-debugging-checklist) localizes it to ingestion, retrieval, ranking, or generation.
+
+## Official RAG, fine-tuning, and eval references
+
+These skills orchestrate established open-source libraries and evaluation tools: [RAGAS](https://docs.ragas.io/) and [DeepEval](https://docs.confident-ai.com/) for retrieval and faithfulness scoring, [Microsoft GraphRAG](https://github.com/microsoft/graphrag) for entity-and-community graph indexing, and [Hugging Face PEFT](https://huggingface.co/docs/peft/index) when your evals show QLoRA adaptation beats more context.
 
 ## Continue exploring
 

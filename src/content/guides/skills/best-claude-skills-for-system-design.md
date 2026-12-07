@@ -52,12 +52,20 @@ sources:
   - title: "GraphQL Cursor Connections Specification"
     url: "https://relay.dev/graphql/connections.htm"
     publisher: "Relay"
+  - title: "Extend Claude with skills"
+    url: "https://code.claude.com/docs/en/skills"
+    publisher: "Anthropic"
+  - title: "anthropics/skills (official skills repository)"
+    url: "https://github.com/anthropics/skills"
+    publisher: "Anthropic"
 related: ["skill:spec-writer", "command:write-design-doc", "skill:adr-writer", "skill:architecture-diagram-generator", "skill:threat-model-builder", "skill:idempotency-designer", "skill:rate-limiter-designer", "skill:cache-policy-designer", "skill:strangler-fig-migrator", "skill:pagination-designer", "skill:graphql-schema-designer", "skill:api-error-contract-designer", "skill:monorepo-boundary-auditor", "agent:system-architect", "agent:database-architect", "agent:api-architect", "agent:spec-implementer", "command:spec", "guide:best-claude-skills-for-api-development", "guide:spec-driven-development", "guide:how-to-install-claude-skills"]
 ---
 
 The best Claude skills for system design write the artifacts a design review actually reads: a spec or design doc with honest alternatives, a decision record, a diagram drawn from the code, and a threat model. Around those sit the cross-cutting decisions that most often go wrong in production (retries that double-charge, rate limits that fail behind several replicas, caches that serve stale or cross-tenant data) and the plan for replacing what already exists.
 
 Two habits set these apart from asking Claude to "design a system". Most read the repository first, so the design fits the code it changes. And the design-doc, ADR, and architect picks require rejected alternatives with reasons, which is what separates a design from a plan. For per-endpoint contracts such as error envelopes and pagination, the [API development roundup](/guides/skills/best-claude-skills-for-api-development) goes deeper; this list stays at the level of the system.
+
+Scope note: the nine installables below come from AgentsCamp's open-source `SKILL.md` library (`npx agentscamp add`), built on [Anthropic's Claude Code skills format](https://code.claude.com/docs/en/skills) alongside Anthropic's official skill examples at [anthropics/skills](https://github.com/anthropics/skills).
 
 ## The summary table
 
@@ -160,6 +168,10 @@ npx agentscamp add skills/cache-policy-designer
 Each command installs into the current project's `.claude/` directory; add `-g` for `~/.claude/`. Manual copying, plugins, and team distribution are covered in [how to install Claude skills](/guides/skills/how-to-install-claude-skills).
 
 Whichever you install, ask for the evidence: the file paths a design doc cites, the rejected alternatives, and the assumptions the ADR flagged.
+
+## Official architecture specs and primary references
+
+Each design skill builds on established primary references: Michael Nygard's [Architecture Decision Records](https://www.cognitect.com/blog/2011/11/15/documenting-architecture-decisions), Martin Fowler's [Strangler Fig](https://martinfowler.com/bliki/StranglerFigApplication.html), [Mermaid diagrams](https://mermaid.js.org/intro/), the [OWASP Threat Modeling Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html), and the [Relay GraphQL Connections spec](https://relay.dev/graphql/connections.htm).
 
 ## Continue exploring
 

@@ -17,6 +17,7 @@ repo: "https://github.com/HumanSignal/label-studio"
 license: "Apache-2.0"
 os: ["Web"]
 seoDescription: "Review a small Label Studio text batch for prediction provenance, human corrections and a traceable accepted export."
+noindex: true
 ---
 
 Evaluate Label Studio for a labeling task whose owner has already supplied the categories and acceptance policy. Start with a small text batch and inspect how raw records, model proposals and reviewed responses reach the final handoff. The useful result is a traceable accepted subset, not merely a completed annotation queue.

@@ -29,11 +29,29 @@ faq:
     a: "A skill is a procedure loaded into the current conversation — same context, same permissions, just added instructions. A subagent is a separate context window with its own system prompt and tool policy. Encode how-to knowledge as skills; delegate isolated jobs to agents."
 related: ["guide:what-are-claude-skills", "guide:how-to-install-claude-skills", "guide:best-claude-code-agents-skills", "guide:writing-your-first-skill", "skill:conventional-commits", "skill:hook-writer", "skill:secret-scanner", "skill:migration-writer"]
 audience: ["developers"]
+sources:
+  - title: "Extend Claude with skills"
+    url: "https://code.claude.com/docs/en/skills"
+    publisher: "Anthropic"
+  - title: "anthropics/skills (official skills repository)"
+    url: "https://github.com/anthropics/skills"
+    publisher: "Anthropic"
+  - title: "Agent Skills Specification"
+    url: "https://agentskills.io/specification"
+    publisher: "Agent Skills"
+  - title: "Agent Skills best practices"
+    url: "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices"
+    publisher: "Anthropic"
+  - title: "Claude Code hooks reference"
+    url: "https://code.claude.com/docs/en/hooks"
+    publisher: "Anthropic"
 ---
 
 This is the skills-only companion to our mixed [starter kit of agents, skills, and commands](/guides/getting-started/best-claude-code-agents-skills). Everything here is a `SKILL.md` from the AgentsCamp library: a procedure that sits dormant until your task matches its description, then loads and runs like a checklist Claude actually follows. New to the format? Start with [What Are Claude Skills?](/guides/skills/what-are-claude-skills)
 
 What earns a slot on this list: the skill encodes a *procedure* (not trivia the model already knows), the job recurs, and getting it wrong by hand is expensive. Here's the list, by the job each one does.
+
+Disclosure: every skill named here comes from AgentsCamp's open-source `SKILL.md` library (`npx agentscamp add`), authored for [Anthropic's Claude Code skills format](https://code.claude.com/docs/en/skills) and the portable [Agent Skills specification](https://agentskills.io/specification). If you also want first-party templates maintained by Anthropic, start with the official [anthropics/skills repository](https://github.com/anthropics/skills).
 
 ## The git loop (install these first)
 
@@ -108,6 +126,10 @@ The compounding tier — each one makes every future session better:
 ## How to choose from the other 138
 
 This page names 30 skills. The full library is in the [Claude skills catalog](/skills): 168 skills across seventeen categories as of November 2026, including analytics, design, marketing, product, and sales categories this developer-focused list does not cover. The selection rule that holds up: install for friction you've felt twice, and check the new skill's description doesn't overlap one you already have. Overlapping descriptions are the main failure mode — Claude routes by description, and two skills claiming the same job means the wrong one fires half the time. When you outgrow the library versions, [edit them](/guides/skills/claude-code-skills-best-practices) — they're plain Markdown, and the frontmatter `description` is the tuning knob.
+
+## Official Anthropic skills and format references
+
+AgentsCamp's library is one source of `SKILL.md` files alongside Anthropic's own catalog. Before writing or modifying your own skills, check [Anthropic's Claude Code skills documentation](https://code.claude.com/docs/en/skills), the [Agent Skills authoring best practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices), the portable [Agent Skills specification](https://agentskills.io/specification), and Anthropic's reference examples in [github.com/anthropics/skills](https://github.com/anthropics/skills).
 
 ## Continue exploring
 

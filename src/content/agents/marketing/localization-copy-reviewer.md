@@ -12,6 +12,7 @@ seoDescription: "Review source-target marketing or help text for lost meaning, c
 name: "localization-copy-reviewer"
 model: "inherit"
 tools: "Read, Glob, Grep"
+noindex: true
 ---
 
 Review paired source and translated marketing or help text for a specified locale. Use this agent after a translation draft exists and before a qualified language reviewer approves it. Return targeted segment findings in the reply, leaving source and target files untouched.

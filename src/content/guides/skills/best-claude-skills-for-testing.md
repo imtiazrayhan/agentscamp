@@ -27,11 +27,32 @@ faq:
   - q: "Can these skills modify my tests?"
     a: "Writing skills can create or edit test files when granted write access. Planning and analysis skills can remain read-only. Review the allowed-tools field and the proposed scope before invocation."
 related: ["guide:best-claude-skills-2026", "guide:best-claude-skills-for-code-review", "skill:regression-test-writer", "skill:test-scaffolder", "skill:integration-test-designer", "skill:coverage-gap-finder"]
+sources:
+  - title: "Extend Claude with skills"
+    url: "https://code.claude.com/docs/en/skills"
+    publisher: "Anthropic"
+  - title: "anthropics/skills (official skills repository)"
+    url: "https://github.com/anthropics/skills"
+    publisher: "Anthropic"
+  - title: "Playwright documentation"
+    url: "https://playwright.dev/docs/intro"
+    publisher: "Microsoft"
+  - title: "Pact documentation"
+    url: "https://docs.pact.io/"
+    publisher: "PactFlow"
+  - title: "fast-check documentation"
+    url: "https://fast-check.dev/"
+    publisher: "fast-check"
+  - title: "Stryker Mutator documentation"
+    url: "https://stryker-mutator.io/docs/"
+    publisher: "Stryker"
 ---
 
 The best Claude testing skill depends on the defect you are trying to prevent. Unit tests protect local behavior, integration tests protect collaboration, contract tests protect compatibility, property tests protect invariants, and mutation tests reveal assertions that do not matter. For LLM features, deterministic expected strings are often the wrong tool entirely.
 
 This list maps each testing purpose to a focused Claude skill.
+
+Scope note: all nine installable picks below come from AgentsCamp's open-source library (`npx agentscamp add`), written in [Anthropic's Claude Code skills format](https://code.claude.com/docs/en/skills) alongside Anthropic's official reference skills in [anthropics/skills](https://github.com/anthropics/skills).
 
 | Skill | Best for | Typical artifact | Writes files? |
 | --- | --- | --- | --- |
@@ -96,6 +117,10 @@ npx agentscamp add skills/coverage-gap-finder
 ```
 
 Ask Claude to report the exact command it ran, the pre-fix failure, the post-fix result, and any assumptions about fixtures or environment. That evidence makes generated tests reviewable instead of merely plausible.
+
+## Official testing frameworks and references
+
+These skills drive real test frameworks rather than replacing them: [Playwright](https://playwright.dev/docs/intro) for end-to-end browser verification, [Pact](https://docs.pact.io/) for consumer-driven contract testing, [fast-check](https://fast-check.dev/) for property-based testing, [Stryker Mutator](https://stryker-mutator.io/docs/) for mutation testing, and [promptfoo](https://www.promptfoo.dev/docs/intro/) for non-deterministic prompt regressions.
 
 ## Continue exploring
 

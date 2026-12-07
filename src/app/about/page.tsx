@@ -6,6 +6,7 @@ import { site } from "@/lib/site";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { PageHeader } from "@/components/content/PageHeader";
 import { jsonLdHtml } from "@/lib/seo/jsonld";
+import { authorFor } from "@/lib/authors";
 
 const title = "About & Editorial Standards";
 const description =
@@ -17,17 +18,46 @@ export const metadata: Metadata = buildPageMetadata({
   path: "/about",
 });
 
+const author = authorFor("Imtiaz Rayhan");
+
 const jsonLd = {
   "@context": "https://schema.org",
-  "@type": "AboutPage",
-  "@id": `${site.url}/about#webpage`,
-  url: `${site.url}/about`,
-  name: title,
-  description,
-  isPartOf: { "@id": `${site.url}/#website` },
-  about: { "@id": `${site.url}/#organization` },
-  mainEntity: { "@id": `${site.url}/#organization` },
-  inLanguage: "en",
+  "@graph": [
+    {
+      "@type": "AboutPage",
+      "@id": `${site.url}/about#webpage`,
+      url: `${site.url}/about`,
+      name: title,
+      description,
+      isPartOf: { "@id": `${site.url}/#website` },
+      breadcrumb: { "@id": `${site.url}/about#breadcrumb` },
+      about: { "@id": `${site.url}/#organization` },
+      mainEntity: { "@id": `${site.url}/#organization` },
+      inLanguage: "en",
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": `${site.url}/about#breadcrumb`,
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: `${site.url}/` },
+        { "@type": "ListItem", position: 2, name: "About" },
+      ],
+    },
+    ...(author
+      ? [
+          {
+            "@type": "Person",
+            "@id": `${site.url}/about#imtiaz-rayhan`,
+            name: author.name,
+            jobTitle: author.role,
+            description: author.bio,
+            url: `${site.url}${author.url}`,
+            worksFor: { "@id": `${site.url}/#organization` },
+            sameAs: author.profiles.map((p) => p.url),
+          },
+        ]
+      : []),
+  ],
 };
 
 export default function AboutPage() {
@@ -123,12 +153,35 @@ export default function AboutPage() {
         </p>
 
         <h2 id="who-writes-this">Who writes this</h2>
-        <p>
-          AgentsCamp is written and maintained by Imtiaz Rayhan, who builds the
-          site and its sibling projects. Guides carry that byline; the
-          verification standards above apply to every page regardless of how it
-          was drafted.
-        </p>
+        {author ? (
+          <div id="imtiaz-rayhan">
+            <p>{author.bio}</p>
+            <p>
+              Guides carry his byline; the verification standards above apply to
+              every page regardless of how it was drafted. Profiles:{" "}
+              {author.profiles.map((profile, idx) => (
+                <span key={profile.url}>
+                  {idx > 0 && " · "}
+                  <a
+                    href={profile.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {profile.label}
+                  </a>
+                </span>
+              ))}
+              .
+            </p>
+          </div>
+        ) : (
+          <p>
+            AgentsCamp is written and maintained by Imtiaz Rayhan, who builds the
+            site and its sibling projects. Guides carry that byline; the
+            verification standards above apply to every page regardless of how it
+            was drafted.
+          </p>
+        )}
 
         <h2>Contact</h2>
         <p>

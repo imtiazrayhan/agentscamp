@@ -24,6 +24,7 @@ export async function generateMetadata({
     title: c.title,
     description: c.description,
     path: `/topics/${slug}`,
+    noindex: c.noindex,
   });
 }
 

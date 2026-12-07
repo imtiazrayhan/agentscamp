@@ -8,6 +8,7 @@ audience: ["founders", "sales"]
 tags: ["ticket-deflection", "knowledge-work"]
 featured: false
 related: ["guide:ai-customer-support-answer-library", "tool:intercom-fin", "agent:support-answer-auditor", "skill:support-answer-card-builder", "command:check-support-cases"]
+noindex: true
 ---
 
 Ticket deflection means giving people information that helps them answer a question before submitting a support ticket. Zendesk uses the term for this self-service effect. [Zendesk glossary](https://support.zendesk.com/hc/en-us/articles/4408883411354-Zendesk-glossary).

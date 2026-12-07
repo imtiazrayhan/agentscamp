@@ -23,6 +23,7 @@ summary: A fictional postcode rule illustrates why absence from a comparison que
 term: Blocking in Record Matching
 seoDescription: Blocking selects candidate record pairs by shared features before comparison. A missing-postcode
   example shows how a rule can miss known matches.
+noindex: true
 ---
 
 Blocking selects candidate pairs through shared features, narrowing comparisons without deciding identity. A postcode rule is one possible example.

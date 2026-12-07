@@ -12,6 +12,7 @@ seoDescription: "Draft one workplace SOP from captured process evidence, retaini
 name: "process-to-sop"
 allowed-tools: "Read, Write"
 version: "1.0.0"
+noindex: true
 ---
 
 Turn one supplied process capture into a draft SOP. Use this skill after an operator has demonstrated a repeatable workplace task. Start with the intended operator, the start and end states, and the user's completion criteria. If those boundaries are missing, produce an evidence inventory and boundary questions before presenting executable instructions.

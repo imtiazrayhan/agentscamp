@@ -33,6 +33,7 @@ keyTakeaways:
 - Give each card one recall target and retain the exact note passage behind its answer.
 - Exclude unresolved dates and conflicting answers from the practice set until the note owner decides.
 - Review card clarity before using a scheduler; scheduled repetition does not verify an answer.
+noindex: true
 ---
 
 Build a small set of recall cards from approved notes, then check every answer against its passage before practicing. The useful output is a card table plus a separate list of unanswered questions. Generating more cards is easy; deciding which ones deserve repeated attention is the work.

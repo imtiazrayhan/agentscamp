@@ -31,9 +31,30 @@ faq:
   - q: "What is the difference between changelog-from-prs and release-notes-writer?"
     a: "changelog-from-prs drafts a Keep a Changelog style entry for maintainers, one line per merged PR with its number. release-notes-writer drops everything users cannot observe, puts breaking changes and the exact upgrade action first, and rewrites the rest as New, Improved and Fixed for the people upgrading."
 related: ["guide:best-claude-skills-for-devops-sre", "skill:release-readiness-reviewer", "skill:canary-release-planner", "skill:rollback-plan-writer", "skill:api-deprecation-planner", "skill:migration-writer"]
+sources:
+  - title: "Extend Claude with skills"
+    url: "https://code.claude.com/docs/en/skills"
+    publisher: "Anthropic"
+  - title: "anthropics/skills (official skills repository)"
+    url: "https://github.com/anthropics/skills"
+    publisher: "Anthropic"
+  - title: "Semantic Versioning 2.0.0"
+    url: "https://semver.org/"
+    publisher: "SemVer"
+  - title: "Keep a Changelog 1.1.0"
+    url: "https://keepachangelog.com/en/1.1.0/"
+    publisher: "Keep a Changelog"
+  - title: "Conventional Commits 1.0.0"
+    url: "https://www.conventionalcommits.org/en/v1.0.0/"
+    publisher: "Conventional Commits"
+  - title: "Security hardening for GitHub Actions"
+    url: "https://docs.github.com/en/actions/reference/security/secure-use"
+    publisher: "GitHub"
 ---
 
 A release goes wrong in a predictable order: the schema breaks old code, the canary hides it, nobody rehearsed the rollback, and the notes forget to tell users what to change. These nine skills cover those steps. The table lists them in the order you would run them on a release that changes a schema and an API, and the walkthrough below shows what each one hands back.
+
+Scope note: the nine installables below come from AgentsCamp's open-source library (`npx agentscamp add`), written in [Anthropic's Claude Code skills format](https://code.claude.com/docs/en/skills) alongside Anthropic's official reference skills at [anthropics/skills](https://github.com/anthropics/skills).
 
 | # | Skill | Job | What you get back | Touches files? |
 | --- | --- | --- | --- | --- |
@@ -228,6 +249,10 @@ Each command installs into the project's `.claude/` directory; add `-g` for `~/.
 - **changelog-from-prs assumes GitHub and labelled or prefixed PRs.** Its commands target `--base main` and cap at 200 PRs per query.
 - **migration-writer's detailed rules are Postgres-flavored.** The phase ordering applies to any database; the lock guidance does not carry over to MySQL unchanged.
 - **Rerun on scope change.** A readiness verdict is for one commit. If the artifact changes, the affected checks are stale.
+
+## Official versioning and release specifications
+
+The release skills encode standard public conventions: [Semantic Versioning 2.0.0](https://semver.org/) for breaking vs. additive bumps, [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/) for human-readable changelogs, [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/) for structured history, and [GitHub Actions security hardening](https://docs.github.com/en/actions/reference/security/secure-use) for release pipelines.
 
 ## Continue exploring
 

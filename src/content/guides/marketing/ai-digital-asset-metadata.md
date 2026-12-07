@@ -15,6 +15,7 @@ sources: [{"title": "Bynder Digital Asset Management", "url": "https://www.bynde
 seoDescription: "Review AI-suggested asset tags against a supplied vocabulary, original asset versions and human visual observations before changing a catalog."
 keyTakeaways: ["Preserve asset IDs, original files and previous metadata before producing tag proposals.", "Map suggestions to owner-approved terms and keep visual observations separate from filename clues.", "Accept authority fields only from supplied records and retain a reversible approved change ledger."]
 faq: [{"q": "Can an AI tag establish that an image is approved for a campaign?", "a": "No. Approval, rights and campaign membership require a supplied authoritative record and an owner decision. A filename or visual resemblance may be a clue to investigate, but it should not create those catalog facts."}]
+noindex: true
 ---
 
 Asset metadata is useful when a person can understand why a tag belongs to a particular file and can reverse a mistaken change. AI suggestions should enter a review ledger, not become catalog truth merely because they sound plausible. Begin with stable asset IDs, an owner-approved vocabulary and evidence for each proposed field value.

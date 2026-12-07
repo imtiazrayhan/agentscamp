@@ -13,6 +13,7 @@ seoDescription: "Check named placeholder preservation and blank targets in paire
 argument-hint: "<translations.csv>"
 allowed-tools: "Read, Write, Bash(python3 *)"
 summary: "Check Translation Tokens compares the named placeholders in each source string with those in its translation and flags any that were dropped, renamed, added or repeated a different number of times, plus translations left blank. It runs local Python on a three-column CSV, covers {name}, {{name}} and %(name)s/%(name)d only, and does not judge meaning."
+noindex: true
 ---
 
 ## What it checks and when to run it

@@ -27,11 +27,32 @@ faq:
   - q: "Which skill should I use for an LLM application?"
     a: "Use llm-guardrails-designer for layered controls, prompt-pii-redactor for sensitive inputs, threat-model-builder for the full architecture, and least-privilege-auditor for agent tools and service credentials."
 related: ["guide:best-claude-skills-for-code-review", "skill:data-retention-auditor", "skill:least-privilege-auditor", "skill:secret-scanner", "skill:threat-model-builder", "skill:llm-guardrails-designer"]
+sources:
+  - title: "Extend Claude with skills"
+    url: "https://code.claude.com/docs/en/skills"
+    publisher: "Anthropic"
+  - title: "anthropics/skills (official skills repository)"
+    url: "https://github.com/anthropics/skills"
+    publisher: "Anthropic"
+  - title: "OWASP Top Ten"
+    url: "https://owasp.org/www-project-top-ten/"
+    publisher: "OWASP"
+  - title: "Authentication Cheat Sheet"
+    url: "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html"
+    publisher: "OWASP"
+  - title: "Threat Modeling Cheat Sheet"
+    url: "https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html"
+    publisher: "OWASP"
+  - title: "Gitleaks"
+    url: "https://github.com/gitleaks/gitleaks"
+    publisher: "GitHub"
 ---
 
 The best Claude security skills split review into specific trust questions. Did a secret escape? Can a dependency be exploited? Does a principal have more access than necessary? Can one identity act as another? Where does sensitive data persist? A single “security audit” prompt usually answers all of these too shallowly.
 
 Use focused, evidence-first skills and keep mutation outside the initial review.
+
+Scope note: all ten installable picks below are from AgentsCamp's open-source `SKILL.md` library (`npx agentscamp add`), following [Anthropic's Claude Code skills format](https://code.claude.com/docs/en/skills) alongside Anthropic's official examples in [anthropics/skills](https://github.com/anthropics/skills).
 
 | Skill | Best for | Main output | Default posture |
 | --- | --- | --- | --- |
@@ -98,6 +119,10 @@ npx agentscamp add skills/auth-flow-reviewer
 ```
 
 Require each report to include evidence location, impact, exploit or failure preconditions, confidence, remediation, and verification. A finding without a reproducible path should remain a hypothesis, not become an urgent production change.
+
+## Official security baselines and scanners
+
+Use these review skills alongside primary security standards and deterministic scanners: the [OWASP Top Ten](https://owasp.org/www-project-top-ten/), [OWASP Authentication Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html), [OWASP Threat Modeling Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html), [Gitleaks](https://github.com/gitleaks/gitleaks) for repository secret detection, and [MDN's Content Security Policy guide](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP).
 
 ## Continue exploring
 

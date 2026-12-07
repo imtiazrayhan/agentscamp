@@ -13,6 +13,7 @@ seoDescription: "Validate recorded SOP prerequisite IDs and compute execution la
 argument-hint: "<steps.csv>"
 allowed-tools: "Read, Write, Bash(python3 *)"
 summary: "Check Procedure Graph reads a CSV of SOP steps and their recorded prerequisites, confirms every referenced step exists, and groups the steps into layers that can run once earlier layers are done. If the dependencies loop, it lists the blocked steps and gives no order. It runs local Python and never executes the procedure."
+noindex: true
 ---
 
 ## What it checks and when to run it

@@ -25,6 +25,7 @@ sources:
   - title: "ISO 18587:2017 abstract"
     url: "https://www.iso.org/standard/62970.html"
     publisher: "International Organization for Standardization"
+noindex: true
 ---
 
 A translation review needs the approved source and its context beside the target text. A smooth sentence can still lose a condition, reverse a prohibition, or change the token that a product expects.

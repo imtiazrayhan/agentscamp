@@ -15,6 +15,7 @@ sources: [{"title": "Integrate Label Studio into your ML pipeline", "url": "http
 seoDescription: "Prepare a small supervised text-labeling batch with separate model suggestions and human responses, using stable record IDs and an approved task specification."
 keyTakeaways: ["Fix owner-approved single-label rules and preserve raw text before asking for suggestions.", "Store model provenance and human responses separately, including incorrect original predictions.", "Export only records accepted under the supplied review policy, with unresolved rows accounted for."]
 faq: [{"q": "Should I replace wrong predictions with the reviewed labels?", "a": "Keep the original predictions unchanged and store reviewed labels separately. Otherwise you lose evidence of model errors and cannot distinguish what the model proposed from what people accepted."}]
+noindex: true
 ---
 
 Prelabeling gives reviewers a proposal to inspect. It should not erase the source text, replace a human response or turn a model’s confidence into acceptance authority. Keep the raw records, model suggestions, independent responses and accepted export in distinct parts of the review packet.

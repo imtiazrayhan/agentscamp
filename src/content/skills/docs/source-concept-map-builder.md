@@ -14,6 +14,7 @@ title: "Source Concept Map Builder"
 allowed-tools: "Read, Glob, Grep"
 user-invocable: true
 version: "1.0.0"
+noindex: true
 ---
 
 Build a concept-node and relationship table for one focal question from supplied document passages. Return a drawing brief that an owner can review before arranging a canvas.

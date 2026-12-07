@@ -13,6 +13,7 @@ title: "Check Survey Paths"
 model: "inherit"
 allowed-tools: "Bash(python3:*)"
 argument-hint: "No arguments; reads the fixed JSON basename in a confirmed working directory."
+noindex: true
 ---
 
 ## What it checks and when to run it

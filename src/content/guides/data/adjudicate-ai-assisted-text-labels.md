@@ -15,6 +15,7 @@ sources: [{"title": "Annotate datasets", "url": "https://docs.argilla.io/latest/
 seoDescription: "Resolve disputed text labels by preserving each response, source excerpt and task-rule version rather than accepting the model or majority automatically."
 keyTakeaways: ["Preserve original response IDs, exact text and the rule version before deciding a dispute.", "Leave missing-rule cases unresolved; a majority or model suggestion cannot define the task.", "When guidelines change, recheck affected accepted rows and export from a documented decision version."]
 faq: [{"q": "Can a majority vote resolve an ambiguous annotation rule?", "a": "A vote can be evidence about reviewer interpretations, but it cannot supply a rule the owner has not defined. Keep the case unresolved until the owner clarifies the rule, then record a new decision under the approved version."}]
+noindex: true
 ---
 
 Adjudication turns a labeling dispute into a documented owner decision, or a documented unresolved case. Its purpose is to preserve the original responses and explain which text and task rule support the accepted label. A majority, a model suggestion or an authoritative tone cannot fill a missing rule.

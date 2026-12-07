@@ -13,6 +13,7 @@ seoDescription: "Check RFP matrix coverage and mandatory attention items, includ
 argument-hint: "<requirements.csv> <matrix.csv>"
 allowed-tools: "Read, Write, Bash(python3 *)"
 summary: "Check RFP Coverage compares a bid's response matrix with its requirements list. It reports requirements that have no response row, mandatory ones that still need attention, and rows marked ready that lack a response reference, owner or required evidence. It runs local Python on two CSVs and does not judge whether any claim is true."
+noindex: true
 ---
 
 ## What it checks and when to run it

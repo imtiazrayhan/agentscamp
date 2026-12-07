@@ -12,6 +12,7 @@ name: "exit-ticket-builder"
 title: "Exit Ticket Builder"
 version: "1.0.0"
 allowed-tools: ["Read"]
+noindex: true
 ---
 
 Draft a short exit ticket from an educator's approved objectives and taught text. Use this skill to produce questions, answer keys and an evidence map before classroom use. The job ends with an educator-review packet; it does not collect submissions, assign grades or diagnose learning needs. Follow the [exit-ticket workflow](/guides/workflow/ai-exit-tickets-from-lesson-objectives) for the surrounding lesson preparation.

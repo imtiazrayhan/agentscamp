@@ -12,6 +12,7 @@ seoDescription: "Extract a vendor obligation register with literal duties, parti
 name: "contract-obligation-register"
 allowed-tools: "Read, Write"
 version: "1.0.0"
+noindex: true
 ---
 
 Extract a draft obligation register from supplied vendor-contract text for qualified review. Use this skill to make duties and their qualifying language traceable. The register is an evidence packet, not a determination of enforceability, compliance or legal precedence.

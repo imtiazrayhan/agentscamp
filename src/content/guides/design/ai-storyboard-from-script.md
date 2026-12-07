@@ -35,6 +35,7 @@ keyTakeaways:
 - Map approved script beats to stable shot IDs with action and continuity constraints.
 - Treat generated frames and proposed durations as review material before production.
 - Check beat coverage with code and visual continuity with a human director; these answer different questions.
+noindex: true
 ---
 
 Plan an AI-assisted storyboard by mapping an approved script's beats to shot briefs before generating or reviewing frames. Each shot needs a source beat, visible action, continuity constraints, and a proposed duration. Keep new ideas separate from approved actions so a visually appealing draft does not quietly change the story.

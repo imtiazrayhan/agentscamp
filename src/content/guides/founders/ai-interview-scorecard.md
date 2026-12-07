@@ -25,6 +25,7 @@ sources:
   - title: "Creating and using an interview kit / scorecard"
     url: "https://help.workable.com/hc/en-us/articles/115012304987-Creating-and-using-an-interview-kit-scorecard"
     publisher: "Workable"
+noindex: true
 ---
 
 Prepare the interview rubric before reviewing applicants. AI can help turn approved job tasks into draft questions and rating anchors, but the hiring team needs to inspect what each question measures and where that requirement came from.

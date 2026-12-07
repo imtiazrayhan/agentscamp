@@ -29,11 +29,29 @@ faq:
   - q: "Can these skills scaffold an MCP server?"
     a: "mcp-server-scaffolder generates the entrypoint, a stdio or Streamable HTTP transport, one tool with a strict input schema, the MCP Inspector command, and the claude mcp add line. The handler is a stub. The skill states that a remote server still needs authentication and input validation before it is exposed."
 related: ["guide:best-claude-skills-2026", "skill:api-error-contract-designer", "skill:idempotency-designer", "skill:pagination-designer", "skill:openapi-doc-writer", "skill:mcp-server-scaffolder"]
+sources:
+  - title: "Extend Claude with skills"
+    url: "https://code.claude.com/docs/en/skills"
+    publisher: "Anthropic"
+  - title: "anthropics/skills (official skills repository)"
+    url: "https://github.com/anthropics/skills"
+    publisher: "Anthropic"
+  - title: "OpenAPI Specification"
+    url: "https://spec.openapis.org/oas/latest.html"
+    publisher: "OpenAPI Initiative"
+  - title: "GraphQL Cursor Connections Specification"
+    url: "https://relay.dev/graphql/connections.htm"
+    publisher: "Relay"
+  - title: "Content Security Policy (CSP)"
+    url: "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP"
+    publisher: "MDN"
 ---
 
 Each skill below owns one contract that API clients depend on: the error shape, retry safety, list traversal, throttling signals, webhook authenticity, cross-origin policy, the GraphQL schema, the OpenAPI document, or a model-facing tool definition.
 
 The ten were chosen from the AgentsCamp library because each returns an artifact you can review in a pull request (a schema, a table, DDL, a handler), each names the specific mistake it prevents, and none overlaps another's trigger. System-level decisions around the API are in the [system design roundup](/guides/skills/best-claude-skills-for-system-design).
+
+Scope note: every installable in this roundup is from AgentsCamp's open-source `SKILL.md` catalog, built on [Anthropic's Claude Code skills format](https://code.claude.com/docs/en/skills) alongside Anthropic's official reference skills at [anthropics/skills](https://github.com/anthropics/skills).
 
 | Skill | Run it when | What it returns | Changes files? |
 | --- | --- | --- | --- |
@@ -204,6 +222,10 @@ Add by condition, not by default:
 | Is called by an agent | `tool-definition-generator`, then `mcp-server-scaffolder` |
 
 Point each skill at real routes, schemas, and tests. Several of them start with a grep through the codebase, and their output is only as accurate as what they find there.
+
+## Official specs and external references
+
+Each skill enforces public web and API standards you can verify directly against the specs: the [OpenAPI Specification](https://spec.openapis.org/oas/latest.html) for HTTP contracts, the [Relay GraphQL Cursor Connections specification](https://relay.dev/graphql/connections.htm) for GraphQL pagination, [MDN's HTTP CSP and header guides](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP) for browser policy, and [Anthropic's Claude Code skills docs](https://code.claude.com/docs/en/skills) for customizing skill triggers.
 
 ## Continue exploring
 

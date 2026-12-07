@@ -20,6 +20,7 @@ related:
 summary: Explains how an animatic differs from a storyboard and from text-to-image output. It assigns durations to frames so a sequence can be watched over time. A three-shot example shows that a correct total duration does not settle pacing, and that prop or action-order errors can persist in a smoothly timed sequence. Review fidelity and pacing separately.
 term: Animatic
 seoTitle: "What Is an Animatic?"
+noindex: true
 ---
 
 **An animatic is a timed preview of storyboard frames, often accompanied by audio, used to review a sequence's pacing before production.** A storyboard arranges frames; an animatic assigns durations so the sequence can be watched over time. [Boords' concepts documentation](https://boords.com/docs/concepts) describes this relationship.

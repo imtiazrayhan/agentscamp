@@ -12,6 +12,7 @@ name: "storyboard-shot-brief"
 title: "Storyboard Shot Brief"
 version: "1.0.0"
 allowed-tools: ["Read"]
+noindex: true
 ---
 
 Convert an approved short script into a shot brief with source-linked actions, composition proposals, continuity constraints and proposed timing. Use this skill before storyboard image generation, when the script is settled and the team needs a reviewable sequence. The [storyboard workflow](/guides/design/ai-storyboard-from-script) establishes script approval and the later animatic gate.

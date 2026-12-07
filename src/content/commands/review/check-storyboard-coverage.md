@@ -13,6 +13,7 @@ title: "Check Storyboard Coverage"
 model: "sonnet"
 allowed-tools: ["Bash(python3:*)"]
 argument-hint: "[no arguments; reads storyboard-coverage.json in the current directory]"
+noindex: true
 ---
 
 ## What it checks and when to run it

@@ -44,6 +44,7 @@ faq:
 - q: Can a high candidate score justify merging two rows?
   a: No. Review the original field evidence and conflicts, then record an authorized human identity decision.
     Keep the merge proposal separate from the candidate ledger.
+noindex: true
 ---
 
 Two records can look alike without describing the same thing. Before asking AI to tidy a roster, decide what a row represents and who can confirm that two rows refer to one entity. The useful output is a candidate ledger with evidence and decisions, followed by a separate merge proposal. A cleaned spreadsheet alone loses the reasoning you need when a merge is challenged.

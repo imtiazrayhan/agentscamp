@@ -22,6 +22,7 @@ sources:
   - title: "Scribe AI"
     url: "https://scribe.com/scribe-ai"
     publisher: "Scribe"
+noindex: true
 ---
 
 An SOP should let a teammate complete a defined task and recognize when to stop. Asking AI for “our standard process” before collecting evidence usually leaves the crucial decisions hidden: who may act, what must already exist, and which outcome counts as complete.

@@ -16,6 +16,7 @@ export const metadata: Metadata = buildPageMetadata({
   title: "Topics",
   description: DESCRIPTION,
   path: "/topics",
+  noindex: true,
 });
 
 export default function Page() {

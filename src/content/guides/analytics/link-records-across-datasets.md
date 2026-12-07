@@ -40,6 +40,7 @@ faq:
 - q: Should records without an accepted link disappear from the analysis?
   a: No. Preserve an unmatched inventory and an unresolved queue, then choose explicitly how the downstream
     join handles them. A missing accepted link is not a confirmed nonmatch.
+noindex: true
 ---
 
 A join needs keys that mean the same thing on both sides. When two systems have unrelated identifiers, AI can help assemble possible correspondences, but the first deliverable should be a reviewed crosswalk. Applying a join while those identities are still uncertain turns a review question into misleading totals.

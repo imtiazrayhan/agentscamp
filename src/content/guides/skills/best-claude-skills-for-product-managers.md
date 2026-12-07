@@ -28,11 +28,29 @@ faq:
   - q: "Is there a product manager agent for Claude Code?"
     a: "Yes. The product-manager subagent handles the product reasoning that spans several of these skills, while technical-cofounder reviews an AI-built app for the risks that hurt founders and survey-design-reviewer reviews a questionnaire before responses are collected. All three report; none edits your files."
 related: ["skill:prd-writer", "skill:mvp-scope-cutter", "skill:competitor-teardown", "skill:user-interview-synthesizer", "skill:feedback-codebook-designer", "skill:job-scorecard-builder", "skill:investor-update-writer", "skill:survey-path-test-builder", "command:prd", "command:scope-mvp", "command:count-feedback", "agent:product-manager", "agent:technical-cofounder", "agent:survey-design-reviewer", "guide:claude-skills-for-founders", "guide:claude-for-founders"]
+sources:
+  - title: "Extend Claude with skills"
+    url: "https://code.claude.com/docs/en/skills"
+    publisher: "Anthropic"
+  - title: "anthropics/skills (official skills repository)"
+    url: "https://github.com/anthropics/skills"
+    publisher: "Anthropic"
+  - title: "Agent Skills Specification"
+    url: "https://agentskills.io/specification"
+    publisher: "Agent Skills"
+  - title: "Agent Skills overview"
+    url: "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview"
+    publisher: "Anthropic"
+  - title: "User Interviews 101"
+    url: "https://www.nngroup.com/articles/user-interviews/"
+    publisher: "Nielsen Norman Group"
 ---
 
 The best Claude skills for product managers are the ones that refuse to make things up. A PRD with an invented baseline, a synthesis with a paraphrased "quote", or a competitor table filled in from memory looks finished and misleads everyone downstream. Each pick below works only from the material you give it and marks what it inferred, so gaps show up as questions instead of hiding as facts.
 
 The picks follow a product cycle: the spec, the version one cut, customer and competitor evidence, recurring feedback, survey tests, hiring, and the investor update. Eight are skills and one is a slash command; two more commands run the first two skills inside a Claude Code project. Each entry names the allowed tools, what it writes versus prints, and when to pick it over its neighbours.
+
+Scope note: the nine installable skills and slash commands below are curated from AgentsCamp's open-source library using [Anthropic's Claude Code skills format](https://code.claude.com/docs/en/skills) and the [Agent Skills specification](https://agentskills.io/specification). Anthropic's own document and presentation skills live in [anthropics/skills](https://github.com/anthropics/skills).
 
 | Skill | Best for | Typical artifact | Writes files? |
 | --- | --- | --- | --- |
@@ -122,6 +140,10 @@ npx agentscamp add agents/technical-cofounder
 ```
 
 The five pasted-text skills (prd-writer, mvp-scope-cutter, user-interview-synthesizer, competitor-teardown, investor-update-writer) also upload to claude.ai as ZIP files; [Claude Skills for Founders](/guides/founders/claude-skills-for-founders) walks through that.
+
+## Official Anthropic skills and product-research references
+
+Product teams working in Claude desktop, Cowork, or Claude Code can combine these workflow skills with Anthropic's first-party document skills in [anthropics/skills](https://github.com/anthropics/skills) and the [Agent Skills overview](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview). For interview methodology behind the synthesis skill, see [Nielsen Norman Group's user interviews guide](https://www.nngroup.com/articles/user-interviews/).
 
 ## Continue exploring
 

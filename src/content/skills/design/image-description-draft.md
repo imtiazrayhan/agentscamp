@@ -14,6 +14,7 @@ title: "Image Description Draft"
 allowed-tools: "Read, Glob, Grep"
 user-invocable: true
 version: "1.0.0"
+noindex: true
 ---
 
 Draft purpose-specific text alternatives for supplied still-image evidence in a versioned page context. Return proposed wording inline for the page owner to verify.

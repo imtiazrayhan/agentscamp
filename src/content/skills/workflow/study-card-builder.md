@@ -12,6 +12,7 @@ name: "study-card-builder"
 title: "Study Card Builder"
 version: "1.0.0"
 allowed-tools: ["Read"]
+noindex: true
 ---
 
 Build a draft recall-card table from approved notes for one learning goal. Use this skill when the user supplies source material and needs small question/answer units for later learner review. It does not review an already drafted set, write an assessment or decide a practice schedule. The [study-card workflow](/guides/workflow/ai-study-cards-from-notes) gives the surrounding preparation and review process.

@@ -12,6 +12,7 @@ name: "ocr-correction-ledger"
 title: "OCR Correction Ledger"
 version: "1.0.0"
 allowed-tools: ["Read"]
+noindex: true
 ---
 
 Build a proposed correction ledger for one frozen OCR transcription, using readable scans or human-verified image notes. Use this skill before a reviewer applies approved character repairs to a separate copy. Preserve original spans and uncertainty; do not extract business conclusions or alter scans. The [OCR review workflow](/guides/vision/review-ocr-text-against-scans) establishes the source and transcription versions.

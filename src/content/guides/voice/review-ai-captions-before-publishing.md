@@ -34,6 +34,7 @@ keyTakeaways:
 - Freeze the media cut and confirm names, numbers, negations and meaningful sound by listening.
 - Keep a cue-level ledger that preserves original text, proposed repairs and unresolved listening decisions.
 - Check SRT structure with code, then play back the track; parsing does not prove caption accuracy or accessibility.
+noindex: true
 ---
 
 Review an AI-generated caption track against a named, frozen media cut before publishing it. Keep a cue-level ledger containing the original text, proposed correction, timing, evidence, and unresolved listening decisions. Then check the repaired track in the player where people will actually watch it.

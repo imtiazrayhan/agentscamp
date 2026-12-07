@@ -13,6 +13,7 @@ title: "Check Exit Ticket Map"
 model: "sonnet"
 allowed-tools: ["Bash(python3:*)"]
 argument-hint: "[no arguments; reads exit-ticket-map.json in the current directory]"
+noindex: true
 ---
 
 ## What it checks and when to run it

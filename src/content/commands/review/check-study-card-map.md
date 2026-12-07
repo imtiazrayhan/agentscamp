@@ -13,6 +13,7 @@ title: "Check Study Card Map"
 model: "sonnet"
 allowed-tools: ["Bash(python3:*)"]
 argument-hint: "[no arguments; reads study-card-map.json in the current directory]"
+noindex: true
 ---
 
 ## What it checks and when to run it

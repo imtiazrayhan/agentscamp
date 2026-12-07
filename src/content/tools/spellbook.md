@@ -12,6 +12,7 @@ url: "https://spellbook.com/"
 pricing: "paid"
 category: "platform"
 os: ["Web"]
+noindex: true
 ---
 
 Spellbook is an option for legal teams organizing contract questions and reviewing proposed changes within their document workflow. Evaluate it with a bounded evidence task that the responsible reviewer can inspect against the agreement.

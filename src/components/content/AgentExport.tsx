@@ -49,6 +49,7 @@ export function AgentExport({ item }: { item: AgentExportInput }) {
               <a
                 href={`${item.href}.${f.routeExt}`}
                 download={f.saveAs(item.slug)}
+                rel="nofollow"
                 className="inline-flex items-center gap-1.5 rounded-md border border-input bg-card px-2.5 py-1.5 text-xs font-medium text-muted-foreground transition-colors hover:bg-secondary"
               >
                 <Download className="size-3.5" /> Download

@@ -30,6 +30,7 @@ os:
 - macOS
 seoDescription: Assess Be My Eyes for personal picture exploration, useful follow-up clarification and explicit
   uncertainty around numerical claims.
+noindex: true
 ---
 
 Be My Eyes offers a personal visual-assistance workflow rather than a publisher’s image-metadata pipeline. Its [Be My AI instructions](https://support.bemyeyes.com/hc/en-us/articles/18133134809105-How-do-I-use-Be-My-AI) describe picture descriptions, follow-up questions or photos, and access to sighted volunteers. Explore the service around the person’s immediate question, then verify any consequential detail with appropriate evidence.

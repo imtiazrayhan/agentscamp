@@ -13,6 +13,7 @@ title: "Survey Path Test Builder"
 allowed-tools: "Read, Glob, Grep"
 user-invocable: true
 version: "1.0.0"
+noindex: true
 ---
 
 Build one reviewable route-and-case packet for an approved survey. Your job starts after question wording and routing requirements have an owner. Return the packet inline; preserve the supplied specification.

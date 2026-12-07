@@ -14,6 +14,7 @@ pricing: "enterprise"
 category: "marketing"
 os: ["Web"]
 seoDescription: "Use a small asset pilot to evaluate Bynder for evidence-backed metadata review and intended-version search."
+noindex: true
 ---
 
 Evaluate Bynder when the recurring job is finding and reusing the correct media version from a managed collection. Begin with known asset IDs and supplied ownership or approval records. Judge the proposed workflow by whether a user can locate the intended file and verify that its catalog context matches the task.

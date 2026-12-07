@@ -13,6 +13,7 @@ pricing: "freemium"
 category: "marketing"
 alternativeTo: ["chatgpt", "claude", "gemini"]
 os: ["Web"]
+noindex: true
 ---
 
 DeepL is a translation option for teams preparing text or documents for another locale. Evaluate it with the actual source context, approved terminology, and review requirements rather than a few isolated sentences that merely read smoothly.

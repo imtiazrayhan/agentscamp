@@ -29,11 +29,32 @@ faq:
   - q: "Why audit localization before translating?"
     a: "Translators cannot fix strings built by concatenation, missing plural rules, hard-coded date and number formats, fixed-width layouts that clip longer text, or broken right-to-left layout. localization-readiness-auditor finds those in code and with a lengthened pseudolocale, so they are fixed before translation work is paid for."
 related: ["guide:best-claude-skills-for-performance", "skill:accessibility-regression-auditor", "skill:localization-readiness-auditor", "skill:web-vitals-optimizer", "skill:react-render-profiler", "skill:bundle-analyzer"]
+sources:
+  - title: "Extend Claude with skills"
+    url: "https://code.claude.com/docs/en/skills"
+    publisher: "Anthropic"
+  - title: "anthropics/skills (official skills repository)"
+    url: "https://github.com/anthropics/skills"
+    publisher: "Anthropic"
+  - title: "Core Web Vitals"
+    url: "https://web.dev/articles/vitals"
+    publisher: "web.dev"
+  - title: "React Profiler API"
+    url: "https://react.dev/reference/react/Profiler"
+    publisher: "React"
+  - title: "Web Content Accessibility Guidelines (WCAG)"
+    url: "https://www.w3.org/WAI/standards-guidelines/wcag/"
+    publisher: "W3C"
+  - title: "Content Security Policy (CSP)"
+    url: "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP"
+    publisher: "MDN"
 ---
 
 Frontend work fails in ways a compiler does not catch: a dialog that traps keyboard focus, a hero image that loads late, a list that stutters on every keystroke, a layout that clips German strings. Each skill below targets one of those with a method and a defined output.
 
 Selection criteria: each pick works from evidence you can produce in a browser or a build (a trace, a stats report, a scan, a real response header), each states what it will not claim, and the set covers a UI change from interaction through delivery. Four of the nine also appear in the [performance roundup](/guides/skills/best-claude-skills-for-performance); this page covers what they change in frontend code, and that page walks through the measurements.
+
+Scope note: the nine picks below are curated from AgentsCamp's open-source library using [Anthropic's Claude Code skills format](https://code.claude.com/docs/en/skills); Anthropic also publishes its own frontend and design skill examples in [anthropics/skills](https://github.com/anthropics/skills).
 
 ## Start from the symptom
 
@@ -167,6 +188,10 @@ npx agentscamp add skills/web-vitals-optimizer
 ```
 
 Add `react-render-profiler` for React apps, `localization-readiness-auditor` one release before translation starts, and `security-headers-hardener` before a public launch or after adding a third-party embed.
+
+## Official web standards and Anthropic references
+
+Pair these skills with the primary browser and framework references they check against: [Core Web Vitals on web.dev](https://web.dev/articles/vitals), [React's Profiler documentation](https://react.dev/reference/react/Profiler), [W3C WCAG accessibility standards](https://www.w3.org/WAI/standards-guidelines/wcag/), [MDN's Content Security Policy guide](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP), and [Playwright](https://playwright.dev/docs/intro) for browser verification.
 
 ## Continue exploring
 

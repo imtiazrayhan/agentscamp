@@ -14,6 +14,7 @@ title: "Entity Match Candidate Ledger"
 allowed-tools: "Read, Glob, Grep"
 user-invocable: true
 version: "1.0.0"
+noindex: true
 ---
 
 Build a field-evidence ledger for supplied candidate record pairs. Preserve originals and proposed owner decisions; return an inline review packet without merging records.

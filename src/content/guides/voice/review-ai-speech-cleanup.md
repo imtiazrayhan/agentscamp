@@ -31,6 +31,7 @@ keyTakeaways:
 - Compare processed speech with the preserved original using the same timed windows.
 - Record words and pronunciation alongside background-noise changes before accepting a cleaned interval.
 - Unreviewed intervals stay pending until a listener compares both variants and reviews the assembled master.
+noindex: true
 ---
 
 Review AI speech cleanup by comparing the processed recording with the preserved original at the same intervals. Record what a listener heard in both versions, then decide whether to use the processed interval, keep the original, retry, rerecord, or leave it pending. Quieter background is only one observation; the words and pronunciation still need checking.

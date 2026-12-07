@@ -13,6 +13,7 @@ title: "3D Asset Handoff Sheet"
 allowed-tools: "Read, Glob, Grep"
 user-invocable: true
 version: "1.0.0"
+noindex: true
 ---
 
 Build an evidence-based handoff sheet for one generated 3D asset package and a specified target application. Record measured facts, viewer observations and untested requirements separately.

@@ -15,6 +15,7 @@ sources: [{"title": "Use Typeform AI", "url": "https://help.typeform.com/hc/en-u
 seoDescription: "Turn approved survey questions and routing rules into an explicit branch table, with stable IDs and unresolved paths before an AI form builder runs."
 keyTakeaways: ["Freeze question, choice and ending IDs before mapping approved single-choice transitions.", "Record unanswered and Other behavior explicitly; leave missing owner decisions unresolved.", "Compare every implemented destination with the route table before approving a form version."]
 faq: [{"q": "Can I use this branch table for a multiple-select question?", "a": "Not without a separate specification for combinations and rule precedence. This workflow assumes one selected choice per routing question; list and approve combination behavior before extending it."}]
+noindex: true
 ---
 
 A form draft becomes easier to review when navigation exists outside the builder. Keep an approved branch table alongside the questions so a reviewer can answer a concrete question: given this response, what should appear next? That table is the handoff between the person who owns the questionnaire and the person who configures it.

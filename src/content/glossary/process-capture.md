@@ -8,6 +8,7 @@ audience: ["founders", "analysts"]
 tags: ["process-capture", "knowledge-work"]
 featured: false
 related: ["guide:ai-standard-operating-procedures", "tool:scribe", "agent:procedure-exception-reviewer", "skill:process-to-sop", "command:check-procedure-graph"]
+noindex: true
 ---
 
 Process capture records an actual execution of a task: the actions taken, their sequence, and the context available to the observer. It gives a reviewer evidence to inspect when creating instructions or explaining how work happened.

@@ -25,6 +25,7 @@ sources:
   - title: "Options when generating an answer"
     url: "https://support.loopio.com/hc/en-us/articles/31620553568147-What-Are-the-Options-When-Generating-an-Answer"
     publisher: "Loopio"
+noindex: true
 ---
 
 Before drafting an RFP response, make a record of what the buyer asked for. A persuasive paragraph can leave a mandatory attachment missing, answer an old timeline, or refer to an owner who has never been named.

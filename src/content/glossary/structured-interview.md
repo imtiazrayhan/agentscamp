@@ -9,6 +9,7 @@ audience: ["founders"]
 tags: ["structured-interview", "knowledge-work"]
 featured: false
 related: ["guide:ai-interview-scorecard", "tool:workable", "agent:interview-scorecard-reviewer", "skill:job-scorecard-builder", "command:check-scorecard"]
+noindex: true
 ---
 
 A structured interview uses predetermined job-related questions and shared evaluation standards. OPM describes assessing competencies through questions about past behavior or hypothetical situations, with a common question sequence and rating approach. [OPM structured-interview guidance](https://www.opm.gov/policy-data-oversight/assessment-and-selection/structured-interviews).
