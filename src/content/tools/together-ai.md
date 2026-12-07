@@ -19,7 +19,7 @@ tags: ["inference", "fine-tuning", "open-models", "gpu", "openai-compatible"]
 featured: false
 alternativeTo: ["fireworks-ai", "groq", "replicate", "baseten", "openrouter"]
 summary: "Together AI is a hosted cloud for open-weight models. Serverless inference covers 100+ models behind an OpenAI-compatible API billed per token; above that sit batch inference, provisioned throughput, dedicated deployments billed by the minute, fine-tuning and GPU clusters. It is prepaid, with no free trial and a $15 first credit purchase."
-related: ["guide:deploying-llms-to-production", "guide:self-host-vs-api-llm", "guide:best-local-llm-tools-2026", "guide:finetune-vs-rag-vs-prompt", "guide:choosing-the-right-model"]
+related: ["guide:deploying-llms-to-production", "guide:self-host-vs-api-llm", "guide:best-local-llm-tools-2026", "guide:finetune-vs-rag-vs-prompt", "guide:choosing-the-right-model", "tool:applied-compute"]
 faq:
   - q: "Is Together AI free?"
     a: "No. As of November 2026 Together's billing docs say it does not offer free trials: you must buy at least $15 of credits before you can use the playground or create an API key, and later top-ups have a $5 minimum. The platform is fully prepaid, so API access is suspended when the balance reaches zero. Purchased credits do not currently expire."
@@ -108,4 +108,4 @@ Reserved clusters cost less than on-demand at every reservation length, and mult
 - **Batch is not instant.** The 24-hour window is a best-effort target, and the docs advise waiting up to 72 hours on a job still marked `IN_PROGRESS` before treating it as stuck.
 - **Proprietary platform, open SDKs.** The service is closed; the Python SDK is Apache-2.0.
 
-Alternatives: [Fireworks AI](/tools/fireworks-ai) is the closest like-for-like open-model cloud. [Groq](/tools/groq) trades catalog breadth for speed on its own chips. [OpenRouter](/tools/openrouter) gives you one key across many providers without a fine-tuning or GPU layer. [Baseten](/tools/baseten) centres on deploying your own models on dedicated infrastructure. Before paying for fine-tuning at all, check [Fine-tune vs. RAG vs. Prompt](/guides/mlops/finetune-vs-rag-vs-prompt).
+Alternatives: [Fireworks AI](/tools/fireworks-ai) is the closest like-for-like open-model cloud. [Applied Compute](/tools/applied-compute) targets enterprise teams pairing custom RL post-training with dedicated Blackwell serving. [Groq](/tools/groq) trades catalog breadth for speed on its own chips. [OpenRouter](/tools/openrouter) gives you one key across many providers without a fine-tuning or GPU layer. [Baseten](/tools/baseten) centres on deploying your own models on dedicated infrastructure. Before paying for fine-tuning at all, check [Fine-tune vs. RAG vs. Prompt](/guides/mlops/finetune-vs-rag-vs-prompt).
