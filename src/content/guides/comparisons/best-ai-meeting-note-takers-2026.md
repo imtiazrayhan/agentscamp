@@ -1,37 +1,69 @@
 ---
-title: "Best AI Meeting Note Takers in 2026"
-description: "Granola, Otter.ai, Fathom, Fireflies and tl;dv compared with the notetakers built into Zoom, Meet and Teams, by capture method, platforms and extras."
-seoTitle: "Best AI Meeting Note Takers 2026: Granola vs Otter vs Fathom"
-seoDescription: "Best AI meeting note takers in 2026: Granola, Otter.ai, Fathom, Fireflies, tl;dv and the built-ins in Zoom, Meet and Teams compared on bots, consent and MCP."
+title: "Best AI Meeting Note Takers in 2026: Krisp vs Granola vs Otter vs Fathom"
+description: "Krisp, Granola, Otter.ai, Fathom, Fireflies and tl;dv compared with the built-ins in Zoom, Meet and Teams on bots, audio storage, consent and MCP."
+seoTitle: "Best AI Meeting Note Takers 2026: Krisp vs Granola vs Otter"
+seoDescription: "Best AI meeting note takers in 2026: Krisp, Granola, Otter.ai, Fathom, Fireflies, tl;dv and built-ins in Zoom, Meet and Teams compared on bots and MCP."
 author: "Imtiaz Rayhan"
 date: 2026-10-13
+updated: 2026-12-07
+reviewed: 2026-12-07
 color: "green"
 depth: standard
 topics: ["ai-at-work"]
 audience: ["founders", "sales", "marketers"]
 tags: ["comparison", "meeting-notes", "ai-at-work", "best-of"]
 featured: false
-keywords: ["best ai meeting note takers", "ai notetaker 2026", "granola vs otter", "fathom vs fireflies", "bot-free meeting notes", "ai meeting notes"]
-summary: "Granola is the best AI meeting note taker for people who do not want a bot in the call; Fathom is the best free recorder with video; Otter.ai wins on the shared live transcript and agents; Fireflies on languages, integrations and MCP. If you already pay for Zoom, Google Workspace or Teams Premium, try the built-in notetaker before buying anything."
+keywords: ["best ai meeting note takers", "ai notetaker 2026", "krisp ai note taker", "krisp vs granola", "granola vs otter", "fathom vs fireflies", "bot-free meeting notes", "ai meeting notes"]
+summary: "Krisp leads for bot-free capture by default with on-device noise cancellation, AI accent conversion and a 29-tool read/write MCP server; Granola is the pick if you never want a bot or stored audio; Fathom is the best free recorder with video; Otter.ai wins on shared live transcripts; Fireflies on languages and integrations. Try Zoom, Meet or Teams built-ins first if you already pay."
 keyTakeaways:
-  - "The first decision is capture: a bot that joins the call as a participant (Otter, Fireflies, Fathom by default, tl;dv) or device-audio capture with no bot (Granola everywhere, Fathom on Mac, the desktop apps of Otter, Fireflies and tl;dv, and Zoom's My Notes)."
+  - "The first decision is capture: a bot that joins the call as a participant (Otter, Fireflies, Fathom by default, tl;dv, or Krisp's optional Krisp Bot) or device-audio capture with no bot (Krisp by default via virtual audio devices, Granola everywhere, Fathom on Mac, the desktop apps of Otter, Fireflies and tl;dv, and Zoom's My Notes)."
   - "Granola is the only tool here that never uses a bot and never stores audio; the cost is no shared live transcript and a 30-day history limit on its free plan."
-  - "Fathom's free plan has unlimited recordings with video; Otter's and Fireflies' free plans are capped by minutes."
-  - "Granola, Otter, Fathom and Fireflies all expose MCP servers, so Claude or ChatGPT can query your meetings; Fireflies was the first meeting tool in Anthropic's connectors directory, in August 2025."
+  - "Fathom's free plan has unlimited recordings with video; Otter's and Fireflies' free plans are capped by minutes, while Krisp runs on a 7-day free trial rather than a forever-free tier."
+  - "Krisp, Granola, Otter, Fathom and Fireflies all expose MCP servers, so Claude or ChatGPT can query your meetings; Krisp exposes 29 read/write tools, and Fireflies was the first meeting tool in Anthropic's connectors directory in August 2025."
   - "The built-ins are good enough for internal meetings if you already pay for the suite: Zoom AI with My Notes, Gemini's Take notes for me in Meet, and Copilot's intelligent recap in Teams. Each tells participants it is on."
   - "Whatever you pick, participants must know; every tool here has a notice mechanism, and the bot-free ones rely on you to use it."
 faq:
   - q: "What is the best AI note taker that does not use a bot?"
-    a: "Granola. It transcribes from your computer or phone audio, so nothing joins the call, it works with any meeting app, and it stores no audio. Fathom offers a bot-free Transcript Only mode on Mac, and Otter, Fireflies and tl;dv each have a desktop app that records without a bot, but those are modes inside bot-first products rather than the default."
+    a: "Krisp and Granola lead for bot-free capture by default. Krisp captures through virtual mic and speaker devices on macOS and Windows (plus a Chrome extension for Google Meet) and pairs live transcription with on-device noise cancellation, AI accent conversion and an optional Krisp Bot when you want unattended recording. Granola never uses a bot and never stores audio, working with any meeting app from your computer or phone. Fathom offers a bot-free Transcript Only mode on Mac, and Otter, Fireflies and tl;dv each have a desktop app that records without a bot."
   - q: "Is there a free AI meeting note taker?"
-    a: "Several, with different limits. Fathom's free plan includes unlimited recordings, transcriptions and instant summaries. Granola's free plan has no minute caps but keeps only 30 days of history. Otter's free plan is capped at 300 minutes a month and 30 minutes per conversation, and Fireflies' free plan is also minute-capped. tl;dv advertises a free-forever plan. The built-ins come with paid Zoom, Google Workspace or Teams Premium plans rather than on their own."
+    a: "Several, with different limits. Fathom's free plan includes unlimited recordings, transcriptions and instant summaries. Granola's free plan has no minute caps but keeps only 30 days of history. Otter's free plan is capped at 300 minutes a month and 30 minutes per conversation, and Fireflies' free plan is also minute-capped. tl;dv advertises a free-forever plan. Krisp Meeting AI runs on a 7-day free trial rather than a permanent free tier, and the built-ins come with paid Zoom, Google Workspace or Teams Premium plans rather than on their own."
   - q: "Do I need a separate note taker if I use Zoom, Google Meet or Teams?"
     a: "Not for internal meetings on one platform. Zoom AI's My Notes works across Zoom, Teams and Meet without a bot on eligible paid Zoom plans; Gemini's Take notes for me needs an eligible Workspace edition or Google AI plan and saves a Docs recap to the organizer's Drive; Copilot's intelligent recap needs Teams Premium or a Microsoft 365 Copilot license. A standalone tool earns its keep when you meet across platforms, need CRM sync, or want to query meetings from Claude."
   - q: "Which AI note takers work with Claude?"
-    a: "Granola, Otter.ai, Fathom and Fireflies all publish MCP servers. Granola's is at mcp.granola.ai/mcp and reaches 30 days of notes on its free plan; Fathom's is at api.fathom.ai/mcp and sees only meetings you can already view; Fireflies' is at api.fireflies.ai/mcp with OAuth; Otter lists an MCP server on its Pro plan. Any of them lets Claude answer questions across your meetings instead of one pasted transcript."
+    a: "Krisp, Granola, Otter.ai, Fathom and Fireflies all publish MCP servers. Krisp's hosted server runs at mcp.krisp.ai/mcp over Streamable HTTP with OAuth 2.0 and exposes 29 read/write tools (on paid plans and during the 7-day trial); Granola's is at mcp.granola.ai/mcp and reaches 30 days of notes on its free plan; Fathom's is at api.fathom.ai/mcp and sees only meetings you can already view; Fireflies' is at api.fireflies.ai/mcp with OAuth; Otter lists an MCP server on its Pro plan. Any of them lets Claude work across your meetings instead of one pasted transcript."
   - q: "Do participants know they are being recorded?"
-    a: "Each tool has a notice mechanism, but they differ. Bot tools are visible as a participant: Otter Notetaker joins by name and posts a chat message with the transcript link, and Fathom posts a Recording Notice. Granola, with no bot, can post a chat message when transcription begins and watermark your video, and reminds you to ask. Zoom shows a visible indicator, Google Meet informs all participants and shows a pencil icon, and admins in Meet and Fathom can require explicit consent or block bot-free capture."
+    a: "Each tool has a notice mechanism, but they differ. Bot tools are visible as a participant: Otter Notetaker joins by name and posts a chat message with the transcript link, Fathom posts a Recording Notice, and Krisp's optional Krisp Bot joins as a visible participant. For bot-free capture, Krisp provides an opt-in 'Notify others you're using Krisp' setting (its docs note some platforms may block chat or audio prompts), while Granola can post a chat message when transcription begins, watermark your video, and remind you to ask. Zoom shows a visible indicator, Google Meet informs all participants and shows a pencil icon, and admins in Meet and Fathom can require explicit consent or block bot-free capture."
 sources:
+  - title: "Krisp AI Note Taker"
+    url: "https://krisp.ai/ai-note-taker/"
+    publisher: "Krisp"
+  - title: "Krisp MCP"
+    url: "https://krisp.ai/ai-note-taker/mcp/"
+    publisher: "Krisp"
+  - title: "Connect meeting notes to AI assistants via MCP"
+    url: "https://krisp.ai/blog/connect-meeting-notes-to-ai-assistants/"
+    publisher: "Krisp"
+  - title: "Krisp Pricing"
+    url: "https://krisp.ai/pricing/"
+    publisher: "Krisp"
+  - title: "Krisp Noise Cancellation"
+    url: "https://krisp.ai/noise-cancellation/"
+    publisher: "Krisp"
+  - title: "Krisp AI Accent Conversion"
+    url: "https://krisp.ai/ai-accent-conversion/"
+    publisher: "Krisp"
+  - title: "Security for Krisp AI Meeting Assistant"
+    url: "https://krisp.ai/security-for-ai-meeting-assistant/"
+    publisher: "Krisp"
+  - title: "Record your meetings with Krisp AI Note Taker"
+    url: "https://help.krisp.ai/hc/en-us/articles/30146816045980-Record-your-meetings-with-Krisp-AI-Note-Taker"
+    publisher: "Krisp"
+  - title: "Krisp Bot"
+    url: "https://help.krisp.ai/hc/en-us/articles/12535172635804-Krisp-Bot"
+    publisher: "Krisp"
+  - title: "Krisp MCP supported tools"
+    url: "https://help.krisp.ai/hc/en-us/articles/25416265429660-Krisp-MCP-Supported-tools"
+    publisher: "Krisp"
   - title: "Granola homepage"
     url: "https://www.granola.ai/"
     publisher: "Granola"
@@ -68,12 +100,13 @@ sources:
 related: ["tool:granola", "tool:otter-ai", "tool:fathom", "tool:fireflies", "guide:ai-meeting-notes-action-items", "guide:best-ai-tools-for-founders-2026", "guide:claude-for-sales-teams", "glossary:conversation-intelligence"]
 ---
 
-**The best AI meeting note taker in 2026 depends on one question: do you want a bot in the call?** If not, [Granola](/tools/granola) is the answer; it captures from your device audio, works with any meeting app and stores no audio. If a visible recorder is fine, [Fathom](/tools/fathom) gives you unlimited free recordings with video, [Otter.ai](/tools/otter-ai) gives you the live transcript everyone can follow plus a layer of agents, and [Fireflies](/tools/fireflies) gives you the longest language list, the broadest integrations and the most established MCP server. tl;dv sits between them as a collaboration-first option, and the notetakers built into Zoom, Google Meet and Microsoft Teams are worth trying first if you already pay for the suite. Prices change often; each tool page lists current plans with dates.
+**The best AI meeting note taker in 2026 depends on one question: do you want a bot in the call?** If you want bot-free capture by default with the fullest audio and MCP stack, [Krisp](https://krisp.ai/ai-note-taker/) captures through virtual audio devices on macOS and Windows (with an optional bot when you want one), cleans up call audio with on-device noise cancellation and real-time AI accent conversion, and connects to Claude and other clients through a 29-tool read/write MCP server. If you never want a bot or stored audio at all, [Granola](/tools/granola) listens from device audio, works with any meeting app and stores no audio. If a visible recorder is fine, [Fathom](/tools/fathom) gives you unlimited free recordings with video, [Otter.ai](/tools/otter-ai) gives you the live transcript everyone can follow plus a layer of agents, and [Fireflies](/tools/fireflies) gives you the longest language list, the broadest integrations and the earliest Claude MCP connector. tl;dv sits between them as a collaboration-first option, and the notetakers built into Zoom, Google Meet and Microsoft Teams are worth trying first if you already pay for the suite. Prices change often; each tool page lists current plans with dates.
 
 ## The summary table
 
 | Tool | Capture method | Platforms | Agentic extras | Integrations |
 | --- | --- | --- | --- | --- |
+| [Krisp](https://krisp.ai/ai-note-taker/) | No bot by default (virtual mic/speaker); optional Krisp Bot | macOS, Windows, iOS, Android, Chrome extension (Google Meet) | Live transcription with speaker labels & timestamps, AI notes/action items, AI Chat, on-device noise cancellation and AI accent conversion | Zoom, Google Meet, Microsoft Teams, Slack Huddles, Webex, HubSpot, Pipedrive, Affinity, Salesforce (Advanced), ConnectWise (Advanced), Slack, Zapier, Local Folder, API, webhooks, MCP, etc. |
 | [Granola](/tools/granola) | No bot; device audio | macOS, Windows, iOS, Android, Apple Watch | Agentic Chat with citations, Recipes, Briefs | Slack, Notion, Zapier, HubSpot, Attio, Affinity, Salesforce (Enterprise), API, MCP |
 | [Otter.ai](/tools/otter-ai) | Bot (Otter Notetaker); botless desktop app | Web, macOS, Windows, iOS, Android, Chrome extension | Live coaching, SDR and Recruiting agents, chat across meetings | Salesforce, HubSpot, Zapier, API and webhooks, MCP |
 | [Fathom](/tools/fathom) | Bot by default; bot-free on Mac (3.0) | Web, macOS, Windows, iOS | Ask Fathom, AI follow-up emails, Deal View, AI scorecards | Slack, Salesforce, HubSpot, Notion, Asana, Zapier, Make, API, MCP |
@@ -82,6 +115,16 @@ related: ["tool:granola", "tool:otter-ai", "tool:fathom", "tool:fireflies", "gui
 | Zoom AI / My Notes | No bot; works across Zoom, Teams and Meet | Zoom Workplace | ZoomMate (separate paid agent) | Zoom Workplace |
 | Gemini in Google Meet | Built in; Take notes for me | Google Meet | Summary so far for late joiners | Docs and Drive |
 | Copilot in Teams | Built in; intelligent recap | Microsoft Teams | AI notes, tasks, timeline markers | Microsoft 365 |
+
+## Krisp: bot-free notes, clean call audio and advanced MCP
+
+[Krisp](https://krisp.ai/ai-note-taker/) captures online and in-person meetings bot-free by default through virtual microphone and speaker devices on macOS (14+) and Windows (10/11), so it works with Zoom, Google Meet, Microsoft Teams, Slack Huddles and Webex without adding a visible participant. It transcribes live during the call with speaker labels and timestamps, then produces structured AI notes, a summary and extracted action items when the meeting ends. Alongside the desktop app, Krisp ships a Chrome extension for bot-free Google Meet capture, iOS and Android apps for in-person recording, and an optional Krisp Bot for Zoom, Meet and Teams (which you can invite via `assistant@krisp.ai` to record meetings you do not attend). What separates it from pure notetakers is the audio layer built into the same desktop app: on-device bidirectional AI Noise Cancellation (removing background noise, echo and nearby voices) and real-time AI Accent Conversion (outbound speaker conversion to US English plus inbound listener-side clarity) clean up call audio before it reaches transcription.
+
+Krisp connects that meeting history to external AI assistants through a hosted remote MCP server at `https://mcp.krisp.ai/mcp` (Streamable HTTP with OAuth 2.0 PKCE and dynamic client registration), exposing 29 read and write tools for Claude, Claude Code, ChatGPT, Cursor, Codex, VS Code and other MCP clients—so assistants can search transcripts, pull recording links, regenerate notes from templates, manage action items and update notes without copy-pasting, while blocking meeting deletion. Native integrations cover Slack, Microsoft Teams, HubSpot, Pipedrive, Affinity, Zapier, a Public API, webhooks and a Local Folder export (`.txt`/`.md`), with Salesforce, ConnectWise and SAML 2.0 SSO/SCIM on the Advanced plan; tools such as Notion, Linear and Jira connect via Zapier. On storage, Krisp offers four desktop modes (`Transcribe only`, `Audio Recording`, `Screen Recording` and `Off`): recordings are stored encrypted in Krisp Cloud (AWS US) until deleted, while non-English audio captured in `Transcribe only` mode is deleted immediately after cloud transcription. On-device Private mode and HIPAA compliance are Enterprise-only (with BAAs for teams of 100+ seats).
+
+The trade-offs match the design. Meeting AI runs on a 7-day free trial rather than a forever-free plan, cloud recording storage is capped per seat on Core (10 GB) and Advanced (60 GB), and transcription covers 17 languages. Bot-free capture, noise cancellation and accent conversion require the macOS or Windows desktop app (no Linux or ChromeOS desktop app, and no noise cancellation on mobile). Because capture is bot-free by default, participant consent stays your responsibility; Krisp includes an opt-in "Notify others you're using Krisp" setting, though its docs note some platforms may block chat or audio prompts.
+
+**Verdict:** the strongest all-in-one pick when you want bot-free recording and live transcription, built-in noise cancellation and accent conversion, and a deep read/write MCP server in one app—provided you do not need a permanent free tier.
 
 ## Granola: notes without a bot
 
@@ -135,19 +178,20 @@ Teams' intelligent recap is available with Teams Premium and with a Microsoft 36
 
 ## Bot or no bot
 
-The capture method decides more than people expect. A bot is honest by construction: it appears as a participant, usually with a chat message, and everyone can see it. The cost is social (some prospects and investors dislike it) and practical (bots get blocked by hosts, and they do not work for in-person conversations). Bot-free capture through device audio solves both, which is why Granola built its entire product on it, why Fathom, Otter, Fireflies and tl;dv added desktop apps that do it, and why Zoom's My Notes advertises "no bots required". The cost moves to you: without a visible bot, the notice has to come from your settings or your mouth. Granola's answer is an automatic chat message, a video watermark and a reminder to ask; Fathom's is a Recording Notice that admins can enforce; Otter's desktop app posts a Teams notification and shows a floating indicator.
+The capture method decides more than people expect. A bot is honest by construction: it appears as a participant, usually with a chat message, and everyone can see it. The cost is social (some prospects and investors dislike it) and practical (bots get blocked by hosts, and they do not work for in-person conversations). Bot-free capture through device audio solves both, which is why Krisp defaults to virtual audio capture, why Granola built its entire product on device audio, why Fathom, Otter, Fireflies and tl;dv added desktop apps that do it, and why Zoom's My Notes advertises "no bots required". The cost moves to you: without a visible bot, the notice has to come from your settings or your mouth. Krisp provides an opt-in "Notify others you're using Krisp" setting (noting some platforms may block chat or audio prompts); Granola's answer is an automatic chat message, a video watermark and a reminder to ask; Fathom's is a Recording Notice that admins can enforce; Otter's desktop app posts a Teams notification and shows a floating indicator.
 
-Two further distinctions matter. First, what is kept: Granola keeps no audio, Fathom's Transcript Only mode saves no recording, and Fireflies' bot-free mode keeps transcript and notes only, while bot modes typically keep audio or video you can replay. That affects both privacy and how useful the record is when a summary is disputed. Second, who can follow along: only bot-based live transcripts give other participants a link during the call. The [conversation intelligence](/glossary/conversation-intelligence) entry covers what happens after capture, when transcripts become searchable records.
+Two further distinctions matter. First, what is kept: Granola keeps no audio, Krisp lets you choose `Transcribe only` mode or encrypted cloud recordings (with Enterprise-only on-device Private mode), Fathom's Transcript Only mode saves no recording, and Fireflies' bot-free mode keeps transcript and notes only, while bot modes typically keep audio or video you can replay. That affects both privacy and how useful the record is when a summary is disputed. Second, who can follow along: only bot-based live transcripts give other participants a link during the call. The [conversation intelligence](/glossary/conversation-intelligence) entry covers what happens after capture, when transcripts become searchable records.
 
 ## How to choose
 
-- **You do not want a bot, ever.** Granola.
+- **You want bot-free capture plus on-device noise cancellation, AI accent conversion and read/write MCP.** [Krisp](https://krisp.ai/ai-note-taker/).
+- **You do not want a bot or stored audio, ever.** Granola.
 - **You want free, unlimited recordings with video.** Fathom, with a Mac if you also want bot-free capture.
 - **You want a live transcript everyone can follow, plus agents.** Otter.ai.
 - **You meet in many languages or need many integrations.** Fireflies.
 - **You want a free plan and a bot-optional recorder for a European team.** Trial tl;dv.
 - **Your meetings are internal and on one platform you already pay for.** The built-in: Zoom AI's My Notes, Gemini in Meet, or Copilot in Teams.
-- **You want Claude to answer questions across your meetings.** Any of Granola, Otter, Fathom or Fireflies through MCP; Fireflies' connector is the best documented.
+- **You want Claude to work across your meetings.** Any of Krisp, Granola, Otter, Fathom or Fireflies through MCP; Krisp exposes 29 read/write tools and Fireflies was the first connector in Anthropic's directory.
 - **You sell.** Fathom or Fireflies for coaching and CRM sync; [Claude for sales teams](/guides/sales/claude-for-sales-teams) shows what to do with the transcripts.
 
 ## Continue exploring
