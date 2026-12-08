@@ -6,7 +6,6 @@ author: "Imtiaz Rayhan"
 date: 2026-11-20
 updated: 2026-12-08
 reviewed: 2026-12-08
-disclosure: 'Disclosure: Abacus.AI paid for the Abacus AI Agent entry in this guide. Links to Abacus AI Agent carry rel="sponsored", and every claim is written and verified by AgentsCamp from public documentation.'
 color: "orange"
 depth: standard
 topics: ["ai-agents-systems", "ai-at-work"]
