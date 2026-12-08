@@ -84,11 +84,23 @@ export function externalLinkProps(
  * 2026-12-08: add every new paid-placement vendor domain here by default, while
  * honoring pre-existing legacy obligations through their active term.
  */
-const SPONSORED_DOMAINS = ["usestring.ai"];
+const SPONSORED_DOMAINS = ["usestring.ai", "abacus.ai"];
+
+/**
+ * Pre-2026-12-08 legacy placements on a vendor domain that later bought a new
+ * placement under the `rel="sponsored"` policy. Kept unaffected per the
+ * pre-existing agreement.
+ */
+const LEGACY_UNSPONSORED_HOSTS = new Set(["chatllm.abacus.ai"]);
+const LEGACY_UNSPONSORED_URLS = new Set(["https://abacus.ai/privacy-policy"]);
 
 export function isSponsoredHref(href: string): boolean {
   try {
-    const host = new URL(href, site.url).hostname;
+    const url = new URL(href, site.url);
+    const host = url.hostname.toLowerCase();
+    if (LEGACY_UNSPONSORED_HOSTS.has(host)) return false;
+    const normalized = `${url.protocol}//${host}${url.pathname.replace(/\/$/, "")}`;
+    if (LEGACY_UNSPONSORED_URLS.has(normalized)) return false;
     return SPONSORED_DOMAINS.some((d) => host === d || host.endsWith(`.${d}`));
   } catch {
     return false;

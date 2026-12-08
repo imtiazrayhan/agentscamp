@@ -1,3 +1,18 @@
+# Abacus AI Agent Paid Placement in Best AI Agents 2026 — 2026-12-08 — DONE, pushed to master
+
+Goal: fulfill Abacus.AI Option 1 paid placement (full entry in `best-ai-agents-2026`) under the 2026-12-08 `rel="sponsored"` + on-page disclosure policy without affecting the legacy ChatLLM placement.
+
+## Done
+- **Fact-checked 17 primary Abacus.AI documentation URLs** via 3 parallel research subagents (product/SuperComputer sandbox, desktop/enterprise/connector permissions, and billing/credit limits), keeping cloud Agent, SuperComputer VM (`2 vCPU, 8 GB RAM`), Abacus AI Desktop/CLI (`Auto`/`Supervise`/`Accept edits`/`Plan`/`Unsupervised`/`Don't ask`), `abacusai-bot`, and Enterprise admin console controls strictly separated.
+- **Scoped `rel="sponsored"` policy (`src/lib/utils.ts`):** Added `"abacus.ai"` to `SPONSORED_DOMAINS` with explicit legacy carve-outs (`chatllm.abacus.ai` host and `https://abacus.ai/privacy-policy`) so all new Abacus AI Agent links and citations carry `rel="noopener noreferrer sponsored"` while `/tools/chatllm` and `best-chatgpt-alternatives-2026` remain untouched.
+- **Updated `src/content/guides/comparisons/best-ai-agents-2026.md`:**
+  - Added on-page `disclosure`, updated `updated`/`reviewed` to `2026-12-08`, updated `summary`, `keywords`, `keyTakeaways`, `faq` (Q3), `related` (`tool:chatllm`), and 9 canonical Abacus.AI `sources`.
+  - Added intro mention, summary table row, dedicated `## Abacus AI Agent and SuperComputer` section (linking `https://agent.abacus.ai/` and `/tools/chatllm`), `Cloud VM or your browser` mention, `How to choose` bullet, and `Continue exploring` link to `/tools/chatllm`.
+  - Balanced inline primary-source citations for all 9 existing entries from the guide's verified `sources`.
+- **Verification:** `npm run validate` (**0 errors, 0 warnings** across 1,088 items), `npm run typecheck`, `npx eslint src/ scripts/`, `npm run build` (`1,548/1,548` static pages + `postbuild` `check-external-links.ts` OK across 1,530 pages / 14,815 anchors / 16 sponsored / 1,534 citations), and direct HTML assertions on `best-ai-agents-2026.html`, `tools/chatllm.html`, and `best-chatgpt-alternatives-2026.html`.
+
+---
+
 # Crawl-Budget Hygiene & Thin Unindexed Content Upgrades — 2026-12-07 — DONE, pushed to master
 
 Goal: focus Googlebot crawl budget on canonical HTML pages instead of duplicate raw-Markdown/agent-export twins, and deepen/cite the 7 genuinely thin guides and tools that remained in `Crawled - currently not indexed`.
