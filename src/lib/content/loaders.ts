@@ -56,7 +56,6 @@ const base = (doc: RawDoc, fm: Record<string, unknown>) => ({
   freshness: fm.freshness as "tier1" | "exempt" | undefined,
   reviewed: isoDate(fm.reviewed),
   noindex: Boolean(fm.noindex),
-  disclosure: fm.disclosure as string | undefined,
   seoTitle: fm.seoTitle as string | undefined,
   seoDescription: fm.seoDescription as string | undefined,
   keywords: (fm.keywords as string[]) ?? [],

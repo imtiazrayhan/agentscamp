@@ -7,7 +7,6 @@ author: "Imtiaz Rayhan"
 date: 2026-10-16
 updated: 2026-12-07
 reviewed: 2026-12-07
-disclosure: "Ownership disclosure: OptimizeCamp is built by DotCamp LLC, the same team behind AgentsCamp. All eleven tools below are evaluated against their published documentation."
 color: "green"
 depth: standard
 topics: ["ai-at-work"]

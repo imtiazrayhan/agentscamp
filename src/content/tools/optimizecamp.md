@@ -5,7 +5,6 @@ description: "Closed-loop AI visibility platform that tracks a brand across Chat
 seoDescription: "OptimizeCamp for marketers: prompt tracking on ChatGPT, AI Overviews, Perplexity and Claude, page audits, drafts, Impact Cards, API, MCP, and pricing."
 date: 2026-11-30
 reviewed: 2026-11-30
-disclosure: "Ownership disclosure: OptimizeCamp is built by DotCamp LLC, the same team behind AgentsCamp. Facts below are verified against OptimizeCamp's public documentation."
 url: "https://optimizecamp.com"
 pricing: "paid"
 category: "marketing"

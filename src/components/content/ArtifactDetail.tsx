@@ -121,12 +121,6 @@ export function ArtifactDetail({
           </p>
         )}
 
-        {item.disclosure && (
-          <p className="mt-4 rounded-md border border-border bg-secondary/50 px-3.5 py-2.5 text-xs leading-relaxed text-muted-foreground">
-            {item.disclosure}
-          </p>
-        )}
-
         {/* Glossary entries already lead with a one-sentence definition and open
             their body with the full definition, so rendering summary too repeats
             the same definition three times in a row. Keep summary in JSON-LD/llms.txt. */}

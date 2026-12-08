@@ -80,7 +80,6 @@ export interface BaseContentItem {
   body?: string;
   // SEO/AEO/GEO (optional; defaulted arrays so they are always present)
   noindex: boolean;
-  disclosure?: string;
   seoTitle?: string;
   seoDescription?: string;
   keywords: string[];
