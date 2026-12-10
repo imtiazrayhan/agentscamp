@@ -119,6 +119,18 @@
   --sky-800: #075985;
   --sky-900: #0c4a6e;
   --sky-950: #082f49;
+
+  --indigo-50: #eef2ff;
+  --indigo-100: #e0e7ff;
+  --indigo-200: #c7d2fe;
+  --indigo-300: #a5b4fc;
+  --indigo-400: #818cf8;
+  --indigo-500: #6366f1;
+  --indigo-600: #4f46e5;
+  --indigo-700: #4338ca;
+  --indigo-800: #3730a3;
+  --indigo-900: #312e81;
+  --indigo-950: #1e1b4b;
 }
 
 /* --- Layer 2: the semantic aliases --------------------------------------- */
@@ -185,6 +197,9 @@
   --type-sky: var(--sky-500);
   --type-sky-soft: var(--sky-50);
   --type-sky-ink: var(--sky-700);
+  --type-indigo: var(--indigo-500);
+  --type-indigo-soft: var(--indigo-50);
+  --type-indigo-ink: var(--indigo-700);
 
   /* GitHub-style callouts reuse the accent inks — one palette, not two. They
      stay out of @theme inline on purpose: only .markdown-alert-* reads them,
@@ -248,6 +263,9 @@
   --color-type-sky: var(--type-sky);
   --color-type-sky-soft: var(--type-sky-soft);
   --color-type-sky-ink: var(--type-sky-ink);
+  --color-type-indigo: var(--type-indigo);
+  --color-type-indigo-soft: var(--type-indigo-soft);
+  --color-type-indigo-ink: var(--type-indigo-ink);
 
   --shadow-raised: var(--elevation-raised);
   --shadow-overlay: var(--elevation-overlay);

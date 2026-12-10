@@ -3,6 +3,7 @@
 // Tokens that should render as known acronyms / casings rather than Titlecase.
 const ACRONYMS: Record<string, string> = {
   api: "API",
+  apis: "APIs",
   ai: "AI",
   ml: "ML",
   llm: "LLM",

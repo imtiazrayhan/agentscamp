@@ -1,6 +1,7 @@
 import type {
   ContentItem,
   GuideItem,
+  NewsItem,
   ToolItem,
 } from "@/lib/content/types";
 import { contentTypes } from "@/lib/content/registry";
@@ -99,8 +100,8 @@ export function breadcrumbsFor(item: ContentItem): Crumb[] {
     { label: "Home", href: "/" },
     { label: def.label, href: def.basePath },
   ];
-  if (item.type === "glossary") {
-    // Flat type with no category facet pages — Home > Glossary > Term.
+  if (item.type === "glossary" || item.type === "news") {
+    // Flat types with no category facet pages — Home > Type > Title.
     crumbs.push({ label: item.title });
     return crumbs;
   }
@@ -146,7 +147,7 @@ function dateFields(item: ContentItem): Node {
 
 /** Org author today; Person seam for when real bylines exist (no fabricated credentials). */
 function authorNode(item: ContentItem): Node {
-  const author = (item as GuideItem).author;
+  const author = (item as GuideItem | NewsItem).author;
   if (author && author !== site.name) {
     // One stable id per author (e.g. /about#imtiaz-rayhan), shared by every page they wrote.
     const key = author.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
@@ -239,6 +240,28 @@ function primaryEntity(item: ContentItem, path: string): Node {
       articleSection: titleCaseLabel(item.category),
       ...(g.sources.length
         ? { citation: g.sources.map((source) => source.url) }
+        : {}),
+      publishingPrinciples: `${site.url}/about#editorial-standards`,
+    };
+  }
+
+  if (item.type === "news") {
+    const n = item as NewsItem;
+    return {
+      "@type": "NewsArticle",
+      "@id": entityId(path, "article"),
+      url,
+      headline: item.title.slice(0, 110),
+      ...common,
+      ...dateFields(item),
+      author: authorNode(item),
+      publisher: { "@id": ORG_ID },
+      inLanguage: locale,
+      wordCount: n.wordCount,
+      articleSection: titleCaseLabel(item.category),
+      isAccessibleForFree: true,
+      ...(n.sources.length
+        ? { citation: n.sources.map((source) => source.url) }
         : {}),
       publishingPrinciples: `${site.url}/about#editorial-standards`,
     };

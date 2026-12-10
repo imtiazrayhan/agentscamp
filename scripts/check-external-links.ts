@@ -191,7 +191,7 @@ for (const t of byType.tool) {
 }
 
 let sourcesChecked = 0;
-for (const g of byType.guide) {
+for (const g of [...byType.guide, ...(byType.news ?? [])]) {
   const guide = g as typeof g & { sources?: { url: string }[] };
   if (!guide.sources?.length) continue;
   const anchors = anchorsForItem(guide.href);

@@ -340,7 +340,7 @@ export function formatAgentSearchMarkdown(res: AgentSearchResponse): string {
 
   lines.push(
     `Showing ${res.results.length} of ${res.totalMatches} matching chunks across ${site.name} (${site.url}).`,
-    `Filter with \`&type=guide|tool|glossary|agent|skill|command\` and \`&limit=1..20\`. Fetch any full page as Markdown via its \`.md\` URL or \`Accept: text/markdown\`.`,
+    `Filter with \`&type=${VALID_CONTENT_TYPES.join("|")}\` and \`&limit=1..20\`. Fetch any full page as Markdown via its \`.md\` URL or \`Accept: text/markdown\`.`,
     "",
   );
 

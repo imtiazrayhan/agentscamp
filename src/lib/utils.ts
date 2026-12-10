@@ -34,6 +34,7 @@ const ACCENTS: Record<Accent, AccentClasses> = {
   amber: { text: "text-type-amber-ink" },
   violet: { text: "text-type-violet-ink" },
   sky: { text: "text-type-sky-ink" },
+  indigo: { text: "text-type-indigo-ink" },
 };
 
 export function getColorClasses(type: ContentTypeId): AccentClasses {

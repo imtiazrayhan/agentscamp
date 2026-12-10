@@ -50,6 +50,19 @@ export const sourceEntry = z.object({
   publisher: z.string(),
 });
 
+export const newsKind = z.enum(["update", "weekly", "monthly"]);
+
+export const newsCategory = z.enum([
+  "models",
+  "tools",
+  "apis",
+  "agents",
+  "open-source",
+  "research",
+  "industry",
+  "recap",
+]);
+
 export const osEnum = z.enum([
   "Web",
   "macOS",
@@ -76,7 +89,7 @@ const siteFields = {
   related: z
     .array(
       z.string().regex(
-        /^(agent|skill|guide|tool|command|glossary):[a-z0-9]+(?:-[a-z0-9]+)*$/,
+        /^(agent|skill|guide|tool|command|glossary|news):[a-z0-9]+(?:-[a-z0-9]+)*$/,
         "use a typed content ID such as guide:context-engineering",
       ),
     )
@@ -197,6 +210,21 @@ export const glossaryFrontmatter = z
   })
   .strict();
 
+// News reports: high-signal AI updates and weekly/monthly recaps (NewsArticle
+// in JSON-LD). Every report requires at least one verified primary source.
+export const newsFrontmatter = z
+  .object({
+    title: z.string(),
+    description: z.string(),
+    kind: newsKind.default("update"),
+    category: newsCategory,
+    author: z.string().optional(),
+    color: claudeColor.optional(),
+    sources: z.array(sourceEntry).min(1),
+    ...siteFields,
+  })
+  .strict();
+
 export const frontmatterByType = {
   agent: agentFrontmatter,
   skill: skillFrontmatter,
@@ -204,4 +232,5 @@ export const frontmatterByType = {
   tool: toolFrontmatter,
   command: commandFrontmatter,
   glossary: glossaryFrontmatter,
+  news: newsFrontmatter,
 } as const;

@@ -43,6 +43,8 @@ yarn-error.log*
 /.claude/
 /.unslop-anything/
 /scripts/freshness-refresh.sh
+/scripts/news/
+/data/news-ledger/
 
 # generated public mirror repo (awesome-agentscamp) — built from src/content,
 # pushed to its own GitHub repo; never tracked here (matches cli/content)

@@ -6,6 +6,9 @@ import type {
   toolFrontmatter,
   commandFrontmatter,
   glossaryFrontmatter,
+  newsFrontmatter,
+  newsKind,
+  newsCategory,
   claudeColor,
 } from "./schemas";
 
@@ -15,7 +18,8 @@ export type ContentTypeId =
   | "guide"
   | "tool"
   | "command"
-  | "glossary";
+  | "glossary"
+  | "news";
 
 // Per-type accent colors (brand palette). Applied at the component level via
 // getColorClasses(type) — NOT by swapping CSS --primary per route.
@@ -25,9 +29,12 @@ export type Accent =
   | "mint"
   | "amber"
   | "violet"
-  | "sky";
+  | "sky"
+  | "indigo";
 
 export type ClaudeColor = z.infer<typeof claudeColor>;
+export type NewsKind = z.infer<typeof newsKind>;
+export type NewsCategory = z.infer<typeof newsCategory>;
 
 // Raw (validated) frontmatter shapes, derived from the zod schemas.
 export type AgentFrontmatter = z.infer<typeof agentFrontmatter>;
@@ -36,6 +43,7 @@ export type GuideFrontmatter = z.infer<typeof guideFrontmatter>;
 export type ToolFrontmatter = z.infer<typeof toolFrontmatter>;
 export type CommandFrontmatter = z.infer<typeof commandFrontmatter>;
 export type GlossaryFrontmatter = z.infer<typeof glossaryFrontmatter>;
+export type NewsFrontmatter = z.infer<typeof newsFrontmatter>;
 
 /**
  * The common shape every card / search hit / nav iteration relies on.
@@ -141,13 +149,24 @@ export interface GlossaryItem extends BaseContentItem {
   term: string;
 }
 
+export interface NewsItem extends BaseContentItem {
+  type: "news";
+  kind: NewsKind;
+  category: NewsCategory;
+  author?: string;
+  sources: SourceEntry[];
+  readingTime: number;
+  wordCount: number;
+}
+
 export type ContentItem =
   | AgentItem
   | SkillItem
   | GuideItem
   | ToolItem
   | CommandItem
-  | GlossaryItem;
+  | GlossaryItem
+  | NewsItem;
 
 // Lightweight record shipped in the static search index (no body).
 export interface SearchRecord {

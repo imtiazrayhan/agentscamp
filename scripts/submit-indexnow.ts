@@ -45,6 +45,7 @@ const STATIC_FILE_ROUTES: Record<string, string> = {
   "src/app/topics/page.tsx": "/topics",
   "src/app/for/page.tsx": "/for",
   "src/app/glossary/page.tsx": "/glossary",
+  "src/app/news/page.tsx": "/news",
 };
 
 const SITEWIDE_SEO_FILES = [
@@ -57,6 +58,7 @@ const SITEWIDE_SEO_FILES = [
 const HUB_PATHS = [
   "",
   "/guides",
+  "/news",
   "/tools",
   "/glossary",
   "/agents",
@@ -68,6 +70,7 @@ const HUB_PATHS = [
   "/llms.txt",
   "/feed.xml",
   "/guides/feed.xml",
+  "/news/feed.xml",
 ];
 
 const args = new Set(process.argv.slice(2));
@@ -105,7 +108,7 @@ function allLivePaths(): string[] {
   // sitemap() emits `${site.url}${path}`, so the home page slices to "".
   const paths = sitemap().map((e) => e.url.slice(site.url.length));
   // Submittable discovery endpoints deliberately omitted from the HTML sitemap.
-  return [...paths, "/feed.xml", "/guides/feed.xml", "/llms.txt"];
+  return [...paths, "/feed.xml", "/guides/feed.xml", "/news/feed.xml", "/llms.txt"];
 }
 
 function gitRefExists(ref: string): boolean {
@@ -147,6 +150,7 @@ function changedPaths(files: string[], live: Set<string>): Set<string> {
   const affectedListings = new Set<string>();
   let contentChanged = false;
   let guidesChanged = false;
+  let newsChanged = false;
   let sitewideSeoChanged = false;
 
   for (const file of files) {
@@ -161,6 +165,7 @@ function changedPaths(files: string[], live: Set<string>): Set<string> {
         affectedListings.add(`/${parts[0]}`); // e.g. /agents
         if (parts.length === 3) affectedListings.add(`/${parts[0]}/${parts[1]}`);
         if (parts[0] === "guides") guidesChanged = true;
+        if (parts[0] === "news") newsChanged = true;
         // Tool edits also affect their /alternatives page when indexable.
         if (parts[0] === "tools" && parts.length === 2) {
           const altsPath = `${urlPath}/alternatives`;
@@ -180,6 +185,7 @@ function changedPaths(files: string[], live: Set<string>): Set<string> {
     out.add("");
     out.add("/feed.xml");
     if (guidesChanged) out.add("/guides/feed.xml");
+    if (newsChanged) out.add("/news/feed.xml");
     for (const listing of affectedListings) {
       if (live.has(listing)) out.add(listing);
     }

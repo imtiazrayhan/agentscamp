@@ -143,7 +143,12 @@ export function toMarkdownFile(
   const parts: string[] = [`# ${item.title}`, "", `> ${item.description}`];
 
   const meta: string[] = [];
-  if (item.type === "guide" && item.author) meta.push(`Author: ${item.author}`);
+  if ((item.type === "guide" || item.type === "news") && item.author) {
+    meta.push(`Author: ${item.author}`);
+  }
+  if (item.type === "news") {
+    meta.push(`Category: ${titleCaseLabel(item.category)}`);
+  }
   if (item.date) meta.push(`Published: ${item.date}`);
   if (item.updated) meta.push(`Updated: ${item.updated}`);
   if (item.reviewed) meta.push(`Reviewed: ${item.reviewed}`);
@@ -183,7 +188,7 @@ export function toMarkdownFile(
     }
   }
 
-  if (item.type === "guide" && item.sources.length) {
+  if ((item.type === "guide" || item.type === "news") && item.sources.length) {
     parts.push("", "## Sources and further reading", "");
     for (const sourceItem of item.sources) {
       parts.push(`- [${sourceItem.title}](${sourceItem.url}) — ${sourceItem.publisher}`);

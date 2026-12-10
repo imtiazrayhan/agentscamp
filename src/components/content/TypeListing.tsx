@@ -13,10 +13,10 @@ import { MIN_INDEXABLE, isItemIndexable } from "@/lib/seo/indexability";
 import { listingPageHref } from "@/lib/content/paths";
 import { titleCaseLabel } from "@/lib/format";
 import { Breadcrumbs } from "./Breadcrumbs";
-import { ListingView, type SortKey } from "./ListingView";
+import { ListingView, type FilterOption, type SortKey } from "./ListingView";
 import { toCard } from "@/lib/content/card";
 import { FaqSection } from "./FaqSection";
-import type { ContentTypeId, ToolItem } from "@/lib/content/types";
+import type { ContentTypeId, NewsItem, ToolItem } from "@/lib/content/types";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { PageHeader } from "./PageHeader";
 import { SponsorSlot } from "@/components/sponsors/SponsorSlot";
@@ -32,6 +32,7 @@ const MIN_LINKABLE = MIN_INDEXABLE;
  */
 const SORTS: Record<ContentTypeId, { options: SortKey[]; default: SortKey }> = {
   guide: { options: ["newest", "title", "reading-time"], default: "newest" },
+  news: { options: ["newest", "title", "reading-time"], default: "newest" },
   tool: { options: ["title", "newest"], default: "title" },
   agent: { options: ["title", "newest"], default: "title" },
   skill: { options: ["title", "newest"], default: "title" },
@@ -75,7 +76,11 @@ export function listingPageMetadata(type: ContentTypeId, page: number): Metadata
     description: `Page ${page} of ${pages} of AgentsCamp's ${count} ${def.label.toLowerCase()}, ${SORT_PHRASE[SORTS[type].default]}. ${def.description}`,
     path: listingPageHref(def.basePath, page),
     noindex: true,
-    ...(type === "guide" ? { feed: "/guides/feed.xml" } : {}),
+    ...(type === "guide"
+      ? { feed: "/guides/feed.xml" }
+      : type === "news"
+        ? { feed: "/news/feed.xml" }
+        : {}),
   });
 }
 
@@ -109,14 +114,46 @@ export function TypeListing({
       indexableCounts.set(it.category, (indexableCounts.get(it.category) ?? 0) + 1);
     }
   }
-  const categoryLinks = [...counts.entries()]
-    .filter(([cat]) => (indexableCounts.get(cat) ?? 0) >= MIN_LINKABLE)
-    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
-    .map(([cat, n]) => ({
-      label: titleCaseLabel(cat),
-      count: n,
-      href: type === "tool" ? `/tools/category/${cat}` : `${def.basePath}/${cat}`,
-    }));
+  const categoryLinks =
+    type === "news"
+      ? []
+      : [...counts.entries()]
+          .filter(([cat]) => (indexableCounts.get(cat) ?? 0) >= MIN_LINKABLE)
+          .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+          .map(([cat, n]) => ({
+            label: titleCaseLabel(cat),
+            count: n,
+            href:
+              type === "tool" ? `/tools/category/${cat}` : `${def.basePath}/${cat}`,
+          }));
+
+  let kindFilters: FilterOption[] | undefined;
+  let categoryFilters: FilterOption[] | undefined;
+  if (type === "news") {
+    const kindLabels: Record<NewsItem["kind"], string> = {
+      update: "Notable updates",
+      weekly: "Weekly recaps",
+      monthly: "Monthly recaps",
+    };
+    const kindCounts = new Map<NewsItem["kind"], number>();
+    for (const n of all as NewsItem[]) {
+      kindCounts.set(n.kind, (kindCounts.get(n.kind) ?? 0) + 1);
+    }
+    kindFilters = (["update", "weekly", "monthly"] as const)
+      .filter((k) => (kindCounts.get(k) ?? 0) > 0)
+      .map((k) => ({
+        value: k,
+        label: kindLabels[k],
+        count: kindCounts.get(k) ?? 0,
+      }));
+    categoryFilters = [...counts.entries()]
+      .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+      .map(([cat, count]) => ({
+        value: cat,
+        label: titleCaseLabel(cat),
+        count,
+      }));
+  }
   const pricingCounts = new Map<string, number>();
   if (type === "tool") {
     for (const tool of all as ToolItem[]) {
@@ -253,6 +290,8 @@ export function TypeListing({
         defaultSort={sortConfig.default}
         initialPage={page}
         basePath={def.basePath}
+        kindFilters={kindFilters}
+        categoryFilters={categoryFilters}
       />
       {first && <FaqSection faq={seo.faq} />}
     </div>

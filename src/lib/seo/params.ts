@@ -32,6 +32,11 @@ export function glossaryParams() {
   return getContentByType("glossary").map((i) => ({ slug: i.slug }));
 }
 
+/** {slug} for the flat news detail route. */
+export function newsParams() {
+  return getContentByType("news").map((i) => ({ slug: i.slug }));
+}
+
 /** {category} for the category landing routes. */
 export function categoryParams(type: ContentTypeId) {
   return getCategories(type).map((c) => ({ category: c.slug }));

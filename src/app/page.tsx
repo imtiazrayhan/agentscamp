@@ -26,14 +26,16 @@ import { site } from "@/lib/site";
 // The CLI is a secondary path — it lives in the strip at the bottom of the page.
 const CLI_CMD = "npx agentscamp add skills/dependency-audit";
 
-// 4-col bento in contentTypeList order; spans sum to full rows (4+1+1+2+2+2).
+// 12-col bento in contentTypeList order; spans sum to full rows
+// (row 1-2: 6x2 + 6 + 3 + 3; row 3: 4 + 4 + 4).
 const SPANS: Record<ContentTypeId, string> = {
-  guide: "sm:col-span-2 sm:row-span-2",
-  tool: "sm:col-span-1",
-  glossary: "sm:col-span-1",
-  agent: "sm:col-span-2",
-  skill: "sm:col-span-2",
-  command: "sm:col-span-2",
+  guide: "sm:col-span-6 sm:row-span-2",
+  news: "sm:col-span-6",
+  tool: "sm:col-span-3",
+  glossary: "sm:col-span-3",
+  agent: "sm:col-span-4",
+  skill: "sm:col-span-4",
+  command: "sm:col-span-4",
 };
 
 function BentoTile({
@@ -88,6 +90,7 @@ export const metadata: Metadata = {
 export default function Home() {
   const counts = getCountsByType();
   const total = Object.values(counts).reduce((a, b) => a + b, 0);
+  const latestNews = getNewest(3, "news");
   const latestGuides = getNewest(6, "guide");
   const topicEntries = topics
     .map((t) => ({ ...t, count: getByTopic(t.slug).length }))
@@ -114,6 +117,7 @@ export default function Home() {
   const stats = [
     `${total.toLocaleString()} resources`,
     `${counts.guide} guides`,
+    ...(counts.news > 0 ? [`${counts.news} news`] : []),
     `${counts.tool} tools`,
     `${counts.glossary} glossary terms`,
   ].join(" · ");
@@ -146,7 +150,7 @@ export default function Home() {
       {roleEntries.length > 0 && <RoleStrip roles={roleEntries} />}
 
       <Section title="Browse by type">
-        <div className="grid grid-cols-1 gap-4 sm:auto-rows-[1fr] sm:grid-cols-4">
+        <div className="grid grid-cols-1 gap-4 sm:auto-rows-[1fr] sm:grid-cols-12">
           {contentTypeList.map((def) => (
             <BentoTile
               key={def.id}
@@ -179,6 +183,20 @@ export default function Home() {
           ))}
         </ul>
       </Section>
+
+      {latestNews.length > 0 && (
+        <Section
+          title="Latest AI news"
+          browseHref="/news"
+          browseLabel="All news"
+        >
+          <ContentGrid>
+            {latestNews.map((item) => (
+              <ContentCard key={item.href} item={item} showType={false} />
+            ))}
+          </ContentGrid>
+        </Section>
+      )}
 
       {latestGuides.length > 0 && (
         <Section

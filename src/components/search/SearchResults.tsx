@@ -46,7 +46,7 @@ export function SearchResults() {
           type="search"
           value={q}
           onChange={(e) => onChange(e.target.value)}
-          placeholder="Search guides, tools, glossary, agents, skills, commands…"
+          placeholder="Search guides, news, tools, glossary, agents, skills, commands…"
           aria-label="Search AgentsCamp"
           autoFocus
           className="flex-1 bg-transparent outline-none placeholder:text-muted-foreground"
@@ -67,7 +67,7 @@ export function SearchResults() {
         {ready && q && results.length === 0 && (
           <EmptyState
             title={`No results for \u201C${q}\u201D`}
-            description="Try fewer or more general words. Every guide, tool, glossary term, agent, skill and command is indexed."
+            description="Try fewer or more general words. Every guide, news report, tool, glossary term, agent, skill and command is indexed."
             action={
               <>
                 <Button asChild>

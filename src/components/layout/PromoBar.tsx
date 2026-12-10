@@ -21,6 +21,8 @@ function isListing(pathname: string): boolean {
       return rest.length === 0;
     case "glossary":
       return !sub;
+    case "news":
+      return !sub || sub === "page";
     case "tools":
       // /tools/<slug> is a tool page; these are the directory's listings.
       return !sub || sub === "page" || sub === "category" || sub === "pricing";

@@ -19,7 +19,9 @@ const sponsorImageSchema = z.object({
 const sponsorMatchSchema = z.object({
   paths: z.array(z.string().startsWith("/")).optional(),
   types: z
-    .array(z.enum(["agent", "skill", "guide", "tool", "command", "glossary"]))
+    .array(
+      z.enum(["agent", "skill", "guide", "tool", "command", "glossary", "news"]),
+    )
     .optional(),
   categories: z.array(z.string().min(1)).optional(),
   topics: z.array(z.string().min(1)).optional(),

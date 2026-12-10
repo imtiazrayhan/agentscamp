@@ -189,6 +189,27 @@ export const listingSeo: Record<ContentTypeId, ListingSeo> = {
       },
     ],
   },
+  news: {
+    seoTitle: "AI News, Model Releases & Recaps",
+    seoDescription:
+      "High-signal coverage of {count} notable AI releases, model updates, tools, APIs, and weekly and monthly recaps — verified against primary sources.",
+    intro:
+      "Filtered coverage of the AI updates that actually matter: major model launches, API and pricing changes, coding-agent milestones, and weekly and monthly recaps compiled from daily monitoring. Every report links directly to primary announcements, docs, or release notes.",
+    faq: [
+      {
+        q: "What makes an AI update notable enough to publish here?",
+        a: "Standalone posts are reserved for meaningful changes: major model releases, breaking API or pricing updates, notable coding-agent or tool launches, and research breakthroughs. Smaller point releases and incremental updates are logged daily and rolled into weekly and monthly recaps.",
+      },
+      {
+        q: "How are weekly and monthly recaps compiled?",
+        a: "Every day we monitor official lab announcements, release feeds, and changelogs and log all vetted updates. Weekly recaps synthesize the past seven days of notable and incremental updates; monthly recaps highlight the broader shifts and milestones across the month.",
+      },
+      {
+        q: "How do I subscribe to AgentsCamp AI news?",
+        a: "Subscribe directly via the News RSS feed at /news/feed.xml, or use the site-wide /feed.xml feed. Every news post also has a plain Markdown twin at /news/<slug>.md.",
+      },
+    ],
+  },
 };
 
 /**

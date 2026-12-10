@@ -3,6 +3,7 @@ import type {
   ContentItem,
   GlossaryItem,
   GuideItem,
+  NewsItem,
 } from "@/lib/content/types";
 import { titleCaseLabel } from "@/lib/format";
 import { site } from "@/lib/site";
@@ -22,8 +23,8 @@ import { isItemIndexable } from "./indexability";
 export function buildMetadata(item: ContentItem): Metadata {
   const title = pageTitle(item);
   const description = metaDescription(item);
-  const isArticle = item.type === "guide";
-  const author = (item as GuideItem).author ?? site.name;
+  const isArticle = item.type === "guide" || item.type === "news";
+  const author = (item as GuideItem | NewsItem).author ?? site.name;
   const authorMetadata = {
     name: author,
     url: author === site.name ? "/about" : "/about#who-writes-this",
@@ -40,7 +41,13 @@ export function buildMetadata(item: ContentItem): Metadata {
       canonical: item.href,
       types: {
         "text/markdown": `${item.href}.md`,
-        "application/rss+xml": `${site.url}${item.type === "guide" ? "/guides/feed.xml" : "/feed.xml"}`,
+        "application/rss+xml": `${site.url}${
+          item.type === "guide"
+            ? "/guides/feed.xml"
+            : item.type === "news"
+              ? "/news/feed.xml"
+              : "/feed.xml"
+        }`,
       },
     },
     ...(isArticle ? { authors: [authorMetadata] } : {}),

@@ -41,6 +41,7 @@ export function buildNav(
         })),
     },
     typeItem(contentTypes.guide),
+    typeItem(contentTypes.news),
     typeItem(contentTypes.tool),
     typeItem(contentTypes.glossary),
     {

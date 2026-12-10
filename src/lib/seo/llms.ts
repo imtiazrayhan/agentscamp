@@ -33,11 +33,11 @@ export function buildLlmsIndex(): string {
     "",
     `> ${site.description}`,
     "",
-    "Guides, a tool directory, and a glossary for anyone working with AI, plus agents, skills, and commands that are copy-paste/installable and format-validated for Claude Code. Every content page has a clean Markdown twin: add `.md` to its URL, or request the page with `Accept: text/markdown`. Each section below links that type's full index.",
+    "Guides, AI news and recaps, a tool directory, and a glossary for anyone working with AI, plus agents, skills, and commands that are copy-paste/installable and format-validated for Claude Code. Every content page has a clean Markdown twin: add `.md` to its URL, or request the page with `Accept: text/markdown`. Each section below links that type's full index.",
     "",
     "## Search",
     "",
-    `- [Search for Agents API](${AGENT_SEARCH_ENDPOINT}): GET with \`q\` (keywords or natural language), optional \`type\` (\`guide|tool|glossary|agent|skill|command\`) and \`limit\` (\`1-20\`, default \`10\`). Returns retrieved Markdown chunks with source URLs, \`.md\` twins, and CLI install commands.`,
+    `- [Search for Agents API](${AGENT_SEARCH_ENDPOINT}): GET with \`q\` (keywords or natural language), optional \`type\` (\`guide|news|tool|glossary|agent|skill|command\`) and \`limit\` (\`1-20\`, default \`10\`). Returns retrieved Markdown chunks with source URLs, \`.md\` twins, and CLI install commands.`,
     "",
   ];
 
@@ -78,6 +78,7 @@ export function buildLlmsIndex(): string {
     `- [Full content](${site.url}/llms-full.txt): every page concatenated as Markdown`,
     `- [How to use](${site.url}/how-to-use): installing agents, skills, and commands`,
     `- [RSS feed](${site.url}/feed.xml): newest additions`,
+    `- [News RSS feed](${site.url}/news/feed.xml): notable AI updates and recaps`,
     "",
   );
 

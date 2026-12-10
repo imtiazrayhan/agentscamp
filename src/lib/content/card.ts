@@ -5,6 +5,7 @@ import type {
   ToolItem,
   CommandItem,
   GlossaryItem,
+  NewsItem,
   ContentItem,
 } from "./types";
 
@@ -40,7 +41,8 @@ export type CardItem =
   | Pick<GuideItem, Base | "readingTime" | "author" | "depth">
   | Pick<ToolItem, Base | "pricing">
   | Pick<CommandItem, Base | "argumentHint">
-  | Pick<GlossaryItem, Base>;
+  | Pick<GlossaryItem, Base>
+  | Pick<NewsItem, Base | "kind" | "readingTime" | "author">;
 
 export function toCard(i: ContentItem): CardItem {
   const base = {
@@ -80,5 +82,14 @@ export function toCard(i: ContentItem): CardItem {
       return { ...base, type: "command", argumentHint: i.argumentHint };
     case "glossary":
       return { ...base, type: "glossary" };
+    case "news":
+      return {
+        ...base,
+        type: "news",
+        category: i.category,
+        kind: i.kind,
+        readingTime: i.readingTime,
+        author: i.author,
+      };
   }
 }

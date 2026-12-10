@@ -5,6 +5,7 @@ import {
   Wrench,
   TerminalSquare,
   Library,
+  Newspaper,
   type LucideIcon,
 } from "lucide-react";
 import type { Accent, ContentTypeId } from "./types";
@@ -114,12 +115,25 @@ export const contentTypes: Record<ContentTypeId, ContentTypeDef> = {
       "Plain-language definitions of the AI and LLM-engineering terms you'll meet across the hub — answer-first, with the deeper guide linked.",
     install: "none",
   },
+  news: {
+    id: "news",
+    label: "News",
+    singular: "News",
+    basePath: basePaths.news,
+    icon: Newspaper,
+    accent: "indigo",
+    tagline: "Notable AI releases & recaps",
+    description:
+      "High-signal coverage of major AI model launches, tools, API updates, and weekly and monthly recaps verified against primary sources.",
+    install: "none",
+  },
 };
 
 // Content-first order: editorial types lead, installables follow. Drives nav,
 // footer, homepage bento, palette groups, and llms.txt sections.
 export const contentTypeList: ContentTypeDef[] = [
   contentTypes.guide,
+  contentTypes.news,
   contentTypes.tool,
   contentTypes.glossary,
   contentTypes.agent,

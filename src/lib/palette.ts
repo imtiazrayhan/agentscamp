@@ -36,4 +36,5 @@ export const OG_ACCENT_INK: Record<Accent, string> = {
   amber: "#fcd34d",
   violet: "#c4b5fd",
   sky: "#7dd3fc",
+  indigo: "#a5b4fc",
 };

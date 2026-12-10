@@ -13,14 +13,16 @@ export function ArticleMeta({
   updated,
   reviewed,
   readingTime,
-  cornerstone,
+  cornerstone = false,
+  badge,
 }: {
   author?: string;
   date?: string;
   updated?: string;
   reviewed?: string;
   readingTime: number;
-  cornerstone: boolean;
+  cornerstone?: boolean;
+  badge?: string;
 }) {
   const dates = pageDates({ date, updated, reviewed });
   const items: React.ReactNode[] = [];
@@ -51,7 +53,8 @@ export function ArticleMeta({
       </>,
     );
   items.push(<>{readingTime} min read</>);
-  if (cornerstone)
+  if (badge) items.push(<span className="text-foreground">{badge}</span>);
+  else if (cornerstone)
     items.push(<span className="text-foreground">In-depth guide</span>);
 
   // Each separator travels with the item after it, so a wrapped line on a

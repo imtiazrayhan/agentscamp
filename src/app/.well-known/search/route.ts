@@ -40,7 +40,7 @@ function usageMarkdown(error?: string): string {
   lines.push(
     `# ${site.name} Search for Agents`,
     "",
-    `Search guides, AI tools, glossary terms, and installable Claude Code agents, skills, and commands across ${site.name}. Returns retrieved Markdown chunks (not an LLM-generated summary).`,
+    `Search guides, AI news, AI tools, glossary terms, and installable Claude Code agents, skills, and commands across ${site.name}. Returns retrieved Markdown chunks (not an LLM-generated summary).`,
     "",
     "## Usage",
     "",

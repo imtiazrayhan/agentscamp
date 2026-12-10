@@ -14,6 +14,7 @@ import {
   toolCategoryCollection,
 } from "@/lib/seo/collections";
 import { isItemIndexable } from "@/lib/seo/indexability";
+import { flatTypes } from "@/lib/content/paths";
 import { site } from "@/lib/site";
 
 /**
@@ -48,7 +49,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   // Indexable category landings for the categorized types (flat types have none).
   for (const def of contentTypeList) {
-    if (def.id === "tool" || def.id === "glossary") continue;
+    if (flatTypes.has(def.id)) continue;
     for (const c of getCategories(def.id)) {
       const col = categoryCollection(def.id, c.slug);
       if (!col || col.noindex) continue;

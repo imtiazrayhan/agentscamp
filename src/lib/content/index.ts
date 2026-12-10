@@ -22,6 +22,7 @@ const ALL_TYPES: readonly ContentTypeId[] = [
   "tool",
   "command",
   "glossary",
+  "news",
 ];
 
 const EMPTY: ContentItem[] = [];
@@ -81,6 +82,7 @@ export function getCountsByType(): Record<ContentTypeId, number> {
       tool: getContentByType("tool").length,
       command: getContentByType("command").length,
       glossary: getContentByType("glossary").length,
+      news: getContentByType("news").length,
     };
   }
   return _counts;

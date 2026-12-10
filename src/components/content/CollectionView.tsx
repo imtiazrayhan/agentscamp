@@ -14,6 +14,7 @@ function countLabel(items: ContentItem[]): string {
   const types = new Set(items.map((i) => i.type));
   if (types.size !== 1) return `${n} ${n === 1 ? "item" : "items"}`;
   const def = contentTypes[items[0].type];
+  if (def.id === "news") return `${n} ${n === 1 ? "news report" : "news reports"}`;
   const plural = def.id === "glossary" ? "terms" : def.label;
   return `${n} ${(n === 1 ? def.singular : plural).toLowerCase()}`;
 }

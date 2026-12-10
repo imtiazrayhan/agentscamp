@@ -3,7 +3,7 @@ import { Clock, Wrench, ExternalLink } from "lucide-react";
 import type { CardItem } from "@/lib/content/card";
 import { contentTypes } from "@/lib/content/registry";
 import { getColorClasses, cn } from "@/lib/utils";
-import { formatDate } from "@/lib/format";
+import { formatDate, titleCaseLabel } from "@/lib/format";
 import { Badge } from "@/components/ui/badge";
 import { Panel } from "@/components/ui/panel";
 import { Eyebrow } from "@/components/ui/eyebrow";
@@ -61,6 +61,25 @@ function Footer({ item }: { item: CardItem }) {
           {item.argumentHint && <span>{item.argumentHint}</span>}
         </div>
       );
+    case "news": {
+      const label =
+        item.kind === "weekly"
+          ? "Weekly recap"
+          : item.kind === "monthly"
+            ? "Monthly recap"
+            : titleCaseLabel(item.category);
+      return (
+        <div className="flex flex-wrap items-center gap-2">
+          <Badge variant="outline">{label}</Badge>
+          <span className={`inline-flex items-center gap-1.5 ${meta}`}>
+            {item.date && <span>{formatDate(item.date)}</span>}
+            {item.date && <span>·</span>}
+            <Clock className="size-3" />
+            {item.readingTime}m read
+          </span>
+        </div>
+      );
+    }
   }
 }
 

@@ -34,6 +34,7 @@ const PLURAL: Record<ContentTypeId, string> = {
   tool: "tools",
   command: "commands",
   glossary: "glossary",
+  news: "news",
 };
 const INSTALLABLE: ContentTypeId[] = ["agent", "skill", "command"];
 
@@ -90,6 +91,10 @@ for (const def of contentTypeList) {
   const plural = PLURAL[type];
   const collection = byType[type];
   if (!collection || collection.length === 0) {
+    if (type === "news") {
+      counts[plural] = 0;
+      continue;
+    }
     throw new Error(`No items loaded for ${plural} — refusing to build an empty mirror`);
   }
   counts[plural] = collection.length;

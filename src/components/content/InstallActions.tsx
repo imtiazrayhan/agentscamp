@@ -49,7 +49,7 @@ export function InstallActions({ item }: { item: ContentItem }) {
     );
   }
 
-  if (item.type === "guide") {
+  if (item.type === "guide" || item.type === "news") {
     return <MarkdownLink item={item} />;
   }
 

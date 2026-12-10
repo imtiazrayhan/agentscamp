@@ -72,7 +72,7 @@ export function CommandPalette({
         <Command.Input
           value={query}
           onValueChange={setQuery}
-          placeholder="Search guides, tools, glossary, agents, skills, commands…"
+          placeholder="Search guides, news, tools, glossary, agents, skills, commands…"
           className="h-14 flex-1 bg-transparent text-base text-foreground outline-none placeholder:text-muted-foreground"
         />
         <kbd className="hidden rounded-md bg-secondary px-1.5 py-0.5 font-mono text-xs leading-none text-muted-foreground sm:inline">

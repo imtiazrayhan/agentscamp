@@ -61,6 +61,12 @@ function sortItems(items: CardItem[], sort: SortKey): CardItem[] {
  * the pagination renders real links, so crawlers reach every card. Filtering or
  * re-sorting switches to client paging in `?page=`.
  */
+export interface FilterOption {
+  value: string;
+  label: string;
+  count: number;
+}
+
 export function ListingView({
   items,
   pageSize = 24,
@@ -68,6 +74,8 @@ export function ListingView({
   defaultSort,
   initialPage = 1,
   basePath,
+  kindFilters,
+  categoryFilters,
 }: {
   items: CardItem[];
   pageSize?: number;
@@ -77,22 +85,37 @@ export function ListingView({
   initialPage?: number;
   /** Listing base path; enables link pagination when browsing unfiltered. */
   basePath?: string;
+  /** Optional cadence/kind filter pills (used on /news). */
+  kindFilters?: FilterOption[];
+  /** Optional category filter pills (used on flat types without category routes). */
+  categoryFilters?: FilterOption[];
 }) {
   const [query, setQuery] = useState("");
+  const [kind, setKind] = useState("");
+  const [category, setCategory] = useState("");
   const [sort, setSort] = useState<SortKey>(defaultSort);
   // Page within filtered / re-sorted results; browsing uses `initialPage`.
   const [page, setPage] = useState(1);
   const hydrated = useRef(false);
-  const browsing = !query.trim() && sort === defaultSort;
+  const browsing =
+    !query.trim() && !kind && !category && sort === defaultSort;
 
   const readUrl = useCallback(() => {
     const p = new URLSearchParams(window.location.search);
     const s = p.get("sort");
+    const k = p.get("kind") ?? "";
+    const c = p.get("category") ?? "";
     setQuery(p.get("q") ?? "");
+    setKind(
+      kindFilters?.some((f) => f.value === k) ? k : "",
+    );
+    setCategory(
+      categoryFilters?.some((f) => f.value === c) ? c : "",
+    );
     setSort(s && sorts.includes(s as SortKey) ? (s as SortKey) : defaultSort);
     const n = Number(p.get("page"));
     setPage(Number.isFinite(n) && n > 0 ? n : 1);
-  }, [sorts, defaultSort]);
+  }, [sorts, defaultSort, kindFilters, categoryFilters]);
 
   // State starts at the server defaults so the hydration render matches the
   // prerendered HTML exactly; URL params are applied one frame later.
@@ -115,6 +138,8 @@ export function ListingView({
     const write = () => {
       const p = new URLSearchParams();
       if (query) p.set("q", query);
+      if (kind) p.set("kind", kind);
+      if (category) p.set("category", category);
       if (sort !== defaultSort) p.set("sort", sort);
       if (!browsing && page > 1) p.set("page", String(page));
       const qs = p.toString();
@@ -127,20 +152,27 @@ export function ListingView({
     if (!typing) return write();
     const t = setTimeout(write, 200);
     return () => clearTimeout(t);
-  }, [query, sort, page, defaultSort, browsing]);
+  }, [query, kind, category, sort, page, defaultSort, browsing]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
-    const matched = q
-      ? items.filter(
-          (i) =>
-            i.title.toLowerCase().includes(q) ||
-            i.description.toLowerCase().includes(q) ||
-            i.tags.some((t) => t.toLowerCase().includes(q)),
-        )
-      : items;
+    let matched = items;
+    if (kind) {
+      matched = matched.filter((i) => "kind" in i && i.kind === kind);
+    }
+    if (category) {
+      matched = matched.filter((i) => i.category === category);
+    }
+    if (q) {
+      matched = matched.filter(
+        (i) =>
+          i.title.toLowerCase().includes(q) ||
+          i.description.toLowerCase().includes(q) ||
+          i.tags.some((t) => t.toLowerCase().includes(q)),
+      );
+    }
     return sortItems(matched, sort);
-  }, [items, query, sort]);
+  }, [items, query, kind, category, sort]);
 
   const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
   const current = Math.min(browsing ? initialPage : page, totalPages);
@@ -151,6 +183,96 @@ export function ListingView({
 
   return (
     <div>
+      {kindFilters && kindFilters.length > 1 && (
+        <div
+          className="mb-4 flex flex-wrap gap-2"
+          role="group"
+          aria-label="Filter by format"
+        >
+          <button
+            type="button"
+            onClick={() => {
+              setKind("");
+              setPage(1);
+            }}
+            aria-pressed={!kind}
+            className={
+              !kind
+                ? "cursor-pointer rounded-md bg-primary px-3 py-1.5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary-hover"
+                : "cursor-pointer rounded-md bg-secondary px-3 py-1.5 text-sm text-secondary-foreground transition-colors hover:bg-secondary-hover"
+            }
+          >
+            All ({items.length})
+          </button>
+          {kindFilters.map((f) => {
+            const active = kind === f.value;
+            return (
+              <button
+                key={f.value}
+                type="button"
+                onClick={() => {
+                  setKind(active ? "" : f.value);
+                  setPage(1);
+                }}
+                aria-pressed={active}
+                className={
+                  active
+                    ? "cursor-pointer rounded-md bg-primary px-3 py-1.5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary-hover"
+                    : "cursor-pointer rounded-md bg-secondary px-3 py-1.5 text-sm text-secondary-foreground transition-colors hover:bg-secondary-hover"
+                }
+              >
+                {f.label} ({f.count})
+              </button>
+            );
+          })}
+        </div>
+      )}
+
+      {categoryFilters && categoryFilters.length > 1 && (
+        <div
+          className="mb-6 flex flex-wrap gap-2"
+          role="group"
+          aria-label="Filter by topic area"
+        >
+          <button
+            type="button"
+            onClick={() => {
+              setCategory("");
+              setPage(1);
+            }}
+            aria-pressed={!category}
+            className={
+              !category
+                ? "cursor-pointer rounded-md bg-primary px-3 py-1.5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary-hover"
+                : "cursor-pointer rounded-md bg-secondary px-3 py-1.5 text-sm text-secondary-foreground transition-colors hover:bg-secondary-hover"
+            }
+          >
+            All topics
+          </button>
+          {categoryFilters.map((f) => {
+            const active = category === f.value;
+            return (
+              <button
+                key={f.value}
+                type="button"
+                onClick={() => {
+                  setCategory(active ? "" : f.value);
+                  setPage(1);
+                }}
+                aria-pressed={active}
+                className={
+                  active
+                    ? "cursor-pointer rounded-md bg-primary px-3 py-1.5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary-hover"
+                    : "cursor-pointer rounded-md bg-secondary px-3 py-1.5 text-sm text-secondary-foreground transition-colors hover:bg-secondary-hover"
+                }
+              >
+                {f.label} ({f.count})
+              </button>
+            );
+          })}
+        </div>
+      )}
+
       <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center">
         <div className="relative w-full sm:max-w-sm">
           <Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
@@ -217,25 +339,43 @@ export function ListingView({
             />
           )}
         </>
+      ) : items.length === 0 ? (
+        <EmptyState
+          title="No reports published yet"
+          description="Notable updates and weekly or monthly recaps appear here as soon as they clear primary-source verification."
+          action={
+            <Button asChild variant="outline">
+              <Link href="/guides">Browse guides</Link>
+            </Button>
+          }
+        />
       ) : (
         <EmptyState
-          title={`No matches for \u201C${query}\u201D`}
+          title={
+            query.trim()
+              ? `No matches for \u201C${query}\u201D`
+              : "No matching items"
+          }
           description={`Nothing in this list matches that filter. Clear it to see all ${items.length}, or search the whole site.`}
           action={
             <>
               <Button
                 onClick={() => {
                   setQuery("");
+                  setKind("");
+                  setCategory("");
                   setPage(1);
                 }}
               >
-                Clear filter
+                Clear filters
               </Button>
-              <Button asChild variant="outline">
-                <Link href={`/search?q=${encodeURIComponent(query)}`}>
-                  Search everything
-                </Link>
-              </Button>
+              {query.trim() && (
+                <Button asChild variant="outline">
+                  <Link href={`/search?q=${encodeURIComponent(query)}`}>
+                    Search everything
+                  </Link>
+                </Button>
+              )}
             </>
           }
         />

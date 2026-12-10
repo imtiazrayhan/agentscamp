@@ -40,6 +40,7 @@ import type {
   ContentItem,
   ContentTypeId,
   GuideItem,
+  NewsItem,
   ToolItem,
 } from "../src/lib/content/types";
 
@@ -144,6 +145,7 @@ function run() {
     groups.tool = getContentByType("tool");
     groups.command = getContentByType("command");
     groups.glossary = getContentByType("glossary");
+    groups.news = getContentByType("news");
   } catch (e) {
     err((e as Error).message);
     return;
@@ -177,7 +179,8 @@ function run() {
     if (
       item.type === "guide" ||
       item.type === "tool" ||
-      item.type === "glossary"
+      item.type === "glossary" ||
+      item.type === "news"
     ) {
       const dlen = (item.seoDescription ?? item.description).length;
       if (dlen > 320) err(`${id}: description too long (${dlen} > 320)`);
@@ -282,6 +285,32 @@ function run() {
     }
   }
 
+  // news-specific: primary source integrity, no search-redirect URLs, min depth
+  const FORBIDDEN_REDIRECT =
+    /vertexaisearch\.cloud\.google\.com|grounding-api-redirect/i;
+  for (const n of groups.news as NewsItem[]) {
+    const sourceUrls = new Set(n.sources.map((source) => source.url));
+    if (sourceUrls.size !== n.sources.length)
+      err(`news/${n.slug}: duplicate source URL`);
+    for (const source of n.sources) {
+      if (FORBIDDEN_REDIRECT.test(source.url)) {
+        err(
+          `news/${n.slug}: source URL must be a direct canonical link, not a grounding redirect (${source.url})`,
+        );
+      }
+    }
+    for (const link of markdown.get(n.href)?.links ?? []) {
+      if (FORBIDDEN_REDIRECT.test(link.url)) {
+        err(
+          `news/${n.slug}: body link must be a direct canonical link, not a grounding redirect (${link.url})`,
+        );
+      }
+    }
+    if (n.wordCount < 120) {
+      err(`news/${n.slug}: body too short (${n.wordCount} words < 120)`);
+    }
+  }
+
   // tool-specific: alternativeTo should resolve to a known tool slug
   const toolSlugs = new Set((groups.tool as ToolItem[]).map((t) => t.slug));
   for (const t of groups.tool as ToolItem[]) {
@@ -330,6 +359,7 @@ function run() {
     "/llms-full.txt",
     "/feed.xml",
     "/guides/feed.xml",
+    "/news/feed.xml",
     "/sitemap.xml",
   ]);
   for (const def of Object.values(contentTypes)) validRoutes.add(def.basePath);
@@ -410,6 +440,9 @@ function run() {
     }
   }
   for (const item of all) {
+    // News reports are chronological dispatches discovered via /news, the home
+    // feed, and /news/feed.xml (weekly/monthly recaps backlink them afterward).
+    if (item.type === "news") continue;
     if (contextualIncoming.get(item.href)?.size === 0) {
       err(`${contentId(item)} has no contextual inbound link from other content`);
     }
@@ -429,11 +462,12 @@ function run() {
     "tool",
     "command",
     "glossary",
+    "news",
   ];
   for (const type of typeList) {
     const items = groups[type];
     const g = collectionGraph({
-      path: `/${type === "agent" ? "agents" : type === "skill" ? "skills" : type === "guide" ? "guides" : type === "tool" ? "tools" : type === "glossary" ? "glossary" : "commands"}`,
+      path: contentTypes[type].basePath,
       name: type,
       description: "x",
       items,
@@ -518,6 +552,7 @@ function checkPaletteMirror() {
     amber: "--amber-300",
     violet: "--violet-300",
     sky: "--sky-300",
+    indigo: "--indigo-300",
   };
   const actual: Record<string, string> = {
     ...OG_SURFACE,

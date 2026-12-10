@@ -5,6 +5,7 @@ import {
   toolFrontmatter,
   commandFrontmatter,
   glossaryFrontmatter,
+  newsFrontmatter,
 } from "./schemas";
 import {
   loadCategorized,
@@ -24,6 +25,7 @@ import type {
   ToolItem,
   CommandItem,
   GlossaryItem,
+  NewsItem,
   ContentItem,
   FaqEntry,
   HowtoStep,
@@ -190,6 +192,27 @@ export function loadGlossary(): GlossaryItem[] {
   });
 }
 
+export function loadNews(): NewsItem[] {
+  return loadFlat("news").map((doc) => {
+    const fm = parseOrThrow<Record<string, unknown>>(newsFrontmatter, doc);
+    return {
+      type: "news",
+      kind: fm.kind as NewsItem["kind"],
+      category: fm.category as NewsItem["category"],
+      title: fm.title as string,
+      description: fm.description as string,
+      color: fm.color as NewsItem["color"],
+      author: fm.author as string | undefined,
+      sources: (fm.sources as NewsItem["sources"]) ?? [],
+      readingTime: readingTime(doc.body),
+      wordCount: wordCount(doc.body),
+      href: hrefFor("news", "", doc.slug),
+      body: doc.body,
+      ...base(doc, fm),
+    } satisfies NewsItem;
+  });
+}
+
 export const loaders = {
   agent: loadAgents,
   skill: loadSkills,
@@ -197,6 +220,7 @@ export const loaders = {
   tool: loadTools,
   command: loadCommands,
   glossary: loadGlossary,
+  news: loadNews,
 } as const;
 
 export function loadAllByType(): Record<string, ContentItem[]> {
@@ -207,5 +231,6 @@ export function loadAllByType(): Record<string, ContentItem[]> {
     tool: loadTools(),
     command: loadCommands(),
     glossary: loadGlossary(),
+    news: loadNews(),
   };
 }

@@ -34,6 +34,7 @@ const endpoints = [
   { href: "/sitemap.xml", label: "Sitemap" },
   { href: "/feed.xml", label: "RSS" },
   { href: "/guides/feed.xml", label: "Guides feed" },
+  { href: "/news/feed.xml", label: "News feed" },
 ];
 
 function TypeLink({ def, count }: { def: ContentTypeDef; count: number }) {
@@ -113,6 +114,7 @@ export function Footer() {
         <div className="grid grid-cols-2 gap-x-8 gap-y-10 md:grid-cols-4">
           <Column title="Read">
             <TypeLink def={contentTypes.guide} count={counts.guide} />
+            <TypeLink def={contentTypes.news} count={counts.news} />
             <TypeLink def={contentTypes.tool} count={counts.tool} />
             <TypeLink def={contentTypes.glossary} count={counts.glossary} />
             <TextLink href="/topics">Topics</TextLink>
