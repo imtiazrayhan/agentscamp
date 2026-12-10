@@ -1,3 +1,20 @@
+# AI News Series (`/news`) & Scheduled `launchd` Automation — 2026-12-11 — DONE, pushed to master
+
+Goal: launch a dedicated AI News series on AgentsCamp (focused standalone articles for high-signal updates plus weekly & monthly recaps compiled from daily monitoring) powered by local macOS `launchd` jobs invoking headless `agy -p`.
+
+## Done
+- **Dedicated `/news` content type & UI:** Added flat `ContentTypeId: "news"` (`/news/[slug]`, `NewsArticle` JSON-LD, `indigo` accent tokens + palette mirror, `/news/feed.xml`, `/news/llms.txt`, Markdown twins, cadence + topic filters in `ListingView`/`TypeListing`, `NewsDetail.tsx`, 12-col homepage bento + Latest AI news section, nav/footer/search/IndexNow/mirror integration).
+- **Validator & link-policy hardening (`scripts/validate-content.ts`, `scripts/check-external-links.ts`):** Required >=1 canonical primary source per news post (`sources.min(1)`), blocked Google grounding redirect URLs (`vertexaisearch.cloud.google.com` / `grounding-api-redirect`), enforced >=120-word body minimum, exempted chronological news dispatches from the inbound-body-link orphan gate, and extended dofollow citation checks to `news` sources.
+- **Local automation pipeline (gitignored under `scripts/news/` and `data/news-ledger/`):**
+  - `scripts/news/sources.ts` + `scripts/news/collect.ts`: deterministic 30-source primary collector (official lab RSS/Atom, Anthropic/Mistral/Cursor news pages, coding-agent/SDK/MCP/inference GitHub Releases, HN AI top stories) with 60-day URL deduplication and prerelease noise filtering.
+  - `scripts/news/ledger.ts`: Zod-validated persistent daily findings ledger (`data/news-ledger/YYYY-MM-DD.json`) + weekly/monthly window compiler + idempotency markers.
+  - `scripts/news/run.sh` + `scripts/news/prompts/{daily,weekly,monthly}.md`: headless `agy -p` runner with wake-DNS retry, staggered lockfile serialization, isolated git worktree (`~/.cache/agentscamp-news/worktree`), strict path allowlist (`src/content/news/*.md` only), bare `validate` + `typecheck` + `eslint` + `build` gates, rebase-safe push to `origin/master`, and macOS notifications.
+- **macOS `launchd` agents installed & loaded:** `com.agentscamp.news-daily` (08:30 daily), `com.agentscamp.news-weekly` (10:00 Sundays), `com.agentscamp.news-monthly` (10:30 1st of month).
+- **Inaugural 2026-12-11 daily run:** Collected 74 candidates from 30/30 sources (+2 supplemental), logged 22 vetted findings to `data/news-ledger/2026-12-11.json` (2 `publish`, 20 `recap-only`), and published `src/content/news/2026-12-11-google-gemini-transcribe-1.md` and `src/content/news/2026-12-11-google-ai-ultra-coding-agents-pilot.md`.
+- **Verification:** `npm run validate` (0 errors, 0 warnings across 1,090 items), `npm run typecheck`, `npx eslint src scripts`, and `npm run build` (`1,553/1,553` static pages + external-link policy OK across 1,533 pages / 1,540 citations).
+
+---
+
 # Abacus AI Agent Paid Placement in Best AI Agents 2026 — 2026-12-08 — DONE, pushed to master
 
 Goal: fulfill Abacus.AI Option 1 paid placement (full entry in `best-ai-agents-2026`) under the 2026-12-08 `rel="sponsored"` + on-page disclosure policy without affecting the legacy ChatLLM placement.
