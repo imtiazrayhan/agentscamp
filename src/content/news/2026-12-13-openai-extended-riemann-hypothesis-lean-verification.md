@@ -1,0 +1,85 @@
+---
+title: "OpenAI's Lean 4 Extended Riemann Hypothesis Proof Passes MIT Kernel Checks"
+description: "OpenAI releases 12 math manuscripts and 27 Lean 4 challenges including ERH and abc; MIT's Andrew Sutherland verifies all 2,008 modules across five kernels."
+kind: "update"
+category: "research"
+date: "2026-12-13"
+author: "Imtiaz Rayhan"
+topics:
+  - "ai-agents-systems"
+  - "llm-evals"
+  - "data-ml"
+audience:
+  - "ai-engineers"
+  - "developers"
+tags:
+  - "openai"
+  - "lean4"
+  - "formal-verification"
+  - "riemann-hypothesis"
+  - "ai-research"
+summary: "On December 12, 2026, OpenAI added 12 AI-generated math manuscripts and 27 Lean 4 Comparator challenges to openai/math, covering the Extended Riemann Hypothesis, abc, and Schanuel's conjecture. Hours later, MIT's Andrew Sutherland confirmed all 2,008 ERH and abc modules passed five Lean kernels."
+keyTakeaways:
+  - "OpenAI's December 12 update to github.com/openai/math (PR #8) adds 12 manuscripts across families 382–384 and 27 Lean 4 Comparator challenges produced by an unnamed internal OpenAI model."
+  - "MIT mathematician Andrew Sutherland—running checks with Claude Code on a 192-core AWS machine—independently audited all 1,081 ERH modules (199,784 lines of Lean) alongside 927 abc modules (2,008 modules total)."
+  - "Every theorem in the ERH and Hecke/Artin L-function challenges compiled in a no-network sandbox against byte-identical pristine Mathlib (d13f23b7), depending strictly on Lean's three standard axioms (propext, Classical.choice, Quot.sound)."
+  - "All 2,008 modules passed full kernel replays in leanchecker and lean4lean, plus Comparator verification across leanchecker-paranoid, nanoda, con-leche, and con-ron."
+  - "Sutherland explicitly cautions that kernel checks validate OpenAI's Lean challenge statements only—human mathematicians must still verify whether custom formal definitions match the claimed mathematical theorems."
+sources:
+  - title: "The extended Riemann hypothesis: verification status"
+    url: "https://math.mit.edu/~drew/erh/"
+    publisher: "Andrew Sutherland (MIT)"
+  - title: "Add December 12 mathematics manuscripts and Lean formalizations (PR #8)"
+    url: "https://github.com/openai/math/pull/8"
+    publisher: "OpenAI"
+  - title: "openai/math Release History (December 12, 2026)"
+    url: "https://github.com/openai/math/blob/main/history.md"
+    publisher: "OpenAI"
+  - title: "Family 384 Scope: The Extended Riemann Hypothesis for Dedekind Zeta Functions"
+    url: "https://github.com/openai/math/blob/main/lean/docs/384.md"
+    publisher: "OpenAI"
+related:
+  - "tool:claude-code"
+  - "glossary:reasoning-model"
+  - "guide:reasoning-effort-test-time-compute-budgeting"
+  - "guide:write-llm-evals"
+faq:
+  - q: "Does passing MIT's Lean 4 checks mean the Riemann Hypothesis is definitely proved?"
+    a: "The classical Riemann Hypothesis theorem in OpenAI's challenge file uses Mathlib's existing RiemannHypothesis definition and compiled with zero sorry statements and only Lean's three standard axioms across five independent proof checkers. However, Andrew Sutherland notes that automated kernel replay verifies the formal statements as written; mathematicians still need to audit all custom definitions (such as Dedekind zeta continuations and Hecke/Artin L-functions) and inspect the accompanying manuscripts."
+  - q: "Which OpenAI model produced the December 12 manuscripts and Lean proofs?"
+    a: "OpenAI's repository README states that the collection was produced by an unnamed internal OpenAI model—averaging roughly three hours of ChatGPT Pro thinking compute per result across the broader catalog—rather than a named public release."
+  - q: "How did MIT verify OpenAI's Lean formalization without trusting OpenAI's build environment?"
+    a: "Andrew Sutherland compiled OpenAI's challenge files against a separate, pristine copy of Mathlib (verifying all eight dependency directories were byte-identical), built the 2,008 solution modules in a no-network sandbox, inspected #print axioms, and replayed every module and export through leanchecker, lean4lean, leanchecker-paranoid, nanoda, con-leche, and con-ron."
+---
+
+On December 12, 2026, OpenAI published twelve new AI-generated mathematics manuscripts and 27 Lean 4 Comparator challenges in its public [`openai/math` repository](https://github.com/openai/math/pull/8)—including formal proofs targeting the **Extended Riemann Hypothesis (ERH)**, the classical **Riemann Hypothesis**, the **`abc` conjecture**, and **Schanuel's conjecture**. Hours later, MIT mathematician **Andrew Sutherland** published an [independent verification report](https://math.mit.edu/~drew/erh/) confirming that every module of OpenAI's ERH and `abc` formalizations passed five separate Lean proof kernels.
+
+## What OpenAI released
+
+Merged in [PR #8](https://github.com/openai/math/pull/8) at 17:28 UTC on December 12, the release spans three manuscript families generated by an unnamed internal OpenAI [reasoning model](/glossary/reasoning-model) (the repo notes that most results in its catalog average three hours of ChatGPT Pro thinking compute per result):
+
+- **Family 384 (Extended Riemann Hypothesis):** One manuscript and five formal theorems covering ERH for Dedekind zeta functions of all number fields, the classical Riemann Hypothesis (a Clay Millennium Prize Problem), the Generalized Riemann Hypothesis for primitive Dirichlet characters, and critical-line zero locations for finite-order Hecke and Artin $L$-functions.
+- **Family 383 (Diophantine problems):** Three manuscripts giving explicit effective bounds for the `abc` conjecture (including over number fields), an effective form of Vojta's truncated height inequality with applications to strong Bombieri–Lang, and effective Zilber–Pink results for mixed Shimura varieties.
+- **Family 382 (Arithmetic tensor geometry, periods, and transcendence):** Eight manuscripts building on OpenAI's November 24 work on the Euclidean geometry of tensors to tackle complex and $p$-adic Schanuel's conjecture, the four exponentials conjecture, the Mumford–Tate conjecture for abelian varieties, algebraic independence of odd zeta values, and the Leopoldt and Gross–Kuz'min conjectures.
+
+In [`history.md`](https://github.com/openai/math/blob/main/history.md), OpenAI noted that mathematician Levent Alpöge had announced on December 7, 2026 that he and a colleague used Claude to obtain results on several problems in families 383 and 384 by sharing formal Lean problem statements, and stated that OpenAI defers completely to the mathematics community on credit and precedence.
+
+## What MIT independently verified
+
+Working with [Claude Code](/tools/claude-code) on a 192-core AWS machine (AMD EPYC 9R45), Andrew Sutherland audited commit `0a7d702ba75d` of `openai/math` on Lean `v4.34.1` and Mathlib `d13f23b7` in a sandbox with no network access. The run covered **1,081 modules (199,784 lines of Lean)** for family 384 alongside **927 modules** of the `abc` proof (**2,008 modules total**):
+
+| Independent Check | Result | Verified Scope / Timing |
+| --- | --- | --- |
+| Sandboxed build (no network, Lean v4.34.1) | Pass | 210 s; 0 errors, 0 panics; source tree unchanged |
+| Pristine Mathlib byte-identity check | Pass | All 8 dependency directories byte-identical |
+| `#print axioms` audit on all 5 ERH theorems | Pass | Strictly `propext`, `Classical.choice`, `Quot.sound` |
+| Full per-module replay (`leanchecker` / `lean4lean`) | Pass | 2,008 / 2,008 modules accepted (192 s / 410 s) |
+| `lake comparator` multi-kernel export audit | Pass | `leanchecker-paranoid`, `nanoda`, `con-leche`, `con-ron` |
+
+Notably, Sutherland enabled `nanoda` on the Hecke/Artin challenge even though OpenAI's own Comparator configuration had `"enable_nanoda": false`, and every external kernel returned exit code 0 (`"Your solution is okay!"`).
+
+## The critical caveat and why it matters for AI builders
+
+Sutherland's report underscores an essential rule of formal verification: **passing every kernel check proves the Lean code validly derives the statements in OpenAI's challenge files—not automatically that custom definitions match the informal manuscripts.** While `OAI.NumberTheory.ExtendedRiemannHypothesis.riemannHypothesis` uses Mathlib's built-in `RiemannHypothesis` type directly, definitions written inside the challenge files (such as `IsDedekindZeta`, `HasHeckeEulerFactors`, and `HasArtinEulerFactors`) still require line-by-line human mathematical inspection to rule out vacuous or misaligned formalizations.
+
+For AI engineers, this milestone highlights a decisive shift in [test-time compute](/guides/advanced/reasoning-effort-test-time-compute-budgeting) and [evaluation design](/guides/evaluation/write-llm-evals): when frontier models generate 200,000-line artifacts that exceed human review bandwidth, machine-checkable specifications—and adversarial, multi-kernel verification harnesses like Comparator—become the only scalable ground truth.
