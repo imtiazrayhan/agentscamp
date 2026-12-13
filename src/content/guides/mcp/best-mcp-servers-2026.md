@@ -71,6 +71,8 @@ The big 2025–26 shift: vendors run their own hosted, OAuth'd servers now. Conn
 | [Cloudflare MCP](/tools/cloudflare-mcp) | The Code Mode API server (2,500 endpoints in ~1k tokens) plus product servers for docs, containers and browser; ten older domain servers are deprecated |
 | [Slack MCP Server](/tools/slack-mcp) | The community server you run yourself, with posting off by default; Slack's own hosted server at mcp.slack.com is the OAuth alternative |
 
+For media and video workflows specifically — pairing local FFmpeg/NLE MCP servers with hosted cloud editing and generative servers like Descript, Shotstack, fal, or ElevenCreative — see [Best MCP Servers for Editing Video with Claude or Cursor (2026)](/guides/mcp/best-mcp-servers-for-video-editing-2026) and [How to Generate AI Videos with MCP](/guides/mcp/how-to-generate-ai-videos-with-mcp).
+
 ## What didn't make the list, and why
 
 - **Archived reference servers** people still recommend — the original reference Slack and Postgres servers are read-only history; use Slack's hosted server or the community successors above.

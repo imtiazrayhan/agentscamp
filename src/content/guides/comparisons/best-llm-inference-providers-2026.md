@@ -4,8 +4,8 @@ description: "Groq, fal, Cerebras, Together AI, Fireworks, Applied Compute, Base
 seoTitle: "Best LLM Inference Providers (2026): Groq Alternatives Compared"
 author: "Imtiaz Rayhan"
 date: "2026-09-11"
-updated: "2026-12-01"
-reviewed: "2026-12-01"
+updated: "2026-12-13"
+reviewed: "2026-12-13"
 color: "green"
 topics: ["mlops-ai-infra", "llm-app-dev"]
 audience: ["ai-engineers"]
@@ -172,7 +172,7 @@ The API is "mostly compatible" with OpenAI's client libraries at `https://api.gr
 
 Beyond its media gallery, fal runs two infrastructure tiers for open-weight LLMs and custom models:
 
-- **fal Serverless (custom deployments and autoscaling):** Using Direct Server Mode ([external Docker server docs](https://fal.ai/docs/documentation/development/migrate-external-docker-server)), you can deploy an existing Dockerized **vLLM** or **SGLang** server directly without rewriting your HTTP wrapper — declare `exposed_port = 8000`, `min_concurrency`, `max_concurrency` and `keep_alive` in `pyproject.toml`, then ship with `fal deploy`. Replicas scale down to zero when idle and bill per second of active execution across NVIDIA **H100 SXM** (80 GB), **H200 SXM** (141 GB) and **B200** (192 GB) [machine types](https://fal.ai/docs/documentation/deployment/machine-types), including multi-GPU configurations and automatic GPU fallback lists (for example `["GPU-H200", "GPU-B200"]`).
+- **fal Serverless (custom deployments and autoscaling):** Using Direct Server Mode ([external Docker server docs](https://fal.ai/docs/documentation/development/migrate-external-docker-server)), you can deploy an existing Dockerized **vLLM** or **SGLang** server directly without rewriting your HTTP wrapper — declare `exposed_port = 8000`, `min_concurrency`, `max_concurrency` and `keep_alive` in `pyproject.toml`, then ship with `fal deploy`. Replicas scale down to zero when idle and bill per second of active execution across NVIDIA **H100 SXM** (80 GB), **H200 SXM** (141 GB) and **B200** (192 GB) [machine types](https://fal.ai/docs/documentation/deployment/machine-types), including multi-GPU configurations and automatic GPU fallback lists (for example `["GPU-H200", "GPU-B200"]`). For teams evaluating Blackwell Ultra capacity, fal also offers NVIDIA B300 serverless and reservation allocations via sales — see our comparison in [Where to Rent NVIDIA B300 GPUs in 2026](/guides/comparisons/where-to-rent-nvidia-b300-gpus-2026).
 - **fal Compute (dedicated GPUs with SSH):** For persistent serving, long-running fine-tuning or batch pipelines that need predictable dedicated hardware, [fal Compute](https://fal.ai/docs/documentation/compute/index) provisions continuous `1xH100-SXM` (80 GB VRAM, 1 TB SSD) and `8xH100-SXM` (640 GB VRAM, 8 TB SSD) instances with full root SSH access and optional InfiniBand multi-node networking within the same sector, billed at fixed hourly rates.
 
 **Verdict:** the production default for media features and a strong option when you want one platform for both generative media APIs and autoscaling custom vLLM/SGLang or dedicated H100 workloads. Because fal does not currently publish a managed per-token LLM API, treat its LLM path as bring-your-own-server (like Modal) — deploy vLLM or SGLang on fal Serverless or fal Compute for an OpenAI-compatible endpoint, or pair it with a per-token host below if you want managed chat endpoints out of the box.
@@ -189,7 +189,7 @@ The API is OpenAI-compatible "for many common workflows" at `https://api.cerebra
 
 ### Together AI: the open-model cloud with the most ways to buy
 
-[Together AI](/tools/together-ai) ([OpenAI API docs](https://docs.together.ai/docs/openai-api-compatibility)) serves open-weight chat, vision, image, audio, video, transcription, embedding, rerank and moderation models on NVIDIA GPUs up to GB200 NVL72. It sells capacity four ways: serverless per-token with a Batch API, Provisioned Throughput Units (fixed reserved capacity, priced per unit), Dedicated Inference on single-tenant GPUs, and GPU clusters.
+[Together AI](/tools/together-ai) ([OpenAI API docs](https://docs.together.ai/docs/openai-api-compatibility)) serves open-weight chat, vision, image, audio, video, transcription, embedding, rerank and moderation models on NVIDIA GPUs up to HGX B300 and GB300 NVL72 (compared in [Where to Rent NVIDIA B300 GPUs in 2026](/guides/comparisons/where-to-rent-nvidia-b300-gpus-2026)). It sells capacity four ways: serverless per-token with a Batch API, Provisioned Throughput Units (fixed reserved capacity, priced per unit), Dedicated Inference on single-tenant GPUs, and GPU clusters.
 
 The API is compatible with OpenAI's REST API and SDKs across chat, completions, vision, image generation, text-to-speech and embeddings at `https://api.together.ai/v1`. Fine-tuning covers LoRA (the default) and full fine-tuning with SFT and DPO, and you can deploy the result on a dedicated endpoint or download it. There's no free trial: the platform is prepaid and requires a minimum credit purchase before your first call.
 
@@ -221,7 +221,7 @@ On November 2, 2026, Applied Compute announced it had reached a $100 million ann
 
 ### Modal: programmable GPUs for everything around the model
 
-[Modal](/tools/modal) ([pricing](https://modal.com/pricing)) is serverless compute billed per second, from T4 to B300 GPUs plus CPU and memory. You declare the container image and GPU in Python, and Modal runs functions, web endpoints, batch jobs and Sandboxes for untrusted code. There's no hosted model catalogue: you deploy an inference server such as vLLM yourself, and the [scaffold-vllm-config](/commands/scaffold/scaffold-vllm-config) command generates a serving config with an OpenAI-compatible endpoint. Plans are Starter (with monthly free credits), Team and Enterprise.
+[Modal](/tools/modal) ([pricing](https://modal.com/pricing)) is serverless compute billed per second, from T4 to B300 GPUs (compared in [Where to Rent NVIDIA B300 GPUs in 2026](/guides/comparisons/where-to-rent-nvidia-b300-gpus-2026)) plus CPU and memory. You declare the container image and GPU in Python, and Modal runs functions, web endpoints, batch jobs and Sandboxes for untrusted code. There's no hosted model catalogue: you deploy an inference server such as vLLM yourself, and the [scaffold-vllm-config](/commands/scaffold/scaffold-vllm-config) command generates a serving config with an OpenAI-compatible endpoint. Plans are Starter (with monthly free credits), Team and Enterprise.
 
 **Verdict:** the choice when the model sits inside a larger Python workload, such as batch embedding, evaluation, RL loops or agent sandboxes, and you want per-second GPUs without Kubernetes. For plain tokens from a popular open model, a per-token host is less work.
 
