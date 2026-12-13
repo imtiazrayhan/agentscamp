@@ -169,8 +169,23 @@ function run() {
   }
 
   // --- per-item SEO/AEO/GEO hygiene ---
+  const NO_YEAR_SLUG_CUTOFF = "2026-12-13";
   for (const item of all) {
     const id = `${item.type}/${item.slug}`;
+
+    // Owner rule (2026-12-13): keep new evergreen URL slugs timeless so pages
+    // refresh in place year over year (titles/seoTitle may still carry a year;
+    // legacy pre-cutoff slugs and chronological /news dispatches are exempt).
+    if (
+      item.type !== "news" &&
+      item.date &&
+      item.date >= NO_YEAR_SLUG_CUTOFF &&
+      /(?:^|-)20\d{2}(?:-|$)/.test(item.slug)
+    ) {
+      err(
+        `${id}: slug contains a year (keep new evergreen URL slugs timeless)`,
+      );
+    }
 
     // Description hygiene applies to the EDITORIAL types only. For
     // agent/skill/command the `description` is the installable artifact field

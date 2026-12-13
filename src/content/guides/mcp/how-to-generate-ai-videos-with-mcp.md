@@ -74,7 +74,7 @@ sources:
   - title: "fal Serverless Overview"
     url: "https://fal.ai/serverless"
     publisher: "fal"
-related: ["guide:best-mcp-servers-for-video-editing-2026", "guide:best-ai-video-generators-2026", "guide:claude-code-mcp-setup", "guide:best-mcp-servers-2026", "guide:automate-ai-video-ads-with-claude", "tool:fal", "tool:claude-code", "tool:cursor", "tool:elevenlabs", "glossary:model-context-protocol", "glossary:text-to-video"]
+related: ["guide:best-mcp-servers-for-video-editing", "guide:best-ai-video-generators-2026", "guide:claude-code-mcp-setup", "guide:best-mcp-servers-2026", "guide:automate-ai-video-ads-with-claude", "tool:fal", "tool:claude-code", "tool:cursor", "tool:elevenlabs", "glossary:model-context-protocol", "glossary:text-to-video"]
 ---
 
 Most AI video pipelines stall on glue code: checking which model accepts an end frame, uploading a reference image to a CDN, polling a queue endpoint, checking per-second resolution pricing, and copying asset URLs between three browser tabs. Connecting an assistant such as [Claude Code](/tools/claude-code), Claude Desktop, [Cursor](/tools/cursor), or ChatGPT to a video-generation [Model Context Protocol](/glossary/model-context-protocol) server turns that orchestration into a structured tool loop inside one session.
@@ -171,7 +171,7 @@ We are making a 10-second 16:9 hardware launch reveal from ./assets/device-close
 4. Once approved, call submit_job (not run_model) for a slow studio dolly-in as the lid opens under crisp rim lighting, poll with check_job, and save the MP4 to ./renders/launch-reveal.mp4.
 ```
 
-**Guardrail:** Do not run dense 10px SaaS tables or tiny app copy through diffusion. Animate hero hardware or macro product angles via fal MCP, then composite pixel-sharp screen recordings and vector titles locally in FFmpeg or an NLE (see our [video editing MCP servers guide](/guides/mcp/best-mcp-servers-for-video-editing-2026)).
+**Guardrail:** Do not run dense 10px SaaS tables or tiny app copy through diffusion. Animate hero hardware or macro product angles via fal MCP, then composite pixel-sharp screen recordings and vector titles locally in FFmpeg or an NLE (see our [video editing MCP servers guide](/guides/mcp/best-mcp-servers-for-video-editing)).
 
 ## Generate a Commercial with an MCP
 
@@ -330,4 +330,4 @@ Ready to run your first AI video generation over MCP? Use this 5-minute launch c
 2. **Set your billing ceiling first:** Fund a modest prepaid credit balance (e.g., $20–$50) on [fal](/tools/fal) before letting an agent run multi-shot loops. Remember that prompt-level approval instructions are advisory only; your prepaid balance is the real self-serve hard cap (Enterprise plans can also enable [Spending Controls](https://fal.ai/docs/documentation/organizations/spending-controls) with alerts and ~1-minute auto-lock). Check **Active MCP account** at `fal.ai/dashboard/ai-tools` if you bill a team workspace.
 3. **Follow the safe 5-call rhythm:** `get_model_schema` → `get_pricing` → `submit_job` → `check_job` → `get_job_result`. Never resubmit on timeout, and inspect `request_id` in your dashboard if a client disconnects.
 4. **Control retention and privacy:** By default, fal CDN output URLs (`v3b.fal.media`) are public and expire permanently after **at least 7 days** (see [fal's media expiration docs](https://fal.ai/docs/documentation/model-apis/media-expiration)). Download keepers immediately, and pass `expiration_seconds` or `store_payload: false` on `submit_job` when working with confidential client briefs.
-5. **Know when to graduate to custom infrastructure:** Once an MCP prototype turns into a production product serving high traffic or custom open-weight pipelines, move from interactive MCP calls to programmatic SDKs or custom autoscaling GPU containers on [fal Serverless](https://fal.ai/serverless) (see [Where to Rent NVIDIA B300 GPUs in 2026](/guides/comparisons/where-to-rent-nvidia-b300-gpus-2026) and [Best AI Video Generators in 2026](/guides/comparisons/best-ai-video-generators-2026)).
+5. **Know when to graduate to custom infrastructure:** Once an MCP prototype turns into a production product serving high traffic or custom open-weight pipelines, move from interactive MCP calls to programmatic SDKs or custom autoscaling GPU containers on [fal Serverless](https://fal.ai/serverless) (see [Where to Rent NVIDIA B300 GPUs in 2026](/guides/comparisons/where-to-rent-nvidia-b300-gpus) and [Best AI Video Generators in 2026](/guides/comparisons/best-ai-video-generators-2026)).

@@ -17,7 +17,7 @@ topics: ["mlops-ai-infra", "multimodal-ai"]
 tags: ["inference", "image", "video", "diffusion", "generative-media"]
 featured: false
 alternativeTo: ["replicate", "modal", "baseten", "together-ai", "fireworks-ai"]
-related: ["guide:deploying-llms-to-production", "guide:self-host-vs-api-llm", "guide:best-llm-inference-providers-2026", "guide:where-to-rent-nvidia-b300-gpus-2026", "guide:how-to-generate-ai-videos-with-mcp", "guide:best-mcp-servers-for-video-editing-2026", "guide:add-image-understanding-to-your-app", "guide:vision-language-models-compared-2026"]
+related: ["guide:deploying-llms-to-production", "guide:self-host-vs-api-llm", "guide:best-llm-inference-providers-2026", "guide:where-to-rent-nvidia-b300-gpus", "guide:how-to-generate-ai-videos-with-mcp", "guide:best-mcp-servers-for-video-editing", "guide:add-image-understanding-to-your-app", "guide:vision-language-models-compared-2026"]
 summary: "fal is a generative-media and GPU inference cloud. It serves 1,000+ image, video, audio, and 3D models through one pay-per-output API with client SDKs, plus fal Serverless for autoscaling custom Docker, vLLM, or SGLang deployments on H100, H200, and B200 GPUs and fal Compute for dedicated H100 SXM instances with SSH."
 faq:
   - q: "What is fal?"
@@ -31,7 +31,7 @@ audience: ["ai-engineers", "designers"]
 
 fal is a **generative-media platform and inference cloud** for running diffusion and other media models fast. Instead of provisioning GPUs and building inference servers, you call a model — image generators like FLUX, video models, audio and text-to-speech, or 3D — through a single API and get results back. The platform hosts 1,000+ ready-to-run models in its gallery, with client SDKs for JavaScript, Python, and Swift.
 
-What sets fal apart is pairing **1,000+ production generative-media models** (tuned on its proprietary fal Inference Engine) with **autoscaling custom GPU infrastructure**. Alongside per-output media APIs, **fal Serverless** supports Direct Server Mode for deploying your own Dockerized vLLM or SGLang inference server with scale-to-zero on NVIDIA H100, H200, and B200 GPUs (plus NVIDIA B300 reservations arranged via fal's team — compared in [Where to Rent NVIDIA B300 GPUs in 2026](/guides/comparisons/where-to-rent-nvidia-b300-gpus-2026)), and **fal Compute** offers dedicated H100 SXM instances with full SSH access for persistent serving or training. See how it compares against Groq, Together, Fireworks, Baseten, and Modal in [The Best LLM Inference Providers in 2026](/guides/comparisons/best-llm-inference-providers-2026).
+What sets fal apart is pairing **1,000+ production generative-media models** (tuned on its proprietary fal Inference Engine) with **autoscaling custom GPU infrastructure**. Alongside per-output media APIs, **fal Serverless** supports Direct Server Mode for deploying your own Dockerized vLLM or SGLang inference server with scale-to-zero on NVIDIA H100, H200, and B200 GPUs (plus NVIDIA B300 reservations arranged via fal's team — compared in [Where to Rent NVIDIA B300 GPUs in 2026](/guides/comparisons/where-to-rent-nvidia-b300-gpus)), and **fal Compute** offers dedicated H100 SXM instances with full SSH access for persistent serving or training. See how it compares against Groq, Together, Fireworks, Baseten, and Modal in [The Best LLM Inference Providers in 2026](/guides/comparisons/best-llm-inference-providers-2026).
 
 ## Highlights
 
@@ -43,7 +43,7 @@ What sets fal apart is pairing **1,000+ production generative-media models** (tu
 
 ## In an AI-assisted workflow
 
-fal slots in as the media-generation backend behind an app or agent. You call a model by id and pass inputs, then handle the returned asset URLs — or connect directly from Claude, Cursor, ChatGPT, or Codex through the hosted fal MCP server (see [How to Generate AI Videos with MCP](/guides/mcp/how-to-generate-ai-videos-with-mcp) and [Best MCP Servers for Editing Video with Claude or Cursor](/guides/mcp/best-mcp-servers-for-video-editing-2026)). For whether a hosted API or self-hosting fits your case, see [Self-host vs. API](/guides/mlops/self-host-vs-api-llm).
+fal slots in as the media-generation backend behind an app or agent. You call a model by id and pass inputs, then handle the returned asset URLs — or connect directly from Claude, Cursor, ChatGPT, or Codex through the hosted fal MCP server (see [How to Generate AI Videos with MCP](/guides/mcp/how-to-generate-ai-videos-with-mcp) and [Best MCP Servers for Editing Video with Claude or Cursor](/guides/mcp/best-mcp-servers-for-video-editing)). For whether a hosted API or self-hosting fits your case, see [Self-host vs. API](/guides/mlops/self-host-vs-api-llm).
 
 ```ts
 import { fal } from "@fal-ai/client";
