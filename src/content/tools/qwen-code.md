@@ -95,4 +95,4 @@ OpenCode is the closest open-source peer, drawing on 200+ providers and offering
 - **Paying for models:** the tool costs nothing. Model access now comes from an Alibaba Cloud Coding Plan (a fixed monthly subscription), a Token Plan (usage-based, for teams), API keys for OpenAI-compatible (including self-hosted), Anthropic, Google GenAI or Vertex AI endpoints, or a local model.
 - **Benchmarks:** the README self-reports SWE-bench Verified results, such as a 77.33% average for v0.22.0 with Qwen 3.7 Max. Those are vendor numbers, so test on your own repo.
 
-See where it lands against the field in [the best Claude Code alternatives](/guides/comparisons/best-claude-code-alternatives-2026).
+See where it lands against the field in [the best Claude Code alternatives](/guides/comparisons/best-claude-code-alternatives-2026). For side-by-side switching trade-offs, browse [Qwen Code alternatives](/tools/qwen-code/alternatives).

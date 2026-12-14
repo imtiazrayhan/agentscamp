@@ -85,4 +85,4 @@ Quotas are not published as numbers. Google says rate limits vary by plan, trial
 
 Antigravity is mostly closed source. Only the Python SDK has an open licence, which matters if you moved from the Apache-2.0 Gemini CLI. It runs on macOS, Windows and Linux.
 
-Alternatives: [Cursor](/tools/cursor) is the comparable multi-agent editor, now built around Grok and Composer models; [Claude Code](/tools/claude-code) is a terminal-first agent on Anthropic's models; [OpenCode](/tools/opencode) and [Codex CLI](/tools/codex-cli) are the open-source terminal agents to consider if licence matters to your team.
+Alternatives: [Cursor](/tools/cursor) is the comparable multi-agent editor, now built around Grok and Composer models; [Claude Code](/tools/claude-code) is a terminal-first agent on Anthropic's models; [OpenCode](/tools/opencode) and [Codex CLI](/tools/codex-cli) are the open-source terminal agents to consider if licence matters to your team. For side-by-side switching trade-offs, browse [Google Antigravity alternatives](/tools/antigravity/alternatives).

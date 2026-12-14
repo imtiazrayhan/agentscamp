@@ -23,21 +23,22 @@ interface ApiModel {
   note?: string;
 }
 
-// 1:1 from llm-api-pricing-2026.md (verified Nov 30, 2026; Dec 1 Gemini 4 rate).
+// 1:1 from llm-api-pricing-2026.md (verified Dec 14, 2026).
 const API_MODELS: ApiModel[] = [
   { name: "Claude Fable 5.2", provider: "Anthropic", inputPerM: 8.0, outputPerM: 40.0, cacheReadFactor: 0.1, batchFactor: 0.5 },
   { name: "Claude Opus 5.5", provider: "Anthropic", inputPerM: 4.0, outputPerM: 20.0, cacheReadFactor: 0.1, batchFactor: 0.5 },
   { name: "Claude Sonnet 5.5", provider: "Anthropic", inputPerM: 2.0, outputPerM: 10.0, cacheReadFactor: 0.1, batchFactor: 0.5 },
   { name: "Claude Haiku 5.5", provider: "Anthropic", inputPerM: 0.1, outputPerM: 0.5, cacheReadFactor: 0.1, batchFactor: 0.5, note: "≤100K ctx" },
-  { name: "GPT-6.2 / 6.3 Astra", provider: "OpenAI", inputPerM: 8.0, outputPerM: 40.0, cacheReadFactor: 0.05, batchFactor: 0.5, note: "≤272K ctx" },
+  { name: "GPT-6.3 Astra", provider: "OpenAI", inputPerM: 8.0, outputPerM: 40.0, cacheReadFactor: 0.05, batchFactor: 0.5, note: "≤272K ctx" },
   { name: "GPT-6.2 Sol", provider: "OpenAI", inputPerM: 2.0, outputPerM: 10.0, cacheReadFactor: 0.05, batchFactor: 0.5, note: "≤272K ctx" },
   { name: "GPT-6.1 Terra", provider: "OpenAI", inputPerM: 1.0, outputPerM: 5.0, cacheReadFactor: 0.05, batchFactor: 0.5, note: "≤272K ctx" },
   { name: "GPT-6 Luna", provider: "OpenAI", inputPerM: 0.1, outputPerM: 0.5, cacheReadFactor: 0.1, batchFactor: 0.5, note: "≤272K ctx" },
-  { name: "Gemini 4 Argon / Carbon", provider: "Google", inputPerM: 4.0, outputPerM: 20.0, cacheReadFactor: 0.1, batchFactor: 0.5, note: "Dec 1 rate" },
+  { name: "Gemini 4 Argon / Carbon", provider: "Google", inputPerM: 4.0, outputPerM: 20.0, cacheReadFactor: 0.1, batchFactor: 0.5 },
   { name: "Gemini 4 Neon", provider: "Google", inputPerM: 3.0, outputPerM: 15.0, cacheReadFactor: 0.1, batchFactor: 0.5 },
   { name: "Gemini 4 Hydrogen", provider: "Google", inputPerM: 1.5, outputPerM: 7.5, cacheReadFactor: 0.1, batchFactor: 0.5 },
   { name: "Gemini 3.8 Flash", provider: "Google", inputPerM: 0.75, outputPerM: 3.75, cacheReadFactor: 0.1, batchFactor: 0.5, note: "Thru Dec 31" },
   { name: "Gemini 3.5 Flash-Lite", provider: "Google", inputPerM: 0.3, outputPerM: 2.5, cacheReadFactor: 0.1, batchFactor: 0.5 },
+  { name: "Meta Muse Ember 1.1", provider: "Meta", inputPerM: 0.07, outputPerM: 0.35, cacheReadFactor: 0.002 / 0.07, batchFactor: 1.0, note: "Flat ctx" },
   { name: "DeepSeek V4.1 Flash", provider: "DeepSeek", inputPerM: 0.3, outputPerM: 1.2, cacheReadFactor: 0.02, batchFactor: 1.0, note: "Peak (50% off-peak)" },
   { name: "DeepSeek V4 Pro", provider: "DeepSeek", inputPerM: 1.32, outputPerM: 3.96, cacheReadFactor: 0.0333, batchFactor: 1.0, note: "Peak (50% off-peak)" },
   { name: "Mistral Large 4", provider: "Mistral", inputPerM: 0.7, outputPerM: 2.1, cacheReadFactor: 1.0, batchFactor: 0.5 },
@@ -207,9 +208,9 @@ function LlmCostEstimator() {
       </div>
 
       <p className="mt-3 text-xs text-muted-foreground">
-        Uses verified standard short-context list rates from this guide (Nov 30,
-        2026; Gemini 4 Argon/Carbon Dec 1 rate). Cache write fees, Gemini cache
-        storage, and long-context tiers (&gt;200K/&gt;272K) are excluded.
+        Uses verified standard short-context list rates from this guide (Dec 14,
+        2026). Cache write fees, Gemini cache storage, and long-context tiers
+        (&gt;200K/&gt;272K) are excluded.
       </p>
     </Panel>
   );

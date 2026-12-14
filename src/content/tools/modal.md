@@ -56,4 +56,4 @@ Two agent-era fits: the **sandbox tool** (the agent's `execute_code` pointed at 
 
 ## Good to know
 
-The client SDK is Apache-2.0; the platform is proprietary SaaS. Python-first by design (3.10+). Momentum is unambiguous: an $87M Series B (September 2025) followed by a **$355M Series C at $4.65B** (May 2026, General Catalyst and Redpoint) with $300M+ annualized revenue claimed. Against the sandbox-pure specialists: [Sandboxing AI-Generated Code](/guides/advanced/sandboxing-ai-generated-code).
+The client SDK is Apache-2.0; the platform is proprietary SaaS. Python-first by design (3.10+). Momentum is unambiguous: an $87M Series B (September 2025) followed by a **$355M Series C at $4.65B** (May 2026, General Catalyst and Redpoint) with $300M+ annualized revenue claimed. Against the sandbox-pure specialists: [Sandboxing AI-Generated Code](/guides/advanced/sandboxing-ai-generated-code). For side-by-side switching trade-offs, browse [Modal alternatives](/tools/modal/alternatives).
