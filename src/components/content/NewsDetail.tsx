@@ -10,6 +10,7 @@ import { ArticleMeta } from "./ArticleMeta";
 import { FiledUnder } from "./FiledUnder";
 import { AuthorBox } from "./AuthorBox";
 import { KeyTakeaways } from "./ArticleBoxes";
+import { DigestSignup } from "@/components/sections/DigestSignup";
 import { extractToc } from "@/lib/toc";
 import { breadcrumbsFor, graphFor, jsonLdHtml } from "@/lib/seo/jsonld";
 import { canonicalUrl } from "@/lib/seo/artifact";
@@ -129,6 +130,8 @@ export function NewsDetail({
             <ShareRow url={canonicalUrl(item)} title={item.title} />
             <InstallActions item={item} />
           </div>
+
+          <DigestSignup source="news-detail" className="mt-8" />
 
           <Sources sources={item.sources} />
           <FaqSection faq={item.faq} />

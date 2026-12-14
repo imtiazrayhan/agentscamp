@@ -70,7 +70,7 @@ export const aiCrawlers = {
     "DuckAssistBot",
   ],
   /** Model-training crawlers — allowed for this open hub. */
-  training: ["GPTBot", "ClaudeBot", "CCBot", "Meta-ExternalAgent", "cohere-ai"],
-  /** Explicitly disallowed (aggressive / non-compliant scraper). */
-  blocked: ["Bytespider"],
+  training: ["GPTBot", "ClaudeBot", "CCBot", "cohere-ai"],
+  /** Explicitly disallowed (high-volume training / aggressive scrapers). */
+  blocked: ["Bytespider", "Meta-ExternalAgent"],
 } as const;

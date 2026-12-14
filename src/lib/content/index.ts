@@ -3,6 +3,7 @@ import { flatTypes } from "./paths";
 import type {
   ContentItem,
   ContentTypeId,
+  GuideItem,
   SearchRecord,
 } from "./types";
 
@@ -272,17 +273,77 @@ export function getRelated(item: ContentItem, limit = 8): ContentItem[] {
   return selected.map((c) => c.item);
 }
 
+/**
+ * Installable artifacts (skills, agents, commands) featured in a guide, ordered
+ * by first body mention followed by explicit `related` frontmatter refs.
+ * Returns empty when a guide doesn't meaningfully feature installables.
+ */
+export function getGuideInstallables(
+  item: GuideItem,
+  limit = 12,
+): ContentItem[] {
+  const byHref = new Map(getAllContent().map((i) => [i.href, i]));
+  const byId = new Map(getAllContent().map((i) => [`${i.type}:${i.slug}`, i]));
+  const isInstallable = (c: ContentItem | undefined): c is ContentItem =>
+    Boolean(
+      c && (c.type === "skill" || c.type === "agent" || c.type === "command"),
+    );
+
+  const bodyFound: ContentItem[] = [];
+  const seen = new Set<string>();
+  const linkRe = /\]\((\/(?:skills|agents|commands)\/[a-z0-9-]+\/[a-z0-9-]+)(?:[#?][^)]*)?\)/g;
+  for (const m of (item.body ?? "").matchAll(linkRe)) {
+    const target = byHref.get(m[1]);
+    if (isInstallable(target) && !seen.has(target.href)) {
+      seen.add(target.href);
+      bodyFound.push(target);
+    }
+  }
+
+  const relatedFound: ContentItem[] = [];
+  for (const ref of item.related) {
+    const target = byId.get(ref);
+    if (isInstallable(target) && !seen.has(target.href)) {
+      seen.add(target.href);
+      relatedFound.push(target);
+    }
+  }
+
+  // Only surface the strip on guides that genuinely feature installables:
+  // skills-category guides, guides explicitly declaring installable `related`
+  // refs, or guides linking >= 2 installables in body prose.
+  const hasExplicitRelated = item.related.some(
+    (r) =>
+      r.startsWith("skill:") ||
+      r.startsWith("agent:") ||
+      r.startsWith("command:"),
+  );
+  if (
+    item.category !== "skills" &&
+    !hasExplicitRelated &&
+    bodyFound.length < 2
+  ) {
+    return [];
+  }
+
+  return [...bodyFound, ...relatedFound].slice(0, limit);
+}
+
 /** Lightweight records for the static search index (no body). */
 export function buildSearchRecords(): SearchRecord[] {
-  return getAllContent().map((i) => ({
-    id: i.href,
-    type: i.type,
-    title: i.title,
-    description: i.description,
-    href: i.href,
-    tags: i.tags,
-    topics: i.topics,
-  }));
+  return getAllContent().map((i) => {
+    const raw = (i.seoDescription ?? i.description).replace(/\s+/g, " ").trim();
+    const description =
+      raw.length > 180 ? `${raw.slice(0, 177).trimEnd()}…` : raw;
+    return {
+      type: i.type,
+      title: i.title,
+      description,
+      href: i.href,
+      tags: i.tags,
+      topics: i.topics,
+    };
+  });
 }
 
 export { contentTypes, contentTypeList, topics, audiences } from "./registry";

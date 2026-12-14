@@ -20,6 +20,7 @@ import type { ContentTypeId, NewsItem, ToolItem } from "@/lib/content/types";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { PageHeader } from "./PageHeader";
 import { SponsorSlot } from "@/components/sponsors/SponsorSlot";
+import { DigestSignup } from "@/components/sections/DigestSignup";
 
 // Category facets become indexable (and so worth crawl-linking) at >= MIN_INDEXABLE
 // indexable items, matching lib/seo/indexability and lib/seo/collections.
@@ -271,6 +272,9 @@ export function TypeListing({
           </nav>
         )}
       </PageHeader>
+      {first && type === "news" && (
+        <DigestSignup source="news-index" className="mb-8 max-w-2xl" />
+      )}
       {first && (
         <SponsorSlot
           slot="category-banner"

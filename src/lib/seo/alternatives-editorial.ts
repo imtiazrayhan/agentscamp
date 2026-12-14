@@ -1266,4 +1266,1487 @@ export const ALTERNATIVES_EDITORIAL: Record<string, AlternativesEditorial> = {
         "Pick Lindy when you want an out-of-the-box Slack and meeting teammate instead of maintaining workflow graphs.",
     },
   },
+
+  void: {
+    whySwitch:
+      "Void's README declares the editor deprecated and its repository was archived in June 2026, leaving the VS Code fork without upstream security patches or current model presets. Teams and solo developers migrating off Void need either an actively maintained open-source editor or a supported commercial AI IDE.",
+    picks: [
+      {
+        slug: "zed",
+        bestFor: "Actively maintained open-source native editor with BYOK & Ollama",
+        note: "Replaces Void's open-source, bring-your-own-key ethos in a fast Rust editor with GPU rendering, local models, and external agent integration.",
+      },
+      {
+        slug: "cursor",
+        bestFor: "Closest VS Code-fork ergonomics with full agent tooling",
+        note: "The actively maintained commercial VS Code fork Void originally mirrored, adding Agents Window, cloud agents, and CLI workflows.",
+      },
+      {
+        slug: "windsurf",
+        bestFor: "VS Code-fork IDE with free unlimited Tab completions",
+        note: "Now rebranded as Devin Desktop (formerly Windsurf) by Cognition AI, pairing Devin Local with an Agent Command Center for local, cloud, and ACP agents.",
+      },
+    ],
+    notes: {
+      zed: "Best open-source replacement for Void: actively maintained, Rust-native, and works with your own API keys or local Ollama without VS Code fork drift.",
+      cursor:
+        "Closest visual and keybinding match if you are comfortable moving from Void's archived Apache-2.0 fork to a proprietary AI IDE.",
+      windsurf:
+        "Devin Desktop (formerly Windsurf) keeps VS Code extension compatibility and includes unlimited Tab completions on its free tier.",
+      trae: "Worth checking only if you want a VS Code-compatible AI IDE with SOLO agent mode and its regional model availability fits your stack.",
+    },
+  },
+
+  llamaparse: {
+    whySwitch:
+      "LlamaParse is a closed-source hosted service whose top Agentic Plus accuracy burns 25x the credits of Fast mode, with unused monthly credits expiring and BYOC, HIPAA, and SSO gated to Enterprise. Teams switch when they need open-source local parsing, block-level citation bounding boxes, or flat per-page pricing.",
+    picks: [
+      {
+        slug: "docling",
+        bestFor: "MIT-licensed local parsing inside your own VPC or air-gapped infra",
+        note: "Maintained under the LF AI & Data Foundation, parsing PDFs, Office files, HTML, images, and audio locally with zero per-page fees.",
+      },
+      {
+        slug: "reducto",
+        bestFor: "Hosted accuracy rival with bounding boxes on every parsed block",
+        note: "Closest commercial accuracy peer, returning per-block coordinates for clickable RAG citations alongside Parse, Extract, Split, and Classify.",
+      },
+      {
+        slug: "mistral-ocr",
+        bestFor: "Flat per-page OCR API without multi-tier credit multipliers",
+        note: "Returns per-page Markdown plus structured JSON layout blocks, bounding boxes, and confidence scores with straightforward per-page and batch billing.",
+      },
+      {
+        slug: "marker",
+        bestFor: "Fast self-hosted PDF-to-Markdown on your own GPUs",
+        note: "Open-source pipeline with optional LLM augmentation for tough pages (note modified Open Rail-M weights require a commercial license above revenue caps).",
+      },
+    ],
+    notes: {
+      docling:
+        "Default open-source replacement when compliance or volume makes per-page SaaS parsing impractical — MIT licensed with no commercial weight caps.",
+      reducto:
+        "Choose Reducto over LlamaParse when verifiable UI citations (bounding boxes on every chunk) and a unified document pipeline matter most.",
+      "mistral-ocr":
+        "Simpler cost model than LlamaParse's 1–25 credit tier spread, with native Markdown + JSON layout extraction and Enterprise single-container self-hosting.",
+      marker:
+        "Strong local GPU alternative for Markdown conversion; check its Open Rail-M commercial threshold before deploying at large company scale.",
+      unstructured:
+        "Pairs an Apache-2.0 local library with hosted connector ETL pipelines — note Unstructured's own guidance focuses active investment on hosted Transform over the OSS library.",
+      "abbyy-finereader-pdf":
+        "Desktop Windows/Mac OCR editor rather than a RAG API — choose only when analysts manually review and correct low-confidence scans.",
+    },
+  },
+
+  fal: {
+    whySwitch:
+      "fal is built around a proprietary generative-media cloud for image, video, audio, and 3D models rather than full-lifecycle LLM fine-tuning or general Python serverless infrastructure. Teams switch when they need programmable Python GPU compute, open-weight LLM serving and training, or broader community model registries.",
+    picks: [
+      {
+        slug: "modal",
+        bestFor: "Pure-Python serverless GPU compute, batch jobs, and agent sandboxes",
+        note: "Declares GPU containers, distributed Volumes, and code Sandboxes directly in Python with per-second billing and broader scope than media inference.",
+      },
+      {
+        slug: "baseten",
+        bestFor: "Production custom ML and TensorRT-LLM serving with multi-cloud failover",
+        note: "Packages custom checkpoints via MIT-licensed Truss with dedicated replicas, Chains orchestration, and failover across 20+ clouds.",
+      },
+      {
+        slug: "together-ai",
+        bestFor: "Full open-weight LLM lifecycle: serverless, batch, fine-tuning, and clusters",
+        note: "Covers 100+ open-weight LLMs, managed SFT/DPO fine-tuning, and raw GPU clusters under one account rather than focusing on media diffusion.",
+      },
+      {
+        slug: "replicate",
+        bestFor: "Broad community model catalog with open-source Cog packaging",
+        note: "Now part of Cloudflare, offering one-line APIs across thousands of community models beyond generative media.",
+      },
+    ],
+    notes: {
+      modal:
+        "Best move when you outgrow hosted media endpoints and want programmable Python serverless GPUs, scheduled pipelines, and sandboxes.",
+      baseten:
+        "Choose Baseten over fal when serving latency-sensitive custom or fine-tuned LLMs with TensorRT-LLM builds and multi-cloud redundancy.",
+      "together-ai":
+        "Stronger fit for open-weight text LLM workloads that combine serverless inference, batch jobs, and managed fine-tuning.",
+      "fireworks-ai":
+        "LLM-first inference cloud adding Priority, Fast, Batch, and Spot SLAs plus OpenAI- and Anthropic-compatible endpoints.",
+      replicate:
+        "Closest catalog peer if you want Cog container packaging and broad community models backed by Cloudflare.",
+      "hugging-face":
+        "Better when you want Git-hosted model/dataset collaboration alongside zero-markup pass-through Inference Providers and dedicated Endpoints.",
+    },
+  },
+
+  dspy: {
+    whySwitch:
+      "DSPy's prompt and weight optimizers only pay off when you have a real evaluation metric, labeled examples, and tolerance for Python-only batch compilation tied to a target model. Teams switch when they want multi-language structured outputs or production agent frameworks without compilation ceremony.",
+    picks: [
+      {
+        slug: "pydantic-ai",
+        bestFor: "Type-safe Python agent applications with durable execution",
+        note: "Brings FastAPI-style dependency injection, validated Pydantic outputs, MCP/AG-UI, and Temporal/DBOS durability for general agent systems.",
+      },
+      {
+        slug: "baml",
+        bestFor: "Multi-language schema-enforced LLM functions without prompt compilation",
+        note: "Apache-2.0 DSL compiling typed LLM functions to Python, TypeScript, Go, Ruby, Rust, and Elixir with resilient schema parsing.",
+      },
+      {
+        slug: "langchain",
+        bestFor: "Broad Python & TypeScript connector ecosystem on LangGraph",
+        note: "Standardizes on `create_agent` with middleware hooks and hundreds of integrations when you need tool ecosystems over metric compilation.",
+      },
+    ],
+    notes: {
+      "pydantic-ai":
+        "Choose Pydantic AI over DSPy when you are building stateful, tool-using Python agents rather than compiling multi-stage prompt pipelines.",
+      baml: "Clear winner when your team ships in TypeScript, Go, or Rust — or just wants deterministic typed extraction without labeled optimizer sets.",
+      langchain:
+        "Better fit when you want pre-built integrations and LangGraph durability across Python or JavaScript without writing custom optimizers.",
+    },
+  },
+
+  "pydantic-ai": {
+    whySwitch:
+      "Pydantic AI is strictly Python-only (3.11+), focuses on code-first agent loops rather than visual builders or bundled RAG stacks, and ships fast minor versions that require pinning. Teams switch for TypeScript/multi-language SDKs, visual role-based orchestration, or first-party Claude/OpenAI harness primitives.",
+    picks: [
+      {
+        slug: "google-adk",
+        bestFor: "Multi-language code-first agents and graph workflows",
+        note: "Apache-2.0 ADK 2.0 covers Python, Java, Go, Kotlin, and TypeScript with direct deploy paths to Cloud Run, GKE, or Google Agent Runtime.",
+      },
+      {
+        slug: "agno",
+        bestFor: "Batteries-included Python agents with an open-source AgentOS runtime",
+        note: "Pairs Apache-2.0 Agents, Teams, and Workflows with an out-of-the-box API server, MCP server, scheduling, and tracing.",
+      },
+      {
+        slug: "langchain",
+        bestFor: "Largest Python + JS integration ecosystem over LangGraph",
+        note: "Post-1.0 LangChain runs `create_agent` on LangGraph's durable runtime with middleware and broad model/tool connectors.",
+      },
+      {
+        slug: "claude-agent-sdk",
+        bestFor: "Embedding Claude Code's built-in file, shell, and hook loop",
+        note: "Ships Anthropic's production agent harness directly in Python or TypeScript when you are standardized on Claude models.",
+      },
+    ],
+    notes: {
+      "google-adk":
+        "Pick ADK 2.0 when Python-only is a blocker and you need Java, Go, Kotlin, or TypeScript agents with graph workflows.",
+      agno: "Saves boilerplate over Pydantic AI if you want an open-source runtime server, scheduler, and tracing bundled from day one.",
+      langchain:
+        "Choose LangChain when you need both Python and JavaScript SDKs plus mature third-party tool and retriever integrations.",
+      "claude-agent-sdk":
+        "Best shortcut when your agent needs battle-tested file editing, shell permissions, subagents, and hooks on Claude.",
+      crewai:
+        "Easier fit for teams preferring role/goal/backstory crews, Flows, and a hosted visual Studio over explicit Python wiring.",
+      "openai-agents-sdk":
+        "Lighter minimal loop tightly paired with OpenAI's Responses API and realtime voice — note non-OpenAI adapters are labeled best-effort beta.",
+      dspy: "Choose DSPy when the bottleneck is systematically optimizing prompt accuracy against a labeled metric rather than agent plumbing.",
+    },
+  },
+
+  tavily: {
+    whySwitch:
+      "Tavily bundles search, extract, crawl, and research under one credit pool without disclosing an independent index, and advanced/research multipliers (up to 250x) can burn quotas fast. Teams switch for an independent web index, deeper semantic ranking, self-hostable JS crawling, or lower-cost keyless URL extraction.",
+    picks: [
+      {
+        slug: "exa",
+        bestFor: "Specialist semantic and neural search on its own index",
+        note: "Purpose-built neural search index with Lite/Auto/Deep modes, inline highlights, Exa Agent, and keyless hosted MCP search/fetch.",
+      },
+      {
+        slug: "firecrawl",
+        bestFor: "Heavy JS-rendered scraping, whole-site crawls, and AGPL self-hosting",
+        note: "Handles dynamic pages, live browser actions (`Interact`), and full-site crawling with an AGPL-3.0 self-hostable core.",
+      },
+      {
+        slug: "brave-search-api",
+        bestFor: "Independent 30B+ page web index with classic & LLM Context modes",
+        note: "Owns its own independent search index (not Google/Bing scraping) delivering ranked results, LLM Context grounding, and cited Answers.",
+      },
+      {
+        slug: "parallel",
+        bestFor: "Independent-index agent search, async cited research, and monitors",
+        note: "Built natively for agents on its own index with objective-based Search, Extract, Task research, FindAll, and web Monitors.",
+      },
+    ],
+    notes: {
+      exa: "Choose Exa over Tavily when semantic recall (finding niche papers, companies, or docs by meaning) beats generic keyword search.",
+      firecrawl:
+        "Stronger choice for multi-page site crawls, JS-heavy rendering, or teams requiring a self-hostable scraping engine.",
+      "brave-search-api":
+        "Best fit when you want verified index independence and predictable per-1k request pricing without credit-multiplier surprises.",
+      parallel:
+        "Closest agent-native peer with its own index and web Monitors — note monthly API free credits require a card, though Search MCP is keyless.",
+      "jina-reader":
+        "Simplest zero-SDK swap when you already know the URLs and just need clean Markdown via `https://r.jina.ai/<url>` or Apache-2.0 self-hosting.",
+      keenable:
+        "Independent crawler and index with keyless access and a generous monthly free request tier for citable Search excerpts and Markdown Fetch.",
+      "context-dev":
+        "Combines search, scraping, crawling, and cited Answers with built-in brand, company, and people enrichment on one API key.",
+      screenshotrender:
+        "Good fit when your workflow combines `POST /search` with browser-rendered scraping, document parsing, and full-page screenshots.",
+    },
+  },
+
+  jan: {
+    whySwitch:
+      "Jan is a single-user Apache-2.0 desktop app that dropped local-model support on Intel Macs in v0.8.5 and does not include multi-user RBAC, headless server orchestration, or a turnkey team RAG workspace. Users switch for CLI/server runtimes, polished desktop model controls, or multi-user self-hosted chat.",
+    picks: [
+      {
+        slug: "ollama",
+        bestFor: "Headless CLI runtime and localhost API for scripts & editors",
+        note: "MIT-licensed `ollama run` exposes Ollama, OpenAI, and Anthropic-compatible APIs on port 11434 with zero desktop UI overhead.",
+      },
+      {
+        slug: "lm-studio",
+        bestFor: "Polished desktop GUI with granular llama.cpp & MLX controls",
+        note: "Closed-source but free for home and work local use, offering finer model-loading controls, MCP support, and the separate Bionic agent app.",
+      },
+      {
+        slug: "open-webui",
+        bestFor: "Multi-user self-hosted browser workspace with RBAC and RAG",
+        note: "Replaces a single-machine desktop app with a team ChatGPT-style server, admin roles, document RAG, and agents over Ollama or any OpenAI API.",
+      },
+      {
+        slug: "anythingllm",
+        bestFor: "MIT-licensed turnkey document RAG and no-code MCP agents",
+        note: "Ships both a desktop app and multi-user Docker server with built-in private document workspaces across local or cloud LLMs.",
+      },
+    ],
+    notes: {
+      ollama:
+        "Default swap if you mainly use Jan as a local model backend for coding agents, scripts, or server processes.",
+      "lm-studio":
+        "Stronger desktop UI and Apple Silicon MLX / parameter-tuning workflow if closed-source packaging is acceptable.",
+      "open-webui":
+        "Clear upgrade when multiple teammates need shared browser access, RBAC, and RAG over a central GPU box (note its branding clause).",
+      anythingllm:
+        "Best MIT alternative when private document RAG and no-code MCP agents are the primary reason you run local models.",
+    },
+  },
+
+  base44: {
+    whySwitch:
+      "Base44's managed all-in-one backend locks projects into its proprietary runtime (migrating out means re-platforming), gates GitHub sync and ZIP export behind Builder+, and splits usage across message and integration credits. Builders switch for portable standard-stack code, immediate Git sync, or portals over existing databases.",
+    picks: [
+      {
+        slug: "lovable",
+        bestFor: "Portable React/Vite/Supabase stack with two-way Git sync on Free",
+        note: "Generates standard React/Tailwind/shadcn code backed by Lovable Cloud or your own Supabase, with GitHub/GitLab/Bitbucket sync unlocked early.",
+      },
+      {
+        slug: "emergent",
+        bestFor: "Agentic full-stack web & mobile apps in standard portable repos",
+        note: "Outputs mainstream React/Next.js/FastAPI/MongoDB web apps and Expo React Native mobile apps with GitHub ownership from day one.",
+      },
+      {
+        slug: "bolt",
+        bestFor: "In-browser Node.js WebContainer with live terminal debugging",
+        note: "Runs code, dependencies, and dev servers inside the browser so the agent inspects real runtime errors and fixes them in-loop.",
+      },
+      {
+        slug: "softr",
+        bestFor: "Permissioned client portals & internal apps over existing data",
+        note: "Builds apps directly on top of Airtable, Sheets, Notion, Supabase, or Postgres without migrating data into a new managed backend.",
+      },
+    ],
+    notes: {
+      lovable:
+        "Best move if you want Base44's fast prompt-to-app feel without gating GitHub sync or locking your backend into a proprietary runtime.",
+      emergent:
+        "Choose Emergent when you want portable Next.js/FastAPI web apps or native Expo mobile output that your team can take over directly.",
+      bolt: "Stronger fit for developer-leaning prototyping where an in-browser Node.js terminal and npm ecosystem beat a black-box backend.",
+      softr:
+        "Better choice than rebuilding tables in Base44 when your real business data already lives in Airtable, Postgres, Supabase, or Notion.",
+    },
+  },
+
+  turbopuffer: {
+    whySwitch:
+      "turbopuffer is a closed-source, paid-only SaaS with monthly minimums, no self-hosting, and an object-storage cold-read penalty on uncached namespaces. Teams switch when they need a perpetual free tier, open-source self-hosting, predictable hot-RAM latency, or keeping vectors inside existing Postgres.",
+    picks: [
+      {
+        slug: "lancedb",
+        bestFor: "Open-source Apache-2.0 vector search directly over S3/GCS/Azure",
+        note: "Closest object-storage architecture in open source — runs embedded in-process with zero server to operate over local disk or cloud buckets.",
+      },
+      {
+        slug: "qdrant",
+        bestFor: "High-speed Apache-2.0 self-hosted or free-tier cloud vector search",
+        note: "Rust engine with rich JSON payload filtering, dense+sparse hybrid queries, quantization, and an always-free single-node Cloud tier.",
+      },
+      {
+        slug: "pinecone",
+        bestFor: "Zero-ops managed serverless with a perpetual free Starter tier",
+        note: "Avoids cold-namespace warming and monthly minimums while bundling hosted embeddings and reranking in one closed-source service.",
+      },
+      {
+        slug: "pgvector",
+        bestFor: "Keeping embeddings inside your existing Postgres database",
+        note: "Eliminates operating a second data store altogether with standard SQL joins and transactions when corpus size fits Postgres.",
+      },
+    ],
+    notes: {
+      lancedb:
+        "Best open-source match for turbopuffer's object-storage economics without SaaS lock-in or monthly minimums.",
+      qdrant:
+        "Choose Qdrant when predictable low-latency reads, complex metadata filtering, and full Apache-2.0 self-hosting outweigh cold-storage savings.",
+      pinecone:
+        "Easier managed starting point if you want a perpetual free Starter tier and built-in embeddings/reranking without warming namespaces.",
+      pgvector:
+        "Simplest architectural choice for small-to-medium workloads already running on Postgres (watch the 2,000-dim index limit).",
+      weaviate:
+        "Good fit if you want built-in BM25+vector fusion and integrated vectorizer modules — note v1.40+ bundles commercial Enterprise code in `wl/` alongside BSD-3-Clause CE.",
+    },
+  },
+
+  baseten: {
+    whySwitch:
+      "Baseten bills dedicated GPU replicas per active minute (including scale-down windows), requires custom TensorRT-LLM build orchestration, and locks Truss deployments to its proprietary cloud. Teams switch for pure-Python per-second serverless GPUs, instant per-token open-model APIs, or turnkey media/ultra-fast silicon.",
+    picks: [
+      {
+        slug: "modal",
+        bestFor: "Pure-Python serverless GPUs with per-second billing and Sandboxes",
+        note: "Replaces Truss YAML and per-minute replica billing with Python decorators, fast cold starts, batch pipelines, and agent code Sandboxes.",
+      },
+      {
+        slug: "fireworks-ai",
+        bestFor: "Instant per-token serverless LLMs with Priority/Fast/Batch SLAs",
+        note: "Skips custom container packaging when you want tuned open-weight LLM endpoints, OpenAI/Anthropic API parity, and integrated training.",
+      },
+      {
+        slug: "together-ai",
+        bestFor: "Broad 100+ open-weight catalog, managed fine-tuning, and clusters",
+        note: "Covers serverless models, batch discounts, SFT/DPO fine-tuning, and raw GPU clusters without maintaining Truss deployments.",
+      },
+      {
+        slug: "fal",
+        bestFor: "Turnkey generative media models (image, video, audio, 3D)",
+        note: "Offers 1,000+ ready-to-call media endpoints plus Docker/vLLM serverless containers and SSH H100 compute with pay-per-use billing.",
+      },
+    ],
+    notes: {
+      modal:
+        "Closest developer-first rival — switch when per-second billing, pure-Python workflows, or batch/sandbox compute beat Baseten's per-minute replicas.",
+      "fireworks-ai":
+        "Better fit for standard open-weight LLMs where per-token serverless tiers and built-in training save you from managing dedicated GPUs.",
+      "together-ai":
+        "Stronger breadth if you want 100+ ready-made open LLMs and managed fine-tuning under one prepaid account (no free trial).",
+      fal: "Default move for diffusion, video, and audio workloads where fal's pre-optimized media catalog beats custom Truss packaging.",
+      replicate:
+        "Simpler one-line API over thousands of community models packaged with open-source Cog and backed by Cloudflare.",
+      groq: "Choose Groq when ultra-low latency on a narrow LPU catalog (GPT-OSS, Whisper, select open models) matters more than custom checkpoints.",
+      cerebras:
+        "Worth testing for raw wafer-scale token generation speed if one of its two public hosted models matches your task.",
+      "applied-compute":
+        "Enterprise-only sales-led option for custom RL post-training and reserved Blackwell serving where you own the resulting weights.",
+    },
+  },
+
+  modal: {
+    whySwitch:
+      "Modal is a proprietary, non-self-hostable platform whose app definitions are strictly Python-first (other languages are callers only). Teams switch for open-source or multi-language agent sandboxes, dedicated TensorRT-LLM serving, or turnkey per-output media and model catalogs.",
+    picks: [
+      {
+        slug: "e2b",
+        bestFor: "Open-source Firecracker microVMs built specifically for agent sandboxes",
+        note: "Adds stateful code-interpreter ergonomics, live forking/pause-resume, GUI Desktop Sandboxes, and an Apache-2.0 self-hostable runtime.",
+      },
+      {
+        slug: "baseten",
+        bestFor: "Steady high-throughput custom ML & TensorRT-LLM serving",
+        note: "Specializes in production inference with Truss packaging, TensorRT-LLM builds, and multi-cloud failover across 20+ providers.",
+      },
+      {
+        slug: "vercel-sandbox",
+        bestFor: "Firecracker microVMs native to TypeScript/Next.js Vercel stacks",
+        note: "Provides persistent-by-default stop/resume filesystems with unified Vercel billing and an Apache-2.0 SDK.",
+      },
+      {
+        slug: "daytona",
+        bestFor: "Multi-language, multi-OS agent sandboxes with sub-90ms starts",
+        note: "Covers Linux containers/VMs, Windows, macOS, and GPU sandboxes with SDKs in five languages (note: self-hosted AGPL repo archived June 2026).",
+      },
+    ],
+    notes: {
+      e2b: "Best swap if you primarily use Modal Sandboxes and want an open-source Apache-2.0 Firecracker runtime with stateful code-interpreter ergonomics.",
+      baseten:
+        "Stronger fit when your workload is 24/7 production LLM inference needing TensorRT-LLM optimization and multi-cloud failover.",
+      "vercel-sandbox":
+        "Easiest sandbox choice for TypeScript teams already deploying and billing on Vercel without introducing Python infra.",
+      daytona:
+        "Fast multi-OS sandbox cloud with five language SDKs — note Daytona's self-hosted AGPL repo was archived in June 2026, making it cloud-only.",
+      fal: "Better fit when you want 1,000+ turnkey image/video/audio models without writing Python serving decorators.",
+      replicate:
+        "Simpler community catalog and Cog container hosting (now backed by Cloudflare) for quick API consumption.",
+      "hugging-face":
+        "Choose Hugging Face when you need a model/dataset registry and zero-markup multi-provider serverless routing instead of custom Python infra.",
+      "applied-compute":
+        "Sales-led enterprise alternative for custom RL post-training and reserved Blackwell serving rather than DIY serverless functions.",
+    },
+  },
+
+  "together-ai": {
+    whySwitch:
+      "Together AI has no free tier or trial, offers best-effort serverless inference without throughput SLAs, bills dedicated replicas while idle, and rotates catalog models regularly. Teams switch for free starter tiers, multi-provider failover routing, custom container serving, or local open-source fine-tuning.",
+    picks: [
+      {
+        slug: "fireworks-ai",
+        bestFor: "Closest open-model peer with Priority/Fast/Spot SLA tiers",
+        note: "Adds a starter credit, Anthropic + OpenAI API compatibility, and tunable serverless speed/SLA tiers alongside dedicated GPUs and training.",
+      },
+      {
+        slug: "openrouter",
+        bestFor: "Multi-provider failover across 600+ open & frontier models + free tier",
+        note: "Routes across 80+ providers (including free models) with automatic fallback so one provider's 429/503 spike doesn't break your app.",
+      },
+      {
+        slug: "baseten",
+        bestFor: "Custom fine-tuned checkpoint serving with multi-cloud failover",
+        note: "Stronger fit when you deploy proprietary weights via MIT Truss with TensorRT-LLM optimization and automatic cross-cloud redundancy.",
+      },
+      {
+        slug: "unsloth",
+        bestFor: "Free self-hosted LoRA/QLoRA fine-tuning on your own GPU",
+        note: "Replaces Together's paid fine-tuning with an Apache-2.0 library (~2x faster, ~70% less VRAM) and direct GGUF export.",
+      },
+    ],
+    notes: {
+      "fireworks-ai":
+        "Most direct drop-in competitor when you need SLA-backed Priority/Fast serverless modes or an Anthropic-compatible endpoint.",
+      openrouter:
+        "Best move to eliminate single-provider throttling and gain access to frontier closed models alongside open weights (includes a free tier).",
+      baseten:
+        "Choose Baseten over Together dedicated endpoints when custom model packaging (Truss) and multi-cloud failover matter most.",
+      unsloth:
+        "Replaces Together's managed fine-tuning whenever you have a single local or rented GPU and want to keep training data in-house.",
+      groq: "Pick Groq for ultra-low-latency LPU token speed and a free tier if its compact hosted model list covers your needs.",
+      cerebras:
+        "Worth testing purely for wafer-scale generation speed on its small two-model public catalog.",
+      fal: "Default choice for generative image, video, audio, and 3D models rather than text-first LLM hosting.",
+      replicate:
+        "Easier pay-as-you-go catalog (no upfront credit minimum) for multimodal and niche community models packaged with Cog.",
+      "hugging-face":
+        "Zero-markup pass-through Inference Providers plus Git-based model/dataset collaboration and dedicated Endpoints.",
+      adaption:
+        "Specialized platform for synthetic/multilingual dataset generation and automated iterative training producing downloadable weights.",
+      "applied-compute":
+        "Enterprise-only custom RL post-training and reserved Blackwell serving where your organization owns the resulting weights.",
+    },
+  },
+
+  "playwright-mcp": {
+    whySwitch:
+      "Playwright MCP runs locally (leaving browser installation and OS sandboxing up to you) and intentionally skips deep Chrome DevTools profiling, cloud browser concurrency, and vision-based workflow resilience. Teams switch for DevTools diagnostics, managed cloud fleets, or standalone browser-agent SDKs.",
+    picks: [
+      {
+        slug: "chrome-devtools-mcp",
+        bestFor: "Deep Chrome performance traces, Lighthouse, CrUX, and heap debugging",
+        note: "Google's Apache-2.0 MCP server adds real DevTools profiling, source-mapped console/network inspection, and memory snapshots Playwright MCP lacks.",
+      },
+      {
+        slug: "browserbase",
+        bestFor: "Managed cloud browser fleet with stealth, proxies, and concurrency",
+        note: "Eliminates local browser maintenance and host exposure when running dozens of parallel or anti-bot-sensitive sessions.",
+      },
+      {
+        slug: "stagehand",
+        bestFor: "Embeddable MIT SDK blending deterministic code with AI `act()`/`extract()`",
+        note: "Lets your application own repeatable TypeScript, Python, or Go browser workflows instead of delegating every step through an MCP host.",
+      },
+      {
+        slug: "skyvern",
+        bestFor: "Vision-driven RPA workflows with login, 2FA, and CAPTCHA handling",
+        note: "Resists UI redesigns that break scripted or accessibility-tree flows, adding a no-code workflow builder and AGPL self-hosting.",
+      },
+    ],
+    notes: {
+      "chrome-devtools-mcp":
+        "Best complement or swap when debugging Core Web Vitals, network waterfalls, and memory leaks in Chrome (many teams run both).",
+      browserbase:
+        "Clear upgrade once local headless browsers hit concurrency limits, CAPTCHAs, or security-boundary requirements.",
+      stagehand:
+        "Choose Stagehand when building browser automation into a production product rather than steering a browser from a coding agent.",
+      skyvern:
+        "Stronger fit for complex multi-step back-office workflows across changing external sites (note AGPL-3.0 copyleft for self-hosting).",
+      "browser-use":
+        "MIT Python agent framework (v1.0 REPL over raw CDP) for standalone autonomous web agents you embed in Python apps.",
+      "sentry-mcp":
+        "Different layer of debugging — pulls live production errors, traces, and replays from Sentry instead of driving a local browser.",
+    },
+  },
+
+  goose: {
+    whySwitch:
+      "Goose executes shell commands directly on your host machine without built-in OS sandboxing or cloud VM isolation, and as a model-agnostic harness it lacks first-party model-to-agent co-tuning. Teams switch for built-in sandboxing, tighter coding-IDE ergonomics, or unattended cloud PR agents.",
+    picks: [
+      {
+        slug: "opencode",
+        bestFor: "MIT open-source coding TUI across 200+ providers with parallel sessions",
+        note: "Focuses tightly on developer coding ergonomics across terminal, desktop, and mobile with 200+ BYOK providers and zero vendor lock-in.",
+      },
+      {
+        slug: "codex-cli",
+        bestFor: "Open-source terminal agent with built-in OS-level sandboxing",
+        note: "Apache-2.0 CLI adding workspace-scoped write sandboxes and network-off defaults out of the box (pairs with OpenAI plans/keys or local `--oss`).",
+      },
+      {
+        slug: "claude-code",
+        bestFor: "Deepest model-to-harness tuning, skills, hooks, and IDE surfaces",
+        note: "First-party Anthropic agent spanning terminal, VS Code, JetBrains, desktop, and web when paid Claude billing fits your budget.",
+      },
+      {
+        slug: "devin",
+        bestFor: "Autonomous unattended tasks in isolated cloud VMs",
+        note: "Offloads multi-hour ticket execution off your laptop into sandboxed cloud VMs with their own shell, editor, and browser.",
+      },
+    ],
+    notes: {
+      opencode:
+        "Best open-source drop-in if you want Goose's BYOK freedom in a faster, more coding-focused MIT terminal and desktop experience.",
+      "codex-cli":
+        "Choose Codex CLI over Goose when built-in OS sandboxing and approval boundaries matter more than general MCP desktop automation.",
+      "claude-code":
+        "Strongest daily coding reliability if you're happy committing to Anthropic's ecosystem for native hooks, skills, and subagents.",
+      devin:
+        "Right move when you want fire-and-forget cloud VMs triggered from Slack or Linear instead of running commands on your local machine.",
+      amp: "Opinionated frontier CLI + web/Mac/iOS agent featuring parallel subagents, an Oracle second-opinion model, and shareable team threads.",
+      aider:
+        "Lighter git-commit-per-edit terminal pairing when you don't need MCP extensions — note Aider's release pace slowed after Feb 2026.",
+      "gemini-cli":
+        "Only for teams with paid Gemini Code Assist licenses or API keys (Google removed its free tier in June 2026 and steers individuals to Antigravity CLI).",
+    },
+  },
+
+  "notion-mcp": {
+    whySwitch:
+      "Notion MCP is proprietary, hosted-only (its open-source server repo is no longer actively maintained), loads ~70 tool schemas into context, blocks guest accounts, and gates bearer tokens and advanced queries behind Business/Enterprise tiers. Teams switch when engineering context actually lives in Confluence/Jira, Linear, GitHub, Slack, or public library docs.",
+    picks: [
+      {
+        slug: "atlassian-mcp",
+        bestFor: "Teams whose specs and tickets live in Confluence and Jira",
+        note: "Official hosted server (formerly Rovo MCP) connecting Confluence, Jira, Bitbucket, JSM, and Loom directly to your agent.",
+      },
+      {
+        slug: "linear-mcp",
+        bestFor: "Structured engineering issues, cycles, and project tracking",
+        note: "Official Linear hosted MCP server — cleaner and tighter scoped when work lives in Linear tickets rather than free-form Notion pages.",
+      },
+      {
+        slug: "github-mcp-server",
+        bestFor: "Code repos, PRs, Actions logs, and selective read-only toolsets",
+        note: "MIT-licensed official GitHub server with 25 selective toolsets and Lockdown Mode so you never dump 70 unused schemas into context.",
+      },
+      {
+        slug: "context7",
+        bestFor: "Up-to-date public library and framework documentation",
+        note: "Injects version-pinned external SDK docs and examples rather than searching internal company wikis.",
+      },
+    ],
+    notes: {
+      "atlassian-mcp":
+        "Direct equivalent for Atlassian Cloud shops — note retrieval and insight calls consume Rovo credits.",
+      "linear-mcp":
+        "Better signal-to-noise than Notion MCP when your agent needs issue state, cycles, and engineering backlogs.",
+      "github-mcp-server":
+        "Essential when the source of truth is code, PR diffs, and CI logs rather than wiki pages, with both hosted and local Docker options.",
+      context7:
+        "Pairs with or replaces Notion when you're actually trying to stop agents from hallucinating public API signatures.",
+      "slack-mcp":
+        "MIT self-hosted Go server for pulling live Slack threads — note the community `korotovsky/slack-mcp-server` repo has had no commits since May 2026 (Slack also hosts `mcp.slack.com`).",
+    },
+  },
+
+  tabnine: {
+    whySwitch:
+      "Tabnine has no free tier, requires sales-quoted annual seat minimums plus a 5% handling charge on Tabnine-supplied model tokens, skips official Xcode and Neovim support, and gates its Context Engine and MCP agents to the higher Agentic tier. Teams switch for self-serve pricing, broader IDE coverage, or Sourcegraph multi-repo search.",
+    picks: [
+      {
+        slug: "github-copilot",
+        bestFor: "Self-serve cloud IDE assistant with the widest editor support",
+        note: "Adds a Free tier, transparent individual/org plans, Xcode and Neovim support, Copilot Fusion multi-model routing, agent mode, and CLI.",
+      },
+      {
+        slug: "cody",
+        bestFor: "Sourcegraph Enterprise organizations needing multi-repo code graph",
+        note: "Strong enterprise code-search context in VS Code and JetBrains (Enterprise-only since Free and Pro were discontinued in July 2025).",
+      },
+      {
+        slug: "tabby",
+        bestFor: "Self-hosted single-server completion on consumer GPUs (caveat: stalled)",
+        note: "Supports VS Code, JetBrains, and Neovim on your own hardware, though repo activity stalled in mid-2026 so treat it as self-maintained.",
+      },
+    ],
+    notes: {
+      "github-copilot":
+        "Default alternative for teams that don't require air-gapped on-prem hosting and want self-serve pricing across every major editor.",
+      cody: "Viable only for Sourcegraph Enterprise contracts (Free and Pro were retired in July 2025); strong when cross-repo code-graph context is the priority.",
+      tabby:
+        "Only self-hosted open-source completion server in this group, but development stalled in mid-2026 and its web/admin UI sits under proprietary `ee/LICENSE`.",
+      continue:
+        "Acquired by Cursor and now read-only/unmaintained after v2.0.0 (June 2026) — avoid adopting Continue for new team rollouts despite its zero-telemetry Apache-2.0 BYOK build.",
+    },
+  },
+
+  "deepwiki-mcp": {
+    whySwitch:
+      "DeepWiki MCP is a closed-source Cognition service limited to public GitHub repos (private repos require paid Devin MCP), with undocumented rate limits and pre-generated wiki summaries rather than exact versioned API docs or live repo operations. Developers switch for open-source transparency, exact library docs, or authenticated private-repo access.",
+    picks: [
+      {
+        slug: "gitmcp",
+        bestFor: "Apache-2.0 open-source public-repo docs & live code search",
+        note: "Closest free keyless sibling: reads the repo's actual docs (preferring `llms.txt`) and runs live GitHub code search instead of a closed generated wiki.",
+      },
+      {
+        slug: "context7",
+        bestFor: "Version-pinned library API docs and verified code snippets",
+        note: "Better than architectural wiki overviews when you need exact method signatures and current framework syntax.",
+      },
+      {
+        slug: "github-mcp-server",
+        bestFor: "Authenticated private repos, raw files, PRs, issues, and Actions",
+        note: "Official MIT GitHub server covering private codebases and full read/write workflows beyond read-only Q&A.",
+      },
+    ],
+    notes: {
+      gitmcp:
+        "Best swap if you want keyless public-repo lookup without relying on Cognition's closed wiki summaries — Apache-2.0 end to end.",
+      context7:
+        "Choose Context7 over DeepWiki MCP when preventing hallucinated SDK APIs matters more than high-level repository architecture summaries.",
+      "github-mcp-server":
+        "Required once you need private repositories, exact file reads, issue/PR context, or write operations.",
+    },
+  },
+
+  "databricks-genie": {
+    whySwitch:
+      "Databricks Genie is locked to data governed inside Databricks Unity Catalog (with a 30-table/view cap per Genie Agent) and bills on Databricks SQL warehouse compute. Analytics teams switch when data lives across Snowflake, BigQuery, or Postgres, or when they need full SQL/Python notebooks or governed standalone BI.",
+    picks: [
+      {
+        slug: "hex",
+        bestFor: "Warehouse-agnostic SQL + Python notebooks, apps, and conversational Threads",
+        note: "Connects across major warehouses with multiplayer notebooks, Notebook Agent, Context Studio, and a free Community tier.",
+      },
+      {
+        slug: "thoughtspot-spotter",
+        bestFor: "Governed agentic BI across external warehouses with auditable search tokens",
+        note: "Translates business questions into inspectable semantic-layer queries rather than raw SQL over Unity Catalog alone.",
+      },
+      {
+        slug: "vanna",
+        bestFor: "Embeddable Python text-to-SQL over Postgres/Snowflake/BigQuery (OSS archived)",
+        note: "MIT `<vanna-chat>` SDK works across SQL warehouses, though its open-source repo was archived read-only in March 2026 (Vanna Cloud remains live).",
+      },
+    ],
+    notes: {
+      hex: "Strongest fit for data teams working across Snowflake, BigQuery, or Postgres who want both conversational analytics and full Python/SQL notebooks.",
+      "thoughtspot-spotter":
+        "Choose Spotter when non-technical business stakeholders need governed self-serve BI outside the Databricks ecosystem.",
+      vanna:
+        "Only consider Vanna for custom-embedded text-to-SQL apps if you're comfortable with Vanna Cloud or maintaining a fork of its archived March 2026 OSS repo.",
+    },
+  },
+
+  cartesia: {
+    whySwitch:
+      "Cartesia focuses tightly on low-latency voice (no dubbing, music, or SFX), bars commercial use on its Free tier, covers only 5 languages in stable Ink 2 STT while billing for silence, and is sunsetting its code-first Line SDK hosting on January 1, 2027. Teams switch for broader audio suites, stronger multilingual STT, or vendor-agnostic voice orchestration.",
+    picks: [
+      {
+        slug: "deepgram",
+        bestFor: "Broad multilingual STT + Aura-2 TTS with clean per-minute billing",
+        note: "Pairs Nova-3 and Flux STT (native turn detection) with TTS and a unified Voice Agent API without multi-tier credit complexity.",
+      },
+      {
+        slug: "elevenlabs",
+        bestFor: "90+ language expressive TTS, Scribe STT, dubbing, music, and SFX",
+        note: "Much wider creative and multilingual voice catalog than Cartesia when expressiveness and full-suite audio matter more than raw TTS latency.",
+      },
+      {
+        slug: "vapi",
+        bestFor: "Vendor-agnostic voice-agent orchestration across any STT/LLM/TTS",
+        note: "Replaces Cartesia Managed Agents when you want telephony and turn-taking while freely swapping STT, LLM, and TTS providers (including Cartesia).",
+      },
+      {
+        slug: "assemblyai",
+        bestFor: "Transcription-first STT-3.7, audio intelligence, and enterprise self-hosting",
+        note: "Stronger fit for high-accuracy pre-recorded and live transcription with PII redaction add-ons and an on-prem enterprise option.",
+      },
+    ],
+    notes: {
+      deepgram:
+        "Best swap when Cartesia's 5-language stable STT or silence billing becomes a bottleneck in production voice pipelines.",
+      elevenlabs:
+        "Choose ElevenLabs when you need 90+ languages, dubbing, sound effects, or music alongside streaming TTS (note Free tier is also non-commercial).",
+      vapi: "Right move if Cartesia's Line SDK sunset pushes you toward a dedicated voice-orchestration layer without provider lock-in.",
+      assemblyai:
+        "Pick AssemblyAI when speech-to-text accuracy, audio intelligence features, or enterprise self-hosting lead your requirements.",
+    },
+  },
+
+  "chrome-devtools-mcp": {
+    whySwitch:
+      "Chrome DevTools MCP officially supports only Google Chrome, loads up to 63 tool schemas into agent context unless trimmed (`--slim`), runs locally without a hard OS sandbox, and uses opt-out telemetry/CrUX reporting. Teams switch for cross-browser testing, managed cloud browser fleets, or app-embedded automation SDKs.",
+    picks: [
+      {
+        slug: "playwright-mcp",
+        bestFor: "Cross-browser automation via compact accessibility-tree snapshots",
+        note: "Microsoft's Apache-2.0 server drives Chromium, Firefox, and WebKit with modular capabilities — ideal for testing flows (many teams pair both).",
+      },
+      {
+        slug: "browserbase",
+        bestFor: "Managed cloud Chromium fleet with isolation, stealth, and concurrency",
+        note: "Moves browser execution off your laptop into scalable cloud sessions with proxies and CAPTCHA handling.",
+      },
+      {
+        slug: "stagehand",
+        bestFor: "Repeatable hybrid code + AI browser workflows embedded in your app",
+        note: "MIT SDK (TS/Python/Go) mixing Playwright-style deterministic steps with `act()`, `extract()`, and `observe()`.",
+      },
+      {
+        slug: "browser-use",
+        bestFor: "Standalone Python autonomous web agents over raw CDP",
+        note: "MIT framework for building independent Python browser agents rather than interactively debugging a frontend from your coding IDE.",
+      },
+    ],
+    notes: {
+      "playwright-mcp":
+        "Default swap when you need Firefox/WebKit coverage or lighter accessibility-tree automation without DevTools profiling overhead.",
+      browserbase:
+        "Choose Browserbase once you need isolated cloud execution, parallel browser fleets, or anti-bot stealth beyond local Chrome.",
+      stagehand:
+        "Better fit when shipping repeatable browser automation inside application code rather than driving Chrome via MCP.",
+      "browser-use":
+        "Pick Browser Use when building an autonomous Python web-task agent (locally or on Browser Use Cloud) rather than debugging local UIs.",
+    },
+  },
+
+  "supabase-mcp": {
+    whySwitch:
+      "Supabase MCP is tied strictly to Supabase projects, ships pre-1.0 with shifting tool names, limits local/self-hosted setups to a subset of tools without OAuth 2.1, and lets notebooks run SQL even when database groups are off. Teams switch when running non-Supabase Postgres, enforcing reviewable zero-downtime migrations without live DB credentials, or connecting adjacent repo/edge layers.",
+    picks: [
+      {
+        slug: "postgres-mcp",
+        bestFor: "Any Postgres database with query plans and index tuning",
+        note: "MIT-licensed MCP server connecting to any Postgres instance with `explain_query`, hypothetical indexes (`hypopg`), and DB health diagnostics.",
+      },
+      {
+        slug: "pgroll",
+        bestFor: "Safe, reversible zero-downtime Postgres schema migrations",
+        note: "Apache-2.0 CLI running expand-contract migrations via versioned views from reviewed files without handing an agent live DB credentials.",
+      },
+      {
+        slug: "cloudflare-mcp",
+        bestFor: "Cloudflare Workers, D1, KV, and edge infra via compact Code Mode",
+        note: "Covers 2,500+ Cloudflare API endpoints in ~1,000 tokens when your backend lives on Cloudflare rather than Supabase.",
+      },
+      {
+        slug: "github-mcp-server",
+        bestFor: "Repo, PR, Actions, and security workflows with selective toolsets",
+        note: "Official MIT GitHub server with read-only variants and Lockdown Mode for managing code changes alongside or instead of live DB ops.",
+      },
+    ],
+    notes: {
+      "postgres-mcp":
+        "Direct replacement when you run self-hosted Postgres, RDS, or Neon instead of Supabase — note packaging has lagged behind commits since v0.3.0.",
+      pgroll:
+        "Safer production pattern than letting an agent run ad-hoc DDL over MCP: versioned zero-downtime migrations with clean rollback.",
+      "cloudflare-mcp":
+        "Natural backend MCP counterpart for teams standardized on Cloudflare Workers, D1, and R2 instead of Supabase.",
+      "github-mcp-server":
+        "Better entry point when schema and edge-function changes should flow through reviewed GitHub PRs and CI rather than direct MCP mutations.",
+    },
+  },
+
+  repomix: {
+    whySwitch:
+      "Repomix is read-only and snapshot-based: packing whole repositories burns context on large monorepos, lacks symbol-graph or semantic search precision, and offers no code-editing tools or hosted MCP endpoint. Developers switch for compiler-accurate symbol navigation, persistent semantic search, or a native full coding agent.",
+    picks: [
+      {
+        slug: "serena",
+        bestFor: "LSP-accurate symbol lookup, reference tracing, and scoped edits",
+        note: "Uses real language servers across 40+ languages to inspect and edit exact symbols without dumping whole repositories into context.",
+      },
+      {
+        slug: "claude-context",
+        bestFor: "Persistent AST-chunked hybrid semantic code search over large repos",
+        note: "Replaces flat file packing with BM25 + dense vector search (`search_code`) when you need conceptual lookup across huge codebases.",
+      },
+      {
+        slug: "claude-code",
+        bestFor: "End-to-end reading, editing, and shell execution without a separate packer",
+        note: "Explores, greps, edits, and verifies code directly in terminal, IDE, desktop, or web without pre-packing repo snapshots.",
+      },
+    ],
+    notes: {
+      serena:
+        "Biggest token-efficiency upgrade over Repomix on large typed codebases — note Serena relicensed from MIT to GPL-3.0-or-later in v2.0 (SolidLSP stays MIT).",
+      "claude-context":
+        "Choose Claude Context when conceptual semantic queries beat grep, though it requires an embedding provider plus Milvus/Zilliz and has seen slower commits since mid-2026.",
+      "claude-code":
+        "Skip standalone repo packing altogether if a first-party coding agent already handles exploration and edits natively.",
+    },
+  },
+
+  "claude-context": {
+    whySwitch:
+      "Claude Context requires provisioning an embedding API and Milvus or Zilliz Cloud, runs explicit indexing steps, stays read-only over local stdio, and has seen slower release cadence since mid-2026. Teams switch for zero-infrastructure repo packing, compiler-accurate LSP navigation and editing, or native coding-agent exploration.",
+    picks: [
+      {
+        slug: "serena",
+        bestFor: "Zero-vector-DB symbol navigation and editing across 40+ languages",
+        note: "Replaces embeddings and Milvus with real language servers for exact symbol references and scoped refactors (GPL-3.0-or-later since v2.0).",
+      },
+      {
+        slug: "repomix",
+        bestFor: "Zero-setup MIT repo snapshots and sliced grep with no database",
+        note: "Packs local or remote GitHub repos with optional Tree-sitter compression and zero external embedding APIs or vector infrastructure.",
+      },
+      {
+        slug: "claude-code",
+        bestFor: "Native agentic code search, editing, hooks, and subagents out of the box",
+        note: "Removes the need to operate an external semantic-search MCP server for everyday coding and refactoring workflows.",
+      },
+    ],
+    notes: {
+      serena:
+        "Strongest technical swap: compiler-accurate definitions, callers, and symbol edits with no embedding spend or vector index drift.",
+      repomix:
+        "Simplest lightweight replacement on small-to-medium repos where standing up Milvus/Zilliz is overkill.",
+      "claude-code":
+        "Practical default when native agentic grep, file reads, and subagent search already find what you need without maintaining an index.",
+    },
+  },
+
+  parallel: {
+    whySwitch:
+      "Parallel is a closed commercial API that requires a credit card even for monthly expiring API credits (only the Search MCP is keyless), keeps FindAll and Chat in beta, and lacks a whole-site crawl/map endpoint. Teams switch for no-card free API tiers, whole-site JS crawling, or high-quota keyless search.",
+    picks: [
+      {
+        slug: "exa",
+        bestFor: "Independent neural search index with no-card Starter credits & Websets",
+        note: "Closest own-index peer offering Lite/Auto/Deep search, inline highlights, Exa Agent, Websets, Monitors, and keyless hosted MCP.",
+      },
+      {
+        slug: "firecrawl",
+        bestFor: "Whole-site Crawl, Map, live browser Interact, and AGPL self-hosting",
+        note: "Adds multi-page domain crawling and interactive scraping that Parallel omits, plus a no-card free tier and self-hostable core.",
+      },
+      {
+        slug: "keenable",
+        bestFor: "Independent index with keyless REST/MCP/CLI and generous free quota",
+        note: "Delivers citable Search excerpts and Markdown Fetch on its own index with no card required to start and non-expiring prepaid credits.",
+      },
+      {
+        slug: "tavily",
+        bestFor: "Single credit pool combining Search, Extract, Crawl, Map, and Research",
+        note: "No-card monthly Researcher tier spanning search, crawling, and deep research on one key (watch credit multipliers on advanced/research calls).",
+      },
+    ],
+    notes: {
+      exa: "Most natural like-for-like move if you want an independent semantic index without Parallel's card-on-file API requirement.",
+      firecrawl:
+        "Clear pick when you need to map or crawl an entire documentation domain or self-host an AGPL-3.0 scraping stack.",
+      keenable:
+        "Strong low-friction alternative for high free-tier volume and keyless access across REST, MCP, and CLI.",
+      tavily:
+        "Convenient all-in-one bundle with a no-card free tier when you want Crawl and Map alongside agent search.",
+      "context-dev":
+        "Choose Context.dev when your agent also needs brand, company, and people enrichment alongside search, scraping, and crawling.",
+    },
+  },
+
+  warp: {
+    whySwitch:
+      "Warp centers on a full AGPL-3.0 AI terminal app with credit-budgeted cloud and agent plans rather than a lightweight CLI inside your existing terminal. Developers switch for pure MIT/Apache open-source terminal agents, first-party vendor CLIs, or an account-free BYOK workspace terminal.",
+    picks: [
+      {
+        slug: "opencode",
+        bestFor: "MIT open-source coding TUI across 200+ providers in any terminal",
+        note: "Runs cleanly inside whatever terminal you already prefer (plus desktop/mobile apps) with parallel sessions and zero terminal lock-in.",
+      },
+      {
+        slug: "claude-code",
+        bestFor: "First-party Anthropic coding agent inside any terminal or IDE",
+        note: "Brings deep `CLAUDE.md`, skills, hooks, subagents, and MCP directly to your existing shell, VS Code, or JetBrains setup.",
+      },
+      {
+        slug: "codex-cli",
+        bestFor: "Apache-2.0 OpenAI CLI with built-in OS sandboxing",
+        note: "Runs in any terminal with workspace-scoped write sandboxes and granular approval policies using a ChatGPT plan, OpenAI key, or local `--oss`.",
+      },
+      {
+        slug: "wave-terminal",
+        bestFor: "Apache-2.0 account-free visual workspace terminal with BYOK",
+        note: "Tiles shells, editor, previews, and BYOK/local AI chat — note Wave AI can read output and edit files, but cannot execute shell commands yet.",
+      },
+    ],
+    notes: {
+      opencode:
+        "Best provider-agnostic swap if you want an MIT terminal coding agent without replacing your terminal emulator or buying Warp credits.",
+      "claude-code":
+        "Strongest everyday coding harness when you want Anthropic's first-party agent inside your current terminal and IDE.",
+      "codex-cli":
+        "Choose Codex CLI over Warp for Apache-2.0 licensing and strict OS-level command sandboxing inside any shell.",
+      "wave-terminal":
+        "Closest open-source visual terminal peer with zero account requirement, though its AI does not run shell commands or support native Anthropic yet.",
+      "gemini-cli":
+        "Relevant only for enterprise Gemini Code Assist or paid Gemini API users (Google retired its free tier in June 2026 and steers individuals to Antigravity CLI).",
+    },
+  },
+
+  vllm: {
+    whySwitch:
+      "vLLM is Linux/NVIDIA GPU serving infrastructure (requiring CUDA 13.0 on recent wheels, hosting one model per process with no built-in auth, and needing WSL on Windows) — heavy overkill for a single developer running models on a laptop or CPU. Teams switch for prefix-caching throughput peers, one-command local runtimes, or a multi-model routing gateway.",
+    picks: [
+      {
+        slug: "sglang",
+        bestFor: "Closest production GPU-serving peer with RadixAttention prefix caching",
+        note: "Apache-2.0 server excelling on multi-turn agentic/RL prefix reuse, native Anthropic `/v1/messages` support, and diffusion serving.",
+      },
+      {
+        slug: "ollama",
+        bestFor: "One-command local model runner on laptops and dev machines",
+        note: "MIT CLI (`ollama run`) exposing OpenAI- and Anthropic-compatible localhost APIs without managing CUDA clusters or tensor parallelism.",
+      },
+      {
+        slug: "llama-cpp",
+        bestFor: "Lightweight CPU, Apple Silicon, and GGUF serving with low-level control",
+        note: "MIT C/C++ engine running quantized GGUF checkpoints across laptops, Macs, and heterogeneous GPUs where vLLM doesn't fit.",
+      },
+      {
+        slug: "litellm",
+        bestFor: "Multi-model routing, virtual keys, and budgets in front of GPU servers",
+        note: "Complements or fronts vLLM when you need one OpenAI-compatible gateway across multiple models, fallbacks, and hosted APIs.",
+      },
+    ],
+    notes: {
+      sglang:
+        "Primary server-side rival to benchmark against vLLM for heavy prompt-prefix reuse, agent loops, or native Anthropic API compatibility.",
+      ollama:
+        "Default swap for single-developer local work on macOS, Windows, or Linux without GPU-cluster ops.",
+      "llama-cpp":
+        "Best choice when running quantized GGUF models on CPUs, Apple Silicon, or tight consumer VRAM with exact offload control.",
+      "lm-studio":
+        "Closed-source visual desktop GUI (free at home and work) for exploring local GGUF and MLX models with MCP and a localhost server.",
+      litellm:
+        "Solves vLLM's single-model-per-process and no-auth gaps by adding a unified proxy with virtual keys, fallbacks, and spend tracking.",
+    },
+  },
+
+  browserbase: {
+    whySwitch:
+      "Browserbase is closed-source SaaS with no self-host path, meters costs across both browser-hours and proxy bandwidth (media-heavy pages add up fast), and supplies raw cloud browser infrastructure rather than an autonomous agent loop. Teams switch for free local MCP/SDK automation, full Firecracker OS sandboxes, or turnkey vision workflows.",
+    picks: [
+      {
+        slug: "playwright-mcp",
+        bestFor: "Free Apache-2.0 local browser MCP via accessibility-tree snapshots",
+        note: "Microsoft's server drives local or Docker Chromium, Firefox, and WebKit for coding agents with zero cloud browser-hour billing.",
+      },
+      {
+        slug: "stagehand",
+        bestFor: "Free local MIT SDK before paying for cloud browser hosting",
+        note: "Browserbase's own open-source SDK (`act()`, `extract()`, `observe()`) runs free on local Chromium in TS, Python, or Go until you actually need cloud scale.",
+      },
+      {
+        slug: "e2b",
+        bestFor: "Open-source Firecracker Linux microVMs + full GUI Desktop Sandboxes",
+        note: "Apache-2.0 self-hostable sandboxes for agents that need untrusted code execution, OS access, live forking, and desktop apps beyond a browser.",
+      },
+      {
+        slug: "skyvern",
+        bestFor: "Full vision + LLM workflow automation with no-code UI & 2FA handling",
+        note: "Replaces DIY browser scripting with an AGPL-3.0 self-hostable (or cloud) autonomous RPA platform resilient to site redesigns.",
+      },
+    ],
+    notes: {
+      "playwright-mcp":
+        "Best zero-cost replacement for dev, QA, and coding-agent browsing when you don't need cloud proxies or anti-bot stealth.",
+      stagehand:
+        "Run Stagehand locally first to avoid Browserbase hosting bills during development, then connect Browserbase only if concurrency demands it.",
+      e2b: "Choose E2B when your agent needs a full Linux VM, terminal, code execution, or GUI desktop rather than CDP browser sessions alone.",
+      skyvern:
+        "Higher-level alternative when you want built-in vision navigation, stored logins/2FA, and workflow UI instead of writing CDP scripts.",
+      "browser-use":
+        "MIT Python agent framework (v1.0 REPL over CDP) that handles autonomous step planning locally or on its own usage-based cloud.",
+      "chrome-devtools-mcp":
+        "Google's free local MCP server for deep Chrome performance traces, Lighthouse, and network debugging rather than cloud fleet execution.",
+    },
+  },
+
+  skyvern: {
+    whySwitch:
+      "Skyvern's vision-first LLM loops are slower and costlier per action than deterministic DOM scripts on stable sites, its Cloud has no permanent free tier (14-day card trial), and self-hosting falls under AGPL-3.0 copyleft. Teams switch for permissive MIT code SDKs, faster hybrid scripting, managed raw browsers, or lightweight local MCP.",
+    picks: [
+      {
+        slug: "stagehand",
+        bestFor: "Fast hybrid Playwright code + targeted AI steps under MIT",
+        note: "Uses deterministic code where markup is stable and reserves `act()`/`extract()`/`observe()` for brittle steps across TS, Python, and Go.",
+      },
+      {
+        slug: "browser-use",
+        bestFor: "MIT Python autonomous browser agent without AGPL or RPA UI",
+        note: "Code-first v1.0 Python agent framework over raw CDP for developers embedding autonomous browsing directly in Python apps.",
+      },
+      {
+        slug: "playwright-mcp",
+        bestFor: "Free Apache-2.0 accessibility-tree browser control for coding agents",
+        note: "Skips vision-model costs entirely when driving local or trusted web apps from an MCP coding agent.",
+      },
+      {
+        slug: "browserbase",
+        bestFor: "Managed cloud browser infrastructure for your own scripts",
+        note: "Supplies scalable CDP browsers, proxies, stealth, and replays with a free tier when you prefer owning the automation code.",
+      },
+    ],
+    notes: {
+      stagehand:
+        "Biggest speed and cost win over Skyvern on repeatable workflows where most steps can stay deterministic Playwright code.",
+      "browser-use":
+        "Best move when Skyvern's AGPL-3.0 copyleft or workflow-builder overhead gets in the way of a pure MIT Python agent.",
+      "playwright-mcp":
+        "Lighter, free Apache-2.0 option for developer and QA browsing without paying per vision action.",
+      browserbase:
+        "Choose Browserbase when you want raw managed Chromium infrastructure with a free starter tier to run Playwright, Puppeteer, or Stagehand.",
+      "claude-for-chrome":
+        "Zero-setup Chrome extension (included on paid Claude plans) for interactive personal browsing inside your already-logged-in tabs.",
+    },
+  },
+
+  "augment-code": {
+    whySwitch:
+      "Augment Code has no free tier, adds a 40% service markup over public model API rates on self-serve plans, closed off BYOK/local models, and retired inline completions and Next Edit for self-serve users in March 2026 (keeping them Enterprise-only). Teams switch for free tiers, unlimited inline completions, or transparent pricing.",
+    picks: [
+      {
+        slug: "github-copilot",
+        bestFor: "Widest IDE support + unlimited inline completions on paid plans",
+        note: "Restores a Free tier, inline completions across VS Code, JetBrains, Visual Studio, Xcode, and Neovim, plus Copilot Fusion and CLI.",
+      },
+      {
+        slug: "cursor",
+        bestFor: "Full AI-first VS Code IDE with Tab completions & Agents Window",
+        note: "Combines fast Tab completions, inline edits, parallel agents, and cloud agents for developers willing to switch editors.",
+      },
+      {
+        slug: "windsurf",
+        bestFor: "AI IDE with free unlimited Tab completions and Agent Command Center",
+        note: "Now rebranded as Devin Desktop (formerly Windsurf), offering free unlimited inline edits/Tab alongside Devin Local and ACP agents.",
+      },
+      {
+        slug: "cody",
+        bestFor: "Enterprise multi-repo code-graph search on Sourcegraph",
+        note: "Worth comparing only for Sourcegraph Enterprise orgs (Free and Pro were discontinued in July 2025; solo users are pointed to Amp).",
+      },
+    ],
+    notes: {
+      "github-copilot":
+        "Easiest switch if Augment's self-serve autocomplete removal or 40% API markup broke your workflow while staying in stock IDEs.",
+      cursor:
+        "Stronger full-editor experience if you want tight Tab completions and parallel agents inside a dedicated VS Code fork.",
+      windsurf:
+        "Devin Desktop (formerly Windsurf) keeps free unlimited Tab completions and inline edits — note its JetBrains plugin is in maintenance mode.",
+      cody: "Strictly an Enterprise-contract alternative for organizations already running Sourcegraph's multi-repo code graph.",
+      continue:
+        "Acquired by Cursor and frozen read-only after v2.0.0 (June 2026) — do not adopt Continue for new team deployments.",
+    },
+  },
+
+  aider: {
+    whySwitch:
+      "Aider stays intentionally focused on human-in-the-loop terminal pair programming with manual context management (`/add`/`/drop`), no OS sandbox, no native MCP/subagent/hooks ecosystem, and slowed tagged releases since February 2026. Developers switch for autonomous multi-step agents, MCP extensibility, built-in sandboxing, or IDE workflows.",
+    picks: [
+      {
+        slug: "opencode",
+        bestFor: "Actively maintained MIT terminal TUI across 200+ BYOK providers",
+        note: "Closest open-source terminal successor to Aider's provider-agnostic ethos, adding parallel sessions, plugins, and desktop/mobile apps.",
+      },
+      {
+        slug: "claude-code",
+        bestFor: "Autonomous multi-surface agent with hooks, skills, subagents & MCP",
+        note: "Handles codebase exploration, edits, and tests automatically without manual `/add` curation across terminal, IDE, desktop, and web.",
+      },
+      {
+        slug: "codex-cli",
+        bestFor: "Apache-2.0 terminal agent with built-in OS-level sandboxing",
+        note: "Adds workspace-scoped sandboxes and approval policies Aider lacks, running on ChatGPT plans, OpenAI API keys, or local `--oss` models.",
+      },
+      {
+        slug: "cline",
+        bestFor: "Open-source Plan/Act agent inside VS Code, CLI, and desktop + MCP",
+        note: "Moves from terminal-only diffs to visual IDE diffs, checkpoints, MCP marketplace, and CLI worktrees with BYOK or local models.",
+      },
+    ],
+    notes: {
+      opencode:
+        "Top MIT drop-in for Aider users who want active maintenance, 200+ providers, and modern agent ergonomics without vendor lock-in.",
+      "claude-code":
+        "Major autonomy jump over Aider if you are ready for paid Anthropic billing in exchange for hooks, skills, subagents, and auto-context.",
+      "codex-cli":
+        "Choose Codex CLI over Aider when OS-level command sandboxing and active OpenAI-maintained releases matter.",
+      cline:
+        "Best move if you want Apache-2.0 BYOK control with visual VS Code diffs, checkpoints, and MCP tools (note JetBrains plugin is Enterprise-only).",
+      crush:
+        "Charm's polished multi-platform TUI coding agent with mid-session model switching, LSP context, and OAuth MCP (FSL-1.1-MIT).",
+      goose:
+        "Apache-2.0 Rust CLI and desktop agent with 70+ MCP extensions when you want broader workflow automation beyond Git code edits.",
+      "qwen-code":
+        "Apache-2.0 multi-protocol CLI supporting OpenAI/Anthropic/Gemini/Qwen APIs and local Ollama with subagents, hooks, and MCP.",
+      "spec-kit":
+        "Complements rather than replaces an agent: MIT spec-driven workflow scaffold (`specify`/`plan`/`tasks`/`implement`) plugging into 40+ coding agents.",
+      serena:
+        "MCP server adding LSP symbol-level navigation and refactoring across 40+ languages to any MCP coding agent (GPL-3.0-or-later since v2.0).",
+      "swe-agent":
+        "Research-oriented MIT issue-to-patch CLI (maintainers now recommend simpler `mini-swe-agent`) for scripted GitHub issue automation.",
+      "gemini-cli":
+        "Only for paid Gemini Code Assist or Gemini API setups (free tier ended June 2026; individuals are steered to Antigravity CLI).",
+      continue:
+        "Acquired by Cursor and frozen read-only after v2.0.0 (June 2026) — avoid adopting Continue for active projects.",
+    },
+  },
+
+  cline: {
+    whySwitch:
+      "Cline's agent loops resend conversation context on every step (so BYOK frontier-model bills can climb faster than flat subscriptions), its JetBrains plugin is closed-source and gated to Enterprise, ClinePass excludes Claude/GPT/Gemini, and it lacks built-in inline Tab autocomplete. Developers switch for MIT multi-agent JetBrains access, flat-rate subscriptions, or full AI IDEs.",
+    picks: [
+      {
+        slug: "kilo-code",
+        bestFor: "MIT multi-agent extension in VS Code, JetBrains & CLI without Enterprise gate",
+        note: "Rebuilt on OpenCode in v7 with Code/Plan/Ask/Debug agents, parallel Agent Manager, inline autocomplete, and open JetBrains support.",
+      },
+      {
+        slug: "claude-code",
+        bestFor: "Predictable flat-rate Claude subscriptions + deep native hooks & skills",
+        note: "Eliminates per-step BYOK token anxiety for heavy Anthropic users while adding terminal, desktop, web, and IDE surfaces.",
+      },
+      {
+        slug: "cursor",
+        bestFor: "Full AI-first IDE with fast inline Tab completions & parallel agents",
+        note: "Goes beyond a VS Code sidebar with integrated Tab autocomplete, Agents Window, and cloud VMs.",
+      },
+      {
+        slug: "aider",
+        bestFor: "Lower-token terminal pair programming with tight manual context",
+        note: "Apache-2.0 CLI that avoids runaway context resends via explicit `/add`/`/drop` file lists (note slowed release cadence since Feb 2026).",
+      },
+    ],
+    notes: {
+      "kilo-code":
+        "Closest open-source peer — MIT licensed with specialized agents, inline autocomplete, and JetBrains access without Enterprise pricing.",
+      "claude-code":
+        "Best switch when BYOK API bills in Cline exceed a flat Claude Pro/Max/Ultra subscription and you primarily use Claude.",
+      cursor:
+        "Choose Cursor when you want first-class inline Tab autocomplete and a native multi-agent editor instead of an extension sidebar.",
+      aider:
+        "Lighter terminal workflow with lower token churn if you prefer manual file control and automatic per-edit Git commits.",
+      continue:
+        "Acquired by Cursor and frozen read-only after v2.0.0 (June 2026) — no longer a safe active replacement for Cline.",
+      "roo-code":
+        "Deprecated and shut down on May 15, 2026 (repository archived at v3.54.0); Roo Code's own README directs users to Cline or community fork ZooCode.",
+    },
+  },
+
+  coderabbit: {
+    whySwitch:
+      "CodeRabbit offers no permanent free tier for private repos, bills per PR-creator seat (which scales linearly even for occasional contributors), locks self-hosting to Enterprise, and puts multi-repo analysis and merge blocking in higher tiers with usage add-ons. Teams switch for seat-free credit billing, deep cross-file dependency graphs, or bundled Copilot PR reviews.",
+    picks: [
+      {
+        slug: "greptile",
+        bestFor: "No per-seat fees + full-repo dependency-graph PR reviews",
+        note: "Builds a whole-codebase dependency graph to catch cross-file contract breaks and bills purely per shared review credit on Pro (plus a Free 1-dev Starter).",
+      },
+      {
+        slug: "github-copilot",
+        bestFor: "Consolidating PR review into your existing GitHub Copilot plan",
+        note: "Eliminates a separate review vendor when teams already pay for Copilot completions, agent mode, and CLI across GitHub.",
+      },
+      {
+        slug: "qodo",
+        bestFor: "Pooled workspace credits across GitHub, GitLab, Bitbucket & Azure DevOps",
+        note: "Multi-agent PR review and rules engine without per-seat pricing (note Qodo retired its IDE plugin in Oct 2026 and has no permanent free tier).",
+      },
+    ],
+    notes: {
+      greptile:
+        "Strongest direct swap for teams with many infrequent PR authors who resent per-seat fees and want deep cross-file caller checks.",
+      "github-copilot":
+        "Most cost-effective move if you already hold Copilot seats and want native GitHub PR review without another vendor contract.",
+      qodo: "Worth evaluating for multi-git-host enterprises wanting pooled workspace credits — note there is only a 14-day trial and no IDE plugin anymore.",
+    },
+  },
+
+  devin: {
+    whySwitch:
+      "Devin is proprietary and cloud-VM-first (self-hosted Outposts require Enterprise), and loosely scoped tickets can burn through quotas and prepaid credits quickly. Teams switch for MIT open-source self-hosting, local BYOK execution, tighter interactive terminal/IDE steering, or free-tier async GitHub PR agents.",
+    picks: [
+      {
+        slug: "openhands",
+        bestFor: "MIT open-source, model-agnostic, self-hostable Devin equivalent",
+        note: "Runs locally, in Docker, or on your own servers (plus a free single-user cloud) and even orchestrates Claude Code, Codex, or Gemini CLI.",
+      },
+      {
+        slug: "claude-code",
+        bestFor: "Hands-on interactive steering across terminal, IDE, desktop, and web",
+        note: "Better fit when you want tight human-in-the-loop control, hooks, skills, and subagents instead of fire-and-forget cloud VMs.",
+      },
+      {
+        slug: "factory",
+        bestFor: "Enterprise Droids bridging CLI, IDE, web, Jira, and Slack",
+        note: "Meets engineers inside existing terminals and IDEs while pulling organizational ticket and Slack context across repos.",
+      },
+      {
+        slug: "jules",
+        bestFor: "Lightweight async GitHub PR agent with a generous free daily quota",
+        note: "Google Labs cloud PR agent with an upfront plan-approval step before coding (note Jules remains labeled experimental).",
+      },
+    ],
+    notes: {
+      openhands:
+        "Clear default if you want Devin's autonomous architecture under an MIT license with full self-hosting and BYOK model freedom.",
+      "claude-code":
+        "Choose Claude Code when interactive iteration beats delegating vague tickets to a remote cloud VM.",
+      factory:
+        "Strong commercial rival for teams wanting Droids across CLI, IDE, and web integrated with GitHub, Jira, and Slack (no free tier).",
+      jules:
+        "Easiest zero-cost async PR trial on GitHub repos, though Google still marks it experimental.",
+      amp: "Interactive multi-surface coding agent (CLI, web, Mac, iOS) with subagents, Oracle reasoning, and shareable threads plus a free Hobby BYOK tier.",
+      goose:
+        "Apache-2.0 local Rust CLI and desktop agent with 70+ MCP extensions when you want zero cloud VM costs.",
+      "swe-agent":
+        "Minimal MIT issue-to-patch CLI (maintainers now point to `mini-swe-agent`) with container sandboxes and strict per-issue cost caps.",
+      "replit-agent":
+        "Better suited to greenfield full-stack app building inside Replit's hosted IDE than maintaining existing repos (free Starter tier ended Nov 2026).",
+    },
+  },
+
+  v0: {
+    whySwitch:
+      "v0 is tightly coupled to Next.js, React, Tailwind, shadcn/ui, and Vercel, gives new Free signups only one-time non-renewing credits (capped at 7 messages/day), and gates default training opt-out to Business. Builders switch for full-stack apps with built-in backends/auth, recurring free credits, non-Next.js stacks, or Figma/design-system workflows.",
+    picks: [
+      {
+        slug: "lovable",
+        bestFor: "Full-stack React/Vite apps with built-in DB, Stripe & two-way Git sync",
+        note: "Adds Lovable Cloud (or external Supabase), recurring daily/monthly free credits, and full GitHub/GitLab/Bitbucket sync with no per-seat fees.",
+      },
+      {
+        slug: "bolt",
+        bestFor: "In-browser Node.js WebContainer across broader JS frameworks",
+        note: "Executes code and fixes live runtime errors inside the browser without tying output exclusively to Next.js and Vercel.",
+      },
+      {
+        slug: "figma-make",
+        bestFor: "Code-backed prototypes living directly inside Figma Design files",
+        note: "Uses Make kits (npm React design systems) right beside your Figma library for product design teams.",
+      },
+      {
+        slug: "cursor",
+        bestFor: "Scaling generated UI into real multi-file production codebases",
+        note: "Once a prototype outgrows chat prompts, a full AI IDE gives you real architecture, tests, and multi-repo refactoring.",
+      },
+    ],
+    notes: {
+      lovable:
+        "Best upgrade from v0 when you need working auth, database, payments, and recurring free credits instead of frontend-only Next.js scaffolds.",
+      bolt: "Choose Bolt when you want an interactive browser Node.js terminal and framework flexibility beyond Vercel's stack.",
+      "figma-make":
+        "Natural choice for design teams anchored in Figma (requires a paid Full seat to share and meters in AI credits).",
+      cursor:
+        "Move to Cursor as soon as UI generation turns into real engineering across backend APIs, state, and tests.",
+      "claude-design":
+        "Available on every Claude plan including Free for design-system prototypes, slide decks, and landing pages exported to HTML, PDF, PPTX, or Canva.",
+      "replit-agent":
+        "Full polyglot cloud/desktop IDE with bundled DB, auth, and hosting — note Replit retired its free Starter tier in Nov 2026.",
+      relume:
+        "Designer-maintained sitemap → wireframe → Figma/Webflow/React marketing site workflow rather than free-form LLM code generation.",
+      stitch:
+        "Google Labs Gemini canvas for rapid multi-screen design concepts exporting to Figma, Antigravity, and Netlify.",
+    },
+  },
+
+  qdrant: {
+    whySwitch:
+      "Qdrant uses provisioned cluster sizing rather than true serverless (Qdrant Serverless remains waitlisted), leaves its Free Cloud tier single-node without replication, and omits built-in embedding generation when self-hosted. Teams switch for zero-ops serverless, existing-Postgres simplicity, embedded object-storage economics, or massive disaggregated clusters.",
+    picks: [
+      {
+        slug: "pgvector",
+        bestFor: "Staying inside your existing Postgres with SQL joins & ACID transactions",
+        note: "Avoids operating a separate vector database altogether until selective post-filtering or >2,000-dim scale forces a dedicated engine.",
+      },
+      {
+        slug: "pinecone",
+        bestFor: "True zero-ops managed serverless with built-in embeddings & reranking",
+        note: "Removes cluster sizing completely with a perpetual free Starter tier (trade-off: closed-source, and Pinecone Local emulator reached EOL Oct 2026).",
+      },
+      {
+        slug: "lancedb",
+        bestFor: "Apache-2.0 embedded vector/hybrid search directly over S3/GCS/Azure",
+        note: "Runs in-process with zero database server to manage while storing columnar indexes directly on local disk or object storage.",
+      },
+      {
+        slug: "milvus",
+        bestFor: "Massive distributed scale with disaggregated compute, GPU & DiskANN",
+        note: "Apache-2.0 architecture scaling query, data, and index nodes independently when datasets outgrow single-architecture clusters.",
+      },
+    ],
+    notes: {
+      pgvector:
+        "Simplest operational choice if your app already runs Postgres and vector counts are modest.",
+      pinecone:
+        "Choose Pinecone when you want fully hands-off serverless scaling and integrated embeddings rather than sizing Qdrant Cloud nodes.",
+      lancedb:
+        "Best open-source option to eliminate running a dedicated database server while keeping object-storage cost efficiency.",
+      milvus:
+        "Stronger fit for billion-scale deployments needing GPU indexing or disaggregated nodes (heavier ops footprint than Qdrant).",
+      weaviate:
+        "Adds built-in vectorizer modules and native BM25+vector fusion — note v1.40+ bundles commercial Enterprise code (`wl/`) alongside BSD-3-Clause CE.",
+      turbopuffer:
+        "Closed-source paid-only SaaS on object storage + NVMe cache cutting storage costs ~10x for huge multi-tenant cold corpora.",
+      chroma:
+        "Fastest Apache-2.0 embedded starter for Python/JS prototypes with a built-in default embedder (single-node RAM-bound HNSW).",
+    },
+  },
+
+  crewai: {
+    whySwitch:
+      "CrewAI's role-playing crew metaphor trades away deterministic state control unless you drop into Flows, stays Python-only, enables anonymous telemetry by default, and jumps on CrewAI AMP straight from a 50-run/month free tier to sales-gated Enterprise. Teams switch for explicit state graphs, TypeScript/multi-language SDKs, or self-hosted production runtimes.",
+    picks: [
+      {
+        slug: "langgraph",
+        bestFor: "Explicit deterministic state graphs, durable checkpoints & HITL",
+        note: "MIT runtime in Python and JavaScript giving you fine-grained branching, pause/resume interrupts, and full state control.",
+      },
+      {
+        slug: "pydantic-ai",
+        bestFor: "Type-safe Python agents with validated outputs & durable execution",
+        note: "Replaces role/backstory ceremony with FastAPI-style dependency injection, Pydantic validation, MCP/AG-UI, and Temporal/DBOS durability.",
+      },
+      {
+        slug: "mastra",
+        bestFor: "TypeScript-native agents, graph workflows, RAG, and memory",
+        note: "Apache-2.0 core framework built from scratch for JS/TS engineering teams that don't want a Python agent stack.",
+      },
+      {
+        slug: "agno",
+        bestFor: "Apache-2.0 Python agents + open-source AgentOS server without run caps",
+        note: "Bundles Agents, Teams, Workflows, API server, MCP server, scheduling, and tracing in your own infra with no 50-run hosted cap.",
+      },
+    ],
+    notes: {
+      langgraph:
+        "Default upgrade when CrewAI's role-playing loops behave unpredictably in production and you need explicit checkpointed state machines.",
+      "pydantic-ai":
+        "Cleaner, strictly typed Python engineering experience with native Pydantic validation and durable execution integrations.",
+      mastra:
+        "Top choice when CrewAI's Python-only constraint clashes with a TypeScript product codebase.",
+      agno: "Replaces both CrewAI's SDK and AMP runtime limits with an open-source Apache-2.0 AgentOS server you deploy anywhere.",
+      "google-adk":
+        "Apache-2.0 ADK 2.0 spans Python, Java, Go, Kotlin, and TypeScript with multi-model support and native Cloud Run/GKE deployment.",
+      "claude-agent-sdk":
+        "Embeds Claude Code's production file, shell, hook, and subagent harness directly in Python or TypeScript apps billed at Claude API rates.",
+      "openai-agents-sdk":
+        "Minimal MIT handoff and guardrails loop tightly wired to OpenAI's Responses API and realtime voice (non-OpenAI adapters are beta).",
+      langchain:
+        "Standard `create_agent` loop on LangGraph with middleware and broad integrations in Python and JS for simpler single-agent stacks.",
+      autogen:
+        "Microsoft archived `microsoft/autogen` (no security/bug fixes) and directs new builds to Microsoft Agent Framework — avoid starting greenfield projects on AutoGen.",
+    },
+  },
+
+  langsmith: {
+    whySwitch:
+      "LangSmith is closed-source (self-hosting and VPC deployment require annual Enterprise contracts), charges per seat on Plus even at low trace volume, and defaults to 14-day base-trace retention. Teams switch for OSI open-source self-hosting, unlimited-seat usage billing, eval-first CI workflows, or OpenTelemetry-native tracing.",
+    picks: [
+      {
+        slug: "langfuse",
+        bestFor: "MIT open-source tracing, evals, and prompt management with unlimited seats",
+        note: "Now backed by ClickHouse, offering free self-hosting (Postgres + ClickHouse + Redis) and usage-based Cloud plans without per-seat fees.",
+      },
+      {
+        slug: "opik",
+        bestFor: "100% Apache-2.0 observability & evals with no gated commercial `ee/` tier",
+        note: "Comet's fully open-source platform matches its hosted cloud (which includes a generous 10-member, 60-day Free tier) plus test suites and an agent optimizer.",
+      },
+      {
+        slug: "braintrust",
+        bestFor: "Eval-first commercial platform with unlimited seats & CI experiments",
+        note: "Drops LangSmith's per-seat Plus tax in favor of platform + usage pricing, strong Autoevals, prompt playground, and its Loop trace investigator.",
+      },
+      {
+        slug: "arize-phoenix",
+        bestFor: "One-command local OpenTelemetry/OpenInference tracing with zero seat fees",
+        note: "Source-available (Elastic License 2.0) local/self-hosted tracing and evals with no feature gates or cloud account required.",
+      },
+    ],
+    notes: {
+      langfuse:
+        "Most direct open-source rival to LangSmith — eliminates per-seat fees on Cloud and unlocks MIT self-hosting without an Enterprise contract.",
+      opik: "Best choice if you want full OSI Apache-2.0 parity with zero commercial `ee/` exclusions and 60-day free cloud retention.",
+      braintrust:
+        "Choose Braintrust when systematic offline/CI evaluation and unlimited team seats matter more than open-source self-hosting.",
+      "arize-phoenix":
+        "Fastest local OTel tracing setup with zero SaaS lock-in (note ELv2 is source-available, not OSI open source).",
+      weave:
+        "Apache-2.0 OTel tracing and scorers for teams already in W&B/CoreWeave — note CoreWeave docs name Agent Lens as its successor.",
+      helicone:
+        "Known for one-line proxy logging, but Mintlify placed it in maintenance mode in March 2026 and its ownership/roadmap under Experiential Labs remains unsettled (stale Docker images).",
+    },
+  },
+
+  promptfoo: {
+    whySwitch:
+      "promptfoo is a YAML-first Node.js CLI (requiring Node 22.22+) rather than a native Python unit-testing library, gates team dashboards behind paid Enterprise, and joined OpenAI in March 2026 — which some teams weigh when benchmarking OpenAI against rivals. Teams switch for pytest-native Python suites or specialized RAG retrieval diagnostics.",
+    picks: [
+      {
+        slug: "deepeval",
+        bestFor: "Apache-2.0 pytest-style Python evals covering RAG, agents, chat & voice",
+        note: "Lets Python engineers write `LLMTestCase` assertions (`deepeval test run`) with G-Eval, agent/MCP metrics, and zero YAML or account required.",
+      },
+      {
+        slug: "ragas",
+        bestFor: "Dedicated Apache-2.0 Python diagnostics separating retrieval vs generation",
+        note: "Pinpoints whether RAG failures come from context recall/precision or faithfulness, with reference-free scoring and synthetic dataset generation.",
+      },
+    ],
+    notes: {
+      deepeval:
+        "Best all-around swap for Python teams that prefer pytest code assertions and agent/voice metrics over YAML configs (Confident AI cloud is strictly optional).",
+      ragas:
+        "Pick Ragas when your primary job is diagnosing retrieval vs. generation failures in a Python RAG pipeline.",
+    },
+  },
+
+  "roo-code": {
+    whySwitch:
+      "Roo Code is deprecated: the VS Code extension shut down on May 15, 2026, its GitHub repository is archived read-only at v3.54.0, and no security or model updates are coming. Existing Roo users need a maintained drop-in replacement — either a multi-agent descendant with a migration guide, the upstream project Roo forked, or a modern AI IDE.",
+    picks: [
+      {
+        slug: "kilo-code",
+        bestFor: "Closest multi-agent fit for Roo users with a published migration guide",
+        note: "MIT-licensed extension (rebuilt on OpenCode in v7) with Code/Plan/Ask/Debug agents, parallel Agent Manager, and a file-by-file Roo migration guide.",
+      },
+      {
+        slug: "cline",
+        bestFor: "The actively maintained upstream Apache-2.0 project Roo forked from",
+        note: "Named directly in Roo Code's archived README, offering Plan/Act modes, checkpoints, MCP marketplace, CLI, desktop app, and SDK.",
+      },
+      {
+        slug: "cursor",
+        bestFor: "Moving off extensions entirely to a full AI-first VS Code IDE",
+        note: "Combines inline Tab completions, parallel Agents Window, and cloud agents if you don't need an open-source BYOK extension.",
+      },
+    ],
+    notes: {
+      "kilo-code":
+        "Smoothest exit from Roo Code — maps `.roorules`, custom modes, and MCP configs directly (note v7 was rebuilt on OpenCode, not the archived legacy fork).",
+      cline:
+        "Default open-source alternative if you prefer Apache-2.0 governance, wide adoption, and CLI/desktop surfaces over multi-mode presets.",
+      cursor:
+        "Best commercial move if Roo's shutdown is your cue to adopt an all-in-one AI editor with Tab autocomplete and cloud agents.",
+      continue:
+        "Do not migrate from Roo Code to Continue: Cursor acquired Continue and froze the repo read-only after v2.0.0 (June 2026).",
+    },
+  },
 };

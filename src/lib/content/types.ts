@@ -170,7 +170,6 @@ export type ContentItem =
 
 // Lightweight record shipped in the static search index (no body).
 export interface SearchRecord {
-  id: string;
   type: ContentTypeId;
   title: string;
   description: string;

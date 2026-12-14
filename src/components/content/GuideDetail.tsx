@@ -10,6 +10,9 @@ import { ArticleMeta } from "./ArticleMeta";
 import { FiledUnder } from "./FiledUnder";
 import { AuthorBox } from "./AuthorBox";
 import { StepsAtAGlance, KeyTakeaways } from "./ArticleBoxes";
+import { GuideInstallStrip } from "./GuideInstallStrip";
+import { GuideWidget } from "./GuideWidget";
+import { DigestSignup } from "@/components/sections/DigestSignup";
 import { extractToc } from "@/lib/toc";
 import { breadcrumbsFor, graphFor, jsonLdHtml } from "@/lib/seo/jsonld";
 import { canonicalUrl } from "@/lib/seo/artifact";
@@ -62,9 +65,11 @@ function Sources({ sources }: { sources: GuideItem["sources"] }) {
 export function GuideDetail({
   item,
   related,
+  installables = [],
 }: {
   item: GuideItem;
   related: ContentItem[];
+  installables?: ContentItem[];
 }) {
   const toc = item.body ? extractToc(item.body) : [];
   const withToc = toc.length >= 2;
@@ -123,6 +128,10 @@ export function GuideDetail({
           {item.keyTakeaways.length > 0 && (
             <KeyTakeaways items={item.keyTakeaways} />
           )}
+          {installables.length > 0 && (
+            <GuideInstallStrip items={installables} />
+          )}
+          <GuideWidget slug={item.slug} />
 
           {item.body && <Markdown source={item.body} />}
 
@@ -130,6 +139,13 @@ export function GuideDetail({
             <ShareRow url={canonicalUrl(item)} title={item.title} />
             <InstallActions item={item} />
           </div>
+
+          <DigestSignup
+            source="guide-detail"
+            feedHref="/guides/feed.xml"
+            feedLabel="Guides RSS"
+            className="mt-8"
+          />
 
           <Sources sources={item.sources} />
           <FaqSection faq={item.faq} />

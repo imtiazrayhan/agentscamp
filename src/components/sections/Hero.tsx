@@ -28,7 +28,7 @@ export function Hero({
       <h1 className="max-w-3xl text-4xl font-bold leading-[1.08] tracking-[-0.02em] sm:text-5xl">
         The field guide to building with AI.
         <br />
-        <span className="text-primary">Read. Build. Ship.</span>
+        <span className="text-muted-foreground">Read. Build. Ship.</span>
       </h1>
 
       <p className="measure mt-6 text-pretty text-lg text-muted-foreground">
@@ -37,7 +37,7 @@ export function Hero({
         and commands if you build with Claude Code.
       </p>
 
-      {/* Search IS the product on a 748-item reference site, so it ranks second
+      {/* Search IS the product on a 1,100+ item reference site, so it ranks second
           and is the only element here carrying elevation. */}
       <SearchCommandBox total={total} className="mt-8" />
 
