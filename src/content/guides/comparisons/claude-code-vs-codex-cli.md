@@ -43,7 +43,7 @@ The two first-party terminal agents — Anthropic's **Claude Code** and OpenAI's
 
 ## Dimension by dimension
 
-| | Claude Code | Codex CLI |
+| | [Claude Code](/tools/claude-code) | [Codex CLI](/tools/codex-cli) |
 | --- | --- | --- |
 | Safety model | Permissions, modes, hooks (opt-in OS sandbox) | OS sandbox × approval policies (containment) |
 | Source | First-party, not OSS | Open source (Apache-2.0, Rust) |

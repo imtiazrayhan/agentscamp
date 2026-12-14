@@ -134,7 +134,7 @@ The decision rule:
 
 ## Mastra vs LangChain, side by side
 
-| | Mastra | LangChain.js + LangGraph.js |
+| | [Mastra](/tools/mastra) | [LangChain.js](/tools/langchain) + [LangGraph.js](/tools/langgraph) |
 | --- | --- | --- |
 | Language | TypeScript only | TypeScript and Python, parallel docs |
 | Core abstractions | Agent, Tool, Workflow, Memory, Scorers | `createAgent` + middleware; graphs, checkpointers, stores; Deep Agents |

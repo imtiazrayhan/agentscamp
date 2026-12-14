@@ -61,7 +61,7 @@ Once an LLM feature ships, the questions change: *what did the model actually do
 
 ## Dimension by dimension
 
-| | Langfuse | LangSmith |
+| | [Langfuse](/tools/langfuse) | [LangSmith](/tools/langsmith) |
 | --- | --- | --- |
 | Source/ownership | Open source (MIT core; `ee/` commercial), owned by ClickHouse since January 2026, self-host first-class | Proprietary SaaS (enterprise self-host) |
 | Framework fit | Neutral (OTel-based SDKs, native OTLP ingest) | LangChain/LangGraph native; others via SDK or native OTLP ingest |

@@ -56,7 +56,7 @@ function BentoTile({
         <div className="flex items-center justify-between">
           <span className="text-sm font-semibold">{def.label}</span>
           <span className="text-xs tabular-nums text-muted-foreground">
-            {count.toLocaleString()}
+            {count.toLocaleString("en-US")}
           </span>
         </div>
         <p className="mt-3 text-sm text-muted-foreground">{def.tagline}</p>
@@ -115,7 +115,7 @@ export default function Home() {
     .filter((a) => a.count > 0);
 
   const stats = [
-    `${total.toLocaleString()} resources`,
+    `${total.toLocaleString("en-US")} resources`,
     `${counts.guide} guides`,
     ...(counts.news > 0 ? [`${counts.news} news`] : []),
     `${counts.tool} tools`,

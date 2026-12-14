@@ -61,7 +61,7 @@ OpenAI Agents SDK vs LangGraph is a question about who owns the agent loop. The 
 
 Versions and stars were checked on November 27, 2026.
 
-| | OpenAI Agents SDK | LangGraph |
+| | [OpenAI Agents SDK](/tools/openai-agents-sdk) | [LangGraph](/tools/langgraph) |
 | --- | --- | --- |
 | Maintainer | OpenAI | LangChain Inc |
 | Licence | MIT | MIT |

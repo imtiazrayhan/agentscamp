@@ -80,7 +80,7 @@ These control *when* the skill activates:
 | Field | Default | What it does |
 |---|---|---|
 | `when_to_use` | — | Extra trigger context (example phrasings, situations) appended to the description in the skill listing. The combined text is truncated at 1,536 characters per skill. The only field spelled with underscores. |
-| `paths` | — | Glob patterns (comma-separated string or YAML list), relative to the working directory, for the files that activate the skill. `paths: "migrations/**"` keeps a migration skill quiet everywhere else. Not available in `.claude/commands/` files. |
+| `paths` | — | Glob patterns (comma-separated string or YAML list), relative to the working directory, for the files that activate the skill. `paths: "migrations/**"` keeps a migration skill quiet everywhere else. Not available in [`.claude/commands/`](/commands) files. |
 | `disable-model-invocation` | `false` | `true` means Claude cannot invoke the skill on its own; only your `/name` runs it. The description is also left out of context, the skill is not preloaded into subagents, and it won't run from a session-scoped scheduled task. Use it for deploys and anything with side effects. |
 | `user-invocable` | `true` | `false` hides the skill from the `/` menu, and typing `/name` does not run it. The skill is background knowledge that only Claude loads. |
 
@@ -97,7 +97,7 @@ These control *how* the skill runs once triggered:
 | `model` | session model | Model for the turn when *you* run the skill with `/name`. Takes `/model` values or `inherit`. When Claude invokes the skill on its own, the session keeps its model. With `context: fork`, it sets the subagent's model. |
 | `effort` | session effort | Effort level for the rest of the current turn: `low`, `medium`, `high`, `xhigh` or `max` (available levels depend on the model). The `CLAUDE_CODE_EFFORT_LEVEL` environment variable still wins. |
 | `context` | — | `context: fork` starts a new subagent and gives it the skill content as its prompt. The subagent does not see your conversation history, so the body has to be a complete task, not passive guidelines. |
-| `agent` | `general-purpose` | With `context: fork`: which subagent runs it. `Explore`, `Plan`, `general-purpose`, or a custom agent from `.claude/agents/`. Explore and Plan start without your CLAUDE.md. |
+| `agent` | `general-purpose` | With `context: fork`: which subagent runs it. `Explore`, `Plan`, `general-purpose`, or a custom agent from [`.claude/agents/`](/agents). Explore and Plan start without your CLAUDE.md. |
 | `background` | `true` | Only with `context: fork`. The fork runs in the background and its result arrives when it finishes; `false` waits for the result in the invoking turn and keeps the full tool set. Non-interactive runs (`-p`, the Agent SDK) always wait. |
 | `shell` | `bash` | Shell for inline `` !`command` `` injection in the body: `bash` or `powershell`. |
 | `hooks` | — | Hooks Claude Code registers when the skill is invoked; they keep running for the rest of the session. See [Claude Code hooks](/guides/configuration/claude-code-hooks). |
@@ -152,7 +152,7 @@ These come from the agentskills.io standard and are read by any conforming clien
 | Where the skill goes | Fields accepted |
 |---|---|
 | Claude Code, at any level, including plugin skills | All 20 |
-| claude.ai uploads, the Skills API, `package_skill.py` from anthropics/skills | `name`, `description`, `license`, `compatibility`, `metadata`, `allowed-tools` |
+| [claude.ai uploads, the Skills API](/guides/skills/claude-skills-on-claude-ai-and-api), `package_skill.py` from anthropics/skills | `name`, `description`, `license`, `compatibility`, `metadata`, `allowed-tools` |
 
 An extra key is a hard error on the second row, not a warning:
 
@@ -171,7 +171,7 @@ If one skill has to ship to both, keep the frontmatter to the six spec fields. B
 | Project | `.claude/skills/<name>/SKILL.md` | Checked in, shared with the team |
 | Nested (monorepo) | `<subdir>/.claude/skills/<name>/SKILL.md` | Loads once Claude reads or edits a file in that subdirectory; qualified as `/apps/web:deploy` when the name clashes |
 | Added directory | `.claude/skills/` in a directory passed with `--add-dir` | That session only |
-| Plugin | `<plugin>/skills/<name>/SKILL.md` | Namespaced as `/plugin-name:skill-name` |
+| [Plugin](/guides/skills/packaging-and-sharing-skills) | `<plugin>/skills/<name>/SKILL.md` | Namespaced as `/plugin-name:skill-name` |
 
 When the same name exists at several levels, enterprise beats personal and personal beats project. A skill beats a legacy `.claude/commands/` file with the same name, and plugin skills never collide because of their namespace. Do not name a skill folder `synced` or `anthropic-skills`; both are reserved for skills synced from a claude.ai account.
 

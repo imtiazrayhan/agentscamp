@@ -67,7 +67,7 @@ Use [Figma Make](/tools/figma-make) if your team's source of truth is a Figma fi
 
 ## Dimension by dimension
 
-| | Claude Design | Figma Make |
+| | [Claude Design](/tools/claude-design) | [Figma Make](/tools/figma-make) |
 | --- | --- | --- |
 | What it makes | Prototypes, wireframes, mockups, decks, one-pagers, landing pages, documents | Functional prototypes, web apps, interactive UI |
 | Where it runs | claude.ai/design and Claude Desktop | Inside Figma |

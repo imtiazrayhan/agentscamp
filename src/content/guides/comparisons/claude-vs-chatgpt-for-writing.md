@@ -67,7 +67,7 @@ Claude for writing where the voice has to hold across many pieces, for finished 
 
 ## Dimension by dimension
 
-| | Claude | ChatGPT |
+| | [Claude](/tools/claude) | [ChatGPT](/tools/chatgpt) |
 | --- | --- | --- |
 | Context per initiative | Projects: files, instructions, project memory (five on Free per help center) | Projects: files, instructions, project-only memory |
 | Reusable voice or format | Skills (uploadable folders, any plan) | Custom GPTs (paid to build; retiring Dec 11, 2026, replaced by plugins), memory |

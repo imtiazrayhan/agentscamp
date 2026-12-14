@@ -42,7 +42,7 @@ LiteLLM and OpenRouter solve the same modern annoyance — every provider has it
 
 ## Dimension by dimension
 
-| | LiteLLM | OpenRouter |
+| | [LiteLLM](/tools/litellm) | [OpenRouter](/tools/openrouter) |
 | --- | --- | --- |
 | Form | OSS SDK + self-hosted proxy | Hosted marketplace gateway |
 | Keys & billing | Your provider keys, direct bills | One key, one consolidated bill (or BYOK) |

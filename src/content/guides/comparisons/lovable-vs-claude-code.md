@@ -72,7 +72,7 @@ Lovable vs Claude Code is a question founders ask as if the answer were one or t
 
 ## Side by side
 
-| | Lovable | Claude Code |
+| | [Lovable](/tools/lovable) | [Claude Code](/tools/claude-code) |
 | --- | --- | --- |
 | Kind of tool | App builder | Coding agent |
 | Starting point | An idea | A repository (or a spec and an empty folder) |

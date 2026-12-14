@@ -66,7 +66,7 @@ sources:
 
 ## At a glance
 
-| | DeepEval | Ragas |
+| | [DeepEval](/tools/deepeval) | [Ragas](/tools/ragas) |
 | --- | --- | --- |
 | Maintainer | Confident AI | Vibrant Labs |
 | Licence | Apache-2.0 | Apache-2.0 |

@@ -64,7 +64,7 @@ Exa vs Tavily is a question about *what the search API hands back*. Both put the
 
 Prices verified as of November 2026 from each vendor's pricing docs.
 
-| | Exa | Tavily |
+| | [Exa](/tools/exa) | [Tavily](/tools/tavily) |
 | --- | --- | --- |
 | Search paradigm | Neural / embeddings ([semantic](/glossary/semantic-search)) | Agent/RAG-tuned ranking (4 depths) |
 | Output | Ranked links + fetched page content + Exa Agent / Monitors | Ranked results + extracted content (+ optional answer, Crawl, Map, Research) |

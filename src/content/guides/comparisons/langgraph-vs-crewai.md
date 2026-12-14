@@ -64,7 +64,7 @@ LangGraph vs CrewAI comes down to who writes the control flow. In LangGraph you 
 
 Versions, stars, and plan details below were checked on November 27, 2026.
 
-| | LangGraph | CrewAI |
+| | [LangGraph](/tools/langgraph) | [CrewAI](/tools/crewai) |
 | --- | --- | --- |
 | Maintainer | LangChain Inc | CrewAI Inc |
 | Licence | MIT | MIT |

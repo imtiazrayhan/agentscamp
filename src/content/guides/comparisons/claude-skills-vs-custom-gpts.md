@@ -127,7 +127,7 @@ The content is almost the same. What changes is where it lives: the GPT's fields
 | Status | Current | Retiring December 11, 2026 (February 28, 2027 for FedRAMP and approved deferrals) |
 | Unit | Folder with `SKILL.md`, optional scripts and reference files | Builder configuration stored in ChatGPT |
 | Create new ones | Yes, in claude.ai, Claude Code or through the API | No on Free, Go, Plus and Pro; closed for affected Enterprise workspaces since October 26, 2026 |
-| Where it runs | claude.ai, Claude Code, the Claude API | ChatGPT only |
+| Where it runs | [claude.ai](/tools/claude), [Claude Code](/tools/claude-code), the Claude API | [ChatGPT](/tools/chatgpt) only |
 | How it is triggered | Loaded automatically when the task matches its description | You open the GPT and chat inside it |
 | Several at once | Yes | One GPT per conversation |
 | Reference material | Any files in the skill folder | Up to 20 files, 512 MB each |

@@ -42,7 +42,7 @@ Ollama vs LM Studio is less a rivalry than a fork in audience: both put open-wei
 
 ## Dimension by dimension
 
-| | Ollama | LM Studio |
+| | [Ollama](/tools/ollama) | [LM Studio](/tools/lm-studio) |
 | --- | --- | --- |
 | Interface | CLI + background API server (+ lightweight desktop app) | Full desktop GUI + `lms` CLI + local server |
 | Source & license | Open source (MIT) | Closed source; free for personal & workplace use |

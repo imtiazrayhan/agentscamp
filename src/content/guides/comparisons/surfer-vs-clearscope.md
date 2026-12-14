@@ -67,7 +67,7 @@ Surfer if you want one subscription to cover research, briefs, drafting, optimiz
 
 ## Dimension by dimension
 
-| | Surfer | Clearscope |
+| | [Surfer](/tools/surfer) | [Clearscope](/tools/clearscope) |
 | --- | --- | --- |
 | Live score | Content Score (500+ web and AI signals) | Content Grade, up to A++ (+ Boost Content Grade) |
 | Editor | Content Editor: guidelines, Outline Builder, Surfy, Auto-Optimize | Write: Terms, Readability, word-count range, Outline, Competitors, Draft Builder |

@@ -42,7 +42,7 @@ related: ["tool:langchain", "tool:llamaindex", "tool:langgraph", "guide:agent-fr
 
 ## Dimension by dimension
 
-| | LangChain | LlamaIndex |
+| | [LangChain](/tools/langchain) | [LlamaIndex](/tools/llamaindex) |
 | --- | --- | --- |
 | Center of gravity | Agent orchestration | Data → model pipeline |
 | Signature API | `create_agent` + middleware on LangGraph | Indexes, retrievers, query engines, Workflows |

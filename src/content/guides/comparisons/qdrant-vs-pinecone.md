@@ -43,7 +43,7 @@ Qdrant vs Pinecone is the open-vs-managed question wearing a vector-database cos
 
 ## Dimension by dimension
 
-| | Qdrant | Pinecone |
+| | [Qdrant](/tools/qdrant) | [Pinecone](/tools/pinecone) |
 | --- | --- | --- |
 | Model | Open source (Apache-2.0) + optional cloud | Proprietary, managed serverless only |
 | Ops burden | Yours (or their cloud) | ~None |

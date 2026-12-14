@@ -42,7 +42,7 @@ v0 vs Lovable is the app-builder wave's defining matchup, and the comparison res
 
 ## Dimension by dimension
 
-| | v0 | Lovable |
+| | [v0](/tools/v0) | [Lovable](/tools/lovable) |
 | --- | --- | --- |
 | Output | UI components, pages & front-end apps | Full-stack applications |
 | Stack | React, Next.js, Tailwind CSS, shadcn/ui | Vite/React front end + Supabase backend |

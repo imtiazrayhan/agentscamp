@@ -48,7 +48,7 @@ export function RoleStrip({ roles }: { roles: RoleEntry[] }) {
                       <span className="text-foreground">{r.firstStep}</span>
                     </>
                   ) : (
-                    <>{r.count.toLocaleString()} resources</>
+                    <>{r.count.toLocaleString("en-US")} resources</>
                   )}
                 </span>
               </Link>

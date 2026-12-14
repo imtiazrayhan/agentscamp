@@ -53,7 +53,7 @@ function TypeLink({ def, count }: { def: ContentTypeDef; count: number }) {
           </span>
         </span>
         <span className="text-xs tabular-nums text-muted-foreground">
-          {count.toLocaleString()}
+          {count.toLocaleString("en-US")}
         </span>
       </Link>
     </li>

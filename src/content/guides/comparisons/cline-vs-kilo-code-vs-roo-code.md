@@ -82,7 +82,7 @@ Roo Code is no longer maintained: its VS Code extension shut down on May 15, 202
 
 ## Where each project stands in November 2026
 
-| | Cline | Kilo Code | Roo Code |
+| | [Cline](/tools/cline) | [Kilo Code](/tools/kilo-code) | [Roo Code](/tools/roo-code) |
 | --- | --- | --- | --- |
 | Status | Active | Active | Shut down May 15, 2026 |
 | Latest release | Extension v4.1.28 (Nov 26, 2026) | v7.8.40 (Nov 27, 2026) | v3.54.0 (May 15, 2026), final |

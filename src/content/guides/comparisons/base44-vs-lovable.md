@@ -78,7 +78,7 @@ Base44 vs Lovable is the choice between two ways of not having a backend to thin
 
 ## Side by side
 
-| | Base44 | Lovable |
+| | [Base44](/tools/base44) | [Lovable](/tools/lovable) |
 | --- | --- | --- |
 | Backend | Managed by Base44, built in on every plan | Supabase (Lovable Cloud or your own project) |
 | Auth | Built in | Built on Supabase Auth, social providers enabled in Supabase |

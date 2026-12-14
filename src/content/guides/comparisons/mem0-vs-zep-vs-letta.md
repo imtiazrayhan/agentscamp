@@ -63,7 +63,7 @@ Mem0, Zep, and Letta are three different answers to where an agent's long-term m
 
 Versions, stars, and plan structures were checked on November 27, 2026.
 
-| | Mem0 | Zep | Letta |
+| | [Mem0](/tools/mem0) | [Zep](/tools/zep) | [Letta](/tools/letta) |
 | --- | --- | --- | --- |
 | What you integrate | A memory API | A context service with a graph behind it | An agent harness and SDK |
 | Open-source part | `mem0ai/mem0`, Apache-2.0 | Graphiti (`getzep/graphiti`), Apache-2.0; the Zep service itself is not open source | `letta-ai/letta-code`, Apache-2.0 |

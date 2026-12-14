@@ -86,7 +86,7 @@ export function MobileNav({ items }: { items: NavItem[] }) {
                           <span>{c.label}</span>
                           {c.count !== undefined && (
                             <span className="text-xs tabular-nums text-muted-foreground">
-                              {c.count.toLocaleString()}
+                              {c.count.toLocaleString("en-US")}
                             </span>
                           )}
                         </Link>

@@ -135,14 +135,14 @@ Prices change often; the linked tool pages and vendor pricing docs list current 
 
 | API | Jobs it covers | Index | Official MCP | Free start | 2025–2026 status |
 | --- | --- | --- | --- | --- | --- |
-| Context.dev | Search, extract (Markdown or JSON), crawl, answers | Not disclosed | Hosted with OAuth, not open source | [1,000 credits a month](https://www.context.dev/pricing), no card | Renamed from Brand.dev, Mar 2026; seed round, Oct 2026 |
-| Tavily | Search, extract, crawl, answers | Not disclosed | Hosted, MIT | 1,000 credits a month, no card | Nebius-owned since Feb 2026 |
-| Exa | Search, contents, answers, research | Own | Hosted, MIT | Signup and monthly credits | Independent; Series C, May 2026 |
-| Brave Search API | Search, LLM Context, answers | Own | Local server, MIT | Monthly credits, card required | LLM Context launched Feb 2026 |
-| Parallel | Search, extract, research, answers | Own | Hosted and keyless; config repo MIT | Monthly credits with a card on file | Series B, Apr 2026 |
-| Keenable | Search, fetch (markdown or JSON) | Own | Hosted, keyless or with a key; stdio bridge MIT | 100,000 requests a month, no card | Public API Apr 2026; seed round, Aug 2026 |
-| Jina Reader | Extract; search plus full-page read | Third-party engines | Hosted, Apache-2.0 | 10M tokens per new key | Elastic-owned since Oct 2025 |
-| Firecrawl | Extract, crawl, search | Upstream provider plus own specialty indexes | Hosted, MIT | 1,000 credits a month, no card | Independent |
+| [Context.dev](/tools/context-dev) | Search, extract (Markdown or JSON), crawl, answers | Not disclosed | Hosted with OAuth, not open source | [1,000 credits a month](https://www.context.dev/pricing), no card | Renamed from Brand.dev, Mar 2026; seed round, Oct 2026 |
+| [Tavily](/tools/tavily) | Search, extract, crawl, answers | Not disclosed | Hosted, MIT | 1,000 credits a month, no card | Nebius-owned since Feb 2026 |
+| [Exa](/tools/exa) | Search, contents, answers, research | Own | Hosted, MIT | Signup and monthly credits | Independent; Series C, May 2026 |
+| [Brave Search API](/tools/brave-search-api) | Search, LLM Context, answers | Own | Local server, MIT | Monthly credits, card required | LLM Context launched Feb 2026 |
+| [Parallel](/tools/parallel) | Search, extract, research, answers | Own | Hosted and keyless; config repo MIT | Monthly credits with a card on file | Series B, Apr 2026 |
+| [Keenable](/tools/keenable) | Search, fetch (markdown or JSON) | Own | Hosted, keyless or with a key; stdio bridge MIT | 100,000 requests a month, no card | Public API Apr 2026; seed round, Aug 2026 |
+| [Jina Reader](/tools/jina-reader) | Extract; search plus full-page read | Third-party engines | Hosted, Apache-2.0 | 10M tokens per new key | Elastic-owned since Oct 2025 |
+| [Firecrawl](/tools/firecrawl) | Extract, crawl, search | Upstream provider plus own specialty indexes | Hosted, MIT | 1,000 credits a month, no card | Independent |
 | String | Extract (Markdown, raw, JSON Schema), search, map, CDP browser | Third-party engines (Google, DuckDuckGo, Brave) | Hosted (keyless, OAuth or key); local `@usestring/mcp` MIT | $1 (personal/disposable) or $5 (other) email credit, no card; keyless daily tier | Independent; NYC-based |
 
 ## Three jobs: search results, extraction, answers

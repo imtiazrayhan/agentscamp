@@ -42,7 +42,7 @@ vLLM vs Ollama looks like a versus and is really a **graduation path**. Both ser
 
 ## Dimension by dimension
 
-| | Ollama | vLLM |
+| | [Ollama](/tools/ollama) | [vLLM](/tools/vllm) |
 | --- | --- | --- |
 | Built for | Local dev & small loads | High-throughput serving |
 | Hardware | CPU & consumer GPUs | Server GPUs (CUDA-first) |

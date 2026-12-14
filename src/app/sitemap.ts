@@ -36,10 +36,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const all = getAllContent();
   const indexableAll = all.filter(isItemIndexable);
   add("", latestDate(indexableAll));
-  add("/how-to-use");
-  add("/about");
-  add("/sponsor");
-  add("/contact");
+  add("/how-to-use", "2026-12-03");
+  add("/about", "2026-12-08");
+  add("/sponsor", "2026-12-08");
+  add("/contact", "2026-11-24");
 
   // Type listing pages (page 1 only; /page/[n] archives are noindex, follow).
   for (const def of contentTypeList) {

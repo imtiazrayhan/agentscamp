@@ -57,10 +57,10 @@ Use this compact access map before running a comparison:
 
 | Experience | Documented context or role |
 | --- | --- |
-| Copilot web or app chat | Web, supplied material and supported app context. |
+| [Copilot](/tools/microsoft-copilot) web or app chat | Web, supplied material and supported app context. |
 | Eligible Outlook chat | Limited mailbox-related organizational context. |
 | Full licensed Copilot grounding | Broader organizational work context through Work IQ. |
-| ChatGPT Chat | Questions and short drafts. |
+| [ChatGPT](/tools/chatgpt) Chat | Questions and short drafts. |
 | ChatGPT Work | Substantial deliverables using available files, plugins and approved tools. |
 
 The Microsoft rows describe distinct context routes; tenant, client and license matter. Existing permissions apply. [Microsoft Copilot Chat overview](https://learn.microsoft.com/en-us/copilot/overview). The ChatGPT rows describe intended uses, with desktop capabilities depending on available tools. [Get started with ChatGPT Work](https://learn.chatgpt.com/docs/get-started-with-work).

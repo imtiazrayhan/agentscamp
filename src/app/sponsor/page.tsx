@@ -98,25 +98,25 @@ export default function SponsorPage() {
           <div>
             <dt className="text-xs text-muted-foreground">Published resources</dt>
             <dd className="mt-1 text-2xl font-bold tabular-nums tracking-tight text-foreground">
-              {totalResources.toLocaleString()}
+              {totalResources.toLocaleString("en-US")}
             </dd>
           </div>
           <div>
             <dt className="text-xs text-muted-foreground">In-depth guides</dt>
             <dd className="mt-1 text-2xl font-bold tabular-nums tracking-tight text-foreground">
-              {counts.guide.toLocaleString()}
+              {counts.guide.toLocaleString("en-US")}
             </dd>
           </div>
           <div>
             <dt className="text-xs text-muted-foreground">AI tools &amp; alternatives</dt>
             <dd className="mt-1 text-2xl font-bold tabular-nums tracking-tight text-foreground">
-              {counts.tool.toLocaleString()}
+              {counts.tool.toLocaleString("en-US")}
             </dd>
           </div>
           <div>
             <dt className="text-xs text-muted-foreground">Claude Code installables</dt>
             <dd className="mt-1 text-2xl font-bold tabular-nums tracking-tight text-foreground">
-              {(counts.agent + counts.skill + counts.command).toLocaleString()}
+              {(counts.agent + counts.skill + counts.command).toLocaleString("en-US")}
             </dd>
           </div>
         </dl>

@@ -71,7 +71,7 @@ Use ChatGPT when the file is big, the session is exploratory, and you want an in
 
 ## Dimension by dimension
 
-| | Claude | ChatGPT |
+| | [Claude](/tools/claude) | [ChatGPT](/tools/chatgpt) |
 | --- | --- | --- |
 | Upload ceiling | 30MB per file, uploads and downloads | 512MB hard cap; ~50MB for CSV and spreadsheets |
 | Sandbox | Isolated container; network egress is a plan setting, and the API tool has no internet at all | Stateful Python notebook; no external web requests |

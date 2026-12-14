@@ -54,7 +54,7 @@ Verdict first: pick [Clay](/tools/clay) when the job is building a list nobody e
 
 ## The short version
 
-| | Clay | Apollo |
+| | [Clay](/tools/clay) | [Apollo](/tools/apollo) |
 | --- | --- | --- |
 | What it is | Data-orchestration workbench + email sequencer | Contact database plus outbound execution |
 | Data source | Waterfalls 200+ vendors (site/MCP; pricing table still says 150+) | Its own 240M-plus contact database + Waterfall Enrichment |

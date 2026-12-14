@@ -67,7 +67,7 @@ Both products put chats, files and instructions in one workspace so a colleague 
 
 Taken from OpenAI's and Anthropic's help centers in November 2026. This covers Claude's existing chat Projects; see the note on the new version below.
 
-| | ChatGPT Projects | Claude Projects |
+| | [ChatGPT](/tools/chatgpt) Projects | [Claude](/tools/claude) Projects |
 | --- | --- | --- |
 | Plans that include projects | Signed-in users, subject to plan and workspace settings | All plans, including Free |
 | Number of projects | Unlimited | Free accounts: maximum of five. No limit stated for paid plans |

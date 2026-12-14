@@ -66,7 +66,7 @@ sources:
 
 ## Who can use what
 
-| Sign-in | Claude Code | Gemini CLI | Antigravity CLI |
+| Sign-in | [Claude Code](/tools/claude-code) | [Gemini CLI](/tools/gemini-cli) | [Antigravity CLI](/tools/antigravity) |
 | --- | --- | --- | --- |
 | Free personal account | No | No (ended June 18, 2026) | Yes, weekly quota |
 | Consumer subscription | Pro, Max, Ultra | No (Google AI Pro/Ultra moved to Antigravity) | Google AI Pro, Ultra |

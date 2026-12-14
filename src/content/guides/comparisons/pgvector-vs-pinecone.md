@@ -60,7 +60,7 @@ This comparison hides a better question: **do you need a separate vector databas
 
 Checked on November 27, 2026.
 
-| | pgvector | Pinecone |
+| | [pgvector](/tools/pgvector) | [Pinecone](/tools/pinecone) |
 | --- | --- | --- |
 | What it is | Postgres extension | Managed service (serverless, plus bring-your-own-cloud) |
 | Licence | PostgreSQL License (open source) | Proprietary service |
@@ -172,7 +172,7 @@ Pinecone can also embed text for you (integrated embedding) and run BM25 on the 
 
 ## Cost at 1M and 10M vectors
 
-Dollar rates are on the [Pinecone tool page](/tools/pinecone); the arithmetic below is in the units Pinecone bills, which change less often. Assume 1,536-dimension embeddings and roughly 500 bytes of ID and metadata per document.
+Dollar rates are on the Pinecone tool page linked above; the arithmetic below is in the units Pinecone bills, which change less often. Assume 1,536-dimension embeddings and roughly 500 bytes of ID and metadata per document.
 
 | | 1M vectors | 10M vectors |
 | --- | --- | --- |
