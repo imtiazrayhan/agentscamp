@@ -86,4 +86,4 @@ The API has changed across versions. Older tutorials import lowercase metric ins
 
 Ragas is a library that returns scores; to track them over time, log them to a tracing or experiment tool. Telemetry is on by default; set `RAGAS_DO_NOT_TRACK=true` to disable it.
 
-Alternatives: [DeepEval](/tools/deepeval) is a broader pytest-style framework, [Promptfoo](/tools/promptfoo) is config-driven and suited to CI, and [Langfuse](/tools/langfuse) covers tracing with evals attached. [DeepEval vs RAGAS](/guides/comparisons/deepeval-vs-ragas) compares the first pair, and [How RAG Actually Works](/guides/concepts/how-rag-works) shows where each metric maps onto the pipeline.
+Alternatives: [DeepEval](/tools/deepeval) is a broader pytest-style framework, [Promptfoo](/tools/promptfoo) is config-driven and suited to CI, and [Langfuse](/tools/langfuse) covers tracing with evals attached. [DeepEval vs RAGAS](/guides/comparisons/deepeval-vs-ragas) compares the first pair, [RAGAS alternatives](/tools/ragas/alternatives) ranks every eval peer side by side, and [How RAG Actually Works](/guides/concepts/how-rag-works) shows where each metric maps onto the pipeline.

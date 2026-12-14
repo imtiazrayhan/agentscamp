@@ -4,8 +4,8 @@ description: "The MCP servers actually worth connecting in 2026 — Context7, Gi
 author: "Imtiaz Rayhan"
 date: 2026-07-01
 freshness: "tier1"
-updated: 2026-11-27
-reviewed: 2026-11-27
+updated: 2026-12-14
+reviewed: 2026-12-14
 color: "green"
 topics: ["mcp", "architecture"]
 tags: ["mcp", "comparison", "best-of", "tools", "agents"]
@@ -26,7 +26,7 @@ faq:
     a: "Treat each one like a dependency with credentials. Prefer official vendor servers and audited open source, scope tokens to least privilege (read-only modes where offered), and remember tool output is untrusted input to your model — a web-fetching server can carry prompt injection. Project-scoped servers in Claude Code require explicit approval for exactly this reason."
   - q: "How do I install an MCP server in Claude Code?"
     a: "Hosted remote: claude mcp add --transport http <name> <url>, then authenticate via /mcp (OAuth). Local: claude mcp add <name> --env KEY=value -- npx -y <package>. Scopes: --scope project commits it to .mcp.json for your team; the full walkthrough is in our Claude Code MCP setup guide."
-related: ["guide:claude-code-mcp-setup", "guide:mcp-vs-a2a", "guide:govern-mcp-servers", "tool:context7", "tool:github-mcp-server", "tool:chrome-devtools-mcp", "tool:playwright-mcp", "tool:serena", "tool:exa", "tool:firecrawl", "command:add-mcp-server", "tool:mcp-inspector"]
+related: ["guide:claude-code-mcp-setup", "guide:best-mcp-servers-for-coding", "guide:best-mcp-servers-for-databases", "guide:best-mcp-servers-for-browser-automation", "guide:best-mcp-servers-for-devops", "guide:best-mcp-servers-for-design-frontend", "guide:best-mcp-servers-for-video-editing", "guide:mcp-vs-a2a", "guide:govern-mcp-servers", "tool:context7", "tool:github-mcp-server", "tool:chrome-devtools-mcp", "tool:playwright-mcp", "tool:serena", "tool:exa", "tool:firecrawl", "command:add-mcp-server", "tool:mcp-inspector"]
 audience: ["developers", "ai-engineers"]
 ---
 
@@ -71,7 +71,16 @@ The big 2025–26 shift: vendors run their own hosted, OAuth'd servers now. Conn
 | [Cloudflare MCP](/tools/cloudflare-mcp) | The Code Mode API server (2,500 endpoints in ~1k tokens) plus product servers for docs, containers and browser; ten older domain servers are deprecated |
 | [Slack MCP Server](/tools/slack-mcp) | The community server you run yourself, with posting off by default; Slack's own hosted server at mcp.slack.com is the OAuth alternative |
 
-For media and video workflows specifically — pairing local FFmpeg/NLE MCP servers with hosted cloud editing and generative servers like Descript, Shotstack, fal, or ElevenCreative — see [Best MCP Servers for Editing Video with Claude or Cursor (2026)](/guides/mcp/best-mcp-servers-for-video-editing) and [How to Generate AI Videos with MCP](/guides/mcp/how-to-generate-ai-videos-with-mcp).
+## Go deeper by workflow
+
+If you are building a focused 2–3 server stack for one domain instead of browsing the whole directory, start with the vertical shortlist that matches your job:
+
+- **[Best MCP Servers for Coding](/guides/mcp/best-mcp-servers-for-coding)** — GitHub MCP, Context7, Serena, Linear, Atlassian, DeepWiki, GitMCP, Ref Context, and Repomix with exact schema token budgets.
+- **[Best MCP Servers for Databases](/guides/mcp/best-mcp-servers-for-databases)** — Postgres MCP Pro, Supabase MCP (scoped), Neon, Dolt/Doltgres, Turso/AgentFS, PlanetScale, and Tiger MCP compared on read-only safety and branching.
+- **[Best MCP Servers for Browser Automation, Scraping & E2E Testing](/guides/mcp/best-mcp-servers-for-browser-automation)** — Playwright MCP, Chrome DevTools MCP, Firecrawl, Skyvern, ScreenshotRender, Context.dev, and Jina Reader.
+- **[Best MCP Servers for DevOps, Cloud & Observability](/guides/mcp/best-mcp-servers-for-devops)** — Cloudflare MCP Code Mode, Sentry MCP + Seer, Docker MCP Toolkit, GitHub Actions/Security, Arize Phoenix, Opik, Braintrust, and Weave.
+- **[Best MCP Servers for Design, Frontend & Product Teams](/guides/mcp/best-mcp-servers-for-design-frontend)** — Figma MCP, Google Stitch, Relume, AltText.ai, Notion, Linear, Atlassian, and Slack paired with browser verification.
+- **[Best MCP Servers for Editing Video](/guides/mcp/best-mcp-servers-for-video-editing)** and **[How to Generate AI Videos with MCP](/guides/mcp/how-to-generate-ai-videos-with-mcp)** — Local FFmpeg/NLE MCP servers paired with hosted cloud editing and generative media servers.
 
 ## What didn't make the list, and why
 

@@ -114,6 +114,27 @@ export const INDEXABLE_ALTERNATIVE_SLUGS = new Set<string>([
   "roo-code",
   "llamaindex",
   "n8n",
+  // Low-competition MCP, coding-agent, sandbox & eval expansion (Dec 2026)
+  "gitmcp",
+  "ref-tools",
+  "github-mcp-server",
+  "atlassian-mcp",
+  "linear-mcp",
+  "sentry-mcp",
+  "composio",
+  "docker-mcp-toolkit",
+  "gemini-cli",
+  "amp",
+  "jules",
+  "factory",
+  "junie",
+  "spec-kit",
+  "trae",
+  "stagehand",
+  "daytona",
+  "vercel-sandbox",
+  "claude-agent-sdk",
+  "ragas",
 ]);
 
 function bodyWordCount(body?: string): number {

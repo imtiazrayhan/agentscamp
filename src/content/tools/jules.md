@@ -76,4 +76,4 @@ Devin is the closest match in shape, and one Devin plan also covers Devin Deskto
 - **Freshness:** as of September 2026, the changelog's latest entry is dated March 9, 2026 (Gemini 3.1 Pro for Pro-plan users), and the `@google/jules` npm package was last published in December 2025, at version 0.1.42. Check both before you build a team workflow on it.
 - **Limits:** higher task and concurrency limits come with a Google AI Pro or Ultra subscription; there's no separate Jules purchase in the usage docs.
 
-Comparing cloud agents with terminal ones? [The best Claude Code alternatives](/guides/comparisons/best-claude-code-alternatives-2026) covers both.
+Comparing cloud agents with terminal ones? [The best Claude Code alternatives](/guides/comparisons/best-claude-code-alternatives-2026) covers both, or compare direct [Jules alternatives](/tools/jules/alternatives).

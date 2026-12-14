@@ -86,4 +86,4 @@ Things that trip people up:
 - **Stale auth.** For an internal server error on connect, the docs suggest clearing saved auth with `rm -rf ~/.mcp-auth` and trying again, and updating Node if needed.
 - **Dropped connections.** Remote connections sometimes need a disconnect and reconnect from the client's MCP settings. This does not affect your Linear data.
 
-Among related servers, the [Atlassian MCP Server](/tools/atlassian-mcp) is the equivalent for Jira and Confluence. The [GitHub MCP server](/tools/github-mcp-server) covers GitHub Issues if your tracker lives next to your code. [Notion MCP](/tools/notion-mcp) suits teams that keep specs and tasks in Notion databases rather than an issue tracker.
+Among related servers, the [Atlassian MCP Server](/tools/atlassian-mcp) is the equivalent for Jira and Confluence. The [GitHub MCP server](/tools/github-mcp-server) covers GitHub Issues if your tracker lives next to your code. [Notion MCP](/tools/notion-mcp) suits teams that keep specs and tasks in Notion databases rather than an issue tracker. Compare the full set on [Linear MCP alternatives](/tools/linear-mcp/alternatives).

@@ -56,6 +56,8 @@ const CATEGORY_OVERRIDES: Record<string, string> = {
     "Side-by-side AI tool comparisons and roundups — coding agents, models, RAG parsers, search APIs, and work tools compared on trade-offs and real fit.",
   "guide/deals":
     "Verified discounts, free tiers, and promo programs for AI tools, coding agents, and developer platforms — updated as offers change.",
+  "guide/mcp":
+    "Model Context Protocol (MCP) guides — setup walkthroughs, token overhead benchmarks, governance, and curated server shortlists for coding, databases, browsers, DevOps, and design.",
   "skill/product":
     "Skills for founders and product people — PRDs, scope cuts, interview synthesis, competitor teardowns — that run on claude.ai, Claude Code, and Cowork.",
   "skill/marketing":
@@ -162,7 +164,14 @@ const TOOL_CATEGORY_ROUNDUPS: Record<string, string[]> = {
   extension: ["best-github-copilot-alternatives-2026"],
   ide: ["best-github-copilot-alternatives-2026", "cursor-vs-windsurf"],
   marketing: ["best-ai-tools-for-marketers-2026"],
-  mcp: ["best-mcp-servers-2026"],
+  mcp: [
+    "best-mcp-servers-2026",
+    "best-mcp-servers-for-coding",
+    "best-mcp-servers-for-databases",
+    "best-mcp-servers-for-browser-automation",
+    "best-mcp-servers-for-devops",
+    "best-mcp-servers-for-design-frontend",
+  ],
   observability: ["best-llm-observability-tools-2026"],
   platform: [
     "best-llm-inference-providers-2026",
