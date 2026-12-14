@@ -2,7 +2,7 @@
 title: "LLM API Pricing in 2026: Every Major Model Compared"
 description: "Per-million-token prices for Claude, GPT-6.3, Gemini 4, Meta Muse, DeepSeek, Mistral, and Grok — plus caching and batch discounts — verified Dec 14, 2026."
 seoTitle: "LLM API Pricing 2026: Claude, GPT, Gemini, DeepSeek Per-Token Costs"
-seoDescription: "Per-million-token input and output prices for Claude, GPT-6.3, Gemini 4, Meta Muse, DeepSeek, Mistral, and Grok, plus caching and batch discounts (Dec 2026)."
+seoDescription: "Dec 2026 LLM API prices per MTok for Claude, GPT-6.3, Gemini 4, Muse, DeepSeek, Mistral & Grok — plus caching/batch math and an interactive cost estimator."
 author: "Imtiaz Rayhan"
 date: 2026-07-01
 freshness: "tier1"
@@ -12,7 +12,7 @@ color: "green"
 topics: ["llm-app-dev", "devops-infra"]
 tags: ["pricing", "llm-api", "costs", "comparison", "data"]
 featured: true
-summary: "Verified December 14, 2026 from vendor pages. Flagships (in/out per MTok): Claude Fable 5.2 $8/$40, Opus 5.5 $4/$20, GPT-6.3 Astra $8/$40, Gemini 4 Argon/Carbon $4/$20. Workhorses: Sonnet 5.5 & GPT-6.2 Sol $2/$10, Gemini 4 Hydrogen $1.50/$7.50, Flash $0.75/$3.75. Budget: Muse Ember 1.1 $0.07/$0.35, Haiku 5.5 & GPT-6 Luna $0.10/$0.50. Caching ~90–95% off; batch 50%."
+summary: "Verified Dec 14, 2026: Flagships (in/out per MTok) Fable 5.2 & GPT-6.3 Astra $8/$40, Opus 5.5 & Gemini 4 Argon/Carbon $4/$20; workhorses Sonnet 5.5 & GPT-6.2 Sol $2/$10, Flash $0.75/$3.75; budget Muse Ember 1.1 $0.07/$0.35, Haiku 5.5 & Luna $0.10/$0.50. Caching 90–95% off, batch 50% — model monthly spend in our interactive cost estimator below."
 keyTakeaways:
   - "Three durable price tiers exist across every vendor: frontier ($4–8 in / $15–40 out), workhorse ($0.75–3 in / $3.75–15 out), and budget ($0.07–0.30 in / $0.35–2.50 out) — with Meta Muse Ember 1.1 ($0.07/$0.35) pushing the budget floor even lower in December 2026."
   - "Output costs 3–6x input everywhere, and reasoning/thinking tokens bill as output — so GPT-6.3 Astra's unchanged $8/$40 list rate still cuts per-task spend when it uses fewer output tokens, and single-pass decision models like Cloudflare Clef 2 ($0.24 input / $0 output) bypass output billing altogether."
@@ -23,7 +23,7 @@ faq:
   - q: "What's the cheapest good LLM API in 2026?"
     a: "Depends on the floor you need. For high-volume mechanical work and subagent loops, Meta Muse Ember 1.1 ($0.07/$0.35, $0.002 cached), Claude Haiku 5.5 ($0.10/$0.50 up to 100K tokens), GPT-6 Luna ($0.10/$0.50), Mistral Small 4 ($0.15/$0.60), and DeepSeek V4.1 Flash ($0.15/$0.60 off-peak) define the budget tier as of December 2026 (plus Cloudflare Clef 2 at $0.24 input / $0 output for discrete classification/routing decisions). For workhorse coding and agent loops, Claude Sonnet 5.5 ($2/$10), GPT-6.2 Sol ($2/$10), GPT-6.1 Terra ($1/$5), Gemini 4 Hydrogen ($1.50/$7.50), and Gemini 3.8/3.6 Flash ($0.75/$3.75 through December 31, 2026) lead."
   - q: "How do prompt caching and batch discounts actually combine?"
-    a: "Multiplicatively, on most platforms. Example on Claude: batch halves list price, and cache reads are 0.025–0.1x input — Anthropic's batch+cache pricing means a cached input token in a batch job costs ~5% of the standard input rate. Structuring for cacheable prefixes and routing offline work to batch APIs are the two highest-ROI cost moves before touching model choice."
+    a: "Multiplicatively, on most platforms. Example on Claude: batch halves list price, and cache reads are 0.025–0.1x input — Anthropic's batch+cache pricing means a cached input token in a batch job costs ~5% of the standard input rate. Structuring for cacheable prefixes and routing offline work to batch APIs are the two highest-ROI cost moves before touching model choice. You can model your exact monthly input/output volumes, cache hit rate, and Batch API discount across 19 models with the interactive monthly API cost estimator on this page."
   - q: "Do 1M-token context windows cost extra?"
     a: "On Anthropic, no for the top models — Fable 5.2, Opus 5.5, and Sonnet 5.5 include the full 1M window at flat per-token pricing, while Haiku 5.5 steps from $0.10/$0.50 up to $0.50/$2.50 above 100K tokens. Others tier: OpenAI bills any GPT-6 request (including GPT-6.3 Astra) above 272K input tokens at 2x input and 1.5x output for the full request, Gemini 3.1 Pro doubles input beyond 200K (while Gemini 4 and Flash models price flat across 1M), Meta Muse Ember 1.1 charges no long-context premium, and xAI charges 2x on Grok prompts of 200K+."
   - q: "Why do you only cite vendor pricing pages?"
@@ -66,7 +66,7 @@ related: ["guide:llm-cost-latency-engineering", "guide:llm-context-windows-compa
 audience: ["ai-engineers", "analysts"]
 ---
 
-All prices are **USD per million [tokens](/glossary/llm-token), standard tier**, verified against vendor pricing and launch docs as of **December 14, 2026**. Prices change quickly; this page is maintained on a refresh cadence (the `Updated` date above is the source of truth), and numbers we couldn't verify against vendor docs are omitted rather than estimated.
+All prices are **USD per million [tokens](/glossary/llm-token), standard tier**, verified against vendor pricing and launch docs as of **December 14, 2026**. Use the **interactive monthly API cost estimator** above to model your own input/output volumes, prompt-cache hit rate, and Batch API discount across 19 models, or inspect the vendor-by-vendor tables below. Prices change quickly; this page is maintained on a refresh cadence (the `Updated` date above is the source of truth), and numbers we couldn't verify against vendor docs are omitted rather than estimated.
 
 ## Anthropic (Claude)
 

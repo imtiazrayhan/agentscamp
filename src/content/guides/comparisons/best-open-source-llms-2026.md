@@ -2,7 +2,7 @@
 title: "Best Open-Source LLMs in 2026: The Open-Weight Families Compared"
 description: "Open-weight LLM families in December 2026: DeepSeek V4.1, Qwen4-35B-A3B & Qwen3.8, Kimi K3.1 Pro, Mistral Large 4, Gemma 4, and Muse with exact licences."
 seoTitle: "Best Open-Source LLMs in 2026 (Open-Weight Models Compared)"
-seoDescription: "Every major open-weight LLM family as of December 2026: release dates, total and active parameters, context, model-card licences, and how to run each."
+seoDescription: "Dec 2026 open-weight LLMs compared with exact model-card licences, GPU sizes, and an interactive licence/hardware filter for 17 checkpoints."
 author: "Imtiaz Rayhan"
 date: 2026-10-20
 updated: 2026-12-14
@@ -14,7 +14,7 @@ topics: ["mlops-ai-infra"]
 audience: ["ai-engineers", "developers"]
 tags: ["comparison", "open-source", "open-weights", "llm", "best-of"]
 keywords: ["best open source llm 2026", "open weight models 2026", "deepseek v4.1 license", "qwen4 35b a3b", "kimi k3.1 pro", "gemma 4 apache 2.0", "run open source llm locally"]
-summary: "As of December 2026 the strongest open-weight LLMs are DeepSeek V4.1-Flash (MIT), Qwen4-35B-A3B (Apache-2.0) and Qwen3.8-2.4T, Kimi K3.1 Pro, Mistral Large 4, GLM-5.3 and GLM-5.3-Flash, Meta's Muse line, gpt-oss, Gemma 4 (Apache-2.0), Nemotron 3.5, and Granite 4.2. The model-card licence, not parameter count, now decides which one you can ship."
+summary: "As of Dec 2026 the strongest open-weight LLMs are DeepSeek V4.1-Flash (MIT), Qwen4-35B-A3B (Apache-2.0) & Qwen3.8-2.4T, Kimi K3.1 Pro, Mistral Large 4, GLM-5.3, Meta Muse, gpt-oss, Gemma 4, Nemotron 3.5 & Granite 4.2. Model-card licence now decides what you can ship — filter all 17 checkpoints by licence, GPU size & modality below."
 keyTakeaways:
   - "Fully permissive picks across every size tier: DeepSeek V4.1-Flash and GLM-5.3-Flash are MIT; Qwen4-35B-A3B (December 2026, native 1M context), Qwen3.8-27B, Gemma 4, Mistral Small 4, Muse Glimmer 30B, gpt-oss, and Granite 4.2 are Apache-2.0."
   - "Licences keep tightening at the trillion-parameter top: Kimi K3.1 Pro (2.8T, November 2026), Mistral Large 4 (1.05T / 52B active), GLM-5.3, and Qwen3.8-2.4T all carry custom licences, and MiniMax M3 is non-commercial by default."
@@ -24,7 +24,7 @@ keyTakeaways:
   - "Run GGUF/MLX checkpoints locally with Ollama (which added Apple Silicon support for DeepSeek V4.1 Flash in v0.40.22), llama.cpp, LM Studio, or Jan, and native safetensors weights in production with vLLM or SGLang."
 faq:
   - q: "What is the best open source LLM in 2026?"
-    a: "It depends on licence and hardware more than on a leaderboard. For a permissive licence at frontier scale, DeepSeek V4.1-Flash (MIT) and GLM-5.3-Flash (MIT) lead; for a single GPU or mid-range box, Qwen4-35B-A3B (Apache-2.0, native 1M context), Gemma 4 31B, Qwen3.8-27B, and gpt-oss-120b are all Apache-2.0; for a laptop, Gemma 4 E2B/E4B, gpt-oss-20b, and Granite 4.2 8B. For frontier MoE clusters, Kimi K3.1 Pro, Qwen3.8-2.4T-A95B, Mistral Large 4, and GLM-5.3 lead vendor cards, but each uses its own harness so rerun your own tasks."
+    a: "It depends on licence and hardware more than on a leaderboard. For a permissive licence at frontier scale, DeepSeek V4.1-Flash (MIT) and GLM-5.3-Flash (MIT) lead; for a single GPU or mid-range box, Qwen4-35B-A3B (Apache-2.0, native 1M context), Gemma 4 31B, Qwen3.8-27B, and gpt-oss-120b are all Apache-2.0; for a laptop, Gemma 4 E2B/E4B, gpt-oss-20b, and Granite 4.2 8B. For frontier MoE clusters, Kimi K3.1 Pro, Qwen3.8-2.4T-A95B, Mistral Large 4, and GLM-5.3 lead vendor cards, but each uses its own harness so rerun your own tasks. Use the interactive open-weight LLM filter on this page to narrow all 17 checkpoints by MIT/Apache-2.0 licence, hardware tier, and multimodal support."
   - q: "Is Llama still open source?"
     a: "Llama 4 Scout and Maverick (April 5, 2025) are still downloadable under the Llama 4 Community License Agreement, a custom licence with a 700 million monthly-active-user clause, and nothing newer carries the Llama name. Meta's 2026 open weights are branded Muse: Muse Glimmer 30B is Apache-2.0, and Muse Spark Open 816B-A42B is gated under the Muse Model License, which requires a separate agreement for model-as-a-service businesses above a revenue threshold."
   - q: "Which open-weight LLMs are Apache-2.0 or MIT?"
@@ -84,7 +84,7 @@ sources:
     publisher: "IBM"
 related: ["tool:ollama", "tool:vllm", "tool:sglang", "tool:open-webui", "tool:llama-cpp", "tool:lm-studio", "glossary:open-weights", "glossary:gguf", "glossary:mixture-of-experts", "guide:best-local-llm-tools-2026", "guide:self-host-vs-api-llm", "guide:choosing-the-right-model"]
 ---
-"Open source LLM" is what people search for; "open weights" is what they get, and in 2026 the gap between the two is the story. Every family below publishes a downloadable checkpoint on [Hugging Face](/tools/hugging-face), but the licence on the card now runs from Apache-2.0 and MIT through custom community licences with revenue clauses to non-commercial terms. This page lists the families current as of December 2026, what each vendor claims on its own model card, and the licence exactly as the card states it. Benchmark figures are vendor self-reports on different harnesses, never compared across vendors here; dates are the vendor's where a dated post exists and Hugging Face's otherwise.
+"Open source LLM" is what people search for; "open weights" is what they get, and in 2026 the gap between the two is the story. Every family below publishes a downloadable checkpoint on [Hugging Face](/tools/hugging-face), but the licence on the card now runs from Apache-2.0 and MIT through custom community licences with revenue clauses to non-commercial terms. Use the **interactive open-weight filter** above to narrow all 17 checkpoints by licence, GPU size tier, and multimodality, or inspect every family's exact model-card details below. Benchmark figures are vendor self-reports on different harnesses, never compared across vendors here; dates are the vendor's where a dated post exists and Hugging Face's otherwise.
 
 ## The open-weight families at a glance
 

@@ -4,7 +4,8 @@ seoTitle: "AI Agent Protocol Stack (2026): MCP, ACP, A2A, AG-UI & A2UI"
 description: "How MCP, MCP Apps, ACP, A2A, AG-UI, and A2UI fit together in 2026: boundaries, wire formats, Zed/JetBrains setup, governance, and which layers you need."
 author: "Imtiaz Rayhan"
 date: "2026-12-04"
-reviewed: "2026-12-04"
+updated: "2026-12-14"
+reviewed: "2026-12-14"
 color: "green"
 depth: cornerstone
 topics: ["mcp", "ai-agents-systems", "architecture"]
@@ -75,12 +76,12 @@ sources:
   - title: "A2UI v1.0 A2A Transport Extension Specification"
     url: "https://github.com/a2ui-project/a2ui/blob/main/specification/v1_0/extensions/a2a/docs/a2ui_extension_specification.md"
     publisher: "A2UI Project"
-related: ["guide:mcp-vs-a2a", "tool:zed", "tool:claude-code", "tool:codex-cli", "tool:gemini-cli", "tool:fastmcp", "tool:mcp-inspector", "tool:langgraph", "tool:google-adk"]
+related: ["guide:mcp-vs-a2a", "guide:claude-code-mcp-setup", "guide:codex-mcp-setup", "guide:building-an-mcp-server", "guide:deploy-remote-mcp-server", "guide:mcp-oauth-2-1-and-vetting-mcp-servers", "glossary:a2a-protocol", "glossary:generative-ui", "tool:zed", "tool:claude-code", "tool:codex-cli", "tool:gemini-cli", "tool:fastmcp", "tool:mcp-inspector", "tool:langgraph", "tool:google-adk"]
 ---
 
-By late 2026, building production AI agents no longer means picking one monolith protocol. Six focused standards now cover distinct edges of an agent system: **MCP** connects an agent to tools and data, **MCP Apps** renders sandboxed HTML tool interfaces inside third-party hosts, **ACP** connects code editors to coding agents, **A2A** delegates stateful tasks across independent agents, **AG-UI** streams runtime events to user-facing frontends, and **A2UI** describes native declarative UI widgets without shipping executable code.
+By late 2026, building production AI agents no longer means picking one monolith protocol. Six focused standards now cover distinct edges of an agent system: **[MCP](#mcp-the-stateless-tool-and-data-layer)** connects an agent to tools and data, **[MCP Apps](#mcp-apps-sandboxed-html-uis-inside-any-host)** renders sandboxed HTML tool interfaces inside third-party hosts, **[ACP](#acp-lsp-for-coding-agents-and-ides)** connects code editors to coding agents, **[A2A](#a2a-horizontal-delegation-between-independent-agents)** delegates stateful tasks across independent agents, **[AG-UI](#ag-ui-the-runtime-event-bus-for-agent-frontends)** streams runtime events to user-facing frontends, and **[A2UI](#a2ui-native-declarative-ui-without-executable-code)** describes native declarative UI widgets without shipping executable code.
 
-Every one of the six reached a stable specification by November 2026, yet engineering teams still trip over overlapping acronyms and outdated 2025 tutorials. This guide maps every layer of the stack as of December 2026—what boundary each protocol owns, what changed in its current specification, how the protocols compose in real developer and enterprise architectures, and which ones you can safely skip.
+Every one of the six reached a stable specification by November 2026, yet engineering teams still trip over overlapping acronyms and outdated 2025 tutorials. Use the protocol map below to jump directly to any layer—what boundary each protocol owns, what changed in its current specification, how the protocols compose in real developer and enterprise architectures, and which ones you can safely skip.
 
 ## The six-layer protocol map
 
@@ -88,22 +89,22 @@ Think of the stack by **boundary**, not by vendor. Two systems sitting on opposi
 
 | Protocol | Boundary | Governance (Dec 2026) | License | Stable spec (Dec 2026) | Transport & wire format | Core primitives |
 | --- | --- | --- | --- | --- | --- | --- |
-| **MCP** | Agent ↔ tools & data | Linux Foundation AAIF | MIT → Apache-2.0 | `2026-07-28` (stateless) | JSON-RPC 2.0 over stdio or Streamable HTTP | Tools, Resources, Prompts, `server/discover`, `subscriptions/listen`, MRTR Elicitation |
-| **MCP Apps** | MCP server ↔ sandboxed host UI | MCP / AAIF (SEP-1865) | MIT → Apache-2.0 | `2026-01-26` (SDK v2.x) | `ui://` resource + JSON-RPC 2.0 over iframe `postMessage` | `UIResource`, `_meta.ui.resourceUri`, `visibility`, `ui/initialize`, `ui/notifications/tool-*`, `ui/message` |
-| **ACP** | Code editor / IDE ↔ coding agent | Zed & JetBrains (joint interim) | Apache-2.0 | Protocol `v1` (`v2` preview Nov 2026) | JSON-RPC 2.0 over stdio (NDJSON) | `initialize`, `session/new`, `session/prompt`, `session/update`, `session/request_permission`, `fs/*`, `terminal/*` |
-| **A2A** | Independent agent ↔ agent | Linux Foundation AAIF (9-seat TSC) | Apache-2.0 | `v1.0.1` (`v1.1.0-rc` Oct 2026) | JSON-RPC 2.0, gRPC, or HTTP+JSON (`application/a2a+json`) | Agent Card (`/.well-known/agent-card.json`), Tasks, Messages/Parts, Artifacts, Push Notifications |
-| **AG-UI** | Agent backend ↔ app frontend | CopilotKit (open source) | MIT | `1.0` (Sep 2026) | HTTP POST → HTTP+SSE (mandatory) or HTTP+Protobuf | 31 typed events: `RUN_*`, `STEP_*`, `TEXT_MESSAGE_*`, `TOOL_CALL_*`, `REASONING_*`, `STATE_*`, `ACTIVITY_*`, `SUBAGENT_*` |
-| **A2UI** | Agent ↔ native UI renderer | `a2ui-project` (Google CLA) | Apache-2.0 | `v1.0` (Nov 2026) | Transport-agnostic JSON / JSONL (rides over AG-UI, A2A, MCP, WS) | `createSurface`, `updateComponents`, `updateDataModel`, `deleteSurface`, `action`, `@path`, `@call`, `@checks` |
+| [**MCP**](#mcp-the-stateless-tool-and-data-layer) | Agent ↔ tools & data | Linux Foundation AAIF | MIT → Apache-2.0 | `2026-07-28` (stateless) | JSON-RPC 2.0 over stdio or Streamable HTTP | Tools, Resources, Prompts, `server/discover`, `subscriptions/listen`, MRTR Elicitation |
+| [**MCP Apps**](#mcp-apps-sandboxed-html-uis-inside-any-host) | MCP server ↔ sandboxed host UI | MCP / AAIF (SEP-1865) | MIT → Apache-2.0 | `2026-01-26` (SDK v2.x) | `ui://` resource + JSON-RPC 2.0 over iframe `postMessage` | `UIResource`, `_meta.ui.resourceUri`, `visibility`, `ui/initialize`, `ui/notifications/tool-*`, `ui/message` |
+| [**ACP**](#acp-lsp-for-coding-agents-and-ides) | Code editor / IDE ↔ coding agent | Zed & JetBrains (joint interim) | Apache-2.0 | Protocol `v1` (`v2` preview Nov 2026) | JSON-RPC 2.0 over stdio (NDJSON) | `initialize`, `session/new`, `session/prompt`, `session/update`, `session/request_permission`, `fs/*`, `terminal/*` |
+| [**A2A**](#a2a-horizontal-delegation-between-independent-agents) | Independent agent ↔ agent | Linux Foundation AAIF (9-seat TSC) | Apache-2.0 | `v1.0.1` (`v1.1.0-rc` Oct 2026) | JSON-RPC 2.0, gRPC, or HTTP+JSON (`application/a2a+json`) | Agent Card (`/.well-known/agent-card.json`), Tasks, Messages/Parts, Artifacts, Push Notifications |
+| [**AG-UI**](#ag-ui-the-runtime-event-bus-for-agent-frontends) | Agent backend ↔ app frontend | CopilotKit (open source) | MIT | `1.0` (Sep 2026) | HTTP POST → HTTP+SSE (mandatory) or HTTP+Protobuf | 31 typed events: `RUN_*`, `STEP_*`, `TEXT_MESSAGE_*`, `TOOL_CALL_*`, `REASONING_*`, `STATE_*`, `ACTIVITY_*`, `SUBAGENT_*` |
+| [**A2UI**](#a2ui-native-declarative-ui-without-executable-code) | Agent ↔ native UI renderer | `a2ui-project` (Google CLA) | Apache-2.0 | `v1.0` (Nov 2026) | Transport-agnostic JSON / JSONL (rides over AG-UI, A2A, MCP, WS) | `createSurface`, `updateComponents`, `updateDataModel`, `deleteSurface`, `action`, `@path`, `@call`, `@checks` |
 
-One governance detail surprises teams planning multi-year bets: consolidation happened at the tool and inter-agent core, not across the entire stack. As of December 2026, the [Agentic AI Foundation (AAIF)](https://aaif.io/projects) hosts ten projects—including MCP (with MCP Apps), A2A, AGENTS.md, Agent Skills, Goose, and agentgateway—while **ACP**, **AG-UI**, and **A2UI** remain governed outside AAIF under Zed/JetBrains, CopilotKit, and `a2ui-project`, respectively.
+One governance detail surprises teams planning multi-year bets: consolidation happened at the tool and inter-agent core, not across the entire stack. As of December 2026, the [Agentic AI Foundation (AAIF)](https://aaif.io/projects) hosts ten projects—including MCP (with MCP Apps), A2A, [AGENTS.md](/glossary/agents-md), the [Agent Skills open standard](/guides/skills/agent-skills-open-standard), [Goose](/tools/goose), and agentgateway—while **ACP**, **AG-UI**, and **A2UI** remain governed outside AAIF under Zed/JetBrains, CopilotKit, and `a2ui-project`, respectively.
 
 ## How one request traverses the stack
 
 Before examining each specification individually, trace how the layers nest in the two dominant late-2026 topologies.
 
-**Topology 1: Local developer IDE and coding agent.** A developer types a prompt inside [Zed](/tools/zed) or JetBrains IntelliJ IDEA. The editor talks **ACP** over `stdio` to an external coding agent such as [Claude Code](/tools/claude-code) (via its ACP adapter), [Codex CLI](/tools/codex-cli), [Gemini CLI](/tools/gemini-cli), or OpenCode. Inside its turn, that agent calls **MCP** servers (either your project's database/issue-tracker MCP servers or the IDE's own built-in MCP server) to read symbols and run tools. If the same MCP server runs inside a GUI host such as VS Code or Claude Desktop, a tool result can also render an inline **MCP App** (`ui://`) dashboard.
+**Topology 1: Local developer IDE and coding agent.** A developer types a prompt inside [Zed](/tools/zed) or JetBrains IntelliJ IDEA. The editor talks **ACP** over `stdio` to an external coding agent such as [Claude Code](/tools/claude-code) (via its ACP adapter), [Codex CLI](/tools/codex-cli), [Gemini CLI](/tools/gemini-cli), or [OpenCode](/tools/opencode). Inside its turn, that agent calls **MCP** servers (either your project's database/issue-tracker MCP servers or the IDE's own built-in MCP server) to read symbols and run tools. If the same MCP server runs inside a GUI host such as VS Code or [Claude](/tools/claude) Desktop, a tool result can also render an inline **MCP App** (`ui://`) dashboard.
 
-**Topology 2: Customer-facing web or mobile agent app.** A React, Flutter, or SwiftUI client sends a user turn over **AG-UI 1.0** (HTTP POST with an SSE response stream) to an orchestrator built in [LangGraph](/tools/langgraph), [Google ADK](/tools/google-adk), or Pydantic AI. The orchestrator calls internal databases and APIs over **MCP**, delegates specialized work across a team or vendor boundary over **A2A v1.0**, and streams **A2UI v1.0** declarative component messages back through the AG-UI event stream so the client renders native buttons, forms, and cards without executing remote JavaScript.
+**Topology 2: Customer-facing web or mobile agent app.** A React, Flutter, or SwiftUI client sends a user turn over **AG-UI 1.0** (HTTP POST with an SSE response stream) to an orchestrator built in [LangGraph](/tools/langgraph), [Google ADK](/tools/google-adk), or [Pydantic AI](/tools/pydantic-ai). The orchestrator calls internal databases and APIs over **MCP**, delegates specialized work across a team or vendor boundary over **A2A v1.0**, and streams **A2UI v1.0** declarative component messages back through the AG-UI event stream so the client renders native buttons, forms, and cards without executing remote JavaScript.
 
 Notice what does *not* happen in either topology: you rarely put all six layers in the same product. Developer tools live on **ACP + MCP (+ MCP Apps)**; user-facing enterprise apps live on **AG-UI + MCP (+ A2UI and/or A2A)**.
 
@@ -116,10 +117,10 @@ If you last read the MCP spec in 2025, the [2026-07-28 changelog](https://modelc
 - **Streamable HTTP became stateless.** Protocol-level sessions (`Mcp-Session-Id`), the `initialize` / `notifications/initialized` handshake, standalone HTTP `GET` streams, and SSE `Last-Event-ID` resumability were removed (SEP-2567 and SEP-2575). Clients now call a required `server/discover` RPC to read supported protocol versions and capabilities, and send `io.modelcontextprotocol/protocolVersion` and `io.modelcontextprotocol/clientCapabilities` in `_meta` on each request.
 - **Subscriptions moved to a dedicated stream.** Long-lived `subscriptions/listen` POST streams replace the older HTTP `GET` + `resources/subscribe` pattern for opted-in list and resource change notifications.
 - **Elicitation uses Multi Round-Trip Requests (MRTR).** Rather than requiring servers to open reverse requests back to the client, SEP-2322 gives responses a `resultType` (`"complete"` or `"input_required"`). When user input is required, the server returns `inputRequests` and the client retries the call with `inputResponses`.
-- **Capabilities split into official Extensions.** Long-running Tasks moved out of core into `io.modelcontextprotocol/tasks` (SEP-2663), sitting alongside `io.modelcontextprotocol/ui` (MCP Apps), `io.modelcontextprotocol/skills`, `io.modelcontextprotocol/events`, and OAuth enterprise extensions.
-- **Four legacy primitives were formally deprecated.** In `2026-07-28`, MCP [deprecated](https://modelcontextprotocol.io/specification/2026-07-28/deprecated) **Roots**, **Sampling**, protocol-level **Logging** (replaced by `stderr` and OpenTelemetry `_meta` trace propagation), and **OAuth Dynamic Client Registration** (RFC 7591, replaced by OAuth Client ID Metadata Documents alongside OAuth 2.1 and RFC 9728 Protected Resource Metadata). The earliest removal date for deprecated features is `2027-07-28`.
+- **Capabilities split into official Extensions.** Long-running Tasks moved out of core into `io.modelcontextprotocol/tasks` (SEP-2663), sitting alongside `io.modelcontextprotocol/ui` (MCP Apps), `io.modelcontextprotocol/skills` (aligned with the [Agent Skills open standard](/guides/skills/agent-skills-open-standard)), `io.modelcontextprotocol/events`, and OAuth enterprise extensions.
+- **Four legacy primitives were formally deprecated.** In `2026-07-28`, MCP [deprecated](https://modelcontextprotocol.io/specification/2026-07-28/deprecated) **Roots**, **Sampling**, protocol-level **Logging** (replaced by `stderr` and [OpenTelemetry](/guides/observability/distributed-tracing-opentelemetry) `_meta` trace propagation), and **OAuth Dynamic Client Registration** (RFC 7591, replaced by OAuth Client ID Metadata Documents alongside [OAuth 2.1](/guides/ai-safety/mcp-oauth-2-1-and-vetting-mcp-servers) and RFC 9728 Protected Resource Metadata). The earliest removal date for deprecated features is `2027-07-28`.
 
-For day-to-day server implementation and debugging, frameworks such as [FastMCP](/tools/fastmcp) and tools like [MCP Inspector](/tools/mcp-inspector) abstract the wire details, while our [MCP vs A2A guide](/guides/mcp/mcp-vs-a2a) covers the tool-versus-agent boundary in depth.
+For day-to-day server implementation and debugging, frameworks such as [FastMCP](/tools/fastmcp) and tools like [MCP Inspector](/tools/mcp-inspector) abstract the wire details; see [building an MCP server](/guides/advanced/building-an-mcp-server), [deploying a remote MCP server](/guides/mcp/deploy-remote-mcp-server), and our [MCP vs A2A guide](/guides/mcp/mcp-vs-a2a) for the tool-versus-agent boundary.
 
 ## MCP Apps: sandboxed HTML UIs inside any host
 
@@ -150,7 +151,7 @@ Tools linked to that UI set `_meta.ui.visibility` to `["model", "app"]` (default
 - **Tool data flow (Host → View):** `ui/notifications/tool-input-partial`, `ui/notifications/tool-input`, `ui/notifications/tool-result` (carrying both `content` for the LLM and `structuredContent` tailored to the UI), and `ui/notifications/tool-cancelled`.
 - **Interactive actions (View → Host):** proxied `tools/call`, `ui/message` (inject a user chat turn), `ui/update-model-context` (quietly refresh context for future turns), `ui/open-link`, and `ui/request-display-mode` (`"inline"`, `"fullscreen"`, or `"pip"`).
 
-According to the official [MCP Extensions Client Matrix](https://modelcontextprotocol.io/extensions/client-matrix) as of December 2026, full `io.modelcontextprotocol/ui` support is live in **Claude (web)**, **Claude Desktop**, **ChatGPT**, **VS Code (GitHub Copilot)**, **Microsoft 365 Copilot**, **Cursor**, **Goose**, **Kiro Crew**, and **Glean** (terminal-only hosts like Claude Code omit `ui` while supporting `skills` and `tasks`). A draft revision of MCP Apps (draft as of December 2026) adds app-provided tools for tighter semantic introspection.
+According to the official [MCP Extensions Client Matrix](https://modelcontextprotocol.io/extensions/client-matrix) as of December 2026, full `io.modelcontextprotocol/ui` support is live in [Claude](/tools/claude) (web and Desktop), [ChatGPT](/tools/chatgpt), VS Code ([GitHub Copilot](/tools/github-copilot)), [Microsoft 365 Copilot](/tools/microsoft-copilot), [Cursor](/tools/cursor), [Goose](/tools/goose), [Kiro](/tools/kiro) Crew, and [Glean](/tools/glean) (terminal-only hosts like [Claude Code](/tools/claude-code) omit `ui` while supporting `skills` and `tasks`). A draft revision of MCP Apps (draft as of December 2026) adds app-provided tools for tighter semantic introspection.
 
 ## ACP: LSP for coding agents and IDEs
 
@@ -158,7 +159,7 @@ The [Agent Client Protocol (ACP)](https://agentclientprotocol.com/protocol/v1/ov
 
 ### Clearing up the two ACPs
 
-Before adopting ACP, verify which specification an article means. In early 2025, IBM's BeeAI project released an unrelated REST/HTTP multi-agent protocol also called the **Agent Communication Protocol** (`github.com/i-am-bee/acp`). That project merged into the Linux Foundation's A2A effort and was archived in August 2025. As the [ACP related-protocols page](https://agentclientprotocol.com/get-started/related-protocols) notes, any active December 2026 reference to ACP means Zed and JetBrains' **Agent Client Protocol** for editor-to-agent control.
+Before adopting ACP, verify which specification an article means. In early 2025, IBM's BeeAI project released an unrelated REST/HTTP multi-agent protocol also called the **Agent Communication Protocol** (`github.com/i-am-bee/acp`). That project merged into the Linux Foundation's [A2A](/glossary/a2a-protocol) effort and was archived in August 2025. As the [ACP related-protocols page](https://agentclientprotocol.com/get-started/related-protocols) notes, any active December 2026 reference to ACP means Zed and JetBrains' **Agent Client Protocol** for editor-to-agent control.
 
 ### Wire format, capabilities, and ACP v2 (November 2026 preview)
 
@@ -173,7 +174,18 @@ On November 20, 2026, the maintainers moved [ACP v2 to preview](https://agentcli
 
 ### Real adoption and Zed / JetBrains configuration
 
-As of December 2026, the live ACP Agent Registry lists **46 compatible agents**. [Gemini CLI](/tools/gemini-cli) (`--acp`), OpenCode (`opencode acp`), Goose (`goose acp`), GitHub Copilot CLI, Cursor, Devin CLI, Cline, Kiro CLI, Auggie, and JetBrains Junie all ship native ACP flags, while official adapters maintained under the `agentclientprotocol` GitHub org (`claude-agent-acp` and `@agentclientprotocol/codex-acp`, replacing earlier `@zed-industries/*` names) bridge [Claude Code](/tools/claude-code) and [Codex CLI](/tools/codex-cli).
+As of December 2026, the live ACP Agent Registry lists **46 compatible agents**. [Gemini CLI](/tools/gemini-cli) (`--acp`), [OpenCode](/tools/opencode) (`opencode acp`), [Goose](/tools/goose) (`goose acp`), [GitHub Copilot](/tools/github-copilot) CLI, [Cursor](/tools/cursor), [Devin](/tools/devin) CLI, [Cline](/tools/cline), [Kiro](/tools/kiro) CLI, [Auggie](/tools/augment-code), and [JetBrains Junie](/tools/junie) all ship native ACP flags, while official adapters maintained under the `agentclientprotocol` GitHub org (`claude-agent-acp` and `@agentclientprotocol/codex-acp`, replacing earlier `@zed-industries/*` names) bridge [Claude Code](/tools/claude-code) and [Codex CLI](/tools/codex-cli):
+
+```bash
+# Native ACP subcommands / flags
+gemini --acp
+opencode acp
+goose acp
+
+# Official adapters for Claude Code and Codex CLI
+npx -y claude-agent-acp
+npx -y @agentclientprotocol/codex-acp
+```
 
 Both [Zed](https://zed.dev/docs/ai/external-agents) and [JetBrains IDEs](https://www.jetbrains.com/help/ai-assistant/acp.html) expose one-click installs from the built-in ACP Registry (JetBrains requires no JetBrains AI subscription to run external ACP agents). For custom agents, Zed reads `agent_servers` in `~/.config/zed/settings.json`:
 
@@ -221,7 +233,7 @@ Stable **`v1.0.0`** shipped in March 2026, followed by **`v1.0.1`** in May 2026 
 
 A2A's wire contract maps one canonical Protobuf schema (`a2a.proto`, 11 RPCs including `SendMessage`, `SendStreamingMessage`, `GetTask`, `CancelTask`, and push-notification management) across **three official bindings**: JSON-RPC 2.0 (with SSE streaming), gRPC, and HTTP+JSON. Discovery starts at `https://{server_domain}/.well-known/agent-card.json`, returning an optionally JWS-signed **Agent Card** listing skills, security schemes (OAuth 2.0 PKCE/Device Code, OIDC, API keys), supported bindings, and protocol extensions. Work executes as stateful **Tasks** moving through `submitted`, `working`, `input_required` or `auth_required` interrupts, and terminal states, returning durable **Artifacts**.
 
-A2A earns its complexity when crossing an organizational, vendor, or deployment boundary—such as a procurement agent in one company delegating to a supplier's fulfillment agent, or managed runtimes on Google Vertex AI, AWS Bedrock AgentCore, and Azure AI Foundry interoperating. If all subagents live inside one repository and one deployment you control, your framework's native orchestration plus MCP is simpler.
+A2A earns its complexity when crossing an organizational, vendor, or deployment boundary—such as a procurement agent in one company delegating to a supplier's fulfillment agent, or managed runtimes on Google Vertex AI, AWS Bedrock AgentCore, and Azure AI Foundry interoperating. If all subagents live inside one repository and one deployment you control, your framework's native [multi-agent orchestration](/guides/advanced/multi-agent-orchestration) (compare runtimes in [agent frameworks in 2026](/guides/concepts/agent-frameworks-2026)) plus MCP is simpler. See the [A2A protocol glossary entry](/glossary/a2a-protocol) for terminology and Agent Card fields.
 
 ## AG-UI: the runtime event bus for agent frontends
 
@@ -259,7 +271,7 @@ data: {"type":"TEXT_MESSAGE_END","messageId":"msg-1"}
 data: {"type":"RUN_FINISHED","threadId":"thr-1","runId":"run-1"}
 ```
 
-AG-UI's adoption broadened quickly in 2026: first-party integrations cover [LangGraph](/tools/langgraph), [Google ADK](/tools/google-adk), Microsoft Agent Framework, Pydantic AI, CrewAI, Mastra, AWS Strands, OpenAI Agents SDK, Claude Agent SDK, LlamaIndex, Vercel AI SDK, Cloudflare Agents, and an official A2A bridge—and [Amazon Bedrock AgentCore Runtime](https://aws.amazon.com/about-aws/whats-new/2026/03/amazon-bedrock-agentcore-runtime-ag-ui-protocol/) added native AG-UI support in March 2026. Crucially, AG-UI is **not** a UI component schema; it is the transport bus that carries generative UI payloads like A2UI or MCP Apps.
+AG-UI's adoption broadened quickly in 2026: first-party integrations cover [LangGraph](/tools/langgraph), [Google ADK](/tools/google-adk), Microsoft Agent Framework, [Pydantic AI](/tools/pydantic-ai), [CrewAI](/tools/crewai), [Mastra](/tools/mastra), AWS Strands, [OpenAI Agents SDK](/tools/openai-agents-sdk), [Claude Agent SDK](/tools/claude-agent-sdk), [LlamaIndex](/tools/llamaindex), [Vercel AI SDK](/tools/vercel-ai-sdk), Cloudflare Agents, and an official A2A bridge—and [Amazon Bedrock AgentCore Runtime](https://aws.amazon.com/about-aws/whats-new/2026/03/amazon-bedrock-agentcore-runtime-ag-ui-protocol/) added native AG-UI support in March 2026. Crucially, AG-UI is **not** a UI component schema; it is the transport bus that carries [generative UI](/glossary/generative-ui) payloads like A2UI or MCP Apps.
 
 ## A2UI: native declarative UI without executable code
 
@@ -320,9 +332,15 @@ Use **ACP** when a client (an IDE, terminal harness, or local orchestrator) need
 
 Do not adopt protocols speculatively—each layer adds schema maintenance, auth surface, and debugging hops:
 
-- **Internal developer tools & CLI agents:** Start with **MCP** alone. Add **ACP** only if you are building an editor/harness or distributing a coding agent that should plug into Zed, JetBrains, and Neovim without maintaining per-editor plugins.
-- **SaaS vendor exposing product capabilities to AI hosts:** Ship a stateless **`2026-07-28` MCP** server with OAuth 2.1. Add **MCP Apps (`ui://`)** only for tools whose output genuinely needs visual interaction (charts, diffs, forms, media).
-- **Team shipping a custom user-facing AI web or mobile app:** Pair **MCP** (backend tools) with **AG-UI 1.0** (frontend event stream and shared state). Add **A2UI v1.0** once your agent needs dynamic forms or cards across React, Flutter, SwiftUI, or Compose without hardcoding every component per tool.
-- **Enterprise platform federating agents across org or vendor boundaries:** Add **A2A v1.0** on top of **MCP** (with signed Agent Cards and gRPC or HTTP+JSON bindings), and optionally negotiate the **A2UI A2A extension** if remote agents need to project structured forms back to end users.
+- **Internal developer tools & CLI agents:** Start with **MCP** alone ([Claude Code MCP setup](/guides/mcp/claude-code-mcp-setup) or [Codex MCP setup](/guides/mcp/codex-mcp-setup)). Add **ACP** only if you are building an editor/harness or distributing a coding agent that should plug into [Zed](/tools/zed), JetBrains, and Neovim without maintaining per-editor plugins.
+- **SaaS vendor exposing product capabilities to AI hosts:** Ship a stateless **`2026-07-28` MCP** server with [OAuth 2.1](/guides/ai-safety/mcp-oauth-2-1-and-vetting-mcp-servers) ([building an MCP server](/guides/advanced/building-an-mcp-server) + [deploying a remote MCP server](/guides/mcp/deploy-remote-mcp-server)). Add **MCP Apps (`ui://`)** only for tools whose output genuinely needs visual interaction (charts, diffs, forms, media).
+- **Team shipping a custom user-facing AI web or mobile app:** Pair **MCP** (backend tools) with **AG-UI 1.0** (frontend event stream and shared state). Add **A2UI v1.0** once your agent needs dynamic [generative UI](/glossary/generative-ui) forms or cards across React, Flutter, SwiftUI, or Compose without hardcoding every component per tool.
+- **Enterprise platform federating agents across org or vendor boundaries:** Add **A2A v1.0** on top of **MCP** (see [MCP vs A2A](/guides/mcp/mcp-vs-a2a), using signed Agent Cards and gRPC or HTTP+JSON bindings), and optionally negotiate the **A2UI A2A extension** if remote agents need to project structured forms back to end users.
 
 Every protocol in this stack is now stable enough to bet on where its boundary actually exists—and thin enough to leave out everywhere it does not.
+
+## Continue exploring
+
+- [MCP vs A2A](/guides/mcp/mcp-vs-a2a) — Concrete decision boundaries between vertical tool calls and horizontal agent delegation.
+- [Building an MCP Server](/guides/advanced/building-an-mcp-server) and [Deploy a Remote MCP Server](/guides/mcp/deploy-remote-mcp-server) — Implement and host a stateless Streamable HTTP server with OAuth 2.1.
+- [Claude Code MCP Setup](/guides/mcp/claude-code-mcp-setup) and [Codex MCP Setup](/guides/mcp/codex-mcp-setup) — Wire MCP servers into your daily coding agent safely.

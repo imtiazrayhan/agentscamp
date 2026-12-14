@@ -5,6 +5,8 @@ seoTitle: "How to Connect OpenAI Codex to MCP Servers (CLI, App, config.toml)"
 seoDescription: "Step-by-step Codex MCP setup: add servers via the CLI, desktop app, IDE, or config.toml, scope them per project, handle OAuth, and control tool approvals."
 author: "Imtiaz Rayhan"
 date: 2026-08-04
+updated: 2026-12-14
+reviewed: 2026-12-14
 color: "cyan"
 topics: ["mcp", "architecture", "workflow-prompting"]
 tags: ["codex", "mcp", "openai", "tools", "configuration"]
@@ -25,24 +27,28 @@ faq:
     a: "User-level configuration lives in ~/.codex/config.toml. Trusted repositories can add project-scoped settings in .codex/config.toml. The desktop app, CLI, and IDE extension on the same host share these configuration layers."
   - q: "Is it safe to connect Codex to an MCP server?"
     a: "Treat an MCP server like any integration with data and permissions: verify who operates it, limit credentials and exposed tools, require approval for writes or side effects, and avoid putting secrets directly in checked-in configuration."
-related: ["glossary:model-context-protocol", "guide:claude-code-mcp-setup", "guide:building-an-mcp-server", "guide:codex-skills-guide", "guide:codex-agents-md", "guide:openai-codex-guide", "skill:mcp-server-scaffolder"]
+related: ["glossary:model-context-protocol", "tool:codex-cli", "guide:codex-config-toml", "guide:codex-sandbox-and-approvals", "guide:claude-code-mcp-setup", "guide:best-mcp-servers-2026", "guide:govern-mcp-servers", "guide:building-an-mcp-server", "guide:mcp-troubleshooting", "guide:mcp-oauth-2-1-and-vetting-mcp-servers", "guide:codex-skills-guide", "guide:codex-agents-md", "guide:openai-codex-guide", "skill:mcp-server-scaffolder"]
+sources:
+  - title: "Model Context Protocol in Codex"
+    url: "https://learn.chatgpt.com/docs/extend/mcp"
+    publisher: "OpenAI"
 howtoSteps:
   - name: "Choose the scope"
-    text: "Decide whether the server belongs in user configuration for every project or in a trusted project's .codex/config.toml for repository-specific use."
+    text: "Pick user-level configuration for cross-project tools or repository-scoped configuration inside a trusted project."
   - name: "Add the server"
-    text: "Configure a local STDIO command or a remote Streamable HTTP URL through codex mcp add, the desktop or IDE settings, or config.toml."
+    text: "Register a local STDIO command or remote Streamable HTTP endpoint via the CLI, desktop/IDE settings, or config.toml."
   - name: "Configure authentication safely"
-    text: "Use environment-variable references for bearer tokens or run codex mcp login for OAuth; do not commit credential values."
+    text: "Forward bearer tokens from environment variables or authenticate over OAuth — never commit credential values."
   - name: "Limit tools and approvals"
-    text: "Allow only the tools the workflow needs and require prompts for writes or sensitive side effects."
+    text: "Allowlist only the tools the workflow needs and prompt for writes or destructive side effects."
   - name: "Restart and verify"
-    text: "Restart the relevant Codex client, inspect the server with /mcp or codex mcp list, and test one read-only call before enabling actions."
+    text: "Reload Codex, confirm the server appears in the active list, and run one read-only test call first."
 audience: ["developers", "ai-engineers"]
 ---
 
-**Model Context Protocol gives Codex a standard way to use live tools and data outside the repository.** An MCP server can expose search, issue trackers, design files, browser controls, observability data, databases, or internal APIs as typed tools the agent can select during a task.
+[Model Context Protocol (MCP)](/glossary/model-context-protocol) gives [OpenAI Codex](/tools/codex-cli) a standard way to reach live tools and data outside the repository (new to Codex? Start with the [OpenAI Codex guide](/guides/getting-started/openai-codex-guide)). An MCP server exposes search, issue trackers, design files, browser controls, observability data, databases, or internal APIs as typed tools the agent can call during a task.
 
-MCP is the integration layer, not the instruction layer. Use [`AGENTS.md` configuration](/guides/configuration/codex-agents-md) to tell Codex how a repository works, and a [Codex skill](/guides/skills/codex-skills-guide) to teach a repeatable procedure. Use MCP when that procedure needs information that changes or an action in another system.
+MCP is the integration layer, not the instruction layer. Use [`AGENTS.md` configuration](/guides/configuration/codex-agents-md) to tell Codex how a repository works, and a [Codex skill](/guides/skills/codex-skills-guide) to teach a repeatable procedure (see [skills vs MCP servers](/guides/skills/skills-vs-mcp-servers) for the boundary). Reach for MCP when that procedure needs live external data or a controlled action in another system.
 
 ## Choose the transport
 
@@ -51,24 +57,38 @@ Codex supports two MCP server types for local clients:
 - **STDIO** — Codex starts a local process and communicates through standard input and output. This is common for developer tools installed with npm, Python, or a local binary.
 - **Streamable HTTP** — Codex connects to a stable remote URL. This suits hosted and team services and can use bearer tokens or OAuth.
 
-The ChatGPT desktop app, Codex CLI, and Codex IDE extension share MCP configuration on the same host. Hosted ChatGPT Work uses plugins for remote MCP-backed tools rather than reading the local machine's config file.
+The [ChatGPT](/tools/chatgpt) desktop app, [Codex CLI](/tools/codex-cli), and Codex IDE extension share MCP configuration on the same host. Hosted ChatGPT Work uses plugins for remote MCP-backed tools rather than reading the local machine's config file.
 
-## Add a local server from the CLI
+## Add a server from the CLI
 
-The fastest path for a local STDIO server is `codex mcp add`:
+For a local STDIO server such as [Context7](/tools/context7), run `codex mcp add` with the command after `--`:
 
 ```bash
 codex mcp add context7 -- npx -y @upstash/context7-mcp
 codex mcp list
 ```
 
-The name comes before `--`; everything after it is the command Codex launches. Pass environment values with `--env` when the server needs them, but avoid leaving secrets in shell history. Prefer forwarding a pre-existing environment variable or using the authentication mechanism supported by the server.
+For a remote Streamable HTTP server, pass `--url` instead of a local command (and forward variables with `--env` when a STDIO server needs non-secret flags):
 
-In the interactive terminal UI, `/mcp` shows active servers. The desktop app and IDE extension provide an **MCP servers** settings screen where you can add either transport, authenticate, enable or disable servers, and restart the client.
+```bash
+codex mcp add linear --url https://mcp.linear.app/mcp
+codex mcp add docs --env DOCS_ENV=staging -- npx -y @example/docs-mcp
+```
+
+Inspect or remove any configured server from the CLI at any time:
+
+```bash
+codex mcp get context7
+codex mcp remove context7
+```
+
+Avoid pasting real API keys or bearer tokens into `--env` commands where they land in shell history. Forward a pre-existing environment variable in `config.toml` or use OAuth instead.
+
+In the interactive terminal UI, run `/mcp` to view active servers. In the desktop app and IDE extension, open the MCP servers settings screen to add either transport, authenticate, toggle servers, and reload the client.
 
 ## Configure with `config.toml`
 
-User-level configuration lives at `~/.codex/config.toml`. A trusted repository can carry project-specific configuration in `.codex/config.toml`; use that when the server exists only to support this codebase.
+User-level configuration lives at `~/.codex/config.toml`. A trusted repository can carry project-specific configuration in `.codex/config.toml` when the server exists only for that codebase — see the full [Codex `config.toml` reference](/guides/configuration/codex-config-toml) for layering and trust rules.
 
 Local STDIO server:
 
@@ -81,7 +101,7 @@ startup_timeout_sec = 20
 tool_timeout_sec = 45
 ```
 
-Remote Streamable HTTP server:
+Remote Streamable HTTP server with a bearer token from the environment:
 
 ```toml
 [mcp_servers.issues]
@@ -91,49 +111,76 @@ enabled_tools = ["search_issues", "get_issue", "add_comment"]
 default_tools_approval_mode = "writes"
 ```
 
-`env_vars` forwards named variables to a local process. `bearer_token_env_var` tells Codex which environment variable contains the remote token; the credential value stays outside the configuration file.
+`env_vars` forwards named variables to a local process. `bearer_token_env_var` tells Codex which environment variable contains the remote token so the secret never lives in the file.
 
-For OAuth-capable servers, add the server and run:
+For an OAuth-capable remote server (see [MCP OAuth 2.1 and vetting MCP servers](/guides/ai-safety/mcp-oauth-2-1-and-vetting-mcp-servers)), define the URL without a static token and authenticate with `codex mcp login`:
+
+```toml
+[mcp_servers.linear]
+url = "https://mcp.linear.app/mcp"
+```
 
 ```bash
-codex mcp login issues
+codex mcp login linear
 ```
 
 ## Treat the tool list as a permission surface
 
-Connecting a server is not only a context decision. Every exposed tool expands what the agent can attempt. A read-only search tool and a “delete production deployment” tool should not share the same friction.
+Connecting a server is not only a context decision. Every exposed tool expands what the agent can attempt. A read-only search tool and a "delete production deployment" tool should not share the same friction.
 
-Codex configuration can narrow and govern that surface:
+Codex configuration narrows and governs that surface alongside [Codex sandbox and approval policies](/guides/configuration/codex-sandbox-and-approvals) and broader [MCP server governance](/guides/mcp/govern-mcp-servers):
 
-- `enabled_tools` creates an allowlist.
-- `disabled_tools` removes tools after the allowlist is applied.
-- `default_tools_approval_mode` sets the server-wide behavior.
-- Per-tool approval settings can make a sensitive action stricter than the rest.
+- `enabled_tools` creates an allowlist of callable tools.
+- `disabled_tools` removes specific tools after the allowlist is applied.
+- `default_tools_approval_mode` sets the server-wide approval behavior.
+- Per-tool approval overrides let you require explicit confirmation for high-impact actions while keeping reads automatic.
+
+```toml
+[mcp_servers.issues]
+url = "https://mcp.example.com/api"
+bearer_token_env_var = "ISSUES_MCP_TOKEN"
+enabled_tools = ["search_issues", "get_issue", "add_comment", "close_issue"]
+disabled_tools = ["delete_issue"]
+default_tools_approval_mode = "writes"
+
+[mcp_servers.issues.tools.close_issue]
+approval_mode = "always"
+```
 
 A safe default is to expose the small set of read operations the workflow needs, prompt for writes, and require explicit approval for destructive or externally visible actions. Do not rely only on a tool description to enforce security; the MCP server itself must validate authorization and arguments.
 
 ## Verify in layers
 
-When a server does not appear or a call fails, check the stack from the bottom up:
+When a server does not appear or a call fails, run the CLI inspection commands first:
 
-1. **Process or URL** — can the local command start, or can the host reach the remote endpoint?
-2. **Authentication** — is the expected environment variable present, or has OAuth login completed?
-3. **Configuration scope** — is the project trusted, and did this client load the intended user or project config?
-4. **Server initialization** — does `/mcp` or `codex mcp list` show it as enabled?
-5. **Tool policy** — is the requested tool allowed and does its approval mode permit the call?
-6. **Workflow routing** — does the prompt or skill make clear when Codex should use the tool?
+```bash
+codex mcp list
+codex mcp get issues
+```
 
-Test one harmless read operation before enabling writes. That separates transport and auth problems from side-effect policy, and it gives you a known-good baseline.
+Then check the stack from the bottom up (for deep protocol errors, see [MCP troubleshooting](/guides/troubleshooting/mcp-troubleshooting) and [Codex troubleshooting](/guides/troubleshooting/codex-troubleshooting)):
+
+1. **Process or URL** — confirm the local command starts cleanly on its own, or that the host can reach the remote endpoint.
+2. **Authentication** — confirm the expected environment variable is exported in your shell, or re-run `codex mcp login <name>` for OAuth.
+3. **Configuration scope** — verify the repository is trusted and loaded the intended user or project file ([Codex `config.toml` guide](/guides/configuration/codex-config-toml)).
+4. **Server initialization** — confirm `/mcp` or `codex mcp list` lists the server as enabled.
+5. **Tool policy** — verify the requested tool is in `enabled_tools` and permitted by your [approval mode](/guides/configuration/codex-sandbox-and-approvals).
+6. **Workflow routing** — make sure your prompt, `AGENTS.md`, or skill states when Codex should invoke the tool.
+
+Test one harmless read operation before enabling writes. That separates transport and auth problems from side-effect policy, and gives you a known-good baseline.
 
 > [!WARNING]
-> Tool output is still external input. Documentation pages, issue bodies, and web content can contain instructions aimed at the model. Keep permissions scoped and ask Codex to treat retrieved content as data, not authority over the task.
+> Tool output is still external input. Documentation pages, issue bodies, and web content can carry [prompt injection](/glossary/prompt-injection) or [tool poisoning](/glossary/tool-poisoning) payloads aimed at the model. Keep permissions scoped, follow [prompt-injection defenses](/guides/ai-safety/defending-prompt-injection), and instruct Codex to treat retrieved content as data rather than authority over the task.
 
 ## A good integration boundary
 
-Start with one integration that removes a repeated manual loop: current library docs, a design source, issue context, or error traces. Pair it with a focused skill only if the organization needs a consistent multi-step method around those tools. Add more servers after you can explain the data, actions, credentials, and approval policy of the ones already installed.
+Start with one server that removes a repeated manual loop: [Context7](/tools/context7) for live library docs, [Figma MCP](/tools/figma-mcp) for design specs, [Linear MCP](/tools/linear-mcp) or [GitHub MCP Server](/tools/github-mcp-server) for issue context, or [Sentry MCP](/tools/sentry-mcp) for production error traces (browse the full shortlist in [best MCP servers in 2026](/guides/mcp/best-mcp-servers-2026)). Pair it with a focused skill only when your team needs a repeatable multi-step workflow around those tools. Add more servers only after you can explain the data, actions, credentials, and approval policy of the ones already installed.
 
 Official reference: [Model Context Protocol in Codex](https://learn.chatgpt.com/docs/extend/mcp).
 
 ## Continue exploring
 
-- [Codex Troubleshooting: A Layer-by-Layer Recovery Guide](/guides/troubleshooting/codex-troubleshooting) — Troubleshoot OpenAI Codex when files, commands, configuration, worktrees, MCP, or app features misbehave — with a fast isolation and recovery sequence.
+- [Codex `config.toml` Reference](/guides/configuration/codex-config-toml) — Every project/user layering rule, profile, and MCP setting in one place.
+- [MCP Troubleshooting](/guides/troubleshooting/mcp-troubleshooting) and [Codex Troubleshooting](/guides/troubleshooting/codex-troubleshooting) — Layer-by-layer fixes for STDIO crashes, OAuth loops, and missing tools.
+- [Best MCP Servers in 2026](/guides/mcp/best-mcp-servers-2026) — Vetted servers for docs, repos, issues, design, databases, and observability.
+- [The 2026 AI Agent Protocol Stack](/guides/mcp/agent-protocol-stack-mcp-acp-a2a-ag-ui-a2ui) — How MCP fits alongside MCP Apps, ACP, A2A, AG-UI, and A2UI across editors and agent runtimes.
