@@ -13,7 +13,7 @@ topics: ["mcp", "review-qa"]
 audience: ["developers"]
 tags: ["mcp", "browser", "testing", "automation"]
 featured: false
-related: ["tool:claude-code", "agent:test-engineer"]
+related: ["tool:claude-code", "agent:test-engineer", "guide:playwright-mcp-vs-chrome-devtools-mcp", "guide:best-mcp-servers-for-browser-automation"]
 alternativeTo: ["chrome-devtools-mcp", "browser-use", "stagehand", "skyvern"]
 summary: "Playwright MCP is Microsoft's open-source MCP server that lets AI agents drive a real browser via Playwright. It acts on the accessibility tree rather than screenshots, so interactions are deterministic, token-efficient, and need no vision model — navigation, clicks, forms, tabs, and console/network inspection across Chromium, Firefox, and WebKit."
 faq:
@@ -77,4 +77,4 @@ Playwright MCP is free and open source under Apache-2.0 (`v0.0.86`, ~40k GitHub 
 > [!WARNING]
 > A browser agent can navigate to and act on any site it is pointed at. Run it against your own apps and trusted URLs, pass `--isolated` to run untrusted pages in an ephemeral profile (the default profile is persistent and retains your login state), and use `--allowed-origins` / `--blocked-origins` to limit which origins it can request — note these are best-effort filters, not a hard security boundary, and do not affect redirects.
 
-Configure it with [Adding MCP Servers to Claude Code](/guides/mcp/claude-code-mcp-setup), check its prompt footprint in our [MCP server token overhead benchmark](/guides/mcp/mcp-server-token-overhead-benchmark), compare it with other browser automation servers in [The Best MCP Servers in 2026](/guides/mcp/best-mcp-servers-2026), or browse [Playwright MCP alternatives](/tools/playwright-mcp/alternatives).
+Configure it with [Adding MCP Servers to Claude Code](/guides/mcp/claude-code-mcp-setup), check its prompt footprint in our [MCP server token overhead benchmark](/guides/mcp/mcp-server-token-overhead-benchmark), compare it head to head in [Playwright MCP vs Chrome DevTools MCP](/guides/comparisons/playwright-mcp-vs-chrome-devtools-mcp), browse [Best MCP Servers for Browser Automation](/guides/mcp/best-mcp-servers-for-browser-automation) and [The Best MCP Servers in 2026](/guides/mcp/best-mcp-servers-2026), or view [Playwright MCP alternatives](/tools/playwright-mcp/alternatives).

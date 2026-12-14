@@ -4,22 +4,24 @@
 
 ## What's on the site
 
-- **Guides (298)** — tutorials, benchmarks, and head-to-head comparisons across coding agents, RAG, MCP, evals, voice, and AI at work → [agentscamp.com/guides](https://agentscamp.com/guides)
-- **Tools (262)** — a curated AI tool directory with pricing, workflows, and `/alternatives` pages → [agentscamp.com/tools](https://agentscamp.com/tools)
+- **Guides (330)** — tutorials, benchmarks, interactive calculators, and head-to-head comparisons across coding agents, RAG, MCP, evals, voice, and AI at work → [agentscamp.com/guides](https://agentscamp.com/guides)
+- **Tools (268)** — a curated AI tool directory with pricing, workflows, and 94 bespoke `/alternatives` comparisons → [agentscamp.com/tools](https://agentscamp.com/tools)
 - **Glossary (157)** — plain-language AI and LLM-engineering definitions → [agentscamp.com/glossary](https://agentscamp.com/glossary)
+- **AI News & Weekly Recaps** — verified daily engineering dispatches and Sunday digests → [agentscamp.com/news](https://agentscamp.com/news) · [/news/feed.xml](https://agentscamp.com/news/feed.xml)
 - **Role paths & topics** — curated starting points by role ([/for](https://agentscamp.com/for)) and cross-type collections ([/topics](https://agentscamp.com/topics))
 - **Agents (89), skills (168), and commands (88)** — installable Claude Code artifacts in the real on-disk format, with copy/download actions and exact install paths → [/agents](https://agentscamp.com/agents) · [/skills](https://agentscamp.com/skills) · [/commands](https://agentscamp.com/commands)
 
 ### Popular starting points
 
 - [MCP Server Context-Token Overhead Benchmark (16 Servers Measured)](https://agentscamp.com/guides/mcp/mcp-server-token-overhead-benchmark)
+- [The Best MCP Servers in 2026](https://agentscamp.com/guides/mcp/best-mcp-servers-2026) — plus vertical guides for [coding](https://agentscamp.com/guides/mcp/best-mcp-servers-for-coding), [databases](https://agentscamp.com/guides/mcp/best-mcp-servers-for-databases), [browser automation](https://agentscamp.com/guides/mcp/best-mcp-servers-for-browser-automation), [DevOps](https://agentscamp.com/guides/mcp/best-mcp-servers-for-devops), and [design/frontend](https://agentscamp.com/guides/mcp/best-mcp-servers-for-design-frontend)
+- [LLM API Pricing in 2026 (Interactive Monthly Cost Estimator)](https://agentscamp.com/guides/advanced/llm-api-pricing-2026)
 - [AI Coding Agents & Claude Code Alternatives (2026)](https://agentscamp.com/guides/comparisons/best-claude-code-alternatives-2026)
 - [Best Claude Skills in 2026](https://agentscamp.com/guides/skills/best-claude-skills-2026)
-- [The Best MCP Servers in 2026](https://agentscamp.com/guides/mcp/best-mcp-servers-2026)
 - [AI Coding Statistics (2026)](https://agentscamp.com/guides/concepts/ai-coding-statistics-2026)
 - [Start here by role](https://agentscamp.com/for) — developers, AI engineers, DevOps, security, founders, marketers, designers, analysts, and sales
 
-Every page has a clean Markdown twin at the same URL plus `.md` (or via `Accept: text/markdown`); the whole hub is machine-readable at [/llms.txt](https://agentscamp.com/llms.txt) and [/llms-full.txt](https://agentscamp.com/llms-full.txt). Follow updates on [X (@agentscamp)](https://x.com/agentscamp), [/feed.xml](https://agentscamp.com/feed.xml), or [/guides/feed.xml](https://agentscamp.com/guides/feed.xml).
+Every page has a clean Markdown twin at the same URL plus `.md` (or via `Accept: text/markdown`); the whole hub is machine-readable at [/llms.txt](https://agentscamp.com/llms.txt) and [/llms-full.txt](https://agentscamp.com/llms-full.txt). Follow updates on [X (@agentscamp)](https://x.com/agentscamp), [/feed.xml](https://agentscamp.com/feed.xml), [/guides/feed.xml](https://agentscamp.com/guides/feed.xml), or [/news/feed.xml](https://agentscamp.com/news/feed.xml).
 
 ## npm CLI (optional)
 

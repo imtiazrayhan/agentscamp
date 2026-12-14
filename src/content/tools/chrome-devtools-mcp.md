@@ -18,7 +18,7 @@ featured: false
 alternativeTo: ["playwright-mcp", "browserbase", "stagehand", "browser-use"]
 sameAs:
   - "https://www.npmjs.com/package/chrome-devtools-mcp"
-related: ["guide:best-mcp-servers-2026", "guide:claude-code-mcp-setup", "tool:playwright-mcp", "agent:performance-engineer", "agent:accessibility-auditor", "agent:debugger"]
+related: ["guide:best-mcp-servers-2026", "guide:playwright-mcp-vs-chrome-devtools-mcp", "guide:best-mcp-servers-for-browser-automation", "guide:claude-code-mcp-setup", "tool:playwright-mcp", "agent:performance-engineer", "agent:accessibility-auditor", "agent:debugger"]
 summary: "Chrome DevTools MCP, from Google's Chrome DevTools team, lets a coding agent drive and inspect a live Chrome. Its tool reference lists 63 tools in 13 categories: Puppeteer-based input and navigation, network and console inspection, performance traces with insights, Lighthouse audits and heap snapshots. It is Apache-2.0 and also ships a CLI."
 faq:
   - q: "How do I add Chrome DevTools MCP to Claude Code?"
@@ -101,4 +101,4 @@ Limits to know before you rely on it:
 - **Skills are version-specific.** The README warns that outdated skills can tell the agent to use tools or parameters that have changed, so update the plugin when you update the server.
 - **Not a sandbox.** Setting `--javascript-evaluation=false` and `--file-navigations=false` narrows what the server will do, but the docs say plainly that neither is a JavaScript or filesystem sandbox.
 
-Among alternatives, [Playwright MCP](/tools/playwright-mcp) drives Chromium, Firefox and WebKit and is the better base for end-to-end tests, and many teams run both: Playwright to drive flows, DevTools MCP to diagnose them. [Browserbase](/tools/browserbase) hosts browsers in the cloud when you need many sessions or do not want Chrome on the machine, and [Stagehand](/tools/stagehand) and [Browser Use](/tools/browser-use) are frameworks for building your own browser agents rather than servers you plug into a coding agent. For side-by-side switching trade-offs, browse [Chrome DevTools MCP alternatives](/tools/chrome-devtools-mcp/alternatives).
+Among alternatives, [Playwright MCP](/tools/playwright-mcp) drives Chromium, Firefox and WebKit and is the better base for end-to-end tests, and many teams run both: Playwright to drive flows, DevTools MCP to diagnose them. [Browserbase](/tools/browserbase) hosts browsers in the cloud when you need many sessions or do not want Chrome on the machine, and [Stagehand](/tools/stagehand) and [Browser Use](/tools/browser-use) are frameworks for building your own browser agents rather than servers you plug into a coding agent. For a head-to-head breakdown, read [Playwright MCP vs Chrome DevTools MCP](/guides/comparisons/playwright-mcp-vs-chrome-devtools-mcp), or browse [Chrome DevTools MCP alternatives](/tools/chrome-devtools-mcp/alternatives).

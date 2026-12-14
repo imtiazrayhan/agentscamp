@@ -12,7 +12,7 @@ color: "blue"
 topics: ["coding-languages"]
 audience: ["developers"]
 tags: ["cli", "agent", "terminal"]
-related: ["guide:claude-code-vs-gemini-cli", "tool:claude-code", "tool:codex-cli", "tool:aider", "tool:antigravity", "tool:opencode"]
+related: ["guide:claude-code-vs-gemini-cli", "guide:codex-cli-vs-opencode-vs-gemini-cli", "tool:claude-code", "tool:codex-cli", "tool:aider", "tool:antigravity", "tool:opencode"]
 featured: false
 alternativeTo: ["claude-code", "codex-cli", "aider", "opencode", "goose"]
 summary: "Gemini CLI is Google's open-source (Apache-2.0) terminal agent for Gemini models, with file and shell tools, Google Search grounding, MCP, and GEMINI.md files. There is no free tier: since June 18, 2026 it serves only Gemini Code Assist Standard and Enterprise licenses and paid API keys. Google points everyone else, and Gemini 4 users, to Antigravity CLI."
@@ -70,4 +70,4 @@ Gemini CLI is open source under Apache-2.0 and runs on macOS, Windows, and Linux
 > [!WARNING]
 > Google announced at I/O 2026 (**May 19, 2026**) that it was transitioning Gemini CLI to **Antigravity CLI**, and as of **June 18, 2026** Gemini CLI and the Gemini Code Assist IDE extensions **stopped serving requests** for free, Google AI Pro/Ultra, and individual Gemini Code Assist users. Gemini CLI keeps working through **paid Gemini API keys** and **Gemini Code Assist Standard/Enterprise** licenses, and the repo stays open source, but the free personal-account tier is gone. As of November 2026 the README also warns that Gemini CLI is **not optimized for Gemini 4** and should not be used to benchmark Gemini models. Antigravity CLI, the replacement, is **not** published as open source. Check the [repo](https://github.com/google-gemini/gemini-cli) and [Google's developer blog](https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli/) for the current state.
 
-Read [Claude Code vs Gemini CLI](/guides/comparisons/claude-code-vs-gemini-cli) for a head-to-head breakdown, check [Best Claude Code Alternatives](/guides/comparisons/best-claude-code-alternatives-2026) for the full CLI landscape, or browse [Gemini CLI alternatives](/tools/gemini-cli/alternatives).
+Read [Codex CLI vs OpenCode vs Gemini CLI](/guides/comparisons/codex-cli-vs-opencode-vs-gemini-cli) or [Claude Code vs Gemini CLI](/guides/comparisons/claude-code-vs-gemini-cli) for head-to-head breakdowns, check [Best Claude Code Alternatives](/guides/comparisons/best-claude-code-alternatives-2026) for the full CLI landscape, or browse [Gemini CLI alternatives](/tools/gemini-cli/alternatives).

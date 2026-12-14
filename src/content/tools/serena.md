@@ -18,7 +18,7 @@ tags: ["mcp", "lsp", "refactoring", "code-intelligence", "symbols"]
 featured: false
 sameAs:
   - "https://pypi.org/project/serena-agent/"
-related: ["guide:best-mcp-servers-2026", "guide:claude-code-mcp-setup", "agent:refactoring-specialist", "skill:dead-code-finder", "command:extract-function", "tool:claude-code"]
+related: ["guide:best-mcp-servers-2026", "guide:serena-vs-context7", "guide:best-mcp-servers-for-coding", "guide:claude-code-mcp-setup", "agent:refactoring-specialist", "skill:dead-code-finder", "command:extract-function", "tool:claude-code"]
 alternativeTo: ["claude-context", "context7", "claude-code", "aider"]
 summary: "Serena is an MCP server that gives coding agents symbol-level tools backed by language servers: find a symbol, list its references, replace its body, rename it, across 40+ languages. Version 2.0 in October 2026 moved the application from MIT to GPL-3.0-or-later and added a REPL interface where one tool runs Python against Serena's operations."
 faq:
@@ -81,4 +81,4 @@ Serena also ships optional Claude Code hooks (`serena-hooks remind`, `activate`,
 - **Language-server limits.** On the free backend, rename covers symbols only, find-declaration generally does not reach into external dependencies, and find-implementations works for some languages only. Move, inline and type hierarchy need the JetBrains plugin, which does not support Rider or CLion.
 - **The REPL is not a sandbox.** Serena's docs note that restricting which operations the REPL can call "is a means of steering the agent, not a security mechanism."
 
-Among alternatives, [Claude Context](/tools/claude-context) takes the other route to code retrieval: it indexes your codebase into a vector database for semantic search and does not edit. [Context7](/tools/context7) supplies documentation for third-party libraries, not your own symbols. [Aider](/tools/aider) is a full terminal coding agent with its own repository map, a replacement for the harness and not an add-on to it. Many setups run Serena inside [Claude Code](/tools/claude-code) and leave everything except symbol work to the harness. For side-by-side switching trade-offs, browse [Serena alternatives](/tools/serena/alternatives).
+Among alternatives, [Claude Context](/tools/claude-context) takes the other route to code retrieval: it indexes your codebase into a vector database for semantic search and does not edit. [Context7](/tools/context7) supplies documentation for third-party libraries, not your own symbols. [Aider](/tools/aider) is a full terminal coding agent with its own repository map, a replacement for the harness and not an add-on to it. Many setups run Serena inside [Claude Code](/tools/claude-code) and leave everything except symbol work to the harness. For how Serena pairs with library docs, read [Serena vs Context7](/guides/comparisons/serena-vs-context7), or browse [Serena alternatives](/tools/serena/alternatives).

@@ -78,9 +78,11 @@ Every item has a full page with docs, examples, and related picks at [agentscamp
 ## Popular guides & directories on AgentsCamp
 
 - [Best Claude Skills in 2026](https://agentscamp.com/guides/skills/best-claude-skills-2026) — curated skills by job
-- [Best MCP Servers in 2026](https://agentscamp.com/guides/mcp/best-mcp-servers-2026) — coding, docs, database, and browser MCP servers
+- [Best MCP Servers in 2026](https://agentscamp.com/guides/mcp/best-mcp-servers-2026) — plus vertical shortlists for [coding](https://agentscamp.com/guides/mcp/best-mcp-servers-for-coding), [databases](https://agentscamp.com/guides/mcp/best-mcp-servers-for-databases), [browser automation](https://agentscamp.com/guides/mcp/best-mcp-servers-for-browser-automation), [DevOps](https://agentscamp.com/guides/mcp/best-mcp-servers-for-devops), and [design/frontend](https://agentscamp.com/guides/mcp/best-mcp-servers-for-design-frontend)
+- [MCP Server Token Overhead Benchmark](https://agentscamp.com/guides/mcp/mcp-server-token-overhead-benchmark) — live context-token measurements across 16 MCP servers
 - [Best Claude Code Alternatives in 2026](https://agentscamp.com/guides/comparisons/best-claude-code-alternatives-2026) — CLI, IDE, and open-source comparisons
-- [AI Tools Directory](https://agentscamp.com/tools) — 260+ AI tools with pricing and `/alternatives` comparisons
+- [AI Tools Directory](https://agentscamp.com/tools) — 268 AI tools with pricing and 94 bespoke `/alternatives` comparisons
+- [AI News & Weekly Recaps](https://agentscamp.com/news) — daily verified AI engineering dispatches, Sunday recaps, and [RSS feed](https://agentscamp.com/news/feed.xml)
 - [Machine-readable index (`llms.txt`)](https://agentscamp.com/llms.txt) — clean Markdown twins for every page
 
 ## How it works

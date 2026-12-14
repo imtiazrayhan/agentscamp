@@ -12,7 +12,7 @@ color: "cyan"
 topics: ["workflow-prompting", "ai-agents-systems"]
 tags: ["cli", "agent", "terminal", "openai", "codex"]
 featured: true
-related: ["guide:openai-codex-guide", "guide:codex-agents-md", "guide:codex-config-toml", "guide:codex-skills-guide", "guide:codex-mcp-setup", "guide:codex-subagents", "guide:codex-automations", "guide:codex-troubleshooting", "tool:claude-code", "tool:aider", "tool:gemini-cli"]
+related: ["guide:openai-codex-guide", "guide:codex-cli-vs-opencode-vs-gemini-cli", "guide:codex-agents-md", "guide:codex-config-toml", "guide:codex-skills-guide", "guide:codex-mcp-setup", "guide:codex-subagents", "guide:codex-automations", "guide:codex-troubleshooting", "tool:claude-code", "tool:aider", "tool:gemini-cli"]
 alternativeTo: ["claude-code", "aider", "gemini-cli", "opencode"]
 summary: "Codex CLI is OpenAI's open-source (Apache-2.0) terminal coding agent: it reads files, edits them on disk, and runs shell commands in an OS-level sandbox with network off by default and, in trusted folders, workspace-scoped writes. Sandbox modes and approval policies control what it can do and when it must ask; sign in with a ChatGPT plan or API key."
 faq:
@@ -60,4 +60,4 @@ codex "Add a retry with backoff to the API client and a test for it"
 
 Codex CLI is free and open source under the Apache-2.0 license (`v0.172.0`, ~137k GitHub stars as of November 2026), available on macOS and Linux natively and on Windows (natively via PowerShell or under WSL2). Model usage draws on your paid ChatGPT plan's Codex CLI allowance (Plus, Pro, Business, Edu, or Enterprise; Free and Go cover GPT-6 Luna in the desktop app only) or is billed per token with an API key. The `danger-full-access` sandbox mode removes network and filesystem guardrails — use it only on repositories and tasks you fully trust.
 
-For setup, `AGENTS.md`, and sandboxing walkthroughs, read our [OpenAI Codex guide](/guides/getting-started/openai-codex-guide). Comparing agents? See [Claude Code vs Codex CLI](/guides/comparisons/claude-code-vs-codex-cli), [the best Claude Code alternatives](/guides/comparisons/best-claude-code-alternatives-2026), [Claude vs GPT vs Gemini for coding](/guides/prompting/claude-vs-gpt-vs-gemini-coding), or browse [Codex CLI alternatives](/tools/codex-cli/alternatives).
+For setup, `AGENTS.md`, and sandboxing walkthroughs, read our [OpenAI Codex guide](/guides/getting-started/openai-codex-guide). Comparing agents? See [Codex CLI vs OpenCode vs Gemini CLI](/guides/comparisons/codex-cli-vs-opencode-vs-gemini-cli), [Claude Code vs Codex CLI](/guides/comparisons/claude-code-vs-codex-cli), [the best Claude Code alternatives](/guides/comparisons/best-claude-code-alternatives-2026), [Claude vs GPT vs Gemini for coding](/guides/prompting/claude-vs-gpt-vs-gemini-coding), or browse [Codex CLI alternatives](/tools/codex-cli/alternatives).
