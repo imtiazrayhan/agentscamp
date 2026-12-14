@@ -12,6 +12,7 @@
     "typecheck": "tsc --noEmit",
     "validate": "tsx scripts/validate-content.ts",
     "freshness": "tsx scripts/freshness-report.ts",
+    "digest": "tsx scripts/send-weekly-digest.ts",
     "ai-visibility": "tsx scripts/ai-visibility.ts",
     "indexnow": "tsx scripts/submit-indexnow.ts",
     "cli:content": "tsx scripts/build-cli-content.ts",
