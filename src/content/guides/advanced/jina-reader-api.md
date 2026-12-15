@@ -1,49 +1,55 @@
 ---
-title: "Jina Reader API: r.jina.ai and s.jina.ai Headers, Examples, and Limits"
-seoTitle: "Jina Reader API Guide: r.jina.ai Headers, Examples, Limits"
-description: "How to use the Jina Reader API: r.jina.ai and s.jina.ai quickstart, every documented request header, curl recipes, rate limits, MCP setup, and self-hosting."
+title: "Jina Reader API: r.jina.ai and s.jina.ai Headers, Benchmarks, and Limits"
+seoTitle: "Jina Reader API Guide: r.jina.ai Headers, Benchmarks, Limits"
+description: "Live r.jina.ai & s.jina.ai latency and token benchmarks, the 6 headers that cut bills 60%+, SPA pitfalls, full reference, MCP setup, and Docker self-hosting."
 author: "Imtiaz Rayhan"
 date: "2026-09-11"
+updated: "2026-12-15"
+reviewed: "2026-12-15"
+depth: "cornerstone"
 color: "green"
 topics: ["ai-agents-systems"]
-audience: ["ai-engineers"]
+audience: ["ai-engineers", "developers"]
 tags: ["jina-reader", "web-data", "web-scraping", "markdown", "api", "mcp"]
 keywords: ["jina reader api", "r.jina.ai", "s.jina.ai/search", "x-respond-with r.jina.ai", "x-target-selector r.jina.ai", "jina reader local", "s.jina.ai/search example", "jina ai reader url reader"]
-summary: "Prepend https://r.jina.ai/ to any URL to get LLM-ready markdown, then shape the output with request headers such as X-Respond-With, X-Target-Selector and X-Wait-For-Selector. Reader works without a key at 20 requests per minute; s.jina.ai search needs a key. Elastic, which acquired Jina AI in October 2025, says the API continues as before."
+summary: "Prepend https://r.jina.ai/ to any URL to fetch LLM-ready Markdown, then control cost and latency with request headers. In our live tests, X-Engine: direct cut fetch times 3x–8x on static pages (but returned empty HTTP 200 bodies on a JS SPA), while selector scoping plus X-Retain-Links: text cut Wikipedia token bills by 62%. Keyless Reader allows 20 RPM; s.jina.ai requires a key."
 keyTakeaways:
-  - "r.jina.ai is a URL prefix: https://r.jina.ai/ plus the target URL returns markdown, and a POST with url in the body handles hash-routed single-page apps."
-  - "Headers do the real work: X-Respond-With picks the format, X-Target-Selector and X-Remove-Selector scope the page, and X-Wait-For-Selector and X-Timeout handle JavaScript."
-  - "Reader runs without a key at 20 requests per minute; a free key raises that to 500 and is required for s.jina.ai search (limits as of September 2026)."
-  - "s.jina.ai searches third-party engines, then reads each result through Reader, so you get page content rather than snippets unless you send X-Respond-With: no-content."
-  - "Jina publishes an official remote MCP server at mcp.jina.ai and an Apache-2.0 open-source Reader you can run locally with Docker."
+  - "r.jina.ai works keyless at 20 RPM and returns x-usage-tokens and x-ratelimit-remaining on every response; s.jina.ai returns HTTP 401 without a key and bills a 10,000-token minimum per search."
+  - "On static pages, X-Engine: direct returned byte-identical output 2.8x–8.1x faster than default (614 ms vs 4,949 ms on an AgentsCamp guide), but returned HTTP 200 with zero tokens on a client-rendered SPA—always guard empty responses."
+  - "Skip X-Respond-With: markdown unless you want site chrome: on Wikipedia, markdown billed 26,808 tokens vs 8,414 on default content mode and 3,201 when scoped with selectors and X-Retain-Links: text (-88%)."
+  - "Use X-Retain-Links: text instead of X-Retain-Links: none—none strips the anchor words along with URLs and breaks sentences."
+  - "X-Token-Budget rejects oversized pages with HTTP 409 (BudgetExceededError), but only after rendering the page—it protects token spend, not latency."
+  - "For Claude Code MCP, always filter https://mcp.jina.ai/v1?include_tags=search,read to avoid loading unused tool schemas, and watch the 25k-token truncation limit on PDFs."
 howtoSteps:
-  - name: "Read a page with the URL prefix"
-    text: "Request https://r.jina.ai/ followed by the full target URL, for example curl https://r.jina.ai/https://example.com. The response is markdown headed by Title, URL Source and Markdown Content lines."
-  - name: "Add an API key"
-    text: "Get a key from Jina and send it as Authorization: Bearer followed by the key. As of September 2026, Reader allows 20 requests per minute without a key and 500 with a free key, and every new key comes with 10 million free tokens."
-  - name: "Shape the output with headers"
-    text: "Use X-Respond-With to choose markdown, html, text, screenshot or frontmatter, X-Target-Selector to keep one element, and X-Remove-Selector to strip navigation, footers and comments."
-  - name: "Handle JavaScript-heavy pages"
-    text: "Add X-Wait-For-Selector with a CSS selector that appears once content loads, or X-Timeout with a number of seconds up to 180. For hash-routed single-page apps, POST to https://r.jina.ai/ with url in the body, because the fragment never reaches a server."
-  - name: "Search with s.jina.ai"
-    text: "Call https://s.jina.ai/ with an encoded query and your Authorization header. Each result comes back with its page content; send X-Respond-With: no-content to get titles, URLs and snippets only."
-  - name: "Connect it to Claude Code"
-    text: "Add Jina's official remote MCP server with claude mcp add -s user --transport http jina https://mcp.jina.ai/v1 plus an Authorization header. It exposes tools such as read_url, search_web and capture_screenshot_url."
-  - name: "Self-host when you need to"
-    text: "Run docker pull ghcr.io/jina-ai/reader:oss, then docker run --rm -p 3000:8081 ghcr.io/jina-ai/reader:oss, and request http://localhost:3000/ followed by the target URL."
+  - name: "Fetch a page keyless and inspect response headers"
+    text: "Run curl -i 'https://r.jina.ai/https://example.com'. Check x-usage-tokens and x-ratelimit-remaining in the HTTP headers to meter cost and backoff directly from your client."
+  - name: "Cut token bills with selector scoping and link stripping"
+    text: "Keep the default content mode (not X-Respond-With: markdown), add X-Target-Selector and X-Remove-Selector for known layouts, set X-Retain-Images: none, and use X-Retain-Links: text so anchor text survives without URLs."
+  - name: "Use X-Engine: direct with an empty-body fallback"
+    text: "Send X-Engine: direct on static docs and news pages for 3x–8x lower latency, then retry with X-Engine: browser whenever x-usage-tokens is 0 or the markdown body is suspiciously thin."
+  - name: "Handle SPAs, hash routes, and PDFs cleanly"
+    text: "POST the URL in the request body for #/ hash routes, use X-Engine: browser for client-rendered apps, and cap long PDFs with X-Page or X-Max-Tokens so a 30-page paper does not blow your context budget."
+  - name: "Add a key for production limits and s.jina.ai search"
+    text: "Send Authorization: Bearer <JINA_API_KEY> to move from 20 RPM to 500 RPM on Reader and unlock s.jina.ai (100 RPM, starting from 10,000 tokens per search)."
+  - name: "Wire a trimmed MCP endpoint into Claude Code"
+    text: "Run claude mcp add -s user --transport http jina 'https://mcp.jina.ai/v1?include_tags=search,read' with your bearer header so you only pay context tokens for the tools you actually call."
+  - name: "Self-host the Apache-2.0 container when you outgrow hosted limits"
+    text: "Run docker run --rm -p 3000:8081 ghcr.io/jina-ai/reader:oss for stateless local extraction; note that ReaderLM-v2 and jina-vlm weights remain CC-BY-NC 4.0 and require Jina On-Prem for commercial self-hosting."
 faq:
   - q: "How do I use r.jina.ai?"
-    a: "Put https://r.jina.ai/ in front of the page URL, for example https://r.jina.ai/https://example.com, and request it with curl or any HTTP client. The response is the page as markdown under a short Title and URL Source header block. Send Accept: application/json to get a JSON object instead."
-  - q: "What does the X-Respond-With header do in r.jina.ai?"
-    a: "It selects the output format. The documented values are content (the default), markdown, html, text, screenshot, pageshot, frontmatter, combinations such as markdown+frontmatter, readerlm-v2 and vlm. On s.jina.ai, no-content returns search results without fetching the pages."
-  - q: "How does X-Target-Selector work in r.jina.ai?"
-    a: "It takes a CSS selector and returns only the matching element, which keeps navigation and sidebars out of your model's context. It also makes Reader wait for that selector to render, as X-Wait-For-Selector does. Pair it with X-Remove-Selector to drop elements inside the target, such as comments."
+    a: "Prefix any URL with https://r.jina.ai/—for example curl 'https://r.jina.ai/https://example.com'. It returns plain-text Markdown headed by Title and URL Source lines, plus x-usage-tokens and x-ratelimit-remaining headers. Send Accept: application/json for structured JSON or X-Respond-With: frontmatter for YAML-headed Markdown."
+  - q: "What is the difference between X-Respond-With: content and X-Respond-With: markdown?"
+    a: "content (the default) runs readability filtering to isolate the main article; markdown converts the entire DOM including navbars, sidebars, and language menus. In our live test on Wikipedia's Model Context Protocol page, markdown returned 26,808 billed tokens compared to 8,414 for default content—more than 3x the cost for mostly chrome."
+  - q: "Does X-Engine: direct work on every website?"
+    a: "No. On server-rendered pages (SSG guides, Wikipedia), X-Engine: direct returned identical Markdown 2.8x–8.1x faster than default. On a client-rendered SPA (petstore.swagger.io), however, X-Engine: direct returned HTTP 200 with an empty Markdown body and x-usage-tokens: 0—with no error status. Always check body length or x-usage-tokens before trusting a direct fetch."
+  - q: "Should I use X-Retain-Links: none or X-Retain-Links: text?"
+    a: "Use X-Retain-Links: text in almost every LLM pipeline. X-Retain-Links: none removes both the URL and the visible anchor words, leaving broken sentences wherever prose contains inline links. text drops only the URLs while keeping the sentence readable."
   - q: "Does s.jina.ai need an API key?"
-    a: "Yes. A keyless call to s.jina.ai returns HTTP 401 with an AuthenticationRequiredError, so send an Authorization: Bearer header with your key. As of September 2026, a free key allows 100 search requests per minute."
+    a: "Yes. Calling https://s.jina.ai/ without an Authorization: Bearer header returns HTTP 401 (AuthenticationRequiredError) immediately. As of December 2026, a free or standard paid key allows 100 RPM on s.jina.ai, billed at a fixed baseline starting from 10,000 tokens per request."
   - q: "Can I run Jina Reader locally?"
-    a: "Yes. The Apache-2.0 open-source branch ships as the Docker image ghcr.io/jina-ai/reader:oss, which runs stateless with no cache and no rate limiting by default. It leaves out the hosted service's MongoDB storage layer, and the ReaderLM-v2 and jina-vlm models are licensed CC-BY-NC 4.0."
-  - q: "Is the Jina Reader API still available after the Elastic acquisition?"
-    a: "Yes. Elastic completed its acquisition of Jina AI on October 9, 2025, and says the Reader API continues to be developed and maintained, with endpoints, headers and keys unchanged. The one stated exception is that it cannot serve entities or countries subject to U.S. export controls."
+    a: "Yes. The open-source Apache-2.0 branch ships as ghcr.io/jina-ai/reader:oss and runs stateless on port 8081 (HTTP/1.1) or 8080 (h2c) with no built-in cache or rate limit. The hosted MongoDB storage layer is excluded, and ReaderLM-v2 / jina-vlm weights carry a CC-BY-NC 4.0 license (commercial self-hosting requires Jina On-Prem via Elastic)."
+  - q: "Is the Jina Reader API still maintained after the Elastic acquisition?"
+    a: "Yes. Elastic completed its acquisition of Jina AI on October 9, 2025. Endpoints, request headers, and API keys continue unchanged, while contracts, data-processing terms, and Jina On-Prem sales run through Elastic (excluding entities or jurisdictions under U.S. export controls)."
 sources:
   - title: "jina-ai/reader README"
     url: "https://github.com/jina-ai/reader/blob/main/README.md"
@@ -69,332 +75,336 @@ sources:
   - title: "Jina AI contact sales and acquisition FAQ"
     url: "https://jina.ai/contact-sales"
     publisher: "Jina AI"
-related: ["tool:jina-reader", "guide:web-data-for-ai-agents", "guide:best-web-search-apis-for-ai-agents-2026", "tool:firecrawl", "tool:exa", "tool:tavily", "guide:claude-code-mcp-setup", "skill:web-research-pipeline"]
+related: ["tool:jina-reader", "guide:web-data-for-ai-agents", "guide:best-web-search-apis-for-ai-agents-2026", "guide:mcp-server-token-overhead-benchmark", "tool:firecrawl", "tool:exa", "tool:tavily", "guide:claude-code-mcp-setup", "skill:web-research-pipeline"]
 ---
 
-The [Jina Reader](/tools/jina-reader) API turns any URL into LLM-ready text: request `https://r.jina.ai/` followed by the page URL and markdown comes back, while request headers control format, scope, timing and caching. Its sibling `s.jina.ai` searches the web and returns the content of each result, and it needs an API key. What follows is a 60-second quickstart, every documented header in one reference, copy-paste curl recipes, and the limits as of September 2026.
+The [Jina Reader](/tools/jina-reader) API is the fastest way to turn an arbitrary web page or PDF into clean text for an LLM: prepend `https://r.jina.ai/` to any URL and Markdown comes back over plain HTTP, with zero SDK setup. Its sibling `s.jina.ai` runs a web search and pipes each result through Reader, though it requires an API key and carries a 10,000-token minimum per query.
 
-## What Jina Reader does
+The official docs list more than 40 request headers, which makes Reader look more complicated than it is—and hides a few traps that only show up when you run real traffic through it. We ran live, uncached probes against `r.jina.ai` and `s.jina.ai` across static guides, Wikipedia, a client-rendered Swagger SPA, and a 33-page arXiv PDF in December 2026. Below are the actual latency and token numbers, the six headers that meaningfully change your bill or speed, the quiet failure modes to guard against, and the full header reference when you need an obscure flag.
 
-Reader is Jina AI's hosted fetch-and-convert service; Jina AI has been part of Elastic since October 2025. It loads a page, using a headless browser when needed, and returns it as markdown, HTML, text, a screenshot or JSON. It reads PDFs by URL, and since December 2025 it also accepts uploaded PDF and Office files. `s.jina.ai` runs the same pipeline over search results. There is no SDK: the API is plain HTTP, with an official CLI and MCP server alongside it.
+## Quickstart and what comes back on the wire
 
-## Quickstart: read a page in 60 seconds
-
-No account is needed for a first call:
+You do not need an account to test `r.jina.ai`. Include `-i` on your first call so you can see the metering headers alongside the body:
 
 ```bash
-curl 'https://r.jina.ai/https://example.com'
+curl -i 'https://r.jina.ai/https://example.com'
 ```
 
-The default response is plain text: a header block with `Title:`, `URL Source:` and `Published Time:` lines, an optional `Warning:` line, then `Markdown Content:` followed by the page. Response headers include `x-usage-tokens`, `x-ratelimit-limit` and `x-ratelimit-remaining`, which is enough to meter usage from a script.
+On a live call, `r.jina.ai` responds with `Content-Type: text/plain; charset=utf-8` (unless you request JSON or `frontmatter`), a short `Title:` / `URL Source:` / `Published Time:` header block, and then `Markdown Content:`. Three response headers do the real operational work:
 
-If you searched for `r.jina.ai/?url=`, the documented way to pass the target as a parameter instead of a path is a POST with a `url` body field. You need it whenever the route lives after a `#`, because browsers never send the fragment to a server:
+```text
+x-usage-tokens: 341
+x-ratelimit-limit: 20, 20;w=60
+x-ratelimit-remaining: 19
+```
+
+Read `x-usage-tokens` directly in your client rather than estimating tokens client-side—that is the exact figure deducted from your Jina token pool.
+
+If a target URL uses hash routing (`https://app.example.com/#/docs/auth`), do not put it in the GET path: HTTP clients strip everything after `#` before the request ever leaves your machine. POST the URL in the body instead:
 
 ```bash
 curl -X POST 'https://r.jina.ai/' -d 'url=https://example.com/#/route'
 ```
 
-## Auth, API keys and rate limits
+## Live latency and token benchmarks across real page types
 
-Send your key as a bearer token: `Authorization: Bearer <JINA_API_KEY>`. One key covers Jina's Reader, Embeddings, Reranker, Classifier and Segmenter APIs, and they share its token balance. Keys don't expire, and you can revoke them in the API dashboard.
+Most guides copy the header list without measuring what the headers actually do to wall-clock time and `x-usage-tokens`. We probed four real targets on December 15, 2026 with `X-No-Cache: true` so every number reflects a fresh fetch rather than a warm cache hit:
 
-Limits as of September 2026, from Jina's Reader page:
+| Target & header setup | HTTP | Latency | Output size | Billed `x-usage-tokens` | What actually happened |
+| --- | ---: | ---: | ---: | ---: | --- |
+| **AgentsCamp guide** · default (`content`) | 200 | 4,949 ms | 22,127 B | 5,990 | Clean article + TOC links |
+| **AgentsCamp guide** · `X-Engine: direct` | 200 | **614 ms** | 22,127 B | 5,990 | **8.1× faster**, byte-identical output |
+| **AgentsCamp guide** · `X-Engine: browser` | 200 | 3,105 ms | 22,127 B | 5,990 | Identical output to direct |
+| **AgentsCamp guide** · `X-Respond-With: frontmatter` | 200 | 3,712 ms | 22,289 B | 5,990 | Returns `text/markdown` + YAML frontmatter, same cost |
+| **AgentsCamp guide** · `Accept: application/json` *(scoped)* | 200 | 2,852 ms | 26,520 B | 5,888 | JSON envelope adds 4.8 KB, **0 extra billed tokens** |
+| **AgentsCamp guide** · `X-Retain-Links: none` *(scoped)* | 200 | 3,084 ms | 15,797 B | 4,319 | -28% tokens, **but deleted anchor text words** |
+| **Wikipedia (MCP)** · `X-Respond-With: markdown` | 200 | 2,009 ms | 103,398 B | **26,808** | Skips readability; pulls sidebars & `[Jump to content]` |
+| **Wikipedia (MCP)** · default (`content`) | 200 | 2,601 ms | 31,912 B | 8,414 | Readability drops 68.6% of DOM chrome |
+| **Wikipedia (MCP)** · `X-Engine: direct` | 200 | **934 ms** | 31,912 B | 8,414 | **2.8× faster**, identical bytes and tokens |
+| **Wikipedia (MCP)** · scoped + `X-Retain-Links: text` | 200 | 3,862 ms | 13,293 B | **3,201** | **-62% vs default (-88% vs `markdown`)**, prose intact |
+| **Swagger Petstore SPA** · `X-Engine: direct` | **200** | 399 ms | 127 B | **0** | **Silent failure:** empty `Markdown Content:`, no error |
+| **Swagger Petstore SPA** · `X-Engine: browser` | 200 | 1,878 ms | 3,695 B | 950 | Full rendered endpoints and schemas |
+| **arXiv ReAct PDF** (33 pages) · default | 200 | 2,853 ms | 111,974 B | **32,682** | Clean 33-page parse; exceeds Claude Code's 25k MCP cap |
 
-| Endpoint | No key | Free or paid key | Premium key | Billed on |
+Four non-obvious engineering lessons fall straight out of that table.
+
+### 1. Never set `X-Respond-With: markdown` by reflex
+
+Developers often pass `X-Respond-With: markdown` assuming it means "give me Markdown." Default mode (`content`) already gives you Markdown—after running readability filtering. Setting `X-Respond-With: markdown` turns readability **off** and converts the entire DOM. On Wikipedia's Model Context Protocol article, that single header tripled the bill from **8,414 to 26,808 tokens** by pulling navigation chrome, language lists, and edit links into the payload.
+
+Leave `X-Respond-With` unset unless a page's layout confuses readability and drops content you need—or set `X-Respond-With: frontmatter` if you are ingesting into a static site or RAG store and want real YAML frontmatter (`title`, `description`) plus `Content-Type: text/markdown` at the exact same token count.
+
+### 2. Use `X-Retain-Links: text`, almost never `X-Retain-Links: none`
+
+Stripping link URLs is one of the highest-leverage ways to shrink both Jina's bill and your downstream LLM's input tokens. But `X-Retain-Links: none` removes **both the URL and the visible anchor text**. When we tested it on our own guide, every inline link disappeared from the sentences and the table of contents vanished completely—leaving broken grammar wherever an entity name was hyperlinked.
+
+Switch to `X-Retain-Links: text`. On Wikipedia, combining `#mw-content-text`, `X-Remove-Selector` (`.navbox, .reflist, .infobox, .mw-editsection`), `X-Retain-Images: none`, and `X-Retain-Links: text` cut billed tokens from **8,414 down to 3,201 (-62.0%)** while preserving every readable word:
+
+```bash
+curl 'https://r.jina.ai/https://en.wikipedia.org/wiki/Model_Context_Protocol' \
+  -H 'X-Target-Selector: #mw-content-text' \
+  -H 'X-Remove-Selector: .navbox, .reflist, .infobox, .mw-editsection' \
+  -H 'X-Retain-Images: none' \
+  -H 'X-Retain-Links: text'
+```
+
+### 3. `X-Engine: direct` is 3×–8× faster, but fails silently on SPAs
+
+On server-rendered HTML (Next.js SSG pages, documentation sites, Wikipedia, news), `X-Engine: direct` skips spinning up headless Chrome and cut our response times from **4.9s to 614 ms** on an AgentsCamp guide and from **2.6s to 934 ms** on Wikipedia—producing byte-for-byte identical Markdown.
+
+The trap is client-rendered single-page apps. When we sent `X-Engine: direct` to `https://petstore.swagger.io/`, Jina returned **HTTP 200 OK** in 399 ms with `x-usage-tokens: 0` and a completely empty `Markdown Content:` block—no error status, no warning line. Calling the same URL with `X-Engine: browser` returned the full Swagger endpoints (3,695 bytes, 950 tokens) in 1.88 seconds.
+
+If you want `direct` latency without poisoning your pipeline with blank pages, wrap it in a two-step fallback:
+
+```ts
+async function readWithFallback(targetUrl: string, apiKey?: string) {
+  const baseHeaders: Record<string, string> = {
+    Accept: "application/json",
+    "X-Retain-Images": "none",
+    "X-Retain-Links": "text",
+    ...(apiKey ? { Authorization: `Bearer ${apiKey}` } : {}),
+  };
+
+  // Fast path: static HTML (~0.6–1.0s).
+  const direct = await fetch(`https://r.jina.ai/${targetUrl}`, {
+    headers: { ...baseHeaders, "X-Engine": "direct" },
+  });
+  if (direct.ok) {
+    const tokens = Number(direct.headers.get("x-usage-tokens") ?? "0");
+    const json = await direct.json();
+    if (tokens >= 50 && (json.data?.content?.trim().length ?? 0) >= 200) {
+      return json.data;
+    }
+  }
+
+  // Fallback: headless Chrome for SPAs and hydrated pages.
+  const browser = await fetch(`https://r.jina.ai/${targetUrl}`, {
+    headers: { ...baseHeaders, "X-Engine": "browser", "X-Timeout": "15" },
+  });
+  if (!browser.ok) throw new Error(`Reader failed: HTTP ${browser.status}`);
+  return (await browser.json()).data;
+}
+```
+
+Also note one subtle finding from our JSON test: `Accept: application/json` added 4.8 KB of JSON wrapper bytes over plain text, yet `x-usage-tokens` stayed identical (**5,888**). Jina bills on the extracted text, not the JSON envelope—so in code, always ask for JSON instead of regex-parsing `Title:` and `Markdown Content:` lines.
+
+### 4. `X-Token-Budget` saves tokens, not latency—and browser waits can throw 503
+
+When we tested `X-Token-Budget: 50` against a 5,990-token guide, Reader returned **HTTP 409 (`BudgetExceededError`, status `40904`)** with the message `"Token budget (50) exceeded, intended charge amount 5990"`. Useful—except the call still took **6,282 ms**, because Reader fetches and renders the full page before checking the budget. Use `X-Token-Budget` to protect your prepaid balance and prevent huge pages from blowing up downstream prompts, not to keep request latency low. (If you want a capped snippet instead of a hard 409 error, use `X-Max-Tokens`.)
+
+Separately, when we paired `X-Engine: browser` with `X-Wait-For-Selector: .opblock` on Swagger Petstore, the request hit an upstream **HTTP 503** reset after 7.25 seconds. Browser-backed selector waits are inherently heavier and occasionally drop connections; treat 502/503/504 responses as retryable with exponential backoff rather than fatal parse errors.
+
+## Auth, API keys, and rate limits (December 2026)
+
+Pass your key as `Authorization: Bearer <JINA_API_KEY>`. One key shares a single prepaid token balance across Reader, Search, Embeddings, Reranker, Classifier, and Segmenter.
+
+| Endpoint | No key | Free or standard paid key | Premium key | Billed on |
 | --- | --- | --- | --- | --- |
-| `r.jina.ai` | 20 RPM | 500 RPM | 5,000 RPM | Tokens in the output |
-| `s.jina.ai` | Blocked (HTTP 401) | 100 RPM | 1,000 RPM | A fixed token count per request, starting from 10,000 |
+| `r.jina.ai` | 20 RPM (per IP) | 500 RPM | 5,000 RPM | Output tokens (`x-usage-tokens`) |
+| `s.jina.ai` | HTTP 401 (`AuthenticationRequiredError`) | 100 RPM | 1,000 RPM | Fixed baseline starting from 10,000 tokens/request |
 
-Limits are counted per IP without a key and per key with one, in requests and tokens per minute, whichever you hit first.
-
-Billing is prepaid in tokens. Every new key comes with 10 million free tokens, a tier Jina's price table labels "Non-commercial use only (CC-BY-NC)." Failed requests aren't charged, and ReaderLM-v2 requests cost three times the tokens. Paid token packs are listed on Jina's Reader page.
+Rate limits enforce requests per minute (RPM), tokens per minute (TPM), and concurrency—whichever trips first returns HTTP 429. Every new key starts with **10 million free tokens** marked non-commercial (CC-BY-NC) on Jina's pricing table; paid top-up packs work out to roughly **$0.045–$0.05 per million tokens** as of December 2026. Failed requests are not charged, and experimental `readerlm-v2` runs at 3× standard token cost.
 
 > [!TIP]
-> **Evaluating alternatives for production agents?** Reader is built for fast URL-to-markdown extraction, while `s.jina.ai` wraps third-party search engines and doesn't bypass site bot protection. See [the best web search APIs for AI agents](/guides/comparisons/best-web-search-apis-for-ai-agents-2026) to compare it side by side with all-in-one search + scraping ([Context.dev](/tools/context-dev), [Tavily](/tools/tavily)), independent indexes ([Exa](/tools/exa), [Brave](/tools/brave-search-api), [Parallel](/tools/parallel), [Keenable](/tools/keenable)), and full-site crawlers ([Firecrawl](/tools/firecrawl)).
+> **Before paying Jina to fetch developer docs, check `Accept: text/markdown` directly.** In our [20-site audit of major developer docs](/guides/marketing/do-ai-crawlers-read-llms-txt), 14 of 20 (including Stripe, Cloudflare, Vercel, GitHub Docs, Anthropic, Next.js, and Linear) returned clean `text/markdown` directly on normal URLs in ~150 ms with zero third-party hop. Save `r.jina.ai` for arbitrary URLs, PDFs, and messy sites that only speak HTML.
 
-## r.jina.ai header reference
+## Complete r.jina.ai header reference
 
-Every option below is a request header. Header names are case-insensitive (Jina's own examples mix `X-Respond-With` and `x-respond-with`), most have a camelCase twin for POST bodies, and `s.jina.ai` accepts the same set. A dash in the Values column means Jina's reference lists no values.
+In day-to-day work, six headers cover ~90% of use cases: `Accept: application/json`, `X-Engine`, `X-Target-Selector`, `X-Remove-Selector`, `X-Retain-Images`, and `X-Retain-Links`. Keep the tables below for everything else. Header names are case-insensitive, most have camelCase equivalents in POST JSON bodies, and `s.jina.ai` accepts the same formatting flags.
 
-### Output format headers
-
-| Header | Values | What it does |
-| --- | --- | --- |
-| `Accept` | `application/json` (or `text/json`), `text/event-stream`, `text/plain` | JSON response, stream mode, or plain text |
-| `X-Respond-With` | `content` (default), `markdown`, `html`, `text`, `screenshot`, `pageshot`, `frontmatter`, combos like `markdown+frontmatter`, `readerlm-v2`, `vlm` | Output format (details below) |
-| `X-Return-Format` | `markdown`, `html`, `text`, `screenshot`, `pageshot` | Legacy alias of `X-Respond-With`; not in the OpenAPI spec |
-| `X-With-Generated-Alt` | `true` | Captions images that lack alt text; doesn't work when `X-Respond-With` is set |
-| `X-Markdown-Chunking` | `true`, `h1`–`h5`, `structured`, `s1`–`s5` | Splits output by heading or by block; JSON returns an array of chunks |
-| `X-Preset` | `reader`, `index`, `research`, `agent`, `spider` | Bundled defaults; fills only options you didn't set |
-| `X-Max-Tokens` | integer (README: at least 500) | Truncates the response to N tokens |
-| `X-Token-Budget` | integer | Rejects the request if the result would exceed N tokens; ignored on search |
-
-`X-Respond-With` values, per Jina's docs: `content` applies readability filtering, `markdown` skips it, `html` returns `documentElement.outerHTML`, `text` returns `document.body.innerText`, `screenshot` returns the URL of a viewport screenshot, `pageshot` captures the full page, and `frontmatter` returns markdown with YAML front matter.
-
-### Content selection headers
+### Output format and budgeting
 
 | Header | Values | What it does |
 | --- | --- | --- |
-| `X-Target-Selector` | CSS selector | Returns only the matched element; implies `X-Wait-For-Selector` with the same selector |
-| `X-Wait-For-Selector` | CSS selector | Waits for the element to render before returning |
-| `X-Remove-Selector` | CSS selectors, e.g. `nav, footer` | Strips matching elements |
-| `X-Remove-Overlay` | `true` | Strips cookie banners and modals |
-| `X-With-Iframe` | `true`, `quoted` | Inlines iframe content, or wraps it in a blockquote; forces network-idle timing |
-| `X-With-Shadow-Dom` | `true` | Includes Shadow DOM content |
-| `X-Detach-Invisibles` | — | Detaches `display:none` elements before the snapshot; needs the browser engine; disables caching |
-| `X-Page` | page number (1-indexed) | Selects one page of an uploaded PDF, DOC, XLS or PPT |
+| `Accept` | `application/json`, `text/event-stream`, `text/plain` | Structured JSON (no extra token fee), SSE stream, or plain text |
+| `X-Respond-With` | `content` (default), `markdown`, `html`, `text`, `screenshot`, `pageshot`, `frontmatter`, `markdown+frontmatter`, `readerlm-v2`, `vlm` | Selects extraction mode; avoid `markdown` unless you explicitly want full-DOM chrome |
+| `X-Return-Format` | `markdown`, `html`, `text`, `screenshot`, `pageshot` | Legacy alias for `X-Respond-With` |
+| `X-With-Generated-Alt` | `true` | Generates captions for images missing alt text; ignored if `X-Respond-With` is set |
+| `X-Markdown-Chunking` | `true`, `h1`–`h5`, `structured`, `s1`–`s5` | Splits output by heading or block; returns a chunk array in JSON mode |
+| `X-Preset` | `reader`, `index`, `research`, `agent`, `spider` | Pre-filled defaults; only populates headers you omit |
+| `X-Max-Tokens` | integer (minimum 500) | Truncates response at N tokens |
+| `X-Token-Budget` | integer | Returns HTTP 409 (`BudgetExceededError`) if output exceeds N tokens; ignored on `s.jina.ai` |
 
-### Engine, timing and cache headers
+### Content scoping and DOM extraction
 
 | Header | Values | What it does |
 | --- | --- | --- |
-| `X-Engine` | `browser`, `direct`, `cf-browser-rendering` | Headless Chrome (best quality), plain HTTP fetch (fastest), or experimental Cloudflare-backed rendering; omit it for the default |
-| `X-Timeout` | seconds, max 180 | Waits for network idle or the timeout instead of returning early |
-| `X-Respond-Timing` | `html`, `visible-content`, `mutation-idle`, `resource-idle`, `media-idle`, `network-idle` | When to take the snapshot; `network-idle` is implied when `X-Timeout` is 20 or more |
-| `X-No-Cache` | `true` | Bypasses the cache; same as `X-Cache-Tolerance: 0` |
-| `X-Cache-Tolerance` | seconds | How stale a cached copy may be |
-| `DNT` | `1` | Don't cache or track this request |
+| `X-Target-Selector` | CSS selector | Extracts only matched elements; implies `X-Wait-For-Selector` on the same selector |
+| `X-Wait-For-Selector` | CSS selector | Waits for selector before snapshotting (forces browser engine) |
+| `X-Remove-Selector` | CSS selectors, e.g. `nav, footer` | Strips matching elements before conversion |
+| `X-Remove-Overlay` | `true` | Dismisses cookie banners and modals |
+| `X-With-Iframe` | `true`, `quoted` | Inlines iframe content (or blockquotes it); forces `network-idle` |
+| `X-With-Shadow-Dom` | `true` | Traverses Shadow DOM trees |
+| `X-Detach-Invisibles` | — | Removes `display:none` nodes before snapshot; browser-only; disables cache |
+| `X-Page` | 1-indexed integer | Extracts a single page from an uploaded PDF, DOC, XLS, or PPT |
+
+### Engine, timing, and cache
+
+| Header | Values | What it does |
+| --- | --- | --- |
+| `X-Engine` | `browser`, `direct`, `cf-browser-rendering` | Headless Chrome, raw HTTP fetch (3×–8× faster on static pages), or experimental Cloudflare rendering |
+| `X-Timeout` | seconds (max 180) | Maximum wait before snapshot; ≥20s implies `network-idle` |
+| `X-Respond-Timing` | `html`, `visible-content`, `mutation-idle`, `resource-idle`, `media-idle`, `network-idle` | Snapshot trigger inside headless Chrome |
+| `X-No-Cache` | `true` | Forces a fresh fetch; equivalent to `X-Cache-Tolerance: 0` |
+| `X-Cache-Tolerance` | seconds | Maximum acceptable age of a cached copy |
+| `DNT` | `1` | Disables caching and tracking for the request |
 | `X-Preload-Url` | URL | Preloads a URL before scraping |
-| `X-No-Service-Worker` | — | Disables service workers in the browser |
+| `X-No-Service-Worker` | — | Disables browser service workers |
 
-### Links, images and media headers
-
-| Header | Values | What it does |
-| --- | --- | --- |
-| `X-With-Links-Summary` | `true`, `all` | Adds a deduplicated link footer, or every link |
-| `X-With-Images-Summary` | `true` | Adds a unique-images footer |
-| `X-Retain-Images` | `all` (default), `none`, `alt`, `all_p`, `alt_p` | Keeps images, drops them, or keeps alt text only; `_p` variants add generated alt text |
-| `X-Retain-Links` | `all` (default), `none`, `text`, `gpt-oss` | Keeps links, drops them, keeps anchor text, or emits `【{id}†…】` citations plus a URL footer |
-| `X-Retain-Media` | `link` (default), `none`, `text`, `image`, `html` | How `<video>`, `<audio>` and video iframes render |
-| `X-Keep-Img-Data-Url` | `true` | Keeps inline base64 images |
-| `X-Base` | `initial`, `final` | Resolves relative URLs against the original or the post-redirect URL |
-
-The OpenAPI spec spells the links header `X-With-links-Summary`; since header names are case-insensitive, either works.
-
-### Network, identity and session headers
+### Links, images, and media
 
 | Header | Values | What it does |
 | --- | --- | --- |
-| `Authorization` | `Bearer <JINA_API_KEY>` | Your key; raises limits and is required for search |
-| `X-Proxy` | country code, `auto`, `none` | Routes through Jina's proxy; needs a key |
-| `X-Proxy-Url` | `http`, `https`, `socks4` or `socks5` URL | Uses your own proxy, e.g. `https://user:pass@host:port` |
-| `X-Set-Cookie` | Set-Cookie syntax, optional `; domain=` | Replays cookies you hold; such requests are never cached |
-| `X-Locale` | locale, e.g. `de-DE` | Sets `navigator.language` and `Accept-Language` |
-| `X-User-Agent` | `browser`, `auto`, `inherit` / `pass-through`, `bot`, `diversify`, or a custom string | The user agent to present |
-| `X-Referer` | referer | The Referer to send |
-| `X-Robots-Txt` | bot user agent | Checks robots.txt for that agent before fetching |
-| `X-Export-Storage-State` | — | Adds a reusable `storageState` (cookies and localStorage) to JSON output; needs the browser engine; disables caching |
-| `X-Assert-Status-Code` | HTTP status | Rejects with 422 if the target returns a different status |
-| `X-Skip-Cert-Verification` | — | Skips TLS verification, which Jina notes violates security best practices |
+| `X-With-Links-Summary` | `true`, `all` | Appends a deduplicated (or full) links footer; populates `data.links` in JSON |
+| `X-With-Images-Summary` | `true` | Appends unique images; populates `data.images` in JSON |
+| `X-Retain-Images` | `all` (default), `none`, `alt`, `all_p`, `alt_p` | Keeps images, drops them, or leaves alt text (`_p` generates missing alt text) |
+| `X-Retain-Links` | `all` (default), `none`, `text`, `gpt-oss` | Prefer `text` to drop URLs without deleting anchor words; `gpt-oss` emits `【{id}†…】` citations |
+| `X-Retain-Media` | `link` (default), `none`, `text`, `image`, `html` | Controls `<video>`, `<audio>`, and video iframe rendering |
+| `X-Keep-Img-Data-Url` | `true` | Preserves inline base64 data URIs |
+| `X-Base` | `initial`, `final` | Resolves relative links against the original or post-redirect URL |
 
-### Markdown style headers
+### Network, cookies, and Markdown formatting
 
 | Header | Values | What it does |
 | --- | --- | --- |
-| `X-No-Gfm` | `true`, `table` | Turns off GitHub-flavored Markdown, or only its tables |
-| `X-Md-Heading-Style` | `setext`, `atx` | Heading syntax |
-| `X-Md-Hr` | text | Horizontal-rule text |
-| `X-Md-Bullet-List-Marker` | `-`, `+`, `*` | Bullet marker |
-| `X-Md-Em-Delimiter` | `_`, `*` | Emphasis delimiter |
-| `X-Md-Strong-Delimiter` | `**`, `__` | Bold delimiter |
-| `X-Md-Link-Style` | `inlined`, `referenced`, `discarded` | Link syntax |
-| `X-Md-Link-Reference-Style` | `full`, `collapsed`, `shortcut`, `discarded` | Reference-link style |
+| `Authorization` | `Bearer <JINA_API_KEY>` | Raises limits to 500 RPM (Reader) / 100 RPM (Search); required on `s.jina.ai` |
+| `X-Proxy` / `X-Proxy-Url` | country code, `auto`, `none` / proxy URL | Routes via Jina proxy (country pinning requires Premium) or your own HTTP/SOCKS proxy |
+| `X-Set-Cookie` | `Set-Cookie` string | Replays session cookies you hold; disables caching |
+| `X-Locale` / `X-User-Agent` / `X-Referer` | locale / UA preset or string / URL | Sets `Accept-Language`, User-Agent (`browser`, `auto`, `bot`, `diversify`, custom), or Referer |
+| `X-Robots-Txt` | bot user agent | Checks the target's `robots.txt` for that bot before fetching |
+| `X-Export-Storage-State` | — | Returns reusable cookies/localStorage in JSON; browser-only; disables cache |
+| `X-Assert-Status-Code` | HTTP status | Rejects with HTTP 422 if the upstream returns a different status |
+| `X-Skip-Cert-Verification` | — | Ignores TLS errors (avoid in production) |
+| `X-No-Gfm` | `true`, `table` | Disables GitHub-flavored Markdown or GFM tables |
+| `X-Md-Heading-Style` / `Hr` / `Bullet-List-Marker` / `Em-Delimiter` / `Strong-Delimiter` / `Link-Style` / `Link-Reference-Style` | Markdown syntax tokens | Customizes emitted Markdown dialect (`atx`/`setext`, `inlined`/`referenced`/`discarded`, etc.) |
 
-Some options have no header and go in the POST body: `viewport` (`{width, height}`), `injectPageScript` and `injectFrameScript` (JavaScript that runs before extraction, with a `window.waitForSelector()` helper), plus `html`, `file`, `pdf` and `url`. For structured extraction with ReaderLM-v2, the OpenAPI spec documents `jsonSchema` and `instruction` as query or body parameters, not headers.
+Body-only POST options (no header twin): `viewport` (`{width, height}`), `injectPageScript`, `injectFrameScript`, `html`, `file`, `pdf`, `url`, plus `jsonSchema` and `instruction` for structured extraction with `readerlm-v2`.
 
-## Recipes
+## Practical recipes that hold up in production
 
-Each example below is copied from Jina's README or cookbook, or uses one documented header. Add your `Authorization` header to any of them to get keyed rate limits.
+### Parsing remote PDFs and local Office uploads
 
-### Clean markdown for an LLM
-
-The default `content` mode keeps the main content; `markdown` converts the whole page. For [RAG](/glossary/rag) ingestion, `frontmatter` moves the title and metadata into YAML front matter:
-
-```bash
-curl -H 'X-Respond-With: frontmatter' 'https://r.jina.ai/https://example.com'
-```
-
-Or start from a preset, which fills in only the options you haven't set:
+Reader parses any `.pdf` URL via PDF.js without extra flags. When we fetched the 33-page ReAct paper (`https://arxiv.org/pdf/2210.03629`), it came back cleanly in **2.85 seconds**—at **32,682 tokens**. For long papers or multi-page reports, pass `X-Max-Tokens` (for URLs) or `X-Page` (for uploaded files) so one PDF does not swallow an entire agent turn:
 
 ```bash
-curl https://r.jina.ai/https://example.com/article \
-  -H 'x-preset: index'
-```
-
-To control cost, `X-Max-Tokens` truncates long pages and `X-Token-Budget` rejects them outright.
-
-### Target and remove selectors
-
-When you know the site's template, scope the read to the article and strip the noise inside it:
-
-```bash
-curl https://r.jina.ai/https://example.com/blog/post-slug \
-  -H 'x-target-selector: article.post-body' \
-  -H 'x-remove-selector: nav, .related-posts, .comments, footer'
-```
-
-`X-Target-Selector` also waits for its selector to appear, so you rarely need it and `X-Wait-For-Selector` together.
-
-### Wait for JavaScript-rendered content
-
-```bash
-# wait for network idle or until timeout
-curl 'https://r.jina.ai/https://example.com/' -H 'x-timeout: 10'
-
-# wait for a specific element
-curl 'https://r.jina.ai/https://example.com/' -H 'x-wait-for-selector: #content'
-```
-
-`X-Timeout` accepts up to 180 seconds. For finer control, `X-Respond-Timing` picks the snapshot moment, from `html` through `mutation-idle` (at least 0.2 seconds of DOM quiet) to `network-idle`. Send `X-Engine: browser` to force headless Chrome on a page that renders on the client.
-
-### Screenshots
-
-```bash
-curl 'https://r.jina.ai/https://example.com' -H 'X-Respond-With: screenshot'
-```
-
-`screenshot` returns the URL of a viewport screenshot, and `pageshot` captures the full page. The MCP server offers the same thing as `capture_screenshot_url`.
-
-### JSON output
-
-```bash
-curl -H "Accept: application/json" https://r.jina.ai/https://en.m.wikipedia.org/wiki/Main_Page
-```
-
-The page text is at `data.content`, next to `title`, `url`, `publishedTime` and `usage.tokens`. Add `X-With-Links-Summary` or `X-With-Images-Summary` and the lists appear at `data.links` and `data.images`.
-
-### Streaming and ReaderLM-v2
-
-`Accept: text/event-stream` turns on stream mode. Jina's January 2025 ReaderLM-v2 announcement pairs it with that HTML-to-markdown model:
-
-```bash
-curl https://r.jina.ai/https://news.ycombinator.com/ -H 'x-engine: readerlm-v2' -H 'Accept: text/event-stream'
-```
-
-That `x-engine` form is legacy. Current docs select the model with `X-Respond-With: readerlm-v2`. Jina marks it experimental, and it costs three times the tokens.
-
-### Cache control
-
-```bash
-curl 'https://r.jina.ai/https://example.com' -H 'X-No-Cache: true'
-```
-
-Reader caches recent fetches and flags cached responses with a warning. `X-No-Cache: true` bypasses the cache, `X-Cache-Tolerance` sets acceptable staleness in seconds, and `DNT: 1` skips caching and tracking.
-
-### Proxies and cookies
-
-`X-Proxy` routes the fetch through Jina's proxy and needs a key; per the cookbook, pinning a country needs a premium key. `X-Proxy-Url` uses your own proxy. `X-Set-Cookie` replays cookies you already hold but doesn't log in for you. Jina's FAQ says Reader doesn't circumvent website defenses, and a paid key doesn't unlock sites that block Jina.
-
-### PDFs and Office files
-
-Any URL ending in `.pdf` is parsed with PDF.js and returned as markdown; for arXiv, read either the PDF URL or the HTML version. To convert a local file, upload it. Office files go through LibreOffice:
-
-```bash
-curl -X POST 'https://r.jina.ai/' \
-  -F 'file=@./report.pdf' \
+# URL PDF, capped for an LLM prompt
+curl 'https://r.jina.ai/https://arxiv.org/pdf/2210.03629' \
   -H 'Accept: application/json' \
-  -H 'x-markdown-chunking: s3'
+  -H 'X-Max-Tokens: 8000'
+
+# Local PDF or Office file (DOCX/XLSX/PPTX via LibreOffice), chunked as JSON blocks
+curl -X POST 'https://r.jina.ai/' \
+  -H "Authorization: Bearer ${JINA_API_KEY}" \
+  -H 'Accept: application/json' \
+  -H 'X-Markdown-Chunking: s3' \
+  -F 'file=@./quarterly-report.pdf'
 ```
 
-`x-markdown-chunking: s3` returns block-level chunks as a JSON array. Pick a single page with `X-Page` or the `page` body field, both 1-indexed. Uploads are cached by the SHA-256 hash of the file's bytes.
+Uploads are cached by the SHA-256 hash of the file bytes, and `X-Page` is 1-indexed.
 
-### Image captions for text-only models
+### Screenshots and structured extraction
 
 ```bash
-curl -H "X-With-Generated-Alt: true" https://r.jina.ai/https://en.m.wikipedia.org/wiki/Main_Page
+# Viewport screenshot URL (use `pageshot` for full-page capture)
+curl 'https://r.jina.ai/https://example.com' -H 'X-Respond-With: screenshot'
+
+# Streamed extraction with ReaderLM-v2 (3x token cost; experimental)
+curl 'https://r.jina.ai/https://news.ycombinator.com/' \
+  -H "Authorization: Bearer ${JINA_API_KEY}" \
+  -H 'X-Respond-With: readerlm-v2' \
+  -H 'Accept: text/event-stream'
 ```
 
-Captioning is opt-in. Images without alt text come back as `![Image [idx]: [caption]](url)`, and per the OpenAPI spec the header doesn't work when `X-Respond-With` is set.
+Note that older blog posts show `X-Engine: readerlm-v2`; current docs select it via `X-Respond-With: readerlm-v2`. Save it for gnarled table layouts where standard HTML-to-Markdown mangles columns—paying 3× tokens on normal articles buys you nothing.
 
-## Searching with s.jina.ai
+## Searching with `s.jina.ai` (and the 10,000-token catch)
 
-`s.jina.ai` runs your query on the web, then reads each top result through Reader, so your agent gets full page content instead of titles and snippets. It needs a key. Here is Elastic's tutorial example, which also asks for results only:
+`s.jina.ai` queries third-party search engines (Google on the hosted service; Google, Bing, or Reader's own cache in the open-source code) and runs the top results through Reader so your agent gets full page text in one round-trip. Unlike `r.jina.ai`, an unauthenticated request fails fast—in our test, `https://s.jina.ai/jina+reader` returned **HTTP 401 (`AuthenticationRequiredError`, status `40103`)** in 231 ms.
 
-```bash
-curl "https://s.jina.ai/Elastic+Jina" \
-  -H "Authorization: Bearer <YOUR_API_KEY>" \
-  -H "X-Respond-With: no-content"
-```
-
-The OpenAPI spec documents two paths: `/{q}`, as above, and `/search` with a `q` query parameter. Jina's Reader page also shows the `https://s.jina.ai/?q=` form. Encode the query in each case:
+Always include your bearer token, and use `/search?q=` with URL-encoded parameters:
 
 ```bash
-curl 'https://s.jina.ai/search?q=jina+reader' -H 'Authorization: Bearer <YOUR_API_KEY>'
+# Search and fetch full page content, restricted to two domains
+curl 'https://s.jina.ai/search?q=mcp+token+overhead&site=agentscamp.com&site=github.com&num=5' \
+  -H "Authorization: Bearer ${JINA_API_KEY}" \
+  -H 'Accept: application/json' \
+  -H 'X-Retain-Images: none' \
+  -H 'X-Retain-Links: text'
+
+# Titles, URLs, and snippets only (skip reading each target page)
+curl 'https://s.jina.ai/search?q=Elastic+Jina' \
+  -H "Authorization: Bearer ${JINA_API_KEY}" \
+  -H 'X-Respond-With: no-content'
 ```
 
 | Parameter | Values | What it does |
 | --- | --- | --- |
-| `q` | encoded query | The search query |
-| `num` / `count` | integer | Results to return, up to 20; Jina's docs say five by default, while Elastic's tutorial and the open-source code use 10 |
-| `site` | domain, repeatable | Restricts results to those sites |
-| `gl` | two-letter country code | Search country |
-| `hl` | two-letter language code | Search language |
-| `location` | place name | Location; city level is recommended |
+| `q` | URL-encoded query | Search query (also works as path `/{q}`) |
+| `num` / `count` | integer (max 20) | Results count (hosted default 5; OSS/Elastic tutorial examples use 10) |
+| `site` | domain, repeatable | Restricts search to specified domains (prefer over legacy `X-Site` header) |
+| `gl` / `hl` / `location` | country code / language / city | Geo and language targeting |
 | `page` | integer | Pagination |
-| `type` | `web` (default), `images`, `news` | Result type |
-| `ext`, `filetype`, `intitle`, `loc` | operator values, repeatable | Google-style operators; repeated values are joined with OR |
+| `type` | `web` (default), `images`, `news` | Search vertical |
+| `ext`, `filetype`, `intitle`, `loc` | operator values, repeatable | Search operators (repeated keys join with `OR`) |
 
-In-site search, from the README. That example omits the `Authorization` header it now needs:
+Here is the economic nuance that rarely makes it into quickstarts: **every `s.jina.ai` request bills a minimum of 10,000 tokens**, even if you pass `X-Respond-With: no-content`. At December 2026 token-pack rates (~$0.05 per million tokens, or ~$0.50 per 1,000 searches), that is still inexpensive at low volume, and it is great value when you actually want five full extracted pages back in one call. If you only need URLs and snippets before selectively fetching one page, dedicated SERP/search APIs like [Brave Search API](/tools/brave-search-api) or [Exa](/tools/exa) give you cleaner relevance controls without paying for full-page extraction you threw away.
 
-```bash
-curl 'https://s.jina.ai/When%20was%20Jina%20AI%20founded%3F?site=jina.ai&site=github.com'
-```
+## Connecting Jina Reader to Claude Code via MCP
 
-Prefer the `site` parameter to the `X-Site` header, which only Jina's plain-text guide lists. Each search costs a fixed token amount, starting from 10,000. s.jina.ai gets its web results from third-party engines: Elastic's tutorial says the hosted service searches Google, and the open-source code queries Google and Bing, plus an optional `provider=reader` mode over Reader's own cache of pages it has read.
+Jina maintains an Apache-2.0 remote MCP server at `https://mcp.jina.ai/v1` (Streamable HTTP, with `/sse` kept as a legacy alias). Do **not** register the bare URL unless you want every tool in Jina's catalog eating startup context on every turn—our [benchmark of 16 real MCP servers](/guides/mcp/mcp-server-token-overhead-benchmark) showed how fast unused tool schemas pile up before you type your first prompt.
 
-## Calling Jina Reader from an agent
-
-Jina runs an official remote MCP server, `https://mcp.jina.ai/v1`, over Streamable HTTP (with `/sse` kept as a legacy alias). The repo is `jina-ai/MCP`, Apache-2.0. Add it to [Claude Code](/tools/claude-code) with the command from its README:
+Filter the toolset right in the URL with `include_tags` or `include_tools`:
 
 ```bash
-claude mcp add -s user --transport http jina https://mcp.jina.ai/v1 \
+claude mcp add -s user --transport http jina \
+  'https://mcp.jina.ai/v1?include_tags=search,read' \
   --header "Authorization: Bearer ${JINA_API_KEY}"
 ```
 
-Its tools include `read_url`, `parallel_read_url`, `capture_screenshot_url`, `search_web`, `search_web_deep`, `search_arxiv` and `extract_pdf`. The read and screenshot tools work without a key at the keyless limit; search tools need one. Two controls matter:
+Two practical tips once it is connected:
 
-- **Trim the toolset** with URL parameters such as `include_tools`, `exclude_tags` or `include_tags`, for example `https://mcp.jina.ai/v1?include_tags=search,read`.
-- **Watch truncation.** Jina says Claude Code caps MCP tool responses at 25k tokens, so the server truncates `read_url` output unless you set `max_tokens` (`0` disables it). `read_url` also takes `question`, `chunk_size` and `topk` to return reranked passages.
+- **Watch the 25k-token MCP ceiling.** Claude Code truncates large MCP tool responses around 25,000 tokens. Our live fetch of a 33-page arXiv PDF hit **32,682 tokens**—meaning it will silently clip unless you pass `read_url`'s `question`, `chunk_size`, and `topk` arguments to return reranked passages instead of dumping the whole document.
+- **Treat fetched pages as untrusted input.** Any external page can hide [prompt-injection instructions](/guides/ai-safety/defending-prompt-injection) inside invisible spans or comments. Keep write/shell/send approvals turned on whenever an agent reads arbitrary web URLs.
 
-Remote-server scopes and debugging are covered in [adding MCP servers to Claude Code](/guides/mcp/claude-code-mcp-setup). Outside MCP, any plain HTTP tool can call Reader, and Jina's official CLI (`pip install jina-cli`) adds `jina read` and `jina search`. For a multi-source research loop, see the [web-research-pipeline](/skills/data/web-research-pipeline) skill.
+Outside MCP, Jina also ships `pip install jina-cli` (`jina read` / `jina search`), though plain `curl` or `fetch` is usually simpler to debug and keeps one fewer Python dependency out of your stack.
 
-> [!WARNING]
-> Fetched pages are untrusted input. A page can carry instructions aimed at your model, so quote Reader output as data and gate any tool that writes, sends or spends. See [defending against prompt injection](/guides/ai-safety/defending-prompt-injection).
+## Self-hosting with Docker (and the license split)
 
-## Running Jina Reader locally (self-hosting)
-
-The `jina-ai/reader` repo is the Apache-2.0 open-source branch of the code behind `r.jina.ai` and `s.jina.ai`, re-synced with the hosted service in April 2026. From the README:
+If you hit hosted rate limits or need to read internal URLs behind a VPN, `jina-ai/reader` ships as an Apache-2.0 Docker image (re-synced with the hosted pipeline in April 2026):
 
 ```bash
 docker pull ghcr.io/jina-ai/reader:oss
 docker run --rm -p 3000:8081 ghcr.io/jina-ai/reader:oss
-# then: curl http://localhost:3000/https://example.com
+# Test locally:
+curl 'http://localhost:3000/https://example.com'
 ```
 
-The image bundles headless Chrome, LibreOffice and CJK fonts; port 8080 serves h2c and 8081 serves HTTP/1.1. It runs stateless by default ("no cache, no rate limiting"), with an optional S3-compatible bucket cache. Non-redistributable assets such as the MaxMind GeoLite databases come from `npm run assets:download`, and the hosted service's MongoDB storage layer isn't included.
+The container bundles headless Chrome, LibreOffice, and CJK fonts, exposing HTTP/1.1 on `8081` and h2c on `8080`. It runs stateless by default (no cache, no rate limits, no hosted MongoDB layer) with optional S3-compatible caching; GeoLite assets require `npm run assets:download`.
 
-The license covers the pipeline, not the models. ReaderLM-v2 and jina-vlm are CC-BY-NC 4.0, so running them in commercial production needs Jina On-Prem. Elastic announced that product on July 27, 2026 and has sold it as its own SKU since August 10, 2026. Calling the hosted APIs commercially needs no separate license.
+Watch the licensing boundary before deploying locally for a commercial product: **the Reader pipeline is Apache-2.0, but the `ReaderLM-v2` and `jina-vlm` model weights are CC-BY-NC 4.0.** Running standard readability/Chrome extraction commercially in Docker is fine under Apache-2.0; self-hosting the neural conversion models commercially requires **Jina On-Prem**, sold as a standalone SKU by Elastic since August 2026 (following Elastic's October 9, 2025 acquisition of Jina AI). Calling Jina's hosted APIs commercially needs no separate model license.
 
-## Who owns Jina now: Elastic since October 2025
+## Failure modes and quick fixes
 
-Elastic completed its acquisition of Jina AI on October 9, 2025, and former CEO Han Xiao became Elastic's VP of AI. Elastic's FAQ says the Reader, Embeddings and Reranker APIs "continue to be developed and maintained" and work as before, except for entities or countries subject to U.S. export controls. Endpoints, headers and keys are unchanged; contracts, data-processing terms and support now run through Elastic.
-
-## Failure modes and fixes
-
-| Symptom | Likely cause | Fix |
+| Symptom | What is actually happening | Fix |
 | --- | --- | --- |
-| Empty or partial content | The page renders on the client | `X-Wait-For-Selector`, `X-Timeout`, or `X-Engine: browser` |
-| Wrong view of a single-page app | The `#` route never reaches the server | POST the URL as a `url` body field |
-| HTTP 429 | Rate limit, 20 RPM without a key | Add a key; back off using `x-ratelimit-remaining` |
-| HTTP 401 on search | s.jina.ai requires a key | Send `Authorization: Bearer <key>` |
-| Old content plus a cache warning | Served from cache | `X-No-Cache: true` |
-| Slow reads or timeouts | Heavy pages; Jina cites a 7.9-second average for Reader | Cap `X-Timeout`, pick an earlier `X-Respond-Timing`, or `X-Engine: direct` for static pages |
-| A login wall or paywall comes back | Reader doesn't log in or bypass site defenses | `X-Set-Cookie` with cookies you hold, or the site's own API |
-| Cookie banners in the markdown | The overlay was captured | `X-Remove-Overlay: true` |
-| Truncated output in Claude Code | The MCP server trims to fit the client's cap | Set `max_tokens` on the MCP URL |
+| HTTP 200, `x-usage-tokens: 0`, empty body | `X-Engine: direct` hit a client-rendered SPA | Guard `tokens < 50` or short body and retry with `X-Engine: browser` |
+| Sentences missing nouns/product names | `X-Retain-Links: none` deleted anchor text | Switch to `X-Retain-Links: text` |
+| 3× higher token bill than expected | `X-Respond-With: markdown` disabled readability | Remove the header (default `content`) and add `X-Target-Selector` |
+| HTTP 409 (`BudgetExceededError`) after 5–6s | `X-Token-Budget` rejected after full render | Raise budget or use `X-Max-Tokens` to truncate cleanly |
+| HTTP 503 during `X-Wait-For-Selector` | Browser worker reset waiting on selector | Use a looser selector, cap `X-Timeout`, and retry 5xx with backoff |
+| Wrong view on a `#/` SPA route | Clients never transmit URL fragments in GET | `POST https://r.jina.ai/` with `url` in the request body |
+| HTTP 401 on `s.jina.ai` | Search endpoint blocks unauthenticated calls | Add `Authorization: Bearer <JINA_API_KEY>` |
+| HTTP 429 | Hit 20 RPM (keyless) or key RPM/TPM cap | Back off using `x-ratelimit-remaining` or add a key |
+| Login wall or Cloudflare block returned | Reader does not bypass bot defenses or log in | Send `X-Set-Cookie` for sessions you own, or use the site's API |
+| Truncated output inside Claude Code MCP | Response exceeded ~25k MCP tool limit | Pass `question` + `topk` to `read_url` or cap `max_tokens` |
 
-## When to use something else
+## When to skip Jina Reader
 
-Reader fits "read this URL" and "search and read the top results" with no integration work. Use [Firecrawl](/tools/firecrawl) to crawl or map whole sites at volume, [Exa](/tools/exa) for semantic search on its own index, and [Tavily](/tools/tavily), acquired by Nebius in February 2026, for search, extract and crawl behind one key. If the task needs logins or clicks, you need [browser agents](/guides/comparisons/browser-agents-compared-2026).
+Reader earns a permanent slot in an engineer's toolkit because it requires zero browser infrastructure for ad-hoc URL and PDF reads. That does not make it the right hammer for every job:
 
-For the full field, read [the best web search APIs for AI agents](/guides/comparisons/best-web-search-apis-for-ai-agents-2026). For how search and fetch fit together, read [getting web data into AI agents](/guides/concepts/web-data-for-ai-agents).
+- **Skip it on modern developer docs that serve native Markdown.** Hit the URL with `Accept: text/markdown` first—you get cleaner Markdown in ~150 ms with zero token cost and no third-party dependency.
+- **Skip it for site-wide crawling or structured multi-page indexing.** Use [Firecrawl](/tools/firecrawl) when you need sitemap discovery, recursive crawls, and change tracking at volume.
+- **Skip `s.jina.ai` for high-volume snippet search.** Paying a 10,000-token floor per query makes sense when you consume the full extracted bodies, not when you just want ranked links—use an independent-index API like [Exa](/tools/exa), [Brave Search API](/tools/brave-search-api), [Parallel](/tools/parallel), or [Keenable](/tools/keenable), or an all-in-one search-and-scrape platform like [Tavily](/tools/tavily) or [Context.dev](/tools/context-dev).
+- **Skip it when the task requires logging in, clicking, or filling forms.** Reader is a single-shot snapshotter, not an interactive [browser agent](/guides/comparisons/browser-agents-compared-2026).
+
+For the full breakdown across search, extraction, and crawl APIs, see [the best web search APIs for AI agents](/guides/comparisons/best-web-search-apis-for-ai-agents-2026) and [getting web data into AI agents](/guides/concepts/web-data-for-ai-agents).
