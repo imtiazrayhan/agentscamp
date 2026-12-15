@@ -35,6 +35,14 @@ export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: { default: `${site.name} — ${site.tagline}`, template: `%s — ${site.name}` },
   description: site.description,
+  // Prevent iOS Safari from auto-linking numbers/dates/emails before React
+  // hydrates, which triggers React hydration error #418 on mobile Safari.
+  formatDetection: {
+    telephone: false,
+    date: false,
+    email: false,
+    address: false,
+  },
   // No `alternates` here: a canonical set in the layout is inherited by every
   // route that doesn't declare its own (the 404 pointed at the home page).
   openGraph: {

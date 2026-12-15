@@ -5,8 +5,8 @@ seoTitle: "The Best GitHub Copilot Alternatives in 2026 (Free and Paid)"
 seoDescription: "Cursor, Cline, Kilo Code, Tabnine, Zed, Kiro and more GitHub Copilot alternatives, with free options, self-hosted picks and a clear verdict for each."
 author: "Imtiaz Rayhan"
 date: "2026-09-11"
-updated: 2026-11-27
-reviewed: 2026-11-27
+updated: "2026-12-15"
+reviewed: "2026-12-15"
 color: "green"
 depth: "cornerstone"
 freshness: "tier1"
@@ -14,27 +14,27 @@ topics: ["coding-languages", "workflow-prompting"]
 audience: ["developers"]
 tags: ["comparison", "best-of", "github-copilot", "ai-coding-assistants", "vs-code", "self-hosted"]
 keywords: ["github copilot alternatives", "copilot alternatives free", "free alternative to github copilot", "copilot alternatives free unlimited", "github copilot competitors", "best copilot alternatives", "alternatives to copilot", "self hosted ai coding assistant"]
-summary: "Cursor is the best GitHub Copilot alternative if you'll switch editors. Cline is the best free, open-source way to stay in VS Code or JetBrains, Tabnine suits air-gapped or on-prem teams, and Claude Code or Codex CLI fit if you want a terminal agent. Copilot changed too: it has a free tier and has billed in GitHub AI Credits since June 1, 2026."
+summary: "Cursor (Grok Build) is the top GitHub Copilot alternative if you'll switch editors; Cline and Kilo Code are the best free, open-source ways to stay in VS Code or JetBrains; Tabnine (acquired by Tricentis) suits air-gapped teams; and Claude Code, OpenCode 2, or Codex CLI fit terminal workflows. Copilot itself added cloud agents, BYOK across IDEs, and GPT-6.3 Astra."
 keyTakeaways:
-  - "Copilot itself changed: usage-based GitHub AI Credits since June 1, 2026, a free tier with 2,000 completions a month, and unlimited completions on paid plans while chat, agents and the CLI draw credits."
-  - "For an AI-native editor, Cursor leads (SpaceX completed its acquisition in August 2026); Devin Desktop (Windsurf until June 2026), Kiro and Zed are the credible alternatives."
+  - "Copilot itself moved fast in late 2026: GitHub AI Credits billing, Copilot in the cloud (GA Oct 28), a standalone desktop app, GPT-6.3 Astra (Dec 11), programmatic tool calling (preview), and user BYOK across VS Code, JetBrains, Xcode, CLI, and desktop."
+  - "For an AI-native editor, Cursor leads (SpaceX acquisition; Grok Build docs); Devin Desktop (ex-Windsurf), Kiro, and Zed are the main alternatives."
   - "To stay in VS Code or JetBrains, Cline (Apache-2.0) and Kilo Code (MIT) are free, open-source agents. Augment ended completions for non-Enterprise plans on March 31, 2026."
-  - "For self-hosted or air-gapped work, Tabnine is the complete answer; Tabby is free for up to five users but its development has slowed. Copilot has no GitHub Enterprise Server support."
-  - "No hosted assistant is both free and unlimited. The closest is an open-source tool pointed at a local model, where your hardware sets the limit."
-  - "Continue was acquired by Cursor around June 2026 and its repo is read-only, Cody has been enterprise-only since July 2025, and Roo Code shut down in May 2026."
+  - "For self-hosted or air-gapped work, Tabnine (acquired by Tricentis July 30, 2026; enterprise quote only) and Cody Enterprise ($16K+ annual minimum) remain the main options — Tabby's GitHub repository is archived. Copilot still has no GitHub Enterprise Server support."
+  - "No hosted assistant is both free and unlimited. The closest is an open-source tool pointed at a local model (Cline, Kilo Code, OpenCode 2, or Zed with Ollama/LM Studio), where your hardware sets the limit."
+  - "Continue joined Cursor (~June 15, 2026; repo read-only), Roo Code shut down May 15, 2026, TabbyML/tabby is archived, and Codex CLI now requires a paid ChatGPT plan (Plus+) or API key rather than ChatGPT Free."
 faq:
   - q: "What is the best alternative to GitHub Copilot?"
-    a: "Cursor, if you are willing to switch editors: it is an AI-native VS Code fork with tab completion and parallel agents. If you want to stay in VS Code or JetBrains, Cline is the strongest free, open-source option, and Tabnine is the pick when code cannot leave your network."
+    a: "Cursor, if you are willing to switch editors: it is an AI-native VS Code fork with tab completion and parallel agents. If you want to stay in VS Code or JetBrains, Cline and Kilo Code are the strongest free, open-source options, and Tabnine (now part of Tricentis) is the enterprise pick when code cannot leave your network."
   - q: "Is there a free alternative to GitHub Copilot?"
-    a: "Yes. Cline and Kilo Code are free, open-source extensions that work with your own API key or a local model, Zed's Personal plan is free with your own API keys or external agents, and Tabby is free to self-host for up to five users. Cursor, Kiro and Devin Desktop have free tiers, and ChatGPT's Free plan includes Codex."
+    a: "Yes. Cline and Kilo Code are free, open-source extensions for VS Code and JetBrains (BYOK or local models), OpenCode 2 is a free MIT terminal agent with bundled free starter models, and Zed's Personal plan is free with your own API keys or external agents. Cursor, Kiro, and Devin Desktop offer free tiers with quotas. Note that Codex CLI requires a paid ChatGPT plan (Plus or higher) or an API key (Free/Go cover desktop app Luna only), and Tabby's repository is now archived."
   - q: "Is there a free, unlimited alternative to Copilot?"
-    a: "Not as a hosted service, because every free cloud tier has a quota. The closest is an open-source tool pointed at a local model, such as Cline or Kilo Code with Ollama or LM Studio, or a self-hosted Tabby server, where your hardware sets the limit. In JetBrains IDEs, the free JetBrains AI tier includes unlimited Mellum code completion and unlimited local models."
+    a: "Not as a hosted service, because every free cloud tier has a quota. The closest is an open-source tool pointed at a local model — such as Cline, Kilo Code, OpenCode 2, or Zed with Ollama or LM Studio — where your hardware sets the limit. In JetBrains IDEs, JetBrains AI Free also includes unlimited Mellum code completion and local models."
   - q: "Can I self-host an AI coding assistant instead of Copilot?"
-    a: "Yes. Tabnine deploys as SaaS, in your VPC, on-premises or fully air-gapped, and Tabby is a self-hosted server that runs with your own models. Cody Enterprise runs on self-hosted Sourcegraph with your own LLM keys. Copilot is not currently available for GitHub Enterprise Server."
+    a: "Yes, though options narrowed in 2026. Tabnine (acquired by Tricentis in July 2026; enterprise quote only) deploys in VPC, on-premises, or air-gapped, and Cody Enterprise runs on self-hosted Sourcegraph with your own LLM keys ($16K+ annual minimum). Tabby's open-source repository (TabbyML/tabby) is now archived, so open-source teams typically pair Cline, Kilo Code, or OpenCode 2 with self-hosted Ollama or vLLM instead. Copilot is still not available for GitHub Enterprise Server."
   - q: "Is GitHub Copilot still free?"
-    a: "Yes. Copilot Free includes 2,000 completions a month, an allowance of GitHub AI Credits and the Copilot CLI, and verified students can get Copilot Student at no cost. Since June 1, 2026, every plan bills chat, agent and CLI use in GitHub AI Credits, while completions stay unlimited on paid plans."
-  - q: "What happened to Continue and Cody?"
-    a: "Cursor acquired Continue around June 15, 2026; the product shut down and its Apache-2.0 repository is now read-only. Sourcegraph discontinued Cody Free and Pro on July 23, 2025, so Cody is enterprise-only, and Amp, once Sourcegraph's agent, became an independent company in December 2025."
+    a: "Yes. Copilot Free includes 2,000 completions a month, an allowance of GitHub AI Credits, Copilot CLI, and the Copilot desktop app, and verified students qualify for Copilot Student at no cost. User-configured BYOK also works without a Copilot subscription across VS Code, JetBrains, Xcode, CLI, and desktop."
+  - q: "What happened to Continue, Cody, and Tabby?"
+    a: "Cursor acquired Continue around June 15, 2026 (its Apache-2.0 repository is read-only after v2.0.0). Sourcegraph discontinued Cody Free and Pro in July 2025, keeping Cody enterprise-only, while Amp spun out as an independent company in December 2025. TabbyML archived the Tabby repository after June 30, 2026 (final release v0.32.0) and pivoted tabbyml.com away from the coding assistant."
 sources:
   - title: "Updates to GitHub Copilot billing and plans"
     url: "https://github.blog/changelog/2026-06-01-updates-to-github-copilot-billing-and-plans/"
@@ -42,12 +42,18 @@ sources:
   - title: "Plans for GitHub Copilot"
     url: "https://docs.github.com/en/copilot/get-started/plans"
     publisher: "GitHub"
-  - title: "Upcoming changes to GitHub Copilot policies and billing"
-    url: "https://github.blog/changelog/2026-08-28-upcoming-changes-to-github-copilot-policies-and-billing/"
+  - title: "Bring your own key for GitHub Copilot"
+    url: "https://docs.github.com/en/copilot/concepts/models/bring-your-own-key"
     publisher: "GitHub"
-  - title: "Bring your own key in VS Code"
-    url: "https://code.visualstudio.com/blogs/2026/06/18/byok-vscode"
-    publisher: "Microsoft"
+  - title: "Copilot on GitHub and in the cloud"
+    url: "https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-on-github"
+    publisher: "GitHub"
+  - title: "Programmatic tool calling in GitHub Copilot"
+    url: "https://blog.github.com/changelog/2026-12-10-programmatic-tool-calling-in-github-copilot/"
+    publisher: "GitHub"
+  - title: "GPT-6.3 Astra in GitHub Copilot"
+    url: "https://blog.github.com/changelog/2026-12-11-gpt-6-3-astra-in-github-copilot/"
+    publisher: "GitHub"
   - title: "Cursor is joining SpaceX"
     url: "https://cursor.com/blog/joining-spacex"
     publisher: "Cursor"
@@ -63,17 +69,17 @@ sources:
   - title: "Planned March 31 sunset for Next Edit and Completions"
     url: "https://www.augmentcode.com/changelog/planned-march-31-sunset-for-next-edit-and-completions"
     publisher: "Augment Code"
-  - title: "Tabnine pricing and deployment"
+  - title: "Tabnine (Tricentis sales contact)"
     url: "https://www.tabnine.com/pricing"
-    publisher: "Tabnine"
-  - title: "Tabby repository"
+    publisher: "Tabnine / Tricentis"
+  - title: "Tabby repository (archived)"
     url: "https://github.com/TabbyML/tabby"
     publisher: "TabbyML"
   - title: "Continue has joined Cursor"
     url: "https://continue.dev/"
     publisher: "Continue"
-  - title: "Changes to Cody Free, Pro, and Enterprise Starter plans"
-    url: "https://sourcegraph.com/blog/changes-to-cody-free-pro-and-enterprise-starter-plans"
+  - title: "Sourcegraph Enterprise pricing"
+    url: "https://sourcegraph.com/pricing"
     publisher: "Sourcegraph"
   - title: "Cline pricing"
     url: "https://cline.bot/pricing"
@@ -81,185 +87,191 @@ sources:
   - title: "The new Kilo for VS Code is live"
     url: "https://blog.kilo.ai/p/new-kilo-for-vs-code-is-live"
     publisher: "Kilo Code"
+  - title: "OpenCode documentation"
+    url: "https://opencode.ai/docs/"
+    publisher: "OpenCode"
   - title: "Amazon Q Developer end of support announcement"
     url: "https://aws.amazon.com/blogs/devops/amazon-q-developer-end-of-support-announcement/"
     publisher: "AWS"
-related: ["tool:github-copilot", "tool:cursor", "tool:windsurf", "tool:kiro", "tool:zed", "tool:cline", "tool:kilo-code", "tool:augment-code", "tool:tabnine", "tool:tabby", "tool:continue", "tool:cody", "tool:claude-code", "tool:codex-cli", "tool:amp", "guide:best-claude-code-alternatives-2026", "guide:github-copilot-vs-cursor"]
+related: ["tool:github-copilot", "tool:cursor", "tool:windsurf", "tool:kiro", "tool:zed", "tool:cline", "tool:kilo-code", "tool:opencode", "tool:augment-code", "tool:tabnine", "tool:tabby", "tool:continue", "tool:cody", "tool:claude-code", "tool:codex-cli", "tool:amp", "guide:best-claude-code-alternatives-2026", "guide:github-copilot-vs-cursor", "guide:codex-cli-vs-opencode-vs-gemini-cli"]
 ---
 
-The best GitHub Copilot alternative for most developers in 2026 is [Cursor](/tools/cursor) if you'll switch editors, and [Cline](/tools/cline) if you won't: it's free, open source, and runs in VS Code and JetBrains with any model. Pick [Tabnine](/tools/tabnine) when code can't leave your network, and [Claude Code](/tools/claude-code) or [Codex CLI](/tools/codex-cli) when you want a terminal agent rather than autocomplete.
+The best GitHub Copilot alternative for most developers as of **December 2026** is [Cursor](/tools/cursor) if you'll switch editors, and [Cline](/tools/cline) or [Kilo Code](/tools/kilo-code) if you want free, open-source agents inside VS Code or JetBrains. Pick [Tabnine](/tools/tabnine) (now owned by Tricentis) when code can't leave your network, and [Claude Code](/tools/claude-code), [OpenCode](/tools/opencode), or [Codex CLI](/tools/codex-cli) when you want a terminal agent rather than autocomplete.
 
-Prices change often; each tool page lists current pricing.
+Prices change often; each tool page lists current pricing, and [LLM API pricing](/guides/advanced/llm-api-pricing-2026) tracks direct API rates for BYOK setups.
 
 ## Why developers are looking past Copilot
 
-[GitHub Copilot](/tools/github-copilot) changed more in 2026 than most of its rivals did.
+[GitHub Copilot](/tools/github-copilot) reshaped itself more in 2026 than most of its rivals did — both removing some old reasons to leave and adding new billing and retention trade-offs:
 
-- **Billing.** Since June 1, 2026, every plan bills in GitHub AI Credits. Completions and next-edit suggestions stay unlimited on paid plans, but chat, agents and the CLI consume credits depending on the model, and a new Max plan sits at the top.
-- **Access.** On April 20, 2026, GitHub paused Pro, Pro+ and Student sign-ups and removed Opus models from Pro. Individual sign-ups began reopening on June 17, and Business and Enterprise on September 3.
-- **Policy.** Starting September 28, 2026, GitHub rolled out its "unified Copilot experience" merging Copilot Chat on github.com, GitHub Mobile, and the cloud agent under one default policy — extending github.com chat data retention from 28 days to the life of the account and moving default code review effort to Balanced. Business and Enterprise admins should verify their org policy settings.
-- **Deployment.** "Copilot is not currently available for GitHub Enterprise Server."
+- **Billing.** Since June 1, 2026, every plan bills in **GitHub AI Credits** ([official plans](https://docs.github.com/en/copilot/get-started/plans)): completions and next-edit suggestions stay unlimited on paid plans, while chat, agents, and the CLI draw credits across Pro (1,500 credits), Pro+ (7,000), Max (20,000), Business (1,900/user), and Enterprise (3,900/user), plus pay-as-you-go **Copilot access** ($0 seat charge on eligible GitHub Enterprise Cloud accounts, metered from first use).
+- **Surfaces & models.** All plans now include Copilot CLI (`v1.0.123+`) and the standalone **GitHub Copilot desktop app** (`v1.7.0+`). **Copilot in the cloud** went GA on October 28, 2026 ([cloud docs](https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-on-github)), **Copilot Fusion** handles multi-model routing, **[GPT-6.3 Astra](https://blog.github.com/changelog/2026-12-11-gpt-6-3-astra-in-github-copilot/)** landed December 11 (see our [GPT-6.3 Astra report](/news/2026-12-13-openai-gpt-6-3-astra)), and **[programmatic tool calling (`run_program`)](https://blog.github.com/changelog/2026-12-10-programmatic-tool-calling-in-github-copilot/)** entered public preview December 10 (see our [Copilot dispatch](/news/2026-12-11-github-copilot-programmatic-tool-calling)).
+- **Policy.** Starting September 28, 2026, the unified Copilot experience extended github.com chat retention from 28 days to the life of the account (Actions runner sessions stay at 28 days, and Agent Firewall is on by default). Business and Enterprise admins should verify org policies.
+- **Deployment.** Confirmed as of December 15, 2026: *"Copilot is not currently available for GitHub Enterprise Server."*
 
 > [!TIP]
-> Check two things before you leave. Copilot Free still includes 2,000 completions a month plus a credit allowance, and verified students, teachers and maintainers of popular open-source projects may qualify for free access. VS Code's bring-your-own-key support also works without a Copilot plan or GitHub sign-in, including local models through Ollama, though it covers chat and utility tasks, not standard completions.
+> Check two things before you leave. Copilot Free still includes 2,000 completions a month, an AI Credit allowance, Copilot CLI, and the desktop app. And [user-configured BYOK](https://docs.github.com/en/copilot/concepts/models/bring-your-own-key) now works **without a Copilot subscription** across **VS Code, JetBrains, Xcode, Copilot CLI, the Copilot desktop app, and Copilot SDK** (including local Ollama/LM Studio models), with Enterprise/Org BYOK in public preview as of December 2026.
 
 ## The short list
 
 | Tool | Type | Open source? | Free option | Best for |
 |---|---|---|---|---|
-| [Cursor](/tools/cursor) (SpaceX, Aug 2026) | AI-native editor | No | Free plan | The most complete AI editor |
+| [Cursor](/tools/cursor) (Grok Build / SpaceX) | AI-native editor | No | Free plan | The most complete AI editor |
 | [Devin Desktop](/tools/windsurf) (ex-Windsurf, Jun 2026) | Editor | No | Free plan | Local and cloud agents |
 | [Kiro](/tools/kiro) | IDE, CLI, web | No | 50 credits a month | Spec-driven development |
-| [Zed](/tools/zed) | Native editor | Yes (GPL-3.0 and Apache-2.0 files) | Personal plan | Bring your own models and agents |
-| [Cline](/tools/cline) | Extension, CLI, desktop | Yes (Apache-2.0; JetBrains plugin closed) | Tool is free | A free agent in your editor |
-| [Kilo Code](/tools/kilo-code) | Extension, CLI | Yes (MIT) | Free models, BYOK | Autocomplete plus parallel agents |
+| [Zed](/tools/zed) | Native editor | Yes (GPL-3.0 / Apache-2.0) | Personal plan | Bring your own models and agents |
+| [Cline](/tools/cline) | Extension, CLI, desktop | Yes (Apache-2.0; JetBrains closed) | Tool is free (BYOK/local) | A free agent in your editor |
+| [Kilo Code](/tools/kilo-code) | Extension, CLI | Yes (MIT) | Free models, BYOK, local | Autocomplete plus parallel agents |
 | [Augment Code](/tools/augment-code) | Extension, CLI | No | None shown | Large, multi-repo codebases |
-| [Tabnine](/tools/tabnine) | IDE plugins | No | None | Air-gapped and on-prem |
-| [Tabby](/tools/tabby) | Self-hosted server | Partly (Apache-2.0 outside `ee/`) | Up to 5 users | Self-hosting on a budget |
-| [Claude Code](/tools/claude-code) | Terminal, IDE, web | No | No; paid plans | Multi-step agent work |
-| [Codex CLI](/tools/codex-cli) | CLI, IDE, desktop, cloud | Yes (Apache-2.0) | ChatGPT Free and Go | An open-source terminal agent |
-| [Amp](/tools/amp) (ex-Sourcegraph, Dec 2025) | CLI, web, remote | No | Hobby plan (BYOK) | Remote agents |
+| [Tabnine](/tools/tabnine) (Tricentis, Jul 2026) | IDE plugins | No | None (enterprise quote) | Air-gapped and on-prem |
+| [Claude Code](/tools/claude-code) | Terminal, IDE, web | No | No; paid plans / API | Multi-step agent work |
+| [OpenCode](/tools/opencode) (V2) | Terminal, desktop, mobile | Yes (MIT) | Bundled free models, BYOK, local | Free open-source terminal agent |
+| [Codex CLI](/tools/codex-cli) | CLI, IDE, desktop, cloud | Yes (Apache-2.0) | No (paid ChatGPT Plus+ or API; `--oss` local) | Sandboxed OpenAI terminal agent |
+| [Amp](/tools/amp) (ex-Sourcegraph, Dec 2025) | CLI, web, remote Orbs | No | Hobby plan (BYOK + self-hosted Orbs) | Remote cloud agents |
 
-[Continue](/tools/continue) and [Cody](/tools/cody) are left off the table: Cursor acquired Continue around June 2026, and Cody has been enterprise-only since July 2025. Both are covered under what changed in 2026.
+[Continue](/tools/continue), [Cody](/tools/cody), and [Tabby](/tools/tabby) are left off the active shortlist: Cursor acquired Continue (~June 2026), Cody is enterprise-only, and `TabbyML/tabby` is now archived on GitHub. All three are covered below under what changed in 2026.
 
 ## Pick by reason
 
 ### You want an AI-native editor
 
-**Pick Cursor.** Owned by SpaceX since August 2026, it's a VS Code fork with Tab completion, an Agents Window that runs parallel agents locally, in worktrees, in the cloud or over SSH (since Cursor 3.0 in April 2026), and plans that bundle frontier, Composer and Grok models. Devin Desktop, called Windsurf until June 2026, suits you if you want local and cloud Devin agents in one view. Kiro adds specs and property-based tests, and AWS says it includes what Amazon Q Developer users rely on: agentic coding, inline chat, terminal integration and MCP support. Zed is the native Rust editor that hosts other vendors' agents. See [GitHub Copilot vs Cursor](/guides/comparisons/github-copilot-vs-cursor) and [Cursor vs Windsurf](/guides/comparisons/cursor-vs-windsurf).
+**Pick Cursor.** Owned by SpaceX since August 14, 2026 (documented under Grok Build, with GitHub mentions renamed to `@build` on December 7), it is a VS Code fork with Tab completion, an Agents Window running parallel agents locally, in worktrees, in Firecracker cloud microVMs, or over SSH, and X Subscription pools for Grok 4.7 and Composer 2.5 (note: third-party Claude/GPT/Gemini models require Premium and bill prepaid credits from request #1). Devin Desktop (ex-Windsurf) suits teams combining local and Devin Cloud agents; Kiro adds specs and property-based tests (replacing Amazon Q Developer); Zed is the native Rust editor that hosts external agents. See [GitHub Copilot vs Cursor](/guides/comparisons/github-copilot-vs-cursor), [Cursor vs Windsurf](/guides/comparisons/cursor-vs-windsurf), and [Cursor alternatives](/tools/cursor/alternatives).
 
 ### You want to stay in VS Code or JetBrains
 
-**Pick Cline** for agent work: free, Apache-2.0, any provider or local model, Plan and Act modes, checkpoints, and a plugin on the JetBrains Marketplace. Kilo Code (MIT) is the alternative with more agent types, parallel worktrees and inline autocomplete. Augment Code is agent-first with a Context Engine for large codebases, but it ended completions and Next Edit for non-Enterprise plans on March 31, 2026. Tabnine keeps completions, chat and agents together for enterprises. The trade-offs are laid out in [Cline vs Kilo Code vs Roo Code](/guides/comparisons/cline-vs-kilo-code-vs-roo-code).
+**Pick Cline** for agent work: free, Apache-2.0, any provider or local model, Plan and Act modes, checkpoints, and a JetBrains Marketplace plugin ([Cline alternatives](/tools/cline/alternatives)). **Kilo Code** (MIT) adds inline autocomplete, parallel worktree agents, and a 500+ model gateway ([Kilo Code alternatives](/tools/kilo-code/alternatives)). Augment Code is agent-first with a multi-repo Context Engine, having ended completions and Next Edit for non-Enterprise plans on March 31, 2026 ([Augment Code alternatives](/tools/augment-code/alternatives)). Tabnine keeps completions, chat, and agents together for enterprise accounts. Compare the VS Code agents in [Cline vs Kilo Code vs Roo Code](/guides/comparisons/cline-vs-kilo-code-vs-roo-code).
 
 > [!NOTE]
-> If autocomplete is most of what you use Copilot for, remember that Cline focuses on agent work. For completions as you type, look at Cursor's Tab, Zed's edit predictions, Kilo Code's inline autocomplete, Tabnine or Tabby. JetBrains' own AI Free tier also includes unlimited completion from its Mellum model.
+> If autocomplete is most of what you use Copilot for, remember that Cline focuses on agent work. For inline completions as you type, look at Cursor's Tab, Zed's edit predictions, Kilo Code's inline autocomplete, Devin Desktop's unlimited Free Tab completions, or Tabnine. JetBrains AI Free also includes unlimited completion from its Mellum model.
 
 ### You need self-hosted or air-gapped
 
-**Pick Tabnine.** It deploys as SaaS, in your VPC, on-premises or fully air-gapped, promises zero code retention and no training on your code, and offers unlimited usage when you bring your own LLM endpoint. Tabby is the free self-hosted alternative for up to five users: you run the server and plug in runtimes such as Ollama, vLLM or llama.cpp, though its last stable release was in January 2026. Cody Enterprise, the only Cody still offered since July 2025, runs on self-hosted Sourcegraph with your own LLM keys. Cursor's Self-Hosted Machines are partial: only execution moves to your infrastructure.
+**Pick Tabnine** for turnkey air-gapped IDE deployment: acquired by Tricentis on July 30, 2026, it deploys as SaaS, VPC, on-premises, or fully air-gapped with zero code retention and custom enterprise quotes ([Tabnine alternatives](/tools/tabnine/alternatives)). **Cody Enterprise** runs on self-hosted Sourcegraph with your own LLM keys (starting at $16K/year on [Sourcegraph pricing](https://sourcegraph.com/pricing)). For open-source self-hosting, skip **Tabby** (its repository is now archived; see [Tabby alternatives](/tools/tabby/alternatives)) and instead pair Cline, Kilo Code, OpenCode 2, or Zed with local/on-prem [Ollama](/tools/ollama) or [vLLM](/tools/vllm) serving modern open weights from [best open-source LLMs](/guides/comparisons/best-open-source-llms-2026) — see [data privacy for LLM apps](/guides/ai-safety/data-privacy-for-llm-apps). Cursor's Self-Hosted Machines move execution on-prem while keeping inference in Cursor's cloud.
 
 ### You want a terminal agent instead
 
-If your Copilot use has drifted from autocomplete to delegating whole tasks, a terminal agent fits better. **Pick Claude Code** if you'll pay for a Claude plan: it plans, edits files, runs commands and iterates against tests in the terminal, VS Code, JetBrains or on the web. Codex CLI is the open-source alternative included in ChatGPT Free and Go. Amp, independent of Sourcegraph since December 2025, adds remote agents that keep running. Copilot has its own CLI too, included even in Copilot Free, so wanting a terminal agent alone isn't a reason to leave. The [best Claude Code alternatives](/guides/comparisons/best-claude-code-alternatives-2026) covers this field in depth.
+If your Copilot use has drifted from autocomplete to delegating whole tasks, a terminal agent fits better. **Pick Claude Code** if you'll pay for a Claude plan ([Claude Code vs Cursor](/guides/comparisons/claude-code-vs-cursor), [Claude Code vs Codex CLI](/guides/comparisons/claude-code-vs-codex-cli)). **Pick OpenCode 2** for a free, MIT-licensed terminal agent with bundled free starter models and 200+ providers. **Pick Codex CLI** for Apache-2.0 OS-level sandboxing and GPT-6.3 Astra on a paid ChatGPT plan (Plus or higher) or API key ([Codex CLI vs OpenCode vs Gemini CLI](/guides/comparisons/codex-cli-vs-opencode-vs-gemini-cli)). Amp adds remote cloud Orbs, and Copilot itself includes Copilot CLI on every plan. Read [best Claude Code alternatives](/guides/comparisons/best-claude-code-alternatives-2026) and [open-source and CLI coding agents](/guides/prompting/ai-coding-agents-cli-2026) for the full terminal field.
 
 ### You want it free
 
 These are genuinely free, each with a catch:
 
-- **Cline and Kilo Code:** the tools are free; you pay your model provider or run a local model.
-- **Zed Personal:** free, with unlimited use of your own API keys or external agents.
-- **Tabby Community:** free for up to five users, on hardware you run.
-- **Codex:** included in ChatGPT's Free plan.
-- **Free tiers with quotas:** Cursor Free (limited usage), Kiro Free (50 credits a month), Devin Desktop's Free plan, Amp Hobby (your own keys) and Copilot Free itself.
+- **Cline and Kilo Code:** free open-source extensions; pay your model provider or run a local model.
+- **OpenCode 2:** MIT terminal agent with bundled free starter models (no account), BYOK, and local Ollama auto-detection.
+- **Zed Personal:** free forever with unlimited use of your own API keys, local models, or external ACP agents ([Zed alternatives](/tools/zed/alternatives)).
+- **Free hosted tiers with quotas:** Copilot Free (2,000 completions/month + AI Credits + user BYOK without a plan), Cursor Free, Kiro Free (50 credits/month), Devin Desktop Free (unlimited Tab completions; training on by default), and Amp Hobby (BYOK + self-hosted Orbs).
+- **Note on Codex CLI:** Codex CLI is **not** included in ChatGPT Free or Go (those cover GPT-6 Luna in the desktop app only); you need ChatGPT Plus+, an OpenAI API key, or local `--oss` models.
 
-Nothing hosted is free and unlimited. The closest is an open-source tool on a local model, such as Cline or Kilo Code with [Ollama](/tools/ollama) or [LM Studio](/tools/lm-studio), or Zed with a local model, where your hardware sets the limit.
+Nothing hosted is free and unlimited. The closest is an open-source tool pointed at a local model via [Ollama](/tools/ollama) or [LM Studio](/tools/lm-studio) (see [best local LLM tools](/guides/comparisons/best-local-llm-tools-2026)), where your hardware sets the limit.
 
 ## The alternatives, one at a time
 
 ### Cursor
 
-Cursor is an AI-native VS Code fork, owned by SpaceX since August 14, 2026. Cursor 3.0 (April 2026) put agents first, and since March 2026 self-hosted cloud agents have run their tools on your infrastructure, expanded in September 2026 as Self-Hosted Machines. Plans bundle frontier, Composer and Grok models; your own API keys work for chat only, while Tab keeps using Cursor's models. With Privacy Mode on, Cursor guarantees code data isn't used for training by it or its model providers. Cursor also bought Continue around June 2026.
+Cursor is an AI-native VS Code fork owned by SpaceX since August 14, 2026, now documented under Grok Build (`docs.grok.com/build`) with GitHub mentions renamed from `@cursor` to `@build` on December 7. Parallel agents run locally, in worktrees, in Firecracker cloud microVMs, over SSH, or on Self-Hosted Machines. Its X Subscription weekly pools cover Grok 4.7 and Composer 2.5, while third-party frontier models (Claude, GPT, Gemini) require Premium or higher and bill prepaid credits at API rates from request #1. With Privacy Mode on, Cursor guarantees code isn't used for training.
 
-**Verdict:** the most complete Copilot replacement if you'll switch editors.
+**Verdict:** the most complete Copilot replacement if you'll switch editors — watch third-party model credit spend if you rely on Claude or GPT.
 
 ### Devin Desktop (formerly Windsurf)
 
-Windsurf became Devin Desktop on June 2, 2026, "the same IDE, same editor", now led by an Agent Command Center for local and cloud agents. Cascade became Devin Local, with subagents and sandboxing. Models include Cognition's SWE-1.7 family plus Anthropic, OpenAI, Google and xAI models. The Windsurf JetBrains plugin is in maintenance mode, while the VS Code plugin (formerly Codeium) still gets updates.
+Windsurf became Devin Desktop on June 2, 2026 (`windsurf.com/pricing` now redirects to `devin.ai/pricing`), pairing an Agent Command Center with Devin Local (subagents + sandboxing) and Devin Cloud ([Windsurf alternatives](/tools/windsurf/alternatives)). Models include Cognition's SWE family plus Anthropic, OpenAI, Google, and SpaceXAI models. The Windsurf JetBrains plugin is in maintenance mode, while the VS Code plugin still receives updates.
 
-**Verdict:** the strongest choice for teams that want Devin's cloud agents alongside a local editor.
+**Verdict:** the strongest choice for teams combining Devin's cloud agents with a local editor (note free-tier training defaults below).
 
 ### Kiro
 
-AWS is sending Amazon Q Developer users to Kiro: support for the Q Developer IDE plugins ends on April 30, 2027, and AWS says Kiro includes everything developers rely on in Q Developer: agentic coding, inline chat, terminal integration and MCP support. Kiro's core idea is spec-driven development: prompts become requirements, design and tasks, checked by property-based testing, across an IDE, a CLI and the web. The Free plan includes 50 credits a month. It is proprietary.
+AWS is migrating Amazon Q Developer users to Kiro ahead of the April 30, 2027 end of support for Q Developer IDE plugins ([Kiro alternatives](/tools/kiro/alternatives)). Kiro turns prompts into specs (requirements, design, and tasks) checked with property-based testing across IDE, CLI, and web, and as of December 2026 offers Claude Fable 5.2, Opus 5.5, and Sonnet 5.5 alongside GPT-5.6 Sol/Terra/Luna and an Auto router. Its Free plan includes 50 credits a month; it is proprietary.
 
-**Verdict:** the pick for AWS shops and teams that want structure over free-form prompting.
+**Verdict:** the pick for AWS shops and teams wanting spec-driven structure over free-form prompting.
 
 ### Zed
 
-Zed reached 1.0 on April 29, 2026: a native Rust editor for Mac, Windows and Linux with AI built in. Edit predictions default to Zeta, Zed's open-source model, and Copilot itself can serve as a prediction provider. It accepts your own API keys, local models via Ollama, LM Studio or llama.cpp, existing subscriptions including Copilot and Claude, and ACP agents such as Claude Agent, Codex and Gemini CLI. The editor is free; AI has Personal, Pro and Business plans.
+Zed reached 1.0 on April 29, 2026: a native Rust editor for Mac, Windows, and Linux with AI built in. Edit predictions default to Zeta (Zed's open-source model), and Copilot itself can serve as a prediction provider. It accepts your own API keys, local models via Ollama, LM Studio, or llama.cpp, existing Copilot/Claude subscriptions, and ACP agents such as Claude Code, Codex, and Gemini CLI.
 
-**Verdict:** the best choice for an editor where you bring your own models and agents rather than one vendor's.
+**Verdict:** the best choice for a fast native editor where you bring your own models and agents.
 
 ### Cline
 
-Cline (Apache-2.0) runs in VS Code, JetBrains, a CLI, a macOS and Windows desktop app, and an SDK. Plan and Act modes, checkpoints, and approval for every edit and command make it a careful agent. v4.0.0 (June 2026) added a marketplace for skills, MCP servers and plugins and turned command auto-approval off by default. The tool is free; inference is your own key, at cost through Cline, or the optional ClinePass. The JetBrains plugin isn't open source.
+Cline (Apache-2.0, `v4.1.28` as of December 2026) runs in VS Code, JetBrains (closed-source plugin), CLI, desktop app, and SDK. Plan and Act modes, checkpoints, a skills/MCP marketplace, and per-step approvals make it a disciplined editor agent. Inference is BYOK, at cost through Cline, or via ClinePass.
 
 **Verdict:** the best free, open-source Copilot alternative for agent work in VS Code.
 
 ### Kilo Code
 
-Kilo Code (MIT) was rebuilt on the [OpenCode](/tools/opencode) server for v7, GA since April 2, 2026, and its legacy Roo-derived extension reached end of life on July 31, 2026. It adds Code, Plan, Ask and Debug agents, an Agent Manager for parallel agents in worktrees, inline autocomplete and an MCP marketplace. Kilo Gateway offers 500+ models at provider rates with no markup, alongside free models, your own keys and local models.
+Kilo Code (MIT, `v7.8.40` as of December 2026) was rebuilt on the [OpenCode](/tools/opencode) server in April 2026 (legacy Roo-derived extension hit EOL July 31, 2026). It pairs Code, Plan, Ask, and Debug agents with parallel git worktrees, inline autocomplete, and a 500+ model gateway alongside free models, BYOK, and local models.
 
-**Verdict:** the pick if you want Copilot-style autocomplete and parallel agents in one open-source extension.
+**Verdict:** the pick if you want Copilot-style autocomplete and parallel agents in one MIT extension.
 
 ### Augment Code
 
-Augment is now agent-first: completions and Next Edit ended for non-Enterprise plans on March 31, 2026, as it shifted focus to agents, the Auggie CLI, Cosmos automations and Intent for multi-agent work. Its Context Engine indexes large and multi-repo codebases, and team plans pool usage with no per-seat fee. Paid plans exclude AI training on your data. BYOK, local models and self-hosting aren't documented, and no free plan is shown.
+Augment is agent-first: completions and Next Edit ended for non-Enterprise plans on March 31, 2026, focusing on agents, the Auggie CLI, Cosmos automations, and Intent multi-agent workflows. Its Context Engine indexes large multi-repo codebases, and Standard/Business plans pool usage for up to 50 seats. Paid plans exclude AI training; BYOK, local models, and a free tier aren't documented.
 
-**Verdict:** worth a look for big codebases where context is the bottleneck, but not as an autocomplete replacement.
+**Verdict:** worth a look for massive multi-repo codebases where context is the bottleneck, not as an autocomplete replacement.
 
 ### Tabnine
 
-Tabnine is the enterprise-deployment specialist: SaaS, VPC, on-premises or fully air-gapped, with "zero code retention" and no training on your code. It supports VS Code, JetBrains, Eclipse and Visual Studio. The Code Assistant plan covers completions and chat, and the Agentic plan adds agents, a CLI agent and a Context Engine. Usage is unlimited with your own LLM. There is no free plan, and the classic VS Code listing is now labelled legacy.
+**Tricentis acquired Tabnine on July 30, 2026**, and [tabnine.com/pricing](https://www.tabnine.com/pricing) now redirects directly to Tricentis enterprise sales (custom quote only; individual/free plans are retired). Tabnine remains the specialist for SaaS, VPC, on-premises, and fully air-gapped IDE deployments (VS Code, JetBrains, Eclipse, Visual Studio) with zero code retention and BYO LLM endpoints.
 
-**Verdict:** the default answer when code can't leave your network.
-
-### Tabby
-
-Check its status before you commit: as of November 2026 tabbyml.com no longer presents Tabby or its plans, and the repository's last push was June 30, 2026. Tabby is a self-hosted server with VS Code, JetBrains, Vim and Eclipse clients that can use Ollama, vLLM, llama.cpp, LM Studio or hosted APIs. It covers completion, chat and an answer engine, and TabbyML's agent work now lives in a sibling project, Pochi. Content outside `ee/` is Apache-2.0. Development has slowed: the last stable release was v0.32.0 in January 2026, and the VS Code extension was last updated in April 2025.
-
-**Verdict:** the budget self-hosting option for small teams. Check its release pace before you commit.
+**Verdict:** still the turnkey enterprise answer when code cannot leave your network — expect a Tricentis sales cycle.
 
 ### Claude Code
 
-Claude Code is Anthropic's agentic coding tool: it reads your codebase, plans changes, edits files, runs commands and iterates against test or build feedback. It runs in the terminal, integrates with VS Code and JetBrains, and is on the web, with MCP servers, slash commands, subagents and hooks for extension. It isn't open source and needs a paid Claude plan or API usage; see [Claude plans compared](/guides/getting-started/claude-plans-compared-2026).
+Claude Code is Anthropic's agentic coding tool across terminal, VS Code, JetBrains, and web/cloud environments (Self-Hosted Environments in public beta as of December 2026), extensible via MCP, Agent Skills, subagents, and hooks. It requires a paid Claude plan or Anthropic API billing; see [Claude plans compared](/guides/getting-started/claude-plans-compared-2026) and [Claude Code alternatives](/tools/claude-code/alternatives).
 
-**Verdict:** the pick when you want an agent that does multi-step work, not a better autocomplete.
+**Verdict:** the pick when you want a deep multi-step repo agent rather than autocomplete.
+
+### OpenCode
+
+**OpenCode 2** (`@opencode/cli`, MIT, `v2.5.1`, ~233k stars as of December 2026) is the leading open-source terminal agent, connecting to [200+ providers](https://opencode.ai/docs/) with bundled free starter models (no account), auto-detected Ollama, desktop (in beta as of December 2026) and mobile apps, and Copilot/ChatGPT sign-in (V2 dropped built-in LSP tools; pair with Serena MCP).
+
+**Verdict:** the strongest free, open-source terminal alternative if you want zero vendor lock-in.
 
 ### Codex CLI
 
-OpenAI's Codex CLI is an Apache-2.0 terminal agent included in every ChatGPT plan from Free and Go up, or usable with an API key. The same product spans an IDE extension, the Codex desktop app and Codex Web, and the CLI can run local models through Ollama or LM Studio. Before granting it autonomy, read [Codex CLI sandbox and approval modes](/guides/configuration/codex-sandbox-and-approvals).
+OpenAI's Codex CLI (`rust-v0.177.4`, Apache-2.0) defaults to GPT-6.3 Astra with OS-level sandboxing and spans an IDE extension, desktop app, and Codex Cloud — plus local `--oss` mode via Ollama or LM Studio. CLI access requires a **paid ChatGPT plan** (Plus or higher) or an OpenAI API key (Free/Go cover desktop app Luna only). Read [Codex CLI sandbox and approval modes](/guides/configuration/codex-sandbox-and-approvals) and [Codex CLI alternatives](/tools/codex-cli/alternatives).
 
-**Verdict:** the open-source terminal agent to try first, especially if you already have ChatGPT.
+**Verdict:** the open-source terminal pick if you want OS sandboxing and already pay for ChatGPT or OpenAI APIs.
 
 ### Amp
 
-Amp, independent of Sourcegraph since December 2025, announced in February 2026 that its VS Code and Cursor extensions would shut down on March 5, so it's now a CLI, web and mobile product. "The Dial" trades cost against capability across low, medium, high and ultra modes instead of making you pick a model. Remote "orbs" keep working after you close your laptop, and the free Hobby plan takes your own keys or a ChatGPT subscription.
+Amp spun out of Sourcegraph in December 2025 and retired its VS Code and Cursor extensions in March 2026, running today as a CLI, web, and mobile platform with auto-pausing cloud **Orbs** (plus free Self-Hosted Orbs). Its 134-model selector spans Opus 5.5, GPT-6.3 Astra, Gemini 4 Neon, and Claude Fable 5.2, and the free Hobby tier supports BYOK, linked ChatGPT/Claude subscriptions, and Google's 30-day AI Ultra pilot.
 
-**Verdict:** a terminal-first choice for developers who want remote agents; it's no longer an editor assistant.
+**Verdict:** a strong terminal/cloud-Orb alternative; no longer an in-editor Copilot replacement.
 
 ## What changed in 2026
 
-If a Copilot-alternatives list predates these changes, it may recommend a product that has since been renamed, sold or shut down. Every date below comes from the vendor's own post, docs or repository.
+If a Copilot-alternatives list predates these changes, it may recommend a product that has since been renamed, acquired, or archived. Every date comes from the vendor's own post, docs, or repository.
 
 | Date | Change |
 |---|---|
-| Feb 19, 2026 | Amp announces its editor extensions will shut down on March 5 |
+| Jan 25, 2026 | Tabby's final release (`v0.32.0`); repo later archived after June 30, 2026 |
+| Feb 19, 2026 | Amp announces editor extensions shut down March 5 |
 | Feb 25, 2026 | Sourcegraph 7.0 replaces Cody in the browser with Deep Search |
 | Mar 31, 2026 | Augment ends completions and Next Edit for non-Enterprise plans |
-| Apr 2, 2026 | Kilo Code v7 on the OpenCode server goes GA; Cursor 3.0 ships |
-| Apr 20, 2026 | GitHub pauses Copilot Pro, Pro+ and Student sign-ups |
+| Apr 2, 2026 | Kilo Code v7 on OpenCode goes GA; Cursor 3.0 ships |
+| Apr 20, 2026 | GitHub pauses Copilot Pro, Pro+, and Student sign-ups (reopened Jun–Sep) |
 | Apr 29, 2026 | Zed 1.0 and Zed for Business launch |
-| Apr 30, 2026 | AWS sets April 30, 2027 as end of support for Amazon Q Developer IDE plugins, pointing to Kiro |
+| Apr 30, 2026 | AWS sets April 30, 2027 EOL for Amazon Q Developer IDE plugins, pointing to Kiro |
 | May 15, 2026 | Roo Code shuts down |
 | Jun 1, 2026 | Copilot moves to GitHub AI Credits and adds a Max plan |
 | Jun 2, 2026 | Windsurf becomes Devin Desktop |
-| ~Jun 15, 2026 | Cursor acquires Continue |
+| ~Jun 15, 2026 | Cursor acquires Continue (`v2.0.0` final; repo read-only) |
 | Jun 26, 2026 | Cline v4.0.0 ships on the Cline SDK |
+| Jul 30, 2026 | Tricentis acquires Tabnine (`tabnine.com/pricing` redirects to Tricentis sales) |
 | Jul 31, 2026 | Kilo's legacy Roo-derived extension reaches end of life |
 | Aug 14, 2026 | SpaceX completes its acquisition of Cursor |
-| Sep 3, 2026 | Copilot Business and Enterprise sign-ups begin reopening |
+| Sep 28, 2026 | Unified Copilot experience extends github.com chat retention to account lifetime |
+| Oct 28, 2026 | GitHub Copilot in the cloud goes GA |
+| Dec 10, 2026 | Copilot programmatic tool calling (`run_program`) enters public preview |
+| Dec 11, 2026 | GPT-6.3 Astra rolls out in GitHub Copilot (Pro+/Max/Business/Enterprise) |
 
-The Roo Code README points users to ZooCode, a community fork, and to Cline; the migration options are compared in [Cline vs Kilo Code vs Roo Code](/guides/comparisons/cline-vs-kilo-code-vs-roo-code).
+The Roo Code README points users to ZooCode and Cline; compare migration paths in [Cline vs Kilo Code vs Roo Code](/guides/comparisons/cline-vs-kilo-code-vs-roo-code).
 
-### What happened to Continue
+### What happened to Continue, Cody, and Tabby
 
-Continue, the open-source assistant for VS Code and JetBrains, joined Cursor in an acquisition around June 15, 2026. Users had until July 15 to export their data, which has since been deleted. Recurring billing is disabled and unused paid credits are being refunded. The Apache-2.0 repository remains on GitHub but is read-only, and the final release (v2.0.0, June 19, 2026) removed telemetry and authentication. Continue doesn't tell users to move to Cursor. If you used it for bring-your-own-model chat and edits, Cline and Kilo Code are the closest open-source successors.
-
-### What happened to Cody
-
-Sourcegraph stopped Cody Free and Pro sign-ups in June 2025 and discontinued both on July 23, 2025, while Cody Enterprise remains "fully supported, actively developed". In February 2026, Sourcegraph 7.0 replaced Cody in the browser with Deep Search for Deep Search customers, leaving the editor extension in place. Cody's public client repo is archived, so its development is no longer public. Amp, once Sourcegraph's agent, became an independent company on December 2, 2025, so it's no longer a Sourcegraph upgrade path.
+- **Continue:** Joined Cursor around June 15, 2026. User data was deleted after July 15 and the Apache-2.0 repo is read-only after `v2.0.0` (June 19, 2026). See [Continue alternatives](/tools/continue/alternatives) — Cline and Kilo Code are the closest open-source successors.
+- **Cody:** Sourcegraph discontinued Cody Free and Pro on July 23, 2025; Cody Enterprise remains supported on Sourcegraph Enterprise (starting at $16K/year), while Sourcegraph 7.0 replaced browser Cody with Deep Search and Amp spun out independently.
+- **Tabby:** The [`TabbyML/tabby`](https://github.com/TabbyML/tabby) repository is now **archived** on GitHub (last push June 30, 2026; final release `v0.32.0` January 25, 2026), and `tabbyml.com` pivoted away from the open-source coding server. Teams looking for a maintained open-source local stack should pair Cline, Kilo Code, OpenCode 2, or Zed with Ollama or vLLM instead.
 
 ## Privacy and compliance
 
@@ -267,26 +279,26 @@ Where your code goes matters more than any feature. This is what each vendor's o
 
 | Tool | Training and retention | Deployment |
 |---|---|---|
-| GitHub Copilot | github.com chat retention extends to account lifetime (Aug 2026 changelog) | Cloud; no GitHub Enterprise Server |
-| Cursor | No training with Privacy Mode on | Cloud; self-hosted execution only |
-| Devin Desktop (ex-Windsurf) | May train by default; paid plans can opt out | Local editor, cloud agents |
-| Tabnine | No training; zero code retention | SaaS, VPC, on-prem, air-gapped |
-| Tabby | Your server, your models | Self-hosted |
-| Zed | Not retained by default; providers barred from training | Local editor; local models |
-| Augment Code | No training on paid plans | Cloud; CMEK and data residency listed |
-| Cody Enterprise | Not used to train models | Cloud or self-hosted Sourcegraph |
-| Cline, Kilo Code | Depends on the provider you choose | Local extension |
+| [GitHub Copilot](/tools/github-copilot) | github.com chat retention is account lifetime (Actions runner 28 days); Agent Firewall on by default | Cloud (GitHub.com); no GitHub Enterprise Server |
+| [Cursor](/tools/cursor) | No training with Privacy Mode on | Cloud; Self-Hosted Machines move execution only |
+| [Devin Desktop](/tools/windsurf) (ex-Windsurf) | May train by default; paid plans can opt out (ZDR) | Local editor, cloud agents |
+| [Tabnine](/tools/tabnine) (Tricentis) | No training; zero code retention | SaaS, VPC, on-prem, air-gapped |
+| [Zed](/tools/zed) | Not retained by default; providers barred from training | Local editor; local models & BYOK |
+| [Augment Code](/tools/augment-code) | No training on paid plans | Cloud; CMEK, ISO 42001, and data residency listed |
+| [Cody Enterprise](/tools/cody) | Not used to train models | Cloud or self-hosted Sourcegraph |
+| [Cline](/tools/cline), [Kilo Code](/tools/kilo-code), [OpenCode](/tools/opencode) | Depends strictly on the provider or local engine you choose | Local extension / CLI |
+| [Tabby](/tools/tabby) *(archived)* | Your server, your models (unmaintained upstream) | Self-hosted |
 
-Two caveats. Cognition's security docs say data may be used for training by default and that paid plans can opt out, which matters if you stay on Devin Desktop's free tier. Zed's zero-retention promise has an exception for provider safety retention, 30 days or more for Anthropic's covered models.
+Two caveats. Cognition's security docs say data may be used for training by default and only paid plans can opt out, which matters if you stay on Devin Desktop's free tier. Zed's zero-retention promise has an exception for provider safety retention (30 days or more for Anthropic's covered models).
 
 ## How to choose
 
 Match your reason to a pick:
 
 - **Switching editors:** Cursor. Choose Zed to bring your own agents, or Kiro if you're an AWS shop.
-- **Staying in VS Code or JetBrains:** Cline for agents; Kilo Code if you also want autocomplete.
-- **Code can't leave your network:** Tabnine, or Tabby for a small team.
-- **Delegation, not completion:** Claude Code or Codex CLI.
-- **Spending nothing:** Cline or Kilo Code on a local model, or Zed's Personal plan.
+- **Staying in VS Code or JetBrains:** Cline for agents; Kilo Code if you also want inline autocomplete.
+- **Code can't leave your network:** Tabnine (via Tricentis) or Cody Enterprise for managed air-gapped/on-prem, or Cline/Kilo Code/OpenCode 2 with self-hosted Ollama/vLLM.
+- **Delegation, not completion:** Claude Code, OpenCode 2, or Codex CLI (or [best background and async coding agents](/guides/comparisons/best-background-async-coding-agents-2026) for cloud VMs).
+- **Spending nothing:** OpenCode 2 (bundled free starter models), Cline or Kilo Code on a local model, Zed Personal, or Copilot's user BYOK mode.
 
-Trial two candidates on the same repository for a week, using the tasks you'd normally give Copilot, and keep the one whose suggestions you accept most often. For the wider head-to-head, read [Cursor vs Claude Code vs Copilot vs Windsurf](/guides/prompting/cursor-vs-claude-code-vs-copilot-vs-windsurf-2026).
+Trial two candidates on the same repository for a week, using the tasks you'd normally give Copilot, and keep the one whose diffs you merge most cleanly. For the wider head-to-head, read [Cursor vs Claude Code vs Copilot vs Windsurf](/guides/prompting/cursor-vs-claude-code-vs-copilot-vs-windsurf-2026) and [Claude vs GPT vs Gemini for coding](/guides/prompting/claude-vs-gpt-vs-gemini-coding).

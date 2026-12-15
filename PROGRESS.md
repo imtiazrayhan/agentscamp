@@ -1,3 +1,21 @@
+# Tier-1 Coding/Model Guides Refresh, Safari #418 Fix & Inbox Triage — 2026-12-15 — DONE, pushed to master
+
+Goal: triage `agentscamp.com` Resend inbox & sync `docs/paid-placements-log.md`, smoke-test the Paper & Ink redesign (`907d27d`) and fix lingering iOS Safari React #418 hydration risk, and refresh the 6 Nov 25–27 Tier-1 coding and model guides against verified December 2026 primary sources.
+
+## Done
+- **Inbox triage & placement ledger (`docs/paid-placements-log.md`, gitignored):** Audited `agentscamp.com` Resend history; logged newly confirmed paid orders for **SEOmonitor** ($126 net, confirmed Dec 15 `10:49Z`, due within 48h) and **Depot Sandboxes** ($249, confirmed Dec 15 `04:19Z`, draft due within 24–48h), **TinyFish** ($349 draft sent Dec 15 `01:52Z`), **ScreenshotRender** / **AgentRun** / **AnythingMCP** live, and **eroq** / **Thordata** / **Ethane** closed.
+- **Post-redesign live QA & Safari mobile React #418 fix (`src/app/layout.tsx`):** Headless Chrome check (`de-DE` locale) across desktop (`1440px`) and mobile (`390px`) confirmed 0 console errors, 0 broken images, and 0 horizontal overflow across tested live templates. Added `formatDetection` (`telephone`/`date`/`email`/`address`: `false`) to `RootLayout` metadata to stop iOS Safari auto-linking SSR DOM nodes before hydration.
+- **Refreshed 6 Tier-1 coding/model guides to `2026-12-15` (with primary-source verification across vendor docs, GitHub API, and PyPI):**
+  - `src/content/guides/prompting/ai-coding-agents-cli-2026.md`: updated OpenCode 2 (`v2.5.1`, ~233k stars, 200+ providers, bundled free starter models, dropped V1 LSP → Serena MCP), Codex CLI (`rust-v0.177.4`, GPT-6.3 Astra default, paid ChatGPT/API requirement), Gemini CLI (`v0.73.0`, not tuned for Gemini 4), Crush (`v1.0.0`), Qwen Code (`v0.30.2`), Goose (`v1.63.0`), Cline/Kilo Code, added comparison table + 7 verified `sources`.
+  - `src/content/guides/prompting/claude-vs-gpt-vs-gemini-coding.md`: updated GPT-6.3 Astra + Artificial Analysis cost-per-task data (Terminal-Bench 4.1), o-series Oct 23 shutdown, Claude Async Tools GA + Risk Report delay, Gemini 4 Carbon/Neon/Hydrogen (Argon deprecated, 3.8/3.6 Flash, AI Ultra 30-day pilot), DeepSeek-V4.1-Flash-1214, added 3-family matrix + 8 verified `sources`.
+  - `src/content/guides/advanced/llm-context-windows-compared.md`: updated GPT-6.3 Astra, Gemini 4 active/deprecated tiers, DeepSeek-V4.1-Flash-1214, Grok 4.7, open-weight 1M peers, linked table rows + added 6 verified `sources`.
+  - `src/content/guides/prompting/cursor-vs-claude-code-vs-copilot-vs-windsurf-2026.md`: updated Cursor/Grok Build (`@build`, weekly native pool vs prepaid 3rd-party credits), Copilot desktop/CLI/cloud GA/GPT-6.3 Astra/programmatic tool calling/BYOK across IDEs/AI Credits, Devin Desktop (`devin.ai/pricing`), Claude Code Fable 5.2 & Cloud/Self-Hosted beta, added comparison table + 8 verified `sources`.
+  - `src/content/guides/comparisons/best-claude-code-alternatives-2026.md`: fixed false Codex CLI Free/Go claim (requires Plus+ or API key), marked Google Jules as read-only Nov 11 / permanently shutting down Dec 31, updated OpenCode 2, Amp (134-model selector + Orbs), Factory ($0 Free BYOK tier), Kiro (Claude Fable 5.2/Opus 5.5/Sonnet 5.5 + GPT-5.6), Crush `v1.0.0`, and extended 2026 changelog through Dec 14.
+  - `src/content/guides/comparisons/best-github-copilot-alternatives-2026.md`: fixed false Codex CLI Free/Go claim, marked `TabbyML/tabby` archived, noted Tricentis acquisition of Tabnine (July 30, 2026), updated Copilot Oct–Dec releases & multi-IDE BYOK, added OpenCode 2 free terminal pick, linked all 9 rows of the Privacy & Compliance table, and refreshed changelog.
+- **Verification:** `npm run validate` (1,113 valid, 0 warnings), `npm run typecheck`, `npm run lint`, `npm run build` (1,577/1,577 static pages), and `check-external-links.ts` (`OK` across 1,557 pages / 19,017 off-site anchors / 1,742 citations). No CLI republish needed (guides-only).
+
+---
+
 # AI News Series (`/news`) & Scheduled `launchd` Automation — 2026-12-11 — DONE, pushed to master
 
 Goal: launch a dedicated AI News series on AgentsCamp (focused standalone articles for high-signal updates plus weekly & monthly recaps compiled from daily monitoring) powered by local macOS `launchd` jobs invoking headless `agy -p`.
