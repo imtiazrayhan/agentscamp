@@ -1,5 +1,12 @@
 import Link from "next/link";
-import { ArrowUpRight, Search, Kanban, SlidersHorizontal } from "lucide-react";
+import {
+  ArrowUpRight,
+  BarChart3,
+  Film,
+  Kanban,
+  Search,
+  SlidersHorizontal,
+} from "lucide-react";
 import { contentTypes, audiences } from "@/lib/content/registry";
 import { getCountsByType, getByAudience } from "@/lib/content";
 import { Logo } from "@/components/brand/Logo";
@@ -18,6 +25,8 @@ const networkIcons: Record<
   optimizecamp: Search,
   gritship: Kanban,
   sureprompts: SlidersHorizontal,
+  trimstats: BarChart3,
+  framesfield: Film,
 };
 
 const endpoints = [
@@ -175,12 +184,12 @@ export function Footer() {
           </div>
         </div>
 
-        {/* Symmetrical 3-col studio projects strip */}
+        {/* Symmetrical 5-col studio projects strip */}
         <div className="mt-12 border-t border-border pt-8">
           <Eyebrow as="h3" className="mb-4 text-foreground">
             Our projects
           </Eyebrow>
-          <ul className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+          <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
             {network.map((n) => {
               const Icon = networkIcons[n.id];
               return (
@@ -188,26 +197,24 @@ export function Footer() {
                   <Link
                     href={n.url}
                     {...externalLinkProps(n.url)}
-                    className="group flex h-full items-start justify-between gap-3 rounded-lg border border-border bg-background p-4 transition-colors hover:border-border-strong hover:bg-secondary"
+                    className="group flex h-full flex-col justify-between gap-3 rounded-lg border border-border bg-background p-4 transition-colors hover:border-border-strong hover:bg-secondary"
                   >
-                    <span className="flex items-start gap-3">
-                      <Icon
-                        className="mt-0.5 size-4 shrink-0 text-primary"
+                    <span className="flex items-center justify-between gap-2">
+                      <span className="inline-flex items-center gap-2 text-sm font-medium text-foreground transition-colors group-hover:text-primary">
+                        <Icon
+                          className="size-4 shrink-0 text-primary"
+                          aria-hidden
+                        />
+                        {n.name}
+                      </span>
+                      <ArrowUpRight
+                        className="size-3.5 shrink-0 text-muted-foreground transition-colors group-hover:text-primary"
                         aria-hidden
                       />
-                      <span>
-                        <span className="block text-sm font-medium text-foreground transition-colors group-hover:text-primary">
-                          {n.name}
-                        </span>
-                        <span className="mt-0.5 block text-xs leading-relaxed text-muted-foreground">
-                          {n.tagline}
-                        </span>
-                      </span>
                     </span>
-                    <ArrowUpRight
-                      className="size-4 shrink-0 text-muted-foreground transition-colors group-hover:text-primary"
-                      aria-hidden
-                    />
+                    <span className="block text-xs leading-relaxed text-muted-foreground">
+                      {n.tagline}
+                    </span>
                   </Link>
                 </li>
               );

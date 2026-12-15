@@ -44,6 +44,18 @@ export const network = [
     url: "https://sureprompts.com",
     tagline: "Free AI prompt generator & builder",
   },
+  {
+    id: "trimstats",
+    name: "TrimStats",
+    url: "https://trimstats.com",
+    tagline: "Lightweight web, vitals & AI analytics",
+  },
+  {
+    id: "framesfield",
+    name: "FramesField",
+    url: "https://framesfield.com",
+    tagline: "AI video, image & 3D workflows & API rates",
+  },
 ] as const;
 
 export const locale = "en";
