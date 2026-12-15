@@ -85,7 +85,7 @@ export function externalLinkProps(
  * 2026-12-08: add every new paid-placement vendor domain here by default, while
  * honoring pre-existing legacy obligations through their active term.
  */
-const SPONSORED_DOMAINS = ["usestring.ai", "abacus.ai"];
+const SPONSORED_DOMAINS = ["usestring.ai", "abacus.ai", "seomonitor.com"];
 
 /**
  * Pre-2026-12-08 legacy placements on a vendor domain that later bought a new

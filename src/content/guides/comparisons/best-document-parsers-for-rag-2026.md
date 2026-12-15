@@ -5,8 +5,8 @@ seoTitle: "Best PDF & Document Parsers for RAG (2026): LlamaParse Alternatives"
 seoDescription: "Docling, Marker, LlamaParse, Reducto, Mistral OCR and Unstructured compared by license, deployment, OCR and tables, with a pick for every RAG constraint."
 author: "Imtiaz Rayhan"
 date: "2026-09-11"
-updated: "2026-11-27"
-reviewed: "2026-11-27"
+updated: "2026-12-15"
+reviewed: "2026-12-15"
 color: "green"
 topics: ["rag-retrieval", "data-ml", "multimodal-ai"]
 audience: ["ai-engineers", "analysts"]
@@ -74,6 +74,9 @@ sources:
   - title: "Azure Document Intelligence overview"
     url: "https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/overview?view=doc-intel-4.0.0"
     publisher: "Microsoft"
+  - title: "Onymos DocKnow intelligent document processing"
+    url: "https://onymos.com/solutions/intelligent-document-processing/"
+    publisher: "Onymos"
 related: ["tool:docling", "tool:marker", "tool:llamaparse", "tool:reducto", "tool:mistral-ocr", "tool:unstructured", "guide:multimodal-rag-images-pdfs", "guide:vlm-ocr-documents", "guide:best-rag-frameworks-2026"]
 ---
 
@@ -108,16 +111,17 @@ Choose this lane when you'd rather pay per page than operate models, or when you
 
 Choose Unstructured when parsing is one stage in a pipeline that pulls from sources, partitions, enriches, chunks, embeds and writes to a destination, and you want that pipeline managed. Its pricing page lists 40+ connectors across 20+ sources and 20+ destinations, and the platform's Auto strategy routes each page to Fast, High Res or VLM partitioning at runtime. If you only need the parsing step, the library or one of the parsers above is simpler.
 
-### Also on the shortlist: a library and three cloud services
+### Also on the shortlist: a library, cloud services and vertical intake
 
 These come up in the same evaluations but have no page on this site:
 
 - **pymupdf4llm** outputs Markdown, JSON or plain text and detects which pages need OCR. It's AGPL-3.0 or a commercial Artifex license, which rules it out of many closed products.
-- **Azure Document Intelligence** is now part of Azure Content Understanding in Foundry Tools, with v4.0 as the current GA API.
+- **[Azure Document Intelligence](https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/overview?view=doc-intel-4.0.0)** is now part of Azure Content Understanding in Foundry Tools, with v4.0 as the current GA API.
 - **Google Document AI** offers Enterprise Document OCR, Layout Parser, Form Parser and a generative-AI Custom Extractor.
 - **AWS Textract** extracts text, handwriting, layout, tables and forms, and adds a Queries feature.
+- **[Onymos DocKnow](https://onymos.com/solutions/intelligent-document-processing/)** is a healthcare- and clinical-lab intake platform rather than a general RAG parser: it extracts handwritten test requisitions, medical records and insurance cards into existing LIS/LIMS and EHR systems over FHIR and JSON APIs, deploys inside the customer's own cloud or on-prem environment so documents stay within the customer boundary, and lists HIPAA compliance and SOC 2 Type II.
 
-Pick a cloud service when your data and procurement already live in that cloud.
+Pick a cloud service when your data and procurement already live in that cloud, or a vertical intake platform when regulated clinical-lab workflows matter more than general RAG Markdown.
 
 ## The parsers, one at a time
 
