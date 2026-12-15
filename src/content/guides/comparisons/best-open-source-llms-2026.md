@@ -1,38 +1,38 @@
 ---
 title: "Best Open-Source LLMs in 2026: The Open-Weight Families Compared"
-description: "Open-weight LLM families in December 2026: DeepSeek V4.1, Qwen4-35B-A3B & Qwen3.8, Kimi K3.1 Pro, Mistral Large 4, Gemma 4, and Muse with exact licences."
+description: "Dec 2026 open-weight LLMs compared on real VRAM fit, MoE speed vs RAM math, exact model-card licences, and when serverless APIs beat self-hosting."
 seoTitle: "Best Open-Source LLMs in 2026 (Open-Weight Models Compared)"
-seoDescription: "Dec 2026 open-weight LLMs compared with exact model-card licences, GPU sizes, and an interactive licence/hardware filter for 17 checkpoints."
+seoDescription: "Dec 2026 open-weight LLMs compared on real VRAM fit, exact MIT/Apache-2.0 vs custom licences, self-host math, and an interactive filter for 17 checkpoints."
 author: "Imtiaz Rayhan"
 date: 2026-10-20
-updated: 2026-12-14
-reviewed: 2026-12-14
+updated: 2026-12-15
+reviewed: 2026-12-15
 freshness: "tier1"
 color: "green"
-depth: standard
+depth: "cornerstone"
 topics: ["mlops-ai-infra"]
 audience: ["ai-engineers", "developers"]
 tags: ["comparison", "open-source", "open-weights", "llm", "best-of"]
 keywords: ["best open source llm 2026", "open weight models 2026", "deepseek v4.1 license", "qwen4 35b a3b", "kimi k3.1 pro", "gemma 4 apache 2.0", "run open source llm locally"]
-summary: "As of Dec 2026 the strongest open-weight LLMs are DeepSeek V4.1-Flash (MIT), Qwen4-35B-A3B (Apache-2.0) & Qwen3.8-2.4T, Kimi K3.1 Pro, Mistral Large 4, GLM-5.3, Meta Muse, gpt-oss, Gemma 4, Nemotron 3.5 & Granite 4.2. Model-card licence now decides what you can ship — filter all 17 checkpoints by licence, GPU size & modality below."
+summary: "As of Dec 2026, picking an open-weight LLM comes down to two hard filters before benchmarks: licence (MIT/Apache-2.0 vs custom MaaS/revenue clauses) and real VRAM fit (MoEs run at active-parameter speed, yet all total parameters still occupy RAM). Filter all 17 verified checkpoints above or check the hardware-tier reality below."
 keyTakeaways:
-  - "Fully permissive picks across every size tier: DeepSeek V4.1-Flash and GLM-5.3-Flash are MIT; Qwen4-35B-A3B (December 2026, native 1M context), Qwen3.8-27B, Gemma 4, Mistral Small 4, Muse Glimmer 30B, gpt-oss, and Granite 4.2 are Apache-2.0."
-  - "Licences keep tightening at the trillion-parameter top: Kimi K3.1 Pro (2.8T, November 2026), Mistral Large 4 (1.05T / 52B active), GLM-5.3, and Qwen3.8-2.4T all carry custom licences, and MiniMax M3 is non-commercial by default."
-  - "Meta has moved off the Llama brand: Llama 4 (April 2025) is the last Llama, and the 2026 open weights are Muse Glimmer 30B (Apache-2.0) and the gated Muse Spark Open 816B-A42B."
-  - "Specialized Apache-2.0 derivatives are shipping on the newest backbones — including Cloudflare's Clef 2 multimodal decision model built on Qwen4-35B-A3B."
-  - "Vendor benchmark numbers are self-reports on different harnesses; Kimi K3 scores 77.8 on ProgramBench on its own card and 17.5 on DeepSeek's and Z.ai's. Compare within one table only."
-  - "Run GGUF/MLX checkpoints locally with Ollama (which added Apple Silicon support for DeepSeek V4.1 Flash in v0.40.22), llama.cpp, LM Studio, or Jan, and native safetensors weights in production with vLLM or SGLang."
+  - "Do not confuse MoE active parameters with RAM footprint: Qwen4-35B-A3B generates at 3B speed yet still needs ~22–26 GB at 4-bit for its 35B weights plus KV cache, and DeepSeek-V4.1-Flash (8B/16B active) still requires multi-GPU or high-unified-memory capacity for its 552B backbone."
+  - "Clean permissive picks (MIT / Apache-2.0) cover every hardware tier: DeepSeek V4.1-Flash and GLM-5.3-Flash (MIT); Qwen4-35B-A3B (Dec 2026, 1M native context), Qwen3.8-27B, Gemma 4, Mistral Small 4, Muse Glimmer 30B, gpt-oss, and Granite 4.2 (Apache-2.0)."
+  - "Custom licences now dominate trillion-parameter flagships: Kimi K3.1 Pro (2.8T), Qwen3.8-2.4T, Mistral Large 4 (1.05T), GLM-5.3 (744B), and gated Muse Spark Open (816B) all add MaaS or revenue clauses, while MiniMax M3 is non-commercial by default."
+  - "Unless you have strict data residency or high sustained cluster utilization, paying $0.15–$0.70/MTok serverless API rates for DeepSeek V4.1 Flash or Mistral Large 4 beats renting an 8x H200 node by a wide margin."
+  - "Ignore cross-vendor benchmark leaderboards: Kimi K3 reports 77.8 on ProgramBench on its own card while DeepSeek's and Z.ai's cards report it at 17.5 on a differently defined ProgramBench harness."
+  - "Meta retired the Llama brand after Llama 4 (April 2025); its 2026 open weights ship under Muse (Apache-2.0 Muse Glimmer 30B and gated Muse Spark Open 816B-A42B)."
 faq:
   - q: "What is the best open source LLM in 2026?"
-    a: "It depends on licence and hardware more than on a leaderboard. For a permissive licence at frontier scale, DeepSeek V4.1-Flash (MIT) and GLM-5.3-Flash (MIT) lead; for a single GPU or mid-range box, Qwen4-35B-A3B (Apache-2.0, native 1M context), Gemma 4 31B, Qwen3.8-27B, and gpt-oss-120b are all Apache-2.0; for a laptop, Gemma 4 E2B/E4B, gpt-oss-20b, and Granite 4.2 8B. For frontier MoE clusters, Kimi K3.1 Pro, Qwen3.8-2.4T-A95B, Mistral Large 4, and GLM-5.3 lead vendor cards, but each uses its own harness so rerun your own tasks. Use the interactive open-weight LLM filter on this page to narrow all 17 checkpoints by MIT/Apache-2.0 licence, hardware tier, and multimodal support."
+    a: "Filter by hardware and licence before reading any benchmark. On a 24–32 GB laptop or consumer GPU, Qwen4-35B-A3B (Apache-2.0, 1M context, 3B active), Gemma 4 31B, Qwen3.8-27B, and Muse Glimmer 30B lead. On a single 80 GB GPU, gpt-oss-120b (Apache-2.0, MXFP4) and Mistral Small 4 (Apache-2.0) shine. At frontier cluster scale, DeepSeek V4.1-Flash and GLM-5.3-Flash lead the MIT tier, while Kimi K3.1 Pro, Qwen3.8-2.4T, Mistral Large 4, and GLM-5.3 lead under custom licences. Use the interactive filter above to narrow all 17 checkpoints."
+  - q: "Why won't a 552B MoE model fit on my GPU if it only activates 16B parameters?"
+    a: "In a mixture-of-experts (MoE) model, active parameters determine compute and tokens per second, while total parameters still have to live in memory so the router can dispatch tokens to any expert. Even at 4-bit quantization (~0.55–0.65 bytes per parameter plus KV cache), a 552B backbone needs well over 300 GB of memory—meaning multi-GPU servers or a high-RAM unified-memory workstation, not a 24 GB desktop card."
   - q: "Is Llama still open source?"
-    a: "Llama 4 Scout and Maverick (April 5, 2025) are still downloadable under the Llama 4 Community License Agreement, a custom licence with a 700 million monthly-active-user clause, and nothing newer carries the Llama name. Meta's 2026 open weights are branded Muse: Muse Glimmer 30B is Apache-2.0, and Muse Spark Open 816B-A42B is gated under the Muse Model License, which requires a separate agreement for model-as-a-service businesses above a revenue threshold."
+    a: "Llama 4 Scout and Maverick (April 5, 2025) remain downloadable under the custom Llama 4 Community License (which includes a 700M MAU restriction), and Meta has released nothing newer under the Llama name. Meta's 2026 open weights ship under the Muse brand: Muse Glimmer 30B (Apache-2.0) and gated Muse Spark Open 816B-A42B (Muse Model License, requiring a separate agreement for MaaS businesses above a revenue threshold)."
   - q: "Which open-weight LLMs are Apache-2.0 or MIT?"
-    a: "As of December 2026: DeepSeek V4 and V4.1 (MIT), Qwen4-35B-A3B, Qwen3.8-27B, and all of Qwen3.6 and Qwen3.5 (Apache-2.0), GLM-5.3-Flash and GLM-5.2 (MIT), Gemma 4 (Apache-2.0), Mistral Small 4 and Mistral Large 3 (Apache-2.0), gpt-oss (Apache-2.0), Granite 4.x (Apache-2.0), Olmo 3.1 (Apache-2.0), Phi-4 (MIT), Muse Glimmer 30B (Apache-2.0), Cloudflare Clef 2 (Apache-2.0), plus Tencent Hy4-preview, Xiaomi MiMo, Ant Ling-3.1, Meituan LongCat-2.0, Cohere Command A+, and LG K-EXAONE 2.0."
-  - q: "Can I run these models on a laptop?"
-    a: "The small and mid-MoE end, yes. OpenAI states gpt-oss-20b runs within 16GB of memory; Gemma 4 E2B and E4B are the small end of that family; Granite 4.2 ships 3B and 8B; Qwen4-35B-A3B activates only 3B parameters per token; and Meta describes Muse Glimmer 30B as purpose-built for consumer hardware. Anything with hundreds of billions of total parameters needs server GPUs: gpt-oss-120b fits a single 80GB GPU, and Muse Spark Open needs at least 700GB of VRAM at NVFP4 per its card."
+    a: "As of December 2026: DeepSeek V4 and V4.1 (MIT), Qwen4-35B-A3B, Qwen3.8-27B, and all Qwen3.6/3.5 checkpoints (Apache-2.0), GLM-5.3-Flash and GLM-5.2 (MIT), Gemma 4 (Apache-2.0), Mistral Small 4 and Large 3 (Apache-2.0), gpt-oss (Apache-2.0), Granite 4.x (Apache-2.0), Olmo 3.1 (Apache-2.0), Phi-4 (MIT), Muse Glimmer 30B (Apache-2.0), and Cloudflare Clef 2 (Apache-2.0), alongside Tencent Hy4-preview, Xiaomi MiMo-V2.6-Pro, Ant Ling-3.1-flash, Meituan LongCat-2.0, Cohere Command A+, and LG K-EXAONE 2.0."
   - q: "Is DeepSeek V4.1 open source?"
-    a: "Its weights are open under the MIT licence; every V4 and V4.1 instruct card states the repository and weights are MIT-licensed. The newest checkpoint is DeepSeek-V4.1-Flash-1017 (October 17, 2026) with a 1M-token context and image input. DeepSeek V4.1-Pro has been named but not released; DeepSeek continues to serve V4-Pro-0813 on its API as of December 2026."
+    a: "Its weights and repository are MIT-licensed across every V4 and V4.1 instruct card. The newest downloadable checkpoint is DeepSeek-V4.1-Flash-1017 (October 17, 2026) with 1M context and image input. DeepSeek V4.1-Pro has been named but has no downloadable repository; DeepSeek continues serving V4-Pro-0813 via API as of December 2026."
 sources:
   - title: "DeepSeek-V4.1-Flash-1017 model card"
     url: "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017"
@@ -82,104 +82,100 @@ sources:
   - title: "Granite 4.2 30B model card"
     url: "https://huggingface.co/ibm-granite/granite-4.2-30b"
     publisher: "IBM"
-related: ["tool:ollama", "tool:vllm", "tool:sglang", "tool:open-webui", "tool:llama-cpp", "tool:lm-studio", "glossary:open-weights", "glossary:gguf", "glossary:mixture-of-experts", "guide:best-local-llm-tools-2026", "guide:self-host-vs-api-llm", "guide:choosing-the-right-model"]
+related: ["tool:ollama", "tool:vllm", "tool:sglang", "tool:open-webui", "tool:llama-cpp", "tool:lm-studio", "glossary:open-weights", "glossary:gguf", "glossary:mixture-of-experts", "guide:best-local-llm-tools-2026", "guide:self-host-vs-api-llm", "guide:llm-api-pricing-2026", "guide:choosing-the-right-model"]
 ---
-"Open source LLM" is what people search for; "open weights" is what they get, and in 2026 the gap between the two is the story. Every family below publishes a downloadable checkpoint on [Hugging Face](/tools/hugging-face), but the licence on the card now runs from Apache-2.0 and MIT through custom community licences with revenue clauses to non-commercial terms. Use the **interactive open-weight filter** above to narrow all 17 checkpoints by licence, GPU size tier, and multimodality, or inspect every family's exact model-card details below. Benchmark figures are vendor self-reports on different harnesses, never compared across vendors here; dates are the vendor's where a dated post exists and Hugging Face's otherwise.
 
-## The open-weight families at a glance
+Engineers search for "best open-source LLM," open [Hugging Face](/tools/hugging-face), grab a 700-billion-parameter checkpoint off a leaderboard—and immediately hit two brick walls: **it will not fit on the hardware they have**, and **the LICENSE file quietly bans their business model**.
 
-| Family (lab) | Newest open release and date | Size (total / active) | Context | Licence as the card states it | Modality | Download |
+In December 2026, raw benchmark scores are the *last* filter you should apply. First filter by **licence** (MIT/Apache-2.0 vs custom MaaS/revenue clauses vs non-commercial), then filter by **real VRAM footprint** (remembering that [mixture-of-experts](/glossary/mixture-of-experts) active counts decide speed, while *total* parameters still eat memory), and only then test the remaining 2–3 models on your own prompts. Use the **interactive open-weight filter** above to narrow all 17 verified checkpoints, or work through the hardware and family breakdown below.
+
+## Hardware reality: what actually fits on your machine
+
+Before falling in love with a trillion-parameter flagship, map the checkpoint to the memory you actually own or rent. As a quick sizing rule, 4-bit quantization takes roughly **0.55–0.65 GB per billion total parameters** before KV cache overhead, FP8 takes **~1.0–1.1 GB/B**, and BF16 takes **~2.0 GB/B**:
+
+| Hardware tier | Practical weight budget (4-bit / FP8) | Strongest permissive picks (`MIT` / `Apache-2.0`) | Watch-out |
+| --- | --- | --- | --- |
+| **16 GB laptop / single 16 GB GPU** | Up to ~20B total at Q4 | `Gemma 4 E2B / E4B / 12B`, `gpt-oss-20b` (card confirms ≤16 GB), `Granite 4.2 8B` | Long contexts (>32K) quickly eat remaining RAM via KV cache |
+| **24–32 GB consumer GPU / 36–48 GB Mac** | ~27B–35B total at Q4 | **`Qwen4-35B-A3B`** (3B active, native 1M ctx), `Gemma 4 31B`, `Qwen3.8-27B`, `Muse Glimmer 30B`, `Granite 4.2 30B` | `Qwen4-35B-A3B` streams at 3B speed—the sweet spot for local coding agents |
+| **Single 80 GB server GPU (A100 / H100)** | ~110B–128B at FP4/Q4 or ~30B at BF16 | **`gpt-oss-120b`** (MXFP4 fits 1× 80 GB per card), `Mistral Small 4` (119B/6.5B), `Nemotron 3.5 Super VL 120B` *(OpenMDW-1.1)* | Watch `gpt-oss` harmony-format requirement in serving templates |
+| **Multi-GPU server (4×–8× H100/H200/B200)** | 320B to 2.8T MoEs | **`DeepSeek-V4.1-Flash`** (552B, MIT), **`GLM-5.3-Flash`** (320B, MIT); custom-licence: `Mistral Large 4` (1.05T), `GLM-5.3` (744B), `Muse Spark Open` (≥700 GB NVFP4), `Qwen3.8-2.4T`, `Kimi K3.1 Pro` (2.8T) | **Self-host math check:** at $0.15–$0.70/MTok serverless APIs, renting 8× GPUs only beats APIs under air-gapped compliance or heavy 24/7 utilization |
+
+That last line trips up a surprising number of teams. Just because `DeepSeek-V4.1-Flash` or `Mistral Large 4` is downloadable does not mean self-hosting it saves money. Serverless providers already serve DeepSeek V4.1 Flash at **$0.30/$1.20** ($0.15/$0.60 direct off-peak) and Mistral Large 4 at **$0.70/$2.10** (see [LLM API Pricing in 2026](/guides/advanced/llm-api-pricing-2026)). Unless you need air-gapped data privacy, custom RL fine-tunes, or sustained >50% GPU cluster load, renting multi-GPU nodes to host 500B–2.8T MoEs costs more than calling the hosted open-weight API.
+
+## All open-weight families at a glance (December 2026)
+
+| Family (lab) | Newest downloadable checkpoint | Size (total / active) | Context | Model-card licence | Modality | Hub |
 | --- | --- | --- | --- | --- | --- | --- |
-| [DeepSeek](/tools/deepseek) V4.1 | V4.1-Flash-1017 (2026-10-17, vendor) | 552B backbone / 8B prefill, 16B decode | 1M | `mit` ("MIT License") | text + image | [deepseek-ai](https://huggingface.co/deepseek-ai) |
-| Qwen4 & Qwen3.8 (Alibaba) | Qwen4-35B-A3B (2026-12-03, HF); Qwen3.8-2.4T-A95B (2026-08-12); Qwen3.8-27B (2026-08-14) | 35B / 3B; 2.4T / 95B; 27B dense | 1M native (Qwen4); 262,144 native ext. to ~1M (Qwen3.8) | Qwen4-35B-A3B & 3.8-27B: `apache-2.0`; 3.8-2.4T: `other`, "Qwen3.8-Max License" | Qwen4 & 3.8-27B multimodal; 3.8-2.4T text only | [Qwen](https://huggingface.co/Qwen) |
-| GLM-5.3 (Z.ai) | GLM-5.3 (2026-08-18, vendor); GLM-5.3-Flash (2026-08-26) | 744B / 40B; Flash 320B / 18B | 1M (128K max output) | GLM-5.3: `other`, "GLM-5.3 License"; Flash: `mit` | GLM-5.3 text only; Flash image, video, text, file | [zai-org](https://huggingface.co/zai-org) |
-| Kimi K3.1 & K3 (Moonshot AI) | Kimi-K3.1-Pro (2026-11-02, HF); Kimi-K3 (2026-07-27, HF) | 2.8T / ~104B | 1,048,576 | `other`, "kimi-k3.1-pro" / "Kimi K3 License" | text + image | [moonshotai](https://huggingface.co/moonshotai) |
-| MiniMax M3 | MiniMax-M3 (2026-06-12, HF) | about 428B / 23B | 1M | `other`, "MiniMax Community License" (non-commercial by default) | text, image, video | [MiniMaxAI](https://huggingface.co/MiniMaxAI) |
-| Meta Muse | Muse Spark Open 816B-A42B (2026-10-15, card); Muse Glimmer 30B (August 2026, card) | 816B / 42B; 29.6B dense | 1M at inference; 131,072+ | Spark Open: `other`, "Muse Model License" (gated); Glimmer: `apache-2.0` | Spark Open text, image, video, audio; Glimmer text + image | [meta-models](https://huggingface.co/meta-models) |
-| Meta Llama 4 | Llama 4 Scout and Maverick (2025-04-05, card) | 109B / 17B; 400B / 17B | 10M; 1M | `other`, "Llama 4 Community License Agreement" (gated) | text + image | [meta-llama](https://huggingface.co/meta-llama) |
-| Mistral AI | Mistral Large 4 (open weights late Oct 2026); Medium 3.5 (2026-05-22); Small 4 (2026-03-16) | Large 4: 1.05T / 52B; Medium 3.5: 128B dense; Small 4: 119B / 6.5B | 256k+ | Large 4: Mistral Ecosystem Open-Weight License (modified MIT, MaaS restricted); Medium 3.5: Modified MIT; Small 4: `apache-2.0` | native multimodal (Large 4); text + image | [mistralai](https://huggingface.co/mistralai) |
-| OpenAI gpt-oss | gpt-oss-120b and gpt-oss-20b (2025-08-04, HF) | 117B / 5.1B; 21B / 3.6B | 131,072 (config.json) | `apache-2.0` | text only | [openai](https://huggingface.co/openai) |
-| Google Gemma 4 | E2B, E4B, 26B A4B, 31B (2026-03-31 release log, blogs 2026-04-02); 12B (2026-06-03) | 30.7B dense; 25.2B / 3.8B; 11.95B | 256K (12B, 26B, 31B); 128K (E2B, E4B) | `apache-2.0` | text + image (audio on E2B, E4B, 12B) | [google](https://huggingface.co/google) |
-| NVIDIA Nemotron 3.5 | Super VL 120B-A12B and Bolt 74B-A9B (2026-10-15, card) | 120B / 12B; 74B / 9B | up to 1M; up to 256K | `openmdw-1.1` ("OpenMDW License Agreement v1.1") | text, image, video | [nvidia](https://huggingface.co/nvidia) |
-| IBM Granite 4.2 | Granite 4.2 3B, 8B, 30B (2026-08-25, card) | dense 3B, 8B, 30B | 128K native, extension to 512K | `apache-2.0` | text | [ibm-granite](https://huggingface.co/ibm-granite) |
-| Ai2 OLMo | Olmo 3.1 32B Think and Instruct (2025-12-12, blog) | 32B dense | 65,536 | `apache-2.0` (weights, data, code) | text | [allenai](https://huggingface.co/allenai) |
+| [DeepSeek](/tools/deepseek) V4.1 | `V4.1-Flash-1017` (Oct 17, 2026) | 552B / 8B prefill, 16B decode | 1M | `mit` | text + image | [deepseek-ai](https://huggingface.co/deepseek-ai) |
+| Qwen4 & Qwen3.8 (Alibaba) | `Qwen4-35B-A3B` (Dec 3, 2026); `3.8-2.4T-A95B` (Aug 12); `3.8-27B` (Aug 14) | 35B / 3B; 2.4T / 95B; 27B dense | 1M native (Qwen4); 262K→1M (3.8) | Qwen4-35B & 3.8-27B: `apache-2.0`; 3.8-2.4T: custom | Qwen4 & 27B multimodal; 2.4T text | [Qwen](https://huggingface.co/Qwen) |
+| GLM-5.3 (Z.ai) | `GLM-5.3` (Aug 18, 2026); `GLM-5.3-Flash` (Aug 26) | 744B / 40B; Flash 320B / 18B | 1M (128K out) | GLM-5.3: custom; Flash: `mit` | 5.3 text; Flash text, image, video, file | [zai-org](https://huggingface.co/zai-org) |
+| Kimi K3.1 & K3 (Moonshot AI) | `Kimi-K3.1-Pro` (Nov 2, 2026); `Kimi-K3` (Jul 27) | 2.8T / ~104B | 1,048,576 | Custom (`kimi-k3.1-pro` / Kimi K3) | text + image | [moonshotai](https://huggingface.co/moonshotai) |
+| MiniMax M3 | `MiniMax-M3` (Jun 12, 2026) | ~428B / 23B | 1M | Custom (non-commercial by default) | text, image, video | [MiniMaxAI](https://huggingface.co/MiniMaxAI) |
+| Meta Muse | `Muse-Spark-Open-816B-A42B` (Oct 15, 2026); `Glimmer-30B` (Aug 2026) | 816B / 42B; 29.6B dense | 1M; 131K+ | Spark Open: gated custom; Glimmer: `apache-2.0` | Spark: text/img/vid/audio; Glimmer: text+img | [meta-models](https://huggingface.co/meta-models) |
+| Meta Llama 4 | Scout & Maverick (Apr 5, 2025) | 109B / 17B; 400B / 17B | 10M; 1M | Custom (700M MAU clause, gated) | text + image | [meta-llama](https://huggingface.co/meta-llama) |
+| Mistral AI | Large 4 (late Oct 2026); Medium 3.5 (May 22); Small 4 (Mar 16) | 1.05T / 52B; 128B dense; 119B / 6.5B | 256K+ | Large 4: modified MIT (MaaS restricted); Med 3.5: modified MIT; Small 4: `apache-2.0` | Native multimodal (Large 4); text + image | [mistralai](https://huggingface.co/mistralai) |
+| OpenAI gpt-oss | `gpt-oss-120b` & `20b` (Aug 4, 2025) | 117B / 5.1B; 21B / 3.6B | 131,072 | `apache-2.0` | text | [openai](https://huggingface.co/openai) |
+| Google Gemma 4 | E2B, E4B, 12B, 26B A4B, 31B (Mar–Jun 2026) | 30.7B dense; 25.2B / 3.8B; 11.95B | 256K (12–31B); 128K (E2B/E4B) | `apache-2.0` | text + image (+ audio on E2B/E4B/12B) | [google](https://huggingface.co/google) |
+| NVIDIA Nemotron 3.5 | Super VL `120B-A12B` & Bolt `74B-A9B` (Oct 15, 2026) | 120B / 12B; 74B / 9B | up to 1M / 256K | `openmdw-1.1` | text, image, video | [nvidia](https://huggingface.co/nvidia) |
+| IBM Granite 4.2 | 3B, 8B, 30B (Aug 25, 2026) | 3B, 8B, 30B dense | 128K→512K | `apache-2.0` | text | [ibm-granite](https://huggingface.co/ibm-granite) |
+| Ai2 OLMo | Olmo 3.1 32B Think & Instruct (Dec 12, 2025) | 32B dense | 65,536 | `apache-2.0` (weights + data + code) | text | [allenai](https://huggingface.co/allenai) |
 
-Not downloadable as of December 2026: DeepSeek V4.1-Pro (named, no repository) and Qwen3.7-Plus (hosted only; no `Qwen/Qwen3.7*` repository exists). Mistral Large 4 weights shipped in late October, Kimi K3.1 Pro weights landed in November, and Qwen4's first open-weight checkpoint (`Qwen4-35B-A3B`) arrived in early December 2026.
+Not downloadable as of December 2026: **DeepSeek V4.1-Pro** (named, no repo; DeepSeek still serves V4-Pro-0813 via API) and **Qwen3.7-Plus** (hosted only).
 
-## DeepSeek V4 and V4.1
+## Family-by-family engineering breakdown
 
-Every V4 and V4.1 instruct card states "This repository and the model weights are licensed under the MIT License," which makes [DeepSeek](/tools/deepseek) the most permissively licensed frontier-scale family. The current model, DeepSeek-V4.1-Flash-1017, is "a minor update to DeepSeek-V4.1-Flash": a multimodal [mixture-of-experts](/glossary/mixture-of-experts) model with 552B backbone parameters that activates 8B per token during prefill and 16B during decode, a 1M-token context, and a reasoning effort setting from 1 to 100. Card figures for the 1017 release: Terminal-Bench 4.0 42.3, DeepSWE v1.1 77.0, HLE without tools 42.6. V4-Pro (1.6T / 49B) stays on the API: DeepSeek reversed its September plan to route V4-Pro requests to V4.1-Flash, and its pricing page continues to list V4-Pro-0813 as of December 2026.
+### DeepSeek V4.1: the permissive frontier anchor
 
-## Qwen4, Qwen3.8, 3.6 and 3.5 (Alibaba)
+Every V4 and V4.1 instruct checkpoint carries a clean **MIT License**, making [DeepSeek](/tools/deepseek) the easiest legal approval at frontier MoE scale. `DeepSeek-V4.1-Flash-1017` runs a 552B multimodal backbone activating 8B parameters during prefill and 16B during decode across a 1M window, with tunable reasoning effort (1–100). Self-reported card marks: Terminal-Bench 4.0 42.3, DeepSWE v1.1 77.0, HLE (no tools) 42.6. If you want frontier open weights with zero SaaS/MaaS legal negotiation, start here.
 
-Alibaba opened the **Qwen4** generation on December 3, 2026 with **Qwen4-35B-A3B** (plus an FP8 serving variant) under **Apache-2.0**: a natively multimodal hybrid linear-and-sparse-attention MoE (35B total / 3B active parameters, Gated DeltaNet + Qwen Sparse Attention) with a native 1M-token context window and adjustable reasoning effort. It is already serving as a base for specialized open-weight derivatives such as [Cloudflare's Apache-2.0 Clef 2 decision model](/news/2026-12-14-cloudflare-clef-2-open-weight-decision-model).
+### Qwen4 and Qwen3.8: best local MoE, split licence at 2.4T
 
-At the trillion-parameter tier, **Qwen3.8** still carries the largest open Qwen weights — and the licence split matters: Qwen3.8-27B and every Qwen3.6 and Qwen3.5 checkpoint are Apache-2.0, while the 2.4T-A95B flagship ships under a custom "Qwen3.8-Max License" and Qwen3.8-Flash-Next (125B with 6B active) under the "Qwen Community License 1.0." Native context on Qwen3.8 is 262,144 tokens, extensible to about one million; the 2.4T model is text-only and "requires thinking mode for all interactions." Card figures for Qwen3.8-27B: Terminal Bench 2.1 (Terminus) 73.0, SWE-bench Pro 61.7, GPQA Diamond 89.2. The flagship card's column is labelled "Qwen3.8-Max," the hosted version of the 2.4T checkpoint: Terminal Bench 2.1 86.6, SWE-bench Pro 67.7, GPQA Diamond 92.6.
+Alibaba kicked off Qwen4 on December 3, 2026 with **`Qwen4-35B-A3B`** (plus an FP8 variant) under **Apache-2.0**: a natively multimodal hybrid linear-and-sparse-attention MoE (Gated DeltaNet + Qwen Sparse Attention) with a **native 1M context window** and only **3B active parameters**. That combination makes it the most practical single-workstation / Mac Studio coding and agent checkpoint of late 2026—and it is already spawning Apache-2.0 derivatives like [Cloudflare's Clef 2 decision model](/news/2026-12-14-cloudflare-clef-2-open-weight-decision-model).
 
-## GLM-5.3 and GLM-5.3-Flash (Z.ai)
+At trillion-parameter scale, watch the licence line carefully: `Qwen3.8-27B` (262K→1M context; card: SWE-bench Pro 61.7, GPQA Diamond 89.2) and all Qwen3.6/3.5 checkpoints stay Apache-2.0, while **`Qwen3.8-2.4T-A95B`** (text-only, always-on thinking; card: Terminal Bench 2.1 86.6, SWE-bench Pro 67.7, GPQA Diamond 92.6) sits under the custom `Qwen3.8-Max License`, and `Qwen3.8-Flash-Next` (125B/6B) uses `Qwen Community License 1.0`.
 
-GLM-5.3 "uses the same base model as GLM-5.2," a 744B / 40B MoE, and Z.ai calls it "the most capable open-weights model for coding, with a 50% improvement over GLM-5.2 on our in-house Z.ai Code Bench." Card figures: Terminal Bench 2.1 88.2, DeepSWE v1.1 66.9, CyberGym 84.5. It is text-only with a 1M context, and reasoning cannot be disabled. The licence changed with this release: GLM-5, 5.1, 5.2 and GLM-5.3-Flash are MIT, while GLM-5.3 ships under a custom "GLM-5.3 License." GLM-5.3-Flash, "the first natively multimodal model in the GLM-5 series" at 320B / 18B with image, video, text and file input, is the MIT-licensed pick.
+### GLM-5.3 and GLM-5.3-Flash: pick Flash for MIT and multimodality
 
-## Kimi K3.1 Pro and Kimi K3 (Moonshot AI)
+Z.ai kept **`GLM-5.3-Flash`** (320B / 18B active, natively multimodal across text, image, video, and files) on **MIT**, while moving the 744B / 40B text-only flagship **`GLM-5.3`** (always-on reasoning; card: Terminal Bench 2.1 88.2, DeepSWE v1.1 66.9, CyberGym 84.5) onto a custom `GLM-5.3 License`. For most self-hosting teams, Flash is the cleaner choice—half the hardware footprint, multimodal, and unrestricted MIT.
 
-Moonshot AI followed July's **Kimi K3** (2.8T total / 104B active, 1,048,576-token context, MXFP4 quantization-aware-trained weights) with open weights for **Kimi-K3.1-Pro** (`moonshotai/Kimi-K3.1-Pro`, November 2, 2026) — the same 2.8T-class multimodal MoE post-trained from Kimi K3 with large-scale joint reinforcement learning targeting coding, financial research, factual accuracy, and 3D tasks. Both checkpoints sit under custom Moonshot licences (`kimi-k3.1-pro` / "Kimi K3 License", replacing the Modified MIT used through K2.7-Code). K3's card reports GPQA Diamond 93.5, Terminal-Bench 2.1 88.3, DeepSWE 67.5, BrowseComp 91.2, and ProgramBench 77.8 — while DeepSeek's and Z.ai's cards report K3 at 17.5 on a differently defined ProgramBench, underlining why cross-vendor benchmark comparisons fail.
+### Kimi K3.1 Pro and Kimi K3: maximum scale, maximum harness skepticism
 
-## MiniMax M3
+Moonshot AI followed July's 2.8T / 104B **Kimi K3** (MXFP4 QAT, 1M context) with **`Kimi-K3.1-Pro`** on November 2, 2026—RL post-trained for coding, financial research, factual accuracy, and 3D tasks—both under custom Moonshot licences (`kimi-k3.1-pro` / Kimi K3 License, replacing earlier Modified MIT terms). K3 also illustrates why comparing self-reported benchmark cards across labs is useless: Moonshot's card lists K3 at **77.8 on ProgramBench**, while DeepSeek's and Z.ai's cards score K3 at **17.5** on a differently configured ProgramBench harness. Test on your own evals before provisioning multi-node 2.8T hardware.
 
-MiniMax-M3 is "a native multimodal model with 1M context" at roughly 428B total and 23B active parameters, with text, image and video input and a `thinking` parameter that can be enabled, adaptive or disabled. Its benchmark figures exist only as an image on the card (SWE-Bench Verified 80.5 "using Claude Code as the scaffolding"). The licence is why M3 sits lower on shortlists: the MiniMax Community License grants rights "for non-commercial purposes," and commercial use requires displaying "Built with MiniMax M3" and written authorization above a yearly revenue threshold of 20 million US dollars. Its predecessor M2.7 is under a "NON-COMMERCIAL LICENSE" outright.
+### Meta: Llama is frozen, Muse is the 2026 line
 
-## Meta: Llama 4 and the Muse line
+Llama 4 Scout and Maverick (April 2025, 700M MAU custom licence) are the final Llama-branded weights. Meta's 2026 open weights live under `meta-models` as **Muse**: **`Muse Glimmer 30B`** (Apache-2.0, dense 29.6B with a perception encoder, explicitly distilled for consumer-hardware agent tasks; card SWE-Bench Verified 76.0) is a genuine drop-in local option, while **`Muse Spark Open 816B-A42B`** (October 2026, full text/image/video/audio, 1M context; card GPQA Diamond 89.0, OSWorld Verified 80.4) is gated under the custom Muse Model License and requires **≥700 GB VRAM at NVFP4 (2 TB BF16)** per its own card.
 
-Llama 4 Scout and Maverick (April 5, 2025) remain the last models branded Llama, under the "Llama 4 Community License Agreement" with its 700 million monthly-active-user clause; nothing newer exists under `meta-llama`. Meta's 2026 open weights are branded Muse and live under `meta-models`. Muse Glimmer is "a 30-billion-parameter causal language model with a dedicated perception encoder, distilled from Muse Spark and purpose-built for autonomous agentic tasks on consumer hardware," Apache-2.0, with a card figure of SWE-Bench Verified 76.0. Muse Spark Open (October 15, 2026) is "an 816B total/42B active parameter open weights model with a context window of 1M tokens," gated under the "Muse Model License" and "requires a GPU with at least 700GB of VRAM for NVFP4 and 2TB for BF16." Card figures at xhigh effort: GPQA Diamond 89.0, OSWorld Verified 80.4.
+### Mistral Small 4, Medium 3.5, and Large 4
 
-## Mistral Small 4, Medium 3.5 and Large 4
+Behind [Mistral Vibe](/tools/mistral-vibe), Mistral spans three licence tiers: **`Mistral Small 4`** (119B / 6.5B active, 256K context, multimodal) is clean **Apache-2.0**; **`Mistral Medium 3.5`** (128B dense; card SWE-Bench Verified 77.6%) uses Modified MIT; and **`Mistral Large 4`** ("Le Chonk", 1.05T / 52B active, open weights released late October 2026) ships under the **Mistral Ecosystem Open-Weight License**—broadly commercial for apps, while restricting third-party model-as-a-service resale.
 
-Mistral's assistant is [Mistral Vibe](/tools/mistral-vibe), formerly Le Chat. Mistral Small 4 (March 16, 2026) unifies "Magistral for reasoning, Pixtral for multimodal, and Devstral for agentic coding, into a single, versatile model": 119B total, 6.5B active, 256k context, text and image input, Apache-2.0. Mistral Medium 3.5 (May 22, 2026) is a dense 128B model "released as open weights, under a modified MIT license," which Mistral says "scores 77.6% on SWE-Bench Verified." Mistral Large 4 ("Le Chonk"), a 1.05-trillion-parameter natively multimodal MoE model with 52 billion active parameters, launched as a preview API on October 6, 2026 and released its open weights in late October 2026 following additional RL targeting agentic coding and cybersecurity, under the **Mistral Ecosystem Open-Weight License** (a modified MIT licence permitting broad commercial use while restricting managed model-as-a-service hosting).
+### Gemma 4, gpt-oss, Nemotron 3.5, Granite 4.2, and MiniMax M3
 
-## gpt-oss (OpenAI)
+- **Google Gemma 4 (`apache-2.0`):** Google reversed its custom-terms history here—all five Gemma 4 sizes (E2B, E4B, 12B, 26B A4B, and 31B dense; configurable thinking + function calling; 31B card: LiveCodeBench v6 80.0%, GPQA Diamond 84.3%) are OSI-approved Apache-2.0 (Gemma 3/3n stay on custom terms). One of the cleanest local/edge families available.
+- **OpenAI `gpt-oss` (`apache-2.0`):** `gpt-oss-120b` (117B/5.1B, fits one 80 GB GPU in MXFP4) and `gpt-oss-20b` (21B/3.6B, fits 16 GB) remain strong Apache-2.0 text workhorses—just remember they require OpenAI's harmony prompt format and have seen no refresh since August 2025.
+- **NVIDIA Nemotron 3.5 (`openmdw-1.1`):** Hybrid Mamba-2 + MoE checkpoints (`Super VL 120B-A12B` and `Bolt 74B-A9B`, October 2026; Super VL card: LiveCodeBench v6 88.22, SWE-bench Verified 71.10) backed by open training recipes and data under the Linux Foundation's OpenMDW-1.1 licence.
+- **IBM Granite 4.2 (`apache-2.0`):** Conservative enterprise dense checkpoints (3B, 8B, 30B; 128K→512K context; built-in thinking and tool calling) with zero licence ambiguity.
+- **MiniMax M3 (skip for commercial self-hosting):** Capable ~428B/23B multimodal MoE (1M context; card SWE-Bench Verified 80.5), but its Community License is **non-commercial by default** and requires visible "Built with MiniMax M3" attribution plus written authorization above $20M annual revenue.
+- **Other verified checkpoints (Dec 2026):** Ai2's **Olmo 3.1 32B** remains the gold standard for full open-source transparency (Apache-2.0 weights + Dolma 3/Dolci datasets + training code, with a 72.6B/4.1B Olmo MoE previewed in December 2026—see our [week 50 recap](/news/weekly-recap-2026-w50)); Microsoft's newest Phi stays at **Phi-4-reasoning-vision-15B** (MIT, March 2026); plus verified permissive releases from Tencent (`Hy4-preview`, Apache-2.0), Xiaomi (`MiMo-V2.6-Pro`, MIT), Ant (`Ling-3.1-flash`, MIT), Meituan (`LongCat-2.0`, MIT), Cohere (`Command A+`, Apache-2.0), LG (`K-EXAONE 2.0`, Apache-2.0), and Arcee (`Trinity-Large-Thinking`, OpenMDW-1.1).
 
-gpt-oss-120b ("117B parameters with 5.1B active parameters") and gpt-oss-20b ("21B parameters with 3.6B active parameters") are Apache-2.0, text-only, and trained on OpenAI's harmony response format, which the card says they "should only be used with." MXFP4 post-training lets the 120b run on a single 80GB GPU and the 20b within 16GB of memory; context is 131,072 tokens per config.json. Benchmark figures are not stated on the model card, and there has been no new gpt-oss release since August 2025.
+## Licence traps to check in the actual LICENSE file
 
-## Gemma 4 (Google DeepMind)
+Never trust the Hugging Face tag alone—multiple frontier cards tag `other` and bury commercial triggers inside `LICENSE`:
 
-Gemma 4 is the counter-trend: Google calls it "the first in the Gemmaverse to be released under the OSI-approved Apache 2.0 license." Five sizes ship: E2B, E4B, 12B, 26B A4B (25.2B total, 3.8B active) and 31B dense (30.7B), all with "configurable thinking modes" and native function calling. Card figures for the 31B: MMLU Pro 85.2%, GPQA Diamond 84.3%, LiveCodeBench v6 80.0%. Gemma 3 and 3n stay under the Gemma Terms of Use.
+- **Safe for any commercial product (including MaaS hosting):** `mit` and `apache-2.0` rows (`DeepSeek V4.1-Flash`, `GLM-5.3-Flash`, `Qwen4-35B-A3B`, `Qwen3.8-27B`, `Gemma 4`, `Mistral Small 4`, `Muse Glimmer 30B`, `gpt-oss`, `Granite 4.2`, `Olmo 3.1`).
+- **Fine for internal/app use, legal review required if you resell inference or operate at large scale:** `Qwen3.8-2.4T` (attribution >100M MAU or $20M monthly revenue; separate MaaS licence >$50M/12 mo), `Kimi K3/K3.1 Pro` (separate MaaS agreement >$20M revenue), `Muse Spark Open` (notification + "Built with Muse Spark Open" >$20M), `Mistral Large 4` (MaaS restricted), `GLM-5.3` (Z.ai security review for MaaS >$10B), and `OpenMDW-1.1` (`Nemotron 3.5`, `Trinity`).
+- **Non-commercial by default:** `MiniMax M3` and `M2.7`.
 
-## Nemotron 3 and 3.5 (NVIDIA)
+## Serving stack: local vs production
 
-NVIDIA describes Nemotron as "a family of open models with open weights, training data, and recipes." The 2026 line is hybrid Mamba-2 plus MoE: Nemotron 3 Ultra 550B-A55B (June 4, 2026), Nemotron 3.5 Lightning 30B-A3B (August 11) and, on October 15, Nemotron 3.5 Super VL 120B-A12B and Bolt 74B-A9B. Nemotron 3 Ultra and every 3.5 model use the Linux Foundation's OpenMDW License Agreement v1.1; Nemotron 3 Nano and Super stayed on the NVIDIA Nemotron Open Model License. Card figures for 3.5 Super VL: GPQA-Diamond 89.52, LiveCodeBench v6 88.22, SWE-bench Verified 71.10, SWE-bench Pro 51.78.
+- **Laptop / single workstation:** [Ollama](/tools/ollama) (v0.40.22 in December 2026 added Apple Silicon MLX support for DeepSeek V4.1 Flash and disk-backed conversation paging), [llama.cpp](/tools/llama-cpp) (`llama serve -hf ...`), [LM Studio](/tools/lm-studio), or [Jan](/tools/jan) running [GGUF](/glossary/gguf) or MLX weights, optionally behind [Open WebUI](/tools/open-webui). Full desktop breakdown in [Best Tools for Running LLMs Locally](/guides/comparisons/best-local-llm-tools-2026).
+- **Production multi-user GPU serving:** [vLLM](/tools/vllm) and [SGLang](/tools/sglang) remain the standard—even [Cloudflare's open-source Rust Infire reference engine](/news/2026-12-13-cloudflare-open-sources-infire-rust-inference-engine) points production operators back to them. Always pass the model family's tool-call and reasoning parsers (for example `vllm serve Qwen/Qwen3.8-27B --reasoning-parser qwen3 --enable-auto-tool-choice --tool-call-parser qwen3_coder`), and stick to native safetensors/FP8 rather than vLLM's experimental GGUF plugin.
 
-## Granite 4.2 (IBM)
+## Practical shortlist
 
-Granite 4.2 (August 25, 2026) comes in dense 3B, 8B and 30B sizes with built-in thinking, "Reasoning-Augmented Tool Calling," and 128K native context with extension to 512K. IBM states "All Granite models are released under the Apache 2.0 license, enabling unrestricted commercial and academic use." Card figures for the 30B: SWE Bench Verified 57, AIME25 89.17, MMLU-Pro 77.60.
-
-## Phi, OLMo, Trinity and other verified families
-
-Microsoft's newest Phi is Phi-4-reasoning-vision-15B (March 4, 2026, MIT); no Phi-5 exists as of December 2026. Ai2's Olmo 3.1 32B (December 12, 2025) remains the fully open option — Apache-2.0 weights plus the Dolma 3 and Dolci datasets and all training code — and Ai2 + Google Cloud previewed a **72.6B total / 4.1B active Olmo MoE** pretrained on 14T tokens in December 2026 (covered in our [week 50 AI recap](/news/weekly-recap-2026-w50); final weights pending post-training). Arcee's Trinity-Large-Thinking (398B / 13B) moved from Apache-2.0 to OpenMDW-1.1 on May 28, 2026. Also verified: Tencent Hy4-preview (770B / 49B, Apache-2.0, August 2026), Xiaomi MiMo-V2.6-Pro (1.02T / 42B, MIT, September 2026), Ant Group Ling-3.1-flash (560B / 25B, MIT, October 13, 2026), Meituan LongCat-2.0 (1.6T / 48B, MIT), Cohere Command A+ (218B / 25B, Apache-2.0, May 2026), LG K-EXAONE 2.0 (750B / 37B, Apache-2.0) and StepFun Step-5-Preview (600B / 27B, "StepFun Model License 1.0").
-
-## Licences: Apache-2.0 and MIT versus custom and non-commercial
-
-[Open weights](/glossary/open-weights) is not open source, and in 2026 the licence tier matters more than the parameter count. The permissive tier is every row above tagged `apache-2.0` or `mit`. The custom tier adds scale or service clauses: Qwen3.8-2.4T-A95B requires attribution above 100 million monthly users or 20 million US dollars of monthly revenue and a separate licence for model-as-a-service businesses above 50 million US dollars in twelve months; GLM-5.3 requires a Z.ai security review for model-as-a-service operators above 10 billion US dollars; Kimi K3 and K3.1 Pro require a separate agreement above 20 million US dollars of model-as-a-service revenue; Muse Spark Open requires notifying Meta above the same threshold and displaying "Built with Muse Spark Open"; Nemotron 3 Ultra, Nemotron 3.5 and Trinity use OpenMDW-1.1. The non-commercial tier is MiniMax M3 and M2.7.
-
-The direction of travel is toward the middle tier at frontier scale (GLM-5.3 left MIT, Kimi K3/K3.1 Pro replaced Modified MIT, Arcee and NVIDIA adopted OpenMDW); Gemma 4, Qwen4-35B-A3B, and Cohere's Command A+ moved the other way, to Apache-2.0. Read the LICENSE file, not the tag; several cards tag `other` and put the real terms in that file.
-
-## Where to run them
-
-Tool by tool, see [Best Tools for Running LLMs Locally](/guides/comparisons/best-local-llm-tools-2026). In short:
-
-- **One machine, one user.** [Ollama](/tools/ollama) imports a single-file [GGUF](/glossary/gguf) checkpoint with a Modelfile line `FROM /path/to/file.gguf` (and `v0.40.22` in December 2026 added Apple Silicon MLX support for DeepSeek V4.1 Flash plus disk-backed conversation paging), [llama.cpp](/tools/llama-cpp) runs the same files directly (`llama serve -hf ggml-org/Qwen3.5-0.8B-GGUF`), and [LM Studio](/tools/lm-studio) and [Jan](/tools/jan) wrap llama.cpp for the desktop.
-- **A chat front end.** [Open WebUI](/tools/open-webui) sits in front of Ollama or any OpenAI-compatible endpoint.
-- **A server with real traffic.** [vLLM](/tools/vllm) and [SGLang](/tools/sglang) remain the production serving engines named on Qwen and DeepSeek model cards — even [Cloudflare's December 2026 open-source Rust inference reference Infire](/news/2026-12-13-cloudflare-open-sources-infire-rust-inference-engine) explicitly points production teams back to vLLM and SGLang. Qwen's reference command is `vllm serve Qwen/Qwen3.8-27B --reasoning-parser qwen3 --enable-auto-tool-choice --tool-call-parser qwen3_coder`. GGUF in vLLM is "highly experimental" and lives in an external `vllm-gguf-plugin`.
-
-## How to choose
-
-**You want a permissive licence and no legal review.** DeepSeek V4.1-Flash (MIT) at the top end, Qwen4-35B-A3B, Gemma 4 31B, or Qwen3.8-27B (all Apache-2.0) in the 30B class, gpt-oss or Granite 4.2 below that. To search the Hub yourself against a licence, size and context budget, the [open-model-scout](/agents/data-ai/open-model-scout) agent builds a shortlist from each model's card.
-
-**You are on a laptop or a single consumer GPU.** Gemma 4 E2B, E4B or 12B, gpt-oss-20b, Granite 4.2 8B, Qwen4-35B-A3B (3B active), or Muse Glimmer 30B, built "for autonomous agentic tasks on consumer hardware."
-
-**You need the strongest open coding agent and can host a large MoE.** The vendor-reported leaders are Kimi K3.1 Pro, GLM-5.3 or GLM-5.3-Flash, DeepSeek V4.1-Flash-1017, Qwen3.8-2.4T-A95B, and Mistral Large 4. Rerun your own tasks; the harness differences explained in [LLM Benchmarks Explained](/guides/evaluation/llm-benchmarks-explained-2026) are larger than the gaps between these cards.
-
-**You need vision, video or audio input.** Gemma 4, Qwen4-35B-A3B, Qwen3.8-27B, GLM-5.3-Flash, Kimi K3.1 Pro, MiniMax M3, Nemotron 3.5 Super VL, or Muse Spark Open for audio.
-
-**You need the training data and code, or a million tokens of context.** Olmo 3.1 and Nemotron publish data and code; Qwen4-35B-A3B, DeepSeek V4.1, GLM-5.3, Kimi K3.1 Pro, MiniMax M3, Nemotron, and Muse Spark Open carry 1M-token contexts.
-
-**You are choosing between an open model and a hosted frontier API.** [Choosing the Right Model](/guides/getting-started/choosing-the-right-model) and the [self-hosting versus API guide](/guides/mlops/self-host-vs-api-llm) cover it.
+- **Best laptop / 24–32 GB coding & agent checkpoint:** `Qwen4-35B-A3B` (Apache-2.0, 1M context, 3B active speed) or `Muse Glimmer 30B` / `Gemma 4 31B`.
+- **Best single 80 GB GPU checkpoint:** `gpt-oss-120b` (MXFP4, Apache-2.0) or `Mistral Small 4` (Apache-2.0, multimodal).
+- **Best permissive frontier MoE (zero legal friction):** `DeepSeek-V4.1-Flash-1017` or `GLM-5.3-Flash` (both MIT).
+- **Best fully open research stack (weights + data + code):** `Olmo 3.1 32B` or `Nemotron 3.5`.
+- **Need to build a custom shortlist from Hugging Face cards?** Run our [open-model-scout](/agents/data-ai/open-model-scout) agent against your exact licence and VRAM ceiling, and check [LLM Benchmarks Explained](/guides/evaluation/llm-benchmarks-explained-2026), [Choosing the Right Model](/guides/getting-started/choosing-the-right-model), and [Self-Hosting vs API](/guides/mlops/self-host-vs-api-llm) before committing GPU spend.

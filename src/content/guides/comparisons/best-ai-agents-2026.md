@@ -1,11 +1,11 @@
 ---
 title: "The Best AI Agents in 2026: Manus, Claude, ChatGPT Work, Comet and More"
-description: "General-purpose AI agents for knowledge work compared: where each runs, how it asks for approval, and one documented limit each, from Manus to Copilot Cowork."
+description: "General-purpose AI agents compared on execution surface, blast radius, approval defaults, credit math, and documented limits—from Claude and Manus to Copilot."
 seoTitle: "Best AI Agents 2026: Manus vs Claude vs ChatGPT Work vs Comet"
 author: "Imtiaz Rayhan"
 date: 2026-11-20
-updated: 2026-12-08
-reviewed: 2026-12-08
+updated: 2026-12-15
+reviewed: 2026-12-15
 color: "orange"
 depth: standard
 topics: ["ai-agents-systems", "ai-at-work"]
@@ -13,24 +13,25 @@ audience: ["founders", "marketers", "analysts"]
 tags: ["comparison", "best-of", "ai-agents", "general-purpose-agents", "ai-at-work", "computer-use"]
 featured: false
 keywords: ["best ai agents 2026", "general purpose ai agent", "manus alternatives", "chatgpt agent replacement", "claude cowork vs manus", "ai agents for knowledge work", "abacus ai agent"]
-summary: "The best AI agent in 2026 depends on where your work lives. Claude, now with Cowork built in, and ChatGPT Work suit files and deliverables. Manus is the most flexible standalone agent, while Abacus AI Agent pairs multi-model cloud execution with an optional Ubuntu VM. Lindy and AI by Zapier act across business apps, and Copilot Cowork suits Microsoft 365 teams. ChatGPT agent is retired."
+summary: "Pick a general-purpose AI agent by execution boundary, not demo reels. Cloud sandboxes (Claude, ChatGPT Work, Manus, Genspark, Abacus AI Agent, Perplexity Computer, Copilot Cowork) isolate credentials; local-browser agents (Comet, local Chrome Gemini Tasks) inherit every logged-in session. ChatGPT agent is retired and Claude Cowork is now built into Claude."
 keyTakeaways:
-  - "Two products changed shape in 2026: ChatGPT agent is no longer available (OpenAI points to ChatGPT Work and its cloud browser), and Claude Cowork merged into Claude starting September 16, 2026."
-  - "Where an agent runs sets its risk. Cloud agents (Manus's sandbox, ChatGPT Work's cloud browser, Genspark, Abacus AI Agent and SuperComputer, Perplexity Computer, Copilot Cowork) run on remote machines; agents in your own browser (Comet, Manus Browser Operator, Tasks in Gemini on local Chrome) act with your logged-in sessions."
-  - "Every agent here has an approval control, but the defaults differ: ChatGPT asks before new sites and hard-to-reverse actions, Claude asks before taking an action, Lindy waits for your OK on anything with outside impact, and AI by Zapier pauses a run at its task limit."
-  - "Zapier is migrating Agents into AI by Zapier inside the Zap editor and has not set a date to turn Agents off."
-  - "Manus is independent again after a period as part of Meta, and Manus 2.0 added Automations and a Cloud Computer and upgraded its desktop app, which works on your own files, into Manus Studio."
+  - "Two 2026 product shifts make older roundups stale: OpenAI retired ChatGPT agent (pointing users to ChatGPT Work and its cloud browser), and Anthropic merged Claude Cowork directly into Claude starting September 16, 2026."
+  - "Execution surface sets your real security blast radius: cloud sandboxes only reach accounts via scoped connectors, whereas browser-resident agents (Comet, Manus Browser Operator, local-Chrome Tasks in Gemini) act inside your live cookies and logged-in tabs."
+  - "Watch idle VM and task credit math before upgrading: Abacus AI SuperComputer burns 1 credit per 5 minutes (8,640 credits over 30 days if left Always On 24/7 before running a single prompt), while Genspark stops every turn at two hours."
+  - "Approval defaults diverge sharply: Claude asks before actions and deletes; ChatGPT confirms new sites and hard-to-reverse actions; Lindy gates external side effects; AI by Zapier adds per-tool approvals and task-count circuit breakers; Perplexity Computer does not roll back edits already made in connected apps."
+  - "Zapier is migrating legacy Agents into AI by Zapier inside the Zap editor (no sunset date yet), though on-demand agents still lack a direct Zap trigger."
+  - "Manus resumed independent operations on September 1, 2026 after a stretch inside Meta, expanding in Manus 2.0 to Cloud Computer, event Automations, and Manus Studio on desktop."
 faq:
   - q: "What happened to ChatGPT agent?"
-    a: "It was retired. OpenAI's help article now opens with 'ChatGPT agent is no longer available. Use ChatGPT Work for longer, multi-step tasks and finished deliverables.' For browser tasks, OpenAI points to the cloud browser in ChatGPT Work, which runs its own browser on a separate computer in the cloud. The Operator website is also no longer accessible."
+    a: "OpenAI retired ChatGPT agent and took the Operator site offline, directing users to ChatGPT Work for longer multi-step tasks and deliverables. For web tasks, ChatGPT Work spins up its own cloud browser on a remote machine on paid plans in supported regions (excluding Free and Go)."
   - q: "What is the best AI agent for non-developers?"
-    a: "Pick by where the work lives. For documents, files and research, start with Claude or ChatGPT Work. For actions across business apps, use Lindy or AI by Zapier. For one standalone agent that can work in the cloud, in your browser and on your desktop, use Manus. If your company runs on Microsoft 365, Copilot Cowork is the in-tenant option your admin can enable."
+    a: "Match the agent to where your files and approvals live. For documents, spreadsheets, and connected workspace tools, start with Claude (which now includes Cowork) or ChatGPT Work. For event-driven actions across business apps, use Lindy (Slack-first) or AI by Zapier (existing Zap workflows). For one standalone worker across cloud, browser, and desktop, pick Manus; for Microsoft 365 organizations, wait for IT to enable Copilot Cowork."
   - q: "Which AI agents keep working when my laptop is closed?"
-    a: "Claude keeps working in the cloud on tasks started from your phone, ChatGPT Work runs in the cloud on web and mobile, Manus has a Cloud Computer that stays on when your laptop is closed, Genspark's Super Agent keeps going after you close the tab, Abacus AI SuperComputer runs scheduled jobs and services continuously on Pro (while standard Abacus AI Agent docs advise staying connected during 5–25 minute runs), Perplexity Computer normally runs in a cloud sandbox, and Copilot Cowork keeps running when your laptop is off."
+    a: "Cloud-hosted runs continue offline: Claude tasks started from mobile/cloud, ChatGPT Work on web and mobile, Manus Cloud Computer, Genspark Super Agent, Abacus AI SuperComputer (continuous background jobs on Pro—standard cloud Agent docs advise staying connected during 5–25 minute runs), Perplexity Computer's cloud sandbox, and Microsoft Copilot Cowork."
   - q: "Is Claude Cowork still a separate product?"
-    a: "No. Anthropic's Cowork page now says 'Claude Cowork is now just Claude.' Starting September 16, 2026, chat and Cowork began merging into one Claude that brings in Cowork's capabilities when a task involves your files. The unified experience became generally available for Claude Enterprise on October 23, 2026 and for Claude Team on November 12, 2026."
+    a: "No. Starting September 16, 2026, Anthropic folded Cowork directly into Claude chat so file and workspace automation activates automatically when a task calls for it. Unified Claude reached GA on Enterprise on October 23, 2026 and Team on November 12, 2026."
   - q: "Are AI agents safe to connect to my email and accounts?"
-    a: "Only with limits you set. Give each task the least access it needs, keep approval on for anything that sends, buys or deletes, and treat every web page an agent reads as possible prompt injection. Several limits are documented: Perplexity Computer does not undo edits it already made in a connected app, and Tasks in Gemini may not let you stop an unintended action if a scheduled task runs while you are offline."
+    a: "Only inside strict scope and approval boundaries. Never run a local-browser agent inside the same browser profile that holds banking, production cloud consoles, or primary admin sessions—spin up a separate browser profile with dedicated logins. Keep approval gates turned on for sending, paying, or deleting, because tools like Perplexity Computer cannot undo writes already made in connected apps, and offline scheduled tasks in Gemini may finish before you can intervene."
 sources:
   - title: "Introducing Manus 2.0"
     url: "https://manus.im/blog/introducing-manus-2-0"
@@ -98,120 +99,131 @@ sources:
 related: ["tool:manus", "tool:claude", "tool:claude-cowork", "tool:chatgpt", "tool:chatllm", "tool:perplexity-comet", "tool:perplexity", "tool:lindy", "tool:zapier-agents", "tool:gemini", "tool:microsoft-copilot", "guide:automate-startup-ops-with-ai-agents", "guide:human-in-the-loop-ai-workflows", "glossary:ai-agent", "glossary:computer-use"]
 ---
 
-**The best AI agent in 2026 is the one that already sits where your work happens.** For documents, files and research, start with [Claude](/tools/claude), which now includes Cowork, or [ChatGPT](/tools/chatgpt) Work. For one standalone agent that works in a cloud sandbox, your browser and your own computer, [Manus](/tools/manus) is the most flexible, while Abacus AI Agent (bundled with [ChatLLM](/tools/chatllm)) pairs multi-model cloud execution and app connectors with an optional Ubuntu VM on Pro. For actions across your business apps, use [Lindy](/tools/lindy) or AI by Zapier. On Microsoft 365, Copilot Cowork is the in-tenant choice. Two 2026 changes that older lists miss: ChatGPT agent is gone, replaced by ChatGPT Work and its cloud browser, and Claude Cowork is now part of Claude.
+Most "best AI agent" lists judge products on launch demos—a one-click travel booking or a clean research deck. In real daily work, two much less glamorous questions decide whether an agent earns its keep or causes an incident: **where does it execute**, and **what happens when it makes a mistake halfway through a 15-minute run?**
 
-This roundup covers agents that take a multi-step task from a knowledge worker and finish it. Coding agents are in the [best Claude Code alternatives](/guides/comparisons/best-claude-code-alternatives-2026). Each tool page lists current plans with dates.
+Two product shifts in 2026 also made most older roundups obsolete: OpenAI retired ChatGPT agent (replacing it with **ChatGPT Work** and a remote cloud browser), and Anthropic merged [Claude Cowork](/tools/claude-cowork) straight into unified **[Claude](/tools/claude)**.
 
-## The summary table
+If your work lives in files, documents, and connected SaaS apps, start with **Claude** or **ChatGPT Work**. If you want one standalone worker that spans cloud sandboxes, browser automation, and desktop files, look at **[Manus](/tools/manus)**—or **Abacus AI Agent** (via [ChatLLM](/tools/chatllm)) when you want multi-model cloud execution plus an optional Ubuntu VM on Pro. For recurring SaaS workflows with explicit approval pauses, **[Lindy](/tools/lindy)** and **AI by Zapier** beat general chat agents, and Microsoft 365 shops should wait on IT for **Copilot Cowork**. (For software engineering agents, see [the best Claude Code alternatives](/guides/comparisons/best-claude-code-alternatives-2026); each linked tool page tracks dated plans.)
 
-| Agent | Where it runs | Approval controls | Documented limit |
+## The execution boundary matrix
+
+Before comparing features, check the second and fourth columns. Running an agent inside a remote cloud sandbox is a completely different security posture than letting an agent click around inside the Chrome profile where your bank, email, and AWS console are already signed in.
+
+| Agent | Execution surface | Approval default | Real operational limit |
 | --- | --- | --- | --- |
-| [Manus](/tools/manus) | Cloud sandbox, Cloud Computer, your browser, your Mac or PC | Per-session authorization in your browser; three permission modes on desktop | Drag-and-drop and multi-step forms "may not work perfectly" in your browser |
-| [Claude](/tools/claude) (with [Cowork](/tools/claude-cowork)) | Cloud, plus your folders and apps via the desktop app | Asks before taking an action; deleting needs approval | Agentic tasks use more capacity than chat |
-| [ChatGPT](/tools/chatgpt) Work + cloud browser | Cloud; desktop app can use local files with permission | Asks before new sites and hard-to-reverse actions | Some sites block automated browser agents |
-| [Perplexity Comet](/tools/perplexity-comet) | Your own Comet browser | Watch and pause the assistant | Repeated prompt-injection findings |
-| Perplexity Computer | Cloud sandbox; Personal Computer for Mac and Windows | Limit what you connect | Does not undo work already done in connected apps |
-| [Lindy](/tools/lindy) | Hosted; reached through Slack, email, text and calendar | Anything with outside impact waits for your OK | Pauses credit-using actions when credits run low |
-| [Zapier Agents](/tools/zapier-agents) / AI by Zapier | Zapier's platform | Per-tool approval; run pauses at its task limit | On-demand agents have no direct Zap trigger yet |
-| Genspark Super Agent | A cloud computer per project | Confirm-first for new images, video and music | Each turn caps at 2 hours |
-| Abacus AI Agent (via [ChatLLM](/tools/chatllm)) | Cloud sandbox; Pro adds a dedicated Ubuntu VM (SuperComputer); local Desktop/CLI | Six permission modes on Desktop/CLI (`Auto` default); enterprise admin console; no cloud approval prompt documented | Basic caps at 3 Agent tasks/month; SuperComputer needs Pro and burns 1 credit per 5 min |
-| Tasks in Gemini | Your local Chrome or a remote cloud browser | Pauses for you at sign-in steps | May not stop an unintended scheduled action while you are offline |
-| Copilot Cowork + Autopilot | Microsoft's cloud, in your tenant | Off by default; admins enable it; Autopilot can check before key actions | Requires a Microsoft 365 Copilot license |
+| [Manus](/tools/manus) | Cloud sandbox, Cloud Computer, Chrome/Edge extension, macOS/Windows Studio | Per-session browser auth; 3 desktop permission tiers | Complex drag-and-drop and multi-step forms remain flaky in browser; Studio modes restrict writes, not reads |
+| [Claude](/tools/claude) *(with [Cowork](/tools/claude-cowork))* | Cloud + local folders/apps via desktop app | Asks before actions; explicit gate on deletions | Agentic tasks drain the same 5-hour/weekly pool as chat and Claude Code |
+| [ChatGPT](/tools/chatgpt) Work + cloud browser | Isolated remote browser in cloud; optional local desktop access | Confirms new domains and hard-to-reverse actions | Automated cloud browser hits bot walls on protected sites |
+| [Perplexity Comet](/tools/perplexity-comet) | Your live Comet browser sessions | Manual watch/pause in side panel | Repeated published prompt-injection findings against live browser sessions |
+| Perplexity Computer | Cloud sandbox + Personal Computer (Mac/Win) | Scoped by connected apps | Zero rollback for writes already executed in connected SaaS tools |
+| [Lindy](/tools/lindy) | Hosted SaaS runner (Slack, email, SMS, calendar, phone) | Read/lookup runs free; external impact pauses for approval | Credit depletion pauses action runs mid-workflow |
+| [Zapier Agents](/tools/zapier-agents) / AI by Zapier | Zapier cloud inside Zap editor | Per-tool approval + task-count circuit breaker (75 default, up to 500) | On-demand agents still lack a direct Zap trigger; 1,000+ file knowledge sources can time out |
+| Genspark Super Agent | Dedicated cloud computer per project | Confirm-first form before generating paid media assets | Hard 2-hour cap per turn; retries and large files outrun credit estimates |
+| Abacus AI Agent *(via [ChatLLM](/tools/chatllm))* | Cloud sandbox; Pro adds dedicated Ubuntu VM (SuperComputer) + Desktop/CLI | 6 local Desktop/CLI permission modes (`Auto` default) + Enterprise admin controls; no cloud per-step prompt documented | Basic caps at 3 Agent tasks/mo; Always-On SuperComputer burns 1 credit/5 min (8,640/mo idle) |
+| Tasks in Gemini | Local Chrome or remote cloud browser | Pauses at sign-in steps | Personal Google accounts only; offline scheduled runs may finish unintended actions before you can stop them |
+| Copilot Cowork + Autopilot | Microsoft cloud inside your M365 tenant | Off by default until IT enables; Entra Agent ID + named manager on Autopilot | Requires M365 Copilot license plus usage billing |
 
-## Manus: one agent, several places to run
+## The eleven agents, assessed honestly
 
-Manus plans a whole job in its own cloud and runs it wherever you allow: a cloud sandbox by default, a paid Cloud Computer that "stays on when your laptop is closed", your own Chrome or Edge through the Browser Operator extension, or your Apple Silicon Mac or Windows PC through the Manus Studio app. Wide Research "deploys hundreds of independent agents that work in parallel", and since [Manus 2.0](https://manus.im/blog/introducing-manus-2-0) (September 28, 2026) Automations can start a task from a new email, a calendar event, a Slack message or a Notion update. Meta acquired Manus on December 29, 2025; Manus says it "formally resumed independent operations" on September 1, 2026.
+### Manus: broadest execution footprint, higher setup friction
 
-Browser Operator requires you to "authorize every session", and closing the tab stops it. Studio's default permission mode auto-approves safe local actions and blocks high-risk ones such as sending private keys to the internet. The documented weak spots: in the browser, complex interactions "such as drag-and-drop and multi-step forms, may not work perfectly", and Studio's approval modes "limit changes, not reading".
+After a brief stretch inside Meta following its December 2025 acquisition, Manus formally resumed independent operations on September 1, 2026 and shipped [Manus 2.0](https://manus.im/blog/introducing-manus-2-0) later that month. Its edge is runtime flexibility: you can kick off a task in its default cloud sandbox, keep long-running jobs alive on a paid Cloud Computer after closing your laptop, drive your own Chrome or Edge via Browser Operator, or operate on local files through Manus Studio on Apple Silicon Mac or Windows. Wide Research fans out parallel research sub-agents, and Automations trigger runs from incoming email, calendar events, Slack messages, or Notion updates.
 
-**Verdict:** the most flexible standalone agent, if you are willing to configure each surface.
+The trade-off is permission sprawl across four surfaces. Browser Operator forces per-session authorization and dies if you close the tab, and Manus itself flags drag-and-drop and complex multi-step forms as unreliable. On desktop, Manus Studio's default mode blocks high-risk writes (such as exfiltrating private keys) while explicitly noting that permission modes restrict *changes*, not *reading*—meaning any sensitive file inside an allowed folder is still readable context.
 
-## Claude: Cowork is now just Claude
+**Pick it** when you want one standalone agent that handles deep parallel web research, scheduled automations, and occasional local file work without tying yourself to OpenAI or Anthropic. **Skip it** if you want a single predictable governance boundary for a team—configuring four separate surfaces is overkill when all you need is document work.
 
-"[Claude Cowork is now just Claude](https://claude.com/resources/articles/cowork-is-now-claude)." Starting September 16, 2026, chat and Cowork began merging into one Claude, and "when a task calls for working with your files, Claude brings in Cowork's capabilities automatically." It reached general availability for Enterprise on October 23, 2026 and for Team on November 12, 2026. You can "start a task from your phone, and Claude keeps working in the cloud even when your laptop is closed", while the desktop app reaches "the folders and applications on your own computer". Claude uses connectors first, your browser when needed, and your screen "as a last resort"; computer use is in research preview as of November 2026.
+### Claude (unified with Cowork): cleanest file and workspace default
 
-"By default, Claude asks before taking an action", "Deleting anything needs your approval", and a permissions setting makes Claude show its plan and wait before anything significant. The documented cost: "agentic tasks consume more capacity than regular chat." The [Claude Cowork page](/tools/claude-cowork) has the history and plugins.
+Anthropic folded Cowork straight into [Claude](https://claude.com/resources/articles/cowork-is-now-claude) starting September 16, 2026 (reaching GA on Enterprise in October and Team in November), eliminating the awkward split between chatting and delegating file tasks. Claude picks the lightest tool path automatically—trying structured connectors first, dropping to the browser only when needed, and falling back to screen-level computer use (in research preview as of November 2026) last. Tasks launched from mobile keep executing in the cloud when your laptop is shut, while the desktop app works across authorized local folders.
 
-**Verdict:** the best fit when the work is files, documents and connected business apps, and you want one assistant for chat and delegation.
+The safety posture is sensible out of the box: Claude asks before taking external actions, requires explicit approval before deleting anything, and offers a plan-before-acting mode for significant changes. The practical catch is shared capacity: Cowork tasks burn through the same five-hour and weekly pool as regular chat and Claude Code (we break down how to avoid tripping limits in [Claude plans compared](/guides/getting-started/claude-plans-compared-2026)).
 
-## ChatGPT Work and the cloud browser (ChatGPT agent is retired)
+**Pick it** when most of your work involves documents, spreadsheets, local folders, and connected SaaS tools and you prefer one assistant for chat and delegation. **Skip it** if you need unattended 24/7 cron daemons or heavy browser scraping across dozens of sites.
 
-OpenAI's help article now starts with "[ChatGPT agent](https://help.openai.com/en/articles/11752874-chatgpt-agent) is no longer available. Use ChatGPT Work for longer, multi-step tasks and finished deliverables." The Operator website is gone too. Work researches, analyzes, and produces documents, spreadsheets, presentations, reports or Sites, and can run once, on a schedule or trigger, or watch for changes. "Work on web and mobile runs in the cloud"; the desktop app can use local files and apps with your permission where your plan and workspace allow. The [cloud browser](https://help.openai.com/en/articles/20001280) "gives ChatGPT Work its own browser on a separate computer in the cloud", on paid plans in supported regions, excluding Free and Go.
+### ChatGPT Work and its cloud browser
 
-By default ChatGPT asks before opening a new website in the cloud browser, and it requests confirmation before hard-to-reverse actions such as confirming a booking or making a payment. Credentials you type there "are not visible to the model." The documented limit: "Some websites use security measures that restrict access from automated browser agents."
+OpenAI shut down the original [ChatGPT agent](https://help.openai.com/en/articles/11752874-chatgpt-agent) and retired the Operator site, moving multi-step work into **ChatGPT Work**. Work handles research, analysis, spreadsheets, decks, reports, and Sites—either one-off, scheduled, or triggered on changes—and spins up an isolated [cloud browser](https://help.openai.com/en/articles/20001280) on paid plans (excluding Free and Go) when a task needs web steps.
 
-**Verdict:** the natural choice for ChatGPT users who want finished deliverables, with the cloud browser for web steps.
+OpenAI got the credential boundary right: passwords you type directly into the cloud browser stay invisible to the model, and ChatGPT asks before navigating to a new domain or taking hard-to-reverse actions like confirming a booking or payment. Where it stalls in practice is bot defense—remote datacenter browser sessions get blocked routinely by storefronts, portals, and Cloudflare-protected sites.
 
-## Perplexity Comet and Perplexity Computer
+**Pick it** if your team already lives in ChatGPT and mostly wants finished deliverables (decks, sheets, reports) with low credential risk. **Skip it** if your core workflows require interacting with bot-sensitive portals or complex logged-in SaaS apps that reject datacenter browsers.
 
-[Comet](/tools/perplexity-comet) is Perplexity's browser, and its Assistant "runs alongside your main browser window in a panel": "You can freely browse other pages while Assistant is doing the work. And run as many errands in parallel as you want." It runs in your own browser with your logged-in sessions. You can watch each step and pause it, which matters, because researchers have published several [prompt injection](/glossary/prompt-injection) attacks against its agent.
+### Perplexity Comet and Perplexity Computer
 
-[Perplexity Computer](https://www.perplexity.ai/help-center/en/articles/13837784-what-is-computer), on [Perplexity](/tools/perplexity)'s paid plans, is "an independent digital worker that completes tasks and workflows for you." It "normally runs in a secure cloud sandbox", with a Personal Computer option for Mac and Windows files and apps. It monitors email, calendar, flight status and files with condition-based triggers, runs sub-agents and parallel web research, and connects to Gmail, Slack, Notion, Salesforce and more. Limit what you connect, because "Computer doesn't undo work it already did in a connected app, such as edits to an online store."
+Perplexity splits agent work across two very different risk profiles:
 
-**Verdict:** Comet for read-mostly work across tabs you opened yourself; Computer for recurring monitoring and research jobs in the cloud.
+- **[Comet](/tools/perplexity-comet)** puts an assistant in a side panel inside your live browser, letting you browse normally while it runs errands across tabs using your logged-in sessions. That convenience is also its biggest vulnerability: security researchers have published multiple [prompt-injection](/glossary/prompt-injection) proofs-of-concept targeting browser-resident agents reading untrusted web pages alongside authenticated tabs.
+- **[Perplexity Computer](https://www.perplexity.ai/help-center/en/articles/13837784-what-is-computer)** (on paid [Perplexity](/tools/perplexity) tiers) runs primarily in a cloud sandbox—with a Personal Computer mode for Mac/Windows—handling condition-triggered monitoring (email, calendar, flights, files), parallel sub-agent research, and connectors into Gmail, Slack, Notion, and Salesforce. Watch its documented side-effect limit: **Computer does not undo writes it already made in a connected app**, so connect read-only or tightly scoped accounts first.
 
-## Lindy: the AI employee in Slack
+**Pick Comet** only for read-heavy research across tabs you opened yourself (never alongside banking or admin consoles). **Pick Computer** for recurring research and monitoring digests where read access delivers most of the value. **Skip both** for irreversible write automations in production CRM or billing systems.
 
-[Lindy](https://www.lindy.ai) calls itself "the AI employee that plugs into your tools, learns how you work, and takes real work off your plate", and works "in Slack, email, text and your calendar, with 3,000+ integrations + MCP", and uses "phone calls and a browser for everything else". The control is the clearest in this list: "Lookups just happen. Anything with outside impact waits for your OK, until you tell me to go ahead." The documented limit is credits: "If the pool runs low, Lindy pauses and tells you."
+### Lindy: best approval ergonomics for Slack-first operations
 
-**Verdict:** the pick for a Slack-first team that wants one assistant with company context.
+[Lindy](https://www.lindy.ai) targets operational teams rather than solo tinkerers, plugging into Slack, email, SMS, calendar, 3,000+ app integrations, MCP, plus browser and phone fallbacks. Its approval split is the cleanest mental model in this category: read-only lookups execute automatically, while anything with external impact pauses and asks for your go-ahead before firing.
 
-## Zapier Agents, moving into AI by Zapier
+The operational constraint is credit metering: once your credit pool runs dry, Lindy pauses credit-consuming actions mid-run until topped up—so mission-critical inbound workflows need alert monitoring and buffer credits.
 
-[Zapier Agents](/tools/zapier-agents) runs agents across "9,000+ apps" on Zapier's platform, but it is in transition: "Zapier is migrating Agents (agents.zapier.com) to [AI by Zapier](https://help.zapier.com/hc-en-us/articles/47402591569805), a more powerful AI experience built directly into the Zap editor," and "Zapier has not set a date to turn off Agents yet." AI by Zapier is an agentic step inside a Zap, billed in tasks.
+**Pick it** if your company coordinates in Slack and wants an operations assistant that drafts, triages, and routes work across CRM/calendar/email with sane human sign-off. **Skip it** if you need local file manipulation, software engineering workflows, or custom Linux container tooling.
 
-AI by Zapier has the stronger controls: per-tool "Require approval before running", a pause for review when a run exceeds its task limit (75 by default, adjustable up to 500), and an admin option to require approval before Zaps with AI steps publish. In legacy Agents, approval comes from your instructions or a Human in the Loop step. The documented gaps: on-demand agents "do not have a direct equivalent trigger in the Zap editor yet", and knowledge sources of 1,000 or more pages or files can time out.
+### Zapier Agents and AI by Zapier
 
-**Verdict:** right if your company already runs on Zaps; build new work in AI by Zapier.
+If you are evaluating [Zapier Agents](/tools/zapier-agents) today, build inside **[AI by Zapier](https://help.zapier.com/hc/en-us/articles/47402591569805)** instead of the standalone Agents portal. Zapier is actively migrating Agents into the core Zap editor (with no announced shutdown date yet), and the Zap-native version has materially better engineering guardrails: per-tool approval prompts, an automatic circuit breaker when a run crosses its task cap (75 tasks default, configurable up to 500), and org admin review before AI Zaps publish.
 
-## Genspark Super Agent
+Two documented quirks still bite teams: on-demand agents do not yet have a direct equivalent trigger inside the Zap editor, and attaching large knowledge bases (1,000+ pages or files) can time out.
 
-[Genspark's Super Agent](https://www.genspark.ai/helpcenter/super-agent) "takes a whole job. You describe the finished thing and add the files. It plans the steps, runs them on a cloud computer, and hands back files you can open." New Super Agent gives each project its own cloud computer, while Classic mode has none, and you can save a workflow as a skill to run again. For control, new images, video and music are confirm-first: "The agent asks one short form before generating anything." The limits: "A long job can run for up to 2 hours", and Genspark warns that long chats, retries and big files cost more than its estimates suggest.
+**Pick it** when your business already runs on Zaps across Zapier's 9,000+ connectors and you want deterministic triggers paired with bounded AI steps. **Skip it** if you are starting greenfield and want open-ended research or browser tasks—Zapier's task billing punishes exploratory agent loops.
 
-**Verdict:** a strong cloud option for jobs that end in files, though each turn stops at two hours and you have to ask it to continue.
+### Genspark Super Agent
 
-## Abacus AI Agent and SuperComputer
+[Genspark's Super Agent](https://www.genspark.ai/helpcenter/super-agent) provisions a dedicated cloud computer per project, keeps running after you close the browser tab, lets you save repeatable flows as reusable skills, and pops a short confirmation form before spending credits on image, video, or music generation.
 
-[Abacus AI Agent](https://agent.abacus.ai/) (formerly DeepAgent, bundled inside [ChatLLM](/tools/chatllm)) splits work across two cloud layers: "The Agent is the brain. SuperComputer is the infra." By default, the Agent runs in a sandboxed task environment with pre-installed tools, HTTP/HTTPS networking and one app per task, routing across "20+ AI models" (with effort modes from `xLow` to `Max`, plus Pro-only `Astra 6` for 3D work) to build full-stack web and mobile apps, slide decks, research reports, Agent Swarms, and scheduled or webhook-triggered workflows. It connects to Gmail, Google Drive, Google Calendar, Slack, Teams, Confluence, GitHub, Jira, databases and "hundreds of MCP integrations," and can drive a real browser and desktop "operated by the agent" for forms and multi-tab work. Pro adds SuperComputer, a dedicated Ubuntu VM (2 vCPU, 8 GB RAM, and persistent disk storage) with root access, SSH, Docker, S3-compatible storage, custom databases, cron jobs and one-click always-on agents (`Hermes` and `Claw`/`OpenClaw`).
+Two practical constraints show up on heavy jobs: **every turn hard-stops at two hours** (requiring you to prompt it to resume), and Genspark's own docs warn that long threads, retries, and large file uploads routinely burn more credits than initial estimates suggest.
 
-Controls depend on the surface. The public docs for the cloud Agent do not document a per-action approval prompt for browser or connector steps (coding workflows note "the agent submits PRs for your review"). On the bundled Abacus AI Desktop, CLI and VS Code extension, local actions are governed by six permission modes — `Auto` (the default, checking each command and edit against your workspace and refusing dangerous or unrelated actions), `Supervise` (asks first), `Accept edits`, `Plan`, `Unsupervised` and `Don't ask` — alongside `deny`/`ask`/`allow` rules, workspace trust and protected-file guards, though server-run tools such as web search and fetch are not checked against local rules. Enterprise plans add an organization admin console to restrict or disable the Agent, Desktop/CLI or specific connectors, pause or delete user tasks, cap daily or monthly non-API spend, export hourly activity logs, and enforce source-system permissions on Teams, Confluence, Jira (120-day lookback, no attachments) and SharePoint connectors.
+**Pick it** for self-contained cloud deliverable jobs (research decks, mixed-media packets) where one clean prompt produces a downloadable artifact. **Skip it** for continuous background ops or predictable high-volume automation where retry credit spikes wreck budgets.
 
-The documented limits are credits and runtime. Basic is capped at "3 Abacus AI Agent tasks/month" and excludes SuperComputer; Pro lifts the task cap while credits remain, with each Agent task typically using "500–1000 credits" and the monthly credit pool paced so "You can use the last 25% on the last week of your subscription." Scheduled tasks cap at 20 active and 50 total per user. While SuperComputer runs background jobs continuously (costing "1 credit per 5 minutes while it is running," auto-shutting down when idle unless Always On is enabled, with Agent, CLI and `ABACUS_API_KEY` calls billed separately), the cloud Agent docs note that "Most tasks take 5–25 minutes" and advise keeping your system on and connected during a run. See the [ChatLLM page](/tools/chatllm) for current Basic and Pro plan pricing.
+### Abacus AI Agent and SuperComputer
 
-**Verdict:** a strong fit if you want multi-model routing, app building and Google Workspace/MCP connectors under one subscription, with a dedicated Ubuntu VM on Pro when a one-shot sandbox is not enough.
+[Abacus AI Agent](https://agent.abacus.ai/) (formerly DeepAgent, bundled inside [ChatLLM](/tools/chatllm)) separates task execution from persistent infrastructure. The default Agent runs inside a cloud task sandbox with pre-installed tools and HTTP/HTTPS access, routing across 20+ models (with configurable effort levels from `xLow` to `Max`, plus Pro-only `Astra 6` for 3D work) to build full-stack web/mobile apps, slide decks, research reports, Agent Swarms, and scheduled or webhook workflows. It connects to Gmail, Google Drive, Calendar, Slack, Teams, Confluence, GitHub, Jira, databases, and hundreds of MCP integrations, and can operate a browser and desktop inside the run. Upgrading to Pro adds **SuperComputer**, a dedicated Ubuntu VM (2 vCPU, 8 GB RAM, persistent disk) with root SSH, Docker, S3-compatible storage, custom databases, cron jobs, and one-click always-on agents (`Hermes` and `Claw`/`OpenClaw`).
 
-## Tasks in Gemini
+Governance varies sharply by surface. Public cloud-Agent docs do not describe a per-action approval prompt for browser or connector calls (coding tasks submit PRs for review). Locally, Abacus AI Desktop, CLI, and VS Code enforce six permission modes—`Auto` (default workspace check), `Supervise`, `Accept edits`, `Plan`, `Unsupervised`, and `Don't ask`—plus `deny`/`ask`/`allow` rules and protected-file guards (though server-run web search/fetch bypass local rules). Enterprise adds an org admin console to restrict connectors, pause/delete tasks, cap non-API spend, export hourly logs, and honor source permissions across Teams, Confluence, Jira (120-day lookback, no attachments), and SharePoint.
 
-Google's agent is [Tasks in Gemini](https://support.google.com/gemini/answer/17094507): "flip the toggle from 'Chat' to 'Tasks' and hand your busywork off to Gemini." It is free for users 18 and over in the United States, Canada, Australia, India, Japan and Korea, and for Pro and Ultra subscribers in select countries. It needs a personal Google account: "For now, this feature isn't available if you sign in with a work or school Google Account." To use websites, "Gemini can connect to the local Chrome browser on your desktop or use a separate remote browser in the cloud", and for steps such as signing in, the task pauses until you take over. The documented limit: "If a schedule runs when you are offline, you may not be able to stop Gemini from completing an unintended action." See the [Gemini page](/tools/gemini) for the app itself.
+Do the credit math before flipping switches. Basic caps out at **3 Agent tasks/month** and excludes SuperComputer; Pro removes the task cap while credits last, with each Agent task typically consuming **500–1,000 credits** and monthly credit pacing holding the final 25% for the last week of your cycle. Scheduled tasks cap at 20 active / 50 total per user. Most importantly, **SuperComputer bills 1 credit per 5 minutes while running**: leaving Always On enabled 24/7 burns **288 credits/day—8,640 credits over 30 days** purely on idle VM uptime before your Agent runs a single prompt (leave auto-shutdown enabled unless you genuinely host a 24/7 service, and note that standard cloud Agent runs take 5–25 minutes and advise staying connected). See the [ChatLLM page](/tools/chatllm) for current Basic and Pro pricing.
 
-**Verdict:** worth trying for personal errands if you are in a supported country; not yet an option for work accounts.
+**Pick it** if you want multi-model routing, app generation, Google Workspace/MCP connectors, and an optional root Ubuntu VM under one subscription. **Skip it** if you need strict per-click cloud approval prompts on every connector write or transparent token-level billing instead of paced credits.
 
-## Microsoft Copilot Cowork and Autopilot
+### Tasks in Gemini
 
-[Copilot Cowork](https://www.microsoft.com/en-us/copilot/blog/2026/06/16/copilot-cowork-is-now-generally-available/) became generally available worldwide on June 16, 2026. It "executes complex, long-running, multi-tool tasks", and "cloud hosting means files are not stored locally … your tasks keep running even when your laptop is off." At Ignite on November 17, 2026, Microsoft began rolling out [Autopilot](https://www.microsoft.com/en-us/copilot/blog/2026/11/17/copilot-at-microsoft-ignite-expanding-whats-possible-with-intelligence-built-for-work/), previously called Scout, to Frontier customers. "Each Autopilot has its own Microsoft Entra Agent ID and a named manager. IT can scope its access and block it anytime," and it "can check with you before key actions."
+Google's [Tasks in Gemini](https://support.google.com/gemini/answer/17094507) switches a Gemini conversation into delegated work—free for personal accounts (18+) in the US, Canada, Australia, India, Japan, and Korea, and via Pro/Ultra in select regions—connecting either to a remote cloud browser or your local desktop Chrome while pausing at login screens.
 
-Control starts with the admin: "Cowork is off by default. Admins decide when to enable Cowork in their tenant." The limit is access: Copilot Cowork "requires the Microsoft 365 Copilot User Subscription License", and Cowork itself is billed by usage, so it is for Microsoft 365 organizations. See the [Microsoft 365 Copilot page](/tools/microsoft-copilot).
+Two hard boundaries keep it out of company stacks today: **work and school Google Workspace accounts are not supported yet**, and Google explicitly warns that if a scheduled task fires while you are offline, you may not be able to interrupt an unintended action before it completes. See the [Gemini page](/tools/gemini) for general app details.
 
-**Verdict:** the default for companies standardized on Microsoft 365, once IT turns it on.
+**Pick it** for low-stakes personal errands (price checks, trip research, recurring digests) on a personal Google account. **Skip it** for business operations, shared workspaces, or anything with financial/email side effects while you are away from your desk.
 
-## Cloud VM or your browser
+### Microsoft Copilot Cowork and Autopilot
 
-The biggest difference between these agents is where the work happens. A cloud agent (Manus's sandbox, ChatGPT Work's cloud browser, Genspark, Abacus AI Agent and its SuperComputer VM, Perplexity Computer, Copilot Cowork) runs on a remote machine and reaches your accounts only through connectors or credentials you hand it; several say outright that work continues after you close the laptop or tab. An agent in your own browser (Comet, Manus Browser Operator, Tasks in Gemini on local Chrome) inherits every session you are signed into, which is convenient and is exactly what a malicious page would want. The [agentic browser](/glossary/agentic-browser) and [computer use](/glossary/computer-use) entries explain the mechanics.
+Microsoft made [Copilot Cowork](https://www.microsoft.com/en-us/copilot/blog/2026/06/16/copilot-cowork-is-now-generally-available/) generally available worldwide on June 16, 2026 for cloud-hosted, multi-tool runs that keep executing inside your M365 tenant after your laptop closes. At Ignite on November 17, 2026, Microsoft began rolling out [Autopilot](https://www.microsoft.com/en-us/copilot/blog/2026/11/17/copilot-at-microsoft-ignite-expanding-whats-possible-with-intelligence-built-for-work/) (formerly Scout) to Frontier customers, giving each agent a **Microsoft Entra Agent ID** and a named human manager so IT can scope permissions, audit activity, or kill an agent instantly.
 
-Whichever you pick, put the approval at the step that sends, pays or deletes, not at the start of the task. The [human-in-the-loop workflows guide](/guides/workflow/human-in-the-loop-ai-workflows) shows where those checkpoints go.
+The practical hurdle is procurement: Cowork ships **off by default** until tenant admins enable it, requires a Microsoft 365 Copilot User Subscription License, and adds usage billing on top. See [Microsoft 365 Copilot](/tools/microsoft-copilot).
 
-## How to choose
+**Pick it** if your company already runs on Microsoft 365 and security/compliance insists every agent identity lives inside Entra ID. **Skip it** if you are a small team or Google Workspace shop—standing up M365 licensing just to reach Cowork makes no sense.
 
-- **Your work is documents, files and research.** Claude or ChatGPT Work, whichever your team already uses.
-- **You want one standalone agent for cloud, browser and desktop.** Manus.
-- **You want an agent inside the browser you browse with.** Perplexity Comet, kept away from banking and email.
-- **You want recurring monitoring and research in the cloud.** Perplexity Computer or Manus Automations.
-- **You want actions across SaaS apps, with approvals.** Lindy if you live in Slack; AI by Zapier if you already run Zaps.
-- **You want a finished file from a single long job.** Genspark Super Agent, with each turn capped at two hours.
-- **You want multi-model cloud execution, app building and an optional Ubuntu VM under one subscription.** Abacus AI Agent (with SuperComputer on Pro).
-- **You use Gemini on a personal account.** Tasks in Gemini.
-- **Your company runs on Microsoft 365.** Copilot Cowork, with Autopilot as it reaches Frontier customers.
+## Isolating blast radius before you connect anything
+
+Whether you run a cloud agent or a browser agent, two five-minute habits eliminate 90% of real-world agent accidents:
+
+1. **Never share your primary browser profile with a local-browser agent.** If you test Comet, Manus Browser Operator, or local-Chrome Tasks in Gemini, create a dedicated Chrome profile signed *only* into the specific low-stakes accounts needed for that job. A single hidden [prompt injection](/glossary/prompt-injection) on a scraped webpage cannot touch cookies that do not exist in that profile.
+2. **Put the human approval gate at the irreversible boundary, not the start.** Reviewing a 10-step plan at minute zero feels safe, but drift happens at minute eight. Configure approvals right before sending emails, posting to Slack, modifying CRM records, deleting files, or spending money. See our [human-in-the-loop workflows guide](/guides/workflow/human-in-the-loop-ai-workflows) and [agentic browser](/glossary/agentic-browser) / [computer use](/glossary/computer-use) explainers for concrete gate designs.
+
+## Quick selection guide
+
+- **Documents, files, and daily workspace delegation:** Claude (unified with Cowork) or ChatGPT Work, depending on which ecosystem your team already pays for.
+- **Standalone cloud + browser + desktop flexibility:** Manus (budget 20 minutes to lock down per-surface permissions).
+- **Multi-model cloud apps + dedicated Ubuntu VM under one plan:** Abacus AI Agent with Pro SuperComputer (keep auto-shutdown on unless you need 24/7 uptime).
+- **Slack-first business ops with clean read/write approval defaults:** Lindy; or AI by Zapier if your processes already live in Zaps.
+- **Recurring cloud research & monitoring:** Perplexity Computer or Manus Automations (keep connectors read-only until trusted).
+- **Microsoft 365 enterprise governance:** Copilot Cowork + Autopilot once IT enables tenant access.
 
 ## Continue exploring
 
-Founders automating operations get a tool-by-tool walkthrough, with the approval step for each, in [automating startup ops with AI agents](/guides/founders/automate-startup-ops-with-ai-agents). For AI browsers, see the [best AI browsers](/guides/comparisons/best-ai-browsers-2026); for building your own agent, the [AI agent](/glossary/ai-agent) entry and [browser agents compared](/guides/comparisons/browser-agents-compared-2026). The tool pages carry current plans: [Manus](/tools/manus), [Claude Cowork](/tools/claude-cowork), [ChatLLM](/tools/chatllm), [Lindy](/tools/lindy), [Zapier Agents](/tools/zapier-agents) and [Perplexity Comet](/tools/perplexity-comet).
+Founders wiring operational automations step-by-step can follow [automating startup ops with AI agents](/guides/founders/automate-startup-ops-with-ai-agents). For browser-native options, see [the best AI browsers](/guides/comparisons/best-ai-browsers-2026) and [browser agents compared](/guides/comparisons/browser-agents-compared-2026), or dig into the underlying mechanics in [AI agent](/glossary/ai-agent). Current pricing and limits live on each tool page: [Manus](/tools/manus), [Claude Cowork](/tools/claude-cowork), [ChatLLM](/tools/chatllm), [Lindy](/tools/lindy), [Zapier Agents](/tools/zapier-agents), and [Perplexity Comet](/tools/perplexity-comet).
