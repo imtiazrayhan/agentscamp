@@ -1,93 +1,82 @@
 ---
 title: "Structured Output vs JSON Mode vs Function Calling: Which to Use in 2026"
 seoTitle: "Structured Output vs JSON Mode vs Function Calling (2026)"
-description: "What JSON mode, function calling and native structured outputs each guarantee, the exact parameters on OpenAI, Claude, Gemini, Ollama and vLLM, with code."
+description: "What JSON mode, function calling, and native structured outputs guarantee on OpenAI, Claude, Gemini, Ollama, and vLLM—plus real grammar limits and code."
 author: "Imtiaz Rayhan"
 date: 2026-06-03
-updated: 2026-11-27
-reviewed: 2026-11-27
+updated: 2026-12-15
+reviewed: 2026-12-15
 color: "green"
 topics: ["llm-app-dev"]
 audience: ["ai-engineers"]
 tags: ["structured-output", "json-mode", "function-calling", "concepts"]
 featured: true
-summary: "For data your code consumes, use native structured outputs: a JSON Schema the provider enforces with constrained decoding. Use function calling when the model should take an action. JSON mode only guarantees valid JSON syntax, not your shape. Even with a schema, handle refusals and truncation and validate business rules yourself."
+summary: "Use native structured outputs when your code consumes typed data, and strict function calling when the model takes an action. JSON mode only prevents prose wrappers—not missing fields. Even with constrained decoding, check stop reasons for refusals/truncation and re-validate dropped JSON Schema bounds in your own code."
 keyTakeaways:
-  - "Prompt-and-parse ('return JSON') is the unreliable baseline: no structural guarantee, no validation."
-  - "JSON mode guarantees valid JSON syntax, not that it matches your schema."
-  - "Native structured outputs constrain decoding to a JSON Schema: OpenAI text.format or response_format, Claude output_config.format, Gemini response_format with a schema, Ollama format, vLLM response_format."
-  - "Every provider supports only a subset of JSON Schema. Bounds like minimum, maxLength and uniqueItems are commonly dropped or ignored, so validate values in your own code."
-  - "A schema does not prevent refusals or truncation. Check the stop reason before you parse."
-  - "Function/tool calling is for when the model should do something. Libraries (Instructor, BAML, AI SDK) add typed schemas, validation and retries on top."
+  - "Stop relying on JSON mode for schemas: it guarantees valid syntax, not your fields, types, or enums—use native JSON Schema constrained decoding instead."
+  - "Exact wire parameters differ across providers (verified December 2026): OpenAI text.format (Responses API) or response_format, Claude output_config.format (the old top-level output_format 400s without the legacy 2025-11-13 beta header), Gemini Interactions response_format, Ollama format, and vLLM response_format / structured_outputs (guided_json was removed in v0.12.0)."
+  - "Constrained decoding compiles your schema into a grammar—hitting provider limits causes 400 errors or slow cold starts: Claude caps 24 optional params, 16 union params, and 20 strict tools per request (caching grammars 24h), and OpenAI requires additionalProperties: false plus all fields listed in required."
+  - "Providers silently drop or skip numeric/length bounds (minimum, maxLength, uniqueItems)—always run Pydantic or Zod validation client-side after decoding."
+  - "A schema never prevents refusals (Claude stop_reason: 'refusal' returns HTTP 200) or truncation (max_tokens / incomplete), and adding a 'reasoning' field on Claude can trigger a reasoning_extraction refusal."
+  - "Native SDK helpers (responses.parse, messages.parse) remove boilerplate for single-provider apps; add Instructor, BAML, or Vercel AI SDK when you need cross-provider retries or partial-object streaming."
 faq:
   - q: "What's the difference between JSON mode and structured outputs?"
-    a: "JSON mode guarantees the model returns syntactically valid JSON, but fields can be missing, mistyped or extra. Structured outputs constrain generation to the JSON Schema you supply, so the output has the right fields, types and enums. OpenAI's docs call structured outputs 'the evolution of JSON mode' and recommend always using them instead when possible."
-  - q: "Should I use function calling or structured outputs for extraction?"
-    a: "Use structured outputs. OpenAI's own guidance draws the line this way: use function calling when you are connecting the model to tools, functions or data in your system, and a structured response format when you want to shape what the model returns to the user or your code. Forcing a single tool call to carry an extraction result still works, and some libraries do it for providers without native JSON output."
-  - q: "Do I need a library like Instructor or can I use the provider's API directly?"
-    a: "The provider SDKs now cover the basics themselves: OpenAI's responses.parse and Anthropic's messages.parse both take a Pydantic or Zod model and return a parsed object. Reach for Instructor, BAML or the AI SDK when you want one code path across providers, automatic retries that feed validation errors back to the model, or streaming of partial objects."
-  - q: "Can structured outputs still return invalid data?"
-    a: "Yes, in three ways. A refusal replaces the object (on Claude, stop_reason is 'refusal'; OpenAI exposes a refusal field). Truncation cuts the JSON off when the output token limit is hit (Claude stop_reason 'max_tokens'; OpenAI status 'incomplete'). And values can be schema-valid but wrong, such as a date in the wrong year. Check the stop reason first, then validate business rules."
-  - q: "Why does asking the model to 'return JSON' in the prompt keep breaking?"
-    a: "Because it is a request, not a guarantee. The model usually complies, then occasionally wraps the JSON in prose, uses the wrong type or omits a field, typically on inputs you did not test. Without a structural guarantee and validation those rare failures become production incidents."
+    a: "JSON mode guarantees syntactically parseable JSON—stopping markdown fences and prose preambles—but lets the model omit required keys, invent fields, or return wrong types. Native structured outputs constrain token decoding directly to your JSON Schema so keys, types, and enums match."
+  - q: "Should I use function calling or structured outputs for data extraction?"
+    a: "Use native structured outputs whenever the goal is returning typed data to your app. Reserve function/tool calling (with strict: true) for actions where the model invokes external tools or queries your system. Using a forced tool call for extraction is now a legacy fallback for providers lacking native JSON Schema decoding."
+  - q: "Do I need Instructor or Vercel AI SDK when provider SDKs have .parse()?"
+    a: "Not for single-provider pipelines: OpenAI's responses.parse and Anthropic's messages.parse already accept Pydantic or Zod models directly. Reach for Instructor, BAML, or Vercel AI SDK when you switch providers, need automatic validation-error retry loops (max_retries), or stream partial objects to a UI."
+  - q: "Can native structured outputs still crash my parser in production?"
+    a: "Yes, in three ways. First, safety refusals return HTTP 200 with non-matching output (check stop_reason == 'refusal' on Claude or refusal on OpenAI). Second, hitting max_tokens truncates the JSON mid-object (Claude stop_reason: 'max_tokens'; OpenAI status: 'incomplete'). Third, dropped bounds like minimum/maxLength or bad domain judgment pass the grammar—always inspect stop reasons and re-validate business rules."
+  - q: "Why does Claude return 400 when I pass output_format or combine structured output with citations?"
+    a: "Two documented API boundaries: Anthropic moved top-level output_format into output_config.format (the old field now 400s unless you send the deprecated structured-outputs-2025-11-13 beta header), and structured JSON outputs are incompatible with Claude citations—extract structured fields in a second pass when you need citations."
 related: ["guide:calling-any-model-gateways", "agent:llm-integration-engineer", "skill:llm-output-schema-generator", "tool:instructor", "tool:baml", "guide:production-tool-calling"]
 ---
 
-When you need *data* from an LLM (extracted fields, a classification, a filled form), you want a typed object your code can rely on. There are four mechanisms, with different guarantees, and choosing the wrong one is why LLM features break on inputs nobody tested.
+Asking an LLM to "return valid JSON" passes every local unit test and then breaks in production at 2 a.m.—wrapped in a polite `"Here is your JSON:"` sentence, missing an enum field, or truncated mid-string because a reasoning burst ate your output budget.
 
-## The four approaches, weakest to strongest
+There are four ways to extract structured data from an LLM, and only two belong in production code. Below is the exact boundary between them, the provider wire parameters and grammar-compilation ceilings that trip teams up, and the four failure modes that still slip past constrained decoding.
 
-### 1. Prompt-and-parse (avoid)
+## Four mechanisms, weakest to strongest
 
-You add "respond with JSON" to the prompt and `JSON.parse` the result. It works in the demo. In production the model occasionally wraps the JSON in prose, mistypes a field or omits one. There is no structural guarantee and no validation.
+1. **Prompt-and-parse (skip in production):** Asking for JSON in prose and calling `JSON.parse`. Zero structural guarantee; fails on rare edge-case inputs you didn't put in your test suite.
+2. **JSON mode (legacy fallback only):** Forces syntactically valid JSON (`{"type": "json_object"}` on OpenAI; `"format": "json"` on Ollama). Stops prose wrappers, but the model can still omit keys, invent extra keys, or return `"high"` where your schema expects `1`.
+3. **Native structured outputs (the default for typed data):** Supply a JSON Schema and the provider constrains token sampling to a compiled grammar matching your exact fields, types, and enums.
+4. **Strict function / tool calling (the default for actions):** Use when the model should *invoke* an external operation rather than merely format an answer. Setting `strict: true` (supported by both OpenAI and Anthropic) applies the same grammar constraint to tool arguments—see [Production Tool & Function Calling](/guides/concepts/production-tool-calling).
 
-### 2. JSON mode
+## Provider wire parameters and grammar ceilings
 
-The provider guarantees the output is **syntactically valid JSON**. That removes the "wrapped in prose" class of bugs but says nothing about your shape. On OpenAI this is `{"type": "json_object"}`; on Ollama it is `"format": "json"`.
-
-### 3. Native structured outputs (the default for data)
-
-You supply a **JSON Schema** and the provider constrains decoding to it, so the output is valid JSON that has your fields, types and enums. This is the mechanism to use for typed data.
-
-### 4. Function / tool calling
-
-The model returns a **call**: a function name plus arguments matching a schema. It is the right mechanism when the model should *do* something. With `strict: true` on the tool (OpenAI and Claude both use that flag), the arguments get the same schema guarantee as structured outputs. See [Production Tool & Function Calling](/guides/concepts/production-tool-calling) for the action case.
-
-## Provider matrix
-
-Checked against each provider's documentation in November 2026.
-
-| | Structured output parameter | Schema limits to know |
+| Provider | Exact parameter & SDK helper | Hard grammar limits & breaking changes |
 | --- | --- | --- |
-| **OpenAI** | Responses API: `text.format` with `type: "json_schema"`, `strict: true`. Chat Completions: `response_format` with `type: "json_schema"`. SDK helper: `responses.parse(text_format=Model)` | Root must be an object, not `anyOf`. All fields required (emulate optional with a `null` union). `additionalProperties: false` on every object. Up to 5,000 properties and 10 levels of nesting |
-| **Claude API** | `output_config.format` with `type: "json_schema"`. SDK helper: `messages.parse(output_format=Model)` | No recursive schemas; no numeric bounds (`minimum`, `maximum`, `multipleOf`). `additionalProperties: false` required. Per request: 24 optional parameters, 16 union-typed parameters, 20 strict tools. Not compatible with citations or prefilling |
-| **Gemini API** | `response_format` with `type: "text"`, `mime_type: "application/json"` and `schema` (Interactions API) | A subset of JSON Schema. `minLength`, `maxLength`, `uniqueItems`, `minProperties` and similar are accepted but not enforced. Schemas past the state-machine limits fail with `400 INVALID_ARGUMENT` |
-| **[Ollama](/tools/ollama)** | `format` set to a JSON Schema object | Depends on the local model; validate the response |
-| **[vLLM](/tools/vllm)** | OpenAI-compatible `response_format` with `type: "json_schema"`, or `extra_body={"structured_outputs": {...}}` for `json`, `regex`, `choice`, `grammar` | The old `guided_json`, `guided_regex` and `guided_choice` fields were removed in v0.12.0. Backends are xgrammar and guidance |
+| **OpenAI** | Responses API: `text.format` (`type: "json_schema"`, `strict: true`); Chat Completions: `response_format`; SDK: `responses.parse(text_format=Model)` | Root must be an `object` (not `anyOf`). **Every** property must appear in `required` (use `["string", "null"]` for optional fields) and `additionalProperties: false` on every object. Max 5,000 properties, 10 nesting levels. |
+| **Claude API** | `output_config.format` (`type: "json_schema"`); SDK: `messages.parse(output_format=Model)` | **Old `output_format` 400s** as of December 2026 without the legacy `structured-outputs-2025-11-13` beta header. No recursive schemas; no numeric bounds (`minimum`, `maximum`, `multipleOf`). `additionalProperties: false` required. Per-request caps: **24 optional params, 16 union params, 20 strict tools**. Incompatible with citations or prefilling. |
+| **Gemini API** | Interactions API: `response_format` with `type: "text"`, `mime_type: "application/json"`, and `schema` | Subset of JSON Schema; `minLength`, `maxLength`, `uniqueItems`, and `minProperties` are accepted but **silently unenforced**. Overly complex grammars reject with `400 INVALID_ARGUMENT`. |
+| **[Ollama](/tools/ollama)** | `format` set to a JSON Schema object | Enforcement quality varies by local model size and quantization—never skip client-side validation. |
+| **[vLLM](/tools/vllm)** | OpenAI-compat `response_format` (`type: "json_schema"`), or `extra_body={"structured_outputs": {...}}` (`json`, `regex`, `choice`, `grammar`) | **Breaking change:** legacy `guided_json`, `guided_regex`, and `guided_choice` fields were removed in `v0.12.0`. Backends: `xgrammar` and `guidance`. |
 
-Two operational facts that apply to the hosted APIs:
+Watch **cold-start grammar latency** on hosted APIs: both OpenAI and Anthropic compile a new schema into a finite-state grammar on first use (Anthropic caches compiled grammars for 24 hours from last hit). If your app dynamically generates a slightly different JSON Schema per user request (e.g., injecting per-tenant enum values into the schema itself), you pay grammar-compilation latency on every call—keep schemas static and validate dynamic IDs in application code.
 
-- **First use of a schema is slower.** Claude compiles the schema into a grammar on first use and caches it for 24 hours from last use. OpenAI's docs also describe extra latency on the first request with a new schema.
-- **Claude's old parameter moved.** `output_format` on the request became `output_config.format`, which needs no extra header. As of November 2026 the old top-level parameter is deprecated and returns a 400 unless you send the `structured-outputs-2025-11-13` beta header.
+## One production extraction, four ways
 
-## One extraction, four ways
-
-The task: pull a support ticket out of an email. The schema, as Pydantic:
+Parsing an incoming billing-outage email into a typed incident ticket:
 
 ```python
 from typing import Literal
 from pydantic import BaseModel
 
-class Ticket(BaseModel):
-    customer_email: str
-    product: str
+class IncidentTicket(BaseModel):
+    reporter_email: str
+    service: str
     severity: Literal["low", "medium", "high"]
     summary: str
 
-EMAIL = "From dana@example.com: checkout on the Acme mobile app has thrown a 500 on every order since 9am. We are losing sales."
+EMAIL = (
+    "From ops@northstar-payments.example: checkout-webhook on billing-api has "
+    "returned HTTP 500 on every Stripe invoice.paid event since 09:00 UTC."
+)
 ```
 
-**Raw API (Claude).** You pass the JSON Schema yourself and parse the text block:
+**Raw Claude API (with explicit refusal and truncation guard):**
 
 ```python
 import json
@@ -98,19 +87,19 @@ client = anthropic.Anthropic()
 response = client.messages.create(
     model="claude-opus-5-5",
     max_tokens=1024,
-    messages=[{"role": "user", "content": f"Extract the support ticket: {EMAIL}"}],
+    messages=[{"role": "user", "content": f"Extract the incident ticket: {EMAIL}"}],
     output_config={
         "format": {
             "type": "json_schema",
             "schema": {
                 "type": "object",
                 "properties": {
-                    "customer_email": {"type": "string"},
-                    "product": {"type": "string"},
+                    "reporter_email": {"type": "string"},
+                    "service": {"type": "string"},
                     "severity": {"type": "string", "enum": ["low", "medium", "high"]},
                     "summary": {"type": "string"},
                 },
-                "required": ["customer_email", "product", "severity", "summary"],
+                "required": ["reporter_email", "service", "severity", "summary"],
                 "additionalProperties": False,
             },
         }
@@ -118,13 +107,13 @@ response = client.messages.create(
 )
 
 if response.stop_reason in ("refusal", "max_tokens"):
-    raise RuntimeError(f"No usable object: {response.stop_reason}")
+    raise RuntimeError(f"Unusable structured output: {response.stop_reason}")
 
 text = next(block.text for block in response.content if block.type == "text")
-ticket = Ticket.model_validate(json.loads(text))
+ticket = IncidentTicket.model_validate(json.loads(text))
 ```
 
-**Provider SDK helper (OpenAI).** The SDK builds the schema from the model and returns a parsed object:
+**Native SDK helper (OpenAI `responses.parse` / Anthropic `messages.parse`):**
 
 ```python
 from openai import OpenAI
@@ -132,20 +121,23 @@ from openai import OpenAI
 client = OpenAI()
 
 response = client.responses.parse(
-    model="gpt-6.2-astra",
+    model="gpt-6.3-astra",
     input=[
-        {"role": "system", "content": "Extract the support ticket."},
+        {"role": "system", "content": "Extract the incident ticket."},
         {"role": "user", "content": EMAIL},
     ],
-    text_format=Ticket,
+    text_format=IncidentTicket,
 )
+
+if response.status != "completed":
+    raise RuntimeError(f"Incomplete response: {response.status}")
 
 ticket = response.output_parsed
 ```
 
-Anthropic's SDK has the equivalent: `client.messages.parse(..., output_format=Ticket)` returns the object in `response.parsed_output`.
+Anthropic's Python/TS SDK exposes the mirror helper: `client.messages.parse(..., output_format=IncidentTicket)` returning `response.parsed_output`.
 
-**[Instructor](/tools/instructor).** One interface across providers, with validation errors fed back to the model on retry:
+**[Instructor](/tools/instructor) (multi-provider + validation-error retries):**
 
 ```python
 import instructor
@@ -153,13 +145,13 @@ import instructor
 client = instructor.from_provider("openai/gpt-6-luna")
 
 ticket = client.create(
-    response_model=Ticket,
-    messages=[{"role": "user", "content": f"Extract the support ticket: {EMAIL}"}],
+    response_model=IncidentTicket,
+    messages=[{"role": "user", "content": f"Extract the incident ticket: {EMAIL}"}],
     max_retries=3,
 )
 ```
 
-**[Vercel AI SDK](/tools/vercel-ai-sdk).** In TypeScript, with Zod. The current docs put structured output on `generateText` through the `output` property (older tutorials use a separate `generateObject` call):
+**[Vercel AI SDK](/tools/vercel-ai-sdk) (TypeScript + Zod):** Current versions attach structured output to `generateText` and `streamText` via `output: Output.object(...)` (replacing the older standalone `generateObject` helper):
 
 ```ts
 import { generateText, Output } from 'ai';
@@ -169,61 +161,39 @@ const { output } = await generateText({
   model: 'anthropic/claude-sonnet-5.5',
   output: Output.object({
     schema: z.object({
-      customer_email: z.string(),
-      product: z.string(),
+      reporter_email: z.string(),
+      service: z.string(),
       severity: z.enum(['low', 'medium', 'high']),
       summary: z.string(),
     }),
   }),
-  prompt: `Extract the support ticket: ${email}`,
+  prompt: `Extract the incident ticket: ${email}`,
 });
 ```
 
-If the response cannot be parsed or validated, `generateText` rejects with `AI_NoObjectGeneratedError`. `streamText` with the same `output` gives you a `partialOutputStream` of the object as it fills in.
+Failures reject with `AI_NoObjectGeneratedError`, and `streamText` exposes `partialOutputStream` for progressive UI rendering.
 
-Each version returns the same shape:
+## Six things constrained decoding does NOT protect you from
 
-```json
-{
-  "customer_email": "dana@example.com",
-  "product": "Acme mobile app",
-  "severity": "high",
-  "summary": "Checkout returns a 500 on every order since 9am."
-}
-```
+1. **HTTP 200 refusals:** On Claude, a safety refusal returns HTTP `200` with `stop_reason: "refusal"` and non-schema text; OpenAI surfaces a `refusal` field. Always check stop/refusal state before `json.loads`.
+2. **Mid-JSON truncation:** When thinking tokens + JSON exhaust `max_tokens`, decoding stops halfway through an object (Claude `stop_reason: "max_tokens"`; OpenAI `status == "incomplete"` with `incomplete_details.reason == "max_output_tokens"`). Raise `max_tokens` and retry.
+3. **Silently stripped constraints:** Bounds like `minimum: 0`, `maxLength: 80`, or `uniqueItems: true` are either stripped into descriptions by Anthropic's SDK (validated only client-side) or accepted and ignored by Gemini. Never skip Pydantic/Zod validation after the API call.
+4. **Schema-valid bad judgment:** Returning `"severity": "low"` for a live checkout outage passes every JSON Schema check. Grammar enforcement guarantees *shape*, never *accuracy*—evals handle accuracy.
+5. **The `"reasoning"` field trap on Claude:** Adding a `"reasoning"` or `"chain_of_thought"` property inflates output latency and can trigger a `reasoning_extraction` refusal on Claude. If you need a brief audit trail, name the field `"rationale"` or `"explanation"` and constrain it to one sentence.
+6. **Raw streaming breaks parsers:** With raw provider APIs, buffer the full response before parsing; use Vercel AI SDK, [Instructor](/tools/instructor), or [BAML](/tools/baml) if you need partial JSON streaming.
 
-## What a schema does not protect you from
+## Fast selection matrix
 
-- **Refusals.** On Claude the response has `stop_reason: "refusal"`, a 200 status, and content that may not match your schema. OpenAI exposes a `refusal` you can detect in code.
-- **Truncation.** Hit the output token limit and the JSON stops mid-object. Claude reports `stop_reason: "max_tokens"`; OpenAI's Responses API reports `status == "incomplete"` with `incomplete_details.reason == "max_output_tokens"`. Raise the limit and retry.
-- **Dropped constraints.** `minimum: 0` or `maxLength: 80` in your Pydantic or Zod model may never reach the model as a hard constraint. Anthropic's SDK helpers strip unsupported bounds from the wire schema, append them to the field description, and validate the response client-side. Gemini accepts several of these keywords and ignores them. Keep a validation step.
-- **Schema-valid nonsense.** `severity: "low"` for an outage is valid. Constrained decoding guarantees form, not judgment; that needs evals.
-- **Reasoning fields.** A `reasoning` or `chain_of_thought` property invites long output and, on Claude, can trigger a `reasoning_extraction` refusal. Ask for a short `explanation` if you need one.
-- **Streaming.** With the raw APIs, accumulate the full response before deserializing. Partial-object streaming is a library feature.
-
-## Where the libraries fit
-
-[Instructor](/tools/instructor), [BAML](/tools/baml) and the [Vercel AI SDK](/tools/vercel-ai-sdk) sit on top of the provider mechanisms:
-
-- **Schema from your types**: Pydantic, Zod or BAML's own DSL instead of hand-written JSON Schema.
-- **Validation plus retry**: when output fails validation, re-ask with the errors (Instructor's `max_retries`).
-- **Streaming partials** and **one code path across providers**.
-
-Design the schema itself with the [llm-output-schema-generator](/skills/api/llm-output-schema-generator) skill.
-
-## How to choose
-
-| Situation | Use |
-| --- | --- |
-| One provider, typed data, Python or TypeScript | The provider SDK's `parse` helper |
-| Several providers, or you want validation-error retries | Instructor (Python) or the AI SDK (TypeScript) |
-| Schema comes from a file, an OpenAPI spec or runtime code | The raw schema parameter from the matrix above |
-| The model should take an action | Function/tool calling with `strict: true` |
-| Self-hosted open-weight model | Ollama `format` or vLLM `response_format`, plus your own validation |
-| You need regex, a fixed choice list or a grammar, not JSON | vLLM `structured_outputs` (`regex`, `choice`, `grammar`) |
-| You need citations alongside the data on Claude | Not JSON outputs (the API returns a 400 with citations enabled); extract in a second call |
+| Scenario | Pick | Skip |
+| --- | --- | --- |
+| Single provider (OpenAI or Claude), typed extraction | Provider SDK `.parse()` (`responses.parse` / `messages.parse`) | Hand-rolled JSON Schema + regex stripping |
+| Multi-provider routing or automatic business-rule retry loops | [Instructor](/tools/instructor) (Python), [Vercel AI SDK](/tools/vercel-ai-sdk) (TS), or [BAML](/tools/baml) | Raw JSON mode |
+| Dynamic runtime schema from OpenAPI or DB metadata | Raw provider `json_schema` parameter | Static Pydantic/Zod-only helpers |
+| Model needs to trigger an external action | Strict tool calling (`strict: true`) | Structured text response |
+| Self-hosted open weights needing regex, fixed choice, or EBNF grammar | [vLLM](/tools/vllm) `structured_outputs` (`regex`, `choice`, `grammar`) | Legacy `guided_json` (removed in v0.12.0) |
+| Claude response that also needs inline citations | Two-step pipeline (citations first, structured extraction second) | Combining citations + `output_config.format` (returns 400) |
 
 > [!TIP]
-> Keep schemas tight and flat: clear field names, descriptions, enums for closed sets, and as few optional fields as you can manage. On Claude, optional and union-typed parameters are counted against per-request limits (24 and 16) because they make the grammar expensive to compile.
+> Keep schemas flat and tight: descriptive field names, closed `enum`s, and as few optional or union fields as possible. Every extra optional/union field expands grammar compilation cost and inches toward Claude's 24-optional / 16-union per-request caps.
 
-For wiring this into a real app with streaming, fallback and cost control, see the [llm-integration-engineer](/agents/data-ai/llm-integration-engineer) and the model-access layer in [Calling Any Model](/guides/concepts/calling-any-model-gateways).
+Design clean schemas from sample payloads with the [llm-output-schema-generator](/skills/api/llm-output-schema-generator) skill, wire production retries and gateways via [Calling Any Model](/guides/concepts/calling-any-model-gateways), or delegate full integration wiring to the [llm-integration-engineer](/agents/data-ai/llm-integration-engineer) agent.

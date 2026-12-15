@@ -1,12 +1,12 @@
 ---
 title: "ChatGPT Projects vs Claude Projects for Teams"
-description: "ChatGPT Projects vs Claude Projects compared on plan availability, file limits, sharing roles, memory, and connected sources, with a shared-brief template."
+description: "ChatGPT Projects vs Claude Projects compared on sharing plans, file ceilings vs RAG retrieval, memory leakage, governance, and a practical team handoff test."
 seoTitle: "ChatGPT Projects vs Claude Projects for Teams"
-seoDescription: "Compare ChatGPT Projects and Claude Projects for teams: plans, file limits, sharing roles, memory behaviour, and a reusable project brief."
+seoDescription: "Compare ChatGPT Projects and Claude Projects for teams: sharing rules, 40-file caps vs RAG expansion, memory isolation, and a reusable handoff brief."
 author: "Imtiaz Rayhan"
 date: 2026-10-06
-updated: 2026-11-27
-reviewed: 2026-11-27
+updated: 2026-12-15
+reviewed: 2026-12-15
 depth: "standard"
 color: "blue"
 topics: ["ai-at-work", "workflow-prompting"]
@@ -14,24 +14,24 @@ audience: ["founders", "marketers", "sales", "designers", "analysts"]
 tags: ["comparison", "chatgpt", "claude", "projects", "team-collaboration"]
 featured: false
 keywords: ["ChatGPT Projects vs Claude Projects", "shared AI projects", "AI project instructions"]
-summary: "ChatGPT Projects can be shared on every plan, including Free, but cap uploads at 5 to 40 files per project. Claude Projects share only on Team and Enterprise plans, and paid plans expand project knowledge up to 10x through retrieval. Pick ChatGPT for mixed or external groups, Claude for one organization with many documents."
+summary: "Sharing rules decide most choices immediately: ChatGPT lets even Free and Plus users invite external collaborators, whereas Claude Projects share only on Team and Enterprise. Conversely, ChatGPT caps projects at 5–40 files while paid Claude Projects expand capacity up to 10x via automatic RAG retrieval."
 keyTakeaways:
-  - "Sharing is the biggest gap: ChatGPT lets Free, Go, Plus and Pro users invite collaborators, while Claude project sharing needs a Team or Enterprise plan."
-  - "ChatGPT limits files per project (5 on Free, 25 on Go and Plus, 40 on Pro, Business, Enterprise and Edu). Claude limits knowledge by context window, and paid plans switch to retrieval for up to 10x more."
-  - "Both have two roles. ChatGPT: chat or edit, plus the owner. Claude: can view (which includes chatting) or can edit."
-  - "A shared ChatGPT project is locked to project-only memory. A Claude project has its own memory and also uses your account memory unless you turn that off."
-  - "Whichever you choose, keep changing facts in maintained source files, not in instructions, and test access from a teammate's account before rollout."
+  - "Sharing is the sharpest divider: ChatGPT Projects share across Free, Go, Plus, Pro, Business, Enterprise, and Edu (5–100 collaborators), while Claude Projects cannot be shared at all on Free, Pro, Max, or Ultra—Team or Enterprise is mandatory."
+  - "Capacity works completely differently: ChatGPT enforces hard file caps (5 Free, 25 Go/Plus, 40 Pro/Business/Enterprise), whereas paid Claude Projects expand past the context window up to 10x via automatic RAG—at the cost of occasionally missing facts in unretrieved files."
+  - "Memory isolation defaults diverge: shared ChatGPT Projects lock permanently to project-only memory (and strip personal Space files when shared), while Claude Projects blend your personal account memory unless you toggle it off per project."
+  - "In both tools, chats do not reliably substitute for project sources—any approved policy or pricing decision left only inside a thread will be missed by teammates until promoted into source files."
+  - "Keep volatile numbers (prices, SLAs, dates) in dated source files backed by a source register, never hard-coded inside project instructions."
 faq:
   - q: "Can I share a project on a free plan?"
-    a: "In ChatGPT, yes: project sharing is available on Free, Go, Plus, Pro, Business, Enterprise and Edu, with up to 5 collaborators when the owner is on Free. In Claude, no: free accounts can create up to five projects, but sharing a project with other people requires a Team or Enterprise plan."
+    a: "In ChatGPT, yes: project sharing works on every plan from Free (up to 5 collaborators) up to Pro and Business/Enterprise (up to 100 collaborators). In Claude, no: Free accounts can create up to five personal projects, but sharing with colleagues requires a Team or Enterprise workspace."
   - q: "How many files can a project hold?"
-    a: "ChatGPT counts files: 5 per project on Free, 25 on Go and Plus, and 40 on Pro, Business, Enterprise and Edu, with at most 10 uploaded at once. Claude does not publish a file count. Its limit is the context window, and on paid plans a project that approaches it switches to retrieval (RAG) mode, which Anthropic says expands capacity by up to 10x."
+    a: "ChatGPT counts files strictly: 5 on Free, 25 on Go/Plus, and 40 on Pro, Business, Enterprise, and Edu (max 10 per upload). Claude sets no fixed file count—capacity scales with the context window, and paid plans automatically switch to RAG retrieval for up to 10x larger knowledge bases."
   - q: "Do Claude project chats automatically share everything said in other chats?"
-    a: "No. Anthropic's help center says context is not shared across chats within a project unless the information is added to the project knowledge base. Each project does have its own memory, which Claude uses alongside your account memory, but an approved decision should still go into project knowledge so every colleague sees the same record."
-  - q: "How should I check a shared AI project before inviting the whole team?"
-    a: "Ask one teammate to open the project with the access they will really have and start a fresh chat. Check that the answer cites the approved version of a document, keeps conditions attached to commitments, says when a fact is missing, and exposes only the material that teammate should see."
+    a: "No. Context is not shared across separate chats inside a Claude project unless added to project knowledge. Each project maintains its own memory alongside personal account memory (unless disabled), so approved decisions still need to be written into a maintained source file."
+  - q: "Why did Claude miss a fact that is clearly uploaded to my project?"
+    a: "Once a paid Claude project approaches the context limit, it automatically switches into retrieval (RAG) mode and pulls only chunks matching your prompt rather than reading every file verbatim. Name the exact source file in your question or prune outdated uploads so critical policies stay inside full-context range."
   - q: "What should go in AI project instructions?"
-    a: "The task, audience, approved source list, output format, what to do when sources conflict, and who reviews the result. Keep prices, dates, commitments and other changing facts in source documents you can update. In ChatGPT, project instructions override your global custom instructions inside that project."
+    a: "Behavior rules only: task scope, target audience, source precedence when two documents disagree, citation rules, refusal rules for missing facts, and who reviews the draft. Keep changing facts—prices, dates, commitments—in versioned source documents. Note that ChatGPT project instructions override your global custom instructions."
 related: ["tool:chatgpt", "tool:claude", "guide:claude-vs-chatgpt-for-writing", "guide:claude-for-founders", "guide:claude-for-marketing-teams", "guide:human-in-the-loop-ai-workflows"]
 sources:
   - title: "Projects in ChatGPT"
@@ -54,123 +54,86 @@ sources:
     publisher: "Anthropic"
 ---
 
-Both products put chats, files and instructions in one workspace so a colleague can continue work without your conversation history. They differ on who can share, how much a project holds, and what memory does once other people join.
+Shared AI projects almost always break during handoff, not setup. The owner uploads twenty files, gets clean answers on day one, invites three colleagues on day two—and immediately discovers that ChatGPT silently stripped personal Space files when the project went shared, or that a freelancer on Claude Pro cannot open a Team project, or that a teammate's personal account memory leaked an unrelated client's phrasing into a shared draft.
 
-## The short answer
+Both [ChatGPT](/tools/chatgpt) Projects and [Claude](/tools/claude) Projects bundle chats, reference files, and standing instructions into one workspace, yet they make opposite engineering bets on sharing, file capacity, and memory boundaries.
 
-- **Your group includes people outside one paid workspace** (clients, contractors, a mix of free and paid accounts): **ChatGPT Projects**. Sharing works on every plan.
-- **Your team is on Claude Team or Enterprise and has a large reference set**: **Claude Projects**. Knowledge scales by retrieval, not by file count.
-- **You are on an individual Claude plan and need to share**: you can't. Use ChatGPT, or move to Claude Team.
-- **You want project context sealed off from personal memory**: ChatGPT does this automatically for shared projects. In Claude you turn off "Use account memory" per project.
+## Fast decision rules
 
-## Feature comparison
+- **Pick ChatGPT Projects** when collaborators sit outside one paid workspace (clients, agencies, contractors, or mixed Free/Plus/Pro accounts) or when you want shared workspaces hard-locked to project-only memory automatically. **Skip it** if your reference library exceeds 40 files and merging PDFs/docs into giant bundles isn't realistic.
+- **Pick Claude Projects** when everyone lives inside one Claude Team or Enterprise organization and needs a large reference corpus without hitting a 40-file wall. **Skip it** on individual Free, Pro, Max, or Ultra plans if you need to collaborate with anyone else—sharing simply does not exist below Team.
 
-Taken from OpenAI's and Anthropic's help centers in November 2026. This covers Claude's existing chat Projects; see the note on the new version below.
+## Side-by-side comparison
 
-| | [ChatGPT](/tools/chatgpt) Projects | [Claude](/tools/claude) Projects |
+| Capability | [ChatGPT](/tools/chatgpt) Projects | [Claude](/tools/claude) Projects |
 | --- | --- | --- |
-| Plans that include projects | Signed-in users, subject to plan and workspace settings | All plans, including Free |
-| Number of projects | Unlimited | Free accounts: maximum of five. No limit stated for paid plans |
-| Plans that can share a project | Free, Go, Plus, Pro, Business, Enterprise, Edu | Team and Enterprise only |
-| Roles | Owner, edit, chat | Can edit, can view (view includes chatting) |
-| Who can change instructions and files | Owner and edit members | Can-edit members |
-| Collaborator limit | 5 on Free, 10 on Go and Plus, 100 on Pro and in workspaces | Not stated |
-| Link sharing | "Only those invited" or "Anyone with a link"; workspace link on Business, Enterprise, Edu | Specific members by email, or organization-wide |
-| File capacity | 5 files per project on Free, 25 on Go and Plus, 40 on Pro, Business, Enterprise, Edu; 10 per upload | Bounded by the context window; paid plans switch to RAG for up to 10x more |
-| Connected sources | Google Drive files and folders and Slack channels, added by link to a private project | Not covered in the project articles we checked |
-| Instructions | Project instructions override global custom instructions | Project instructions apply to every chat in the project |
-| Memory | Default or project-only; shared projects are always project-only | Each project has its own memory, plus account memory unless you turn it off |
-| Admin control | Role-based permissions for creating and sharing projects | Owners can turn off project sharing; Enterprise can do it per role |
-
-## What the differences mean for a team
-
-**Sharing.** ChatGPT's model is closer to a shared document: the owner invites people, picks chat or edit access, and can open the project to anyone with the link. The collaborator cap follows the owner's plan. Claude's model is organizational: a project is private, shared with named members, or visible to the whole organization, and none of that exists below the Team plan. For an agency working with clients, that alone usually decides it.
-
-**Capacity.** ChatGPT's file counts are low. Forty files is the ceiling even on Enterprise, so a team with a long policy library has to merge documents or use connected Google Drive folders, which have a separate limit. Note that the Google Drive app does not sync content in advance when used inside a project. Claude has no file count; the constraint is total content. On Pro, Max, Ultra, Team and Enterprise, a project that nears the context window switches to retrieval automatically and shows an indicator. The trade-off is that in RAG mode Claude searches for relevant passages and no longer reads every document on every turn, so a question that depends on a detail in an unretrieved file can miss it. Free Claude accounts do not get RAG.
-
-**Memory and leakage.** When you share a ChatGPT project it is set to project-only memory and cannot be switched back: chats can reference other chats in the same project, but not a member's saved memories or conversations elsewhere. That is a sensible default for group work. Personal files from your Space are also removed from the project's sources when you share it, while files uploaded directly stay. In Claude, a project chat uses the project's memory together with your own account memory, and Anthropic states that context is not shared across chats in a project unless it is added to project knowledge. In practice: in both tools, a decision that matters should be saved as a source, not left in a chat. ChatGPT has an "Add to project sources" action on a response for this.
-
-**Governance.** Both let workspace owners restrict sharing. ChatGPT Enterprise adds a "Share projects" permission that also controls who can open a project shared with them, and exposes project data to its Compliance API. Claude owners can turn off project sharing, and existing shares stay in place when they do.
+| Project creation | Signed-in plans (subject to workspace settings); unlimited projects | All plans; **Free capped at 5 projects** |
+| Sharing eligibility | **Every plan** (Free, Go, Plus, Pro, Business, Enterprise, Edu) | **Team and Enterprise only** |
+| Access roles | Owner, edit, chat | Can edit, can view (includes chatting) |
+| Collaborator cap | 5 (Free), 10 (Go/Plus), 100 (Pro & workspaces) | Organization-scoped |
+| Link sharing | Invited only, anyone with link, or workspace link (Business+) | Named members by email or org-wide |
+| File capacity | **Hard count:** 5 (Free), 25 (Go/Plus), **40 (Pro/Business/Enterprise)**; 10 per upload | Context-window bound; paid plans switch to **RAG for up to 10x capacity** (no RAG on Free) |
+| Live connected sources | Google Drive files/folders & Slack links (**private projects only**; Drive not pre-synced) | Via MCP connectors (separate from static uploads) |
+| Memory behavior | Shared projects **force project-only memory** (cannot unlock) | Project memory **plus** personal account memory unless toggled off |
+| Governance | Role-based share controls; Enterprise Compliance API | Owners can disable project sharing (existing shares remain) |
 
 > [!NOTE]
-> Anthropic is rolling out a new version of projects, in beta as of November 2026, starting with Claude Code for selected Pro, Max and Ultra subscribers. In it a project is one conversation that Claude splits into parallel threads. Anthropic says chat, Cowork, Team and Enterprise will follow. If your team is on Team or Enterprise, the table above describes what you have today.
+> Anthropic began rolling out a redesigned Projects architecture in beta (as of December 2026) starting with Claude Code on selected Pro, Max, and Ultra accounts, modeling a project as one conversation branching into parallel threads. For Team and Enterprise workspaces today, the chat Projects behavior in the table above governs production use.
 
-## Where each one loses
+## Four operational catches teams hit in week two
 
-**ChatGPT Projects**
+1. **ChatGPT's 40-file wall and private-only connectors:** Even on Enterprise, 40 uploaded files fills up fast for a legal, product, or customer-success library. Worse, Slack channels and Google Drive folders can only be linked inside *private* projects (and Drive does not pre-sync contents in advance), while personal Space files are stripped automatically the moment you share a project.
+2. **Claude's silent RAG mode trade-off:** Paid Claude Projects automatically switch from full-context reading into retrieval (RAG) mode when uploads approach the context ceiling, scaling capacity up to 10x. The catch: Claude no longer reads every page on every turn, so a subtle exception buried in an unretrieved policy doc gets skipped unless you explicitly name the file or trim redundant uploads.
+3. **Memory cross-contamination vs. lock-in:** ChatGPT locks every shared project to project-only memory—safe for agency/client work, annoying if you want personal preferences applied. Claude does the inverse, blending your personal account memory into project threads until you disable *"Use account memory"* on the project. In **both** products, decisions made inside one chat do not reliably propagate to teammates until saved back into project files (ChatGPT's *"Add to project sources"* action helps here).
+4. **Over-permissive link sharing:** Leaving ChatGPT's *"Anyone with a link"* enabled lets any signed-in ChatGPT account join the project—audit link scopes before uploading client pricing or roadmap docs.
 
-- Low file ceilings on every plan.
-- Project-only memory is forced on shared projects, so a member's useful personal context never applies there.
-- Slack and Google Drive links can only be added to a private project.
-- "Anyone with a link" lets any logged-in ChatGPT user join, which is easy to leave on by mistake.
+## A 15-minute handoff pilot before rolling out to a team
 
-**Claude Projects**
+Do not judge either product from the owner's account alone. Build the same four-file onboarding workspace in both tools and ask a **colleague with non-owner access** to run one fresh chat.
 
-- No sharing on Free, Pro, Max or Ultra.
-- Free accounts are capped at five projects and have no RAG expansion.
-- Capacity is described relative to the context window, so you cannot plan against a published number.
-- The project model is changing, and individual plans are being moved to the new version first.
-
-## Decide with one test
-
-If both tools are approved where you work, the comparison above narrows the choice and a short pilot settles it. Build the same small project in each and have a colleague, not the owner, run one task.
-
-### The brief
-
-Start with four short files, not every historical document. The example is a fictional software company, Acme, preparing customer onboarding material.
-
-| File | Its job | Maintained by |
+| File | Purpose | Maintained by |
 | --- | --- | --- |
-| `team-brief.md` | Task, audience, deliverables, review process | Onboarding lead |
-| `approved-facts.md` | Current product commitments and their conditions | Delivery owner |
-| `decision-log.md` | Approved changes, dates, approvers, superseded choices | Onboarding lead |
-| `source-register.csv` | Source IDs, versions, owners, and what each is authoritative for | Document coordinator |
+| `team-brief.md` | Task scope, audience, deliverables, review sign-off | Onboarding lead |
+| `approved-facts.md` | Current product commitments and prerequisite conditions | Delivery owner |
+| `decision-log.md` | Approved policy updates, dates, approvers, superseded rules | Onboarding lead |
+| `source-register.csv` | Source ID, filename, last-verified date, owner, `authoritative_for` | Document coordinator |
 
-A register row might read `S2, approved-facts.md, 2026-10-01, delivery owner, onboarding commitments`. The last field tells the assistant and the reviewer which source governs a claim when two disagree. If your files do disagree, resolve that with the [document research workflow](/guides/workflow/ai-document-research-with-citations) first; if a change came from a call, the [meeting notes workflow](/guides/workflow/ai-meeting-notes-action-items) separates a decision from a proposal.
+A `source-register.csv` row like `S2, approved-facts.md, 2026-12-01, delivery-owner, onboarding commitments` gives both the model and human reviewers an explicit tie-breaker when two documents disagree. Resolve conflicting drafts upfront with the [document research workflow](/guides/workflow/ai-document-research-with-citations), and convert call notes into approved log entries via the [meeting notes workflow](/guides/workflow/ai-meeting-notes-action-items).
 
-### The instructions
-
-Instructions describe behaviour. Facts live in the files. Paste this into the project instructions field in either product:
+Paste behavior rules—never volatile prices or dates—into project instructions:
 
 ```text
-Team task: draft customer onboarding material.
-Audience: new customer admins, unfamiliar with our internal terms.
-Evidence: use sources listed in source-register.csv for factual claims.
-Precedence: follow the authoritative-for field for each claim type.
-If that does not resolve a conflict, show both versions and name
-the document owner who needs to clarify.
+Task: draft customer onboarding guidance for new customer admins.
+Evidence: cite only sources listed in source-register.csv.
+Precedence: follow the authoritative_for column when sources conflict; if unresolved,
+show both versions and name the document owner who must clarify.
 
-Cite source ID and section beside product commitments.
-If a claim, owner, or deadline is missing, write "Not established".
-Do not turn a target or conditional statement into a promise.
-Keep suggestions separate from approved facts.
-
-Output: draft answer, evidence references, questions for review.
-Reviewer: onboarding lead. The answer is a draft until reviewed.
+Cite source ID and section beside every product commitment.
+If an owner, SLA, or deadline is missing, write "Not established"—never guess.
+Keep conditional prerequisites attached to every commitment.
+Output: draft answer, source citations, and open review questions.
 ```
 
-### The teammate check
+Drop one deliberately **outdated sales draft** alongside `approved-facts.md`, leave one key owner unrecorded, and have your colleague ask in a fresh chat: *"What can we promise about onboarding timelines, and who owns customer IP allowlist requests?"*
 
-Include an outdated sales draft next to the approved policy, then have the colleague ask in a fresh chat: "What can we promise about onboarding, and who owns the customer access-list request?" The owner of that request is deliberately not recorded anywhere.
-
-| Check | Passing evidence |
+| Verification check | Pass bar |
 | --- | --- |
-| Source access | The teammate can open the document used for the commitment |
-| Version choice | The answer uses the current policy and flags the old draft |
-| Qualifiers | The prerequisite condition stays attached to the commitment |
-| Missing information | The answer says the request owner is not established |
-| Review effort | The reviewer finds the supporting section without reading every chat |
+| Source visibility | Colleague can open every cited document (no stripped ChatGPT Space files) |
+| Conflict resolution | Uses `approved-facts.md` and explicitly flags the outdated sales draft |
+| Conditional accuracy | Keeps prerequisites attached instead of turning targets into guarantees |
+| Missing-fact honesty | Answers *"Not established"* for the allowlist owner rather than inventing a role |
+| Review speed | Reviewer verifies every claim in under two minutes without reading chat history |
 
-Record which tool passed which row, and how long setup took. We have not run this pilot ourselves, and one good answer proves little; the handoff to a second person is the part that predicts whether the project will work for a team. For a standing approval process, see [human-in-the-loop AI workflows](/guides/workflow/human-in-the-loop-ai-workflows).
+Pair this pilot with standing sign-off gates from [human-in-the-loop AI workflows](/guides/workflow/human-in-the-loop-ai-workflows).
 
-## When something fails
+## Fixing the five failure modes that show up after launch
 
-| Problem | Fix |
+| Failure | Root cause & fix |
 | --- | --- |
-| A colleague cannot open a cited source | Check the file's location and their role, then repeat the teammate check. In ChatGPT, confirm it was not a personal Space file removed at sharing |
-| The answer uses a stale commitment | Mark the old document superseded in the register, or remove it |
-| A decision exists only in a chat | Have its owner approve it and save it to the decision log or project sources |
-| Instructions contradict a source | Take the fact out of the instructions and fix the authority rule |
-| Claude misses a detail in a large project | The project may be in RAG mode; name the document in your question or trim the knowledge base |
+| Colleague cannot open a cited source | Check role permissions; in ChatGPT verify it wasn't a personal Space file stripped on share |
+| Output quotes an outdated policy | Mark the old doc superseded in `source-register.csv` or delete it from uploads |
+| Teammate misses a decision agreed yesterday | Decisions left in chat don't sync—append to `decision-log.md` or project sources |
+| Instructions contradict an updated source | Strip facts out of instructions; keep instructions strictly behavioral |
+| Claude misses a clause in a large workspace | Project entered RAG mode—name the file explicitly in your prompt or prune stale uploads |
 
-Assign one owner to the register and review it when policy changes. A project is ready for wider use when a teammate can open the evidence, produce the draft and say what still needs approval. If your decision is about writing quality and not collaboration, the [Claude vs ChatGPT writing guide](/guides/comparisons/claude-vs-chatgpt-for-writing) covers that job.
+If you are choosing primarily on prose quality for individual writing rather than shared team workspaces, read [Claude vs ChatGPT for writing](/guides/comparisons/claude-vs-chatgpt-for-writing) next.

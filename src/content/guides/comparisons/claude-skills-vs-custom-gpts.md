@@ -1,35 +1,35 @@
 ---
 title: "Claude Skills vs Custom GPTs: Different Answers to Reuse"
-description: "Custom GPTs retire on December 11, 2026 and migrate into plugins built on skills. How Claude Skills compare, with the same task written both ways."
+description: "Standard Custom GPTs retired on December 11, 2026 in favor of skill-backed plugins. How Claude Skills compare, what still works until Feb 2027, and how to migrate."
 author: "Imtiaz Rayhan"
 date: 2026-07-18
-updated: 2026-11-27
-reviewed: 2026-11-27
+updated: 2026-12-15
+reviewed: 2026-12-15
 color: "purple"
 topics: ["workflow-prompting", "ai-agents-systems"]
 tags: ["skills", "custom-gpts", "comparison", "chatgpt", "claude"]
 featured: false
-seoTitle: "Claude Skills vs Custom GPTs (GPTs Retire Dec 11, 2026)"
-seoDescription: "Custom GPTs retire December 11, 2026 and migrate to plugins built on skills. Claude Skills vs GPTs on format, sharing, API access and what to do now."
+seoTitle: "Claude Skills vs Custom GPTs (After the Dec 2026 Retirement)"
+seoDescription: "Standard Custom GPTs retired Dec 11, 2026 into plugins built on skills. Compare Claude Skills vs ChatGPT plugins/skills on portability, sync, and API access."
 keywords: ["claude skills vs custom gpts", "claude skills vs gpts", "custom gpt alternative", "agent skills vs gpts", "custom gpts retiring"]
-summary: "OpenAI is retiring Custom GPTs on December 11, 2026 and moving creators to plugins, where a GPT's instructions become a skill. So the choice is no longer skill or GPT: write the workflow as a SKILL.md folder. A Claude Skill is that format already, and it runs in claude.ai, Claude Code and the API."
+summary: "Standard Custom GPTs retired on December 11, 2026 (with only FedRAMP and approved Enterprise deferrals open until February 28, 2027), migrating instructions into plugins built on the open SKILL.md standard. Write reusable workflows once as a SKILL.md folder to run cleanly across Claude and ChatGPT."
 keyTakeaways:
-  - "Custom GPTs are scheduled to retire on December 11, 2026 (February 28, 2027 for FedRAMP workspaces and approved Enterprise deferrals). After that date GPTs and their pages become inaccessible."
-  - "New GPT creation and publishing are already closed on personal ChatGPT accounts, including Free, Go, Plus and Pro."
-  - "OpenAI's migration turns a GPT's instructions into a skill inside a plugin and copies knowledge files into reference files. Custom actions do not transfer."
-  - "A Claude Skill is a folder with a SKILL.md file. The same open format is what ChatGPT and Codex skills build on, so a well-written skill is the portable asset."
-  - "The gap that remains is distribution: a GPT had a public store page, while a skill is shared as a file, a workspace library entry or a plugin."
+  - "Standard Custom GPTs retired on December 11, 2026 and their pages went dark; only FedRAMP workspaces and Enterprise orgs with approved deferrals retain access until February 28, 2027."
+  - "Both platforms converged on the exact same open file format: a folder containing SKILL.md (name + trigger description + Markdown instructions) plus reference files."
+  - "OpenAI's migration converts GPT instructions into a skill inside a private plugin and copies knowledge files—but custom actions do NOT migrate (you must rebuild them as connected apps or MCP servers)."
+  - "Unlike Custom GPTs, Claude Skills work across claude.ai, Claude Code (with one-way downward sync from claude.ai in v2.1.273+), and the GA /v1/skills Messages API."
+  - "The one thing Skills still do not replicate is the old public GPT Store link page—skills solve repeatable team reuse, not one-click consumer discovery."
 faq:
-  - q: "Are Custom GPTs being discontinued?"
-    a: "Yes. OpenAI's help center says custom GPTs are scheduled to retire on December 11, 2026, with a later date of February 28, 2027 for FedRAMP workspaces and Enterprise workspaces that have an approved deferral. Existing GPTs keep working until the date that applies to the account where they were created, and past conversations stay in your history afterwards."
+  - q: "Are Custom GPTs discontinued?"
+    a: "Yes. Standard Custom GPTs retired on December 11, 2026, making GPT configurations and store pages inaccessible (past conversations stay in chat history). Only FedRAMP workspaces and Enterprise workspaces with an approved deferral keep existing GPTs running until February 28, 2027."
   - q: "Can I still create a new Custom GPT?"
-    a: "Not on a personal account. OpenAI states that new GPT creation and publishing are not available on Free, Go, Plus or Pro. For affected Enterprise workspaces, creation ended on October 26, 2026. You can still edit a GPT you already own until it is migrated, at which point the original becomes read-only."
-  - q: "What happens to my GPT's knowledge files and actions when I migrate?"
-    a: "Knowledge files are copied into the new plugin's reference files and the instructions become a skill. Connected apps come across as apps. Custom actions do not transfer; OpenAI says rebuilding that connection may require a custom MCP server. The GPT's selected model does not carry over either, and the plugin starts private."
-  - q: "Can I move a Custom GPT to Claude instead?"
-    a: "Yes, by hand. Paste the GPT's instructions into the body of a SKILL.md file, add a name and a description that says when to use it, put the knowledge files in the same folder, zip it and upload it under Customize > Skills in claude.ai. Anything the GPT did through actions needs a connector or MCP server on the Claude side."
+    a: "No. Personal ChatGPT accounts (Free, Go, Plus, Pro) and affected Enterprise workspaces (since October 26, 2026) cannot create new GPTs. Build reusable workflows as skills or ChatGPT plugins instead."
+  - q: "What happens to a GPT's knowledge files and custom actions during migration?"
+    a: "On deferred Enterprise workspaces migrating before February 28, 2027, instructions convert into a skill inside a private plugin, knowledge files copy into reference files, and connected apps carry over—but custom actions and selected models do NOT transfer. Custom actions must be rebuilt as connected apps or custom MCP servers."
+  - q: "Can I move an old Custom GPT workflow to Claude?"
+    a: "Yes. Put the instructions into SKILL.md with a sharp trigger description in YAML frontmatter, place reference files alongside it in a folder, zip it, and upload under Customize > Skills on claude.ai (or commit it to .claude/skills/ in git). Replace any custom API actions with MCP servers or connectors."
   - q: "Did Custom GPTs ever have API access?"
-    a: "No. OpenAI's GPT help page says GPTs are designed to work in ChatGPT and are not a way to embed ChatGPT in an external site or app. Claude skills can be uploaded to the API through the `/v1/skills` endpoints and attached to requests, where they run in a sandboxed container with no network access."
+    a: "No—Custom GPTs were locked inside the ChatGPT UI. Claude Skills upload directly to POST /v1/skills and attach to Messages API requests inside a network-isolated code-execution container."
 related: ["guide:what-are-claude-skills", "guide:agent-skills-open-standard", "guide:skills-vs-agents-vs-commands", "guide:skills-vs-mcp-servers", "guide:how-to-install-claude-skills", "guide:claude-skills-use-cases"]
 audience: ["founders", "marketers"]
 sources:
@@ -59,44 +59,37 @@ sources:
     publisher: "Anthropic"
 ---
 
-This comparison has a deadline on one side. OpenAI's help center now says: "We're planning to retire custom GPTs and help creators migrate them to plugins." The standard retirement date is **December 11, 2026**. In that migration, a GPT's instructions become a skill. So if you came here to decide between building a Custom GPT and writing a Claude Skill, half of the decision has been made for you: the reusable unit on both platforms is now a skill.
+OpenAI settled the "Claude Skills vs. Custom GPTs" debate on **December 11, 2026**, when standard Custom GPTs officially retired and migrated creators toward plugins built on **skills** (only FedRAMP workspaces and Enterprise orgs with an approved deferral retain GPTs until **February 28, 2027**).
 
-## The short answer
+That convergence changes how you should author reusable workflows today: **both Claude and ChatGPT/Codex now build on the open `SKILL.md` folder standard.** Writing a workflow once as a plain-text skill folder in git gives you an asset that outlives UI builders and runs across both ecosystems.
 
-- **Starting something new**: write a skill. You cannot create a new GPT on a personal ChatGPT account any more.
-- **You own a GPT people rely on**: migrate it or rebuild it before the retirement date on your account's notice, and test the replacement with prompts you know.
-- **Your GPT used custom actions**: plan extra time. Actions are the one part that does not migrate.
-- **You only use other people's GPTs**: check each GPT's notice for a replacement. Access does not carry over automatically.
+## The structural shift: a room you entered vs. a procedure your assistant knows
 
-## What each one is
+A **Custom GPT** was a separate sandboxed chat room configured through web form fields—instructions, up to 20 knowledge files (512 MB each), capability toggles, and either connected apps or custom OpenAPI actions (never both). You could only run **one GPT per conversation**.
 
-A **Custom GPT** is a configured copy of ChatGPT: a name and description, instructions, conversation starters, up to 20 knowledge files of up to 512 MB each, capability toggles, and either connected apps or custom actions (not both). You built it in a web form, people opened it from a link or the GPT Store, and each conversation happened inside that one GPT.
+A **Claude Skill** is a [portable folder containing `SKILL.md`](/guides/skills/what-are-claude-skills): YAML frontmatter telling the model *when* the procedure applies, Markdown instructions telling it *how* to execute, and optional scripts or reference docs. You never "open" a skill—Claude loads multiple matching skills automatically inside whatever conversation or coding session you are already running.
 
-A **Claude Skill** is a [folder with a SKILL.md file](/guides/skills/what-are-claude-skills): a short frontmatter block that says when the skill applies, a Markdown body that says what to do, and optional reference files and scripts. You do not open a skill. Claude loads it into whatever conversation you are already in when the task matches its description, and several skills can be available at once.
+## The same weekly workflow, legacy GPT form vs. portable `SKILL.md`
 
-That last point is the structural difference. A GPT was a place you went. A skill is something your assistant knows.
+Consider a routine founder or product-marketing workflow: turning weekly engineering release notes into a concise customer changelog without leaking unshipped dates.
 
-## The same job, both ways
-
-Take a job a founder or marketer repeats weekly: turning rough notes into a customer newsletter in the house style. The company and file names below are made up.
-
-As a Custom GPT, that was a set of builder fields:
+Legacy Custom GPT web-form fields (trapped in OpenAI's UI):
 
 ```text
-Name:                  Acme Newsletter Writer
-Description:           Turns weekly notes into the Acme customer newsletter.
-Instructions:          Write in second person. Keep it under 400 words.
-                       Lead with one customer story. End with one link.
-                       Never promise ship dates.
-Conversation starters: "Draft this week's issue from my notes"
+Name:                  Weekly Changelog Editor
+Description:           Turns merged PR notes into our weekly customer update.
+Instructions:          Write in second person under 400 words. Lead with one
+                       customer-facing improvement. End with one docs link.
+                       Never promise unshipped dates.
+Conversation starters: "Draft this week's customer update from my notes"
 Knowledge:             style-guide.pdf, past-issues.docx
 Capabilities:          Web search off, image generation off
 ```
 
-As a skill, it is a folder:
+Portable `SKILL.md` folder (diffable in git, usable in Claude and ChatGPT/Codex):
 
 ```text
-acme-newsletter/
+weekly-changelog/
 ├── SKILL.md
 └── references/
     ├── style-guide.md
@@ -105,73 +98,54 @@ acme-newsletter/
 
 ```markdown
 ---
-name: acme-newsletter
-description: Drafts the weekly Acme customer newsletter from rough notes. Use when the user asks for a newsletter issue, a weekly update email, or a draft from this week's notes.
+name: weekly-changelog
+description: Drafts the weekly customer changelog from rough PR notes. Use when asked for a customer update email, weekly changelog, or release digest.
 ---
 
-# Acme newsletter
+# Weekly Changelog
 
-1. Read references/style-guide.md before writing.
-2. Write in second person and keep the issue under 400 words.
-3. Lead with one customer story and end with exactly one link.
-4. Never promise ship dates. If the notes contain one, flag it and leave it out.
-5. Match the structure of the two most recent issues in references/past-issues.md.
+1. Read `references/style-guide.md` before drafting.
+2. Write in second person and keep the total issue under 400 words.
+3. Lead with the single highest-impact user improvement and end with exactly one link.
+4. Never promise future ship dates. If raw notes contain one, flag it and omit it from the draft.
+5. Match the cadence and section headers of the last two issues in `references/past-issues.md`.
 ```
 
-The content is almost the same. What changes is where it lives: the GPT's fields sat in OpenAI's builder, while the skill is a text file you can keep in a shared drive or a repository, diff, hand to a colleague, and load into more than one product.
+Notice the crucial author trap when porting: a GPT's description was human marketing blurb; a skill's YAML `description` is **the routing trigger**. Leave out the user phrases that signal when the skill applies and the assistant silently ignores it.
 
-## Side by side
+## Side-by-side comparison (December 2026)
 
-| | Claude Skills | Custom GPTs |
-| --- | --- | --- |
-| Status | Current | Retiring December 11, 2026 (February 28, 2027 for FedRAMP and approved deferrals) |
-| Unit | Folder with `SKILL.md`, optional scripts and reference files | Builder configuration stored in ChatGPT |
-| Create new ones | Yes, in claude.ai, Claude Code or through the API | No on Free, Go, Plus and Pro; closed for affected Enterprise workspaces since October 26, 2026 |
-| Where it runs | [claude.ai](/tools/claude), [Claude Code](/tools/claude-code), the Claude API | [ChatGPT](/tools/chatgpt) only |
-| How it is triggered | Loaded automatically when the task matches its description | You open the GPT and chat inside it |
-| Several at once | Yes | One GPT per conversation |
-| Reference material | Any files in the skill folder | Up to 20 files, 512 MB each |
-| External systems | Scripts in the skill, plus connectors and MCP servers | Apps or custom actions, not both |
-| Sharing | Zip upload, workspace library on Team and Enterprise, plugins | Link, workspace, GPT Store |
-| API access | Yes, `/v1/skills` | No |
-| Plan needed to create | Free, Pro, Max and Ultra can upload skills in claude.ai; Team and Enterprise owners control it | No longer possible on personal plans |
+| Dimension | Claude Skills | Custom GPTs (Retired) | ChatGPT Plugins & Skills (Replacement) |
+| --- | --- | --- | --- |
+| Status | Active GA | **Retired Dec 11, 2026** (FedRAMP/deferred Ent until Feb 28, 2027) | Active replacement |
+| Unit format | Plain-text folder (`SKILL.md` + files/scripts) | Hosted web form inside ChatGPT | Open `SKILL.md` standard bundled inside plugins |
+| Where it runs | [claude.ai](/tools/claude), [Claude Code](/tools/claude-code), Claude `/v1/skills` API | [ChatGPT](/tools/chatgpt) UI only | ChatGPT & Codex CLI |
+| Composition | Multiple skills load in one chat automatically | One GPT per conversation | Multiple skills & connected apps per chat |
+| External API calls | Bundled scripts + MCP servers / connectors | Custom actions (broken on migration) | Connected apps or custom MCP servers |
+| Sync & distribution | One-way `claude.ai` → Cowork / Claude Code (`v2.1.273+`); API workspace isolated; ZIP/git/Team library | Link & legacy GPT Store (now dark) | Private by default on migration; plugin directory |
+| API access | Yes (`POST /v1/skills`, offline container) | Never existed | Codex / API workflows separately |
 
-One caveat on the Claude side: custom skills do not sync across surfaces. A skill uploaded to claude.ai is not automatically available through the API or in Claude Code, so you upload or copy it to each place you use it.
+Unlike older documentation notes, `claude.ai` skills **do** now sync one-way downward into Cowork and Claude Code (`v2.1.273+`, saved under `~/.claude/skills/synced/`), while local `.claude/skills/` never push back up and the `/v1/skills` API remains a separate workspace store. Keep git as your single source of truth.
 
-## What OpenAI replaced GPTs with
+## What OpenAI replaced Custom GPTs with
 
-Two things, and both narrow the gap with Claude.
+OpenAI split the old Custom GPT role across three surfaces:
+- **ChatGPT Plugins:** Bundle reusable skills, connected apps, and app templates into one shareable package across ChatGPT plans.
+- **ChatGPT & Codex Skills:** Follow the exact [open Agent Skills standard](/guides/skills/agent-skills-open-standard) (`SKILL.md` with `name` and `description`) for Business, Enterprise, Healthcare, Edu, and Codex users, auto-loading when relevant.
+- **Workspace Agents:** Governed, scheduled cloud agents for Business, Enterprise, and Edu workspaces—aimed at automated team processes rather than lightweight prompt reuse.
 
-**Plugins.** A ChatGPT plugin bundles skills, connected apps and app templates. The plugin directory is available across ChatGPT plans, though what you can install depends on your plan, workspace and region.
+## Still on a deferred Enterprise GPT? Finish migration before February 28, 2027
 
-**Skills.** ChatGPT skills are described as "reusable, shareable workflows" that ChatGPT uses automatically when they are helpful, which is the same loading model Claude uses. They are available to eligible Business, Enterprise, Healthcare and Edu users. OpenAI's developer docs say these skills "build on the open agent skills standard": a directory with a `SKILL.md` that must include `name` and `description`. That is the format Anthropic published, covered in [the open standard guide](/guides/skills/agent-skills-open-standard).
+If your organization sits on a FedRAMP or approved Enterprise deferral, do not wait until February:
+1. **Capture 3–4 golden test prompts** (including one edge case) before migrating so you can verify output parity.
+2. **Publish pending drafts first**—OpenAI's migrator converts only the latest published version and discards unpublished edits.
+3. **Run Migrate to plugin** from *My GPTs*—note the resulting plugin starts **private**, drops the GPT's pinned model, and requires re-sharing with users.
+4. **Budget engineering time for Custom Actions:** OpenAI does not migrate custom actions. Replace them with a native connected app or a custom MCP server.
+5. **Export a portable `SKILL.md` folder to git:** That single folder gives you a backup that loads directly in Claude (see [how to install Claude skills](/guides/skills/how-to-install-claude-skills)) as well as Codex. If a GPT only existed to hold reference files for one ongoing project, move it to a ChatGPT Project instead.
 
-OpenAI also introduced workspace agents in April 2026, described at launch as "an evolution of GPTs" for Business, Enterprise, Edu and Teachers plans. Those are scheduled, cloud-run agents for teams, a different product from a reusable instruction set.
+## Where Skills still lose—and when to skip them
 
-## If you own a GPT: what to do before the deadline
+- **No public storefront link:** If you relied on a public GPT Store URL that strangers could click with zero install friction, raw `SKILL.md` files do not replace that distribution channel—publish a ChatGPT plugin or wrap a thin web app around the API instead.
+- **No live HTTP inside `/v1/skills` API containers:** An API-attached Claude Skill runs in an offline sandbox with zero internet access. Where a legacy Custom GPT called live webhooks via Actions, pair skills with connectors or [MCP servers](/guides/skills/skills-vs-mcp-servers).
 
-1. **Find the date that applies.** It follows the account or workspace where the GPT was created, not the one you use it from.
-2. **Save test prompts.** Keep three or four prompts with outputs you were happy with, including one hard case.
-3. **Publish pending edits.** Migration uses the latest published version. Drafts do not transfer.
-4. **Migrate.** In ChatGPT go to My GPTs and choose Migrate to plugin. If the option is missing, migration may not have reached your account yet.
-5. **Rebuild actions separately.** Check whether a connected app covers what the action did. If not, the replacement is an MCP server, which needs technical help.
-6. **Re-share.** The plugin starts private. Existing users of the GPT do not get access until you share it, and making a personal plugin public is a separate submission.
-7. **Keep a portable copy.** Copy the instructions and knowledge files into a `SKILL.md` folder like the one above. That copy also loads in Claude; [installing a skill](/guides/skills/how-to-install-claude-skills) takes a few minutes.
-
-If the GPT was only a way to keep instructions and files together for your own ongoing work, OpenAI suggests a ChatGPT project instead, which keeps related chats, files and instructions together without a skill.
-
-## Where each one still loses
-
-**Skills have no storefront.** The GPT Store gave a tutor or a niche assistant a public page that anyone could open. Skills are shared as files, through a workspace library, or inside plugins. If your goal was reach, not reuse, a skill does not replace that.
-
-**Skills on the API are sandboxed.** A skill attached to a Claude API request runs in a container with no network access and no runtime package installs. A GPT with custom actions could call your live API mid-conversation. In claude.ai and Claude Code you close that gap with connectors or [skills paired with MCP servers](/guides/skills/skills-vs-mcp-servers).
-
-**Skills ask more of the author.** A GPT's description was marketing copy. A skill's `description` is the trigger: if it does not say when to use the skill, the skill never loads. Expect to rewrite it a couple of times.
-
-**GPTs lose on everything with a date attached.** They cannot be created on personal plans, they were never callable from the API, and their pages go dark at retirement.
-
-## How to choose now
-
-If your workflow is "my assistant should know how we do this," write it as a skill and keep the folder somewhere you control. It will load in Claude today, and it is the shape ChatGPT's own replacement expects. The [use-cases list](/guides/skills/claude-skills-use-cases) has examples outside engineering.
-
-If you need a public, branded assistant that strangers can open with one click, neither product gives you a like-for-like successor to the GPT Store yet. Look at a published ChatGPT plugin, or build a small app on either company's API.
+**Bottom line:** Write every repeatable internal workflow as a plain-text `SKILL.md` folder in version control—browse non-engineering examples in our [Claude skills use cases guide](/guides/skills/claude-skills-use-cases). You keep full ownership, version diffs, and portability across Claude and OpenAI's post-GPT plugin stack.
