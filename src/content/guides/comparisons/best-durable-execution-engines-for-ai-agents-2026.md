@@ -1,17 +1,18 @@
 ---
 title: "Best Durable Execution Engines for AI Agents in 2026: Temporal vs Restate vs DBOS vs Inngest"
 seoTitle: "Best Durable Execution Engines for AI Agents (2026)"
-description: "Temporal, Restate, DBOS, Inngest, Trigger.dev, Cloudflare Workflows, and Hatchet compared on LLM memoization, HITL sleep, replay, and self-hosting."
+description: "Temporal, Restate, DBOS, Inngest, Trigger.dev, Cloudflare Workflows, Hatchet, and AgentRun compared on LLM memoization, HITL waits, replay, and self-hosting."
 author: "Imtiaz Rayhan"
 date: "2026-12-04"
-reviewed: "2026-12-04"
+updated: "2026-12-14"
+reviewed: "2026-12-14"
 color: "green"
 depth: standard
 topics: ["ai-agents-systems", "architecture", "devops-infra"]
 audience: ["developers", "ai-engineers", "devops"]
 tags: ["comparison", "best-of", "durable-execution", "ai-agents", "workflows"]
 keywords: ["durable execution for ai agents", "temporal vs restate", "temporal vs inngest", "dbos vs temporal", "trigger dev vs inngest", "ai agent workflow engine 2026"]
-summary: "Durable execution engines journal LLM and tool boundaries so agents survive crashes and pause days for approvals without burning compute. Temporal leads on scale and SDK breadth, Restate on Virtual Objects, DBOS on zero-server Postgres, Inngest and Cloudflare on serverless waits, Trigger.dev on Cloud TypeScript UX, and Hatchet on MIT Postgres queues."
+summary: "Durable execution engines journal LLM and tool boundaries so agents survive crashes and pause for approvals without burning compute. Temporal leads on scale, Restate on Virtual Objects, DBOS on zero-server Postgres, Inngest and Cloudflare on serverless waits, Trigger.dev on Cloud TS UX, Hatchet on MIT Postgres queues, and AgentRun on durable coding-agent harnesses."
 keyTakeaways:
   - "Durable execution is the backend infrastructure counterpart to saving agent progress to disk: completed LLM calls and tool side effects are memoized so restarts resume cleanly without double-charging tokens or duplicating mutations."
   - "Check whether waiting actually frees resources in self-hosted mode: DBOS's pure MIT library holds threads during waits (zero-resource suspend=True requires proprietary Enterprise Extensions + Conductor), and Trigger.dev's CRIU checkpoints are Trigger.dev Cloud-only."
@@ -19,6 +20,7 @@ keyTakeaways:
   - "Temporal offers the broadest GA AI framework ecosystem (OpenAI Agents SDK, LangGraph, Vercel AI SDK, Pydantic AI, Google ADK, Strands, Spring AI) under MIT, at the cost of heavier cluster ops and strict 2 MB payload and determinism rules."
   - "Restate packs journaled execution and per-session Virtual Object state into a single Rust binary (BSL 1.1) with FaaS suspension, while Cloudflare Workflows scales to 50,000 concurrent running instances and millions of zero-cost sleeping waits on Cloudflare's edge."
   - "Hatchet gives Python, TypeScript, Go, and Ruby teams full MIT Cloud/self-hosted parity on Postgres with strong multi-tenant rate limiting and durable task slot eviction."
+  - "If your real job is operating coding or knowledge-work agent harnesses (pi, Claude Code, Codex, OpenCode) with persisted files, sandboxes, spend caps, and approvals out of the box, AgentRun (Apache 2.0) packages that agent-specific layer on SQLite or Postgres."
 faq:
   - q: "Why do production AI agents need a durable execution engine instead of a standard job queue?"
     a: "Standard job queues only retry whole jobs from the start. If a multi-step agent crashes after six LLM calls and three tool mutations, a plain queue re-runs everything from step one—burning tokens twice and risking duplicate API writes. A durable execution engine checkpoints each model call, tool step, and approval wait so the run resumes from the exact point of failure."
@@ -30,6 +32,8 @@ faq:
     a: "Pick Temporal when you need MIT self-hosting, eight official language SDKs, cross-team Nexus gateways, and the broadest set of GA agent framework plugins (LangGraph, OpenAI Agents SDK, Pydantic AI, Vercel AI SDK, Google ADK). Pick Restate when you want a single Rust binary with no external database, built-in keyed Virtual Objects for per-session agent state, first-class Lambda/Cloud Run/Workers suspension, or the TypeScript Restate Harness—and Restate's BSL 1.1 server license fits your business."
   - q: "Can I use Trigger.dev or Inngest with Python AI agents?"
     a: "Inngest has an official Python SDK, but as of December 2026 it trails TypeScript: Python lacks eager Checkpointing, step.waitForSignal, step.ai.wrap, and Durable Endpoints. Trigger.dev has no native Python SDK at all—Python code runs only as subprocesses inside TypeScript tasks via @trigger.dev/python. Python-first AI agent teams generally get better ergonomics from Temporal, Restate, DBOS, or Hatchet."
+  - q: "How does AgentRun differ from general durable execution engines like Temporal?"
+    a: "Temporal, Restate, DBOS, Inngest, Trigger.dev, Cloudflare Workflows, and Hatchet are general-purpose workflow runtimes where you wire up agent state, file storage, sandboxes, spend caps, and harness adapters yourself. AgentRun (Apache 2.0) is an agent-native runtime and control plane focused specifically on running coding and knowledge-work harnesses (pi, Claude Code, Codex, OpenCode) plus typed JSON workflows over SQLite or Postgres with 30-second runner lease recovery, built-in approvals, spend caps, and connected sandboxes—making it a higher-level alternative (or companion) when you only need durable agent execution."
 sources:
   - title: "Temporal AI documentation"
     url: "https://docs.temporal.io/ai"
@@ -73,12 +77,18 @@ sources:
   - title: "Pydantic AI durable execution overview"
     url: "https://pydantic.dev/docs/ai/capabilities/durable_execution/overview/"
     publisher: "Pydantic"
+  - title: "AgentRun documentation and platform"
+    url: "https://agentrun.ai"
+    publisher: "AgentRun"
+  - title: "Parcha-ai/agentrun repository and deployment docs"
+    url: "https://github.com/Parcha-ai/agentrun"
+    publisher: "Parcha Labs"
 related: ["guide:building-multi-step-workflows", "guide:human-in-the-loop-ai-workflows", "guide:agent-frameworks-2026", "guide:multi-agent-orchestration", "guide:production-tool-calling", "tool:langgraph", "tool:google-adk"]
 ---
 
 In a single coding session, writing intermediate state to a `PLAN.md` file is enough to survive context compaction—the pattern we cover in [building multi-step workflows](/guides/advanced/building-multi-step-workflows). In a production backend serving concurrent users, a markdown file will not save an agent when a container OOMs on step seven, a rolling deploy kills a pod mid-tool-call, or a finance lead takes three days to approve a [human-in-the-loop gate](/guides/workflow/human-in-the-loop-ai-workflows).
 
-Durable execution engines solve both failure modes at the runtime layer. They journal every non-deterministic LLM response and tool call so retries never double-spend tokens or repeat side effects, and they persist execution state across long approval waits. The seven engines compared here represent five genuinely different architectures—and the catches that bite teams in production almost always live in self-hosting parity, SDK feature gaps, and wait-compute rules rather than headline marketing features.
+Durable execution engines solve both failure modes at the runtime layer. They journal every non-deterministic LLM response and tool call so retries never double-spend tokens or repeat side effects, and they persist execution state across long approval waits. The eight systems compared here span general-purpose workflow engines alongside an agent-native harness runtime—and the catches that bite teams in production almost always live in self-hosting parity, SDK feature gaps, and wait-compute rules rather than headline marketing features.
 
 ## The summary table
 
@@ -91,10 +101,11 @@ Durable execution engines solve both failure modes at the runtime layer. They jo
 | Trigger.dev | TypeScript container tasks (v4) + CRIU process snapshots on Cloud | Subtasks (`triggerAndWait` + idempotency key); `chat.agent` Sessions | `wait.forToken`, `wait.for` / `until`, hosted webhook waiters | Cloud: No (>5s waits, tokens); active LLM calls billed. **Self-hosted: NO CRIU checkpoints** | 1 native: TS/JS (Python via subprocess build extension only) | Apache 2.0; Docker/Helm stack (Cloud required for CRIU, warm starts, auto-scaling) |
 | Cloudflare Workflows | Edge V8 isolates + Durable Objects per-instance storage | `step.do(name, fn)`; `ThinkWorkflow` `step.prompt` | `step.waitForEvent`, `step.sleep` (365d), `waitForApproval` | No (zero CPU & excluded from concurrency; millions waiting) | TS/JS (GA); Python Workflows SDK (Open Beta as of Dec 2026) | Proprietary managed SaaS only (`cloudflare/agents` SDK is MIT) |
 | Hatchet | Postgres-backed task queue + deterministic Durable Tasks (v1) | Child tasks spawned from `@hatchet.durable_task` | `waitForEvent` (CEL + lookback), `sleepFor`, `OrGroup` | Worker slots freed via `EvictionPolicy` (gRPC workers run unless scaled) | 4: Python, TS, Go, Ruby | MIT; full Cloud/self-hosted parity (Postgres + optional RabbitMQ) |
+| AgentRun | Agent-native server + lease-claiming Runners on SQLite or Postgres | Per-run step journal in store; crash-interrupted writes flagged rather than auto-retried | Tool approvals, `ask_person` questions, spend-cap pauses, browser takeover | Waiting runs persist in store (long-lived runner processes; Archil sandboxes pause up to 10 min) | 2 clients + CLI/REST: TS (`@parcha/agentrun-client`), Python (`parcha-agentrun`) | Apache 2.0; local `npx`, Docker/VPS/PaaS/Helm, or Cloud (multi-runner shares `/data` volume) |
 
 ## Five architectural trade-offs that matter for AI agents
 
-All seven engines can run a retryable LLM loop. What separates them in production are five concrete engineering questions:
+All eight systems can run a retryable LLM loop. What separates them in production are five concrete engineering questions:
 
 - **Replay determinism vs. process snapshotting.** Replay engines (Temporal, Restate, DBOS, Inngest, Cloudflare Workflows, Hatchet Durable Tasks) re-execute your orchestration code after a crash or wait, substituting stored outputs for completed steps. That requires keeping random IDs, wall-clock calls, and side effects inside explicit step boundaries. Trigger.dev Cloud avoids replay determinism on waits by freezing the entire Linux process with CRIU and restoring memory on the exact same line—at the cost of losing that capability when self-hosting.
 - **Who pays for LLM inference wait time?** Calling a slow reasoning model can take 45–120 seconds of pure network wait. Serverless functions billed on wall-clock duration burn money sitting on an open socket. Cloudflare Workflows bills active CPU time rather than network I/O wait, and Inngest's `step.ai.infer()` offloads the outbound LLM HTTP request so your serverless function pauses during inference; by contrast, Trigger.dev bills container compute while `generateText()` or `streamText()` is waiting on the model provider.
@@ -176,6 +187,16 @@ Hatchet's own docs are unusually candid about its envelope: Postgres-only engine
 
 **Verdict:** the cleanest MIT self-hostable choice when you want strong per-tenant LLM rate limiting, Postgres simplicity, and durable task eviction without proprietary feature gating.
 
+### AgentRun: Apache-2.0 durable runtime and control plane for agent harnesses
+
+[AgentRun](https://agentrun.ai) approaches durability from the agent side rather than the general distributed-systems side. Built by Parcha Labs ([Parcha-ai/agentrun](https://github.com/Parcha-ai/agentrun), Apache-2.0), it packages a **Server** (`/v2` API and Mission Control console) and lease-claiming **Runners** over a single **SQLite** (default) or **PostgreSQL** (`AGENTRUN_STORE_URL`) store. Every agent definition, revision, run folder, and step journal lives in that store: if a server or runner stops mid-run, another runner reclaims the run after its **30-second lease** lapses (claims renew every 10 seconds). Completed steps are never re-run, and a write cut off mid-call by a crash is flagged `interrupted` rather than silently retried so an operator can verify side effects before continuing.
+
+Where general workflow engines leave conversation state, sandboxes, and harness adapters to application code, AgentRun bundles them into one runtime. Agents run on your choice of harness—`pi` (default), Claude Code (`claude-agent`), Codex (`codex`), or OpenCode (`opencode`)—or as a typed JSON workflow DSL (tool steps, model calls, confidence-scored branches, parallel maps, and agent fallback) with per-agent attached compute (`sandbox` via Docker, Archil, Daytona, Modal, E2B, or Cloudflare; Linux desktops; cloud Android; or Browserbase/Kernel browsers with live human takeover). Human-in-the-loop controls are first-class: per-tool allow/ask/deny approvals, `ask_person` questions, and spend caps that pause a run at its budget ceiling rather than crashing (`runs wait` exits `8` when waiting on a human). Optional `"learning": true` commits operator corrections into a per-agent git repo (`corrections.md`) and can compile repeated runs into replay-checked workflow drafts after a configurable run count (default 20). Self-hosting starts locally with `npx @parcha/agentrun` (Node 24.22.3+) or via Docker, VPS, Railway, Render, Coolify, Dokploy, Northflank, or Helm, alongside hosted AgentRun Cloud and TypeScript (`@parcha/agentrun-client`) and Python (`parcha-agentrun`) clients.
+
+Three practical limits separate AgentRun from general-purpose workflow engines. First, it is purpose-built for AI agent harnesses and workflows, not arbitrary polyglot microservices, payment sagas, or high-throughput event pipelines—teams already using Temporal for core business workflows typically keep Temporal there and delegate agent runs to AgentRun. Second, check self-hosting topology: multi-runner Postgres deployments still share a `/data` volume in the current release, one-click PaaS deploys (Render, Railway, Coolify, Dokploy, Northflank, Helm) lack a Docker socket so agents get file tools and `web_fetch` without a shell unless you configure a remote sandbox provider, and runner concurrency is bounded by per-harness container RAM (~296 MB per `claude-agent` run, ~136 MB per `pi` run). Third, the project is young (repo launched September 2026, server container tagged `:beta`, and some advanced backend-SDK learning and remote-connector modes still require a matching source checkout).
+
+**Verdict:** a practical Apache-2.0 shortcut when your main problem is running durable coding or knowledge-work agent harnesses with persisted files, sandboxes, spend caps, and approvals out of the box—rather than assembling that layer yourself on top of a general workflow engine.
+
 ## How to choose
 
 - **Polyglot enterprise team needing the widest GA AI framework support and MIT self-hosting:** Temporal.
@@ -185,5 +206,6 @@ Hatchet's own docs are unusually candid about its envelope: Postgres-only engine
 - **TypeScript/Next.js full-stack chat and background agents on managed cloud with zero replay rules on waits:** Trigger.dev Cloud (do not self-host if you rely on CRIU checkpoints).
 - **Already on Cloudflare Workers / Durable Objects with high-fan-out sleeping approvals:** Cloudflare Workflows.
 - **MIT-licensed Postgres task queue with strict per-tenant rate limiting and Cloud/self-hosted parity:** Hatchet.
+- **Turnkey Apache-2.0 durable control plane around coding/knowledge-work agent harnesses (`pi`, Claude Code, Codex, OpenCode) with sandboxes, approvals, and spend caps:** AgentRun.
 
 Pair whichever runtime you choose with clear approval-gate policies in [human-in-the-loop AI workflows](/guides/workflow/human-in-the-loop-ai-workflows) and safe code isolation in [sandboxing AI-generated code](/guides/advanced/sandboxing-ai-generated-code).
