@@ -23,6 +23,7 @@ import { loadAllByType } from "../src/lib/content/loaders";
 import { buildArtifact, artifactFilename } from "../src/lib/seo/artifact";
 import { contentTypeList } from "../src/lib/content/registry";
 import { titleCaseLabel } from "../src/lib/format";
+import { CALCULATORS } from "../src/lib/calculators/data";
 import { site, network } from "../src/lib/site";
 import type { ContentItem, ContentTypeId } from "../src/lib/content/types";
 
@@ -210,6 +211,15 @@ ${countRows}
 
 ${contentTypeList.map((d) => `- **[${d.label}](${PLURAL[d.id]}.md)** — ${d.tagline}`).join("\n")}
 
+## Interactive calculators & open datasets
+
+- [All calculators & CC-BY-4.0 JSON feeds](${site.url}/calculators)
+${CALCULATORS.map((c) => `- **[${c.title}](${site.url}${c.href})** — ${c.badge}${c.dataJsonHref ? ` ([JSON](${site.url}${c.dataJsonHref}))` : ""}`).join("\n")}
+
+## Reproducible benchmarks
+
+- [\`benchmarks/mcp-token-overhead/\`](benchmarks/mcp-token-overhead/) — live MCP \`tools/list\` probe script (\`benchmark-mcp-tokens.ts\`) plus the measured 16-server JSON/CSV dataset backing the [MCP Server Context-Token Overhead Benchmark](${site.url}/guides/mcp/mcp-server-token-overhead-benchmark).
+
 ## Popular starting points on ${site.name}
 
 - [MCP Server Context-Token Overhead Benchmark (16 Servers Measured)](${site.url}/guides/mcp/mcp-server-token-overhead-benchmark)
@@ -236,6 +246,49 @@ Content lives on [${site.name}](${site.url}); this repo is generated, so please 
 `;
 
 fs.writeFileSync(path.join(OUT, "README.md"), readme);
+
+// 3b. Reproducible MCP benchmark bundle (probe script + public JSON/CSV datasets).
+const benchDir = path.join(OUT, "benchmarks", "mcp-token-overhead");
+fs.mkdirSync(benchDir, { recursive: true });
+const probeSrc = path.join(process.cwd(), "scripts", "benchmark-mcp-tokens.ts");
+const jsonSrc = path.join(process.cwd(), "public", "data", "mcp-token-overhead.json");
+const csvSrc = path.join(process.cwd(), "public", "data", "mcp-token-overhead.csv");
+if (fs.existsSync(probeSrc)) {
+  fs.copyFileSync(probeSrc, path.join(benchDir, "benchmark-mcp-tokens.ts"));
+}
+if (fs.existsSync(jsonSrc)) {
+  fs.copyFileSync(jsonSrc, path.join(benchDir, "mcp-token-overhead.json"));
+}
+if (fs.existsSync(csvSrc)) {
+  fs.copyFileSync(csvSrc, path.join(benchDir, "mcp-token-overhead.csv"));
+}
+fs.writeFileSync(
+  path.join(benchDir, "README.md"),
+  `# MCP Server Context-Token Overhead Benchmark
+
+Reproducible probe script and measured dataset for **[AgentsCamp's MCP Server Context-Token Overhead Benchmark](${site.url}/guides/mcp/mcp-server-token-overhead-benchmark)** and interactive **[MCP Token Calculator](${site.url}/calculators/mcp-token-overhead)**.
+
+## Files
+
+- \`benchmark-mcp-tokens.ts\` — Connects to real MCP servers over stdio or Streamable HTTP, runs \`initialize\` + paginated \`tools/list\`, and tokenizes \`{ name, description, inputSchema }\` with \`tiktoken\` (\`o200k_base\` + \`cl100k_base\`).
+- \`mcp-token-overhead.json\` — Measured 16-server dataset (CC-BY-4.0, also served live at ${site.url}/data/mcp-token-overhead.json).
+- \`mcp-token-overhead.csv\` — Flat CSV export (${site.url}/data/mcp-token-overhead.csv).
+
+## Reproduce locally
+
+Requires Node.js 20+, \`npx\`, and \`uvx\` (for Python \`tiktoken\`):
+
+\`\`\`bash
+npx tsx benchmark-mcp-tokens.ts
+# Filter to one or more server ids:
+npx tsx benchmark-mcp-tokens.ts --only ref-tools,context7,playwright-mcp
+\`\`\`
+
+## Citation
+
+Dataset licensed under **CC-BY-4.0**. Please link back to [${site.url}/guides/mcp/mcp-server-token-overhead-benchmark](${site.url}/guides/mcp/mcp-server-token-overhead-benchmark) or [${site.url}/calculators/mcp-token-overhead](${site.url}/calculators/mcp-token-overhead).
+`,
+);
 
 // 4. LICENSE (MIT) + manifest.
 const license = `MIT License

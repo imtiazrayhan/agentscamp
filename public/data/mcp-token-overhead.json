@@ -1,0 +1,347 @@
+{
+  "dataset": "AgentsCamp MCP Server Context-Token Overhead Benchmark",
+  "license": "CC-BY-4.0",
+  "attribution": "AgentsCamp (https://agentscamp.com/guides/mcp/mcp-server-token-overhead-benchmark)",
+  "measuredAt": "2026-11-25T05:35:24.156Z",
+  "tokenizer": "tiktoken (o200k_base & cl100k_base)",
+  "protocolVersion": "2024-11-05",
+  "contextWindowBaseline": 200000,
+  "sourceUrl": "https://agentscamp.com/guides/mcp/mcp-server-token-overhead-benchmark",
+  "calculatorUrl": "https://agentscamp.com/calculators/mcp-token-overhead",
+  "summary": {
+    "serverCount": 16,
+    "totalTools": 183,
+    "totalO200kTokens": 33874,
+    "medianO200kTokens": 1295,
+    "meanO200kTokens": 2117,
+    "minServer": {
+      "id": "ref-tools",
+      "name": "Ref Context MCP",
+      "o200kTokens": 172
+    },
+    "maxServer": {
+      "id": "supabase-mcp",
+      "name": "Supabase MCP",
+      "o200kTokens": 7143
+    }
+  },
+  "servers": [
+    {
+      "id": "supabase-mcp",
+      "name": "Supabase MCP",
+      "toolSlug": "supabase-mcp",
+      "category": "Databases & Backend",
+      "transport": "stdio",
+      "serverName": "supabase",
+      "serverVersion": "0.19.0",
+      "toolCount": 36,
+      "jsonBytes": 29601,
+      "o200kTokens": 7143,
+      "cl100kTokens": 7042,
+      "avgO200kPerTool": 198,
+      "pctOf200k": 3.57,
+      "largestTool": {
+        "name": "create_notebook",
+        "o200kTokens": 1263
+      },
+      "profileUrl": "https://agentscamp.com/tools/supabase-mcp"
+    },
+    {
+      "id": "chrome-devtools-mcp",
+      "name": "Chrome DevTools MCP",
+      "toolSlug": "chrome-devtools-mcp",
+      "category": "Browser Automation",
+      "transport": "stdio",
+      "serverName": "chrome_devtools",
+      "serverVersion": "1.14.0",
+      "toolCount": 33,
+      "jsonBytes": 31193,
+      "o200kTokens": 6924,
+      "cl100kTokens": 6819,
+      "avgO200kPerTool": 210,
+      "pctOf200k": 3.46,
+      "largestTool": {
+        "name": "emulate",
+        "o200kTokens": 577
+      },
+      "profileUrl": "https://agentscamp.com/tools/chrome-devtools-mcp"
+    },
+    {
+      "id": "playwright-mcp",
+      "name": "Playwright MCP",
+      "toolSlug": "playwright-mcp",
+      "category": "Browser Automation",
+      "transport": "stdio",
+      "serverName": "Playwright",
+      "serverVersion": "1.66.0-alpha-2026-11-18",
+      "toolCount": 25,
+      "jsonBytes": 18504,
+      "o200kTokens": 3940,
+      "cl100kTokens": 3862,
+      "avgO200kPerTool": 158,
+      "pctOf200k": 1.97,
+      "largestTool": {
+        "name": "browser_take_screenshot",
+        "o200kTokens": 327
+      },
+      "profileUrl": "https://agentscamp.com/tools/playwright-mcp"
+    },
+    {
+      "id": "github-mcp-reference",
+      "name": "GitHub MCP (npm reference)",
+      "toolSlug": "github-mcp-server",
+      "category": "Git & Code Hosting",
+      "transport": "stdio",
+      "serverName": "github-mcp-server",
+      "serverVersion": "0.6.2",
+      "toolCount": 26,
+      "jsonBytes": 15854,
+      "o200kTokens": 3548,
+      "cl100kTokens": 3395,
+      "avgO200kPerTool": 136,
+      "pctOf200k": 1.77,
+      "largestTool": {
+        "name": "create_pull_request_review",
+        "o200kTokens": 360
+      },
+      "notes": "Legacy @modelcontextprotocol/server-github npm package (26 tools); Go server exposes more depending on enabled toolsets.",
+      "profileUrl": "https://agentscamp.com/tools/github-mcp-server"
+    },
+    {
+      "id": "filesystem-mcp",
+      "name": "Filesystem MCP (Reference)",
+      "category": "Local System & Files",
+      "transport": "stdio",
+      "serverName": "secure-filesystem-server",
+      "serverVersion": "2.4.0",
+      "toolCount": 16,
+      "jsonBytes": 13790,
+      "o200kTokens": 2926,
+      "cl100kTokens": 2906,
+      "avgO200kPerTool": 183,
+      "pctOf200k": 1.46,
+      "largestTool": {
+        "name": "edit_file",
+        "o200kTokens": 338
+      },
+      "profileUrl": null
+    },
+    {
+      "id": "repomix",
+      "name": "Repomix MCP",
+      "toolSlug": "repomix",
+      "category": "Docs & Code Context",
+      "transport": "stdio",
+      "serverName": "repomix-mcp-server",
+      "serverVersion": "1.19.0",
+      "toolCount": 6,
+      "jsonBytes": 11890,
+      "o200kTokens": 2519,
+      "cl100kTokens": 2478,
+      "avgO200kPerTool": 420,
+      "pctOf200k": 1.26,
+      "largestTool": {
+        "name": "pack_remote_repository",
+        "o200kTokens": 715
+      },
+      "profileUrl": "https://agentscamp.com/tools/repomix"
+    },
+    {
+      "id": "memory-mcp",
+      "name": "Memory MCP (Reference)",
+      "category": "Reasoning & Memory",
+      "transport": "stdio",
+      "serverName": "memory-server",
+      "serverVersion": "2.2.1",
+      "toolCount": 9,
+      "jsonBytes": 8048,
+      "o200kTokens": 1738,
+      "cl100kTokens": 1697,
+      "avgO200kPerTool": 193,
+      "pctOf200k": 0.87,
+      "largestTool": {
+        "name": "search_nodes",
+        "o200kTokens": 290
+      },
+      "profileUrl": null
+    },
+    {
+      "id": "git-mcp-reference",
+      "name": "Git MCP (Reference)",
+      "category": "Git & Code Hosting",
+      "transport": "stdio",
+      "serverName": "mcp-git",
+      "serverVersion": "2026.11.18",
+      "toolCount": 14,
+      "jsonBytes": 6251,
+      "o200kTokens": 1451,
+      "cl100kTokens": 1412,
+      "avgO200kPerTool": 104,
+      "pctOf200k": 0.73,
+      "largestTool": {
+        "name": "git_log",
+        "o200kTokens": 281
+      },
+      "profileUrl": null
+    },
+    {
+      "id": "context7",
+      "name": "Context7",
+      "toolSlug": "context7",
+      "category": "Docs & Code Context",
+      "transport": "stdio",
+      "serverName": "Context7",
+      "serverVersion": "4.8.0",
+      "toolCount": 2,
+      "jsonBytes": 5249,
+      "o200kTokens": 1138,
+      "cl100kTokens": 1143,
+      "avgO200kPerTool": 569,
+      "pctOf200k": 0.57,
+      "largestTool": {
+        "name": "resolve-library-id",
+        "o200kTokens": 572
+      },
+      "profileUrl": "https://agentscamp.com/tools/context7"
+    },
+    {
+      "id": "gitmcp",
+      "name": "GitMCP (generic /docs)",
+      "toolSlug": "gitmcp",
+      "category": "Docs & Code Context",
+      "transport": "http",
+      "serverName": "GitMCP",
+      "serverVersion": "1.1.0",
+      "toolCount": 5,
+      "jsonBytes": 2880,
+      "o200kTokens": 612,
+      "cl100kTokens": 593,
+      "avgO200kPerTool": 122,
+      "pctOf200k": 0.31,
+      "largestTool": {
+        "name": "search_generic_code",
+        "o200kTokens": 159
+      },
+      "profileUrl": "https://agentscamp.com/tools/gitmcp"
+    },
+    {
+      "id": "sequential-thinking-mcp",
+      "name": "Sequential Thinking MCP",
+      "toolSlug": "sequential-thinking-mcp",
+      "category": "Reasoning & Memory",
+      "transport": "stdio",
+      "serverName": "sequential-thinking-server",
+      "serverVersion": "2.2.0",
+      "toolCount": 1,
+      "jsonBytes": 2230,
+      "o200kTokens": 491,
+      "cl100kTokens": 486,
+      "avgO200kPerTool": 491,
+      "pctOf200k": 0.25,
+      "largestTool": {
+        "name": "sequentialthinking",
+        "o200kTokens": 489
+      },
+      "profileUrl": "https://agentscamp.com/tools/sequential-thinking-mcp"
+    },
+    {
+      "id": "exa-mcp",
+      "name": "Exa MCP",
+      "toolSlug": "exa",
+      "category": "Web & Search",
+      "transport": "http",
+      "serverName": "exa-search-server",
+      "serverVersion": "3.5.1",
+      "toolCount": 2,
+      "jsonBytes": 2088,
+      "o200kTokens": 466,
+      "cl100kTokens": 461,
+      "avgO200kPerTool": 233,
+      "pctOf200k": 0.23,
+      "largestTool": {
+        "name": "web_search_exa",
+        "o200kTokens": 305
+      },
+      "profileUrl": "https://agentscamp.com/tools/exa"
+    },
+    {
+      "id": "fetch-mcp",
+      "name": "Fetch MCP (Reference)",
+      "category": "Web & Search",
+      "transport": "stdio",
+      "serverName": "mcp-fetch",
+      "serverVersion": "2026.11.18",
+      "toolCount": 1,
+      "jsonBytes": 1346,
+      "o200kTokens": 298,
+      "cl100kTokens": 293,
+      "avgO200kPerTool": 298,
+      "pctOf200k": 0.15,
+      "largestTool": {
+        "name": "fetch",
+        "o200kTokens": 296
+      },
+      "profileUrl": null
+    },
+    {
+      "id": "deepwiki-mcp",
+      "name": "DeepWiki MCP",
+      "toolSlug": "deepwiki-mcp",
+      "category": "Docs & Code Context",
+      "transport": "http",
+      "serverName": "DeepWiki",
+      "serverVersion": "4.0.2",
+      "toolCount": 3,
+      "jsonBytes": 1148,
+      "o200kTokens": 256,
+      "cl100kTokens": 245,
+      "avgO200kPerTool": 85,
+      "pctOf200k": 0.13,
+      "largestTool": {
+        "name": "ask_wiki_question",
+        "o200kTokens": 118
+      },
+      "profileUrl": "https://agentscamp.com/tools/deepwiki-mcp"
+    },
+    {
+      "id": "cloudflare-docs-mcp",
+      "name": "Cloudflare Docs MCP",
+      "toolSlug": "cloudflare-mcp",
+      "category": "Docs & Code Context",
+      "transport": "http",
+      "serverName": "docs-ai-search",
+      "serverVersion": "0.5.0",
+      "toolCount": 2,
+      "jsonBytes": 1003,
+      "o200kTokens": 252,
+      "cl100kTokens": 253,
+      "avgO200kPerTool": 126,
+      "pctOf200k": 0.13,
+      "largestTool": {
+        "name": "search_cloudflare_documentation",
+        "o200kTokens": 197
+      },
+      "profileUrl": "https://agentscamp.com/tools/cloudflare-mcp"
+    },
+    {
+      "id": "ref-tools",
+      "name": "Ref Context MCP",
+      "toolSlug": "ref-tools",
+      "category": "Docs & Code Context",
+      "transport": "stdio",
+      "serverName": "Ref",
+      "serverVersion": "3.0.3",
+      "toolCount": 2,
+      "jsonBytes": 805,
+      "o200kTokens": 172,
+      "cl100kTokens": 173,
+      "avgO200kPerTool": 86,
+      "pctOf200k": 0.09,
+      "largestTool": {
+        "name": "ref_search_documentation",
+        "o200kTokens": 101
+      },
+      "profileUrl": "https://agentscamp.com/tools/ref-tools"
+    }
+  ]
+}

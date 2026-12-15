@@ -7,6 +7,7 @@ import {
   audiences,
 } from "@/lib/content";
 import type { ContentItem, ContentTypeId } from "@/lib/content/types";
+import { CALCULATORS } from "@/lib/calculators/data";
 import { site, network } from "@/lib/site";
 import { titleCaseLabel } from "@/lib/format";
 import { AGENT_SEARCH_ENDPOINT } from "./agent-search";
@@ -65,6 +66,20 @@ export function buildLlmsIndex(): string {
     }
     lines.push("");
   }
+
+  lines.push("## Calculators & public datasets", "");
+  lines.push(
+    "Interactive client-side calculators backed by CC-BY-4.0 JSON/CSV feeds.",
+    "",
+  );
+  lines.push(
+    `- [All calculators & public datasets](${site.url}/calculators): MCP token overhead, LLM API monthly cost, Claude plan picker, and open-weight model filter`,
+  );
+  for (const c of CALCULATORS) {
+    const feed = c.dataJsonHref ? ` (JSON: ${site.url}${c.dataJsonHref})` : "";
+    lines.push(`- [${c.title}](${site.url}${c.href}): ${c.description}${feed}`);
+  }
+  lines.push("");
 
   lines.push("## Network", "");
   for (const project of network) {

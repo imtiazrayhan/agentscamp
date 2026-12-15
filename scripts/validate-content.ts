@@ -5,6 +5,7 @@
  * warnings are advisory. Because schemas are .strict() and this runs in
  * `prebuild`, every rule auto-applies to all current + future content.
  */
+import { CALCULATORS, PUBLIC_DATA_ROUTES } from "../src/lib/calculators/data";
 import { getCategories, getContentByType } from "../src/lib/content/index";
 import {
   contentTypes,
@@ -367,6 +368,9 @@ function run() {
     "/contact",
     "/sponsor",
     "/how-to-use",
+    "/calculators",
+    ...CALCULATORS.map((c) => c.href),
+    ...PUBLIC_DATA_ROUTES,
     "/topics",
     "/for",
     "/search",

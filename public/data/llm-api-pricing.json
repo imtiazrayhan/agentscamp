@@ -1,0 +1,175 @@
+{
+  "dataset": "AgentsCamp LLM API Pricing",
+  "license": "CC-BY-4.0",
+  "attribution": "AgentsCamp (https://agentscamp.com/guides/advanced/llm-api-pricing-2026)",
+  "verifiedDate": "2026-12-14",
+  "currency": "USD",
+  "unit": "per 1M tokens (short-context standard tier)",
+  "sourceUrl": "https://agentscamp.com/guides/advanced/llm-api-pricing-2026",
+  "calculatorUrl": "https://agentscamp.com/calculators/llm-api-cost",
+  "modelCount": 19,
+  "models": [
+    {
+      "name": "Claude Fable 5.2",
+      "provider": "Anthropic",
+      "inputPerMTokensUsd": 8,
+      "outputPerMTokensUsd": 40,
+      "cacheReadMultiplier": 0.1,
+      "batchMultiplier": 0.5
+    },
+    {
+      "name": "Claude Opus 5.5",
+      "provider": "Anthropic",
+      "inputPerMTokensUsd": 4,
+      "outputPerMTokensUsd": 20,
+      "cacheReadMultiplier": 0.1,
+      "batchMultiplier": 0.5
+    },
+    {
+      "name": "Claude Sonnet 5.5",
+      "provider": "Anthropic",
+      "inputPerMTokensUsd": 2,
+      "outputPerMTokensUsd": 10,
+      "cacheReadMultiplier": 0.1,
+      "batchMultiplier": 0.5
+    },
+    {
+      "name": "Claude Haiku 5.5",
+      "provider": "Anthropic",
+      "inputPerMTokensUsd": 0.1,
+      "outputPerMTokensUsd": 0.5,
+      "cacheReadMultiplier": 0.1,
+      "batchMultiplier": 0.5,
+      "note": "≤100K ctx"
+    },
+    {
+      "name": "GPT-6.3 Astra",
+      "provider": "OpenAI",
+      "inputPerMTokensUsd": 8,
+      "outputPerMTokensUsd": 40,
+      "cacheReadMultiplier": 0.05,
+      "batchMultiplier": 0.5,
+      "note": "≤272K ctx"
+    },
+    {
+      "name": "GPT-6.2 Sol",
+      "provider": "OpenAI",
+      "inputPerMTokensUsd": 2,
+      "outputPerMTokensUsd": 10,
+      "cacheReadMultiplier": 0.05,
+      "batchMultiplier": 0.5,
+      "note": "≤272K ctx"
+    },
+    {
+      "name": "GPT-6.1 Terra",
+      "provider": "OpenAI",
+      "inputPerMTokensUsd": 1,
+      "outputPerMTokensUsd": 5,
+      "cacheReadMultiplier": 0.05,
+      "batchMultiplier": 0.5,
+      "note": "≤272K ctx"
+    },
+    {
+      "name": "GPT-6 Luna",
+      "provider": "OpenAI",
+      "inputPerMTokensUsd": 0.1,
+      "outputPerMTokensUsd": 0.5,
+      "cacheReadMultiplier": 0.1,
+      "batchMultiplier": 0.5,
+      "note": "≤272K ctx"
+    },
+    {
+      "name": "Gemini 4 Argon / Carbon",
+      "provider": "Google",
+      "inputPerMTokensUsd": 4,
+      "outputPerMTokensUsd": 20,
+      "cacheReadMultiplier": 0.1,
+      "batchMultiplier": 0.5
+    },
+    {
+      "name": "Gemini 4 Neon",
+      "provider": "Google",
+      "inputPerMTokensUsd": 3,
+      "outputPerMTokensUsd": 15,
+      "cacheReadMultiplier": 0.1,
+      "batchMultiplier": 0.5
+    },
+    {
+      "name": "Gemini 4 Hydrogen",
+      "provider": "Google",
+      "inputPerMTokensUsd": 1.5,
+      "outputPerMTokensUsd": 7.5,
+      "cacheReadMultiplier": 0.1,
+      "batchMultiplier": 0.5
+    },
+    {
+      "name": "Gemini 3.8 Flash",
+      "provider": "Google",
+      "inputPerMTokensUsd": 0.75,
+      "outputPerMTokensUsd": 3.75,
+      "cacheReadMultiplier": 0.1,
+      "batchMultiplier": 0.5,
+      "note": "Thru Dec 31"
+    },
+    {
+      "name": "Gemini 3.5 Flash-Lite",
+      "provider": "Google",
+      "inputPerMTokensUsd": 0.3,
+      "outputPerMTokensUsd": 2.5,
+      "cacheReadMultiplier": 0.1,
+      "batchMultiplier": 0.5
+    },
+    {
+      "name": "Meta Muse Ember 1.1",
+      "provider": "Meta",
+      "inputPerMTokensUsd": 0.07,
+      "outputPerMTokensUsd": 0.35,
+      "cacheReadMultiplier": 0.0286,
+      "batchMultiplier": 1,
+      "note": "Flat ctx"
+    },
+    {
+      "name": "DeepSeek V4.1 Flash",
+      "provider": "DeepSeek",
+      "inputPerMTokensUsd": 0.3,
+      "outputPerMTokensUsd": 1.2,
+      "cacheReadMultiplier": 0.02,
+      "batchMultiplier": 1,
+      "note": "Peak (50% off-peak)"
+    },
+    {
+      "name": "DeepSeek V4 Pro",
+      "provider": "DeepSeek",
+      "inputPerMTokensUsd": 1.32,
+      "outputPerMTokensUsd": 3.96,
+      "cacheReadMultiplier": 0.0333,
+      "batchMultiplier": 1,
+      "note": "Peak (50% off-peak)"
+    },
+    {
+      "name": "Mistral Large 4",
+      "provider": "Mistral",
+      "inputPerMTokensUsd": 0.7,
+      "outputPerMTokensUsd": 2.1,
+      "cacheReadMultiplier": 1,
+      "batchMultiplier": 0.5
+    },
+    {
+      "name": "Mistral Small 4",
+      "provider": "Mistral",
+      "inputPerMTokensUsd": 0.15,
+      "outputPerMTokensUsd": 0.6,
+      "cacheReadMultiplier": 1,
+      "batchMultiplier": 1
+    },
+    {
+      "name": "Grok 4.7 / 4.6",
+      "provider": "xAI",
+      "inputPerMTokensUsd": 2,
+      "outputPerMTokensUsd": 6,
+      "cacheReadMultiplier": 0.25,
+      "batchMultiplier": 0.8,
+      "note": "<200K; 20% batch"
+    }
+  ]
+}

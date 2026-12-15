@@ -1,0 +1,17 @@
+id,name,category,transport,server_version,tool_count,json_bytes,o200k_tokens,cl100k_tokens,avg_o200k_per_tool,pct_of_200k,largest_tool_name,largest_tool_o200k_tokens,profile_url
+supabase-mcp,Supabase MCP,Databases & Backend,stdio,0.19.0,36,29601,7143,7042,198,3.57,create_notebook,1263,https://agentscamp.com/tools/supabase-mcp
+chrome-devtools-mcp,Chrome DevTools MCP,Browser Automation,stdio,1.14.0,33,31193,6924,6819,210,3.46,emulate,577,https://agentscamp.com/tools/chrome-devtools-mcp
+playwright-mcp,Playwright MCP,Browser Automation,stdio,1.66.0-alpha-2026-11-18,25,18504,3940,3862,158,1.97,browser_take_screenshot,327,https://agentscamp.com/tools/playwright-mcp
+github-mcp-reference,GitHub MCP (npm reference),Git & Code Hosting,stdio,0.6.2,26,15854,3548,3395,136,1.77,create_pull_request_review,360,https://agentscamp.com/tools/github-mcp-server
+filesystem-mcp,Filesystem MCP (Reference),Local System & Files,stdio,2.4.0,16,13790,2926,2906,183,1.46,edit_file,338,
+repomix,Repomix MCP,Docs & Code Context,stdio,1.19.0,6,11890,2519,2478,420,1.26,pack_remote_repository,715,https://agentscamp.com/tools/repomix
+memory-mcp,Memory MCP (Reference),Reasoning & Memory,stdio,2.2.1,9,8048,1738,1697,193,0.87,search_nodes,290,
+git-mcp-reference,Git MCP (Reference),Git & Code Hosting,stdio,2026.11.18,14,6251,1451,1412,104,0.73,git_log,281,
+context7,Context7,Docs & Code Context,stdio,4.8.0,2,5249,1138,1143,569,0.57,resolve-library-id,572,https://agentscamp.com/tools/context7
+gitmcp,GitMCP (generic /docs),Docs & Code Context,http,1.1.0,5,2880,612,593,122,0.31,search_generic_code,159,https://agentscamp.com/tools/gitmcp
+sequential-thinking-mcp,Sequential Thinking MCP,Reasoning & Memory,stdio,2.2.0,1,2230,491,486,491,0.25,sequentialthinking,489,https://agentscamp.com/tools/sequential-thinking-mcp
+exa-mcp,Exa MCP,Web & Search,http,3.5.1,2,2088,466,461,233,0.23,web_search_exa,305,https://agentscamp.com/tools/exa
+fetch-mcp,Fetch MCP (Reference),Web & Search,stdio,2026.11.18,1,1346,298,293,298,0.15,fetch,296,
+deepwiki-mcp,DeepWiki MCP,Docs & Code Context,http,4.0.2,3,1148,256,245,85,0.13,ask_wiki_question,118,https://agentscamp.com/tools/deepwiki-mcp
+cloudflare-docs-mcp,Cloudflare Docs MCP,Docs & Code Context,http,0.5.0,2,1003,252,253,126,0.13,search_cloudflare_documentation,197,https://agentscamp.com/tools/cloudflare-mcp
+ref-tools,Ref Context MCP,Docs & Code Context,stdio,3.0.3,2,805,172,173,86,0.09,ref_search_documentation,101,https://agentscamp.com/tools/ref-tools

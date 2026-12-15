@@ -4,8 +4,8 @@ seoTitle: "MCP Server Token Overhead Benchmark: 16 Servers Measured (2026)"
 description: "We probed 16 real MCP servers over stdio and HTTP to measure exact tools/list context-window token overhead — from 172 tokens (Ref) to 7,143 tokens (Supabase)."
 author: "Imtiaz Rayhan"
 date: 2026-11-25
-updated: 2026-11-27
-reviewed: 2026-11-27
+updated: 2026-12-15
+reviewed: 2026-12-15
 depth: "cornerstone"
 image: "/images/guides/mcp-token-overhead-benchmark.png"
 color: "green"
@@ -205,6 +205,6 @@ Every figure in this report is a direct measurement, not a vendor estimate:
 - **Payload normalized:** Each tool was serialized as compact JSON containing the three schema fields passed to models: `{ name, description, inputSchema }`.
 - **Tokenizers:** Exact BPE token counts via Python `tiktoken` using both `o200k_base` (primary column) and `cl100k_base` (secondary column). Because Claude's tokenizer and each client's internal tool wrapper add small fixed differences, use the exact numbers as the protocol baseline and the ratios for comparing servers.
 - **Why some servers were excluded:** Servers that require live account OAuth or paid API validation before returning `tools/list` (or timed out during keyless stdio startup, such as Desktop Commander, Stripe MCP's remote bridge, and Zilliz Claude Context) were excluded rather than estimated.
-- **Reproduce it yourself:** The full probe script lives in the AgentsCamp repository (`scripts/benchmark-mcp-tokens.ts`) and can be re-run against newer server versions at any time.
+- **Reproduce it yourself or fetch the raw data:** Download the structured benchmark dataset directly as [JSON](/data/mcp-token-overhead.json) or [CSV](/data/mcp-token-overhead.csv) (CC-BY-4.0), model your own `.mcp.json` stack with the [MCP Server Token Overhead Calculator](/calculators/mcp-token-overhead), or re-run the probe script (`benchmark-mcp-tokens.ts`, mirrored in [agentscamp-library](https://github.com/imtiazrayhan/agentscamp-library)) against newer server versions at any time.
 
 Next steps: pick the right shortlist in [The Best MCP Servers in 2026](/guides/mcp/best-mcp-servers-2026), wire them cleanly with [Adding MCP Servers to Claude Code](/guides/mcp/claude-code-mcp-setup), or explore the broader landscape in [MCP Ecosystem Statistics](/guides/mcp/mcp-ecosystem-statistics).

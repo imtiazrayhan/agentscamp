@@ -151,6 +151,7 @@ export function Footer() {
               <TypeLink def={contentTypes.tool} count={counts.tool} />
               <TypeLink def={contentTypes.glossary} count={counts.glossary} />
               <TextLink href="/topics">Topics</TextLink>
+              <TextLink href="/calculators">Calculators</TextLink>
             </ul>
           </div>
 

@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev -p 3001",
-    "prebuild": "tsx scripts/validate-content.ts && tsx scripts/build-search-index.ts",
+    "prebuild": "tsx scripts/build-public-data.ts && tsx scripts/validate-content.ts && tsx scripts/build-search-index.ts",
     "build": "next build",
     "postbuild": "tsx scripts/check-external-links.ts && tsx scripts/submit-indexnow.ts",
     "start": "next start -p 3001",
@@ -14,6 +14,8 @@
     "freshness": "tsx scripts/freshness-report.ts",
     "digest": "tsx scripts/send-weekly-digest.ts",
     "ai-visibility": "tsx scripts/ai-visibility.ts",
+    "study:ai-citations": "tsx scripts/ai-citation-study.ts",
+    "data:build": "tsx scripts/build-public-data.ts",
     "indexnow": "tsx scripts/submit-indexnow.ts",
     "cli:content": "tsx scripts/build-cli-content.ts",
     "cli:build": "tsx scripts/build-cli-content.ts && npm --prefix cli run build",

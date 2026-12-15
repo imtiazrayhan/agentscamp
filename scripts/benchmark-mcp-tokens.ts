@@ -8,6 +8,8 @@
  *
  * Usage:
  *   npx tsx scripts/benchmark-mcp-tokens.ts
+ *   npx tsx scripts/benchmark-mcp-tokens.ts --list
+ *   npx tsx scripts/benchmark-mcp-tokens.ts --only ref-tools,context7 --out /tmp/mcp.json
  */
 import { spawn, execFileSync } from "node:child_process";
 import fs from "node:fs";
@@ -448,6 +450,34 @@ print(json.dumps(out))
 }
 
 async function main() {
+  const argv = process.argv.slice(2);
+  if (argv.includes("--list")) {
+    for (const s of SERVERS) {
+      console.log(`${s.id.padEnd(26)} ${s.transport.padEnd(6)} ${s.name}`);
+    }
+    return;
+  }
+
+  const onlyIdx = argv.indexOf("--only");
+  const onlySet =
+    onlyIdx !== -1 && argv[onlyIdx + 1]
+      ? new Set(
+          argv[onlyIdx + 1]
+            .split(",")
+            .map((s) => s.trim())
+            .filter(Boolean),
+        )
+      : null;
+
+  const outIdx = argv.indexOf("--out");
+  const customOut = outIdx !== -1 ? argv[outIdx + 1] : undefined;
+
+  const targets = onlySet ? SERVERS.filter((s) => onlySet.has(s.id)) : SERVERS;
+  if (!targets.length) {
+    console.error("No matching server IDs. Run with --list to see valid IDs.");
+    process.exit(1);
+  }
+
   const measured: {
     spec: ServerSpec;
     serverName: string;
@@ -456,7 +486,7 @@ async function main() {
   }[] = [];
   const failures: { id: string; error: string }[] = [];
 
-  for (const spec of SERVERS) {
+  for (const spec of targets) {
     process.stdout.write(`Probing ${spec.id} (${spec.transport})... `);
     try {
       const res = spec.transport === "http" ? await probeHttp(spec) : await probeStdio(spec);
@@ -472,6 +502,11 @@ async function main() {
       console.log(`FAILED — ${msg.slice(0, 140)}`);
       failures.push({ id: spec.id, error: msg });
     }
+  }
+
+  if (!measured.length) {
+    console.error("\nNo servers returned tools; skipping write.");
+    process.exit(1);
   }
 
   // Batch-tokenize every server's full tool list + each individual tool schema.
@@ -530,9 +565,10 @@ async function main() {
 
   rows.sort((a, b) => b.o200kTokens - a.o200kTokens);
 
-  const outDir = path.join(process.cwd(), "docs", "benchmarks");
-  fs.mkdirSync(outDir, { recursive: true });
-  const outPath = path.join(outDir, "mcp-token-overhead-2026-11.json");
+  const outPath = customOut
+    ? path.resolve(process.cwd(), customOut)
+    : path.join(process.cwd(), "docs", "benchmarks", "mcp-token-overhead-2026-11.json");
+  fs.mkdirSync(path.dirname(outPath), { recursive: true });
   fs.writeFileSync(
     outPath,
     JSON.stringify(

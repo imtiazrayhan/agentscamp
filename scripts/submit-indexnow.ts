@@ -46,6 +46,11 @@ const STATIC_FILE_ROUTES: Record<string, string> = {
   "src/app/for/page.tsx": "/for",
   "src/app/glossary/page.tsx": "/glossary",
   "src/app/news/page.tsx": "/news",
+  "src/app/calculators/page.tsx": "/calculators",
+  "src/app/calculators/mcp-token-overhead/page.tsx": "/calculators/mcp-token-overhead",
+  "src/app/calculators/llm-api-cost/page.tsx": "/calculators/llm-api-cost",
+  "src/app/calculators/claude-plan-picker/page.tsx": "/calculators/claude-plan-picker",
+  "src/app/calculators/open-source-llms/page.tsx": "/calculators/open-source-llms",
 };
 
 const SITEWIDE_SEO_FILES = [
@@ -66,6 +71,7 @@ const HUB_PATHS = [
   "/commands",
   "/topics",
   "/for",
+  "/calculators",
   "/about",
   "/llms.txt",
   "/feed.xml",

@@ -15,6 +15,7 @@ import {
 } from "@/lib/seo/collections";
 import { isItemIndexable } from "@/lib/seo/indexability";
 import { flatTypes } from "@/lib/content/paths";
+import { CALCULATORS } from "@/lib/calculators/data";
 import { site } from "@/lib/site";
 
 /**
@@ -40,6 +41,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   add("/about", "2026-12-08");
   add("/sponsor", "2026-12-08");
   add("/contact", "2026-11-24");
+  add("/calculators", "2026-12-15");
+  for (const calc of CALCULATORS) add(calc.href, calc.updated);
 
   // Type listing pages (page 1 only; /page/[n] archives are noindex, follow).
   for (const def of contentTypeList) {

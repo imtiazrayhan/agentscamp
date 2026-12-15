@@ -1,0 +1,198 @@
+{
+  "dataset": "AgentsCamp Open-Weight LLM Directory",
+  "license": "CC-BY-4.0",
+  "attribution": "AgentsCamp (https://agentscamp.com/guides/comparisons/best-open-source-llms-2026)",
+  "verifiedDate": "2026-12-14",
+  "sourceUrl": "https://agentscamp.com/guides/comparisons/best-open-source-llms-2026",
+  "calculatorUrl": "https://agentscamp.com/calculators/open-source-llms",
+  "modelCount": 17,
+  "models": [
+    {
+      "family": "DeepSeek V4.1",
+      "release": "V4.1-Flash-1017",
+      "size": "552B / 8–16B active",
+      "context": "1M",
+      "licenseLabel": "MIT",
+      "permissive": true,
+      "tier": "frontier",
+      "multimodal": true,
+      "hfUrl": "https://huggingface.co/deepseek-ai"
+    },
+    {
+      "family": "Qwen4 (Alibaba)",
+      "release": "Qwen4-35B-A3B",
+      "size": "35B / 3B active",
+      "context": "1M native",
+      "licenseLabel": "Apache-2.0",
+      "permissive": true,
+      "tier": "laptop",
+      "multimodal": true,
+      "hfUrl": "https://huggingface.co/Qwen/Qwen4-35B-A3B"
+    },
+    {
+      "family": "Qwen3.8 (Alibaba)",
+      "release": "Qwen3.8-2.4T-A95B",
+      "size": "2.4T / 95B active",
+      "context": "262K–1M",
+      "licenseLabel": "Custom (Max License)",
+      "permissive": false,
+      "tier": "frontier",
+      "multimodal": false,
+      "hfUrl": "https://huggingface.co/Qwen"
+    },
+    {
+      "family": "Qwen3.8 27B",
+      "release": "Qwen3.8-27B",
+      "size": "27B dense",
+      "context": "262K–1M",
+      "licenseLabel": "Apache-2.0",
+      "permissive": true,
+      "tier": "laptop",
+      "multimodal": true,
+      "hfUrl": "https://huggingface.co/Qwen/Qwen3.8-27B"
+    },
+    {
+      "family": "GLM-5.3-Flash",
+      "release": "GLM-5.3-Flash",
+      "size": "320B / 18B active",
+      "context": "1M",
+      "licenseLabel": "MIT",
+      "permissive": true,
+      "tier": "mid",
+      "multimodal": true,
+      "hfUrl": "https://huggingface.co/zai-org"
+    },
+    {
+      "family": "GLM-5.3",
+      "release": "GLM-5.3",
+      "size": "744B / 40B active",
+      "context": "1M",
+      "licenseLabel": "Custom (GLM-5.3)",
+      "permissive": false,
+      "tier": "frontier",
+      "multimodal": false,
+      "hfUrl": "https://huggingface.co/zai-org/GLM-5.3"
+    },
+    {
+      "family": "Kimi K3.1 Pro",
+      "release": "Kimi-K3.1-Pro",
+      "size": "2.8T / ~104B active",
+      "context": "1M",
+      "licenseLabel": "Custom (Kimi K3.1)",
+      "permissive": false,
+      "tier": "frontier",
+      "multimodal": true,
+      "hfUrl": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro"
+    },
+    {
+      "family": "Mistral Large 4",
+      "release": "Large 4",
+      "size": "1.05T / 52B active",
+      "context": "256K+",
+      "licenseLabel": "Modified MIT (no MaaS)",
+      "permissive": false,
+      "tier": "frontier",
+      "multimodal": true,
+      "hfUrl": "https://huggingface.co/mistralai"
+    },
+    {
+      "family": "Mistral Small 4",
+      "release": "Small 4",
+      "size": "119B / 6.5B active",
+      "context": "256K+",
+      "licenseLabel": "Apache-2.0",
+      "permissive": true,
+      "tier": "mid",
+      "multimodal": true,
+      "hfUrl": "https://huggingface.co/mistralai"
+    },
+    {
+      "family": "Meta Muse Glimmer",
+      "release": "Muse Glimmer 30B",
+      "size": "29.6B dense",
+      "context": "131K+",
+      "licenseLabel": "Apache-2.0",
+      "permissive": true,
+      "tier": "laptop",
+      "multimodal": true,
+      "hfUrl": "https://huggingface.co/meta-models/Muse-Glimmer-30B"
+    },
+    {
+      "family": "Meta Muse Spark Open",
+      "release": "816B-A42B",
+      "size": "816B / 42B active",
+      "context": "1M",
+      "licenseLabel": "Custom (Gated)",
+      "permissive": false,
+      "tier": "frontier",
+      "multimodal": true,
+      "hfUrl": "https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B"
+    },
+    {
+      "family": "OpenAI gpt-oss",
+      "release": "120b / 20b",
+      "size": "117B/5.1B · 21B/3.6B",
+      "context": "131K",
+      "licenseLabel": "Apache-2.0",
+      "permissive": true,
+      "tier": "laptop",
+      "multimodal": false,
+      "hfUrl": "https://huggingface.co/openai"
+    },
+    {
+      "family": "Google Gemma 4",
+      "release": "E2B–31B",
+      "size": "2B–31B",
+      "context": "128K–256K",
+      "licenseLabel": "Apache-2.0",
+      "permissive": true,
+      "tier": "laptop",
+      "multimodal": true,
+      "hfUrl": "https://huggingface.co/google"
+    },
+    {
+      "family": "NVIDIA Nemotron 3.5",
+      "release": "Super VL / Bolt",
+      "size": "120B/12B · 74B/9B",
+      "context": "256K–1M",
+      "licenseLabel": "OpenMDW-1.1",
+      "permissive": false,
+      "tier": "mid",
+      "multimodal": true,
+      "hfUrl": "https://huggingface.co/nvidia"
+    },
+    {
+      "family": "IBM Granite 4.2",
+      "release": "3B / 8B / 30B",
+      "size": "3B–30B dense",
+      "context": "128K–512K",
+      "licenseLabel": "Apache-2.0",
+      "permissive": true,
+      "tier": "laptop",
+      "multimodal": false,
+      "hfUrl": "https://huggingface.co/ibm-granite"
+    },
+    {
+      "family": "Ai2 OLMo 3.1",
+      "release": "Olmo 3.1 32B",
+      "size": "32B dense",
+      "context": "65K",
+      "licenseLabel": "Apache-2.0 (+ data)",
+      "permissive": true,
+      "tier": "laptop",
+      "multimodal": false,
+      "hfUrl": "https://huggingface.co/allenai"
+    },
+    {
+      "family": "MiniMax M3",
+      "release": "MiniMax-M3",
+      "size": "428B / 23B active",
+      "context": "1M",
+      "licenseLabel": "Non-commercial default",
+      "permissive": false,
+      "tier": "mid",
+      "multimodal": true,
+      "hfUrl": "https://huggingface.co/MiniMaxAI/MiniMax-M3"
+    }
+  ]
+}
