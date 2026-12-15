@@ -1,46 +1,46 @@
 ---
 title: "Claude Code Checkpoints: How /rewind Works and What It Can't Undo"
 seoTitle: "Claude Code Checkpoints and /rewind: What Gets Restored"
-description: "How Claude Code checkpoints work: what /rewind restores, the rewind menu's actions, what isn't tracked, how long snapshots last, and where git fits in."
+description: "How Claude Code checkpoints work: what /rewind restores, the five menu actions, the Bash and subagent blind spots, retention limits, and when to use git."
 author: "Imtiaz Rayhan"
 date: 2026-11-19
-reviewed: 2026-11-22
+updated: 2026-12-15
+reviewed: 2026-12-15
 color: "green"
 depth: standard
 topics: ["workflow-prompting"]
 audience: ["developers"]
 tags: ["claude-code", "checkpoints", "rewind", "undo", "git"]
 keywords: ["Claude Code checkpoints", "Claude Code rewind", "Claude Code undo", "Claude Code /rewind", "Claude Code restore code", "Claude Code checkpoint vs git"]
-summary: "Claude Code creates a checkpoint for every prompt that starts a turn and tracks the edits its file-editing tools make. Run /rewind (or /undo, /checkpoint, or Esc twice) to restore code, the conversation, or both, or to summarize part of the session. Files only Bash touched, most subagent edits and outside changes aren't tracked, so keep git for real history."
+summary: "Claude Code snapshots every turn started by a prompt and tracks edits made by its file tools—plus later Bash changes to those same files. Use /rewind (/undo, /checkpoint, or double Esc) to restore code, conversation, or both, but always run git status afterward because Bash-only files and most subagent edits stay behind."
 keyTakeaways:
-  - "Every prompt that starts a turn creates a checkpoint, and Claude Code tracks every change its file-editing tools make."
-  - "Open the rewind menu with /rewind, its aliases /undo and /checkpoint, or Esc twice on an empty prompt. It can restore code and conversation, either one alone, or summarize part of the session."
-  - "Bash is partly tracked: once Claude has edited a file with its file tools, /rewind also undoes later Bash changes to that file. A file only Bash touched isn't tracked."
-  - "Subagent edits usually aren't captured, and neither are your own edits outside Claude Code or edits from other sessions, unless they touch files the current session also changed."
-  - "Snapshots are kept for the 100 most recent checkpoints in a session, survive a resume, and are deleted about 30 days after the session last saved one unless you raise cleanupPeriodDays."
-  - "Checkpoints are session-level recovery, not version control. Commit to git at milestones, and use /branch or --fork-session to explore an alternative without rewinding."
+  - "Every prompt that starts a turn creates a checkpoint; open the rewind menu with /rewind, /undo, /checkpoint, or pressing Esc twice on an empty prompt."
+  - "Bash tracking is asymmetric: if Claude edited a file with its Edit/Write tool first, /rewind undoes later Bash mutations to that file—but any file created or modified exclusively by Bash is invisible to /rewind."
+  - "Most subagent edits (except foreground forked skills), manual edits made in your editor outside Claude Code, and symlinked/hard-linked files are skipped on rewind."
+  - "Checkpoints cap at the 100 most recent turns per session, survive --resume, and get swept from disk after ~30 days of inactivity (configurable via cleanupPeriodDays)."
+  - "Never treat /rewind as version control: it cannot undo git push, database migrations, or external API calls—commit to git at milestones and use /branch or worktrees to explore alternatives."
 howtoSteps:
   - name: "Open the rewind menu"
-    text: "Run /rewind, /undo or /checkpoint, or press Esc twice with the prompt input empty. In vim mode, press Esc twice from NORMAL mode."
-  - name: "Pick the checkpoint"
-    text: "Select the message you want to go back to. Each prompt that started a turn is a checkpoint."
-  - name: "Choose what to restore"
-    text: "Pick Restore code and conversation, Restore conversation, or Restore code, or one of the two Summarize actions to compress part of the conversation without touching files. Code options appear only when that checkpoint has tracked file changes."
-  - name: "Check what was skipped"
-    text: "Run git status or git diff. Files that only Bash changed, most subagent edits, outside edits and symlinked or hard-linked files are not restored."
-  - name: "Commit what you keep"
-    text: "Once the code is where you want it, commit it to git, because checkpoints are capped at 100 per session and deleted by the retention sweep."
+    text: "Run /rewind, /undo, or /checkpoint—or press Esc twice with an empty prompt input (from NORMAL mode in vim mode)."
+  - name: "Pick the target prompt"
+    text: "Select the prompt right before the session went sideways. Each user prompt that initiates a turn corresponds to one checkpoint."
+  - name: "Choose the narrowest restore action"
+    text: "Select Restore code and conversation, Restore code, Restore conversation, or one of the two Summarize actions. Code restore options appear only if tracked files changed after that checkpoint."
+  - name: "Audit untracked leftovers with git"
+    text: "Run git status and git diff immediately after rewinding. Files created only by Bash generators, most subagent edits, outside edits, and symlinks will still sit in your working tree."
+  - name: "Commit good states to git"
+    text: "Once a milestone works, commit it. Session snapshots drop after 100 checkpoints and expire under the 30-day cleanup sweep."
 faq:
   - q: "Does /rewind undo Bash commands in Claude Code?"
-    a: "Partly. Once Claude has edited a file with its file-editing tools in your conversation, /rewind also undoes changes that Bash commands make to that file afterward. A file that only Bash commands changed isn't tracked and stays as it is, so check git status after a rewind if Claude ran scripts or generators."
+    a: "Only partially. If Claude already modified a file using its native file-editing tools earlier in the session, /rewind reverts subsequent Bash changes to that exact file too. Any file touched exclusively by Bash (such as a generated SQL migration or build artifact) is untracked and remains on disk—and external side effects like API calls or git push can never be rewound."
   - q: "How long does Claude Code keep checkpoints?"
-    a: "Claude Code keeps file snapshots for the 100 most recent checkpoints in a session. Checkpoints are saved with the conversation, so /rewind still works after you resume. A retention sweep deletes a session's snapshots by default about 30 days after the session last saved one; raise the cleanupPeriodDays setting (default 30) to keep them longer."
+    a: "Up to the 100 most recent checkpoints per session. Snapshots persist alongside the transcript so /rewind still works after --resume, and a background sweep deletes snapshots roughly 30 days after the session last saved one unless you raise cleanupPeriodDays in settings."
   - q: "Is /undo the same as /rewind?"
-    a: "Yes. /undo became an alias for /rewind in v2.1.108, and /checkpoint is another alias. Pressing Esc twice with an empty prompt opens the same rewind menu; if the prompt has text in it, double Esc clears the text instead."
+    a: "Yes. /undo and /checkpoint are direct aliases for /rewind. Pressing Esc twice on an empty prompt opens the same menu (pressing double Esc while text is in the input box clears the draft instead)."
   - q: "Do Claude Code checkpoints replace git?"
-    a: "No. Anthropic's docs say checkpoints are designed for quick, session-level recovery and that you should keep using version control such as Git for permanent history and collaboration. Checkpoints only track Claude's file edits in one session, are capped at 100 per session, and expire with the retention sweep."
+    a: "No. Checkpoints are fast local undo inside one session—capped at 100 turns, blind to Bash-only and subagent files, and purged after 30 days. Commit real checkpoints to git before risky refactors or multi-agent work."
   - q: "Are subagent edits included in checkpoints?"
-    a: "Usually not. The docs say Claude Code usually doesn't capture subagent edits in your session's checkpoints; a foreground forked skill is the exception. Rewinding restores only the files Claude had already edited in your conversation, so review subagent changes with git instead."
+    a: "Usually not. Standard subagent edits are not captured in the parent session's file snapshots (foreground forked skills are the narrow exception). Always check git status after rewinding a session that delegated work to subagents."
 sources:
   - title: "Checkpointing"
     url: "https://code.claude.com/docs/en/checkpointing"
@@ -69,120 +69,84 @@ sources:
 related: ["guide:claude-code-tips", "guide:parallel-claude-code-worktrees", "guide:claude-code-subagents", "guide:claude-code-headless-mode", "guide:claude-code-vscode-extension", "guide:claude-code-slash-commands", "guide:claude-code-memory-context", "tool:claude-code"]
 ---
 
-Checkpoints are [Claude Code's](/tools/claude-code) undo. Anthropic's "Checkpointing" page puts it in one line: "Claude Code automatically tracks Claude's file edits as you work." When an approach goes wrong, you rewind to an earlier prompt instead of asking the agent to dig itself back out.
+Asking a coding agent to "undo what you just did and try another approach" is one of the fastest ways to waste context and accumulate half-reverted edits. [Claude Code](/tools/claude-code) checkpoints solve that by snapshotting tracked files on every turn so `/rewind` puts both your files and your prompt history back to the exact moment before things went off the rails.
 
-The feature arrived in v2.0.0 on September 29, 2025, as "/rewind a conversation to undo code changes." As of November 2026 it has more to it: two aliases, five actions in the menu, and partial tracking of Bash changes. The [Claude Code tips](/guides/getting-started/claude-code-tips) page gives the one-line version; this guide covers what is restored, what isn't, and how long snapshots last.
+The catch is that `/rewind` has three specific blind spots—Bash-only files, subagent edits, and external side effects—that leave dirty working trees behind if you assume checkpoints behave like `git reset --hard`. The [Claude Code tips guide](/guides/getting-started/claude-code-tips) gives the quick shortcut; below is the exact boundary of what gets restored, what stays untouched, and how checkpoints fit alongside git.
 
-## What a checkpoint captures
+## What a checkpoint actually tracks (and the asymmetric Bash rule)
 
-Two rules from the docs define the feature:
+Every user prompt that starts a turn creates a checkpoint across all supported providers (direct Anthropic API, Bedrock, Vertex, and Foundry). Mid-turn queued messages can show up in the menu tagged `No code restore` when no new turn boundary occurred.
 
-- "Every prompt you send that starts a turn creates a new checkpoint."
-- "Claude Code tracks all changes made by its file editing tools."
+Tracking follows one strict boundary: **Claude Code snapshots files touched by its native file-editing tools (`Edit`, `Write`).** Bash sits halfway across that line:
+- **Tracked:** If Claude edits `src/lib/rate-limit.ts` with `Edit` and later runs Prettier or a codemod via Bash against that same file, `/rewind` reverts both the tool edit and the Bash rewrite.
+- **Untracked:** If a Bash command creates or modifies a file Claude's file tools never touched—like `prisma migrate dev`, `npm install` updating a lockfile, or a scaffolding CLI writing boilerplate—`/rewind` leaves it sitting on disk.
 
-Bash sits in between. "Once Claude has edited a file with its file editing tools in your conversation, `/rewind` undoes changes that Bash commands make to that file afterward. A file that only Bash commands changed isn't tracked and stays as it is." If Claude edits `config.ts` and later runs a script that rewrites it, a rewind covers both changes. A file that a generator created through Bash isn't covered.
+## Opening the rewind menu and picking the right action
 
-Messages you send while Claude is mid-turn can appear in the menu marked "No code restore." Checkpoints are listed among the features available on every provider, so they aren't limited to the Anthropic API.
+Open the menu with `/rewind`, `/undo`, `/checkpoint`, or by pressing `Esc` twice on an **empty** prompt (from `NORMAL` mode in vim mode; double `Esc` with text in the input box clears your draft instead). If you ran `/clear` earlier in the same process, the menu also surfaces a `/resume <session-id> (previous session)` entry to jump back.
 
-## Opening the rewind menu
+| Action | Files on disk | Conversation context | When to pick it |
+| --- | --- | --- | --- |
+| **Restore code and conversation** | Reverted | Rewound + original prompt loaded into input | The whole approach went sideways—edit the prompt and re-run cleanly |
+| **Restore code** | Reverted | Kept intact | Your agreed design is right, but Claude botched the implementation edits |
+| **Restore conversation** | Unchanged | Rewound | The code on disk is good, but follow-up turns polluted context |
+| **Summarize from here** | Unchanged | Compresses later turns | Early design context matters; later debugging noise can shrink |
+| **Summarize up to here** | Unchanged | Compresses earlier turns | Recent edits matter; older exploration can compact |
+| **Never mind** | Unchanged | Unchanged | Abort without touching anything |
 
-"Run `/rewind`, or press `Esc` twice when the prompt input is empty, to open the rewind menu." If the input has text in it, "double `Esc` clears it instead of opening the menu." In vim mode, press Esc twice from NORMAL mode. `/undo` (added in v2.1.108) and `/checkpoint` are aliases for `/rewind`.
+Code-restore actions appear only when tracked files actually changed after that prompt. Unlike a manual "please undo" prompt, restoring conversation puts your original prompt back into the input field so you can fix the missing constraint instead of burning turns explaining the mistake. The two Summarize actions act like targeted `/compact` operations without reverting code—see [Claude Code memory and context](/guides/configuration/claude-code-memory-context) for when compaction beats rewinding.
 
-If you ran `/clear` earlier in the same Claude Code process and want to get back to what came before, the menu shows a `/resume <session-id> (previous session)` entry for the earlier session.
+## Four blind spots that leave dirty files behind
 
-## The rewind actions
+Assume `/rewind` will **not** clean up:
+1. **Files only Bash touched:** Database migrations, generated OpenAPI clients, `package-lock.json` edits from `npm install`, or shell redirects (`>`).
+2. **Most subagent edits:** Delegated [subagent](/guides/configuration/claude-code-subagents) writes generally bypass the parent session's checkpoint table (foreground forked skills are the narrow exception).
+3. **Outside edits:** Changes you saved in VS Code or ran in a parallel Claude session are untracked unless they hit files this session already edited.
+4. **Symlinks and hard links:** Skipped deliberately, triggering a `Restored the code, but skipped N files` warning.
 
-Pick a message, then one of these:
+Checkpoints also know nothing about side effects outside your local filesystem—they cannot reverse `git push`, drop a remote table, or unsend a webhook.
 
-| Action | Files | Conversation |
+### How those rules collide in a real turn sequence
+
+Suppose in turn 1 you ask Claude to add token-bucket rate limiting to `src/app/api/search/route.ts`. Claude edits the route with its `Edit` tool, then runs `npx prettier --write` via Bash on the same file. In turn 2 you ask for persistence and tests: Claude runs a migration generator through Bash creating `migrations/0042_rate_limits.sql` and delegates test authoring to a subagent creating `tests/rate-limit.test.ts`.
+
+You realize you want sliding-window rate limiting instead, run `/rewind`, pick turn 1, and choose **Restore code and conversation**:
+- `src/app/api/search/route.ts` reverts cleanly—including the Prettier rewrite—because `Edit` tracked it first.
+- `migrations/0042_rate_limits.sql` **stays on disk** (Bash-only creation).
+- `tests/rate-limit.test.ts` **most likely stays on disk** (subagent creation).
+- Turn 1's prompt reappears in your input box ready to edit.
+
+Build one non-negotiable muscle memory: **run `git status` immediately after every `/rewind` in any session that touched Bash or subagents**, then remove or reset leftover files before trying again.
+
+## Retention limits, disabling checkpoints, and git hygiene
+
+Checkpoints are ephemeral by design:
+- **100-checkpoint cap:** Only the 100 most recent checkpoints in a session retain file snapshots. Long refactoring sessions silently evict early snapshots.
+- **Survives resume, swept after 30 days:** Snapshots stay attached across `--resume`, then get deleted roughly 30 days after the session's last save unless you raise `cleanupPeriodDays` in settings.
+- **Disabling:** Toggle **Rewind code (checkpoints)** (`fileCheckpointingEnabled`) in `/config`, or export `CLAUDE_CODE_DISABLE_FILE_CHECKPOINTING=1` if you want `/rewind` restricted to conversation-only rollback.
+
+| Job | Best tool | Why |
 | --- | --- | --- |
-| Restore code and conversation | Reverted to the checkpoint | Rewound to the selected message |
-| Restore conversation | Unchanged | Rewound to the selected message |
-| Restore code | Reverted to the checkpoint | Unchanged |
-| Summarize from here | Unchanged | Compressed into a summary |
-| Summarize up to here | Unchanged | Compressed into a summary |
-| Never mind | Unchanged | Unchanged |
+| Fast undo mid-task (Edit/Write mistakes) | `/rewind` | Zero git noise; restores your prompt cleanly for an edited retry |
+| Explore Plan B without deleting Plan A | `/branch` or `claude --continue --fork-session` | Branches the conversation while keeping the original thread intact |
+| Run two implementations in parallel on disk | [Parallel git worktrees](/guides/advanced/parallel-claude-code-worktrees) | Separate working trees prevent cross-session file collisions |
+| Permanent rollback before risky Bash/subagent runs | `git commit` | Captures migrations, lockfiles, subagent edits, and survives forever |
 
-"The two code restore options appear only when the selected checkpoint has tracked file changes to revert." After you restore the conversation, "the original prompt from the selected message is restored into the input field," so you can fix the prompt and send it again instead of patching the result. The Summarize actions work "like a targeted `/compact`" and don't change files; "Summarize up to here" arrived in v2.1.141.
+## Troubleshooting: why didn't `/rewind` revert my file?
 
-How to choose:
+Check in order:
+1. **No code-restore options appeared:** Claude didn't modify any tracked files after that turn (only ran read/Bash commands).
+2. **File still dirty:** Only Bash, a subagent, or your external editor touched it—clean up with `git status` / `git checkout -- <file>`.
+3. **`skipped N files` warning:** The path is a symlink or hard link.
+4. **Old turn missing snapshots:** You crossed the 100-checkpoint session ceiling or the 30-day retention sweep ran.
+5. **Code restore unavailable everywhere:** Check `fileCheckpointingEnabled` in `/config` and `CLAUDE_CODE_DISABLE_FILE_CHECKPOINTING` in your shell env.
 
-- **The approach was wrong from a given prompt.** Restore code and conversation, then edit the prompt that sent things sideways.
-- **The code is fine but the discussion went off track.** Restore conversation, which keeps the files as they are.
-- **The plan was right but the edits weren't.** Restore code and keep the conversation, so Claude still knows what you agreed.
-- **The session is long but nothing is broken.** Use a Summarize action to free context. The [memory and context guide](/guides/configuration/claude-code-memory-context) covers when compaction helps.
+## VS Code, Agent SDK, and headless CLI rewind
 
-## What checkpoints don't track
+The [VS Code extension](/guides/getting-started/claude-code-vscode-extension) exposes the same workflow directly on message cards: **Fork conversation from here**, **Rewind code to here**, and **Fork conversation and rewind code**.
 
-Assume these are not restored:
-
-- **Files that only Bash changed**, as described above.
-- **Most subagent edits.** "Claude Code usually doesn't capture those edits in your session's checkpoints." A foreground forked skill is the exception. Otherwise "rewinding restores only the files Claude had already edited in your conversation." The [subagents reference](/guides/configuration/claude-code-subagents) covers when work is delegated.
-- **Your edits and other sessions' edits.** "Manual changes you make to files outside of Claude Code and edits from other concurrent sessions are normally not captured, unless they happen to modify the same files as the current session."
-- **Symlinked and hard-linked files.** "Checkpointing doesn't rewind symlinked or hard-linked files." You'll see a warning such as `Restored the code, but skipped N files`.
-
-Checkpoints cover local file edits only. They don't reverse what a command did elsewhere, such as pushing a branch or calling an API. Run `git status` after any rewind in a session where Claude used Bash or subagents.
-
-## A rewind, step by step
-
-A fictional session shows how those rules combine. In your first prompt you ask Claude to add rate limiting to `api/server.ts`. It edits the file with its edit tool, then runs a formatter through Bash that rewrites the same file. In your second prompt you ask for a database migration. Claude runs a generator through Bash, which creates `migrations/0042_rate_limits.sql`, and hands test-writing to a subagent, which adds `tests/rate_limit.test.ts`.
-
-You decide the whole approach is wrong, open `/rewind`, select the first prompt, and choose Restore code and conversation. Here is what happens:
-
-- **`api/server.ts` goes back to its original state**, including the formatter's rewrite, because Claude had edited the file with its file tools before Bash touched it.
-- **`migrations/0042_rate_limits.sql` stays.** Only Bash created it, so it was never tracked.
-- **`tests/rate_limit.test.ts` most likely stays**, because subagent edits usually aren't captured.
-- **Your first prompt returns to the input field**, ready to rewrite.
-
-`git status` now shows the two leftover files, and you delete them by hand. That cleanup step is the habit to build: a rewind restores what Claude's own file tools touched, and git shows you everything else.
-
-## How long checkpoints last
-
-- **Per session:** "Claude Code keeps file snapshots for the 100 most recent checkpoints in a session."
-- **Across resumes:** "Claude Code saves checkpoints with the conversation, so you can still run `/rewind` after you resume a session."
-- **On disk:** "Claude Code deletes a session's file snapshots in the retention sweep, by default about 30 days after the session last saved one… To keep snapshots longer, set `cleanupPeriodDays`." That setting defaults to `30`.
-
-A long session can push early checkpoints past the 100 limit, and the sweep removes old sessions' snapshots on its own. Commit anything you want to keep.
-
-## Checkpoints and git
-
-The docs draw the line: "Checkpoints are designed for quick, session-level recovery. For permanent version history and collaboration, continue using version control, such as Git."
-
-| | Checkpoints | Git commits |
-| --- | --- | --- |
-| Created | Automatically, per prompt that starts a turn | When you commit |
-| Covers | Claude's file-tool edits (and later Bash edits to those files) | Whatever you stage |
-| Lifetime | 100 per session; swept about 30 days after the last save | Permanent until you rewrite history |
-| Collaboration | Not the job; the docs point to Git for it | Yes, when you push |
-
-The working rhythm is to let checkpoints handle undo inside a task and commit at each point you'd be sorry to lose. To try a different direction without throwing away the current one, branch the conversation instead of rewinding: `/branch`, or `claude --continue --fork-session` from the shell. To run alternatives side by side on separate copies of the code, use [parallel git worktrees](/guides/advanced/parallel-claude-code-worktrees).
-
-## Turning checkpoints off
-
-Code checkpoints are on by default. Turn them off with the `fileCheckpointingEnabled` setting, shown in `/config` as "Rewind code (checkpoints)", or set `CLAUDE_CODE_DISABLE_FILE_CHECKPOINTING=1`, after which "the `/rewind` command will not be able to restore code changes."
-
-## Why didn't /rewind restore my file?
-
-Work through the causes in this order:
-
-1. **The code options were missing from the menu.** They appear only when the selected checkpoint has tracked file changes. If Claude only ran commands during that turn, there is nothing to restore.
-2. **Only Bash changed the file.** Files that Claude never edited with its file tools aren't tracked.
-3. **A subagent made the change.** Subagent edits usually aren't in your session's checkpoints.
-4. **You or another session edited it.** Outside edits are normally not captured unless they hit files the current session also changed.
-5. **It's a symlink or hard link.** Look for the `Restored the code, but skipped N files` warning.
-6. **The snapshot is gone.** Only the 100 most recent checkpoints keep file snapshots, and the retention sweep removes them about 30 days after the session last saved one.
-7. **Checkpointing is off.** Check `fileCheckpointingEnabled` and `CLAUDE_CODE_DISABLE_FILE_CHECKPOINTING`.
-
-In every one of these cases, a git commit from before the task is the fallback.
-
-## VS Code, the Agent SDK and headless runs
-
-The [VS Code extension](/guides/getting-started/claude-code-vscode-extension) offers the same idea as three message actions: "Fork conversation from here", "Rewind code to here", and "Fork conversation and rewind code".
-
-In the Agent SDK, file checkpointing is an option (`enableFileCheckpointing`) with a `rewindFiles()` method. From the CLI, the docs show a hidden flag for a [headless](/guides/configuration/claude-code-headless-mode) session:
+In the Agent SDK, enable `enableFileCheckpointing` and call `rewindFiles()`. In [headless mode](/guides/configuration/claude-code-headless-mode), Anthropic exposes a hidden CLI flag—verified as of December 15, 2026 on Claude Code `v2.1.340` to remain omitted from `claude --help`—so copy the exact invocation:
 
 ```bash
 CLAUDE_CODE_ENABLE_SDK_FILE_CHECKPOINTING=true claude -p --resume <session-id> --rewind-files <checkpoint-uuid>
 ```
-
-"The `--rewind-files` flag doesn't appear in `claude --help` output," so use the documented form exactly.

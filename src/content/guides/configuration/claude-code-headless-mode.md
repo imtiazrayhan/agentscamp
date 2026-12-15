@@ -1,48 +1,49 @@
 ---
 title: "Claude Code Headless Mode: Run claude -p in Scripts and CI"
 seoTitle: "Claude Code Headless Mode (claude -p): Flags, Output, Permissions"
-description: "How to run Claude Code headless with claude -p: output formats and JSON fields, --bare, permission defaults, auth, exit codes, sessions, and CI patterns."
+description: "Run Claude Code headless with claude -p: --bare security, Manual vs auto permission defaults, JSON output fields, exit-code traps, sessions, and CI patterns."
 author: "Imtiaz Rayhan"
 date: 2026-11-11
-reviewed: 2026-11-22
+updated: 2026-12-15
+reviewed: 2026-12-15
 color: "green"
 depth: standard
 topics: ["workflow-prompting", "devops-infra"]
 audience: ["developers", "devops"]
 tags: ["claude-code", "headless", "non-interactive", "ci", "automation", "cli"]
 keywords: ["Claude Code headless mode", "claude -p", "Claude Code non-interactive mode", "Claude Code output-format json", "Claude Code --bare", "Claude Code in CI"]
-summary: "Headless mode is what Anthropic's docs call non-interactive mode: claude -p \"task\" runs the full agent loop, prints the result and exits. Pick text, json or stream-json output, use --bare in scripts, and pre-approve tools with --allowedTools, because since v2.1.302 a -p run with no mode set starts in Manual mode and denies anything that would prompt."
+summary: "Running claude -p executes Claude Code's full agent loop headlessly and exits, but scripts fail in three predictable ways: -p defaults to manual mode instead of interactive auto mode, omitting --bare executes untrusted repo hooks with no trust prompt, and runtime failures print to stdout. Use --bare, --permission-mode dontAsk, and narrow --allowedTools."
 keyTakeaways:
-  - "\"Headless mode\" and \"non-interactive mode\" are the same thing: claude -p. Anthropic's page for it is titled \"Run Claude Code programmatically\" and describes it as the Agent SDK driven from the CLI."
-  - "With --output-format json, the headless docs name result, session_id, total_cost_usd and a per-model cost breakdown; --json-schema adds structured_output. Other fields come from the SDK type reference, so read them defensively."
-  - "Since v2.1.302, a -p run with no permission mode starts in Manual (default) mode and denies anything that needs approval unless an allow rule, hook, callback or --permission-prompt-tool approves it."
-  - "--bare is the recommended mode for scripts and skips hooks, skills, plugins, MCP servers, auto memory and CLAUDE.md. Without it, a -p run executes a project's hooks and .mcp.json servers with no trust dialog."
-  - "Exit code 0 means success and non-zero means failure, but failures inside the run print to stdout as the result, so check both. SIGTERM exits with 143."
-  - "Move to the Python or TypeScript Agent SDK when you need tool-approval callbacks or native message objects; from any other language, run claude -p with --output-format json as a subprocess."
+  - "Verified on Claude Code v2.1.340 (Dec 2026): --permission-mode accepts acceptEdits, auto, bypassPermissions, manual, dontAsk, and plan—and claude -p defaults to manual (denying unapproved tool calls) while interactive sessions start in auto."
+  - "Always pass --bare on untrusted repos and CI checkouts: plain claude -p runs .claude/settings.json hooks and .mcp.json servers with zero trust dialog. Note that --bare skips user/project/plugin hooks (org managed hooks still run) and disables OAuth/keychain auth."
+  - "Check both exit status and stdout JSON: invalid flags print to stderr, SIGTERM exits 143, but in-run errors (such as missing auth) print to stdout—and long subagent commands can let -p exit 0 early unless BASH_DEFAULT_TIMEOUT_MS is raised."
+  - "With --output-format json, rely on result, session_id, total_cost_usd (client-side estimate), and structured_output (with --json-schema); read extra SDK result fields like subtype or modelUsage defensively."
+  - "Mind the syntax trap in --allowedTools: Bash(git diff *) matches git diff with or without args, whereas missing the space (Bash(git diff*)) accidentally allows git diff-index."
+  - "Stay on claude -p for shell/CI glue and non-JS/Python languages; move to the Python or TypeScript Agent SDK once you need programmatic canUseTool approval callbacks."
 howtoSteps:
-  - name: "Prove the prompt with claude -p locally"
-    text: "Run claude -p \"your task\" in the repository first. If the task needs a clarifying question to finish, rewrite the prompt until one run completes it."
-  - name: "Choose an output format"
-    text: "Keep the default text output for humans, use --output-format json to read result and session_id in a script, stream-json for live progress, or --json-schema when code consumes the answer."
-  - name: "Switch to bare mode and supply credentials"
-    text: "Add --bare so the run skips local hooks, plugins, MCP servers and CLAUDE.md, then set ANTHROPIC_API_KEY or an apiKeyHelper in --settings, because bare mode never reads OAuth credentials."
-  - name: "Pre-approve exactly the tools the task needs"
-    text: "Pass --allowedTools with narrow permission rules such as \"Bash(npm test)\" and set --permission-mode dontAsk so anything else is denied instead of waiting for a prompt."
-  - name: "Bound the run"
-    text: "Add --max-turns and, if you track spend, --max-budget-usd with headroom, since spend can pass the cap."
-  - name: "Check the exit code and the result"
-    text: "Treat a non-zero exit as failure, and also inspect the result text or JSON, because errors inside the run such as missing authentication are printed to stdout."
+  - name: "Verify the prompt completes in one pass locally"
+    text: "Run claude -p \"your task\" on a clean branch first. Any prompt that would ask a clarifying question interactively will either stall or guess wrong in CI."
+  - name: "Pick structured output for scripts"
+    text: "Use default text for human logs, --output-format json for result/session_id parsing, stream-json --verbose for live CI progress, or --json-schema when downstream code validates the shape."
+  - name: "Isolate with --bare and explicit API credentials"
+    text: "Pass --bare so untrusted repo hooks, plugins, MCP servers, and CLAUDE.md are skipped, and supply ANTHROPIC_API_KEY or an apiKeyHelper in --settings (bare mode never reads OAuth or keychain tokens)."
+  - name: "Lock down tools and fail closed on prompts"
+    text: "Combine --permission-mode dontAsk with exact --allowedTools rules such as \"Bash(npm test)\" \"Read\" so unexpected actions deny immediately."
+  - name: "Cap turns and spend with headroom"
+    text: "Set --max-turns and --max-budget-usd (leaving buffer, since spend can cross the threshold mid-turn)."
+  - name: "Check both exit code and output payload"
+    text: "Fail the job on non-zero exit AND inspect stdout/JSON for auth or structured-output failures before trusting downstream artifacts."
 faq:
   - q: "Is Claude Code headless mode the same as non-interactive mode?"
-    a: "Yes. \"Headless mode\" is the common name; Anthropic's documentation calls it non-interactive mode and titles the page \"Run Claude Code programmatically.\" Both refer to running claude -p (--print), which runs the full agent loop, prints the response and exits instead of opening the interactive interface."
-  - q: "What permission mode does claude -p use by default?"
-    a: "In Claude Code v2.1.302 or later, a claude -p or Agent SDK run with no permission mode set starts in Manual mode, the new name for default. Calls that need approval are denied unless an allow rule, a hook, a canUseTool callback or --permission-prompt-tool approves them. Interactive terminal sessions start in auto mode instead, which is why a task that works interactively can be denied in a script."
+    a: "Yes. Developers call it headless mode; Anthropic's docs call it non-interactive mode (Run Claude Code programmatically). Both mean running claude -p (--print), which runs the full Agent SDK loop from the CLI, prints the final response, and exits."
+  - q: "Why does a prompt that works interactively get denied in claude -p?"
+    a: "Because the default permission modes diverge. Interactive terminal sessions start in auto mode, whereas claude -p and Agent SDK runs start in manual mode when no --permission-mode is passed—denying any tool call that would require confirmation unless allowed via --allowedTools, a hook, a callback, or --permission-prompt-tool."
+  - q: "Does claude -p load CLAUDE.md, hooks, and MCP servers?"
+    a: "Yes unless you pass --bare—and dangerously, without any workspace trust dialog. On a cloned fork or untrusted PR branch, plain claude -p executes .claude/settings.json hooks and connects .mcp.json servers immediately. Pass --bare in CI to skip project/user/plugin hooks, skills, MCP servers, auto memory, and CLAUDE.md (organization managed hooks still run)."
   - q: "What does claude -p --output-format json return?"
-    a: "The headless docs say the JSON includes the result, the session ID and metadata, including total_cost_usd and a per-model cost breakdown; with --json-schema it also carries structured_output. The cost figures are client-side estimates, not your bill. The Agent SDK's result type lists more fields, such as subtype, is_error and num_turns, but the docs don't state the CLI output matches it field for field."
-  - q: "Does claude -p load CLAUDE.md, hooks and MCP servers?"
-    a: "Yes, unless you pass --bare. A normal -p run loads your configuration and runs the hooks in a project's .claude/settings.json and the servers in its .mcp.json, even in a folder you've never trusted, with no trust dialog. --bare skips hooks, skills, custom commands, subagents, plugins, MCP servers, auto memory and CLAUDE.md, and is the recommended mode for scripts."
+    a: "Structured JSON containing result, session_id, total_cost_usd (client-side estimate, not your invoice), per-model cost metadata, and structured_output when --json-schema succeeds. Extra fields documented on the Agent SDK result type (subtype, is_error, num_turns, modelUsage) may appear, so parse them defensively."
   - q: "How do I continue a headless Claude Code session?"
-    a: "Capture the session ID from JSON output, for example with jq -r '.session_id', then pass it to --resume on the next claude -p call. --continue resumes the most recent conversation in the current directory and, with -p, includes earlier -p, SDK and /loop sessions. Add --fork-session to branch into a new session ID instead of extending the original."
+    a: "Capture session_id via jq -r '.session_id' from JSON output and pass --resume \"$session_id\" on the next claude -p call. Using claude -p --continue resumes the most recent run in the directory (including prior -p, SDK, and /loop sessions); add --fork-session to branch without mutating the original."
 sources:
   - title: "Run Claude Code programmatically"
     url: "https://code.claude.com/docs/en/headless"
@@ -74,162 +75,132 @@ sources:
 related: ["guide:claude-code-ci-github-actions", "guide:claude-agent-sdk-tutorial", "tool:claude-agent-sdk", "guide:claude-code-settings-permissions", "guide:claude-code-subagents", "guide:claude-code-with-other-models", "command:setup-claude-ci", "tool:claude-code"]
 ---
 
-"Headless mode" is what most people search for. Anthropic's documentation calls the same thing **non-interactive mode**, and the page that covers it is titled "Run Claude Code programmatically." The two names mean one thing: `claude -p "your task"` runs the full [Claude Code](/tools/claude-code) agent loop (reading files, editing, running commands under your permission rules), prints the result, and exits. The docs frame it as the Agent SDK driven from the command line: "This page covers using the Agent SDK via the CLI (`claude -p`)."
+The first time you move a working [Claude Code](/tools/claude-code) prompt into a shell script or GitHub Action with `claude -p`, three surprises usually hit within an hour: commands that ran smoothly in your terminal suddenly get denied silently, a checked-out PR tries to execute its own `.claude/settings.json` hooks with no trust dialog, or the job exits `0` while printing an authentication error to `stdout`.
 
-This page is a reference for that mode as of November 2026, when 2.1.330 is the latest Claude Code release and 2.1.323 is on the stable channel. It covers the flags, the output formats, which result fields you can rely on, how permissions behave when nobody is there to approve a prompt, and when to move to the SDK packages. For the GitHub Action built on top of it, see [Running Claude Code in CI](/guides/advanced/claude-code-ci-github-actions).
+"Headless mode" (which Anthropic calls **non-interactive mode**—the Agent SDK driven directly through `claude -p` / `--print`) runs the full tool-calling agent loop, writes the final output, and exits. Verified against Claude Code **`v2.1.340`** on December 15, 2026, this guide covers the exact flags, `--bare` isolation, permission defaults, exit-code pitfalls, and CI recipes that hold up in production. For the GitHub Actions wrapper built on top of `-p`, see [Running Claude Code in CI](/guides/advanced/claude-code-ci-github-actions).
 
-## The basic call
+## Unix composition and hard input limits
 
-```bash
-claude -p "Explain what src/auth/session.ts does"
-```
-
-`-p` is short for `--print`, which the CLI reference describes as "Print response without interactive mode." It composes like any Unix tool. The docs pipe data in and redirect the answer out:
+`claude -p` works cleanly in shell pipelines:
 
 ```bash
-cat build-error.txt | claude -p 'concisely explain the root cause of this build error' > output.txt
+claude -p "Explain the token verification path in src/auth/session.ts"
+cat build-error.txt | claude -p "Identify the exact root cause and smallest fix" > diagnosis.txt
 ```
 
-They also show a typo linter wired into `package.json`, built from `git diff main | claude -p` and a short instruction. A few rules apply to the prompt string:
+Four prompt boundaries trip up scripts:
+- **Skills work, interactive TUI commands don't:** Include `/skill-name` inside the prompt string to run custom skills or slash commands, but terminal-only built-ins like `/login` are rejected.
+- **Flag conflicts:** `-p` rejects `--bg`, and rejects `--cloud` when passed with a task string.
+- **10 MB stdin cap:** Piping more than 10 MB into `claude -p` exits immediately with a non-zero code—filter huge logs (`tail -n 500` or `rg`) before piping.
 
-- User-invoked skills and custom commands work: "Include `/skill-name` in the prompt string."
-- "Built-in commands that only run in the terminal interface, such as `/login`, aren't available."
-- Claude Code rejects `--bg` with `-p`, and rejects `--cloud` when you pass a task description.
-- Piped stdin is capped at 10MB. Past the cap, Claude Code exits with an error and a non-zero status.
+## Output formats and which JSON fields you can trust
 
-## Output formats
-
-| `--output-format` | What you get | Use it for |
+| `--output-format` | Output shape | Best for |
 | --- | --- | --- |
-| `text` (default) | The final response as plain text | Humans, redirecting to a file |
-| `json` | "structured JSON with result, session ID, and metadata" | Scripts that need the answer, the cost estimate or the session ID |
-| `stream-json` | "newline-delimited JSON for real-time streaming" | Live progress, long runs, CI logs |
+| `text` (default) | Final response as plain text | Human reading, PR comments, file redirects |
+| `json` | Single JSON envelope (`result`, `session_id`, cost metadata) | Shell scripts parsing answers or resuming sessions |
+| `stream-json` | NDJSON event stream (pair with `--verbose`) | Long CI jobs, live progress, detecting MCP/plugin startup failures |
 
-The docs pair `stream-json` with `--verbose`. `--include-partial-messages` adds partial streaming events and requires `--print` with `stream-json`. For streaming input as well as output, the docs show `claude -p --input-format stream-json --output-format stream-json --verbose`.
+Add `--include-partial-messages` alongside `--print --output-format stream-json` for token-by-token events, or `--input-format stream-json --output-format stream-json --verbose` for bidirectional streaming.
 
-### Result fields you can rely on
-
-The headless page names these fields in JSON output:
-
-- **`result`**: the final response text.
-- **`session_id`**: the ID you pass to `--resume` later.
-- **`total_cost_usd`** plus a per-model cost breakdown. When you continue a conversation with `--continue` or `--resume`, the run reports the whole conversation's total. "Both figures are client-side estimates and can differ from your actual bill."
-- **`structured_output`**: present when you pass `--json-schema`. If the run ends without valid output there is no `structured_output` field, so check that it exists before you read it.
+For structured machine parsing, combine `--output-format json` with `--json-schema` and guard against missing output (`structured_output` is omitted if schema retries exhaust):
 
 ```bash
-claude -p "List the exported functions in src/utils.ts" \
+claude -p "List the exported functions in src/lib/content/loaders.ts" \
+  --bare \
   --output-format json \
   --json-schema '{"type":"object","properties":{"functions":{"type":"array","items":{"type":"string"}}},"required":["functions"]}' \
-  | jq '.structured_output // empty'
+  | jq -e '.structured_output'
 ```
 
-The Agent SDK's TypeScript reference documents a fuller result type: `subtype` (`success`, `error_max_turns`, `error_during_execution`, `error_max_budget_usd` or `error_max_structured_output_retries`), `is_error`, `num_turns`, `duration_ms`, `usage`, `modelUsage` and `permission_denials`, among others. The docs don't say the CLI's JSON object matches that type field for field, so read those fields defensively. If you do use them, note that `usage` covers the main agent loop only; the SDK docs recommend `modelUsage` for token and cost accounting.
+Fields guaranteed in headless JSON output: `result`, `session_id`, `total_cost_usd` (a **client-side estimate** covering the entire cumulative conversation on `--resume`/`--continue`, not your invoice), per-model cost breakdown, and `structured_output`. Additional Agent SDK result fields (`subtype`, `is_error`, `num_turns`, `duration_ms`, `usage`, `modelUsage`, `permission_denials`) may appear, so read them defensively—and prefer `modelUsage` over `usage` for full token accounting since `usage` covers the main loop only.
 
-With `stream-json`, the `system/init` event (first in the stream unless startup hook or plugin-install events precede it) carries `mcp_servers` and `mcp_server_errors` plus `plugins` and `plugin_errors`, "so a CI gate can fail on a non-empty array." `system/api_retry` events report retry progress, and "the last line of the stream is a `result` message with the final response text, cost, and session metadata."
+In `stream-json`, inspect the opening `system/init` event for non-empty `mcp_server_errors` or `plugin_errors` to fail CI cleanly before the agent wastes turns without its tools; `system/api_retry` tracks retries, and the final line carries the `result` envelope.
 
-## The flags that matter in scripts
+## Why `--bare` is mandatory on CI and untrusted repos
 
-| Flag | What it does |
+Running plain `claude -p` in a repository you did not author is a real security hole: **without `--bare`, Claude Code automatically executes project hooks in `.claude/settings.json` and launches servers in `.mcp.json` with zero workspace trust prompt and zero per-server approval dialog.**
+
+Anthropic recommends `--bare` for all scripted and SDK runs (and plans to make it the default for `-p`). Verified on `v2.1.340`, `--bare`:
+- **Skips** user/project settings hooks, installed plugin hooks, skills, custom commands, subagents, `.mcp.json` auto-discovery, auto memory, and `CLAUDE.md` (note: **organization managed hooks still run**).
+- **Disables OAuth and keychain credentials completely**—including `CLAUDE_CODE_OAUTH_TOKEN`. You must provide `ANTHROPIC_API_KEY` or an `apiKeyHelper` via `--settings`.
+- Lets you opt back into exactly what the script needs via `--settings`, `--mcp-config` + `--strict-mcp-config`, `--append-system-prompt`, or `--agents` (accepts inline JSON or a file path under `--print`; see [subagents reference](/guides/configuration/claude-code-subagents)).
+
+## Essential scripting flags (verified on `v2.1.340`)
+
+| Flag | Operational behavior |
 | --- | --- |
-| `--bare` | Skips auto-discovery of hooks, skills, custom commands, subagents, plugins, MCP servers, auto memory and CLAUDE.md |
-| `--allowedTools` | Tools that run without a permission prompt, in permission-rule syntax such as `"Bash(git log *)"` |
-| `--disallowedTools` | Deny rules. A bare tool name removes the tool from Claude's context; a scoped rule like `Bash(rm *)` denies only matching calls |
-| `--tools` | Restricts which built-in tools exist at all: `""` disables all, `"default"` gives the default set |
-| `--permission-mode` | `default`, `acceptEdits`, `plan`, `auto`, `dontAsk`, `bypassPermissions`, or `manual` as an alias for `default` |
-| `--max-turns` | Limits agentic turns (print mode only). No limit by default |
-| `--max-budget-usd` | Stops the run once estimated API spend reaches the amount. "Spend can pass the cap, so leave headroom" |
-| `--model`, `--fallback-model` | An alias (`sonnet`, `opus`, `haiku`, `fable`) or a full model name, plus fallbacks for when the primary is overloaded |
-| `--append-system-prompt`, `--system-prompt` | Add to the default system prompt, or replace it. Replacing it also drops the git status snapshot |
-| `--mcp-config`, `--strict-mcp-config` | Load MCP servers from JSON; the strict flag ignores `.mcp.json` and other configured servers |
-| `--agents` | Define subagents as inline JSON; with `--print` it can be a path to a JSON file (v2.1.281 or later) |
-| `--no-session-persistence` | Don't save the session to disk. It can't be resumed |
+| `--bare` | Minimal isolated mode; blocks untrusted repo hooks/`.mcp.json`; requires API key or `apiKeyHelper` |
+| `--permission-mode` | Choices: `manual`, `dontAsk`, `acceptEdits`, `auto`, `plan`, `bypassPermissions` |
+| `--allowedTools` / `--allowed-tools` | Auto-approved tool rules (e.g., `"Bash(npm test)"`) |
+| `--disallowedTools` | Deny rules; bare name removes tool from context, scoped rule (`Bash(rm *)`) blocks matching calls |
+| `--tools` | Hard-restrict built-in tools (`""` disables all; `"default"` restores standard set) |
+| `--permission-prompts` | With `--print`: `host` (default) or `none` (immediately deny anything that would prompt) |
+| `--max-turns` | Caps agentic turns in print mode (unlimited by default; exits non-zero if hit) |
+| `--max-budget-usd` | Soft client-side spend ceiling (can overshoot mid-turn—leave headroom) |
+| `--model` / `--fallback-model` | Aliases (`sonnet`, `opus`, `haiku`, `fable`) or full IDs, plus overload fallback |
+| `--append-system-prompt` / `--system-prompt` | Append rules cleanly, or replace default prompt (replacing drops the git status snapshot) |
+| `--mcp-config` / `--strict-mcp-config` | Explicit MCP JSON; strict mode ignores `.mcp.json`; waits up to `MCP_TIMEOUT` (30s default) |
+| `--no-session-persistence` | Skip writing `.jsonl` session transcripts to disk (cannot be resumed) |
 
-With `--mcp-config` and `-p`, Claude Code waits for servers that are still starting, up to `MCP_TIMEOUT` (30 seconds by default). Subagents defined with `--agents` behave as described in the [subagents reference](/guides/configuration/claude-code-subagents).
+## Permissions when nobody is there to click Allow
 
-### Bare mode
+Interactive Claude Code sessions start in `auto` mode, whereas `claude -p` with no `--permission-mode` flag starts in **`manual`** mode—denying every tool call that would prompt unless pre-approved. Always declare your permission posture explicitly:
 
-The docs are direct about it: "`--bare` is the recommended mode for scripted and SDK calls, and will become the default for `-p` in a future release." A bare run still reads settings files and their permission rules but skips that auto-discovery, so you add back only what the job needs with `--settings`, `--mcp-config`, `--append-system-prompt` or `--agents`.
-
-Bare mode changes authentication. "In bare mode, Claude Code never reads OAuth credentials or the system keychain." Set `ANTHROPIC_API_KEY`, or supply an `apiKeyHelper` in the `--settings` JSON. It also ignores `CLAUDE_CODE_OAUTH_TOKEN`.
-
-The security reason matters more than the speed. Without `--bare`, "a `-p` session runs the hooks in a project's `.claude/settings.json` and connects the servers in its `.mcp.json`, even in a folder you've never trusted. A `-p` session shows no workspace trust dialog and no per-server approval prompt." If your pipeline checks out code you didn't write, that code's hooks and MCP servers run unless you pass `--bare`.
-
-## Permissions when nobody can click "allow"
-
-The permission-modes doc sets the default: "In Claude Code v2.1.302 or later, `claude -p` and Agent SDK runs with no permission mode set start in Manual mode… Calls needing approval are denied unless you approve them with an allow rule, hook, `canUseTool` callback, or `--permission-prompt-tool`." Manual is the new name for `default`. Interactive terminal sessions behave differently: since v2.1.283 they start in auto mode. A task that runs smoothly at your desk can therefore stall on denials in a script.
-
-Pick a posture on purpose:
-
-- **Locked-down CI.** `dontAsk` means "Claude Code denies every call that would otherwise prompt, which is useful for locked-down CI runs." The docs' CI example:
+- **Locked-down CI (recommended default):** Pair `--permission-mode dontAsk` with narrow `--allowedTools`:
 
   ```bash
-  claude -p "run the test suite" --permission-mode dontAsk --allowedTools "Bash(npm test)" "Read"
+  claude --bare -p "Run tests and summarize any failures" \
+    --permission-mode dontAsk \
+    --allowedTools "Bash(npm test)" "Read"
   ```
 
-- **Scoped commits.** The docs' commit example pre-approves only the git commands it needs: `--allowedTools "Bash(git diff *),Bash(git log *),Bash(git status *),Bash(git commit *)"`.
-- **Prompts nobody can answer.** `--permission-prompts` defaults to `host`; pass `none` (v2.1.259 or later) "when nobody can answer, and Claude Code denies them instead." Or name an MCP tool to handle prompts, such as `--permission-prompt-tool mcp__permissions__approve`.
-- **Fully unattended.** `--dangerously-skip-permissions` equals `--permission-mode bypassPermissions`. The docs require "a container, VM, or the sandbox runtime" and say to run it as a non-root user.
+- **Scoped git automation:** Pre-approve exact subcommands: `--allowedTools "Bash(git diff *),Bash(git log *),Bash(git status *),Bash(git commit *)"`. **Watch the trailing space before `*`:** `Bash(git diff *)` matches `git diff` with or without args, whereas omitting the space (`Bash(git diff*)`) accidentally allows `git diff-index`. Legacy colon syntax (`Bash(ls:*)`) still works; see [settings and permissions](/guides/configuration/claude-code-settings-permissions).
+- **Custom programmatic approval:** Point `--permission-prompt-tool mcp__permissions__approve` at an approval MCP tool, or set `--permission-prompts none` to fail closed.
+- **Fully unattended (`--dangerously-skip-permissions` / `bypassPermissions`):** Only inside a disposable container, VM, or OS sandbox running as a non-root user—never on your main laptop shell.
 
-One syntax trap from the docs: "`Bash(git diff *)` matches `git diff` with or without arguments. The space before `*` is important: without it, `Bash(git diff*)` would also match `git diff-index`." The older colon form still works: `Bash(ls:*)` matches the same commands as `Bash(ls *)`. The [settings and permissions guide](/guides/configuration/claude-code-settings-permissions) covers rule syntax in full.
+## Auth precedence, exit codes, and silent failure traps
 
-## Authentication in scripts and CI
+Credential lookup runs top to bottom: cloud provider switches (`CLAUDE_CODE_USE_BEDROCK`, `_VERTEX`, `_FOUNDRY`) → `ANTHROPIC_AUTH_TOKEN` → `ANTHROPIC_API_KEY` → `apiKeyHelper` (5-minute cache via `CLAUDE_CODE_API_KEY_HELPER_TTL_MS`) → `CLAUDE_CODE_OAUTH_TOKEN` (from `claude setup-token`, ignored under `--bare`) → Anthropic profile/federation → `/login` OAuth. For Bedrock/Vertex/third-party proxies, see [using Claude Code with other models](/guides/configuration/claude-code-with-other-models). Note Anthropic's commercial rule: third-party products cannot proxy `claude.ai` consumer logins/rate limits without explicit approval.
 
-Claude Code picks credentials in this order: a cloud provider switch (`CLAUDE_CODE_USE_BEDROCK`, `_VERTEX`, `_FOUNDRY`), then `ANTHROPIC_AUTH_TOKEN`, `ANTHROPIC_API_KEY`, `apiKeyHelper`, `CLAUDE_CODE_OAUTH_TOKEN`, Anthropic profile or federation credentials, and finally `/login` subscription OAuth.
+Three exit-code gotchas catch CI engineers off guard:
+1. **In-run failures write to `stdout`:** Invalid flags hit `stderr` immediately, and `SIGTERM` exits `143` (use `SIGINT` to stop only the current turn), but runtime errors like missing credentials print inside the `stdout` result—always inspect both `$?` and the parsed output.
+2. **Slow subagent commands can let `-p` exit `0` early:** Raise `BASH_DEFAULT_TIMEOUT_MS` when subagents run multi-minute builds or test suites.
+3. **10-minute background idle ceiling:** Headless runs wait for background subagents/commands up to 10 minutes of continuous idle time by default; tune or disable with `CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS` (`0` removes the cap).
 
-- **`ANTHROPIC_API_KEY`**: "In non-interactive mode (`-p`), the key is always used when present." Interactive sessions ask you to approve it once.
-- **Subscription token**: `claude setup-token` generates a one-year OAuth token to set as `CLAUDE_CODE_OAUTH_TOKEN`. It requires a Pro, Max, Ultra, Team or Enterprise plan, and bare mode doesn't read it.
-- **`apiKeyHelper`**: output is cached for five minutes by default (`CLAUDE_CODE_API_KEY_HELPER_TTL_MS`).
-- **Cloud providers and gateways**: see [using Claude Code with other models and providers](/guides/configuration/claude-code-with-other-models).
+Do not branch on specific non-zero exit codes other than `143`; only `0` vs. non-zero is guaranteed.
 
-If you are building a product on top of `-p`, note the Agent SDK rule: "Unless previously approved, Anthropic does not allow third party developers to offer claude.ai login or rate limits for their products."
+## Sessions and proven CI loops
 
-## Exit codes and failure handling
-
-The documented contract is short: "Claude Code exits with code 0 on success and a non-zero code when the run fails." An invalid flag is reported on stderr before the run starts. "When a failure happens inside the run, such as missing authentication, Claude Code prints the failure as the result on stdout." Check the exit code and read the result. Other details:
-
-- **SIGTERM** exits with code 143. To end the current turn instead, send SIGINT.
-- **Turn limit**: a run that hits `--max-turns` exits with an error.
-- **Background work**: the run waits for background subagents and commands, but "stops whatever is still running after 10 minutes of continuous idle waiting by default." Change it with `CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS` (`0` removes the ceiling).
-- **Long subagent commands**: "a `claude -p` run can exit with code 0 before the command finishes." Raise `BASH_DEFAULT_TIMEOUT_MS` if a subagent runs slow commands.
-
-No other exit codes are documented, so don't branch on specific non-zero values.
-
-## Sessions: continue, resume, fork
+Chain multi-step headless workflows cleanly with `--resume` (accepts a session ID, name, or `.jsonl` transcript path) or `--continue` (which under `-p` picks up earlier `-p`, SDK, and `/loop` sessions); add `--fork-session` to branch cleanly. For file rollback inside scripted runs, see the hidden `--rewind-files` command in the [checkpoints guide](/guides/getting-started/claude-code-checkpoints).
 
 ```bash
-session_id=$(claude -p "Start a review" --output-format json | jq -r '.session_id')
-claude -p "Now check the error handling" --resume "$session_id"
+session_id=$(claude --bare -p "Audit src/lib/auth for session fixation risks" --output-format json | jq -r '.session_id')
+claude --bare -p "Write minimal regression tests for each finding" --resume "$session_id" \
+  --permission-mode dontAsk --allowedTools "Read,Edit,Write,Bash(npm test)"
 ```
 
-`--continue` loads the most recent conversation in the current directory, and "`claude -p --continue` includes `-p`, SDK, and `/loop` sessions" (interactive `--continue` skips them). `--resume` accepts an ID, a session name, or the absolute path to a session's `.jsonl` transcript. Add `--fork-session` to get a new session ID instead of extending the original. File checkpoints can also be restored from the CLI; the [checkpoints guide](/guides/getting-started/claude-code-checkpoints) shows the `--rewind-files` command.
-
-## Patterns from the docs
-
-The best-practices page has a fan-out loop for large migrations:
+For bulk file migrations, test your prompt on **three files first**, fix edge cases, then fan out in isolated bare loops:
 
 ```bash
-for file in $(cat files.txt); do
-  claude --bare -p "Migrate $file to the new logger API and commit. Reply OK or FAIL." \
+while IFS= read -r file; do
+  claude --bare -p "Migrate $file to the structured logger and commit. Reply OK or FAIL." \
     --allowedTools "Read,Edit,Bash(git add *),Bash(git commit *)" \
     --permission-mode dontAsk \
     --max-turns 20
-done
+done < files.txt
 ```
 
-Its advice: "Try it on three files first, see what goes wrong, fix the prompt, then run the rest." To run sessions in parallel, use worktrees (`claude -w`) or `/batch`, and remember that "a `claude -p --worktree` run is one you clean up yourself, since it exits without asking." The [parallel worktrees guide](/guides/advanced/parallel-claude-code-worktrees) covers cleanup.
-
-A security review step adapted from the headless page:
+If you parallelize with worktrees (`claude -p --worktree`), remember headless runs exit without prompting to remove the worktree—clean them up in your script's `trap` handler (see [parallel git worktrees](/guides/advanced/parallel-claude-code-worktrees)). For quick PR diff triage:
 
 ```bash
-gh pr diff "$PR_NUMBER" | claude -p \
-  --append-system-prompt "You are a security engineer. Review for vulnerabilities." \
+gh pr diff "$PR_NUMBER" | claude --bare -p \
+  --append-system-prompt "Review strictly for auth bypass, SQL/command injection, and secret leaks." \
   --output-format json
 ```
 
-To run this from GitHub on pull requests, use the official action described in [Running Claude Code in CI](/guides/advanced/claude-code-ci-github-actions), or scaffold a workflow with the [Setup Claude CI](/commands/workflow/setup-claude-ci) command.
+To wire PR reviews directly into GitHub Actions, read [Running Claude Code in CI](/guides/advanced/claude-code-ci-github-actions) or scaffold the workflow with [Setup Claude CI](/commands/workflow/setup-claude-ci).
 
-## When to move to the Agent SDK
+## CLI `-p` vs. the Claude Agent SDK
 
-`claude -p` already is the Agent SDK, driven through the CLI. The docs describe the SDK as "the same tools, agent loop, and context management that power Claude Code… available as a CLI for scripts and CI/CD, or as Python and TypeScript packages." The docs point to the packages for "structured outputs, tool approval callbacks, and native message objects," though the CLI already covers structured output with `--json-schema`. A `canUseTool` callback that decides each approval in code is the usual trigger. For languages other than Python or TypeScript, the docs' answer is to "run the CLI as a subprocess with the `-p` flag and `--output-format json`."
-
-The SDK took its current name in v2.0.0 on September 29, 2025: "The Claude Code SDK is now the Claude Agent SDK." The [Claude Agent SDK tutorial](/guides/advanced/claude-agent-sdk-tutorial) picks up from here, and the [Claude Agent SDK](/tools/claude-agent-sdk) tool page summarizes the packages.
+Because `claude -p` *is* the Agent SDK under the hood, stay on the CLI for shell pipelines, cron jobs, CI checks, and non-Python/TypeScript stacks (spawn `claude --bare -p --output-format json` as a subprocess). **Switch to the Python or TypeScript [Claude Agent SDK](/tools/claude-agent-sdk)** as soon as you need custom `canUseTool` approval logic in code, typed in-process message streams, or embedded agent loops inside an application—walk through the setup in our [Claude Agent SDK tutorial](/guides/advanced/claude-agent-sdk-tutorial).

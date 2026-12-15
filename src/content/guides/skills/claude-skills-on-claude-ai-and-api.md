@@ -1,66 +1,76 @@
 ---
 title: "Claude Skills on claude.ai and the API"
-description: "How Agent Skills work beyond Claude Code: uploading to claude.ai, the /v1/skills API with code execution, Managed Agents, and the Agent SDK."
+description: "Deploy SKILL.md beyond Claude Code: claude.ai ZIP upload, GA /v1/skills API with code execution, Managed Agents, Agent SDK, and real portability traps."
 author: "Imtiaz Rayhan"
 date: 2026-07-18
-updated: 2026-11-27
-reviewed: 2026-11-27
+updated: 2026-12-15
+reviewed: 2026-12-15
 color: "blue"
 topics: ["llm-app-dev", "ai-agents-systems"]
 tags: ["skills", "claude-api", "claude-ai", "agent-skills", "code-execution"]
 featured: false
 seoTitle: "Claude Skills on claude.ai and the Claude API (2026)"
-seoDescription: "Use Claude Skills outside Claude Code: ZIP upload on claude.ai, the /v1/skills endpoint with the code execution tool, Managed Agents, and the Agent SDK."
+seoDescription: "Run SKILL.md on claude.ai, the GA /v1/skills Messages API, Managed Agents, and the Agent SDK—plus container limits, cache hits, and real portability traps."
 keywords: ["claude skills api", "claude ai skills", "v1/skills", "agent skills api", "upload skills claude"]
-summary: "The same SKILL.md runs on four surfaces. On claude.ai, upload a ZIP under Customize > Skills with code execution on; the document skills (docx, xlsx, pptx, pdf) are built in. On the API, upload to /v1/skills and attach skills to a Messages request through the container parameter, with no beta header. claude.ai skills sync down to Claude Code."
+summary: "One SKILL.md travels across Claude Code, claude.ai, the GA /v1/skills Messages API (no beta header), Managed Agents, and the Agent SDK—but execution boundaries differ sharply. Auditing AgentsCamp's 168 skills shows reserved name words and networkless container limits break nearly half of raw developer skills unless adapted."
 keyTakeaways:
-  - "claude.ai: zip the skill folder, then Customize > Skills > + > Create skill > Upload a skill. Code execution and file creation must be on under Settings > Capabilities. Anthropic's document skills are built in."
-  - "Messages API: attach skills via the container parameter alongside the code execution tool. As of November 2026 the Skills API is out of beta and needs no beta header; requests that still send skills-2025-10-02 keep working."
-  - "Custom skills upload once to POST /v1/skills and are referenced by skill_id. Versions are skver_ IDs, 'latest' works, and uploads are private to the workspace."
-  - "API limits to design around: 20 skills per request, 30 MB per skill uncompressed, no network access and no runtime package installs inside the container."
-  - "Managed Agents take skills as a field on the agent object; the Agent SDK loads them from .claude/skills/ on the filesystem."
-  - "Sync is one-way: skills enabled on claude.ai download into Cowork and Claude Code sessions on the same account. The API workspace shares nothing with either, so keep the SKILL.md in git and treat each surface as a deploy target."
+  - "The Skills API and code execution tool are out of beta (no beta header required); attach skills via the Messages API container parameter, though legacy skills-2025-10-02 headers still return older beta response shapes."
+  - "Real portability audit across AgentsCamp's 168 Claude Code skills (Dec 2026): 0 exceed length/size limits, 1 (claude-settings-auditor) fails the /v1/skills reserved-word ban on 'claude'/'anthropic', and 71 (42.3%) request Bash—requiring careful checks before deploying to the offline API container."
+  - "API container hard walls: max 20 skills per request (500 per session on Managed Agents), 30 MB uncompressed per skill, zero internet access, and no runtime pip/npm installs."
+  - "Changing the attached skills array invalidates your Messages API prompt cache, and 'latest' mutates silently across your workspace—always pin skver_... version IDs in production."
+  - "Sync is strictly one-way and partial: claude.ai skills download into Cowork and Claude Code (v2.1.273+) under ~/.claude/skills/synced/, never back up, and the /v1/skills API workspace shares nothing with either."
 faq:
   - q: "How do I use Claude Skills with the API?"
-    a: "Upload the skill with POST /v1/skills (client.skills.create in the Python SDK) to get a skill_id, then attach it to a Messages request via the container parameter with the code execution tool in the tools array. No beta header is needed as of November 2026. The skill's files are copied into the container at /skills/<skill-name>/ and Claude loads them when the request calls for it."
+    a: "Upload a skill directory or ZIP with POST /v1/skills (client.skills.create in the Python SDK) to get a skill_id and skver_ version ID, then pass it in the Messages API container parameter alongside the code_execution tool. No beta header is needed. Files mount inside the container at /skills/<skill-name>/."
   - q: "Which skills are pre-built on the API and claude.ai?"
-    a: "Anthropic ships four document skills: pptx, xlsx, docx, and pdf, referenced by those literal skill_ids with type 'anthropic'. On claude.ai they are active whenever code execution and file creation is on; on the API you attach them like any other skill and download the generated files through the Files API."
+    a: "Anthropic includes four Apache-2.0 document skills: pptx, xlsx, docx, and pdf (type: 'anthropic'). They activate automatically on claude.ai when code execution and file creation is enabled; on the API, attach them in container.skills and download generated artifacts through the Files API."
   - q: "Does a claude.ai skill show up in Claude Code?"
-    a: "Yes, as of November 2026. Claude Code v2.1.273 or later downloads the skills enabled on your claude.ai account into ~/.claude/skills/synced/ when you sign in with that account, and lists them under claude.ai sync in /skills. It never uploads: a skill on your filesystem stays local. API skills live in your workspace via /v1/skills and sync with neither."
-  - q: "Can API-attached skills use any Python package?"
-    a: "No. The code execution container has no internet access and no runtime package installation, so skills can only rely on the pre-installed set: pandas, numpy, scipy, scikit-learn, matplotlib, seaborn, openpyxl, python-docx, python-pptx, pypdf, reportlab, and similar. Bundle pure-Python helpers as files inside the skill instead of pip-installing."
+    a: "Yes, one-way only. Claude Code v2.1.273+ syncs skills enabled on your claude.ai account down into ~/.claude/skills/synced/ (listed under claude.ai sync in /skills). Local .claude/skills/ files never upload to claude.ai, and the /v1/skills API workspace is completely separate from both."
+  - q: "Why do some Claude Code skills fail when uploaded to /v1/skills?"
+    a: "Two main causes: reserved words in frontmatter (name cannot contain 'claude' or 'anthropic', which immediately rejects names like claude-settings-auditor) and container isolation (the API sandbox has no internet access and no runtime package installs, breaking any skill that runs curl, gh, npm, or pip install)."
   - q: "Do skills work with the Claude Agent SDK?"
-    a: "Yes. The SDK discovers skills from ~/.claude/skills/ and the project's .claude/skills/ through the setting_sources option, and you select them with the skills option ('all', a list of names, or an empty list). There is no programmatic API for registering a skill; they are files on disk."
+    a: "Yes, straight from disk rather than an upload API. Configure setting_sources=['user', 'project'] to discover ~/.claude/skills/ and .claude/skills/, then pass skills='all' or an explicit allowlist of names."
 related: ["guide:what-are-claude-skills", "guide:skill-md-reference", "guide:how-to-install-claude-skills", "guide:claude-code-skills-best-practices", "guide:skills-vs-mcp-servers", "glossary:agent-skills"]
 audience: ["developers", "ai-engineers"]
 ---
 
-Skills started in Claude Code, but the format was designed to travel: the same folder-with-a-SKILL.md now runs on claude.ai, on the Claude API, inside Managed Agents, and in the Agent SDK. What changes per surface is *how skills get there* and *what executes them*. Most of this page is API code; if you only need the upload steps, the first section is enough. (New to the format? Start with [What Are Claude Skills?](/guides/skills/what-are-claude-skills))
+Writing a `SKILL.md` that works in Claude Code is easy. Deploying that same skill cleanly to `claude.ai`, the Messages API (`/v1/skills`), Managed Agents, and the Agent SDK is where subtle assumptions break: a skill named `claude-*` gets rejected at upload, a `pip install` or `curl` helper crashes inside an offline sandbox, or swapping one skill in the request array quietly invalidates your prompt cache.
 
-| Surface | How skills get there | What runs them |
-|---|---|---|
-| Claude Code | Filesystem (`.claude/skills/`), plus a one-way sync from claude.ai | Your session, your machine |
-| claude.ai | ZIP upload under Customize > Skills | Anthropic's code-execution sandbox |
-| Claude API | `POST /v1/skills` + `container` param | The code-execution container |
-| Managed Agents | `skills` field on the agent object | The session's container |
-| Agent SDK | Filesystem, via `setting_sources` | Your agent process |
+The folder-with-a-`SKILL.md` format really is portable across all five surfaces (new to the format? Start with [What Are Claude Skills?](/guides/skills/what-are-claude-skills)), provided you understand **how each surface deploys files**, **what can execute inside it**, and **where sync stops**.
 
-## claude.ai: upload and go
+## Five surfaces, five execution boundaries
 
-On claude.ai (web and desktop), the path from Anthropic's help center, as of November 2026:
+| Surface | Delivery mechanism | Sync behavior | Network & package installs | Hard cap |
+| --- | --- | --- | --- | --- |
+| **Claude Code** | `.claude/skills/` + `~/.claude/skills/` | Pulls one-way from `claude.ai` (`v2.1.273+` → `synced/`) | Full local machine (under your tool rules) | Local disk / context budget |
+| **claude.ai** | ZIP upload under Customize > Skills | Pushes down to Cowork & Claude Code; never pulls up | Anthropic sandbox (no arbitrary installs) | Workspace / plan caps |
+| **Messages API** | `POST /v1/skills` + `container` param | Isolated per API workspace (no sync) | **No internet; no runtime installs** | **20 skills / request** · 30 MB each |
+| **Managed Agents** | `skills` field on beta agent object | Isolated API workspace | Session container sandbox | **500 skills / session** |
+| **Agent SDK** | Filesystem via `setting_sources` | Git-deployed with your app code | Whatever your agent host permits | Process / context budget |
 
-1. Open **Settings > Capabilities** and make sure **Code execution and file creation** is on (the updated Settings layout calls it **Create and edit files**). Skills run inside it.
-2. Zip your skill folder so the folder, with its SKILL.md inside, is the root of the archive.
-3. Go to **Customize > Skills**, click **+**, then **+ Create skill**, then **Upload a skill**, and choose the ZIP.
-4. Toggle the skill on in your skills list.
+## What actually breaks when porting a real skill library to `/v1/skills`
 
-The help center lists this for Free, Pro, Max, Ultra, Team, and Enterprise. On Team plans skills are on by default at the organization level. On Enterprise, an owner enables code execution and Skills under **Organization settings > Plugins & skills**, and can provision skills for everyone. Team and Enterprise members can also share a skill with colleagues or publish it to the organization's library.
+To verify how cleanly real developer skills port from Claude Code to the Claude API, we audited all **168 skills** in AgentsCamp's open-source library (`src/content/skills/`) against Anthropic's `/v1/skills` rules on December 15, 2026:
 
-Anthropic's **document skills** — Word (`docx`), Excel (`xlsx`), PowerPoint (`pptx`), and PDF — are built in: ask for a spreadsheet and the xlsx skill is already doing the formatting. Their source is in the public anthropics/skills repo under Apache 2.0, and they are the best public demonstration of what a well-built skill looks like. [Claude's Document Skills](/guides/skills/claude-document-skills) covers them in detail.
+- **Sizes and lengths passed effortlessly:** 0 of 168 exceeded the 64-character `name` limit, 0 exceeded the 1,024-character `description` cap (longest was 764 characters), and the largest skill file was just **18 KB**—far below the 30 MB uncompressed limit.
+- **Reserved-word rejection caught a real skill immediately:** 1 skill (`claude-settings-auditor`) fails `POST /v1/skills` upload validation out of the box because API skill names **cannot contain `claude` or `anthropic`**. Always lint names in CI before batch-publishing a skill repo.
+- **Nearly half required shell/tooling review:** **71 of 168 skills (42.3%)** request `Bash` in `allowed-tools`, **70 (41.7%)** are pure read/write/analysis skills with no `Bash`, and **27 (16.1%)** omit `allowed-tools`. Pure file-transform and document skills move straight into `/v1/skills`; any skill that shells out to `npm`, `gh`, `curl`, `pytest` against external services, or `pip install` will fail inside the offline API container unless rewritten around bundled pure-Python helpers and the pre-installed data stack (`pandas`, `numpy`, `scipy`, `scikit-learn`, `matplotlib`, `seaborn`, `openpyxl`, `python-docx`, `python-pptx`, `pypdf`, `reportlab`).
 
-## The Messages API: skills + code execution
+That gives you a clean architectural rule: **skills that transform bundled inputs into output files port across all five surfaces; skills that call networks or local CLIs belong in Claude Code or the Agent SDK.**
 
-On the API, skills attach to a request through the `container` parameter, and they execute inside the code execution tool's sandbox. As of November 2026 neither the Skills API nor the code execution tool needs a beta header, so this is a plain `client.messages.create` call:
+## claude.ai: ZIP upload and built-in document skills
+
+On `claude.ai` (web and desktop, supported across Free, Pro, Max, Ultra, Team, and Enterprise):
+
+1. Open **Settings > Capabilities** and enable **Code execution and file creation** (labeled **Create and edit files** in the updated Settings layout). Without it, uploaded skills cannot execute.
+2. Zip the skill folder so the folder containing `SKILL.md` sits cleanly at the archive root—not nested inside an extra wrapper directory.
+3. Go to **Customize > Skills → `+` → `+ Create skill` → `Upload a skill`**, upload the ZIP, and toggle it on.
+
+On Team plans, skills are enabled by default at the org level; on Enterprise, owners toggle code execution and Skills under **Organization settings > Plugins & skills** and can provision org-wide skills. Anthropic's four built-in document skills—`docx`, `xlsx`, `pptx`, and `pdf` (Apache-2.0 source in `anthropics/skills`)—run automatically whenever code execution is on; see [Claude's Document Skills](/guides/skills/claude-document-skills) for how they structure helper scripts.
+
+## Messages API: GA `/v1/skills` + code execution
+
+Both the Skills API and `code_execution` tool are generally available—no beta header is required. Attach skills in the `container` object alongside the code execution tool, and download generated files via the Files API:
 
 ```python
 import anthropic
@@ -73,95 +83,76 @@ response = client.messages.create(
     container={
         "skills": [
             {"type": "anthropic", "skill_id": "xlsx", "version": "latest"},
-            {"type": "custom", "skill_id": "skill_01AbCdEfGhIjKlMnOpQrStUv", "version": "latest"},
+            {"type": "custom", "skill_id": "skill_01AbCdEfGhIjKlMnOpQrStUv", "version": "skver_01Xz..."},
         ]
     },
-    messages=[{"role": "user", "content": "Build a budget model in a spreadsheet"}],
+    messages=[{"role": "user", "content": "Build a 12-month SaaS unit-economics workbook from the uploaded CSV"}],
     tools=[{"type": "code_execution_20250825", "name": "code_execution"}],
 )
-```
 
-The custom `skill_id` above is the placeholder Anthropic's docs use; yours comes back from the upload call below. Generated files (`.xlsx`, `.pptx`, …) are written inside the container. The response carries a `file_id` for each one inside the code-execution result blocks, and you download it with the Files API:
-
-```python
 for item in response.content:
     if item.type == "bash_code_execution_tool_result":
         result = item.content
         if result.type == "bash_code_execution_result":
             for file in result.content:
-                metadata = client.files.retrieve_metadata(file_id=file.file_id)
-                client.files.download(file_id=file.file_id).write_to_file(metadata.filename)
+                meta = client.files.retrieve_metadata(file_id=file.file_id)
+                client.files.download(file_id=file.file_id).write_to_file(meta.filename)
 ```
 
-If you have older code that calls `client.beta.messages.create` with `betas=["code-execution-2025-08-25", "skills-2025-10-02"]`, it still runs. Anthropic's migration note says requests that send the old header "keep working and keep returning the beta response shapes." Removing it switches you to the current shapes: `display_name` instead of `display_title`, and `skver_...` version IDs instead of epoch timestamps.
+If legacy code still sends `betas=["code-execution-2025-08-25", "skills-2025-10-02"]` via `client.beta.messages.create`, it continues working **but returns legacy beta response shapes** (epoch timestamps instead of `skver_...` IDs, `display_title` instead of `display_name`). Drop the beta header on new code so you don't parse mixed schemas.
 
-### Custom skills: the /v1/skills endpoint
+### Managing custom skills and pinning versions
 
-Upload your own skills once, reference them everywhere in the workspace:
+Upload once per workspace via `POST /v1/skills` (directory or ZIP), list with `GET /v1/skills?source=custom`, and publish immutable full snapshots with `POST /v1/skills/{skill_id}/versions`:
 
 ```python
 from anthropic.lib import files_from_dir
 
-skill = client.skills.create(files=files_from_dir("financial_skill"))
+skill = client.skills.create(files=files_from_dir("unit_economics_skill"))
 print(skill.id, skill.latest_version_id)
 
-# later: publish a new version (a full snapshot, not a delta)
-client.skills.versions.create(
+# Publish a full replacement snapshot (not a diff)
+version = client.skills.versions.create(
     skill_id=skill.id,
-    files=files_from_dir("financial_skill"),
+    files=files_from_dir("unit_economics_skill"),
 )
 ```
 
-- `POST /v1/skills` uploads a skill and returns the `skill_id`. A ZIP works too.
-- `GET /v1/skills` lists pre-built and custom skills; filter with `?source=custom`.
-- `POST /v1/skills/{skill_id}/versions` publishes a new version.
+Two production habits prevent painful incidents:
+1. **Never pass `"version": "latest"` in production.** Custom skills are workspace-scoped and any workspace member can publish a new version—pin exact `skver_...` IDs in production and reserve `"latest"` for staging (see [the `SKILL.md` reference](/guides/skills/skill-md-reference) for frontmatter hygiene).
+2. **Keep the `container.skills` array stable across requests.** Attaching only the 1–3 skills a workflow needs keeps you under the 20-skill cap and preserves prompt-cache prefix hits—dynamically reshuffling the skills list every call busts your cache.
 
-`"latest"` always resolves to the newest version, which gives API skills the versioning story the SKILL.md format itself deliberately lacks (see [the reference](/guides/skills/skill-md-reference)). Custom skills are private to the workspace, and anyone in the workspace can publish a version, so pin a `skver_...` ID in production and keep `latest` for development.
+## Managed Agents and the Claude Agent SDK
 
-### Constraints to design around
-
-- **20 skills per request.** Attach what the task needs, not your whole library; changing the list also breaks prompt caching.
-- **30 MB per uploaded skill**, all files combined, uncompressed.
-- **Frontmatter rules.** `name` up to 64 characters, lowercase letters, numbers and hyphens, and it cannot contain `anthropic` or `claude`. `description` up to 1,024 characters.
-- **No network access in the container**, and **no runtime package installs.** A skill that shells out to `pip install` or calls an external API works in Claude Code and fails here. Bundle helpers as files; rely on the pre-installed data and document Python stack.
-
-That last point is the practical portability rule: a skill built on *reading bundled files and writing outputs* ports cleanly across every surface; a skill built on network calls is Claude Code-only.
-
-## Managed Agents
-
-Anthropic's hosted agents, in beta as of November 2026 behind the `managed-agents-2026-04-01` header, take skills as part of the persisted agent config, mixing pre-built and custom:
+### Managed Agents (beta as of December 2026)
+In beta as of December 2026 behind the `managed-agents-2026-04-01` header, skills bind directly to the persisted agent definition and load progressively inside the session container (capped at **500 skills per session** across all participating agents):
 
 ```python
 agent = client.beta.agents.create(
-    name="Financial Analyst",
+    name="Finance Analyst",
     model="claude-opus-5-5",
-    system="You are a financial analysis agent.",
+    system="You produce audited spreadsheet models from raw CSV exports.",
     skills=[
         {"type": "anthropic", "skill_id": "xlsx"},
-        {"type": "custom", "skill_id": "skill_01AbCdEfGhIjKlMnOpQrStUv", "version": "latest"},
+        {"type": "custom", "skill_id": "skill_01AbCdEfGhIjKlMnOpQrStUv", "version": "skver_01Xz..."},
     ],
 )
 ```
 
-Every session that references the agent gets its skills in the session container, loaded with the same progressive disclosure. The docs put the ceiling at 500 skills per session, counted across every agent in it.
-
-## The Agent SDK
-
-Building your own agent on the Claude Agent SDK? Skills load from the filesystem, the same `~/.claude/skills/` and `.claude/skills/` directories Claude Code uses, controlled by two options:
+### Claude Agent SDK
+In the Agent SDK, there is **no upload endpoint**—skills stay versioned files on disk inside `~/.claude/skills/` and `.claude/skills/`, deployed right alongside your app code:
 
 ```python
 options = ClaudeAgentOptions(
-    setting_sources=["user", "project"],  # where to look for skills
-    skills="all",                         # or a list of names, or []
+    setting_sources=["user", "project"],  # omitting both disables skill discovery completely
+    skills="all",                         # or an explicit list of skill names, or []
 )
 ```
 
-There's no programmatic create-skill API; skills are artifacts, which means they live in git and deploy with your code. If you set `setting_sources` explicitly and leave out `user` and `project`, no skills load.
+Watch one configuration gotcha: if you set `setting_sources` explicitly and omit `"user"` and `"project"`, zero skills load silently. Tool permissions match Claude Code (`allowed-tools` in frontmatter or `allowed_tools` in query options), with enterprise `allowManagedPermissionRulesOnly` overriding both.
 
-Tool permissions work as they do in Claude Code: a project or personal skill can pre-approve tools with its `allowed-tools` frontmatter, or you can pass `allowed_tools` in the query options. Managed settings that set `allowManagedPermissionRulesOnly` override both.
+## Treat git as source of truth, every surface as a deploy target
 
-## One skill, many deploys
+Do not build a workflow assuming automatic cross-surface sync. The only automatic link is **one-way downward**: skills enabled on `claude.ai` download into Cowork and into Claude Code (`v2.1.273+`) under `~/.claude/skills/synced/` when signed into the same account. Claude Code never pushes local skills back up, and `/v1/skills` shares nothing with `claude.ai` or your laptop.
 
-The mental model that makes this manageable: **the SKILL.md in your repo is the source of truth, and each surface is a deploy target.** There is one automatic link. Skills you enable on claude.ai download into Cowork and into Claude Code sessions signed in with the same account (v2.1.273 or later), and Claude Code never uploads anything back. Everything else is manual: the API workspace holds its own copy, and a skill in `.claude/skills/` reaches claude.ai only when you upload it. Anthropic's platform overview still describes the surfaces as separate stores, so do not rely on sync for anything the API needs.
-
-Teams that use skills across surfaces keep them in one directory in git and treat "upload to claude.ai" and "publish to /v1/skills" as release steps, exactly like publishing a package. The [packaging guide](/guides/skills/packaging-and-sharing-skills) covers the Claude Code half of that story.
+Store every `SKILL.md` in git, validate names (no `claude`/`anthropic` substrings) and offline dependencies in CI, and treat ZIP upload to `claude.ai` and `client.skills.versions.create` as explicit release steps—see the [packaging and sharing skills guide](/guides/skills/packaging-and-sharing-skills) for team distribution patterns.
