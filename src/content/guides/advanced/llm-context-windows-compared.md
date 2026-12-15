@@ -1,6 +1,8 @@
 ---
 title: "LLM Context Windows Compared (2026)"
-description: "Context windows and max output tokens across Claude, GPT, Gemini, DeepSeek, and Grok — the million-token era, what it costs, and what fits in practice."
+description: "Context windows, max output caps, and full-request pricing cliffs across Claude, GPT-6, Gemini 4, DeepSeek, and Grok—plus real repo sizing math."
+seoTitle: "LLM Context Windows Compared (2026): Output Caps & Price Cliffs"
+seoDescription: "Verified Dec 2026 context windows and max outputs for Claude, GPT-6.3 Astra, Gemini 4, DeepSeek, and Grok—plus the exact dollar jump at 100K, 200K, and 272K."
 author: "Imtiaz Rayhan"
 date: 2026-07-01
 freshness: "tier1"
@@ -8,24 +10,25 @@ updated: 2026-12-15
 reviewed: 2026-12-15
 color: "green"
 topics: ["llm-app-dev"]
+audience: ["ai-engineers", "analysts"]
 tags: ["context-window", "models", "comparison", "data"]
 featured: false
-summary: "Verified December 15, 2026: Claude Fable 5.2, Opus 5.5, Sonnet 5.5 and Haiku 5.5, OpenAI's GPT-6 line (1.05M, led by GPT-6.3 Astra), Gemini 4 (Carbon, Neon, Hydrogen), and DeepSeek-V4.1-Flash-1214 and V4 Pro all take ~1M tokens; Grok 4.7 takes 500K. Max output is 128K on Claude and GPT, 64K default on Gemini (up to 1M long decode on G4), and 384K on DeepSeek."
+summary: "Verified December 15, 2026: 1M context is standard across Claude, GPT-6 (1.05M), Gemini 4, and DeepSeek, while Grok 4.7 sits at 500K. Output caps (64K–384K) and full-request price cliffs (100K on Haiku 5.5, 200K on Grok, 272K on GPT-6) decide real production budgets far more than headline window size."
 keyTakeaways:
-  - "A million tokens is the baseline from budget to frontier: Claude Haiku 5.5 and GPT-6 Luna have the same window as their flagships, and open-weight peers like Qwen4-35B-A3B, DeepSeek-V4.1-Flash-1214, GLM-5.3, and Kimi K3.1 Pro also ship 1M windows. The exception is Grok, where 4.7, 4.6, and 4.5 are 500K and only Grok 4.3 is 1M."
-  - "Long prompts are priced four different ways: flat on Claude Fable, Opus, and Sonnet, on Gemini 4, and on DeepSeek; higher rates above 100K on Claude Haiku 5.5; above 272K input on every GPT-6 model (including GPT-6.3 Astra); and from 200K on Grok and legacy Gemini 3.1 Pro."
-  - "Max output per response: 128K on Claude and GPT-6, 384K on DeepSeek, 64K by default on Gemini with Gemini 4 long decode raising it to the full 1M window. xAI publishes no output cap for Grok."
-  - "Rules of thumb: about 4 characters or 0.75 English words per token; a 500-page book is roughly 150–200K tokens; a mid-size codebase is 1–5M tokens, still bigger than any window."
-  - "Fitting is not the same as using well: cost scales with tokens sent, latency with prefill, and accuracy drops as the window fills, so retrieval, prompt caching, and compaction outlive every window increase."
+  - "One million tokens is now the floor from budget to flagship (Claude Haiku 5.5, GPT-6 Luna, Gemini 4, DeepSeek-V4.1-Flash-1214, Qwen4-35B-A3B, GLM-5.3, Kimi K3.1 Pro); Grok 4.7/4.6/4.5 are the main 500K outliers."
+  - "Long-context price cliffs re-price the ENTIRE request, not just overflow tokens: adding 5K tokens past 272K on GPT-6.3 Astra jumps a call from $2.56 to $5.00 (+95%), and crossing 100K on Claude Haiku 5.5 jumps cost 5.2x."
+  - "Flat-rate 1M models invert headline comparisons past 272K: Claude Fable 5.2 and GPT-6.3 Astra share an $8/$40 list price, yet at 275K input + 10K output Fable costs $2.60 versus $5.00 on GPT-6.3 Astra."
+  - "Output caps include hidden thinking tokens: 128K on Claude and GPT-6, 384K on DeepSeek, 64K default on Gemini (up to 1M via sequential long decode on Gemini 4), and unpublished on Grok."
+  - "Real repository math shows why RAG survives 1M windows: AgentsCamp's 23.5K-line Next.js app (~227K tokens) fits comfortably under 272K, whereas its 1,114-document Markdown corpus (~2.63M tokens) still exceeds every 1M window by 2.5x."
 faq:
   - q: "Which LLM has the biggest context window in 2026?"
-    a: "As of December 2026 the active lineups cluster at 1M tokens: Claude Fable 5.2, Opus 5.5, Sonnet 5.5, and Haiku 5.5; OpenAI's GPT-6 models (led by GPT-6.3 Astra) at 1.05M; Gemini 4 (Carbon, Neon, Hydrogen) and Gemini 3.8/3.6 Flash at 1,048,576; DeepSeek-V4.1-Flash-1214 and V4 Pro; open-weight peers like Qwen4-35B-A3B and Kimi K3.1 Pro; and Grok 4.3. Grok 4.7, xAI's flagship, is 500K. The differences that matter are the long-prompt pricing thresholds and the output cap."
-  - q: "How much fits in a million tokens?"
-    a: "About 750,000 English words: several long novels, a year of meeting notes, or a substantial codebase (rule of thumb: ~1M tokens covers roughly 100k–200k lines of code with comments). What typically doesn't fit: enterprise document corpora and monorepos — which is why retrieval still exists."
-  - q: "Does a bigger window replace RAG?"
-    a: "It moved the threshold, not the conclusion. Under a few hundred pages of stable content, stuffing (plus prompt caching) beats building a pipeline. At corpus scale, four walls remain — per-query cost, prefill latency, mid-window attention degradation, and access control — covered honestly in our RAG vs Long Context guide."
+    a: "As of December 15, 2026, active lineups cluster around 1M tokens: Claude Fable 5.2, Opus 5.5, Sonnet 5.5, and Haiku 5.5 (1M); OpenAI's GPT-6 family led by GPT-6.3 Astra (1.05M total, 922K max input); Gemini 4 Carbon, Neon, and Hydrogen plus Gemini 3.8/3.6 Flash (1,048,576); DeepSeek-V4.1-Flash-1214 and V4 Pro (1M); open-weight peers like Qwen4-35B-A3B and Kimi K3.1 Pro (1M); and Grok 4.3 (1M). Grok 4.7 sits at 500K. What separates them in production is the output ceiling and where long-prompt pricing kicks in."
+  - q: "Why does a 275K-token GPT-6 prompt cost almost double a 270K-token prompt?"
+    a: "OpenAI applies its long-context multiplier (2x input and cache rates, 1.5x output) to every token in the request once input crosses 272,000 tokens—not only the tokens past 272K. On GPT-6.3 Astra ($8/$40 standard, $16/$60 long), 270K input + 10K output costs $2.56, whereas 275K input + 10K output costs $5.00 (+95%)."
+  - q: "Does a 1M context window replace RAG?"
+    a: "Only for bounded document sets under a few hundred pages. On AgentsCamp's own repo, the 23.5K-line TypeScript codebase (~227K tokens) fits in one cached prompt, while the 1,114 Markdown pages (~2.63M tokens) still exceed every 1M window by 2.5x. Even when content fits, prefill latency, per-query cost, attention degradation, and per-user access control keep retrieval essential."
   - q: "What is the maximum output of an LLM in one response?"
-    a: "As of December 2026: 128K tokens on current Claude and GPT-6 models, 65,536 on Gemini by default, and 384K on DeepSeek-V4.1-Flash-1214 and V4 Pro. Gemini 4 models can raise the cap to the full 1,048,576-token window with long decode, which generates in sequential hops. Thinking tokens count against the output cap on all of them."
+    a: "As of December 15, 2026: 128K tokens on current Claude and GPT-6 models, 384K on DeepSeek-V4.1-Flash-1214 and V4 Pro, and 65,536 by default on Gemini (with Gemini 4 long decode extending to the full 1,048,576-token window across sequential 64K hops). Thinking tokens consume this same output cap on every vendor."
 sources:
   - title: "Anthropic Claude pricing and context limits"
     url: "https://platform.claude.com/docs/en/about-claude/pricing"
@@ -46,68 +49,73 @@ sources:
     url: "https://docs.grok.com/developers/models"
     publisher: "xAI"
 related: ["glossary:context-window", "guide:llm-api-pricing-2026", "guide:rag-vs-long-context", "guide:context-engineering", "glossary:prompt-caching", "guide:claude-code-memory-context", "guide:best-open-source-llms-2026", "guide:prompt-caching-kv-cache-agent-loops", "guide:reasoning-effort-test-time-compute-budgeting"]
-audience: ["ai-engineers", "analysts"]
 ---
 
-Specs verified against vendor docs on **December 15, 2026** (same methodology as the [pricing table](/guides/advanced/llm-api-pricing-2026): vendor pages only, and a cell says "Not published" when the vendor gives no figure). The headline: **a million-token window is the default from budget models to flagships**, and the numbers that now separate vendors are the output cap and the prompt length at which the price changes.
+Specs verified directly against vendor docs on **December 15, 2026** (same primary-source rule as our [LLM API pricing guide](/guides/advanced/llm-api-pricing-2026): vendor documentation only, marked "Not published" when a vendor omits a ceiling).
 
-## The table
+The marketing race for the biggest context window is effectively over: **one million tokens is the default from budget tiers to flagships**. In real production engineering, two far less advertised specs now break budgets and pipelines instead—**where the full-request long-context price cliff fires**, and **how fast hidden thinking tokens burn through your max-output cap**.
 
-| Model | Context window | Max output | Long-prompt pricing |
+## Verified context windows and output caps (December 2026)
+
+| Model | Context window | Max output | Long-prompt pricing cliff |
 | --- | --- | --- | --- |
-| [Claude](/tools/claude) Fable 5.2 | 1M | 128K | Flat: standard rates across the full window |
-| [Claude](/tools/claude) Opus 5.5 | 1M | 128K | Flat |
-| [Claude](/tools/claude) Sonnet 5.5 | 1M | 128K | Flat |
-| [Claude](/tools/claude) Haiku 5.5 | 1M | 128K | Higher prices when the prompt is over 100K tokens |
-| [GPT-6.3 Astra](/news/2026-12-13-openai-gpt-6-3-astra) / [GPT-6.2 Sol](/tools/chatgpt) | 1.05M (922K max input) | 128K | Over 272K input: 2x input and cache rates, 1.5x output, for the full request |
-| [GPT-6.1 Terra / GPT-6 Luna](/tools/chatgpt) | 1.05M | 128K | Same 272K rule |
-| [GPT-5.6 Sol / Terra](/tools/chatgpt) (older line) | 1.05M | 128K | Over 272K input: 2x input, 1.5x output, for the full request |
-| [Gemini](/tools/gemini) 4 Carbon / Neon / Hydrogen (Argon deprecated) | 1M (1,048,576, shared) | 64K default; up to 1M with long decode | Flat: no long-prompt tier listed |
-| [Gemini](/tools/gemini) 3.8 Flash / 3.6 Flash | 1M | 64K | Flat (list rates double Jan 1, 2027) |
-| [Gemini](/tools/gemini) 3.5 Flash-Lite / 3.1 Flash-Lite | 1M | 64K | Flat |
-| [Gemini](/tools/gemini) 3.1 Pro (legacy preview as of December 2026) | 1M | 64K | Over 200K: 2x input, 1.5x output |
-| [DeepSeek-V4.1-Flash-1214](/news/2026-12-15-deepseek-v4-1-flash-1214) / [V4 Pro](/tools/deepseek) | 1M | 384K | Flat (prices vary by peak and off-peak hours instead) |
-| Grok 4.7 / 4.6 / 4.5 | 500K | Not published | From 200K: long-context rates (2x) on all tokens in the request |
-| Grok 4.3 | 1M | Not published | From 200K: long-context rates (2x) on all tokens |
+| [Claude](/tools/claude) Fable 5.2 | 1M | 128K | **Flat** across full 1M window |
+| [Claude](/tools/claude) Opus 5.5 | 1M | 128K | **Flat** across full 1M window |
+| [Claude](/tools/claude) Sonnet 5.5 | 1M | 128K | **Flat** across full 1M window |
+| [Claude](/tools/claude) Haiku 5.5 | 1M | 128K | **>100K input:** jumps 5x (`$0.10/$0.50` → `$0.50/$2.50`) |
+| [GPT-6.3 Astra](/news/2026-12-13-openai-gpt-6-3-astra) / [GPT-6.2 Sol](/tools/chatgpt) | 1.05M (922K max input) | 128K | **>272K input:** 2x input & cache, 1.5x output on entire request |
+| [GPT-6.1 Terra / GPT-6 Luna](/tools/chatgpt) | 1.05M | 128K | Same **>272K** full-request cliff |
+| [GPT-5.6 Sol / Terra](/tools/chatgpt) (older line) | 1.05M | 128K | Same **>272K** full-request cliff |
+| [Gemini](/tools/gemini) 4 Carbon / Neon / Hydrogen (Argon deprecated) | 1M (1,048,576) | 64K default; up to 1M with long decode | **Flat** (no long-prompt tier listed) |
+| [Gemini](/tools/gemini) 3.8 Flash / 3.6 Flash | 1M | 64K | **Flat** (list rates double Jan 1, 2027) |
+| [Gemini](/tools/gemini) 3.5 Flash-Lite / 3.1 Flash-Lite | 1M | 64K | **Flat** |
+| [Gemini](/tools/gemini) 3.1 Pro (legacy preview) | 1M | 64K | **>200K input:** 2x input, 1.5x output |
+| [DeepSeek-V4.1-Flash-1214](/news/2026-12-15-deepseek-v4-1-flash-1214) / [V4 Pro](/tools/deepseek) | 1M | 384K | **Flat** (varies by peak/off-peak UTC hours instead) |
+| Grok 4.7 / 4.6 / 4.5 | 500K | Not published | **≥200K input:** 2x rates on all tokens in request |
+| Grok 4.3 | 1M | Not published | **≥200K input:** 2x rates on all tokens in request |
 
-"64K" on Gemini is exactly 65,536 tokens and "1M" is 1,048,576. On the open-weight side, million-token context is now standard too: **Qwen4-35B-A3B** (native 1M), **Kimi K3.1 Pro** (1M), **GLM-5.3** (1M / 128K output), and **Meta Muse Spark Open** (1M) match proprietary windows, while **Meta Muse Ember 1.1** bills flat rates with no long-context premium — see [best open-source LLMs](/guides/comparisons/best-open-source-llms-2026). Token rules of thumb for reading the table: ~4 characters ≈ 1 [token](/glossary/llm-token); ~0.75 English words per token; a dense 500-page book ≈ 150–200K tokens; codebases run ~5–10 tokens per line.
+("64K" on Gemini is 65,536 tokens; "1M" is 1,048,576.) Open-weight models match proprietary windows as well: **Qwen4-35B-A3B**, **Kimi K3.1 Pro**, **GLM-5.3** (128K output), and **Meta Muse Spark Open** all ship 1M context, while **Meta Muse Ember 1.1** bills flat with no long-context premium—see [best open-source LLMs](/guides/comparisons/best-open-source-llms-2026). Quick sizing heuristics: ~4 bytes ≈ 1 [token](/glossary/llm-token) (~0.75 English words), a dense 500-page book runs ~150–200K tokens, and production TypeScript/Python code averages ~5–10 tokens per line.
 
-## How to read the output column
+## The 5K-token cliff tax: why two identically priced models diverge by 2x
 
-The output cap is per response, and thinking tokens spend from it. [Anthropic's docs](https://platform.claude.com/docs/en/about-claude/pricing) put it plainly: a single Messages API request to a 1M-window model can generate up to 128K output tokens, and thinking tokens count inside `max_tokens`. [Google's pricing docs](https://aistudio.google.com/docs/pricing) bill output including thinking tokens the same way. A [reasoning model](/glossary/reasoning-model) set to high effort can spend a large share of the cap before writing a word of the answer — see [reasoning-effort and test-time compute budgeting](/guides/advanced/reasoning-effort-test-time-compute-budgeting).
+Because GPT-6, Claude Haiku 5.5, and Grok apply long-context multipliers to **every single token in the request**—not just the tokens past the cutoff—nudging a prompt 5,000 tokens over the line causes violent bill spikes. Here is the exact single-call uncached math using verified December 15, 2026 direct API rates:
 
-Three vendors, three different ceilings:
+| Model & cliff | Just below cliff | Just above cliff (+5K–10K input) | Jump from crossing line |
+| --- | --- | --- | --- |
+| **GPT-6.3 Astra** (`>272K`: `$8/$40` → `$16/$60`) | 270K in + 10K out = **$2.56** | 275K in + 10K out = **$5.00** | **+95%** for +1.85% input |
+| **Claude Fable 5.2** (flat `$8/$40`) | 270K in + 10K out = **$2.56** | 275K in + 10K out = **$2.60** | **+1.6%** (no cliff) |
+| **Claude Haiku 5.5** (`>100K`: `$0.10/$0.50` → `$0.50/$2.50`) | 100K in + 5K out = **$0.0125** | 105K in + 5K out = **$0.0650** | **+420% (5.2x)** for +5% input |
+| **Grok 4.7** (`≥200K`: `$2/$6` → `$4/$12`) | 195K in + 10K out = **$0.45** | 205K in + 10K out = **$0.94** | **+109%** for +5.1% input |
 
-- **Claude and GPT-6: 128K.** Enough for a long report or a large multi-file diff in one call ([GPT-6.3 Astra's model card](https://developers.openai.com/api/docs/models/gpt-6.3-astra) sets 922K max input + 128K max output inside the 1.05M total window). Anything longer needs chunked generation.
-- **DeepSeek: 384K.** The [DeepSeek pricing page](https://api-docs.deepseek.com/quick_start/pricing/) lists a 384K max output ceiling for both `deepseek-flash` (updated to DeepSeek-V4.1-Flash-1214 on December 14, 2026) and `deepseek-v4-pro`.
-- **Gemini 4: 64K by default, 1M on request.** Per [Google AI Studio](https://aistudio.google.com/docs/models), long decode lets you raise `max_output_tokens` past 65,536 up to the unified 1,048,576-token window across sequential 64K-token hops, so a very long answer is a background job you poll rather than a single streamed reply. Gemini 3.x models stay at 65,536; **Gemini 4 Live** (WebSocket only) uses a 128K window with 64K max output.
-- **Grok 4.7: 500K context, output cap unpublished.** [xAI's models page](https://docs.grok.com/developers/models) documents the 500K window and configurable reasoning without publishing a fixed output cap.
+Notice the counterintuitive result in rows one and two: **GPT-6.3 Astra and Claude Fable 5.2 look identically priced at `$8/$40` on a pricing card**, yet for any prompt between 273K and 1M tokens, Fable 5.2 costs roughly **half as much per call**. Likewise, letting a "cheap" Haiku 5.5 background classifier slip from 98K to 105K tokens quietly multiplies its bill by five. If your application hovers near 95K, 190K, or 260K tokens, either enforce a hard compaction budget in code or route long-context requests to a flat-rate model (Claude Sonnet/Opus/Fable, Gemini 4, or DeepSeek).
 
-On every vendor the window is shared: input, thinking, and output all count toward it. A 1M window does not mean 1M of input plus the output cap on top.
+## Real-repo sizing test: what actually fits in 1M tokens?
 
-## Worked example: does this job fit?
+To ground abstract token numbers in a real production repository, we measured the AgentsCamp codebase on disk on December 15, 2026 (~4 bytes per token):
 
-Take a fictional team at Acme that wants one model call to review a 60,000-line service against a design doc.
+| Real AgentsCamp workload | Measured files & size | Est. tokens | Verdict across 2026 windows |
+| --- | --- | --- | --- |
+| **App source code** (`src/` `.ts`/`.tsx`/`.css`) | 173 files · 23,536 lines · 910 KB | **~227K** | Fits inside every window (even Grok 4.7 500K) and **stays under GPT-6's 272K cliff**—until you attach ~50K tokens of docs/fixtures |
+| **App source + architecture docs + tools + output reserve** | 227K code + 15K docs + 6K prompt + 32K out | **~280K total (248K in)** | Passes safely under GPT-6's 272K input cliff, but triggers Haiku 5.5 (`>100K`) and Grok (`≥200K`) long-context rates |
+| **Full Markdown content corpus** (`src/content/` `.md`) | 1,114 files · 109,667 lines · 10.5 MB | **~2.63M** | **Fails every 1M model by 2.5x**—must use retrieval, chunked map-reduce, or selective filtering |
 
-| Item | Estimate |
-| --- | --- |
-| Code: 60,000 lines × ~8 tokens per line | 480,000 |
-| Design doc: 12,000 words ÷ 0.75 | 16,000 |
-| System prompt and tool definitions | 6,000 |
-| Reserved for thinking and the answer | 32,000 |
-| **Total** | **534,000** |
+That two-row split mirrors most mid-sized engineering teams: **your application source code often fits in one cached prompt now**, whereas **your full documentation, support tickets, logs, or monorepo still burst straight past 1M tokens**. Model full workload trade-offs in [LLM cost and latency engineering](/guides/advanced/llm-cost-latency-engineering).
 
-What the table says about that request:
+## Why max-output caps fail silently on reasoning models
 
-- **Fits** in Claude, GPT-6, Gemini, and DeepSeek 1M-class windows with room to spare.
-- **Does not fit** Grok 4.7, 4.6, or 4.5 at 500K. Grok 4.3 takes it.
-- **Crosses a price threshold** on GPT-6 (over 272K input, so the whole request bills at the long rate), on Grok 4.3 (from 200K), on legacy Gemini 3.1 Pro (over 200K), and on Claude Haiku 5.5 (over 100K).
-- **Stays at the standard rate** on Claude Fable 5.2, Opus 5.5, and Sonnet 5.5, on the Gemini 4 models, and on DeepSeek.
+Every vendor shares the context window across input, thinking, and visible output—and **thinking tokens burn straight through `max_tokens`**. As [Anthropic's pricing docs](https://platform.claude.com/docs/en/about-claude/pricing) and [Google's Gemini pricing docs](https://aistudio.google.com/docs/pricing) confirm, a [reasoning model](/glossary/reasoning-model) set to high effort can spend 40K tokens reasoning before emitting a single character of JSON or code, truncating your response mid-object if you left `max_tokens` at 4,096 or 8,192. Budget reasoning explicitly using [reasoning-effort and test-time compute budgeting](/guides/advanced/reasoning-effort-test-time-compute-budgeting).
 
-The threshold rules apply to the whole request, not only the tokens past the line. Trimming a 280K prompt to 270K on GPT-6 changes the rate on every token in it. The per-token prices themselves are in the [pricing guide](/guides/advanced/llm-api-pricing-2026) and modeled in [LLM cost and latency engineering](/guides/advanced/llm-cost-latency-engineering).
+The four vendor output architectures behave differently in practice:
+- **Claude & GPT-6 (128K):** Plenty for full multi-file code diffs or long reports in a single streamed call ([GPT-6.3 Astra's docs](https://developers.openai.com/api/docs/models/gpt-6.3-astra) cap input at 922K + 128K output inside the 1.05M total).
+- **DeepSeek (384K):** The widest single-response output ceiling on [DeepSeek's pricing page](https://api-docs.deepseek.com/quick_start/pricing/) for both `deepseek-flash` (V4.1-Flash-1214) and `deepseek-v4-pro`, useful for long reasoning chains or bulk structured transformations.
+- **Gemini 4 (64K default, up to 1M via long decode):** Per [Google AI Studio](https://aistudio.google.com/docs/models), long decode chains sequential 64K-token hops up to the full 1,048,576-token window—treat it as an asynchronous job you poll rather than a low-latency chat stream. Gemini 3.x caps at 65,536, and **Gemini 4 Live** (WebSocket) uses a 128K window / 64K output.
+- **Grok 4.7 (500K window, output cap unpublished):** [xAI's models page](https://docs.grok.com/developers/models) lists configurable reasoning effort without publishing a hard output ceiling—set explicit `max_tokens` guards in client code.
 
-## What the table doesn't say
+## Why stuffing a 1M window still underperforms curation
 
-**Capacity stopped being the constraint; three other things took its place.** *Cost*: you pay per token sent (and [tokenization](/glossary/tokenization) ratios vary across models), so a full 1M-token prompt is real money on every call, softened by [prompt caching](/guides/advanced/prompt-caching-kv-cache-agent-loops) only for stable prefixes. *Latency*: prefill scales with input across [transformer](/glossary/transformer) layers — even with kernel optimizations like [FlashAttention](/glossary/flash-attention) — and whole-corpus prompts mean multi-second time-to-first-token. *Attention*: Anthropic's own context-window docs warn that as token count grows, accuracy and recall degrade ("context rot"), a direct consequence of spreading the [attention mechanism](/glossary/attention-mechanism) thin across long sequences. A curated 10K context beats a noisy 1M one containing the same answer, which is the entire thesis of [context engineering](/guides/prompting/context-engineering).
+Capacity stopped being the hard wall; three quieter constraints replaced it:
+1. **Per-call bill & tokenizer drift.** [Tokenization](/glossary/tokenization) efficiency varies across models (especially on code, JSON, and non-English text), and sending 800K uncached tokens repeatedly burns cash fast unless your prefix is stable enough for [prompt caching](/guides/advanced/prompt-caching-kv-cache-agent-loops).
+2. **Prefill latency.** Processing hundreds of thousands of tokens across [transformer](/glossary/transformer) layers—even with [FlashAttention](/glossary/flash-attention)—still turns sub-second replies into multi-second waits before the first output token appears.
+3. **Context rot (attention dilution).** Anthropic's own context documentation warns that retrieval precision and instruction adherence degrade as prompts fill because the [attention mechanism](/glossary/attention-mechanism) spreads thin across irrelevant text. A clean 15K curated prompt routinely beats a noisy 800K dump containing the exact same facts—the core principle of [context engineering](/guides/prompting/context-engineering).
 
-**The practical playbook** follows directly: use big windows to retrieve *generously* rather than to skip retrieval ([RAG vs Long Context](/guides/concepts/rag-vs-long-context) draws the line), cache the stable prefix, keep prompts under the pricing threshold of the model you call (see [Choosing the Right Model](/guides/getting-started/choosing-the-right-model)), and treat window size as a budget ceiling, not a target. Agents operationalize the same idea with server-side token-threshold compaction (such as Anthropic's Messages API compaction alongside GA async tools) and [compaction and memory](/guides/configuration/claude-code-memory-context): the window is working memory, files are the disk.
+**Practical rule of thumb:** treat 1M windows as **headroom for generous retrieval**, not permission to skip retrieval ([RAG vs Long Context](/guides/concepts/rag-vs-long-context) sets the exact crossover). Keep working prompts under your chosen model's pricing cliff (see [Choosing the Right Model](/guides/getting-started/choosing-the-right-model)), cache immutable prefixes, and trigger compaction early—using server-side compaction (such as Anthropic's Messages API compaction alongside GA async tools) or structured [compaction and memory](/guides/configuration/claude-code-memory-context) so the context window stays fast working memory while files hold disk state.

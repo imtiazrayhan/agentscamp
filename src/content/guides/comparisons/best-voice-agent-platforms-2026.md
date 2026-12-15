@@ -1,35 +1,37 @@
 ---
 title: "Best Voice Agent Platforms in 2026: Vapi vs Retell AI vs Bland AI vs LiveKit"
 seoTitle: "Best Voice Agent Platforms 2026: Vapi, Retell, Bland & More"
-description: "Vapi, Retell AI, Bland AI, LiveKit Agents, Pipecat, ElevenLabs Agents and OpenAI Realtime compared on build-vs-buy, telephony, custom LLMs and open source."
-seoDescription: "Best voice agent platforms in 2026: Vapi, Retell AI, Bland AI, LiveKit, Pipecat, ElevenLabs and OpenAI Realtime compared on telephony, Claude and open source."
+description: "Vapi, Retell AI, Bland AI, LiveKit Agents, Pipecat, ElevenLabs Agents, and OpenAI Realtime compared on build-vs-buy, hidden per-minute layers, Claude, and OSS."
+seoDescription: "Compare Vapi, Retell AI, Bland AI, LiveKit Agents, Pipecat, ElevenLabs, and OpenAI Realtime on telephony, custom LLMs, QA testing, and open-source ownership."
 author: "Imtiaz Rayhan"
 date: "2026-10-11"
+updated: "2026-12-15"
+reviewed: "2026-12-15"
 color: "green"
 depth: "standard"
 topics: ["multimodal-ai", "ai-agents-systems"]
 audience: ["ai-engineers", "founders"]
 tags: ["comparison", "voice", "voice-agents", "best-of"]
 keywords: ["best voice agent platforms", "vapi alternatives", "retell ai alternatives", "bland ai alternatives", "vapi vs retell", "open source voice agent framework"]
-summary: "Vapi is the buy-side default when developers own the agent, Retell AI when an operations team does, and Bland AI when a regulated enterprise wants one vendor running its own models. Build on LiveKit Agents or Pipecat, both open source, when voice is the product. ElevenLabs Agents is voice-first; the OpenAI Realtime API is a model API, not a platform."
+summary: "Pick Vapi when engineers own voice agents in git, Retell AI when an operations team runs campaigns and QA, and Bland AI when a regulated enterprise demands one accountable vendor running its own models. Build on open-source LiveKit Agents or Pipecat when voice is your core product; ElevenLabs leads on multilingual voices."
 keyTakeaways:
-  - "Buy-side defaults: Vapi when developers own the agent, Retell AI when an operations team does, Bland AI when a regulated enterprise wants one vendor running its own models."
-  - "Build-side: LiveKit Agents (Apache-2.0) and Pipecat (BSD-2-Clause) are the open-source frameworks; you own the pipeline, the providers and the hosting, with LiveKit Cloud and Pipecat Cloud as optional managed paths."
-  - "Model freedom is the real divider: Vapi, Retell, LiveKit, Pipecat and ElevenLabs let you pick the LLM, and Retell and Vapi list Claude directly; Bland runs its own models and the OpenAI Realtime API serves OpenAI models only."
-  - "Every buy-side platform now has an MCP story: Vapi, Retell and Bland each ship an MCP server for coding agents, Retell and Vapi agents can call MCP tools mid-call, and ElevenLabs agents can be created from any MCP client."
-  - "All of these are usage-priced per minute (the OpenAI API per token); this roundup quotes no prices, and each tool page carries the dated figures."
-  - "Watch the dated deadlines: Bland requires production pathways and personas to move to its new agent builder by November 15, 2026, and OpenAI tells integrations built on the earlier Realtime interface to migrate to the GA one."
+  - "Headline per-minute prices hide three extra meters: platform orchestration fee, STT + multi-turn LLM + TTS pass-through, and telephony/SIP carrier legs—plus billable silence or IVR hold time if endpointing is sloppy."
+  - "Buy-side split: Vapi wins for config-as-code developer teams, Retell AI wins for contact-center operations (flow canvas, AI QA, campaigns), and Bland AI wins for regulated enterprises wanting one vertical vendor."
+  - "Watch Retell's custom-LLM trade-off: connecting your own WebSocket LLM disables Retell's LLM playground, simulation, and batch regression tests—giving up the exact QA layer Retell is bought for."
+  - "Build-side open source is shipping fast as of December 2026: LiveKit Agents (Apache-2.0, livekit-agents@1.9.3, ~15.6k stars) owns media-server + telephony infrastructure, while Pipecat (BSD-2-Clause, v1.18.0, ~17.8k stars) owns composable Python pipelines."
+  - "Bland's November 15, 2026 cutoff for migrating legacy pathways and personas to its unified versioned agent builder has passed—build directly on the new dev/staging/prod workflow."
+  - "Every major buy-side vendor now speaks MCP: Vapi, Retell, and Bland expose MCP servers for coding agents, Vapi and Retell call MCP tools mid-call, and ElevenLabs agents can be provisioned from MCP clients."
 faq:
   - q: "What is the best voice agent platform in 2026?"
-    a: "For most teams buying rather than building, Vapi if developers own the project and Retell AI if an operations team does; Bland AI for regulated enterprises that want one vendor running its own speech and language models. If voice is your core product and you want to own the pipeline, build on LiveKit Agents or Pipecat, the two open-source frameworks."
+    a: "Choose by who owns the agent after launch. Buy Vapi if developers manage prompts, tests, and Squads in git; buy Retell AI if an operations team needs a visual flow builder, batch simulations, and production QA; buy Bland AI if a regulated buyer wants one vendor running its own STT, LLM, and TTS stack. Build on Apache-2.0 LiveKit Agents or BSD-2-Clause Pipecat when voice is core IP."
   - q: "Vapi vs Retell AI: which should I choose?"
-    a: "Both are hosted, model-agnostic orchestration layers with per-minute pricing, custom-LLM hooks and MCP in both directions. Choose Vapi for a developer workflow: any OpenAI-compatible endpoint as the LLM, assistants and tests kept as files in git, Squads for multi-agent handoffs. Choose Retell for an operations workflow: a drag-and-drop flow builder, simulation and batch testing, QA on production calls, campaigns and a built-in CRM."
+    a: "Both are hosted, model-agnostic orchestrators with bidirectional MCP support and custom-LLM hooks. Vapi fits engineering teams that want assistants and tests checked into git plus any OpenAI-compatible LLM endpoint. Retell fits operations teams that want drag-and-drop call flows, IVR detection, live listen-in/takeover, outbound campaigns, and regression QA—just keep the LLM inside Retell's supported list so you don't lose simulation and batch testing."
   - q: "Which voice agent platforms are open source?"
-    a: "LiveKit Agents is Apache-2.0 and Pipecat is BSD-2-Clause; both are frameworks you run yourself, with LiveKit Cloud and Pipecat Cloud as optional hosted paths. Vapi, Retell AI, Bland AI and ElevenLabs Agents are proprietary platforms with open SDKs, and the OpenAI Realtime API is a hosted model API."
+    a: "LiveKit Agents (Apache-2.0, ~15.6k stars as of December 2026) and Pipecat (BSD-2-Clause, ~17.8k stars) are full open-source frameworks you can self-host or run on LiveKit Cloud / Pipecat Cloud. Vapi, Retell AI, Bland AI, and ElevenLabs Agents are proprietary hosted platforms (some with open SDKs), and OpenAI Realtime is a hosted model API."
   - q: "Can I use Claude in a voice agent?"
-    a: "Yes on most of them. Retell lists Claude 5 Sonnet, Claude 4.6 Sonnet and Claude 4.5 Sonnet in its model dropdown; Vapi lets you mix Anthropic with any STT and TTS provider, or point it at any OpenAI-compatible endpoint; ElevenLabs Agents is LLM-agnostic; LiveKit Agents and Pipecat take any provider through plugins. Bland runs its own LLM, with custom models reserved for enterprise deals, and the OpenAI Realtime API serves OpenAI's speech-to-speech models only."
+    a: "Yes everywhere except Bland's default self-serve stack and OpenAI Realtime. Retell lists Claude Sonnet models directly in its dropdown (keeping full QA tooling), Vapi supports Anthropic directly or via any OpenAI-compatible proxy, ElevenLabs Agents is LLM-agnostic, and LiveKit Agents and Pipecat wire Anthropic through plugins."
   - q: "Do I need a platform, or can I build on the OpenAI Realtime API directly?"
-    a: "You can build directly: the Realtime API handles speech-to-speech over WebRTC in the browser or WebSocket on the server, takes phone calls over SIP through a trunking provider, and supports functions, MCP servers and connectors. What it does not give you is the operations layer, such as campaigns, live monitoring, QA, flow builders and regression tests, which is what Retell, Vapi and Bland sell, and several of them expose the same OpenAI Realtime models inside their platforms."
+    a: "You can build straight on OpenAI Realtime (WebRTC in browsers, WebSocket on servers, SIP via a trunking provider like Twilio, plus MCP/function calling). What you give up is the operational wrapper—campaigns, call QA, simulation suites, live barge-in monitoring, and visual call-flow editors—which is why several platforms expose gpt-realtime-2.1 inside their own dashboards."
 sources:
   - title: "Vapi documentation: Introduction"
     url: "https://docs.vapi.ai/quickstart/introduction"
@@ -64,95 +66,95 @@ sources:
 related: ["tool:vapi", "tool:retell-ai", "tool:bland-ai", "tool:livekit", "tool:pipecat", "tool:elevenlabs", "tool:cartesia", "guide:build-a-voice-agent", "guide:realtime-voice-apis", "guide:best-tts-apis-2026", "guide:best-stt-apis-2026"]
 ---
 
-For most teams shipping a phone or web voice agent in 2026, the buy-side default is [Vapi](/tools/vapi) if developers own the project and [Retell AI](/tools/retell-ai) if an operations team does; [Bland AI](/tools/bland-ai) is the pick for regulated enterprises that want one vendor running its own models. When voice is the product and you want to own the pipeline, build on [LiveKit](/tools/livekit) Agents or [Pipecat](/tools/pipecat), the two open-source frameworks. [ElevenLabs](/tools/elevenlabs) Agents (branded ElevenAgents on the site as of October 2026) is the platform to choose when its voices are the point; the OpenAI Realtime API is a model API that several of these platforms expose, not a platform.
+Voice agent demos almost always sound good on a quiet office mic with a 30-second script. Production calls fail on four unglamorous problems instead: barge-in and awkward 2-second turn-taking pauses over cellular audio, background TV noise tripping voice-activity detection, mid-call webhook timeouts that leave callers talking to dead air, and bills that come in 2x–3x higher than the vendor's headline per-minute rate once STT, multi-turn LLM replay, TTS, and SIP trunking stack up.
 
-Every platform here is usage-priced per minute (the OpenAI API per token) and the numbers change often, so this roundup quotes no prices; see each tool page for dated figures. We quote no latency or market-share claims either; every vendor publishes its own.
+Choosing the right stack in December 2026 comes down to **who owns the agent after day one** and **whether you need to own the pipeline**. On the buy side, pick [Vapi](/tools/vapi) when software engineers manage agents in git, [Retell AI](/tools/retell-ai) when an operations team runs campaigns and QA, [Bland AI](/tools/bland-ai) when a regulated enterprise demands one vendor accountable for its own STT/LLM/TTS stack, and [ElevenLabs](/tools/elevenlabs) Agents (ElevenAgents) when voice quality and 90+ languages are the core requirement. On the build side, choose open-source [LiveKit](/tools/livekit) Agents or [Pipecat](/tools/pipecat) when voice unit economics or custom turn-taking is your product. The OpenAI Realtime API sits underneath as a speech-to-speech model API, not a full operations platform. Because per-minute pricing and pass-through rates shift frequently, this comparison avoids static price tables—each linked tool page maintains dated rates.
 
-## The summary table
+## The seven options at a glance (December 2026)
 
-| Platform | Models | Build-vs-buy position | Telephony | Custom LLM / Claude | Open source? |
+| Platform | Posture | Models & Claude support | Telephony | Open source & pulse | Biggest operational catch |
 | --- | --- | --- | --- | --- | --- |
-| [Vapi](/tools/vapi) | Your choice of STT, LLM and TTS providers | Buy, developer-first | Inbound and outbound numbers, bring your own carrier | Any OpenAI-compatible endpoint; Anthropic among the providers | No (open SDKs) |
-| [Retell AI](/tools/retell-ai) | GPT, Claude, Gemini or speech-to-speech, per agent | Buy, operations-first | Retell numbers, Twilio, Vonage, any SIP trunk | Claude models listed; custom LLM over WebSocket | No (open SDKs) |
-| [Bland AI](/tools/bland-ai) | Bland's own STT, LLM and TTS | Buy, regulated enterprise | Bland numbers, your Twilio, SIP trunks | Own LLM by default; custom models enterprise-only | No (open CLI and web SDK) |
-| [LiveKit](/tools/livekit) Agents | Plugins for major providers, or LiveKit Inference | Build, framework plus optional cloud | Full telephony support | Any provider through plugins | Yes, Apache-2.0 |
-| [Pipecat](/tools/pipecat) | Any provider through plugins | Build, Python pipeline framework | Not stated in our sources | Any LLM; Claude Code skills for scaffolding | Yes, BSD-2-Clause |
-| ElevenLabs Agents (ElevenAgents) | In-house voices; LLM-agnostic | Buy, voice-first | Telephony with Twilio and Genesys connectors, SIP trunk | Bring your own model, or hosted models | No |
-| OpenAI Realtime API | OpenAI speech-to-speech models | Model API, not a platform | SIP through a trunking provider | OpenAI models only | No |
+| [Vapi](/tools/vapi) | Buy (developer-first) | Any STT/TTS + Anthropic or any OpenAI-compat LLM | Inbound/outbound numbers, BYO carrier | Proprietary (open SDKs) | Thinner built-in campaign/QA suite than Retell |
+| [Retell AI](/tools/retell-ai) | Buy (operations-first) | GPT, Claude Sonnet, Gemini, or S2S; custom WebSocket LLM | Retell numbers, Twilio, Vonage, any SIP | Proprietary (open SDKs) | **Custom WebSocket LLM breaks playground, simulations, and batch QA** |
+| [Bland AI](/tools/bland-ai) | Buy (regulated enterprise) | Bland's own STT, LLM, TTS (custom LLM enterprise-only) | Bland numbers, Twilio, SIP trunks | Proprietary (open CLI/SDK) | No self-serve LLM swap; legacy pathways hit Nov 15 migration cutoff |
+| [LiveKit](/tools/livekit) Agents | Build (media + framework) | Any provider via plugins or LiveKit Inference | Native SIP / full telephony support | Apache-2.0 (`v1.9.3`, `~15.6k` stars) | You own deployment, QA harness, and on-call ops |
+| [Pipecat](/tools/pipecat) | Build (Python pipeline) | Any provider via plugins; Claude Code scaffolding skills | Transport-agnostic (pair with Daily/Twilio/LiveKit) | BSD-2-Clause (`v1.18.0`, `~17.8k` stars) | You assemble telephony, monitoring, and regression testing |
+| ElevenLabs Agents | Buy (voice-first) | In-house voices (16k+ library); LLM-agnostic | Twilio, Genesys, SIP trunk + WhatsApp/SMS | Proprietary | Best economics only when ElevenLabs voices are mandatory |
+| OpenAI Realtime API | Model API (S2S) | OpenAI speech-to-speech only (`gpt-realtime-2.1`) | Direct SIP via trunking provider (e.g., Twilio) | Proprietary | Zero ops layer—no campaigns, QA, flow builder, or live takeover |
 
-## Buy, build, or just the model
+## Two hidden realities before you commit
 
-The seven split into three postures, which the [realtime voice agents](/guides/voice/realtime-voice-apis) guide calls build, assemble and buy. Vapi, Retell, Bland and ElevenLabs are platforms: they own turn-taking, interruptions, telephony and the operations tooling, and you configure agents. LiveKit Agents and Pipecat are frameworks: you write the agent in Python or Node, choose every provider, and run it yourself or on their clouds. The OpenAI Realtime API sits underneath both camps as a speech-to-speech model you can call directly.
+### 1. Never evaluate a voice platform on its headline per-minute fee
+Every hosted voice platform advertises an attractive base orchestration rate, then layers **four separate meters** on every production call:
+1. **Platform orchestration minute** (turn-taking, recording, hosting).
+2. **STT + TTS minutes/characters** (premium voices and multilingual transcription often cost more than the orchestrator).
+3. **LLM tokens across long calls** (every turn replays system instructions, tool schemas, and the growing transcript—so a 12-minute support call with 30 turns costs far more per minute in LLM tokens than a 90-second booking call).
+4. **Telephony / SIP carrier legs** (international calls, outbound retries, and un-trimmed IVR hold or voicemail time).
 
-What divides them is less the feature list than who picks the model and who is on the hook when a call goes wrong.
+Always model a realistic 5-minute and 12-minute call with all four line items broken out—especially if you are deciding whether moving from a buy-side platform to self-hosted LiveKit or Pipecat actually pays back the engineering salary.
 
-## Vapi: the developer-first buy
+### 2. Cascaded pipelines vs. speech-to-speech (`gpt-realtime-2.1`)
+Pure speech-to-speech models cut out separate STT and TTS hops, producing noticeably more natural interruption handling and tone awareness. The trade-off in production is auditability and model choice: cascaded pipelines (STT → LLM → TTS) let you swap in Claude or cheaper open-weight models, run deterministic regex/guardrail checks on exact text before firing a booking or refund tool call, and inspect clean transcripts when a compliance team asks why the agent promised a discount. That is why the [realtime voice agents guide](/guides/voice/realtime-voice-apis) treats buy, assemble, and build as separate engineering postures rather than a single ladder.
 
-Vapi describes itself as "the developer platform for building voice AI agents", and the design follows from that sentence. Every assistant combines three components, speech-to-text, an LLM and text-to-speech, and the docs promise "full control over each component, with dozens of providers and models to choose from". The LLM can be any OpenAI-compatible endpoint, which the docs list as "OpenRouter, AnyScale, Together AI, or your own server", and Anthropic is among the first-party providers. Assistants, Squads (multi-agent handoffs that keep context), tools and tests can be kept "as files in git", a config-as-code posture no other buy-side platform leads with.
+## Buy-side hosted platforms
 
-MCP runs both ways: assistants connect to MCP servers for tools at runtime, and a Vapi MCP Server exposes the Vapi API to coding agents. The 2026 additions were Vapi Monitoring (April), simulations (August) and a Series B announced on May 12, 2026, led by Peak XV with YC, M12 and Kleiner Perkins.
+### Vapi: config-as-code for engineering teams
+[Vapi](https://docs.vapi.ai/quickstart/introduction) is built around the way software teams actually ship: mix any STT, LLM, and TTS provider (including Anthropic directly or [any OpenAI-compatible endpoint](https://docs.vapi.ai/customization/custom-llm/fine-tuned-openai-models) such as OpenRouter, Together, or your own server), compose multi-agent handoffs with context-preserving **Squads**, and keep assistants, tools, and simulation tests as version-controlled files in git instead of clicking through a web dashboard. Bidirectional MCP works cleanly—agents invoke remote MCP tools mid-call, and Vapi's MCP server lets coding agents manage assistants directly.
 
-**Verdict:** the buy-side pick for engineering teams. You get a live phone agent fast, keep model choice, and the agent lives in the repo rather than a dashboard. The trade is that operations features such as QA and campaigns are thinner than Retell's.
+The trade-off shows up once non-engineers take over daily tuning: Vapi's monitoring and simulation tools matured in 2026, yet its contact-center QA, outbound campaign pacing, and built-in CRM remain thinner than Retell's.
 
-## Retell AI: the operations team's buy
+**Pick it** when developers own the voice agent, want prompts and tests in pull requests, and need total freedom over STT/LLM/TTS providers. **Skip it** if a non-technical operations manager needs to iterate on call flows and audit production recordings every day without engineering tickets.
 
-Retell is the same shape as Vapi with the center of gravity moved to the people who run phone operations. The pitch is a drag-and-drop canvas where you "add functions, integrations, call transfers, DTMF, SMS, and custom logic", then "simulate thousands of scenarios, and turn real production calls into regression tests". Around it sit contact-center features: IVR detection, live listen-in and takeover, outbound campaigns, a built-in CRM (June 2026), an AI QA Analyst (January 2026) and Conductor (July 2026), which simulates proposed changes before they ship.
+### Retell AI: built for contact-center operations and QA
+[Retell AI](https://docs.retellai.com/integrate-llm/overview) targets the team responsible for call quality after launch. Its drag-and-drop flow canvas wires functions, transfers, DTMF, SMS, and [mid-call MCP nodes](https://docs.retellai.com/build/single-multi-prompt/mcp), backed by contact-center essentials that take months to build in-house: IVR detection, live listen-in and human takeover, outbound campaigns, an AI QA Analyst, a built-in CRM, and Conductor for pre-release change simulations.
 
-Model choice is explicit. Models are grouped into "versatile and highly intelligent", "fast and cost-efficient" and "speech to speech", with the per-minute price next to each, and the dropdown lists the GPT 5.x line, Claude 5 Sonnet, Claude 4.6 Sonnet, Claude 4.5 Sonnet and Gemini 3.5 Flash. Your own LLM plugs in over a WebSocket, one connection per call: Retell handles telephony, transcription and turn-taking while your server generates each reply. The catch is documented plainly: "The LLM playground can't test a custom LLM agent, and simulation and batch testing reject them."
+Retell lists GPT, Claude Sonnet, Gemini, and OpenAI Realtime models directly with per-minute pricing beside each option. You *can* attach a custom LLM over one WebSocket per call—**but check Retell's documented catch first:** custom-LLM agents cannot use Retell's LLM playground, simulation runner, or batch regression tests. Plugging in your own server strips away the exact QA engine that justifies paying for Retell. Compliance covers SOC 2 Type 1 & 2, HIPAA, and GDPR.
 
-MCP runs both ways here too. Agents can call a remote MCP server's tools during a live call, flows have an MCP node, and Retell's own MCP server plus a Claude connector let you build, test and analyze agents from Cursor, Claude Desktop, Claude Code or a Claude conversation. Compliance is HIPAA, GDPR and SOC 2 Type 1 and 2.
+**Pick it** when an operations or support team owns call scripts, QA reviews, and outbound campaigns—and you are happy running models from Retell's native list (including Claude). **Skip it** if you insist on running a custom self-hosted LLM behind Retell's testing suite.
 
-**Verdict:** the buy-side pick when an operations team will own the agent after launch. The flow builder, testing and QA are the differentiators; keep the model inside Retell's list if you want the testing tools.
+### Bland AI: vertically integrated stack for regulated enterprises
+[Bland AI](https://www.bland.ai/) bets against best-of-breed orchestration by running its own STT, LLM, and TTS stack end to end across 40+ languages (with real-time translation in 23), paired with isolated dedicated infrastructure, VPC/on-prem options, forward-deployed engineers, and an unusually deep compliance list (SOC 2 Type I/II, HIPAA BAA, GDPR DPA, ISO 27001, PCI DSS self-attested, and FedRAMP 20x Class A). Its [Streamable HTTP MCP server](https://docs.bland.ai/integrations/mcp/overview) lets Claude Code or ChatGPT place calls, run evals, and pull analytics, while Norm builds and debugs agents from natural-language prompts.
 
-## Bland AI: the enterprise stack on its own models
+Two operational constraints matter as of December 2026: **Bland's November 15, 2026 cutoff for migrating legacy pathways and personas to its unified versioned agent builder (dev/staging/prod) has passed**, so build exclusively on the unified builder; and **custom or third-party LLMs are enterprise-only**, not a self-serve toggle.
 
-Bland makes the opposite bet to Vapi and Retell. Rather than orchestrating other vendors' models, it says it is "the only voice AI that runs entirely on its own models", with STT, LLM and TTS "built and run by one team", 40+ languages and real-time translation in 23 of them. Its pitch is regulated work: "Bland automates the calls where a single misstep can mean a lawsuit or a patient in danger", and it claims "230+ regulated companies". Enterprise customers get isolated, dedicated infrastructure, versioned Agent Releases, on-prem or VPC options and forward-deployed engineers. Compliance, per the pricing FAQ, covers SOC 2 Type I and II, HIPAA with a BAA, GDPR with a DPA, PCI DSS self-attested, FedRAMP 20x Class A and ISO 27001.
+**Pick it** when healthcare, finance, or government procurement wants one accountable vendor, dedicated infrastructure, and zero third-party subprocessor chains. **Skip it** if you want to swap in Claude, DeepSeek, or custom open-weight models on a self-serve plan.
 
-Two 2026 changes matter. Norm (March) is an assistant that "builds, edits, tests, and debugs your agents" from a plain-English description. The new dashboard (October 13) replaces pathways and personas with a single agent that has dev, staging and production environments, versions and branches, and Bland says all production pathways and personas must be migrated by November 15. The Bland MCP server (Streamable HTTP, OAuth sign-in from ChatGPT, Claude and Claude Code, or an API key) lets a coding agent place calls, build pathways, run evals and query analytics. Custom or fine-tuned LLMs are an enterprise conversation, not a self-serve setting.
+### ElevenLabs Agents (ElevenAgents): voice quality and 90+ languages first
+Rebranded from Conversational AI to ElevenLabs Agents and now presented as [ElevenAgents](https://elevenlabs.io/agents), ElevenLabs leverages its core moat: a 16,000+ voice library, cloning/design tools, and in-house speech models spanning 90+ languages across telephony (Twilio, Genesys, SIP trunk), web, mobile, WhatsApp, SMS, and chat. It stays LLM-agnostic (BYO model, frontier APIs, or hosted models), supports MCP in both directions, and ticks enterprise compliance boxes (SOC 2 Type II, ISO 27001, PCI DSS Level 1, HIPAA, GDPR, zero-retention mode, and US/EU/India data residency). Compare standalone speech synthesis options in our [TTS API roundup](/guides/voice/best-tts-apis-2026).
 
-**Verdict:** the pick when a regulated buyer wants one vendor accountable for every layer, and the wrong pick when you want to choose or swap the LLM yourself.
+**Pick it** when natural multilingual voice quality or brand voice cloning is the feature customers notice first—or you already pay for ElevenLabs TTS. **Skip it** if you need heavy outbound call-center campaign tooling or want to optimize purely for lowest per-minute cost on English calls.
 
-## LiveKit Agents: the open-source build
+## Build-side open-source frameworks and raw model APIs
 
-LiveKit Agents is the build posture's default. "The Agents framework lets you add any Python or Node.js program to LiveKit rooms as full realtime participants", and the whole ecosystem is "open source under the Apache 2.0 license"; the agents repository had about 14,900 stars as of October 2026, with `livekit-agents@1.8.8` released on 2026-10-15. You bring models through plugins "for most major AI providers", or use LiveKit Inference on LiveKit Cloud without separate API keys. The framework ships a custom turn-detection model, multi-agent handoff, and "built-in agent server orchestration, load balancing, and Kubernetes compatibility", plus "full support for telephony, so the user can join the call from a phone". Deploy to LiveKit Cloud or any custom environment; a no-code Agent Builder covers browser prototyping.
+### LiveKit Agents: open-source media server + telephony + worker orchestration
+[LiveKit Agents](https://docs.livekit.io/agents) (Apache-2.0, `livekit-agents@1.9.3` as of December 14, 2026, `~15.6k` GitHub stars) is the strongest foundation when voice is core product IP rather than an internal workflow. Python or Node.js agents join LiveKit rooms as first-class real-time participants with custom turn-detection, multi-agent handoffs, built-in worker load balancing, Kubernetes compatibility, and native SIP telephony. Wire any STT/LLM/TTS via plugins or simplify billing with LiveKit Inference on LiveKit Cloud.
 
-**Verdict:** the choice when voice is core product and you want control over every stage and the unit economics that come with running it. Budget real engineering time; the payoff is a stack you own.
+**Pick it** when high call volume makes buy-side per-minute markups painful, or when you need tight WebRTC + SIP control inside your own product. **Skip it** if you have two weeks to ship a phone receptionist and zero bandwidth to build QA dashboards, call analytics, and monitoring from scratch.
 
-## Pipecat: the open-source pipeline
+### Pipecat: composable Python pipelines without media-server lock-in
+Maintained by Daily under BSD-2-Clause, [Pipecat](https://github.com/pipecat-ai/pipecat) (`v1.18.0` as of December 5, 2026, `~17.8k` GitHub stars) treats voice and multimodal agents as modular Python frame pipelines over WebRTC or WebSocket—meaning you can pair it with Daily, Twilio, or even LiveKit underneath without committing to one media architecture. It ships multi-agent handoffs and fan-out, client SDKs from React/Swift/Kotlin down to C++ and ESP32, Pipecat Flows, the Whisker debugger, optional Pipecat Cloud, and first-class Claude Code scaffolding skills (`claude plugin marketplace add pipecat-ai/skills`). See [how to build a voice agent](/guides/voice/build-a-voice-agent) for the exact pipeline stages and turn-taking budget it orchestrates.
 
-Pipecat is "an open-source Python framework for building real-time voice and multimodal conversational agents", BSD-2-Clause, "maintained by Daily and the community", with about 16,700 stars as of October 2026 and v1.13.0 released on 2026-10-19. It composes a pipeline from interchangeable STT, LLM and TTS pieces over WebSocket or WebRTC transports, supports "a full multi-agent system where specialists hand off, fan out in parallel, and coordinate over a shared bus", and ships client SDKs from JavaScript and React to Swift, Kotlin, C++ and ESP32. Around it sit `pipecat init quickstart`, Pipecat Flows, the Whisker debugger and Pipecat Cloud. It is also the most coding-agent-friendly entry: Pipecat Skills install into Claude Code with `claude plugin marketplace add pipecat-ai/skills`, and `pipecat init` lets Claude Code or Codex build the project for you.
+**Pick it** for Python-native AI teams building custom multimodal pipelines, hardware/IoT voice clients, or transport-independent agents. **Skip it** if your backend is TypeScript/Node or you want turnkey contact-center ops out of the box.
 
-**Verdict:** the build-side choice when the pipeline is your differentiation and you do not want to adopt a media-server worldview. It pairs with LiveKit or other transports underneath; the [voice agent pipeline](/guides/voice/build-a-voice-agent) guide walks through the stages it orchestrates.
+### OpenAI Realtime API: raw speech-to-speech, zero ops wrapper
+Calling the [OpenAI Realtime API](https://developers.openai.com/api/docs/guides/realtime) directly (`gpt-realtime-2.1` over browser WebRTC, server WebSocket, or direct SIP through a trunking provider like Twilio, with native MCP and function calling) strips out intermediate STT/TTS hops and third-party orchestrator fees. (Note: OpenAI's GA interface supersedes the earlier beta Realtime schema—migrate legacy integrations before building new flows.)
 
-## ElevenLabs Agents (ElevenAgents): voices first
+What it deliberately leaves out is every operations feature above: no visual flow editor, no regression test runner, no call QA, and no campaign dialer.
 
-ElevenLabs renamed Conversational AI to "ElevenLabs Agents" on 2025-09-03, and as of October 2026 its product page and docs brand it "ElevenAgents"; we found no dated announcement for that second name. The product promises agents "in 90+ languages" across "telephony, web, mobile, WhatsApp, SMS, email, and chat", with native connectors for Twilio, Genesys, Zendesk and Salesforce and a SIP trunk option. It is "LLM agnostic - bring your own model, call a frontier model via API, or use our hosted, domain-tunable models", reaches external systems "through MCP, APIs, and webhooks", and agents can be created and updated "from any MCP client". The voices are the draw: a library of over 16,000, cloning and design, and models built in-house. Compliance covers SOC 2 Type II, ISO 27001, PCI DSS Level 1, HIPAA and GDPR, with zero-retention mode and US, EU and India data residency.
+**Pick it** for low-latency in-app voice assistants where you already own the frontend/monitoring and only want OpenAI speech-to-speech models. **Skip it** for multi-team phone operations unless you wrap it inside Retell, Vapi, LiveKit, or Pipecat.
 
-**Verdict:** the buy-side pick when voice quality and multilingual reach are the product requirement, and a strong option when you already pay ElevenLabs for TTS. For voice-quality comparisons, see the [TTS API roundup](/guides/voice/best-tts-apis-2026).
+## Fast decision rules
 
-## OpenAI Realtime API: the model, not the platform
-
-The Realtime API is how you "build a speech-to-speech voice agent" on OpenAI's models directly; the documentation sample uses `gpt-realtime-2.1`, which takes text, audio and image in and returns text and audio. Sessions run "over WebRTC in the browser or WebSocket on the server", and a phone number can reach the API over SIP through "a SIP trunking provider (e.g., Twilio)". Tools come from "functions, MCP servers, and connectors". The API is generally available, and OpenAI tells integrations built on the earlier interface to migrate.
-
-What it lacks is everything the platforms above sell: campaigns, QA, live monitoring, flow builders, regression tests. That is why Retell lists "GPT Realtime 2.1" and "GPT Realtime mini" as speech-to-speech options and Open WebUI's v0.12.0 realtime calls run on it.
-
-**Verdict:** build on it directly if you want the fewest moving parts, OpenAI models and your own operations tooling; otherwise reach it through a platform.
-
-## How to choose
-
-- **Developers own the agent and you want to ship this week:** Vapi. Keep the assistant in git and swap models.
-- **An operations team will run the agent after launch:** Retell AI. Use the flow builder, simulation and QA, and stay on its model list.
-- **A regulated buyer wants one accountable vendor and dedicated infrastructure:** Bland AI. Accept that the LLM is Bland's, and plan the November 15 migration if you are on pathways today.
-- **Voice is the product and you want to own the stack:** LiveKit Agents for the full open-source platform with telephony, Pipecat for a pipeline framework that leaves transport choices open.
-- **Voice quality and languages are the requirement:** ElevenLabs Agents.
-- **You want the fewest moving parts on OpenAI models:** the Realtime API directly, with SIP for phones.
-- **You need Claude specifically:** Retell lists Claude models, Vapi mixes Anthropic with any STT and TTS, ElevenLabs is LLM-agnostic, and both open-source frameworks take it through plugins.
-
-Whatever you choose, cost it with platform fee, model pass-through and telephony as separate line items; a headline per-minute number hides the comparison.
+- **Developers own prompts and tests in git + want model freedom:** Vapi.
+- **Operations team owns call flows, campaigns, and QA:** Retell AI (stay on Retell's native model dropdown so simulations and batch QA keep working).
+- **Regulated enterprise demanding one vertical vendor + dedicated infra:** Bland AI.
+- **Multilingual voice realism across 90+ languages and channels:** ElevenLabs Agents.
+- **High-volume voice product where you want to own unit economics and SIP/WebRTC:** LiveKit Agents (`v1.9.3`) for full media-server + telephony, or Pipecat (`v1.18.0`) for transport-agnostic Python pipelines.
+- **Minimum moving parts on OpenAI speech-to-speech inside your own app:** OpenAI Realtime API directly.
 
 ## Continue exploring
 
-- [How to build a voice agent](/guides/voice/build-a-voice-agent) covers the pipeline, the latency budget and turn-taking.
-- [Realtime voice agents](/guides/voice/realtime-voice-apis) goes deeper on the build, assemble and buy postures.
-- The [TTS API](/guides/voice/best-tts-apis-2026) and [STT API](/guides/voice/best-stt-apis-2026) roundups cover the providers the open frameworks orchestrate, including [Cartesia](/tools/cartesia) and [Deepgram](/tools/deepgram).
-- The [voice-agent-engineer](/agents/data-ai/voice-agent-engineer) agent builds the self-hosted loop end to end.
+- [How to build a voice agent](/guides/voice/build-a-voice-agent) — Pipeline stages, latency budgets, and interruption handling.
+- [Realtime voice agents](/guides/voice/realtime-voice-apis) — Deep dive on cascaded vs. speech-to-speech and build/assemble/buy trade-offs.
+- [Best TTS APIs](/guides/voice/best-tts-apis-2026) and [Best STT APIs](/guides/voice/best-stt-apis-2026) — Compare the speech providers open frameworks orchestrate, including [Cartesia](/tools/cartesia) and [Deepgram](/tools/deepgram).
+- [voice-agent-engineer](/agents/data-ai/voice-agent-engineer) — Installable Claude Code agent for scaffolding and debugging self-hosted voice loops.

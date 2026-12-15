@@ -1,11 +1,12 @@
 ---
 title: "Best Spec-Driven Development Tools in 2026"
-description: "GitHub Spec Kit, Kiro, OpenSpec, Taskmaster, BMAD Method, Agent OS and cc-sdd compared on workflow, artifacts, agent support and how much process each adds."
+description: "GitHub Spec Kit, Kiro, OpenSpec, Taskmaster, BMAD Method v7, Agent OS, and cc-sdd compared on brownfield fit, release velocity, context cost, and overhead."
 seoTitle: "Best Spec-Driven Development Tools 2026: Spec Kit, Kiro, OpenSpec"
-seoDescription: "Best spec-driven development tools in 2026: GitHub Spec Kit, Kiro, OpenSpec, Taskmaster and BMAD Method compared on the spec, plan and tasks loop."
+seoDescription: "Compare GitHub Spec Kit v1.5, Kiro, OpenSpec v2.4, BMAD Method v7, Taskmaster, Agent OS, and cc-sdd on greenfield vs brownfield workflows and real overhead."
 author: "Imtiaz Rayhan"
 date: 2026-11-18
-reviewed: 2026-11-22
+updated: 2026-12-15
+reviewed: 2026-12-15
 color: "green"
 depth: standard
 topics: ["ai-agents-systems", "workflow-prompting"]
@@ -13,24 +14,25 @@ audience: ["developers"]
 tags: ["comparison", "spec-driven", "sdd", "workflow", "coding-agents", "best-of"]
 featured: false
 keywords: ["spec-driven development tools", "best spec-driven development tools", "spec kit vs kiro", "openspec", "bmad method", "taskmaster ai"]
-summary: "GitHub Spec Kit is the best spec-driven development tool for most teams: open source, integrated with 40+ agents including Claude Code, and covering the whole spec, plan, tasks and implement loop. Pick Kiro for specs inside an IDE, OpenSpec for changes to existing codebases, Taskmaster for PRD-to-task tracking, and BMAD Method for a full agile method."
+summary: "Skip SDD toolkits for 40-line bug fixes—native plan mode is faster. For multi-file features, GitHub Spec Kit (v1.5.1, MIT) is the agent-agnostic default, OpenSpec (v2.4.1) wins on brownfield repos, Kiro builds EARS specs and property checks into an IDE, BMAD Method v7.2 shipped GA as agent skills, and Taskmaster has stalled since April 2026."
 keyTakeaways:
-  - "Every tool here runs some version of the same loop: write the spec (what and why), derive a plan (how), break it into tasks, implement, then check the result against the spec."
-  - "GitHub Spec Kit reached v1.0.0 on August 21, 2026. In Claude Code its commands install as skills you invoke as /speckit-specify; the dotted /speckit.specify form is now reference notation."
-  - "Kiro builds specs into its IDE, CLI, web and mobile apps, with requirements written in EARS notation; property-based correctness checks run in the IDE only."
-  - "OpenSpec is built for brownfield work: each change gets its own proposal, spec deltas, design and tasks under openspec/changes/."
-  - "Taskmaster and BMAD Method sit at the edges. Taskmaster starts from a PRD and manages tasks; BMAD is a full agile method whose V7 is still preview alpha as of November 2026."
+  - "Spec-driven development fails when teams apply greenfield ceremony to small bug fixes or let monolithic specs drift from merged PRs—match tool weight to change size."
+  - "GitHub Spec Kit (v1.5.1 as of Dec 15, 2026, ~155.7k stars, MIT) is the default across 40+ agents including Claude Code, where commands install as hyphenated skills (/speckit-specify, /speckit-converge)."
+  - "OpenSpec (v2.4.1, ~77.2k stars, MIT) beats Spec Kit on mature brownfield repos by scoping each change to isolated delta folders under openspec/changes/ rather than one sprawling spec."
+  - "BMAD Method V7 graduated from alpha to GA (v7.2.1 on Dec 7, 2026, ~56.8k stars), shipping modular Agent Skills for teams wanting a full agile workflow."
+  - "Kiro builds EARS-notation specs directly into its IDE, CLI, web, and mobile apps—though its property-based Correctness checks run inside the Kiro IDE only."
+  - "Taskmaster (~28.6k stars, MIT WITH Commons-Clause) has had no npm release since v0.43.1 (March 31, 2026) and no commits since April 23, 2026—and its default MCP mode burns ~21,000 tokens unless trimmed."
 faq:
   - q: "What is the best spec-driven development tool?"
-    a: "For most teams, GitHub Spec Kit. It is MIT-licensed, free, works inside the coding agent you already use, with more than 40 agent integrations including Claude Code, GitHub Copilot and Codex, and covers the full loop from constitution and spec through plan, tasks, implementation and a converge step that checks the work against the artifacts. Choose Kiro if you want specs built into the editor, and OpenSpec if most of your work changes an existing codebase."
+    a: "For most teams keeping their current coding agent, GitHub Spec Kit (v1.5.1, MIT, 40+ integrations) covers the full constitution → spec → plan → tasks → implement → converge loop. Choose OpenSpec (v2.4.1) if most work is incremental changes in a mature brownfield repo, Kiro if you want specs and property-based checks built into a dedicated IDE, or skip toolkits entirely and use Claude Code plan mode for small-to-medium tickets."
   - q: "What is the difference between Spec Kit and Kiro?"
-    a: "Spec Kit is a toolkit that adds spec-driven commands to an agent you already use; Kiro is a coding product with specs built in. Spec Kit produces markdown artifacts such as spec.md, plan.md and tasks.md through slash commands or skills. Kiro generates requirements.md (or bugfix.md), design.md and tasks.md inside its own IDE, CLI, web and mobile apps, writes requirements in EARS notation, and in the IDE can check code against them with property-based tests."
+    a: "Spec Kit is an open-source toolkit that drops Markdown workflows (spec.md, plan.md, tasks.md) into Claude Code, Codex, Copilot, or 40+ other agents. Kiro is a proprietary coding product with EARS-notation specs (requirements.md or bugfix.md, design.md, tasks.md) native to its IDE, CLI, web, and mobile surfaces—including IDE-only property-based Correctness tests."
   - q: "How do I use Spec Kit with Claude Code?"
-    a: "Install the CLI with uv tool install specify-cli, then run specify init my-project --integration claude. Spec Kit installs its commands as Claude Code skills under .claude/skills/speckit-<command>/SKILL.md, and you invoke them with a hyphen: /speckit-constitution, /speckit-specify, /speckit-plan, /speckit-tasks, /speckit-implement and /speckit-converge. The dotted names in Spec Kit's docs, such as /speckit.specify, are reference notation."
+    a: "Install via uv tool install specify-cli (or pin a release tag for team consistency), then run specify init my-project --integration claude. Spec Kit writes Claude Code skills to .claude/skills/speckit-<command>/SKILL.md invoked with hyphens: /speckit-constitution, /speckit-specify, /speckit-plan, /speckit-tasks, /speckit-implement, and /speckit-converge. Dotted names like /speckit.specify in the docs are reference notation."
   - q: "Which spec-driven tool works best on an existing codebase?"
-    a: "OpenSpec is designed for it. Its stated philosophy includes 'built for brownfield not just greenfield', and it organizes work as changes: each one gets a proposal.md, spec deltas, a design.md and a tasks.md under openspec/changes/, which you then apply and archive. That fits incremental work on a mature codebase better than a single up-front spec."
-  - q: "Is Taskmaster a spec-driven development tool?"
-    a: "Partly. Taskmaster does not help you write the spec; it starts from a product requirements document, parses it into tasks with dependencies, scores their complexity, expands them into subtasks and tells your agent what to work on next. Teams often pair it with a separate spec step. Note its license is MIT WITH Commons-Clause and its last release was 0.43.1 on March 31, 2026."
+    a: "OpenSpec. Rather than maintaining one giant up-front specification that goes stale after three sprints, OpenSpec scopes each feature or refactor into its own openspec/changes/ directory with proposal.md, spec deltas, design.md, and tasks.md that you apply and archive cleanly."
+  - q: "Is Taskmaster still actively maintained?"
+    a: "Activity has stalled as of December 2026: Taskmaster's last release was 0.43.1 on March 31, 2026 and its last default-branch commit was April 23, 2026. It also uses MIT WITH Commons-Clause (restricting commercial hosting/resale) and starts from an existing PRD rather than authoring specs."
 sources:
   - title: "github/spec-kit"
     url: "https://github.com/github/spec-kit"
@@ -68,91 +70,107 @@ sources:
 related: ["tool:spec-kit", "tool:kiro", "tool:taskmaster", "guide:spec-driven-development", "glossary:spec-driven-development", "skill:spec-writer", "command:spec", "agent:spec-implementer", "command:plan-feature", "command:breakdown-task"]
 ---
 
-**GitHub Spec Kit is the best spec-driven development tool for most teams in 2026.** It is open source, it works inside the coding agent you already use, and it covers the whole loop from spec to plan to tasks to implementation, with a final step that checks the code against the spec. [Kiro](/tools/kiro) is the pick if you want specs built into the editor rather than added to it. OpenSpec suits teams whose work is mostly changes to an existing codebase. [Taskmaster](/tools/taskmaster) is narrower: it turns a PRD into a tracked task list. BMAD Method packages a whole agile development method for teams that want more structure. Agent OS and cc-sdd are lighter add-ons for standards and long-running implementation.
+Every coding agent looks productive until you let it improvise across twelve files from a two-sentence prompt. You spend twenty minutes unwinding wrong schema assumptions, missed edge cases, and duplicated helpers—then realize it would have taken four minutes to write down the contract first.
 
-## The spec → plan → tasks loop
+That is the entire point of [spec-driven development](/guides/workflow/spec-driven-development) (SDD): shifting review effort up front into a small, checkable Markdown specification before a single source file changes. Yet SDD toolkits fail just as easily in the opposite direction—turning a 40-line bug fix into 1,200 lines of spec ceremony that takes longer to review than the diff, or letting a monolithic `spec.md` rot three sprints after launch.
 
-Our [spec-driven development workflow](/guides/workflow/spec-driven-development) moves your effort from correcting an agent mid-flight to writing down what you want first. GitHub's launch post for Spec Kit put it as "moving from 'code is the source of truth' to 'intent is the source of truth.'" Whatever the tool, the loop has the same stages:
+The seven tools below split cleanly along three real engineering fault lines: **existing agent vs. dedicated IDE**, **greenfield specs vs. brownfield change deltas**, and **active velocity vs. stalled maintenance** as of December 15, 2026.
 
-1. **Specify.** Describe what to build and why: user stories, constraints and acceptance criteria. Spec Kit's `specify` step deliberately leaves out the tech stack, and Kiro writes requirements in EARS form ("WHEN [condition/event] THE SYSTEM SHALL [expected behavior]").
-2. **Plan.** The agent proposes the how (architecture, components, data, trade-offs) and you review it before any code exists.
-3. **Tasks.** The plan becomes small, ordered tasks with checkable outcomes, sized for one focused session each.
-4. **Implement.** The agent works through the tasks against the spec.
-5. **Verify.** Check the result against the artifacts. Spec Kit's `converge` step and Kiro's correctness checks both do this.
+## The loop—and when to skip toolkits completely
 
-An article on Martin Fowler's site sorts tools into three levels: spec-first (write the spec, then use it for the task), spec-anchored (keep the spec after the task is done) and spec-as-source (humans edit only the spec). Most tools below are spec-first or spec-anchored. Tessl, which explored spec-as-source in 2025, has since repositioned as a "Software Factory" and no longer documents a spec-driven workflow, so it is not covered here. The [spec-driven development](/glossary/spec-driven-development) entry has the short definition.
+Every tool here implements some variation of five stages:
+1. **Specify** what changes and why (user stories, constraints, acceptance criteria—intentionally deferring implementation details; Kiro formalizes these in EARS syntax: *WHEN condition, THE SYSTEM SHALL behavior*).
+2. **Plan** architecture, data shapes, and trade-offs for human sign-off before coding starts.
+3. **Tasks** broken into small, verifiable slices sized for a single clean context window.
+4. **Implement** against the agreed spec and plan.
+5. **Verify** the resulting diff back against the spec (Spec Kit's `converge`, Kiro's IDE property-based Correctness checks).
 
-Three questions separate the tools below. Where does the spec live: inside the agent you already use, or inside a separate product? Does the tool assume a new project, or changes to an existing one? And how much process does it add on top of the loop? Keep those in mind as you read; the answers matter more than feature lists.
+Martin Fowler's taxonomy splits SDD into *spec-first* (write spec, implement), *spec-anchored* (keep specs updated with code), and *spec-as-source* (edit only specs; note Tessl explored spec-as-source in 2025 before pivoting into a Software Factory and dropping public SDD docs). Everything active below is spec-first or spec-anchored—see the [spec-driven development glossary entry](/glossary/spec-driven-development) for the core model.
 
-## The summary table
+**Before installing any CLI below, apply one threshold rule:** if the change touches fewer than ~5 files with no schema or API contract change, skip SDD toolkits altogether. Native plan mode plus AgentsCamp's lightweight [plan-feature](/commands/plan/plan-feature) and [breakdown-task](/commands/plan/breakdown-task) commands add zero template bloat and keep diffs moving. Reach for a full toolkit once changes cross service boundaries, involve multiple engineers, or span multi-session agent runs.
 
-| Tool | Form | Main artifacts | Works with | License |
-| --- | --- | --- | --- | --- |
-| [GitHub Spec Kit](/tools/spec-kit) | CLI plus agent commands or skills | constitution, spec, plan, tasks | 40+ integrations, including Claude Code, Copilot, Codex | MIT |
-| [Kiro](/tools/kiro) | IDE, CLI, web and mobile product | requirements.md (or bugfix.md), design.md, tasks.md | Kiro's own agent | Proprietary |
-| OpenSpec | CLI plus agent skills | proposal.md, specs/, design.md, tasks.md per change | 30+ tools | MIT |
-| [Taskmaster](/tools/taskmaster) | CLI plus MCP server | PRD, task graph with subtasks | Any MCP client; Cursor, Windsurf, VS Code rules | MIT WITH Commons-Clause |
-| BMAD Method | Installer (v6) or agent skills (V7) | Agile development workflows | Coding agents | MIT plus trademark notice |
-| Agent OS | Standards and spec system | Codebase standards, specs | Coding agents | MIT |
-| cc-sdd | SDD harness of agent skills | Approved specs, then implementation | Claude Code, Codex, Cursor, Copilot and more | MIT |
+## The seven tools at a glance (December 2026)
 
-## GitHub Spec Kit
+| Tool | Form | Artifacts | Live pulse (Dec 2026) | License | Best for |
+| --- | --- | --- | --- | --- | --- |
+| [GitHub Spec Kit](/tools/spec-kit) | CLI + agent skills (40+ agents) | `constitution`, `spec`, `plan`, `tasks` | `v1.5.1` (Dec 15, `~155.7k` stars) | MIT | Default loop inside your current agent |
+| [Kiro](/tools/kiro) | Dedicated IDE, CLI, web, mobile | `requirements`/`bugfix`, `design`, `tasks` | Active commercial product | Proprietary | All-in-one IDE + EARS + property tests |
+| OpenSpec | CLI + agent skills (30+ tools) | Per-change `proposal`, deltas, `design`, `tasks` | `v2.4.1` (Dec 12, `~77.2k` stars) | MIT | Brownfield changes in mature repos |
+| BMAD Method | Agent skills (V7 GA) or installer (v6) | Full multi-role agile workflows | `v7.2.1` (Dec 7, `~56.8k` stars) | MIT + trademark notice | Teams wanting structured agile roles |
+| [Taskmaster](/tools/taskmaster) | CLI + MCP server | PRD → dependency task graph | `0.43.1` (Mar 31; last commit Apr 23; `~28.6k`*) | **MIT + Commons-Clause** | PRD-to-subtask tracking (watch stall) |
+| Agent OS | Standards + spec templates | House standards + specs | `v3.0.0` (Jan 20, `~5.7k` stars) | MIT | Injecting persistent repo conventions |
+| cc-sdd | Lightweight SDD skills harness | Approved specs → long-running loops | `v3.1.0` (Sept 23, `~3.8k` stars) | MIT | Minimal unattended spec execution |
 
-Spec Kit is GitHub's open-source toolkit, launched in September 2025. It reached v1.0.0 on August 21, 2026, and v1.4.3 is the latest release as of November 2026. It is MIT-licensed, had about 151,000 GitHub stars as of November 2026, and needs "Python 3.11+, uv, and a supported AI coding agent on Linux, macOS, or Windows". The core commands, in Spec Kit's reference notation, are `/speckit.constitution`, `/speckit.specify`, `/speckit.plan`, `/speckit.tasks`, `/speckit.implement` and the newer `/speckit.converge`, which will "assess implementation against the artifacts and append remaining work". Optional gates `/speckit.clarify`, `/speckit.analyze` and `/speckit.checklist` catch vague or inconsistent specs.
+## 1. GitHub Spec Kit: the agent-agnostic default
 
-The 1.x line changed how you call these in Claude Code. Spec Kit installs them as skills at `.claude/skills/speckit-<command>/SKILL.md`, and you invoke them with a hyphen:
+[GitHub Spec Kit](/tools/spec-kit) (`v1.5.1` shipped December 15, 2026, `~155.7k` GitHub stars, MIT) has become the ecosystem baseline across 41 named coding agents (Claude Code, Codex, GitHub Copilot, Cursor, OpenCode, and more). Built on Python 3.11+ and `uv`, it runs the full loop from `/speckit.constitution` through `specify`, `plan`, `tasks`, `implement`, and `converge` (which diffs actual code against the spec and appends remaining gaps), plus optional `/speckit.clarify`, `analyze`, and `checklist` gates and bundled extensions for GitHub issues (`taskstoissues`) and bug fixing.
+
+Watch one syntax detail that trips up Claude Code users: since 1.x, Spec Kit installs its workflows as Claude Code skills under `.claude/skills/speckit-<command>/SKILL.md` invoked with **hyphens**, not dots (Copilot also defaults to hyphens; Codex uses `$speckit-specify`):
 
 ```bash
 uv tool install specify-cli
 specify init my-project --integration claude
-# then, in Claude Code:
+# In Claude Code (pin a release tag on team repos so templates stay identical):
 # /speckit-constitution → /speckit-specify → /speckit-plan → /speckit-tasks → /speckit-implement → /speckit-converge
 ```
 
-Copilot uses the same hyphenated form by default, and Codex uses `$speckit-specify`. PyPI is now an official install channel, and if you want a fixed version you can install from a release tag instead with `--from git+https://github.com/github/spec-kit.git@vX.Y.Z`. Pin one for team projects, because templates change between releases. The integrations directory lists 41 named agents. Turning tasks into GitHub issues (`taskstoissues`) now lives in a GitHub extension rather than in the core commands, and the project also ships bundled extensions for bug fixing and idea assessment, plus presets, workflows, bundles and catalogs.
+Pin a release tag via `--from git+https://github.com/github/spec-kit.git@v1.5.1` on shared team repositories—Spec Kit ships template revisions quickly, and mixed team versions produce noisy diff churn.
 
-**Verdict:** the default. It is free, agent-agnostic, and the most complete expression of the loop.
+**Pick it** as your default SDD toolkit when you want MIT open source inside the coding agent you already use. **Skip it** if your repo is a 10-year-old brownfield monolith where per-change delta folders fit better than top-level specs.
 
-## Kiro specs
+## 2. OpenSpec: built for brownfield codebases that never stop moving
 
-Kiro is a coding product with specs built in. Its docs define specs as "structured artifacts that formalize the development process", and every spec produces `requirements.md` (or `bugfix.md` for bugs), `design.md` and `tasks.md`. Feature specs come in "two workflow variants: Requirements-First and Design-First", and there is also a Quick Spec option. Requirements use EARS notation. Specs work across Kiro's IDE, CLI, web and mobile apps, and tasks run in dependency "waves". Two features vary by surface: Analyze Requirements runs in the IDE and CLI, while Correctness, which uses property-based testing, runs only in the IDE.
+Single up-front specifications break down on mature repositories: by the fourth sprint, nobody updates the original `spec.md`, and agents start trusting stale prose over actual code. OpenSpec from Fission AI (`v2.4.1` as of December 12, 2026, `~77.2k` stars, MIT) solves that by modeling work as **scoped changes** under `openspec/changes/`, each carrying its own `proposal.md`, `specs/` deltas, `design.md`, and `tasks.md`. You drive changes through `/openspec-explore`, `/openspec-propose`, `/openspec-apply-change`, and `/openspec-archive-change` across 30+ coding tools.
 
-**Verdict:** the best fit if you want one product that owns the spec, the agent and the checks, and you are happy to work in Kiro rather than your current agent.
+Install via `npm install -g @fission-ai/openspec@latest` (requires Node.js 22.20.0+) or `brew install openspec`, then run `openspec init` (note anonymous telemetry is on by default and can be disabled).
 
-## OpenSpec
+**Pick it** for active production repositories where every week brings incremental changes rather than greenfield rewrites. **Skip it** if your org already standardizes on GitHub Spec Kit and wants one shared template ecosystem.
 
-OpenSpec, from Fission AI, organizes spec work as changes. Each change gets a `proposal.md`, a `specs/` folder, a `design.md` and a `tasks.md` under `openspec/changes/`. You work through them with agent skills: `/openspec-explore`, `/openspec-propose`, `/openspec-apply-change` and `/openspec-archive-change`. Its stated philosophy is "fluid not rigid · iterative not waterfall · … built for brownfield not just greenfield", and it says "we support 30+ tools". It is MIT-licensed, at v2.1.1 as of November 2026, with about 75,000 stars as of November 2026. Install it with `npm install -g @fission-ai/openspec@latest` (Node.js 22.20.0 or higher), Homebrew (`brew install openspec`) or its install script, then run `openspec init`. Its Stores feature is in beta as of November 2026. It collects anonymous telemetry, which you can opt out of.
+## 3. Kiro: specs, EARS notation, and property checks inside one IDE
 
-**Verdict:** the strongest choice for incremental changes to a mature codebase, where one up-front spec would go stale.
+[Kiro](/tools/kiro) takes the vertical route: instead of bolting Markdown scripts onto Claude Code or Cursor, specs are native primitives across Kiro's IDE, CLI, web, and mobile apps. Every feature or fix generates `requirements.md` (or `bugfix.md`), `design.md`, and `tasks.md`—supporting Requirements-First, Design-First, and Quick Spec variants—with requirements written in unambiguous **EARS notation** and tasks executing in dependency waves.
 
-## Taskmaster
+Check one surface split before standardizing on Kiro's CLI: **Analyze Requirements** works in both IDE and CLI, whereas **Correctness** (generating property-based tests directly from your spec) runs **in the Kiro IDE only**.
 
-Taskmaster (npm `task-master-ai`) starts where a PRD ends. Put the PRD at `.taskmaster/docs/prd.txt`, run `task-master parse-prd`, and it produces tasks with dependencies. `analyze-complexity` and `expand` then split the heavy ones into subtasks, and `next` tells the agent what to do. It runs as a CLI and as an MCP server, so [Claude Code](/tools/claude-code) can call it directly, and its tool-loading modes cut the MCP server's footprint from about 21,000 tokens to about 5,000. Its license is MIT WITH Commons-Clause, which bars selling it or offering it as a hosted service. It also supports three model roles (main, research and fallback), and its Claude Code provider needs no API key, only the Claude Code CLI. Development has slowed: the last release was 0.43.1 on March 31, 2026.
+**Pick it** if you are willing to switch editors for tight spec-to-code UI integration and IDE property-based verification. **Skip it** if your engineering org is standardized on Claude Code, Codex CLI, or VS Code + Cline/Kilo Code and will not adopt another proprietary IDE.
 
-**Verdict:** useful if your team already writes PRDs and wants task tracking the agent can follow. Pair it with a separate spec step, and watch its release activity.
+## 4. BMAD Method: full agile agent roles (V7 now GA)
 
-## BMAD Method
+BMAD Method (`v7.2.1` shipped December 7, 2026 after V7 graduated from alpha on November 29, `~56.8k` stars; MIT code with a trademark notice on the BMAD names) packages an entire multi-role agile methodology—analyst, architect, PM, scrum master, developer, QA—as agent workflows. While the legacy v6 line installed via `npx bmad-method install` (Node 20.12+, Python 3.10+, `uv`), **V7 ships natively as composable Agent Skills** (`npx skills add bmad-code-org/BMAD-METHOD/skills/core-tools --skill '*'` and `skills/method`), cutting setup friction substantially compared to v6.
 
-BMAD Method describes itself as "Agile Ai Driven Development": a whole development method delivered as workflows for your agent, not a single command set. The stable line is v6.12, installed with `npx bmad-method install`, which needs Node.js 20.12 or later, Python 3.10 or later and uv. The README says "BMad is free and open source, with no paywalled workflows". The code is MIT, but the names "BMad" and "BMad Method" carry a trademark notice. V7, which installs as skills (`npx skills add bmad-code-org/BMAD-METHOD/skills/core-tools --skill '*'`, then the same command for `skills/method`), is still preview alpha as of November 2026, even though the README gave mid-November 2026 as its target.
+The trade-off is pure process weight: BMAD gives you structured handoffs across personas, which feels thorough on greenfield multi-week products and suffocating on routine two-day tickets.
 
-**Verdict:** for teams that want to adopt a whole agile method, not just a spec step. Stay on the stable v6 line until V7 ships.
+**Pick it** for larger greenfield builds or non-engineering product teams that explicitly want guided agile ceremony via V7 skills. **Skip it** if your senior engineers already have crisp ticket hygiene and just want a lightweight spec-and-task checkpoint.
 
-## Agent OS and cc-sdd
+## 5. Taskmaster: PRD-to-task graph, stalled velocity, heavy MCP default
 
-Two smaller projects fill specific gaps. Agent OS, from Builder Methods, is "a system for injecting your codebase standards and writing better specs for spec-driven development". It is MIT, and its latest release is v3.0.0 from January 2026. cc-sdd aims to "turn approved specs into long-running autonomous implementation", as "a minimal, adaptable SDD harness with Agent Skills for Claude Code, Codex, Cursor, Copilot, Windsurf, OpenCode, Gemini CLI, and Antigravity". It is MIT, at v3.1.0 from September 2026.
+[Taskmaster](/tools/taskmaster) (`task-master-ai`, `~28.6k` stars) starts *after* a PRD exists: drop `.taskmaster/docs/prd.txt`, run `task-master parse-prd`, score hard tickets with `analyze-complexity`, split them with `expand`, and let agents pull `next` tasks over CLI or MCP (with main/research/fallback model roles, including a keyless Claude Code CLI backend).
 
-**Verdict:** add Agent OS when your specs keep missing house conventions, and cc-sdd when approved specs should run unattended for longer.
+Three concrete caveats argue against adopting it fresh in December 2026:
+1. **Stalled maintenance:** the last npm release was `0.43.1` on March 31, 2026, and the last default-branch commit was April 23, 2026 (updating retired doc links).
+2. **Startup token bloat:** its default MCP server consumes roughly **~21,000 tokens** of tool schemas unless you switch to trimmed tool-loading modes (~5,000 tokens).
+3. **Restrictive license:** **MIT WITH Commons-Clause** forbids selling or hosting it commercially.
 
-## How to choose
+**Pick it** only if you already have a working PRD-driven Taskmaster workflow you don't want to migrate. **Skip it** for new setups—GitHub Spec Kit and OpenSpec are actively maintained under pure MIT with far lower context overhead.
 
-- **You want one default that works in your current agent.** Spec Kit.
-- **You want specs, agent and checks in one product.** Kiro.
-- **Most of your work changes an existing codebase.** OpenSpec.
-- **You already write PRDs and need task tracking.** Taskmaster.
-- **You want a whole agile method, not just a spec step.** BMAD Method, on the stable v6 line.
-- **Your specs ignore house conventions.** Add Agent OS to whichever tool you pick.
-- **You only need spec, plan and tasks for medium-sized work in Claude Code.** Skip the toolkits and use plan mode with the [plan-feature](/commands/plan/plan-feature) and [breakdown-task](/commands/plan/breakdown-task) commands.
+## 6. Agent OS and cc-sdd: targeted add-ons
+
+Two compact MIT projects solve narrower slices of the loop:
+- **Agent OS** (Builder Methods, `v3.0.0` Jan 2026, `~5.7k` stars) focuses on injecting reusable codebase standards and architectural conventions so generated specs stop contradicting house style.
+- **cc-sdd** (gotalab, `v3.1.0` Sept 2026, `~3.8k` stars) provides a minimal Agent Skills harness designed specifically for turning approved specs into longer-running autonomous implementation loops across Claude Code, Codex, Cursor, Copilot, OpenCode, Gemini CLI, and Antigravity.
+
+**Pick** Agent OS if specs repeatedly miss team coding standards, or cc-sdd if you want a slim skills-only harness without Python/`uv` dependencies. **Skip** both if Spec Kit's constitution + implement loop already covers your needs cleanly.
+
+## Fast selection rules
+
+- **Default for most teams keeping Claude Code, Codex, Copilot, or OpenCode:** GitHub Spec Kit (`v1.5.1`, pin the tag).
+- **Mature brownfield codebases shipping incremental PRs every week:** OpenSpec (`v2.4.1`).
+- **Dedicated IDE with EARS specs and property-based checks:** Kiro.
+- **Full agile multi-role ceremony on greenfield builds:** BMAD Method (`v7.2.1` Agent Skills).
+- **Small-to-medium changes (<5 files, no schema changes):** Skip SDD toolkits completely—use native plan mode with [plan-feature](/commands/plan/plan-feature) and [breakdown-task](/commands/plan/breakdown-task).
 
 ## Continue exploring
 
-The method matters more than the tool. [Spec-Driven Development with AI Agents](/guides/workflow/spec-driven-development) explains when specs pay off and when they are theater. If you would rather assemble the loop from installables inside Claude Code, start with the [spec-writer](/skills/workflow/spec-writer) skill, the [/spec](/commands/plan/spec) command and the [spec-implementer](/agents/core-development/spec-implementer) agent. The tool pages for [Spec Kit](/tools/spec-kit), [Kiro](/tools/kiro) and [Taskmaster](/tools/taskmaster) carry setup details.
+- [Spec-Driven Development with AI Agents](/guides/workflow/spec-driven-development) — When specs save hours versus when they become bureaucracy.
+- Build a lighter native Claude Code loop with AgentsCamp installables: [spec-writer](/skills/workflow/spec-writer) skill, [/spec](/commands/plan/spec) command, and [spec-implementer](/agents/core-development/spec-implementer) agent.
+- Setup & plan details on [Spec Kit](/tools/spec-kit), [Kiro](/tools/kiro), and [Taskmaster](/tools/taskmaster).

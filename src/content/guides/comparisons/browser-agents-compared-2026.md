@@ -1,50 +1,50 @@
 ---
 title: "Browser Agents in 2026: Browser Use vs Stagehand vs Skyvern vs Playwright MCP"
-description: "Seven ways to give AI a browser — Browser Use, Stagehand, Skyvern, the MCP servers, Claude in Chrome, Browserbase and Firecrawl — compared with a verdict each."
+description: "Seven ways to give AI a browser—Browser Use, Stagehand v4, Skyvern, Playwright MCP, Chrome DevTools MCP, Claude in Chrome, Browserbase, and Firecrawl—compared."
 seoTitle: "Browser Agents Compared 2026: Browser Use, Stagehand, Skyvern"
-seoDescription: "Browser Use, Stagehand v4, Skyvern, Playwright MCP, Chrome DevTools MCP, Claude in Chrome and Browserbase compared on control, cost, reliability and safety."
+seoDescription: "Compare Browser Use, Stagehand v4, Skyvern, Playwright MCP, Chrome DevTools MCP, Claude in Chrome, and Browserbase on MCP token cost, reliability, and safety."
 author: "Imtiaz Rayhan"
 date: 2026-06-11
-updated: 2026-11-30
-reviewed: 2026-11-30
+updated: 2026-12-15
+reviewed: 2026-12-15
 color: "green"
 topics: ["ai-agents-systems"]
 audience: ["developers"]
 tags: ["browser-agents", "comparison", "best-of", "automation"]
 featured: true
 keywords: ["browser agents 2026", "browser use vs stagehand", "skyvern rpa alternative", "playwright mcp", "ai browser automation"]
-summary: "Browser automation with AI sorts by who is driving: Browser Use for autonomous task-in, result-out agents, Stagehand for engineers composing code with AI primitives, Skyvern for business workflows replacing RPA, the MCP servers for giving an existing coding agent browser hands, Claude in Chrome for your own logged-in browser, and Browserbase for the infrastructure underneath."
+summary: "Never spin up a browser agent when a scrape API will do. When you genuinely need clicks and state, match the tool to who drives: Browser Use for autonomous tasks, Stagehand v4 for engineer-owned scripts, Skyvern for RPA/2FA portals, Playwright/Chrome DevTools MCP (or lighter CLIs) for coding agents, and Claude in Chrome for signed-in sessions."
 keyTakeaways:
-  - "The axis is autonomy versus control: Browser Use figures it out, Stagehand drops to AI only where selectors rot, Skyvern packages workflows, MCP servers lend your agent hands."
-  - "Stagehand is on v4 and no longer depends on Playwright or Puppeteer — it drives Chrome DevTools Protocol directly, with TypeScript, Python and Go SDKs."
-  - "Structure beats pixels for reliability, and the MCP servers lean on it hardest: Playwright MCP works from the accessibility tree, not screenshots."
-  - "Claude in Chrome is now generally available on paid plans and moves this category into the browser you are already logged into."
-  - "If the task is reading the web rather than operating it, a scraping API like Firecrawl is cheaper and more reliable than any agent."
-  - "Every option inherits the same security reality: hostile pages are untrusted input with your session attached, so allowlists and human gates are not optional."
+  - "Check the MCP token bill before wiring both browser servers globally: AgentsCamp's benchmark measures Chrome DevTools MCP at 6,924 startup tokens (33 tools, BSD-3-Clause) and Playwright MCP at 3,940 tokens (25 tools)—10,864 tokens on every turn before you prompt."
+  - "Stagehand v4 (npm v4.5.0, MIT) dropped Playwright/Puppeteer to talk Chrome DevTools Protocol directly across TypeScript, Python, and Go—and removed the autonomous agent() primitive so engineers own the control loop."
+  - "Browser Use (~123.6k stars, v1.0.12, MIT) leads autonomous task-in/result-out execution via a persistent Python REPL over CDP, while Skyvern (~23.7k stars, AGPL-3.0) leads vision-driven RPA workflows with native CAPTCHA and 2FA handling."
+  - "Chrome DevTools MCP (~63.7k stars, BSD-3-Clause) actually leads Playwright MCP (~41.1k stars, Apache-2.0) on GitHub adoption; both now ship lighter CLI/Skill alternatives to avoid permanently bloating coding-agent context."
+  - "Claude in Chrome is GA on paid Claude plans and inherits your live authenticated browser—powerful for one-off workflows, dangerous on banking, payroll, or health portals."
+  - "If the job is reading public web pages rather than mutating state, Firecrawl or an HTTP fetch beats every browser agent on cost, speed, and reliability."
 faq:
   - q: "Which browser agent framework is best?"
-    a: "By job. One-shot autonomous tasks go to Browser Use. Production automations that engineers maintain go to Stagehand. Business workflows with CAPTCHAs and two-factor authentication go to Skyvern. Giving Claude Code or a similar agent browser abilities goes to Playwright MCP for automation or Chrome DevTools MCP for debugging. Operating a site you are already logged into goes to Claude in Chrome. The best framework is the one that matches who drives and what breaks."
-  - q: "Are browser agents reliable enough for production?"
-    a: "Scoped ones are. The reliability ladder runs from deterministic replay at the top, through structure-grounded AI steps in the middle, to pure vision at the bottom. Production deployments narrow the task, verify after consequential actions, and gate anything irreversible behind a human. An agent given an open-ended goal on an unfamiliar site is still a demo."
+    a: "Match the driver. Use Browser Use for one-off autonomous tasks on unfamiliar sites. Use Stagehand v4 for production automations engineers review and maintain in git. Use Skyvern for ops workflows hitting hostile portals with CAPTCHAs and 2FA. Use Playwright MCP (or playwright-cli) to give a coding agent automation hands, Chrome DevTools MCP for live frontend debugging, and Claude in Chrome for ad-hoc tasks inside your signed-in browser."
+  - q: "How many context tokens do Playwright MCP and Chrome DevTools MCP use?"
+    a: "Measured in AgentsCamp's live MCP token overhead benchmark, Playwright MCP exposes 25 tools costing 3,940 startup tokens (o200k), while Chrome DevTools MCP exposes 33 tools costing 6,924 startup tokens—10,864 tokens combined on every turn. That overhead is why both teams now offer on-demand CLI/Skill wrappers alongside their MCP servers."
   - q: "Why not just write Playwright scripts?"
-    a: "If the site is stable and the flow is known, do exactly that. AI layers earn their cost where scripts die: changing layouts, unfamiliar sites, and natural-language variation in the task itself. The mature pattern is hybrid — deterministic wherever possible, AI at the joints — which is precisely what Stagehand's primitives and Skyvern's code generation encode."
-  - q: "Do I need a browser at all?"
-    a: "Often not. If the job is reading public pages, a scraping and search API such as Firecrawl returns clean markdown or JSON without driving a browser, and it costs a fraction of an agent doing the same thing step by step. Reach for a browser agent when the task requires acting: logging in, filling forms, clicking through state."
+    a: "When the target site is stable and you own the selectors, write plain Playwright—every LLM call adds latency, cost, and non-determinism. AI layers earn their keep only where selectors break constantly or inputs vary in natural language, which is why Stagehand v4's hybrid pattern (deterministic code everywhere, act()/extract() at brittle joints) wins in production."
+  - q: "Do I need a browser agent at all?"
+    a: "Often no. Reading public documentation, pricing pages, or search results is a fetch/scraping job—Firecrawl returns clean Markdown or structured JSON at a fraction of the latency and token cost of driving Chromium step by step. Escalate to a browser only for logins, interactive state, or form submission."
   - q: "What is the biggest security risk with browser agents?"
-    a: "Prompt injection from the page itself. Every tool here reads untrusted web content while holding your session, so a hostile page can attempt to redirect the agent's goal. Mitigations are architectural rather than clever prompting: domain allowlists, throwaway browser profiles that carry no valuable cookies, and an explicit human approval step before anything that spends money or sends a message."
+    a: "Indirect prompt injection embedded in the web page. Because the agent reads untrusted HTML/text while holding an authenticated browser session, hostile pages can try to hijack clicks or exfiltrate cookies. Defend architecturally: domain allowlists, disposable profiles with zero sensitive cookies, and explicit human approval gates before purchases, sends, or deletes."
 howtoSteps:
-  - name: "Decide who is driving"
-    text: "This one question eliminates most of the list. An autonomous agent deciding its own steps points to Browser Use. Your own code with AI at the joints points to Stagehand. An operations team's documented procedure points to Skyvern. An existing coding agent that just needs hands points to the MCP servers. Your own logged-in browser points to Claude in Chrome."
-  - name: "Check whether the task needs acting or only reading"
-    text: "Reading public pages is a scraping problem, not an agent problem. Route it to a search and scrape API and keep the browser for tasks that involve authentication, form submission, or state that only exists after a click. This is the single largest cost saving available in this category."
-  - name: "Pick your grounding strategy deliberately"
-    text: "Structure is more reliable than pixels. Playwright MCP operates on the accessibility tree with no vision model involved, Stagehand works against the DOM through the DevTools Protocol, and Skyvern leans on vision precisely because hostile portals defeat structural approaches. Match the strategy to how adversarial the target site is."
-  - name: "Move steps down the reliability ladder as they stabilize"
-    text: "Start a flow with AI deciding each step, then convert the parts that stop changing into deterministic replay — cached actions or generated scripts. Costs fall, latency falls, and flakiness falls with them. Treat model calls per step as a debt you pay down rather than a permanent architecture."
-  - name: "Fence the session before the first real run"
-    text: "Use a throwaway browser profile that carries no valuable cookies, restrict the agent to an explicit domain allowlist, and require human approval before payments, sends, and deletions. Do this before the agent works, not after an incident, because the failure mode is a page instructing the agent rather than a bug in your code."
-  - name: "Decide where the browsers run"
-    text: "Local browsers are fine for development and terrible for scale, concurrency and IP reputation. Managed browser infrastructure exists for exactly this transition, and both Browser Use and Stagehand assume a hosted-browser option. Make that call before the automation matters rather than during an outage."
+  - name: "Confirm the task actually requires acting, not reading"
+    text: "Public reading is a fetch or scraping problem. Route it to Firecrawl or a search API first, and reserve browser automation for flows requiring logins, multi-step forms, or post-click UI state."
+  - name: "Decide who is driving the control loop"
+    text: "Autonomous agent planning its own steps points to Browser Use. Deterministic code with AI at brittle joints points to Stagehand v4. Ops workflows across hostile portals with 2FA point to Skyvern. An existing coding agent points to Playwright or Chrome DevTools MCP/CLI. Your own logged-in session points to Claude in Chrome."
+  - name: "Choose structure before pixels"
+    text: "Accessibility-tree and DOM grounding (Playwright MCP, Stagehand over CDP) is faster, cheaper, and less flaky than screenshot-per-step vision loops. Pay the vision tax (Skyvern or screenshot fallbacks) only on canvas-heavy or adversarial portals where DOM structure fails."
+  - name: "Watch coding-agent context overhead"
+    text: "Don't attach both Playwright MCP (3,940 tokens) and Chrome DevTools MCP (6,924 tokens) permanently to every coding session. Scope them to frontend profiles or use playwright-cli / Stagehand's browse CLI when you only need occasional checks."
+  - name: "Move stable steps down the reliability ladder"
+    text: "Use AI to discover a working path once, then lock stable steps into cached actions or deterministic code. Treat per-step LLM calls as operational debt you pay down rather than a permanent tax."
+  - name: "Fence profiles and approval gates before real runs"
+    text: "Isolate automations in throwaway browser profiles carrying no banking or admin cookies, enforce domain allowlists, and pause for human approval before irreversible actions. Decide early whether you need Browserbase for concurrency, proxies, and IP reputation."
 sources:
   - title: "Browser Use"
     url: "https://browser-use.com"
@@ -70,62 +70,87 @@ sources:
 related: ["tool:browser-use", "tool:stagehand", "tool:skyvern", "tool:playwright-mcp", "tool:chrome-devtools-mcp", "tool:claude-for-chrome", "tool:browserbase", "guide:how-computer-use-agents-work", "agent:browser-agent-engineer"]
 ---
 
-Giving AI a browser stopped being one product category. It is at least four, sorted by **who is driving**, and in 2026 it acquired a fifth entrant that most comparisons miss: the browser you are already logged into. The frameworks converged technically — everyone grounds in page structure, everyone reaches for vision when structure fails — while diverging sharply in posture. Map your job to the posture and the choice mostly makes itself. Prices live on the tool pages so this page stays accurate between reviews.
+Most teams reach for a browser agent two layers too high. They spin up an autonomous Chromium loop burning 15 model calls per run to read a public pricing table a single scrape API would have returned in 800 milliseconds, or they attach two browser MCP servers globally to Claude Code and wonder why 10,864 tokens disappear before they even paste a bug report.
 
-## The summary table
+By December 2026, "AI browser automation" has split cleanly into five distinct postures sorted by **who owns the control loop**—autonomous agent frameworks, hybrid code SDKs, RPA workflow engines, coding-agent MCP/CLI hands, and your own signed-in browser—sitting on top of managed browser infrastructure. Match the tool to what actually breaks on your target sites, and pay the model-call tax only where deterministic code fails. Pricing changes often; each linked tool page tracks dated plans.
 
-| Tool | What it's for | Pricing model | Best for |
-| --- | --- | --- | --- |
-| [Browser Use](/tools/browser-use) | Autonomous agents that complete a task end to end | Open source (MIT); usage-based cloud | Task in, result out, on unfamiliar sites |
-| [Stagehand](/tools/stagehand) | Code-first SDK with AI primitives | Open source (MIT) | Automations a team maintains |
-| [Skyvern](/tools/skyvern) | Workflow platform aimed at replacing RPA | Open source (AGPL-3.0); cloud | Portals, forms, CAPTCHAs and 2FA |
-| [Playwright MCP](/tools/playwright-mcp) | Browser automation as tools for your agent | Open source (Apache-2.0) | Giving a coding agent cross-browser hands |
-| [Chrome DevTools MCP](/tools/chrome-devtools-mcp) | Live Chrome debugging as tools for your agent | Open source (Apache-2.0) | Agents diagnosing their own frontend work |
-| [Claude in Chrome](/tools/claude-for-chrome) | An agent inside your own signed-in browser | Included with paid Claude plans | Tasks on sites you are already logged into |
-| [Browserbase](/tools/browserbase) | Managed browser infrastructure to run all of it | Freemium | Concurrency, stealth, and IP reputation |
+## The escalation ladder: start cheap, escalate only when forced
+
+Before comparing tools, place your task on the cost-and-reliability ladder:
+1. **Read-only public web** → Skip browser agents completely; call [Firecrawl](/tools/firecrawl) or a search/fetch API.
+2. **Known site with stable DOM** → Write plain Playwright/CDP scripts; zero model cost per run.
+3. **Production flow where selectors rot periodically** → Hybrid code SDK ([Stagehand](/tools/stagehand) v4) with cached `act()`/`extract()` calls.
+4. **Coding agent verifying its own frontend or debugging console/network** → [Playwright MCP](/tools/playwright-mcp) / [Chrome DevTools MCP](/tools/chrome-devtools-mcp) (or their lighter CLI siblings).
+5. **Unfamiliar sites, messy portals, CAPTCHAs, or 2FA** → Autonomous [Browser Use](/tools/browser-use) or vision-first [Skyvern](/tools/skyvern).
+6. **One-off chores inside sites you are already logged into** → [Claude in Chrome](/tools/claude-for-chrome).
+
+## At a glance (December 2026)
+
+| Tool | Control posture | License & live pulse (Dec 2026) | Grounding approach | Best for |
+| --- | --- | --- | --- | --- |
+| [Browser Use](/tools/browser-use) | Autonomous agent | MIT (`v1.0.12`, `~123.6k` stars); metered cloud | Persistent Python REPL over raw CDP + vision | Unfamiliar sites, task-in/result-out jobs |
+| [Stagehand](/tools/stagehand) | Hybrid code SDK | MIT (`v4.5.0` npm, `~26.3k` stars) | Direct CDP DOM + Zod/Pydantic/Go schema extract | Engineer-owned production automations |
+| [Skyvern](/tools/skyvern) | RPA workflow platform | **AGPL-3.0** (`v1.0.58`, `~23.7k` stars); cloud | Vision-heavy + native CAPTCHA / 2FA | Hostile portals, insurance/vendor RPA |
+| [Playwright MCP](/tools/playwright-mcp) | Coding-agent tool server | Apache-2.0 (`v0.0.87`, `~41.1k` stars) | Accessibility tree (**3,940 startup tok**, 25 tools) | Cross-browser automation from Claude/Cursor |
+| [Chrome DevTools MCP](/tools/chrome-devtools-mcp) | Coding-agent debugger | **BSD-3-Clause** (`v1.16.0`, `~63.7k` stars) | Live Chrome CDP traces/console (**6,924 tok**, 33 tools) | Agents diagnosing their own frontend bugs |
+| [Claude in Chrome](/tools/claude-for-chrome) | Signed-in browser extension | Proprietary (GA on paid Claude plans) | Live tab DOM + separate action-safety reviewer | Ad-hoc work on already-authenticated sites |
+| [Browserbase](/tools/browserbase) | Managed browser cloud | Freemium (cloud infra) | Hosted CDP Chromium, stealth, proxies, live view | Scale, concurrency, IP reputation, action cache |
 
 ## The frameworks you build with
 
-### Browser Use — maximum autonomy
+### Browser Use: maximum autonomy on unfamiliar sites
+[Browser Use](/tools/browser-use) (`~123.6k` GitHub stars, `v1.0.12` as of December 8, 2026, MIT) remains the breakout autonomous framework. Its v1.0 architecture replaced clunky action-per-step JSON loops with a Pydantic AI agent writing Python inside a persistent REPL directly over raw Chrome DevTools Protocol, managing the full [perception-action loop](/guides/concepts/how-computer-use-agents-work) itself. Around the open-source library sits a metered cloud platform (hosted Chromium, Browser Harness CLI/Skills, MCP integration, and API V4 with V3/V2 compatibility).
 
-[Browser Use](/tools/browser-use) is the category's breakout, at roughly 122,400 GitHub stars as of November 2026. Its v1.0 rewrite replaced the older action-per-step loop with an agent writing Python in a persistent REPL over raw CDP on Pydantic AI, handing it a task and letting it run the [perception-action loop](/guides/concepts/how-computer-use-agents-work) itself. Around the MIT-licensed library sits a commercial platform — managed Chromium instances, hosted agents, CLI/Skills via Browser Harness, and MCP integration, with the API on V4 while V3 and V2 remain supported. Cloud usage is metered rather than sold in named tiers, and eligible new accounts start with a one-time free credit.
+Autonomy is both its superpower and its cost ceiling: letting the LLM decide every step makes one-off research tasks effortless, and makes running the same checkout or invoice flow 10,000 times a month slow and unnecessarily expensive.
 
-**Verdict:** the right choice when the site is unfamiliar and the task is stated in a sentence. Its cost model is also its honesty — autonomy means a model call per step, and that is exactly what makes it the wrong shape for a flow you will run ten thousand times.
+**Pick it** when you cannot predict the target site's layout ahead of time and want task-in, result-out execution. **Skip it** for high-frequency production jobs where deterministic scripts plus targeted AI fallbacks cost a tenth as much.
 
-### Stagehand — the engineer's posture
+### Stagehand v4: deterministic code with AI only at the brittle joints
+[Stagehand](/tools/stagehand) (from Browserbase, MIT, `~26.3k` stars, `v4.5.0` on npm with `v3.7.5` still patched on the legacy branch) made two bold architectural breaks in v4 that invalidate older tutorials:
+1. It dropped Playwright and Puppeteer completely to talk straight to Chrome DevTools Protocol while keeping familiar Playwright-style methods (`goto`, `locator`, `click`) across **TypeScript, Python, and Go**.
+2. **It removed the autonomous `agent()` primitive altogether.** You write ordinary reviewable code everywhere selectors are stable, and drop to three surgical AI primitives only where layouts shift: `act()` for natural-language actions, `extract()` for schema-validated scraping, and `observe()` to resolve live selectors (for example, filling password fields in code without passing credentials to the LLM). Running on Browserbase adds server-side caching so resolved actions stop paying model latency on repeat runs.
 
-[Stagehand](/tools/stagehand) is on v4, and the headline change since most write-ups is architectural: it drives the browser over the Chrome DevTools Protocol with **no Playwright or Puppeteer dependency**, while keeping Playwright-style APIs so the code still reads familiarly. Its three primitives — `act()`, `extract()` and `observe()` — let you write deterministic code everywhere and drop to AI only where selectors would rot, with schema-validated extraction. SDKs now cover TypeScript, Python and Go, and running on Browserbase adds server-side caching.
+**Pick it** when software engineers will own, test, and run an automation thousands of times in git. **Skip it** if you want a non-developer prompt-to-agent black box—v4 deliberately gave that job back to your own loop.
 
-**Verdict:** the pick for automations a team owns and maintains. You give up the one-line convenience of an autonomous agent and get back something reviewable, testable, and cheap to run once the AI-assisted parts settle.
+### Skyvern: RPA replacement for portals that fight back
+[Skyvern](/tools/skyvern) (`~23.7k` stars, `v1.0.58`, Docker self-hostable or hosted cloud) targets operations teams replacing UiPath-style RPA rather than frontend engineers. It relies heavily on vision rather than brittle DOM selectors, solves CAPTCHAs natively, and handles TOTP/two-factor login flows—the exact edge cases that break developer-focused libraries on government, healthcare, and supplier portals. Teams build workflows by uploading SOPs, recording sessions, chatting, using the visual editor, or calling Python/TypeScript SDKs.
 
-### Skyvern — RPA replacement, not a developer tool
+Check the license before embedding: Skyvern is **AGPL-3.0**, which carries copyleft obligations if you modify and expose it as a hosted service.
 
-[Skyvern](/tools/skyvern) aims at operations. It uses vision instead of brittle selectors, solves CAPTCHAs natively, and handles two-factor and TOTP login flows — the unglamorous essentials that real portal automation dies without. Workflows can be built by chat, by uploading a procedure document, by recording a browser session, or in a visual builder, with Python and TypeScript SDKs for code-first teams. It is AGPL-3.0, self-hostable with Docker, and available as a hosted product.
+**Pick it** for documented back-office workflows against adversarial portals with CAPTCHAs and 2FA. **Skip it** for clean internal apps you control or proprietary SaaS products where AGPL-3.0 creates legal friction.
 
-**Verdict:** choose it when the work is a documented business process against portals that fight back. The licence matters: AGPL-3.0 is a deliberate choice you should make consciously if you are embedding it in a product.
+## Browser hands for your coding agent (and the token tax to watch)
 
-## Tools for the agent you already have
+If you already live inside Claude Code, Codex CLI, or Cursor, you rarely need a separate browser framework—you just need browser tools attached to your existing agent. Two open-source MCP servers dominate here:
+- **[Playwright MCP](/tools/playwright-mcp)** (Microsoft, Apache-2.0, `v0.0.87`, `~41.1k` stars) drives Chromium, Firefox, and WebKit from Playwright's **accessibility tree instead of screenshots**, keeping latency low without a vision model, with optional flags for network mocking, storage, traces, video, PDFs, and assertions.
+- **[Chrome DevTools MCP](/tools/chrome-devtools-mcp)** (Chrome DevTools team, **BSD-3-Clause**, `v1.16.0`, `~63.7k` stars—more starred than Playwright MCP!) focuses on live Chrome debugging: console errors, network waterfalls, CPU/performance traces, and layout inspection. Note that it collects anonymous usage statistics by default unless disabled via flag.
 
-The MCP servers are the right answer far more often than the frameworks admit, because they add capability without adding a runtime. [Playwright MCP](/tools/playwright-mcp) gives an agent structured browser automation from Playwright's **accessibility tree rather than pixels**, so no vision model is involved, across Chromium, Firefox and WebKit, with optional capabilities behind a flag for network mocking, storage, tracing, video, PDF generation and test assertions. [Chrome DevTools MCP](/tools/chrome-devtools-mcp) is the complement: Puppeteer-driven control of a real Chrome plus performance traces, network inspection and console access — note that it collects usage statistics by default and both that and update checks can be turned off. For coding agents watching context budgets, both Microsoft (`playwright-cli` + Skills) and Chrome DevTools now also pitch lighter CLI/Skill workflows alongside their MCP servers.
+Watch the hidden startup context cost we measured in AgentsCamp's [MCP token overhead benchmark](/calculators/mcp-token-overhead): **Chrome DevTools MCP loads 33 tools = 6,924 startup tokens (`o200k`)** and **Playwright MCP loads 25 tools = 3,940 startup tokens**—**10,864 tokens combined** injected into every turn even when you aren't touching the frontend. That exact bloat is why Microsoft (`playwright-cli` + Skills), Chrome DevTools, and Stagehand (`browse` CLI) all push lighter CLI/Skill workflows for routine sessions.
 
-**Verdict:** if you already live in a coding agent, start here. Playwright MCP (or its CLI sibling) to automate a flow, Chrome DevTools MCP to work out why the flow is broken. For agents verifying their own frontend work, this tier is unbeatable and costs nothing.
+**Pick them** (scoped to frontend profiles or via CLI/Skills) so your coding agent can verify its own UI changes and inspect real console/network errors for $0. **Skip** leaving both MCP servers enabled globally across backend repos.
 
-## The browser you are already in
+## The browser you are already signed into
 
-[Claude in Chrome](/tools/claude-for-chrome) is the entrant that changes the shape of the category, and it is now generally available on paid Claude plans rather than a limited preview. It reads the page you are on and can click, type and fill forms without approving every step, while a separate safety check reviews each action for risk and for instructions hidden inside the site. Access is granted site by site through a permissions mode, sensitive actions such as purchases stop for explicit approval, and Team and Enterprise admins can enforce allowlists and blocklists org-wide.
+[Claude in Chrome](/tools/claude-for-chrome) is generally available on paid Claude plans and solves the authentication headache every headless tool fights: it operates directly inside your signed-in Chrome profile. Access is granted site by site, a separate safety check scans actions for hidden prompt injections, purchases and sensitive steps pause for explicit confirmation, and Team/Enterprise admins can enforce domain allowlists and blocklists.
 
-**Verdict:** the pragmatic option for one-off work on sites you are already authenticated to, precisely because it inherits your session instead of rebuilding it. That is also the reason to keep it away from banking and health records, which Anthropic's own guidance says outright. If you would rather switch browsers than add an extension, [Perplexity Comet](/tools/perplexity-comet) and [Dia](/tools/dia-browser) are the consumer options; the [best AI browsers roundup](/guides/comparisons/best-ai-browsers-2026) compares them with Claude in Chrome, Gemini in Chrome and Copilot in Edge.
+Inheriting your live cookies is also its sharp hazard: Anthropic explicitly warns against running it on banking or health portals. If you prefer a full AI-native browser over a Chrome extension, compare [Perplexity Comet](/tools/perplexity-comet) and [Dia](/tools/dia-browser) in our [best AI browsers roundup](/guides/comparisons/best-ai-browsers-2026).
 
-## What you run it all on
+**Pick it** for ad-hoc chores inside internal SaaS tools or CRMs you are already authenticated to. **Skip it** for unattended scheduled runs, CI pipelines, or high-stakes financial/medical accounts.
 
-[Browserbase](/tools/browserbase) is the infrastructure layer: managed cloud browsers with stealth, proxies and live view — now bundled under one API key alongside Search/Fetch APIs, co-located Functions, a Model Gateway, and Agent Identity — targeted by Stagehand natively and usable by anything speaking CDP. Local browsers are fine until you need concurrency, clean IP reputation, or a browser that survives your laptop closing.
+## Cloud browser infrastructure and read-only shortcuts
 
-## When you do not need a browser agent at all
+### Browserbase: when local Chrome hits the wall
+[Browserbase](/tools/browserbase) solves what breaks the first week you move off your laptop: parallel Chromium concurrency, anti-bot stealth, residential proxies, session replay, and clean IP reputation—bundled under one API key with Search/Fetch APIs, co-located Functions, a Model Gateway, and Agent Identity. Stagehand targets it natively, and Browser Use or custom CDP tools plug straight in.
 
-The cheapest browser agent is the one you did not run. If the task is *reading* the web rather than operating it, [Firecrawl](/tools/firecrawl) turns pages into markdown or JSON, handles JavaScript rendering and PDF or DOCX parsing, and offers search across the web returning full page content — with a free monthly credit allowance and paid plans above it. It also has an interact mode for content behind a click or a login, which covers a surprising share of what people reach for a full agent to do.
+**Pick it** as soon as you need concurrent headless sessions or jobs that survive closing your laptop. **Skip it** during early local prototyping or single-developer debugging.
 
-**Verdict:** try the API first. Escalate to an agent only when the task genuinely requires acting on state.
+### Firecrawl: when you should skip browser agents entirely
+If your goal is extracting text, Markdown, structured JSON, or rendered JavaScript pages—not clicking through authenticated workflows—[Firecrawl](/tools/firecrawl) handles JS rendering, PDF/DOCX parsing, web search with full-page content, and even light click/login interactions via its interact mode at a fraction of browser-agent latency and cost.
+
+**Pick it** first for every public web-reading or RAG ingestion pipeline. **Skip it** only once the task genuinely requires stateful form submission or multi-step UI navigation.
 
 ## The security tax nobody escapes
 
-Every option here reads hostile pages while holding a session, which makes [prompt injection](/glossary/prompt-injection) the category's shared tax rather than any product's flaw. The mitigations are architectural: domain allowlists, throwaway profiles carrying no valuable cookies, and [human gates](/glossary/human-in-the-loop) on payments, sends and deletions. Claude in Chrome ships this as product surface, and everyone else expects you to build it. For the full production hardening blueprint — container egress sandboxing, Stagehand action caching, TOCTOU-safe confirmation gates, and deterministic postcondition checks — see [Browser and Computer-Use Agent Reliability and Security in Production](/guides/advanced/browser-computer-use-agent-reliability). The conceptual foundations — grounding, verification, and why an API beats a browser whenever one exists — are in [How Computer-Use Agents Work](/guides/concepts/how-computer-use-agents-work), and the [browser-agent-engineer](/agents/data-ai/browser-agent-engineer) agent encodes the same checklist for teams building on this stack.
+Every tool on this page feeds untrusted third-party web pages into a model that holds live clicks and session cookies, making [prompt injection](/glossary/prompt-injection) an architectural problem—not a prompt-wording problem. Lock down three defaults before any real run: explicit domain allowlists, throwaway browser profiles containing zero admin or banking cookies, and [human-in-the-loop](/glossary/human-in-the-loop) approval gates before payments, sends, or deletions.
+
+For production hardening—container egress sandboxing, Stagehand action caching, TOCTOU-safe confirmation gates, and deterministic postcondition checks—read [Browser and Computer-Use Agent Reliability and Security in Production](/guides/advanced/browser-computer-use-agent-reliability). For the grounding fundamentals behind every framework above, see [How Computer-Use Agents Work](/guides/concepts/how-computer-use-agents-work), or install the [browser-agent-engineer](/agents/data-ai/browser-agent-engineer) agent to enforce the same checklist in Claude Code.
