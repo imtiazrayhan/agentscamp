@@ -1,39 +1,39 @@
 ---
 title: "The Best Document Parsers for RAG in 2026: LlamaParse vs Docling vs Unstructured vs Reducto"
-description: "LlamaParse, Docling, Unstructured, Reducto, Marker and Mistral OCR compared on deployment, license, OCR, tables and output, with a verdict for each."
+description: "Docling, Marker, LlamaParse, Reducto, Mistral OCR & Unstructured compared on live Dec 2026 releases, licence traps, table/column bugs, and RAG trade-offs."
 seoTitle: "Best PDF & Document Parsers for RAG (2026): LlamaParse Alternatives"
-seoDescription: "Docling, Marker, LlamaParse, Reducto, Mistral OCR and Unstructured compared by license, deployment, OCR and tables, with a pick for every RAG constraint."
+seoDescription: "Docling (72k stars), Marker, LlamaParse, Reducto, Mistral OCR 4.1 & Unstructured compared on live releases, weight licences, table fidelity, and RAG fit."
 author: "Imtiaz Rayhan"
 date: "2026-09-11"
 updated: "2026-12-15"
 reviewed: "2026-12-15"
+depth: "standard"
 color: "green"
 topics: ["rag-retrieval", "data-ml", "multimodal-ai"]
 audience: ["ai-engineers", "analysts"]
 tags: ["comparison", "best-of", "document-parsing", "rag", "pdf", "ocr"]
 keywords: ["llamaparse alternatives", "llamaparse open source alternative", "is llamaparse free", "unstructured.io alternatives", "docling alternatives", "reducto alternatives", "marker alternatives", "best pdf parser for rag"]
-summary: "Docling is the best default document parser for RAG in 2026: MIT-licensed, local, and built for layout, tables and OCR. Choose LlamaParse or Reducto for a managed API with private deployment, Mistral OCR for page-level OCR at volume, Marker for fast local conversion if its weight license fits, and Unstructured for managed ingestion with connectors."
+summary: "Bad PDF parsing breaks RAG quietly: interleaved two-column text, detached table headers, and repeated footers poison embeddings long before your retriever runs. Start with Docling (MIT, 72k stars, v2.159.0) locally, Reducto or LlamaParse for managed complex layouts, Mistral OCR 4.1 for high-volume OCR, Marker if you clear its weight licence, and Unstructured for managed ETL connectors."
 keyTakeaways:
-  - "Docling is the strongest free, open option in 2026: MIT-licensed, governed by the LF AI & Data Foundation, and able to run entirely on your own hardware."
-  - "Marker's code is Apache-2.0, but its model weights restrict commercial use by larger companies and bar competitors, so the license check comes before the benchmark."
-  - "LlamaParse v2 replaced parsing modes with four tiers and requires a version on every request. Pin a dated version in production and budget on the tier you will actually use."
-  - "Reducto and LlamaParse both deploy into your own cloud on enterprise plans and both list SOC 2 Type II and HIPAA BAAs; Reducto adds air-gapped on-prem for regulated documents."
-  - "Mistral OCR 4.1, generally available since August 31, 2026, returns per-page Markdown with bounding boxes, block labels and confidence scores. Its weights are not open."
-  - "Unstructured is an ingestion platform more than a parser: the Apache-2.0 library partitions files locally, while Unstructured Pipelines adds connectors and managed workflows."
-  - "Decide on your own documents. Parse your hardest pages with two or three candidates and score tables, reading order and retrieval, not the rendered Markdown."
+  - "Live Dec 15, 2026 repo activity shows Docling pulling far ahead locally: 72,020 GitHub stars (v2.159.0, 33 minor releases since September) under MIT and LF AI & Data governance—zero weight-licence traps."
+  - "Marker (41.3k stars, v2.2.1) is fast locally, but its Apache-2.0 code ships with modified Open Rail-M model weights that restrict larger commercial companies and competing document products—clear MODEL_LICENSE before benchmarking."
+  - "Never benchmark RAG budgets on LlamaParse's Fast tier: Fast outputs plain text with no Markdown table structure, so real RAG pipelines end up paying for Cost Effective or Agentic tiers (and always pin a dated v2 version)."
+  - "Separate born-digital PDFs from scans: running full-page VLM/OCR passes on clean digital PDFs burns 5x–10x latency and adds OCR typos; hybrid routing (like Marker's balanced mode or Unstructured Auto) keeps clean pages fast."
+  - "Reducto (SOC 2 Type II, HIPAA BAA, VPC/air-gapped on-prem) and Mistral OCR 4.1 (GA Aug 31, 2026, per-block bounding boxes & confidence scores) lead managed compliance and high-volume OCR respectively."
+  - "Score parsers on four silent RAG failure modes—two-column reading order, multi-page table header continuity, stripped headers/footers, and bounding-box citations—not how tidy page 1 looks."
 faq:
   - q: "Is LlamaParse free?"
-    a: "LlamaParse has a free plan that gives every account 10,000 credits a month as of November 2026, but it is a commercial, closed-source service rather than open source. Parsing is metered in credits and the per-page cost rises with the tier, so the free allowance covers far fewer pages on the Agentic tiers than on Fast."
+    a: "LlamaParse includes 10,000 free credits per month on every account (as of December 2026), but it is a closed-source commercial API rather than open source. Higher tiers (Cost Effective, Agentic, Agentic Plus) burn far more credits per page than Fast—and Fast omits Markdown formatting—so test your real RAG tier before sizing costs."
   - q: "What is the best open-source alternative to LlamaParse?"
-    a: "Docling is the strongest fully open alternative: MIT-licensed, governed by the LF AI & Data Foundation, and able to run locally with OCR, table structure and reading order. Marker is the other option; its code is Apache-2.0, but its model weights restrict commercial use by larger companies and competitors, so read its model license before shipping it in a product."
+    a: "Docling (MIT, 72k stars, LF AI & Data Foundation) is the cleanest fully open replacement, handling layout, reading order, tables, formulas, and OCR locally with zero weight-licence restrictions. Marker (Apache-2.0 code) is fast locally, but its model weights carry commercial revenue/funding and competitor restrictions in MODEL_LICENSE."
   - q: "What are the best alternatives to Unstructured.io?"
-    a: "If you use the open-source library for local partitioning, Docling and Marker are the closest swaps. If you use the hosted platform, now called Unstructured Pipelines, compare LlamaParse, Reducto and Mistral OCR, and check whether you still need Unstructured's source and destination connectors, which are what set it apart."
+    a: "If you only run the local open-source unstructured library for partitioning, Docling and Marker usually recover cleaner tables and Markdown. If you rely on Unstructured Pipelines for its 40+ managed source/destination connectors, compare LlamaParse, Reducto, and Mistral OCR alongside an explicit ETL/orchestration step."
   - q: "What are the main Reducto competitors?"
-    a: "LlamaParse and Mistral OCR are the closest managed alternatives, and Unstructured competes when you want a full ingestion pipeline. For regulated data, compare deployment terms: Reducto offers VPC, on-prem and air-gapped deployment on Enterprise, LlamaParse offers BYOC and private VPCs on enterprise plans, and Mistral offers single-container self-hosting to enterprise customers."
+    a: "LlamaParse and Mistral OCR 4.1 are the closest managed API rivals, with Unstructured Pipelines competing on managed ETL. For strict compliance, compare deployment options: Reducto offers VPC, on-prem, and air-gapped deployments on Enterprise; LlamaParse offers BYOC/VPC; Mistral offers single-container enterprise self-hosting."
   - q: "Is Marker free for commercial use?"
-    a: "Marker's code is Apache-2.0 and free to use commercially. Its model weights use a modified AI Pubs Open Rail-M license that is free for research, personal use and small startups but excludes companies above a revenue or funding threshold and any company offering a competing product, so read the MODEL_LICENSE file or buy a license from Datalab."
-  - q: "Which document parser is best for RAG in 2026?"
-    a: "Start with Docling if you can run your own parser, because it is MIT-licensed, runs locally, and handles layout, tables and OCR. Choose LlamaParse or Reducto for a managed API with enterprise deployment options, Mistral OCR for page-level OCR at volume, and Unstructured when you want managed ingestion with connectors."
+    a: "The Python code is Apache-2.0, but the underlying Surya/Marker model weights use a modified AI Pubs Open Rail-M licence that is free for research, personal use, and small startups while restricting companies above a revenue/funding threshold or offering competing document products. Check MODEL_LICENSE in the repo or purchase a commercial licence from Datalab."
+  - q: "Should I use OCR or a VLM on born-digital PDFs?"
+    a: "Usually neither on clean prose pages. Born-digital PDFs already contain an exact text layer—running OCR/VLMs over every page wastes latency and introduces character hallucinations. Reserve OCR and VLM passes for scanned pages, complex merged tables, handwriting, and mathematical formulas."
 sources:
   - title: "Docling documentation"
     url: "https://docling-project.github.io/docling/"
@@ -80,56 +80,39 @@ sources:
 related: ["tool:docling", "tool:marker", "tool:llamaparse", "tool:reducto", "tool:mistral-ocr", "tool:unstructured", "guide:multimodal-rag-images-pdfs", "guide:vlm-ocr-documents", "guide:best-rag-frameworks-2026"]
 ---
 
-For most RAG teams, the right first parser in 2026 is [Docling](/tools/docling): it is MIT-licensed, runs on your own hardware, and handles layout, reading order, tables and OCR with no vendor in the loop. Pay for a managed API when your documents or your compliance bar justify a per-page bill: [LlamaParse](/tools/llamaparse) or [Reducto](/tools/reducto) for complex layouts and private deployment, [Mistral OCR](/tools/mistral-ocr) for OCR at volume over a plain API. [Marker](/tools/marker) is the fast local alternative if its model license fits your company, and [Unstructured](/tools/unstructured) is the pick when parsing is one step in a connector-driven ingestion pipeline.
+Most RAG pipelines fail at retrieval long before the LLM ever sees a prompt—and the culprit is almost always silent PDF parsing damage. A parser that looks crisp on page one will quietly interleave two columns of an academic paper into gibberish, detach financial numbers from their table column headers across a page break, or stamp `"Confidential — Q3 Board Packet — Page 14"` into the middle of every embedded chunk.
 
-Prices change often; each tool page lists current pricing. This page compares what decides eligibility before accuracy does: deployment, license, OCR and output.
+Before benchmarking accuracy, filter on two harder constraints: **whether the documents can leave your network** and **whether the parser's weight licence actually allows your business model**. For most engineering teams, [Docling](/tools/docling) (MIT, local, 72k stars) is the default starting line. Step up to a managed API ([LlamaParse](/tools/llamaparse), [Reducto](/tools/reducto), or [Mistral OCR](/tools/mistral-ocr)) when complex scans, handwriting, or compliance SLAs beat operating GPU workers yourself, try [Marker](/tools/marker) locally if your company clears its weight licence, and pick [Unstructured](/tools/unstructured) when you want managed ingestion connectors rather than a standalone parser.
 
-## The summary table
+## Live repo pulse and capability overview (December 2026)
 
-| Parser | Deployment | License | OCR | Tables | Output | Best for |
-| --- | --- | --- | --- | --- | --- | --- |
-| [Docling](/tools/docling) | Self-host library; docling-serve API | MIT | Scanned PDFs and images | Table structure | Markdown, HTML, lossless JSON, DocTags | Private, local parsing |
-| [Marker](/tools/marker) | Self-host, or Datalab's hosted API | Code Apache-2.0; weights restricted | Surya VLM; full-page OCR on bad pages | Yes; LLM mode merges across pages | Markdown, JSON, HTML, chunks | Fast local batch conversion |
-| [LlamaParse](/tools/llamaparse) | SaaS (US, EU); BYOC and VPC on enterprise | Closed service; MIT SDK | Layout-aware OCR | Tables and charts | Markdown, text, JSON | LlamaIndex stacks, complex layouts |
-| [Reducto](/tools/reducto) | SaaS; VPC, on-prem, air-gapped | Closed engine; Apache-2.0 SDKs | Yes, incl. handwriting | Tables and figures | JSON chunks, Markdown, HTML tables | Regulated, accuracy-critical work |
-| [Mistral OCR](/tools/mistral-ocr) | API, batch, SageMaker, Foundry; self-host for enterprise | Closed weights; Apache-2.0 SDKs | The core product | Markdown or HTML tables | Per-page Markdown plus JSON | OCR plus layout at volume |
-| [Unstructured](/tools/unstructured) | Library self-host; Pipelines SaaS; VPC on Business | Library Apache-2.0; platform commercial | High Res and VLM strategies | Table elements | JSON elements plus metadata | Ingestion ETL with connectors |
+Open-source repository figures below were checked via the GitHub API on **December 15, 2026**:
 
-Two columns need care. "License" is what you actually run: Marker's code is Apache-2.0 but its model weights are not, and three managed parsers wrap a closed engine in open-source SDKs. "OCR" matters only for scans and images; for born-digital PDFs, layout and table recovery are the harder problems.
+| Parser | Live OSS status / deployment | Real licence | OCR & handwriting | Tables & citations | Real fit |
+| --- | --- | --- | --- | --- | --- |
+| [Docling](/tools/docling) | **72.0k stars**, `v2.159.0` (Dec 14); local & `docling-serve` | **MIT** *(full)* | Scanned PDFs & images; VLM option (`granite-docling-258M` Apache-2.0) | Table structure, formulas, charts, lossless JSON | Default local / private RAG parser |
+| [Marker](/tools/marker) | **41.3k stars**, `v2.2.1` (Dec 7); local or Datalab API | Code Apache-2.0; **weights restricted** | Surya 2.5 VLM + Indra ONNX (`balanced` hybrid routing) | Tables + `--use_llm` cross-page merge | Fast local batch (if licence clears) |
+| [LlamaParse](/tools/llamaparse) | SaaS (US/EU); BYOC/VPC on Enterprise | Closed service (MIT SDK) | Layout-aware OCR + handwriting & checkboxes | Tables & structured chart data *(not on Fast)* | LlamaIndex stacks & tiered spend |
+| [Reducto](/tools/reducto) | SaaS; VPC, on-prem, air-gapped on Enterprise | Closed engine (Apache-2.0 SDKs) | OCR + handwriting, multilingual | Tables, figures, **bounding-box grounding** | Regulated / high-stakes enterprise RAG |
+| [Mistral OCR](/tools/mistral-ocr) | API, `/v1/batch`, SageMaker, Foundry; Enterprise container | Closed weights (Apache-2.0 SDKs) | `mistral-ocr-4-1` core OCR | Markdown/HTML tables, block labels, **confidence scores** | High-volume OCR over a clean API |
+| [Unstructured](/tools/unstructured) | **16.0k stars**, `0.27.39` (Dec 2); Pipelines SaaS & VPC | Library Apache-2.0; Pipelines commercial | Fast, High Res, VLM (`Auto` per-page router) | Typed JSON elements + metadata | Managed ETL with 40+ connectors |
 
-## Pick by constraint
+## Four silent RAG failure modes to test first
 
-### Open source and local: Docling or Marker
+Do not evaluate parsers by glancing at Markdown output in VS Code. Put 10–15 of your nastiest documents through two candidates and check these four failure modes specifically:
 
-Choose this lane when documents can't leave your network or you don't want a per-page bill. Start with Docling for the cleanest license and governance. Try Marker when GPU throughput matters or when Docling misses structure on your pages, after you've cleared its model-weight license. Skip the lane if nobody on the team wants to own the compute, model updates and scaling, because that's the real cost of free.
+1. **Multi-column reading order:** Financial briefs, legal filings, and arXiv papers frequently collapse into alternating left/right lines when a cheap text extractor reads strictly by Y-coordinate.
+2. **Multi-page tables and merged headers:** When a 60-row pricing or balance-sheet table breaks across pages, naive parsers drop the column header on page 2—leaving chunks full of unlabeled numbers that retrieve badly.
+3. **Header/footer pollution:** Repeating running headers, disclaimers, and page numbers embedded into every chunk pollute cosine similarity and waste context tokens.
+4. **Born-digital over-OCR:** Running a VLM or OCR engine over every page of a clean born-digital PDF burns 5×–10× compute and introduces character errors (`0` vs `O`, `1` vs `l`) into text that already existed losslessly in the PDF stream.
 
-### Managed API: LlamaParse, Reducto or Mistral OCR
+## The six parsers, honestly assessed
 
-Choose this lane when you'd rather pay per page than operate models, or when you need handwriting support (LlamaParse and Reducto both list it), compliance paperwork or a vendor on the hook. All three offer private deployment on enterprise terms, so managed doesn't have to mean shared cloud. LlamaParse fits LlamaIndex stacks and per-document tier choices, Reducto fits SOC 2, HIPAA and air-gapped requirements, and Mistral OCR fits page-level OCR with layout blocks and confidence scores at volume.
+### Docling: the MIT default pulling away locally
 
-### ETL platform: Unstructured
+Born at IBM Research Zurich and now governed by the LF AI & Data Foundation, [Docling](/tools/docling) shipped **33 minor releases between September and mid-December 2026** (reaching `v2.159.0` on December 14, 2026 and **72,020 GitHub stars**). It reads PDFs, Office suites, HTML, EPUB, LaTeX, email, ODF, XBRL, images, and even audio/video via ASR, exporting clean Markdown, HTML, DocTags, or lossless JSON.
 
-Choose Unstructured when parsing is one stage in a pipeline that pulls from sources, partitions, enriches, chunks, embeds and writes to a destination, and you want that pipeline managed. Its pricing page lists 40+ connectors across 20+ sources and 20+ destinations, and the platform's Auto strategy routes each page to Fast, High Res or VLM partitioning at runtime. If you only need the parsing step, the library or one of the parsers above is simpler.
-
-### Also on the shortlist: a library, cloud services and vertical intake
-
-These come up in the same evaluations but have no page on this site:
-
-- **pymupdf4llm** outputs Markdown, JSON or plain text and detects which pages need OCR. It's AGPL-3.0 or a commercial Artifex license, which rules it out of many closed products.
-- **[Azure Document Intelligence](https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/overview?view=doc-intel-4.0.0)** is now part of Azure Content Understanding in Foundry Tools, with v4.0 as the current GA API.
-- **Google Document AI** offers Enterprise Document OCR, Layout Parser, Form Parser and a generative-AI Custom Extractor.
-- **AWS Textract** extracts text, handwriting, layout, tables and forms, and adds a Queries feature.
-- **[Onymos DocKnow](https://onymos.com/solutions/intelligent-document-processing/)** is a healthcare- and clinical-lab intake platform rather than a general RAG parser: it extracts handwritten test requisitions, medical records and insurance cards into existing LIS/LIMS and EHR systems over FHIR and JSON APIs, deploys inside the customer's own cloud or on-prem environment so documents stay within the customer boundary, and lists HIPAA compliance and SOC 2 Type II.
-
-Pick a cloud service when your data and procurement already live in that cloud, or a vertical intake platform when regulated clinical-lab workflows matter more than general RAG Markdown.
-
-## The parsers, one at a time
-
-### Docling: the open default
-
-[Docling](/tools/docling) was started by the AI for Knowledge team at IBM Research Zurich and is now hosted by the LF AI & Data Foundation under the MIT license. The Python library and CLI read PDF, Office files, HTML, EPUB, images, LaTeX, email, ODF and XBRL, plus audio and video through ASR models, and export Markdown, HTML, DocTags or lossless JSON. The latest release, v2.126.0, shipped on September 4, 2026.
-
-The PDF pipeline is what matters for RAG: page layout, reading order, table structure, code, formulas and image classification, with OCR for scanned pages. It supports vision-language models, including GraniteDocling (the `granite-docling-258M` weights are Apache-2.0), and converts charts into tables or code. It integrates with LangChain, LlamaIndex, Crew AI and Haystack, ships an MCP server, and `docling-serve` (also MIT) runs it as an API service.
+For RAG, Docling recovers reading order, table structure, code blocks, formulas, and charts locally—supporting optional vision-language models (`granite-docling-258M` is Apache-2.0), shipping an official MCP server, and scaling out as a microservice via MIT-licensed `docling-serve`.
 
 ```bash
 pip install docling
@@ -139,117 +122,77 @@ docling https://arxiv.org/pdf/2206.01062
 ```python
 from docling.document_converter import DocumentConverter
 
-source = "https://arxiv.org/pdf/2408.09869"
-converter = DocumentConverter()
-result = converter.convert(source)
+result = DocumentConverter().convert("https://arxiv.org/pdf/2408.09869")
 print(result.document.export_to_markdown())
 ```
 
-The project runs no hosted service, so you own the compute, scaling and upgrades. Teams look for Docling alternatives when they want managed scale (LlamaParse, Reducto) or when their own evaluation shows it missing structure; Marker's LLM-assisted mode is the low-effort second opinion.
+**Pick it** as your default local/private parser—cleanest MIT licence, zero per-page vendor bills, and the fastest-improving open ecosystem. **Skip it** if nobody on your team wants to operate GPU/CPU workers or if your corpus is heavy on messy handwritten scans (test Reducto or LlamaParse there).
 
-**Verdict:** the default for RAG teams who can run their own parser, with the cleanest license and governance here and an active release line. You pay in engineering time instead of a per-page bill.
+### Marker: clever hybrid routing, check `MODEL_LICENSE` first
 
-### Marker: fast local conversion, with a license to read
-
-[Marker](/tools/marker), from Datalab, converts PDF, image, PPTX, DOCX, XLSX, HTML and EPUB files into Markdown, JSON, HTML or chunks on a GPU, a CPU or Apple MPS. Version 2.0.0 (July 20, 2026) introduced conversion modes, and 2.2.0 (November 12, 2026) settled on four, chosen with `--mode`: `no_ocr` reads the embedded text layer with no OCR calls, `fast` adds in-process Indra ONNX layout and OCR with no model server, `balanced` keeps clean prose pages on CPU and routes tables, math, non-Latin scripts and scans to the Surya 2.5 VLM, and `vllm` runs that VLM on every page. The default is balanced on a GPU and fast on CPU or MPS; the two VLM modes start a local inference server (vLLM on NVIDIA GPUs, llama.cpp elsewhere). The 2.0 release also requires Python 3.10+ and removed the structured-extraction features, a breaking change if you used them.
+Datalab's [Marker](/tools/marker) (`v2.2.1`, 41.3k stars) got substantially smarter in its v2.x releases by solving the born-digital-vs-scan trade-off directly via `--mode`: `no_ocr` reads embedded text layers directly, `fast` runs in-process Indra ONNX layout/OCR on CPU/MPS without a model server, **`balanced`** keeps clean prose pages on CPU while dispatching only tables, math, non-Latin scripts, and scans to the Surya 2.5 VLM, and `vllm` runs the VLM across every page. Passing `--use_llm` adds a model pass (Gemini, Claude, OpenAI, Vertex, OpenRouter, or local Ollama) to merge broken cross-page tables and clean inline math.
 
 ```bash
 pip install marker-pdf
-marker_single /path/to/file.pdf
-marker /path/to/input/folder
+marker_single ./annual-filing.pdf --mode balanced
 ```
 
-For hard pages, `--use_llm` adds a model pass that merges tables across pages and handles inline math, using Gemini (the default), Google Vertex, Claude, OpenAI, Azure OpenAI, OpenRouter or a local Ollama model. The README warns that very complex layouts with nested tables and forms may not work, and suggests `--use_llm` with `--force_ocr` for those.
+The catch is legal, not technical: **Marker's Python code is Apache-2.0, but its model weights use a modified AI Pubs Open Rail-M licence** that restricts commercial use above a company revenue/funding threshold and bars competing document-parsing products. (Note also that Marker 2.0 dropped structured extraction and requires Python 3.10+.)
 
-Read the license twice. The code is Apache-2.0, per the GitHub license API and PyPI, and free to use commercially. The model weights use a modified AI Pubs Open Rail-M license: free for research, personal use and small startups, but closed to companies above a revenue or funding threshold and to any company offering a competing product. Datalab's own pages state that threshold differently, so read `MODEL_LICENSE` in the repo. Datalab also sells a hosted API running Marker and its Chandra document VLM, and an on-prem license.
+**Pick it** for fast local GPU batch runs or as a second opinion beside Docling *after* confirming your company clears `MODEL_LICENSE` (or licensing commercially from Datalab). **Skip it** if procurement demands unrestricted OSI licences across both code and weights.
 
-**Verdict:** the fast local pick for teams that clear the weight license, and a useful second opinion next to Docling. Larger companies and anyone building document products should plan on Datalab's commercial license or hosted API.
+### LlamaParse: flexible tiers, watch the Fast-tier trap
 
-### LlamaParse: tiered managed parsing from LlamaIndex
+[LlamaParse](/tools/llamaparse) (LlamaIndex's closed-source service, being consolidated from the former LlamaCloud brand with the current `llama-cloud` SDK replacing deprecated `llama_cloud_services`) supports 130+ file formats, handwriting, checkboxes, and structured chart extraction across US/EU SaaS plus Enterprise BYOC/VPC.
 
-[LlamaParse](/tools/llamaparse) is LlamaIndex's closed-source parsing service: "layout-aware OCR that turns PDFs, scans, tables, and charts into clean markdown, text, or JSON," in the docs' words. The docs and pricing page list 130+ file types, and the product page lists handwriting, checkboxes and charts among what it handles; charts come back as structured data.
-
-Two changes matter if you last used it in 2025. LlamaParse v2 (December 2025) replaced parsing modes with four tiers, Fast, Cost Effective, Agentic and Agentic Plus, and every request must name a tier and a version, either `"latest"` or a pinned date. The Fast tier returns text but no Markdown. And LlamaIndex is renaming its platform from LlamaCloud to LlamaParse (announced February 2026), with Parse alongside Extract, Classify, Split and Index. The old `llama_cloud_services` SDK was maintained only until May 1, 2026; the current Python package is `llama-cloud`.
+Two operational rules keep production pipelines sane:
+1. **Pin a dated v2 parser version** instead of `"latest"` so an upstream parser tweak cannot silently shift chunk boundaries across your vector index.
+2. **Never size RAG budgets off the `fast` tier.** LlamaParse v2's four tiers (`fast`, `cost_effective`, `agentic`, `agentic_plus`) scale credit burn steeply—and **`fast` returns plain text with no Markdown formatting**, stripping the exact table structure most RAG apps pay LlamaParse to preserve. Every account includes 10,000 free monthly credits (as of December 2026), and cached re-parses cost zero credits.
 
 ```python
 from llama_cloud import LlamaCloud
+
 client = LlamaCloud()
-file = client.files.create(file="doc.pdf", purpose="parse")
-result = client.parsing.parse(file_id=file.id, tier="agentic", version="latest", expand=["markdown"])
+uploaded = client.files.create(file="filing.pdf", purpose="parse")
+# Pin a dated version in production instead of "latest"
+result = client.parsing.parse(
+    file_id=uploaded.id, tier="agentic", version="2026-09-01", expand=["markdown"]
+)
 print(result.markdown.pages[0].markdown)
 ```
 
-Pin a dated version in production so a parser upgrade can't silently change your chunks. It runs as SaaS in US and EU regions and, on enterprise plans, as self-hosted BYOC, in private VPCs or as a hybrid deployment. Billing is in credits: every account gets 10,000 free credits a month (as of November 2026), per-page cost rises with the tier, and re-parsing a cached result costs zero credits.
+**Pick it** if you already build on LlamaIndex or want per-document tier routing (cheap tiers for plain memos, Agentic for dense charts/tables). **Skip it** if you want open weights or flat per-page OCR pricing without credit-tier math.
 
-**Verdict:** the managed pick for LlamaIndex shops and anyone who wants to trade cost against accuracy per document. Model the bill on the tier you'll really use for RAG, not on Fast.
+### Reducto: enterprise grounding and air-gapped compliance
 
-### Reducto: the document platform for regulated work
+[Reducto](/tools/reducto) targets regulated, high-accuracy extraction—banking, legal, healthcare, insurance—covering 30+ file formats with Parse, Extract, Split, Classify, Edit, reusable Pipelines, Studio, MCP, CLI, and Apache-2.0 SDKs (Python, Node.js, Go). Every chunk carries **exact bounding-box coordinates**, letting downstream UIs highlight the literal paragraph or table cell on the source PDF when a user verifies an AI citation.
 
-[Reducto](/tools/reducto) calls itself "the agentic document platform for AI teams who need production-grade document processing at enterprise scale." Its APIs cover Parse, Extract, Split, Classify, Edit and Pipelines (reusable single-call workflows), alongside Studio, a no-code pipeline builder, plus an MCP server, a CLI, and Apache-2.0 SDKs for Python, Node.js and Go. The docs describe a "unified r-1 model" behind parsing.
+Its procurement sheet is the strongest among specialized startups: SOC 2 Type II, HIPAA BAA, zero data retention (24-hour deletion option), EU residency, and Enterprise hybrid, VPC, or **air-gapped on-prem** deployment.
 
-It supports 30+ file types and handles tables, figures, layout, handwriting and multiple languages. Output is JSON chunks, Markdown or HTML tables, with bounding-box grounding so each chunk can cite its place on the page.
+**Pick it** when legal/security reviews require HIPAA, SOC 2, bounding-box citation grounding, or air-gapped on-prem deployment on difficult tables and handwriting. **Skip it** for straightforward public docs where MIT Docling or Mistral OCR costs a fraction as much.
 
-Deployment runs from SaaS through hybrid and full VPC to air-gapped on-prem, with EU data residency. Reducto is SOC 2 Type II audited, offers a HIPAA BAA, and has a zero-data-retention option with 24-hour deletion. Standard is pay-as-you-go with free starting usage; Growth and Enterprise are custom-priced, with VPC and on-prem on Enterprise.
+### Mistral OCR 4.1: clean high-volume OCR with block confidence
 
-**Verdict:** the choice when parsing feeds regulated or high-stakes workflows and procurement will ask about SOC 2, HIPAA and where the model runs. The trade-off is a closed engine, with private deployment on enterprise terms.
+[Mistral OCR](/tools/mistral-ocr) (`mistral-ocr-4-1`, GA August 31, 2026; pin the versioned ID rather than `mistral-ocr-latest` since older IDs like `mistral-ocr-2505` retire on schedule) strips parsing down to a single crisp `/v1/ocr` or `/v1/batch` call over Mistral's API, AWS SageMaker, or Microsoft Foundry. Setting `include_blocks` returns reading-order paragraph bounding boxes labeled by structural type (`title`, `table`, `equation`, `signature`) plus **block-level confidence scores**—letting your pipeline automatically route low-confidence pages to human review or a heavier VLM pass instead of blindly indexing garbage OCR. Weights remain closed (single-container self-hosting is Enterprise-only).
 
-### Mistral OCR: an OCR model you call by the page
+**Pick it** when you need fast, predictable per-page OCR + layout + confidence gating at high volume through a simple API. **Skip it** if you need self-serve open weights or multi-source ETL connectors.
 
-[Mistral OCR](/tools/mistral-ocr) is Mistral AI's hosted document model. The current version is OCR 4.1 (`mistral-ocr-4-1`), released July 16, 2026 and generally available since August 31, 2026; the `mistral-ocr-latest` alias points to it. You send a public URL, base64 content or an uploaded file to `/v1/ocr` (or queue jobs via `/v1/batch`) and get JSON with per-page Markdown plus images, tables, hyperlinks, headers, footers and bounding boxes.
+### Unstructured: managed ETL connectors first, parser second
 
-The 2026 releases added the structure RAG needs. OCR 4 (June 2026) introduced `include_blocks`: paragraph-level bounding boxes with a structural label such as title, table, equation or signature, in reading order, plus confidence scores. OCR 4.1 added block-level granularity to those scores, and `table_format` (from OCR 3, December 2025) returns tables as Markdown or HTML. Document AI sits on top for structured extraction, billed per annotated page.
+[Unstructured](/tools/unstructured) splits cleanly into its Apache-2.0 Python library (`unstructured` `0.27.39`, 16k stars, partitioning 25+ formats locally) and its commercial **Unstructured Pipelines** platform (40+ source/destination connectors, Auto per-page Fast/High-Res/VLM routing, 10,000 free starting pages, plus VPC/bare-metal on Business). Note that the open-source README explicitly steers heavy production pipelines toward the managed platform.
 
-It's available through Mistral's API, Amazon SageMaker and Microsoft Foundry. The weights are not open; self-hosting is a single-container deployment for enterprise customers only. Model IDs retire on a schedule, and `mistral-ocr-2505` was retired on May 31, 2026.
+**Pick it** when pulling continuously from SharePoint, S3, Confluence, and Google Drive straight into a vector store matters more than squeezing the last 2% out of gnarly PDF tables. **Skip it** if you only need a local PDF-to-Markdown library—Docling and Marker beat the bare `unstructured` library on complex tables.
 
-**Verdict:** the simplest managed option when you need OCR plus layout, at volume, through a plain API. Pin `mistral-ocr-4-1` in production. For open weights or self-serve on-prem, use Docling or Marker instead.
+## Cloud & vertical alternatives worth noting
 
-### Unstructured: ingestion pipelines, not only parsing
+- **`pymupdf4llm`:** Fast local Markdown extraction with OCR detection, but licensed **AGPL-3.0** (commercial Artifex licence required for closed SaaS).
+- **Hyperscaler services:** **[Azure Document Intelligence](https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/overview?view=doc-intel-4.0.0)** (v4.0 GA inside Azure Content Understanding; note v2.1 retires Sept 15, 2027), **Google Document AI**, and **AWS Textract** make sense when your documents and procurement already live inside that cloud.
+- **[Onymos DocKnow](https://onymos.com/solutions/intelligent-document-processing/):** Specialized healthcare and clinical-lab intake rather than generic RAG Markdown—extracts handwritten requisitions, medical records, and insurance cards directly into LIS/LIMS and EHR systems over FHIR/JSON inside your own cloud/on-prem boundary (HIPAA, SOC 2 Type II).
 
-[Unstructured](/tools/unstructured) now comes in two clearly separate parts. The open-source library (`unstructured`, Apache-2.0, 0.27.5 as of August 2026) partitions more than 25 file types into typed JSON elements with metadata, locally:
+## Run a 30-minute bake-off before wiring your vector DB
 
-```bash
-pip install "unstructured[all-docs]"
-```
+1. **Pull 15 ugly PDFs** (multi-column layouts, cross-page tables, skewed scans, embedded charts) and run them through **Docling** + one managed API (**LlamaParse**, **Reducto**, or **Mistral OCR 4.1**).
+2. **Don't just eyeball Markdown—test retrieval.** Chunk and embed both outputs identically (our [chunking strategy optimizer](/skills/data/chunking-strategy-optimizer) skill sweeps chunk sizes cleanly against fixed queries) and check whether real questions retrieve the right table cell.
+3. **Price the real tier, not the marketing tier** (include re-parses, retries, and OCR/Agentic multipliers).
 
-```python
-from unstructured.partition.auto import partition
-
-elements = partition(filename="example-docs/eml/fake-email.eml")
-print("\n\n".join([str(el) for el in elements]))
-```
-
-As of September 2026 the docs call the commercial platform Unstructured Pipelines: "a no-code user interface, pay-as-you-go platform for transforming your unstructured data into data that is ready for retrieval-augmented generation (RAG)." Beside it sit the Unstructured API, a Python SDK, and Unstructured Business, which adds dedicated instances, in-VPC deployment on Azure, AWS or GCP, and bare metal. The library's README steers production users toward Pipelines. The platform starts with 10,000 free pages, then bills per page.
-
-**Verdict:** pick the platform when managed connectors and workflows are the point, and the library for simple local partitioning, knowing the vendor points production features at Pipelines. If you only want the cleanest Markdown from hard PDFs, compare it against the dedicated parsers above.
-
-## What changed in 2026
-
-- **LlamaParse** moved to v2 tiers with required versions (December 2025), LlamaIndex began renaming LlamaCloud to LlamaParse (February 2026), and the `llama_cloud_services` SDK lost maintenance after May 1, 2026.
-- **Marker** 2.0.0 (July 2026) introduced the balanced and fast modes, required Python 3.10+ and removed structured extraction; 2.2.0 (November 2026) added the `no_ocr` and `vllm` modes and an in-process ONNX engine for CPU. Its code is Apache-2.0; some older write-ups still list GPL-3.0.
-- **Mistral OCR** shipped OCR 4 (June 2026) and OCR 4.1 (July 2026, GA on August 31, 2026), and retired OCR 2 on May 31, 2026.
-- **Unstructured** calls its platform Unstructured Pipelines as of September 2026, separate from the open-source library.
-- **Docling**'s README highlights new inputs, including video, audio, email, ODF, XBRL, EPUB and Apple Pages, plus chart understanding.
-- **Reducto** lists Classify and Pipelines alongside Parse, Extract, Split and Edit as of September 2026, and acquired Opennote, an AI notebook for students, in May 2026.
-- **Azure Document Intelligence** moved under Azure Content Understanding in Foundry Tools; its v2.1 API retires on September 15, 2027 and v3.0 on March 30, 2029.
-
-## How to evaluate parsers on your own documents
-
-Vendor benchmarks run on someone else's PDFs. A short bake-off on yours settles most decisions:
-
-1. **Collect your ugliest pages:** scans, multi-column layouts, tables that span pages, charts and forms. Easy pages flatter every parser.
-2. **Run two local and two managed candidates on the same set.** Docling and Marker need only the commands above; LlamaParse's monthly credits, Unstructured's first 10,000 pages and Reducto's starting usage cover a managed trial.
-3. **Score structure, not looks:** table cells, reading order across columns, heading levels (they drive chunking), stripped headers and footers, and bounding boxes if you need citations.
-4. **Score retrieval.** Chunk and embed every output the same way and run your real queries. The [chunking strategy optimizer](/skills/data/chunking-strategy-optimizer) skill sweeps chunk configurations against a fixed eval set, which keeps the comparison honest.
-5. **Cost it at your volume and tier** using each tool page, counting re-parses and retries.
-6. **Clear license and deployment before you integrate.** Marker's weights, pymupdf4llm's AGPL and each vendor's VPC terms can each end an evaluation on their own.
-
-## How to choose
-
-- **You can run your own compute and want no license surprises:** Docling.
-- **You want GPU speed and your company clears the weight license:** Marker.
-- **You're on LlamaIndex or want per-document cost control:** LlamaParse.
-- **Regulated data, HIPAA or air-gapped deployment:** Reducto.
-- **OCR plus layout at volume through a simple API:** Mistral OCR.
-- **Managed ingestion with connectors into your vector store:** Unstructured.
-
-Then build the rest of the pipeline. [How RAG works](/guides/concepts/how-rag-works) shows where parsing sits, [multimodal RAG over PDFs](/guides/vision/multimodal-rag-images-pdfs) covers when to embed page images instead of text, [VLMs for OCR](/guides/vision/vlm-ocr-documents) explains their failure modes, and [the best RAG frameworks](/guides/comparisons/best-rag-frameworks-2026) covers orchestration. For Claude Code, [the best Claude skills for RAG](/guides/skills/best-claude-skills-for-rag) rounds up installables such as the [multimodal document extractor](/skills/data/multimodal-document-extractor) skill, the [scaffold-rag-pipeline](/commands/scaffold/scaffold-rag-pipeline) command and the [rag-pipeline-engineer](/agents/data-ai/rag-pipeline-engineer) agent. When retrieval still misses, work through the [RAG debugging checklist](/guides/troubleshooting/rag-debugging-checklist).
+Once parsing is clean, connect the rest of the pipeline: [how RAG works](/guides/concepts/how-rag-works), [multimodal RAG over PDFs](/guides/vision/multimodal-rag-images-pdfs) (for visual-heavy decks where embedding page images beats text extraction), [VLMs for OCR](/guides/vision/vlm-ocr-documents), and [the best RAG frameworks](/guides/comparisons/best-rag-frameworks-2026). For Claude Code automation, see [the best Claude skills for RAG](/guides/skills/best-claude-skills-for-rag), the [multimodal document extractor](/skills/data/multimodal-document-extractor) skill, [scaffold-rag-pipeline](/commands/scaffold/scaffold-rag-pipeline), the [rag-pipeline-engineer](/agents/data-ai/rag-pipeline-engineer) agent, and our [RAG debugging checklist](/guides/troubleshooting/rag-debugging-checklist).

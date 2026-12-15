@@ -1,8 +1,8 @@
 ---
 title: "The Best Claude Code Alternatives in 2026 (Free, Open-Source, and Paid)"
-description: "The best Claude Code alternatives in 2026, sorted by why you're leaving: cost, open source, local models, an IDE, cloud agents, or OpenAI and Google."
+description: "18 Claude Code alternatives compared as of Dec 2026—Codex CLI, OpenCode 2, Antigravity, Cursor, Cline, Kilo Code, Devin & more—plus real switching traps."
 seoTitle: "Best Claude Code Alternatives (2026): Free, Open-Source & Paid"
-seoDescription: "Codex CLI, OpenCode, Cursor, Devin, Kiro and 13 more Claude Code alternatives, picked by reason: cost, open source, local models, IDE, or cloud agents."
+seoDescription: "Codex CLI, OpenCode 2, Antigravity, Cursor, Cline, Kilo Code & 12 more Claude Code alternatives—sorted by reason to leave, live Dec 2026 status & cost traps."
 author: "Imtiaz Rayhan"
 date: "2026-09-11"
 updated: "2026-12-15"
@@ -14,28 +14,29 @@ topics: ["coding-languages", "workflow-prompting"]
 audience: ["developers"]
 tags: ["comparison", "best-of", "claude-code", "coding-agents", "cli", "open-source"]
 keywords: ["claude code alternatives", "claude code free alternative", "open source claude code alternative", "claude code local alternative", "claude code competitors", "tools like claude code", "google equivalent of claude code", "openai claude code equivalent", "best cli coding agents"]
-summary: "Codex CLI is the closest like-for-like Claude Code swap (Apache-2.0, GPT-6.3 Astra default, OS sandboxing, paid ChatGPT plan or API key). Pick OpenCode 2 for free starter models and open-source freedom across 200+ providers, Cline or Cursor for editors, Devin or OpenHands for async cloud runs (Jules shuts down Dec 31), and Antigravity for Google's free agent."
+summary: "Codex CLI (Apache-2.0, GPT-6.3 Astra default, OS sandboxing) is the closest swap for Claude Code on a paid ChatGPT plan or API key. OpenCode 2 (MIT, 233k stars, 200+ providers, free starter models) leads open source; Antigravity leads Google's free tier; Cline/Kilo Code lead VS Code; Devin/OpenHands lead async cloud. Watch BYOK API bills and missing sandboxes before leaving."
 keyTakeaways:
-  - "Codex CLI is the closest like-for-like swap: an Apache-2.0 terminal agent from OpenAI defaulting to GPT-6.3 Astra with OS sandboxing and local --oss mode — note it requires a paid ChatGPT plan (Plus or higher) or an API key (ChatGPT Free and Go cover GPT-6 Luna in the desktop app only)."
-  - "For open source with any model, OpenCode 2 (MIT, ~233k stars, 200+ providers, bundled free starter models) leads the terminal — though V2 dropped built-in LSP tools (pair with Serena MCP) — while Cline (Apache-2.0) and Kilo Code (MIT) lead VS Code."
-  - "Free tiers shifted hard in 2026: Gemini CLI lost consumer access June 18, Qwen Code's free OAuth quota ended April 15, and Google Jules entered read-only mode November 11 ahead of permanent shutdown December 31, while OpenCode 2, Antigravity, Kiro, Factory (Free BYOK), and Amp Hobby offer free starts."
-  - "Local models are documented for OpenCode, goose, Crush (v1.0.0), Qwen Code, OpenHands, Aider, Cline, Kilo Code, Factory's Free BYOK tier, and Codex CLI (--oss)."
-  - "Names and owners changed: Windsurf became Devin Desktop in June 2026, SpaceX acquired Cursor in August 2026 (now documented under Grok Build with @build on GitHub), and Amp left Sourcegraph in December 2025."
-  - "You may not have to leave entirely: Warp and OpenHands' Agent Canvas run Claude Code next to other agents, and Devin accepts hand-offs from Claude Code."
-  - "Migration is lighter than it looks: move durable CLAUDE.md content into AGENTS.md, and SKILL.md skills follow the open Agent Skills standard."
+  - "Switching off Claude Max ($100/mo) or Ultra ($200/mo) onto a 'free' BYOK CLI can raise your monthly bill if you point it at raw $4–$8 frontier APIs—BYOK only beats flat-rate pools when you route routine work to $0.15–$2 models or local weights."
+  - "Codex CLI (Apache-2.0, 138.7k stars, GPT-6.3 Astra default) is the closest like-for-like swap with real OS sandboxing—note it requires a paid ChatGPT plan (Plus+) or API key (Free/Go cover desktop GPT-6 Luna only)."
+  - "OpenCode 2 (MIT, 233.3k stars, 200+ providers, bundled free starter models) leads open source, but ships no built-in OS sandbox and dropped V1's built-in LSP tools (pair with Serena MCP on large repos)."
+  - "Free tiers shifted sharply in 2026: Gemini CLI lost consumer access June 18, Qwen Code ended free OAuth April 15, and Google Jules shuts down permanently December 31; OpenCode 2, Google Antigravity, Kiro Free, Factory Free BYOK, and Amp Hobby remain active free starts."
+  - "Cursor (acquired by SpaceX August 2026, now documented under Grok Build) meters third-party Claude/GPT/Gemini usage on prepaid credits from request #1; Windsurf became Devin Desktop in June 2026."
+  - "Moving your setup takes under an hour if you put durable project rules in AGENTS.md and keep skills in the open SKILL.md format—only hooks and permission policies stay tool-specific."
 faq:
   - q: "What is the best alternative to Claude Code?"
-    a: "For a closest like-for-like swap, OpenAI's Codex CLI: Apache-2.0, Rust-based, OS-sandboxed, defaulting to GPT-6.3 Astra, and spanning an IDE extension, desktop app, and Codex Cloud on paid ChatGPT plans or an API key. If you want any model or free starter models with no account, pick OpenCode 2 instead."
-  - q: "Is there a free alternative to Claude Code?"
-    a: "Yes. OpenCode 2 includes bundled free starter models with no account required, Google Antigravity's free Individual plan includes a weekly Gemini 4 Hydrogen quota, Kiro's Free plan includes 50 credits a month, and Factory, Amp Hobby, Cline, Kilo Code, and goose are free to run with your own API keys or local models. Two important late-2026 caveats: Codex CLI requires a paid ChatGPT plan (Plus or higher) or API key (Free/Go cover desktop app Luna only), and Google Jules entered read-only mode November 11 and shuts down permanently December 31, 2026."
+    a: "For a closest like-for-like terminal replacement with real OS sandboxing, OpenAI's Codex CLI (Apache-2.0, Rust, defaulting to GPT-6.3 Astra across CLI, IDE, desktop, and Codex Cloud on paid ChatGPT plans or an API key). For open-source model freedom and free starter models with no account, pick OpenCode 2."
+  - q: "Is switching to a free BYOK CLI actually cheaper than Claude Max?"
+    a: "Not automatically. If you run heavy daily multi-file loops on raw frontier API rates (Claude Opus 5.5 at $4/$20 or GPT-6.3 Astra at $8/$40 as of Dec 2026), raw API bills easily pass $100–$200/month—especially without Claude Max/Ultra's bundled API credits. BYOK wins financially when you route routine tasks to $0.15–$2 models (DeepSeek V4.1 Flash, GPT-6.1 Terra, Qwen4) or local Ollama/LM Studio weights."
+  - q: "Is there a genuinely free alternative to Claude Code?"
+    a: "Yes. OpenCode 2 bundles free starter models with no account required; Google Antigravity's free Individual plan includes a weekly Gemini 4 Hydrogen quota in agy; Kiro Free includes 50 credits/month; and Factory Free BYOK, Amp Hobby, Cline, Kilo Code, and goose are free harnesses with your own keys or local models. Note that Codex CLI requires a paid ChatGPT plan or API key, and Google Jules shuts down permanently on December 31, 2026."
   - q: "What is the best open-source Claude Code alternative?"
-    a: "OpenCode 2 (MIT, ~233k stars) is the most popular open-source terminal agent, with 200+ providers, bundled free starter models, and auto-detected Ollama (note V2 dropped built-in LSP tools; pair with Serena MCP). Codex CLI (Apache-2.0) leads on OS-level sandboxing, Cline (Apache-2.0) and Kilo Code (MIT) lead inside VS Code, and Aider, goose, Qwen Code, and OpenHands are also open source. Crush is source-available under FSL-1.1-MIT."
+    a: "OpenCode 2 (MIT, 233.3k stars) leads terminal adoption across 200+ providers and auto-detected Ollama (note V2 dropped built-in LSP tools; pair with Serena MCP). Codex CLI (Apache-2.0) leads on OS sandboxing; Cline (Apache-2.0) and Kilo Code (MIT, v7.9.0) lead inside VS Code; Aider, goose, Qwen Code, and OpenHands are also OSI open source. Charm's Crush (v1.0.0) is source-available under FSL-1.1-MIT."
   - q: "Can I use a Claude Code alternative with local models?"
-    a: "Yes. OpenCode, goose, Crush, Qwen Code, OpenHands, Aider, Cline, and Kilo Code all support local models, Codex CLI has a documented --oss mode for Ollama or LM Studio, and Factory's Free BYOK plan connects to local endpoints."
+    a: "Yes. OpenCode 2, goose, Crush, Qwen Code, OpenHands, Aider, Cline, and Kilo Code all support local models, Codex CLI supports Ollama/LM Studio via --oss, and Factory's Free BYOK tier connects to local Ollama/LM Studio endpoints."
   - q: "What is Google's equivalent of Claude Code?"
-    a: "Google Antigravity, which ships a desktop app, the agy CLI (with a free weekly Gemini 4 Hydrogen quota), and IDE extensions. Gemini CLI remains open source for paid Gemini API keys, Vertex AI, and enterprise Code Assist, though it is not tuned for Gemini 4. Google's async agent Jules entered read-only mode November 11 and shuts down December 31, 2026. Google also opened a 30-day AI Ultra pilot (Dec 9, 2026 – Jan 9, 2027) for Gemini 4 inside third-party tools like OpenCode and Amp."
+    a: "Google Antigravity (desktop app, agy CLI with a free weekly Gemini 4 Hydrogen quota, and IDE extensions). Open-source Gemini CLI (v0.74.0, 110k stars) remains maintained for paid Gemini API keys, Vertex AI, and Code Assist enterprise seats, though Google notes it is not tuned for Gemini 4. Jules shuts down December 31, 2026; a 30-day Google AI Ultra pilot (through January 9, 2027) also opens Gemini 4 inside third-party agents like OpenCode and Amp."
   - q: "What is OpenAI's equivalent of Claude Code?"
-    a: "Codex. The Codex CLI runs locally in your terminal (defaulting to GPT-6.3 Astra), and the same product spans an IDE extension, the ChatGPT desktop app, and Codex Cloud. CLI access requires a paid ChatGPT plan (Plus or higher) or an OpenAI API key; ChatGPT Free and Go only cover GPT-6 Luna in the desktop app."
+    a: "Codex—spanning the open-source Codex CLI (defaulting to GPT-6.3 Astra), IDE extension, ChatGPT desktop app, and Codex Cloud. CLI access requires a paid ChatGPT plan (Plus or higher) or an OpenAI API key; Free and Go cover GPT-6 Luna in the desktop app only."
 sources:
   - title: "Codex pricing and plans"
     url: "https://learn.chatgpt.com/docs/pricing"
@@ -88,246 +89,165 @@ sources:
 related: ["tool:codex-cli", "tool:opencode", "tool:aider", "tool:cline", "tool:kilo-code", "tool:goose", "tool:amp", "tool:cursor", "tool:windsurf", "tool:devin", "tool:factory", "tool:warp", "tool:openhands", "tool:antigravity", "tool:gemini-cli", "tool:kiro", "tool:jules", "tool:qwen-code", "tool:crush", "tool:claude-code", "guide:codex-cli-vs-opencode-vs-gemini-cli", "guide:ai-coding-agents-cli-2026", "guide:best-github-copilot-alternatives-2026"]
 ---
 
-The closest like-for-like Claude Code alternative as of **December 2026** is OpenAI's [Codex CLI](/tools/codex-cli): Apache-2.0, OS-sandboxed, defaulting to [GPT-6.3 Astra](/news/2026-12-13-openai-gpt-6-3-astra), and available with a paid ChatGPT plan or API key — while [OpenCode](/tools/opencode) (V2) is the strongest free and open-source pick across 200+ providers. The right replacement still depends on why you're leaving [Claude Code](/tools/claude-code), so the picks below are sorted by reason, every product gets a verdict, and a dated changelog tracks what moved through December 2026.
+The closest like-for-like [Claude Code](/tools/claude-code) swap as of **December 2026** is OpenAI's [Codex CLI](/tools/codex-cli) (Apache-2.0, Rust, real OS sandboxing, defaulting to [GPT-6.3 Astra](/news/2026-12-13-openai-gpt-6-3-astra)), while [OpenCode 2](/tools/opencode) (MIT, 233k stars, 200+ providers, bundled free starter models) is the strongest open-source and model-agnostic pick.
 
-Prices change often; each tool page lists current pricing. For what Claude's own plans include, see [Claude plans compared](/guides/getting-started/claude-plans-compared-2026); for a three-way terminal deep dive, see [Codex CLI vs OpenCode vs Gemini CLI](/guides/comparisons/codex-cli-vs-opencode-vs-gemini-cli); and for quick side-by-side cards, browse [Claude Code alternatives](/tools/claude-code/alternatives).
+Before you uninstall Claude Code, watch out for **three switching traps that burn developers in week one**:
 
-## The short list
+1. **"Free BYOK" often costs more than a subscription pool.** Leaving Claude Max ($100/mo, plus $100 in bundled API credits as of December 2026) for a free BYOK harness calling raw frontier APIs ($4–$8 input / $20–$40 output) raises your bill immediately unless you intentionally route routine work to $0.15–$2 models or local weights.
+2. **Open-source harnesses do not all sandbox commands equally.** Codex CLI wraps shell execution in Seatbelt / `bubblewrap`+`seccomp` with network off by default; **OpenCode 2 ships no built-in OS sandbox**, and V2 also dropped built-in LSP symbol tools (pair it with [Serena](/tools/serena) MCP on large codebases).
+3. **Cursor's X Subscription pool does not cover Claude or GPT.** Under SpaceX ownership (`docs.grok.com/build`), Cursor's subscription quota covers Grok and Composer 2.5, while third-party frontier models (Claude, GPT, Gemini) draw prepaid credits from request #1.
 
-| Tool | Type | Open source? | Models | Best for |
-|---|---|---|---|---|
-| [Codex CLI](/tools/codex-cli) | CLI, IDE, desktop, cloud | Yes (Apache-2.0) | GPT-6.3 Astra default, GPT-6.2/6.1/Luna, Bedrock/Vertex; local via `--oss` | Closest like-for-like swap |
-| [OpenCode](/tools/opencode) (V2) | Terminal, desktop, mobile | Yes (MIT) | 200+ providers, bundled free starter models; local | Open source, any model, free start |
-| [Aider](/tools/aider) | Terminal | Yes (Apache-2.0) | Almost any; local | Commit-per-edit workflow |
-| [goose](/tools/goose) | Desktop, CLI, API | Yes (Apache-2.0) | 15+ providers; ACP subs; local | Code and non-code tasks |
-| [Qwen Code](/tools/qwen-code) | CLI, desktop, IDE | Yes (Apache-2.0) | Four API protocols; local | Qwen models |
-| [Crush](/tools/crush) | Terminal | No: source-available (FSL-1.1-MIT) | Dozens; local | Mid-session model switching |
-| [Amp](/tools/amp) (ex-Sourcegraph, Dec 2025) | CLI, web, remote Orbs | No | 134-model selector (Opus 5.5, GPT-6.3 Astra, Gemini 4 Neon); BYOK | Remote cloud Orbs |
-| [Warp](/tools/warp) | Terminal, Agent CLI | Client only (AGPL-3.0, Apr 2026) | Frontier, open-weight; BYOK | Hosting several agents |
-| [Factory](/tools/factory) | CLI, desktop, SDK | No | Any; Free BYOK + local endpoints | Teams, remote runs, BYOK |
-| [Cursor](/tools/cursor) (Grok Build / SpaceX) | AI-native editor | No | Grok 4.7/4.6, Composer 2.5; 3rd-party prepaid | Agent-first editor |
-| [Devin Desktop](/tools/windsurf) (ex-Windsurf, Jun 2026) | Editor | No | SWE models, Claude, GPT, Gemini | Local plus cloud agents |
-| [Kiro](/tools/kiro) | IDE, CLI, web | No | Claude Fable 5.2 / Opus 5.5 / Sonnet 5.5, GPT-5.6, Auto | Spec-driven work |
-| [Antigravity](/tools/antigravity) | Desktop, CLI, extensions | No | Gemini 4 (free weekly Hydrogen quota), Gemini 3.x, Claude | Google's free agent |
-| [Cline](/tools/cline) | Extension, CLI, desktop | Yes (Apache-2.0; JetBrains plugin closed) | Any; local | Agent inside VS Code |
-| [Kilo Code](/tools/kilo-code) | Extension, CLI | Yes (MIT) | 500+ via gateway; local | Parallel agents in the editor |
-| [Devin](/tools/devin) | Cloud agent, CLI | No | Anthropic, OpenAI, Google, Cognition | Handing off whole tasks |
-| [OpenHands](/tools/openhands) | Web canvas, CLI, cloud | Yes (MIT) | Any via [LiteLLM](/tools/litellm); local | Self-hosted platform |
-| [Jules](/tools/jules) *(shutting down Dec 31, 2026)* | Async cloud agent | No | Gemini (read-only since Nov 11) | Export only — do not start new work |
+Every alternative below is sorted by the actual reason you are leaving Claude Code, with live December 15, 2026 GitHub release checks and clear pick/skip calls. (For Claude's own tiers, see [Claude plans compared](/guides/getting-started/claude-plans-compared-2026); for a three-way terminal bake-off, see [Codex CLI vs OpenCode vs Gemini CLI](/guides/comparisons/codex-cli-vs-opencode-vs-gemini-cli); for quick cards, browse [Claude Code alternatives](/tools/claude-code/alternatives).)
 
-[Gemini CLI](/tools/gemini-cli) is left out of the primary shortlist because it lost consumer access in June 2026 and is not tuned for Gemini 4; its current status is in the Google section below.
+## All 18 alternatives at a glance (December 2026)
 
-## Pick by reason
+| Tool | Surface | Open source? | Models | Real fit |
+| --- | --- | --- | --- | --- |
+| [Codex CLI](/tools/codex-cli) | CLI, IDE, desktop, cloud | Apache-2.0 (`138.7k` stars) | GPT-6.3 Astra default, GPT-6.2/6.1/Luna, Bedrock/Vertex, `--oss` | Closest swap + OS sandboxing |
+| [OpenCode 2](/tools/opencode) | Terminal, desktop, mobile | MIT (`233.3k` stars) | 200+ providers, bundled free starter models, Ollama | Open source, any model, free start |
+| [Aider](/tools/aider) | Terminal | Apache-2.0 (`50.5k` stars, paused) | Almost any; local | Git commit-per-edit discipline |
+| [goose](/tools/goose) | Desktop, CLI, API | Apache-2.0 (`57.7k` stars) | 15+ providers; ACP subs; local | Code + non-code under Linux Foundation |
+| [Qwen Code](/tools/qwen-code) | CLI, desktop, IDE | Apache-2.0 (`31.4k` stars) | 4 API protocols; local | Qwen4 & multi-protocol CLI |
+| [Crush](/tools/crush) | Terminal | Source-available (`FSL-1.1-MIT`, `v1.0.0`) | Dozens; local | Mid-session model swap + built-in LSP |
+| [Amp](/tools/amp) *(ex-Sourcegraph)* | CLI, web, remote Orbs | Proprietary | 134-model selector; BYOK + linked subs | Remote cloud Orbs + BYOK |
+| [Warp](/tools/warp) | Terminal, Agent CLI | Client AGPL-3.0; cloud proprietary | Frontier, open-weight; BYOK | Hosting multiple agents side by side |
+| [Factory](/tools/factory) | CLI, desktop, SDK | Proprietary | Any; $0 Free BYOK + local | Enterprise controls & free BYOK |
+| [Cursor](/tools/cursor) *(Grok Build / SpaceX)* | AI-native VS Code fork | Proprietary | Grok 4.7/4.6, Composer 2.5; 3rd-party prepaid | Parallel-agent editor |
+| [Devin Desktop](/tools/windsurf) *(ex-Windsurf)* | AI editor | Proprietary | SWE models, Claude, GPT, Gemini | Local + cloud handoff in one IDE |
+| [Kiro](/tools/kiro) *(AWS)* | IDE, CLI, web | Proprietary (Kiro Crew Apache-2.0) | Claude Fable/Opus/Sonnet 5.5, GPT-5.6, Auto | Spec-driven & property-tested work |
+| [Antigravity](/tools/antigravity) *(Google)* | Desktop, `agy` CLI, IDE extensions | Proprietary (Python SDK Apache-2.0) | Gemini 4 (free weekly Hydrogen quota), Claude | Google's free hosted agent |
+| [Cline](/tools/cline) | VS Code, JetBrains, CLI, desktop, SDK | Apache-2.0 (`72.2k` stars; JetBrains closed) | Any; local; ClinePass | Steadiest Plan/Act VS Code agent |
+| [Kilo Code](/tools/kilo-code) | VS Code, JetBrains, CLI, desktop | MIT (`28.3k` stars, `v7.9.0`) | 500+ via gateway; BYOK; local | Parallel worktree agents in VS Code |
+| [Devin](/tools/devin) | Cloud agent, CLI | Proprietary | Anthropic, OpenAI, Google, Cognition | Managed async task delegation |
+| [OpenHands](/tools/openhands) | Web Agent Canvas, CLI, cloud | MIT | Any via [LiteLLM](/tools/litellm); local | Self-hosted multi-agent control plane |
+| [Jules](/tools/jules) *(shutting down Dec 31)* | Async cloud agent | Proprietary | Read-only since Nov 11 | Export history only — do not adopt |
 
-### If cost or usage limits are the problem
+*[Gemini CLI](/tools/gemini-cli) (`v0.74.0`, `110.0k` stars) sits outside the primary shortlist because consumer access ended June 18, 2026 and Google explicitly warns it is not tuned for Gemini 4.*
 
-Claude Code isn't on Claude's Free plan, and paid plans share a usage pool across rolling five-hour windows and weekly caps (though Claude Ultra at $200/mo relaxes standard five-hour throttling for verified accounts — see [Claude Code usage limits](/guides/getting-started/claude-code-usage-limits)). There are three ways out.
+## Pick by the reason you are leaving Claude Code
 
-- **A genuinely free starter tier.** [OpenCode 2](https://opencode.ai/docs/) ships bundled free starter models with no account required. [Google Antigravity](https://antigravity.google/pricing/) offers a free Individual plan with a weekly Gemini 4 Hydrogen quota in `agy`. Kiro's Free plan includes 50 credits a month. Two widely repeated claims are now outdated: **Codex CLI requires a paid ChatGPT plan (Plus or higher) or an OpenAI API key** (Free and Go cover GPT-6 Luna in the desktop app only), and **Google Jules entered read-only mode November 11 and shuts down permanently December 31, 2026**.
-- **Bring your own key.** OpenCode, Cline, Kilo Code, Aider, goose, Qwen Code, [Factory](https://factory.com/pricing) (Free BYOK individual tier), [Amp Hobby](https://ampcode.com/models) (BYOK plus linked ChatGPT/Claude subs), and Warp's Free tier let you run the harness at $0 and pay only your provider — or run low-cost models like [DeepSeek-V4.1-Flash-1214](/news/2026-12-15-deepseek-v4-1-flash-1214) (check [LLM API pricing](/guides/advanced/llm-api-pricing-2026)). Qwen Code's free OAuth quota ended in April 2026.
-- **Low-cost open-model plans.** OpenCode Go / Go Plus and Cline's ClinePass offer flat-rate open-model subscriptions, and Google's [30-day AI Ultra pilot](/news/2026-12-11-google-ai-ultra-coding-agents-pilot) (through January 9, 2027) lets personal Ultra subscribers run Gemini 4 inside OpenCode, Amp, and five other third-party agents under Unpaid Services Terms.
+### Leaving over usage caps or subscription cost
 
-**Pick:** OpenCode 2 for the lowest possible bill (free starter models, local Ollama, or cheap open-weight APIs); Antigravity for a free Google-hosted loop; Codex CLI if you already pay for ChatGPT Plus or higher.
+Paid Claude plans share rolling five-hour windows and weekly caps (though Claude Ultra at $200/month as of December 2026 removes standard five-hour throttling for verified accounts—see [Claude Code usage limits](/guides/getting-started/claude-code-usage-limits)). Three paths actually lower spend:
 
-### If you want open source or your own model
+- **Genuine free hosted starts:** [OpenCode 2](https://opencode.ai/docs/) ships bundled free starter models with zero signup; [Google Antigravity](https://antigravity.google/pricing/) includes a free weekly Gemini 4 Hydrogen quota in `agy`; Kiro Free gives 50 credits/month. Ignore stale articles recommending free Codex CLI or Jules—**Codex CLI requires a paid ChatGPT plan (Plus+) or API key** (Free/Go cover desktop GPT-6 Luna only), and **Jules shuts down December 31, 2026**.
+- **BYOK on $0.15–$1.50 open/budget models:** OpenCode, Cline, Kilo Code, Aider, goose, Qwen Code, [Factory](https://factory.com/pricing) ($0 Free BYOK), [Amp Hobby](https://ampcode.com/models), and Warp Free cost $0 for the harness and shine when paired with cheap models like [DeepSeek-V4.1-Flash-1214](/news/2026-12-15-deepseek-v4-1-flash-1214) or GPT-6.1 Terra (see [LLM API pricing](/guides/advanced/llm-api-pricing-2026)). Qwen Code's free OAuth quota ended in April 2026.
+- **Flat open-model subscriptions or pilots:** OpenCode Go / Go Plus, ClinePass, and Google's [30-day AI Ultra pilot](/news/2026-12-11-google-ai-ultra-coding-agents-pilot) (through January 9, 2027) opening Gemini 4 inside OpenCode, Amp, and five other third-party agents.
 
-**Pick OpenCode 2:** MIT, 200+ providers, bundled free starter models, local Ollama auto-detection, and sign-in with an existing [GitHub Copilot](/tools/github-copilot) or ChatGPT subscription (pair with [Serena](/tools/serena) MCP if you want LSP symbol lookup, since V2 dropped built-in LSP tools). The alternatives are Codex CLI (Apache-2.0, strongest OS sandboxing), Aider for git-committed edits, goose for non-code work under Linux Foundation governance, Qwen Code for four API protocols, OpenHands to self-host the whole platform, and Cline or Kilo Code inside VS Code.
+### Leaving for open source, model freedom, or local weights
 
-> [!NOTE]
-> Two licenses need care. Crush (`v1.0.0`, December 2026) is source-available under FSL-1.1-MIT: it permits any use except a "Competing Use", and each release becomes MIT on its second anniversary. Warp's client has been AGPL-3.0 since April 2026, while Oz, its cloud orchestration layer, stays proprietary.
-
-### If you need local models and privacy
-
-Every open-source tool above runs local models, and so do Crush and Factory. The specifics:
-
-- **Codex CLI:** `--oss` ("Use open-source provider"), with `--local-provider` set to `lmstudio` or `ollama`.
-- **OpenHands:** [LM Studio](/tools/lm-studio), [Ollama](/tools/ollama), SGLang, or [vLLM](/tools/vllm) — pair with modern open coding weights from [best open-source LLMs](/guides/comparisons/best-open-source-llms-2026) such as Qwen4-35B-A3B or DeepSeek-V4.1-Flash-1214.
-- **Crush:** auto-discovers Ollama, LM Studio, and llama.cpp; turn off its pseudonymous metrics with `CRUSH_DISABLE_METRICS=1`.
-- **Factory:** its Free BYOK tier connects to `http://localhost:11434/v1` (Ollama) or `http://localhost:1234/v1` (LM Studio) in the CLI and desktop app.
-
-**Pick:** OpenCode 2 for everyday local work; OpenHands to sandbox the agent in Docker or a VM you control. [Ollama vs LM Studio](/guides/comparisons/ollama-vs-lm-studio) and [best local LLM tools](/guides/comparisons/best-local-llm-tools-2026) help with the runtime. Check telemetry before assuming nothing leaves your machine.
-
-### If you'd rather work in an editor than a terminal
-
-Claude Code already integrates with VS Code and JetBrains, so try that first if the terminal is your only friction; JetBrains users can also try [Junie](/tools/junie) inside JetBrains Air. Otherwise, keep your editor with Cline or Kilo Code, compared in [Cline vs Kilo Code vs Roo Code](/guides/comparisons/cline-vs-kilo-code-vs-roo-code). Or switch editors: Cursor (documented under Grok Build) is the most agent-centric; Devin Desktop, called Windsurf until June 2026, pairs local and cloud agents; Kiro adds specs; Antigravity pairs a desktop app with IDE extensions.
-
-**Pick:** Cline to keep your editor and your model ([Cline alternatives](/tools/cline/alternatives)); Cursor for a full AI-native editor ([Cursor alternatives](/tools/cursor/alternatives)). [Claude Code vs Cursor](/guides/comparisons/claude-code-vs-cursor) goes deeper.
-
-### If you want async cloud agents
-
-Devin runs tasks in cloud VMs and accepts hand-offs from the Devin CLI, Claude Code, Codex, and Cursor via an open-source Devin Handoff plugin ([Devin alternatives](/tools/devin/alternatives)). Codex Cloud is now GA on both GitHub.com and GitLab.com with Tailscale VPN and OIDC support (though it requires a ChatGPT plan rather than API-key billing). Amp's auto-pausing remote Orbs (plus free Self-Hosted Orbs), Factory's Droid Computers and Missions, GitHub Copilot in the cloud (GA October 28, 2026), Kiro's cloud sessions, and OpenHands Cloud all keep running after you close the laptop. **Do not build on Google Jules:** Google announced the [Jules turndown](https://jules.google/docs/changelog/) October 29, moved it to read-only November 11, and shuts it down permanently December 31, 2026.
-
-**Pick:** Devin for the most complete managed cloud product; OpenHands Cloud/self-hosted or Amp Orbs if you want open or BYOK control. See [best background and async coding agents](/guides/comparisons/best-background-async-coding-agents-2026).
-
-### If you want to stay with OpenAI or Google
-
-**OpenAI:** Codex is the direct equivalent, with the CLI (`rust-v0.177.4`, defaulting to GPT-6.3 Astra), an IDE extension, the ChatGPT desktop app, and Codex Cloud on paid ChatGPT plans. See [Claude Code vs Codex CLI](/guides/comparisons/claude-code-vs-codex-cli), [Codex CLI sandbox and approval modes](/guides/configuration/codex-sandbox-and-approvals), and [Codex CLI alternatives](/tools/codex-cli/alternatives). **Google:** Antigravity is Google's named successor for Gemini CLI's consumer users, with a desktop app and `agy` CLI ([Antigravity alternatives](/tools/antigravity/alternatives)); for third-party agents like OpenCode and Amp, Google's [30-day AI Ultra pilot](https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/) runs through January 9, 2027. **AWS:** Kiro replaced the Amazon Q Developer CLI.
+**Start with OpenCode 2** (MIT, 200+ providers, auto-detected Ollama, sign-in with existing [GitHub Copilot](/tools/github-copilot) or ChatGPT subscriptions), adding [Serena](/tools/serena) MCP if you want LSP symbol navigation. For local/private execution specifically:
+- **Codex CLI** supports local [Ollama](/tools/ollama) or [LM Studio](/tools/lm-studio) via `--oss --local-provider ollama|lmstudio`.
+- **OpenHands** connects cleanly to Ollama, LM Studio, SGLang, or [vLLM](/tools/vllm) inside Docker/Kubernetes sandboxes (pair with Apache-2.0 `Qwen4-35B-A3B` or MIT `DeepSeek-V4.1-Flash` from [best open-source LLMs](/guides/comparisons/best-open-source-llms-2026)).
+- **Crush** auto-discovers Ollama, LM Studio, and `llama.cpp` (disable pseudonymous metrics with `CRUSH_DISABLE_METRICS=1`).
+- **Factory Free BYOK** talks directly to `http://localhost:11434/v1` (Ollama) or `http://localhost:1234/v1` (LM Studio).
 
 > [!NOTE]
-> Gemini CLI's consumer access ended on June 18, 2026, for Google AI Pro and Ultra subscribers and free Code Assist individuals. The Apache-2.0 project (`v0.73.0`, ~110k stars as of December 2026) still ships for paid Gemini API keys, Vertex AI, and Code Assist Standard or Enterprise, but Google explicitly warns it is **not tuned for Gemini 4** (scoped to Gemini 3 / 2.5). See [Claude Code vs Gemini CLI](/guides/comparisons/claude-code-vs-gemini-cli) and [Gemini CLI alternatives](/tools/gemini-cli/alternatives).
+> Check two non-OSI licences before standardizing a team: **Crush** (`v1.0.0`, Dec 2026) uses source-available `FSL-1.1-MIT` (bars Competing Use for two years per release), and **Warp** open-sourced its client under `AGPL-3.0` while keeping its cloud orchestration (`Oz`) proprietary.
 
-**Pick:** Codex CLI for OpenAI shops; Antigravity for Google shops, or Gemini CLI only if you stay on Gemini 3 with paid API keys or Vertex AI.
+### Leaving for an editor or async cloud workflows
 
-## The alternatives, one at a time
+Try Claude Code's native VS Code and JetBrains integrations first (or [Junie](/tools/junie) in JetBrains Air) if the terminal itself is your only friction. If you want an open extension inside VS Code, compare [Cline vs Kilo Code vs Roo Code](/guides/comparisons/cline-vs-kilo-code-vs-roo-code) ([Cline alternatives](/tools/cline/alternatives)); for an AI-native editor, weigh [Claude Code vs Cursor](/guides/comparisons/claude-code-vs-cursor) ([Cursor alternatives](/tools/cursor/alternatives)), Devin Desktop (ex-Windsurf), Kiro, or Antigravity.
+
+For unattended cloud VMs that keep running after you close your laptop, see [best background and async coding agents](/guides/comparisons/best-background-async-coding-agents-2026): **Devin** (which also takes direct hand-offs from Claude Code via the open-source Devin Handoff plugin; [Devin alternatives](/tools/devin/alternatives)), **Codex Cloud** (GA on GitHub & GitLab with Tailscale/OIDC; requires a ChatGPT plan rather than API billing), **Amp Orbs**, **Factory Missions**, **GitHub Copilot in the cloud** (GA Oct 28, 2026), and **OpenHands Cloud**. Do not start new work on Google Jules (shutting down Dec 31, 2026).
+
+### Staying inside OpenAI, Google, or AWS
+
+- **OpenAI:** [Codex CLI](/tools/codex-cli) (`rust-v0.177.4`, GPT-6.3 Astra default). See [Claude Code vs Codex CLI](/guides/comparisons/claude-code-vs-codex-cli), [Codex sandbox & approval modes](/guides/configuration/codex-sandbox-and-approvals), and [Codex CLI alternatives](/tools/codex-cli/alternatives).
+- **Google:** [Antigravity](/tools/antigravity) (`agy` CLI + desktop app + IDE extensions; [Antigravity alternatives](/tools/antigravity/alternatives)). Open-source [Gemini CLI](/tools/gemini-cli) (`v0.74.0`, `110.0k` stars as of Dec 15, 2026) still works on paid Gemini API keys, Vertex AI, and Code Assist Enterprise—just note Google explicitly warns it is scoped to Gemini 3/2.5 rather than Gemini 4 ([Claude Code vs Gemini CLI](/guides/comparisons/claude-code-vs-gemini-cli); [Gemini CLI alternatives](/tools/gemini-cli/alternatives)).
+- **AWS:** [Kiro](/tools/kiro), which replaced Amazon Q Developer CLI (IDE plugin EOL set for April 30, 2027).
+
+## Tool-by-tool honest assessment
 
 ### Codex CLI
+OpenAI's Rust CLI (`rust-v0.177.4`, `138.7k` stars, Apache-2.0) is the closest operational match to Claude Code—and beats it on built-in OS sandboxing (Seatbelt on macOS, `bubblewrap`+`seccomp` on Linux, network off by default) plus `--approve-for-me` auto-review. Defaults to [GPT-6.3 Astra](https://openai.com/index/introducing-gpt-6-3-astra/) on paid ChatGPT plans or `OPENAI_API_KEY`, supports Bedrock/Vertex/`--oss`, and spans IDE, desktop, and Codex Cloud. Note breaking late-2026 flag removals (`--full-auto`, `approval_policy = "untrusted"`, `[profiles.<name>]`, `codex mcp-server`).
+**Pick it** for strict OS sandboxing on OpenAI models. **Skip it** if you want a free hosted CLI or non-OpenAI cloud defaults.
 
-OpenAI's Rust-based agent (`rust-v0.177.4`, ~138.6k stars as of December 2026) is Apache-2.0 on GitHub and enforces OS-level sandboxing (Seatbelt, bubblewrap+seccomp, MXC; network off by default) alongside `--approve-for-me` auto-review. CLI access requires a **paid ChatGPT plan** (Plus or higher, per [Codex pricing](https://learn.chatgpt.com/docs/pricing)) or an `OPENAI_API_KEY`; ChatGPT Free and Go cover GPT-6 Luna in the desktop app only. It defaults to **[GPT-6.3 Astra](https://openai.com/index/introducing-gpt-6-3-astra/)** (released December 11, 2026), also supports GPT-6.2 Sol, GPT-6.1 Terra, GPT-6 Luna, AWS Bedrock, Vertex AI, and `--oss` local models, and spans an IDE extension, desktop app, and Codex Cloud (GA on GitHub.com and GitLab.com). Note that late-2026 releases removed `--full-auto`, `approval_policy = "untrusted"`, `[profiles.<name>]`, and `codex mcp-server`.
-
-**Verdict:** the default like-for-like switch if you pay for ChatGPT or OpenAI APIs and want strict OS sandboxing.
-
-### OpenCode
-
-Anomaly's MIT terminal agent (**OpenCode 2**, `@opencode/cli`, `v2.5.1`) is the most-starred project here, with **~233k GitHub stars as of December 2026**. It ships build and plan agents, **200+ model providers**, **bundled free starter models** (no account required), auto-detected local Ollama, desktop (in beta as of December 2026) and mobile companion apps, optional OpenCode Console pay-as-you-go credits (formerly Zen), and OpenCode Go / Go Plus / Go Teams tiers — plus eligibility in Google's 30-day AI Ultra pilot. Trade-offs: V2 dropped V1's built-in LSP tools (pair with [Serena](/tools/serena) MCP) and does not bundle an OS sandbox. See [Claude Code vs OpenCode](/guides/comparisons/claude-code-vs-opencode) and [OpenCode alternatives](/tools/opencode/alternatives).
-
-**Verdict:** the best open-source Claude Code alternative, and the strongest free starting point if model freedom is why you're leaving.
+### OpenCode 2
+Anomaly's MIT terminal agent (`@opencode/cli` `v2.5.1`, `233.3k` stars) leads open-source momentum with 200+ providers, bundled free starter models, auto-detected Ollama, desktop beta, mobile companion, and Google AI Ultra pilot eligibility. See [Claude Code vs OpenCode](/guides/comparisons/claude-code-vs-opencode) and [OpenCode alternatives](/tools/opencode/alternatives).
+**Pick it** for maximum model freedom and a zero-signup free start. **Skip it** (or add Docker + Serena MCP) if you need built-in OS command sandboxing or native LSP navigation out of the box.
 
 ### Aider
-
-Aider (Apache-2.0, ~50.5k stars) is git-first: every edit becomes a commit with a descriptive message, a repo map supplies context, and it connects to almost any LLM including local models. Voice-to-code, lint-and-test after edits, and an IDE watch mode round it out. Maintenance has slowed sharply: the latest PyPI release is still `0.86.2` (February 12, 2026) and the last repository push was May 22, 2026. See [Aider vs Claude Code](/guides/comparisons/aider-vs-claude-code).
-
-**Verdict:** still sound for reviewable, commit-per-change work with your own keys; weigh the paused release pace.
+Git-first Apache-2.0 terminal tool (`50.5k` stars) that turns every edit into a clean commit using a repo map, lint/test loops, and any API/local model ([Aider vs Claude Code](/guides/comparisons/aider-vs-claude-code)). The real concern is maintenance stall: last PyPI release was `0.86.2` (Feb 12, 2026) and last GitHub push was **May 22, 2026**.
+**Pick it** if you love deterministic commit-per-edit workflows on a stable tool. **Skip it** if you want active MCP, subagent, or late-2026 model harness updates.
 
 ### goose
-
-goose (`v1.63.0`, ~57.7k stars as of December 2026) is a general-purpose agent under the Linux Foundation's Agentic AI Foundation (`aaif-goose/goose`). It ships a desktop app, a CLI, and an API, supports 15+ providers including Ollama, connects to 70+ MCP extensions, and can use Claude, ChatGPT, or Gemini subscriptions over ACP. Teams can build branded custom distributions.
-
-**Verdict:** the pick for one open agent across code and non-code work, with neutral governance.
+Linux Foundation Agentic AI Foundation project (`v1.63.0`, `57.7k` stars, Apache-2.0) spanning desktop, CLI, and API across 15+ providers, 70+ MCP extensions, and ACP bridges to Claude/ChatGPT/Gemini subscriptions.
+**Pick it** for neutral governance and one agent handling both engineering and non-code automation. **Skip it** if you want a hyper-specialized code-only terminal loop.
 
 ### Qwen Code
-
-The Qwen team's Apache-2.0 agent (`v0.30.2`, ~31.4k stars as of December 2026) began as a fork of Gemini CLI v0.8.2 and has been developed independently since. It speaks four model APIs (OpenAI, Anthropic, Gemini, and Qwen), runs local models via Ollama or vLLM, and adds subagents, hooks, MCP, plan mode, and an Agent Arena for model head-to-heads. Its free Qwen OAuth tier ended on April 15, 2026, so you now need an Alibaba Cloud plan, your own key, or a local model.
-
-**Verdict:** capable for multi-model work, especially with Qwen4 models, but no longer a free hosted quota.
+Alibaba's Apache-2.0 CLI (`v0.30.2`, `31.4k` stars, forked originally from Gemini CLI) speaks OpenAI, Anthropic, Gemini, and Qwen protocols plus Ollama/vLLM with subagents, hooks, MCP, and Agent Arena. Free Qwen OAuth ended April 15, 2026.
+**Pick it** if your team standardizes on Qwen4/Qwen3.8 APIs or local models. **Skip it** expecting a free Alibaba quota.
 
 ### Crush
-
-Charm's terminal agent reached **`v1.0.0` on December 10, 2026** (~29.7k stars on [GitHub](https://github.com/charmbracelet/crush)) and continues the archived `opencode-ai/opencode` project (separate from Anomaly's OpenCode). It auto-discovers local models, switches models mid-session with context intact, keeps built-in LSP context, and reads Agent Skills from `.claude/skills`. It runs on macOS, Linux, Windows, Android, and the BSDs under FSL-1.1-MIT (source-available; each release converts to MIT after two years).
-
-**Verdict:** best for mid-session model switching, built-in LSP context, and unusual platforms — just don't file it under OSI open source.
+Charm's terminal agent hit **`v1.0.0` on December 10, 2026** (`29.7k` stars on [GitHub](https://github.com/charmbracelet/crush)), continuing the archived `opencode-ai/opencode` lineage with mid-session model switching, **built-in LSP context** (which OpenCode 2 dropped), `.claude/skills` reading, and BSD/Android/Windows/macOS/Linux binaries under `FSL-1.1-MIT`.
+**Pick it** for native LSP context and mid-session model switching in a polished TUI. **Skip it** if legal requires strict OSI open source.
 
 ### Amp
-
-Amp spun out of Sourcegraph in December 2025, removed Amp Tab (January 2026), retired its editor extension (February 2026), and rebuilt its CLI and web platform around auto-pausing Debian cloud **Orbs** (plus free Self-Hosted Orbs and macOS Satellites). By December 2026, Amp expanded beyond its earlier 4-mode Dial into a [134-model Model Selector](https://ampcode.com/models) — featuring Opus 5.5 as Staff Pick alongside GPT-6.3 Astra, Gemini 4 Neon, and Claude Fable 5.2 — with a free Hobby plan supporting BYOK, linked ChatGPT/Claude subscriptions, and Google's 30-day AI Ultra pilot.
-
-**Verdict:** strong if you want remote cloud Orbs with BYOK and multi-lab frontier models. Editor-extension users should look elsewhere.
+Post-Sourcegraph spinout focused on auto-pausing Debian cloud **Orbs** (plus free Self-Hosted Orbs and macOS Satellites) and a [134-model selector](https://ampcode.com/models) (Opus 5.5, GPT-6.3 Astra, Gemini 4 Neon, Fable 5.2) with free Hobby BYOK and linked subscriptions. Editor extensions were retired in February 2026.
+**Pick it** for disposable remote Linux Orbs paired with multi-lab BYOK. **Skip it** if you want a native IDE plugin.
 
 ### Warp
-
-Warp's terminal client went open source (AGPL-3.0) on April 28, 2026, and its standalone Agent CLI (launched August 4, 2026) runs as a multi-model harness in any terminal with your own keys or custom routers. The Warp app also hosts Claude Code, Codex, Gemini CLI, and other agents side by side. A Warp account is required.
-
-**Verdict:** pick it for a terminal that hosts several agents side by side, Claude Code included.
+AGPL-3.0 terminal client plus standalone Agent CLI supporting BYOK and custom routers—and uniquely able to run Claude Code, Codex, and Gemini CLI side by side inside one terminal UI (Warp account required).
+**Pick it** if you want a multi-agent terminal cockpit rather than replacing Claude Code outright. **Skip it** if you refuse terminal login accounts or AGPL client terms.
 
 ### Factory
+Droids span CLI, desktop, SDK, Droid Computers, Missions, and private-preview OpenCompute VPC—now with a **$0 Free BYOK individual tier** ([Factory pricing](https://factory.com/pricing)) supporting ChatGPT/Copilot/OpenRouter/Vercel logins or local Ollama/LM Studio.
+**Pick it** for enterprise remote-run governance or a zero-cost BYOK CLI with an enterprise upgrade path. **Skip it** if you want an open-source codebase.
 
-Factory's Droids span the `droid` CLI, desktop app, and SDK, with local and cloud background agents, Droid Computers, Factory Missions, and OpenCompute VPC (in private preview as of December 2026). As of December 2026, [Factory's pricing page](https://factory.com/pricing) includes a **$0 Free BYOK individual tier** (sign in with ChatGPT, GitHub Copilot, OpenRouter, or Vercel AI Gateway, or connect your own API keys or local Ollama/LM Studio endpoint), alongside paid Pro, Plus, Max, and Teams tiers that add managed usage and Droid Core fallback.
+### Cursor (Grok Build)
+SpaceX-owned AI VS Code fork (`docs.grok.com/build`; GitHub mentions renamed `@cursor` → `@build` Dec 7, 2026) with parallel local, worktree, Firecracker microVM, SSH, and self-hosted agents.
+**Pick it** for the deepest parallel-agent IDE UX—especially if you code on Grok 4.7 or Composer 2.5. **Skip it** if your workflow is 90% Claude/GPT and you dislike paying prepaid third-party credits from request #1.
 
-**Verdict:** strong for teams needing enterprise controls and remote runs — and now accessible to solo builders via its Free BYOK tier.
-
-### Cursor
-
-Cursor is an AI-native VS Code fork owned by SpaceX since August 14, 2026, with technical documentation now under **Grok Build** (`docs.grok.com/build`) and GitHub mentions renamed from `@cursor` to `@build` on December 7, 2026. Parallel agents run locally, in git worktrees, in Firecracker cloud microVMs, over SSH, or on Self-Hosted Machines. Its weekly X Subscription pools cover Grok 4.7/4.6/4.5 and Composer 2.5, while third-party frontier models (Claude, GPT, Gemini) require Premium or above and bill prepaid credits from request #1.
-
-**Verdict:** the strongest pick if you want an editor built around parallel agents — watch the third-party model metering if you rely heavily on Claude or GPT.
-
-### Devin Desktop (formerly Windsurf)
-
-Windsurf was renamed Devin Desktop on June 2, 2026 (`windsurf.com/pricing` now redirects to `devin.ai/pricing`), putting an Agent Command Center in front of the IDE. Cascade became Devin Local, with subagents, sandboxing, and seamless escalation to Devin Cloud; the Windsurf JetBrains plugin stays in maintenance mode. See [Cursor vs Windsurf](/guides/comparisons/cursor-vs-windsurf) and [Windsurf alternatives](/tools/windsurf/alternatives).
-
-**Verdict:** a solid fit for local and cloud agents in one editor, especially for teams already using Devin.
+### Devin Desktop (ex-Windsurf)
+Renamed June 2, 2026 (`windsurf.com/pricing` → `devin.ai/pricing`), unifying Devin Local (formerly Cascade) with one-click escalation to Devin Cloud ([Cursor vs Windsurf](/guides/comparisons/cursor-vs-windsurf); [Windsurf alternatives](/tools/windsurf/alternatives)). Windsurf's JetBrains plugin sits in maintenance mode.
+**Pick it** if you already run Devin Cloud and want matching local IDE ergonomics. **Skip it** if you live in JetBrains or want open-source BYOK.
 
 ### Kiro
-
-AWS's Kiro (GA since November 2025) replaced the Amazon Q Developer CLI, turning prompts into requirements, design, and tasks verified with property-based testing across IDE, `kiro-cli`, Kiro Web, and iOS. Per [Kiro's available models docs](https://kiro.dev/docs/models/available-models/), its December 2026 roster now includes **Claude Fable 5.2, Opus 5.5, and Sonnet 5.5** alongside **GPT-5.6 Sol, Terra, and Luna** (1M context), open-weight models, and an Auto router. It is proprietary (only Kiro Crew is Apache-2.0) with no documented BYOK support.
-
-**Verdict:** for AWS shops and teams wanting specs and tests over free-form prompting.
+AWS's spec-driven IDE, `kiro-cli`, and web agent turning prompts into requirements, design docs, and property-tested tasks across Claude Fable/Opus/Sonnet 5.5, GPT-5.6, and Auto ([Kiro models](https://kiro.dev/docs/models/available-models/)). Proprietary with no documented BYOK.
+**Pick it** for AWS teams wanting structured specs and verification over ad-hoc chat. **Skip it** if you need BYOK or local models.
 
 ### Google Antigravity
+Google's desktop app, closed-source `agy` CLI, and IDE extensions (VS Code, Visual Studio, JetBrains, Zed, Xcode) with a free weekly **Gemini 4 Hydrogen** quota and paid Pro/Ultra Neon/Carbon tiers.
+**Pick it** as one of the strongest zero-dollar hosted coding agents and the clear home for Gemini 4. **Skip it** if you require an open-source CLI or non-Google primary billing.
 
-Google's named successor for Gemini CLI's consumer users pairs the Antigravity desktop app with the closed-source `agy` CLI and extensions for VS Code, Visual Studio, JetBrains, Zed, and Xcode. Its free Individual plan includes a weekly **Gemini 4 Hydrogen** quota in `agy` alongside Gemini 3.x Flash and eligible third-party models; paid Google AI Pro and Ultra plans unlock higher Gemini 4 Neon/Carbon quotas, and Gemini Enterprise joined in August 2026. Only the Python SDK is open source (Apache-2.0).
+### Cline & Kilo Code (VS Code open-source pair)
+- **[Cline](/tools/cline)** (Apache-2.0, `v4.1.28`, `72.2k` stars; JetBrains plugin closed source): calm Plan/Act approvals, checkpoints, CLI/Desktop/SDK—note subagents run in CLI/Desktop rather than VS Code.
+- **[Kilo Code](/tools/kilo-code)** (MIT, **`v7.9.0`** shipped Dec 15, 2026, `28.3k` stars, rebuilt on OpenCode): specialized agents, in-editor parallel worktrees via Agent Manager, and inline autocomplete (use BYOK to avoid its 5% gateway credit fee).
 
-**Verdict:** the natural home for Google shops and one of the strongest free hosted starting points.
+### Devin, OpenHands, and Jules
+- **[Devin](/tools/devin):** strongest managed cloud agent, with Outposts self-hosted workers and direct hand-offs from Claude Code.
+- **[OpenHands](/tools/openhands)** (MIT): self-hosted Agent Canvas orchestrating OpenHands, Claude Code, Codex, or Gemini CLI across Docker/K8s via LiteLLM.
+- **[Jules](/tools/jules):** read-only since Nov 11, **permanently shutting down December 31, 2026**—export via `@google/jules` and migrate to Antigravity, Devin, Codex Cloud, Copilot Cloud, or OpenHands.
 
-### Cline
+## 2026 changelog (and three myths to ignore)
 
-Cline (Apache-2.0, `v4.1.28`, ~72.2k stars as of December 2026) is the leading open-source agent for VS Code, also shipping a closed-source JetBrains plugin, CLI, desktop app, and SDK. Plan and Act modes, checkpoints, human-in-the-loop approvals, and a skills/MCP marketplace make it a careful editor agent. Inference is BYOK, at cost through Cline, or via ClinePass.
+| Date | Verified milestone |
+| --- | --- |
+| Dec 2, 2025 | Amp spins out of Sourcegraph |
+| Feb 12, 2026 | Aider's last PyPI release (`0.86.2`; last repo push May 22) |
+| Apr 2, 2026 | Kilo Code v7 (rebuilt on OpenCode) GA; Cursor 3.0 ships |
+| Apr 15, 2026 | Qwen Code ends free Qwen OAuth quota |
+| Apr 28–30, 2026 | Warp open-sources client (AGPL-3.0); AWS sets Apr 30, 2027 EOL for Q Developer IDE plugins |
+| May 15–19, 2026 | Roo Code shuts down; Google announces Gemini CLI → Antigravity transition |
+| Jun 2–18, 2026 | Windsurf becomes Devin Desktop; Gemini CLI consumer access ends |
+| Jun 26, 2026 | Cline v4.0.0 moves onto `@cline/sdk` |
+| Jul 23–31, 2026 | OpenAI retires `gpt-5-codex`–`5.2-codex`; legacy Kilo extension EOL |
+| Aug 14, 2026 | SpaceX completes acquisition of Cursor |
+| Oct 28–29, 2026 | GitHub Copilot in the cloud GA; Google announces Jules turndown (Dec 31 shutdown) |
+| Dec 7–15, 2026 | Cursor `@cursor` → `@build`; Google 30-day AI Ultra pilot; Crush `v1.0.0`; GPT-6.3 Astra default in Codex; DeepSeek-V4.1-Flash-1214; Kilo `v7.9.0` & Gemini CLI `v0.74.0` |
 
-**Verdict:** the best way to get a Claude Code-style agent inside VS Code with any model.
+Watch three lingering myths: `gpt-5.3-codex` is formally deprecated for **April 1, 2027** shutdown per [OpenAI deprecations](https://developers.openai.com/api/docs/deprecations) (replace with `gpt-6.2-sol`), Codex CLI is **not** on ChatGPT Free or Go, and Charm's **Crush** (`opencode-ai/opencode` successor) is completely separate from Anomaly's **OpenCode 2**.
 
-### Kilo Code
+## Porting your setup in under an hour
 
-Kilo Code (MIT, `v7.8.40`, ~28.3k stars as of December 2026) was rebuilt on the OpenCode server in April 2026 (legacy Roo-derived extension reached EOL July 31, 2026). It ships Code, Plan, Ask, and Debug agents, subagents, parallel worktrees, and inline autocomplete across VS Code, JetBrains, and CLI, backed by free models, BYOK, local models, or Kilo Gateway.
+Config convergence makes switching far less painful than it was a year ago:
 
-**Verdict:** the pick for parallel agents and a huge model catalogue in your editor on an MIT codebase.
+- **Move durable repo rules into [`AGENTS.md`](/glossary/agents-md).** Keep build/test commands, architecture boundaries, and conventions in `AGENTS.md` (read natively by Codex, OpenCode, Kilo Code, and Antigravity alongside `GEMINI.md`) and leave only Claude-specific quirks in `CLAUDE.md` (see [AGENTS.md for Codex](/guides/configuration/codex-agents-md)).
+- **Keep reusable workflows in [`SKILL.md`](/guides/skills/agent-skills-open-standard).** Skill names, descriptions, and instructions port directly across Claude Code, Codex (`.agents/skills`), Crush (`.claude/skills`), and Kiro; tool-specific frontmatter fields are simply ignored.
+- **Re-register MCP servers and rebuild hooks.** MCP works across every major alternative here, while hooks and approval policies remain tool-specific.
 
-### Devin
-
-Cognition's cloud agent shares one plan family with Devin Desktop, Devin CLI, and Devin Review, routing across Anthropic, OpenAI, Google, Cognition, and open models via an Adaptive router. Devin Outposts adds self-hosted workers and Blueprints standardize environments; a Free plan offers limited local usage.
-
-**Verdict:** the most complete managed cloud-agent product here, and one that accepts hand-offs from Claude Code rather than only replacing it.
-
-### OpenHands
-
-OpenHands (MIT, `OpenHands/OpenHands`) leads with Agent Canvas: a self-hosted control center that runs OpenHands, Claude Code, Codex, Gemini CLI, or any ACP-compatible agent across local, remote, and hardened Docker/Kubernetes cloud backends. Models route through LiteLLM, including local engines.
-
-**Verdict:** the pick for a self-hosted agent platform that can keep Claude Code in the mix.
-
-### Jules (shutting down December 31, 2026)
-
-Google Labs announced the **[Jules turndown](https://jules.google/docs/changelog/) on October 29, 2026**, moved Jules to **read-only mode on November 11, 2026**, and **permanently shuts down the service on December 31, 2026**. Existing users can still export session history via `@google/jules` before year-end, but new tasks can no longer run.
-
-**Verdict:** sunsetting — migrate async GitHub workflows to Antigravity, Devin, Codex Cloud, GitHub Copilot in the cloud, or OpenHands instead.
-
-## What changed in 2026
-
-Dates come from each vendor's own post, docs, or repository.
-
-| Date | Change |
-|---|---|
-| Dec 2, 2025 | Amp spins out of Sourcegraph as an independent company |
-| Feb 12, 2026 | Aider's latest PyPI release (`0.86.2`) |
-| Feb 19, 2026 | Amp announces editor extension retirement |
-| Apr 2, 2026 | Kilo Code v7 (rebuilt on OpenCode) goes GA; Cursor 3.0 ships |
-| Apr 15, 2026 | Qwen Code's free Qwen OAuth tier ends |
-| Apr 28, 2026 | Warp open-sources its client under AGPL-3.0 |
-| Apr 30, 2026 | AWS sets April 30, 2027 EOL for Amazon Q Developer IDE plugins, pointing to Kiro |
-| May 15, 2026 | Roo Code shuts down |
-| May 19, 2026 | Google announces Gemini CLI transition; Antigravity 2.0 and `agy` CLI launch |
-| Jun 2, 2026 | Windsurf becomes Devin Desktop; Cascade becomes Devin Local |
-| Jun 18, 2026 | Gemini CLI consumer access ends |
-| Jun 26, 2026 | Cline v4.0.0 moves to the Cline SDK |
-| Jul 23, 2026 | OpenAI API shuts down `gpt-5-codex` through `gpt-5.2-codex` |
-| Jul 31, 2026 | Kilo's legacy Roo-derived extension reaches end of life |
-| Aug 4, 2026 | Warp Agent CLI launches |
-| Aug 14, 2026 | SpaceX completes its acquisition of Cursor |
-| Aug 20, 2026 | Antigravity joins eligible Gemini Enterprise subscriptions |
-| Sep 5, 2026 | Codex removes `codex mcp-server` |
-| Oct 28, 2026 | GitHub Copilot in the cloud goes GA |
-| Oct 29, 2026 | Google announces Jules turndown (read-only Nov 11; permanent shutdown Dec 31, 2026) |
-| Dec 7, 2026 | Cursor (Grok Build) renames GitHub `@cursor` mentions to `@build` |
-| Dec 9, 2026 | Google launches 30-day AI Ultra pilot opening Gemini 4 to 7 third-party agents (OpenCode, Amp, etc.) |
-| Dec 10, 2026 | Charm Crush reaches `v1.0.0` |
-| Dec 11, 2026 | OpenAI launches GPT-6.3 Astra and makes it default in Codex CLI |
-| Dec 14, 2026 | DeepSeek ships MIT-licensed `DeepSeek-V4.1-Flash-1214` with native computer use |
-
-Three corrections to common claims. First, per [OpenAI's API deprecations page](https://developers.openai.com/api/docs/deprecations), `gpt-5.3-codex` is now formally **deprecated** with a scheduled **April 1, 2027** API shutdown (recommended replacement: `gpt-6.2-sol`), and legacy o-series models (`o1`, `o3-mini`, `o4-mini`) shut down October 23, 2026. Second, **Codex CLI is not included in ChatGPT Free or Go** — those tiers cover GPT-6 Luna in the desktop app only. Third, Crush is not OpenCode: the archived `opencode-ai/opencode` repository became Crush, while Anomaly maintains OpenCode 2.
-
-## Moving your setup
-
-Switching costs less than it used to, because the configuration formats are converging.
-
-- **Instructions.** Claude Code reads `CLAUDE.md`; Codex reads `AGENTS.md`, an open format other agents use too (see [AGENTS.md](/glossary/agents-md)). Move durable content (layout, commands, conventions, and boundaries) into `AGENTS.md`, and keep only Claude-specific notes in `CLAUDE.md`. [AGENTS.md for Codex](/guides/configuration/codex-agents-md) covers what belongs there, and Antigravity keeps `GEMINI.md` and `AGENTS.md` rules.
-- **Skills.** `SKILL.md` follows the open [Agent Skills standard](/guides/skills/agent-skills-open-standard), so a skill's name, description, and instructions port cleanly. Crush reads `.claude/skills`, Kiro supports Agent Skills, and Codex reads `.agents/skills`. Claude-only fields such as `allowed-tools` may be ignored.
-- **MCP servers.** goose, Crush, Kiro, Qwen Code, Cline, Kilo Code, Cursor, OpenCode, and Codex all speak MCP — re-register your servers in each tool.
-- **Hooks and permissions.** These stay tool-specific. Kiro, Qwen Code, and Cursor have their own hook schemas, so plan to recreate yours.
-
-You may not need a clean break. Warp and OpenHands' Agent Canvas run Claude Code beside other agents, goose can use a Claude subscription over ACP, and Devin accepts hand-offs from Claude Code.
-
-## How to choose
-
-The bold picks above are the short answer: **OpenCode 2** or **Antigravity** for free/low-cost starts, **OpenCode 2** or **Cline** for open source, **OpenCode 2** or **OpenHands** for local work, **Cursor** or **Cline** for an editor, **Devin** or **OpenHands** for async cloud work, and **Codex CLI** or **Antigravity** to stay with OpenAI or Google.
-
-Then run a two-candidate bake-off: the same repository and the same three tasks (a bug fix, a small feature, and a refactor), comparing the diffs you'd actually merge. The top three CLI picks install in a minute:
+Run a fast 30-minute bake-off on one real branch with three tasks (a bug fix, a small feature, and a refactor) and compare the actual diffs you would merge:
 
 ```bash
 npm install -g @openai/codex
@@ -335,4 +255,4 @@ curl -fsSL https://opencode.ai/install | bash
 curl -fsSL https://antigravity.google/cli/install.sh | bash
 ```
 
-Run `codex`, `opencode`, or `agy` from your project root. For a focused three-way terminal bake-off, read [Codex CLI vs OpenCode vs Gemini CLI](/guides/comparisons/codex-cli-vs-opencode-vs-gemini-cli) or [the open-source and CLI agents overview](/guides/prompting/ai-coding-agents-cli-2026). For headless cloud VMs that turn issues into PRs, see [the best background and async coding agents](/guides/comparisons/best-background-async-coding-agents-2026). Replacing an editor assistant rather than a terminal agent? Read [best GitHub Copilot alternatives](/guides/comparisons/best-github-copilot-alternatives-2026), or browse every coding tool in the [coding and languages topic hub](/topics/coding-languages).
+Also check [Ollama vs LM Studio](/guides/comparisons/ollama-vs-lm-studio), [best local LLM tools](/guides/comparisons/best-local-llm-tools-2026), [open-source and CLI agents overview](/guides/prompting/ai-coding-agents-cli-2026), [best GitHub Copilot alternatives](/guides/comparisons/best-github-copilot-alternatives-2026), and our [coding and languages topic hub](/topics/coding-languages).

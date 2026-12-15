@@ -1,87 +1,141 @@
 ---
-title: "LLM Gateways Compared: Portkey vs Helicone vs LiteLLM for Caching & Cost Control"
-description: "How Portkey, Helicone, and LiteLLM compare for caching, cost control, and observability — each one's 2026 status and which fits self-hosted vs. hosted."
-seoTitle: "Portkey vs Helicone vs LiteLLM: Best LLM Gateway for Cost Tracking"
-seoDescription: "Portkey, Helicone, and LiteLLM compared on caching, per-provider cost tracking, and observability, with each one's 2026 status and self-hosted vs hosted fit."
+title: "LLM Gateways Compared: Portkey vs LiteLLM vs Helicone vs Bifrost (2026)"
+description: "LiteLLM, Portkey (Prisma AIRS), Helicone, Bifrost & OpenRouter compared on live Dec 2026 repo status, markup math, caching traps, and proxy security."
+seoTitle: "Portkey vs LiteLLM vs Helicone: Best LLM Gateway in 2026"
+seoDescription: "LiteLLM (v1.113.5), Portkey (PANW), Bifrost, Helicone & OpenRouter compared on Dec 2026 activity, 5.5% fee math, prompt vs semantic caching, and security."
 author: "Imtiaz Rayhan"
 date: 2026-06-04
-updated: 2026-11-27
+updated: 2026-12-15
+reviewed: 2026-12-15
 color: "green"
 topics: ["devops-infra"]
 audience: ["developers", "ai-engineers"]
 tags: ["gateway", "caching", "cost-control", "observability", "comparison"]
 featured: false
-summary: "An LLM gateway centralizes caching, fallback, cost tracking, and budgets across your model traffic. Portkey is a gateway-plus-LLMOps platform; LiteLLM is an open-source library or self-hosted proxy; Helicone is observability-first with a one-line proxy, but is now in maintenance mode after its 2026 Mintlify acquisition. Pick by what you'll operate and the control plane you need."
+summary: "Don't add an LLM gateway until multiple services need shared keys, spend caps, or fallbacks—and fix provider prompt caching before risking semantic cache misses. As of Dec 2026: LiteLLM (65k stars, v1.113.5) leads Python self-hosting; Bifrost (Go, Apache-2.0) leads low-overhead self-hosting; Portkey moved under Palo Alto Networks (Prisma AIRS); Helicone is in maintenance mode."
 keyTakeaways:
-  - "A gateway is a single control point for LLM traffic — caching, fallback, cost tracking, budgets, and rate limits — turning model access into managed infrastructure."
-  - "Portkey is the most platform-complete: an open-source (MIT) routing gateway plus a freemium hosted control plane with caching, observability, prompt management, and governance."
-  - "LiteLLM is the flexible open-source option — a Python library or a self-hosted proxy you fully own; best when you want control and no third party in the request path."
-  - "Helicone pioneered one-line observability + proxy caching, but after Mintlify's March 2026 acquisition it's in maintenance mode — fine to self-host the Apache-2.0 proxy, but no longer actively developed."
-  - "Self-hosting a gateway is security-sensitive: it sees every prompt and key. LiteLLM's 2026 supply-chain and CVE incidents (both remediated) are the reminder to pin versions, patch fast, and verify package integrity."
-  - "Choose by operating model: hosted control plane → Portkey; self-host and own it → LiteLLM; already on Helicone → keep self-hosted, but weigh its status for new projects."
+  - "Live Dec 15, 2026 GitHub pulse reveals major divergence: LiteLLM (65.1k stars, v1.113.5 shipped Dec 15) and Go-based Bifrost (10.5k stars, Apache-2.0) ship constantly; Portkey's OSS gateway repo last tagged a release on Jan 12, 2026 (now Prisma AIRS under Palo Alto Networks); Helicone's last tagged release dates to Aug 2025."
+  - "Do the router-fee math before using OpenRouter at scale: its 5.5% credit-purchase fee is trivial at $200/month ($11), but burns $275/month ($3,300/year) on $5,000/month of API spend—enough to justify self-hosting LiteLLM or Bifrost."
+  - "Fix provider-side prompt caching (90%–95% off deterministically) BEFORE enabling gateway semantic caching, which risks returning wrong answers on subtly different queries."
+  - "Treat any self-hosted LLM gateway like an authentication server—it holds every provider master key and sees every prompt. LiteLLM's remediated 2026 PyPI supply-chain incident and CVE-2026-42208 SQLi prove why version pinning, private ingress, and per-key spend caps are mandatory."
+  - "Skip Helicone for new builds: Mintlify placed it in maintenance mode in March 2026 (with a November 2026 shift toward Experiential Labs) and Docker images are over a year old."
 faq:
-  - q: "What is an LLM gateway and why use one?"
-    a: "An LLM gateway is a single layer that sits between your apps and one or more model providers, so model access becomes managed infrastructure instead of scattered direct calls. A gateway typically adds caching (to cut cost and latency on repeated calls), fallback and load balancing (for resilience), centralized API-key management, cost tracking and per-team budgets, and rate limiting. You reach for one when you want a single control point for caching, cost, and reliability across many apps — rather than reimplementing those in every service."
-  - q: "Portkey vs LiteLLM — which should I choose?"
-    a: "Both put many models behind one OpenAI-compatible interface with caching and fallback. The difference is how much platform you want. Portkey pairs an open-source (MIT) routing gateway with a freemium hosted control plane — observability, prompt management, virtual keys, budgets, and governance out of the box. LiteLLM is an open-source Python library or a self-hosted proxy you run and own end-to-end, with no third party in the path. Choose Portkey for a managed control plane with batteries included; choose LiteLLM when you want to fully self-host and control the gateway yourself."
+  - q: "What is an LLM gateway and when do I actually need one?"
+    a: "An LLM gateway is a central proxy between your apps and model providers that standardizes APIs, manages virtual keys and per-team budgets, enforces rate limits, routes fallbacks, and caches repeated calls. Skip it for a single prototype calling one provider—direct SDK calls plus provider prompt caching are simpler. Add a gateway once two or more services need shared spend caps, audit logs, or automatic provider failover."
+  - q: "Portkey vs LiteLLM — which should I choose in late 2026?"
+    a: "Pick LiteLLM (65k stars, v1.113.5) when you want an actively shipping, self-hosted Python library or proxy with zero vendor lock-in—or Go-based Bifrost if Python proxy latency/memory becomes a bottleneck. Pick Portkey when you want an enterprise managed control plane and governance suite (now sold as Palo Alto Networks Prisma AIRS AI Gateway following PANW's May 29, 2026 acquisition, with pricing via sales); note its OSS gateway repo has not cut a new GitHub release since January 2026."
+  - q: "When is OpenRouter cheaper or more expensive than a self-hosted gateway?"
+    a: "Under roughly $1,000/month in model spend, OpenRouter's 5.5% credit-purchase fee ($55/month at $1K spend) is usually cheaper than the engineering time and server bill of running and patching a self-hosted gateway. Above $3,000–$5,000/month ($165–$275/month in credit fees), running your own LiteLLM or Bifrost proxy pays for itself immediately while giving you direct provider contracts and prompt-cache control."
   - q: "Is Helicone still a good choice in 2026?"
-    a: "Helicone remains a capable open-source observability platform with a one-line proxy and proxy-level caching, and it's still used by many teams in production. But there's an important caveat: Mintlify acquired Helicone in March 2026, and the product is now in maintenance mode — security patches, bug fixes, and new-model support continue, but there are no new features or roadmap, and Mintlify is helping customers migrate. The Apache-2.0 proxy still works and is self-hostable, so existing deployments are fine; for a new project, weigh that it's no longer actively developed and consider actively-maintained alternatives like Langfuse or LangSmith for observability and Portkey or LiteLLM for the gateway."
-  - q: "Which gateway is best for caching and cost control?"
-    a: "For caching and cost control specifically, Portkey is the most complete out of the box: it offers both simple and semantic caching plus cost tracking, budgets, and rate limits in one managed control plane. LiteLLM's proxy also supports caching, fallbacks, and cost tracking and lets you own all of it self-hosted. Helicone provides proxy-level caching and excellent cost/latency visibility, with the maintenance-mode caveat above. If your priority is a managed, batteries-included cost-control plane, Portkey; if it's self-hosted control, LiteLLM."
+    a: "Only for keeping an existing deployment running while you plan a migration. Mintlify acquired Helicone in March 2026 and placed it in maintenance mode (no new features; last tagged release and Docker image were August 21, 2025; a November 2026 site banner noted a move to Experiential Labs). For new projects, pair LiteLLM or Bifrost with Langfuse, MLflow, or Phoenix for observability."
   - q: "Is it safe to self-host an LLM gateway?"
-    a: "Yes, with the right practices — but treat it as security-sensitive infrastructure, because a gateway sees every prompt and every API key you route through it. 2026 made this concrete: LiteLLM had a supply-chain incident (briefly backdoored PyPI packages, fixed in a clean release with a hardened CI pipeline) and a critical proxy SQL-injection vulnerability (CVE-2026-42208, patched) that was exploited soon after disclosure. The lesson isn't to avoid gateways — it's to operate them well: pin and verify package versions, patch promptly, restrict network and key access, and monitor the proxy. The same care applies to any self-hosted gateway, Portkey's included."
-related: ["tool:portkey", "tool:helicone", "tool:litellm", "guide:llm-cost-latency-engineering", "skill:prompt-cache-optimizer", "agent:llm-cost-optimizer", "guide:calling-any-model-gateways", "tool:openrouter"]
+    a: "Yes, if you harden it like security-critical infrastructure—because it holds every provider master key and inspects every prompt. 2026 drove that home with LiteLLM's briefly compromised PyPI release and CVE-2026-42208 SQL injection (both patched). Never expose admin routes publicly, pin container digests/package hashes, store master keys in a secret manager, and enforce hard per-virtual-key spend limits."
+sources:
+  - title: "LiteLLM repository"
+    url: "https://github.com/BerriAI/litellm"
+    publisher: "LiteLLM"
+  - title: "Portkey AI Gateway repository"
+    url: "https://github.com/Portkey-AI/gateway"
+    publisher: "Portkey"
+  - title: "Bifrost AI Gateway repository"
+    url: "https://github.com/maximhq/bifrost"
+    publisher: "Maxim AI"
+  - title: "Mintlify acquires Helicone"
+    url: "https://www.mintlify.com/blog/mintlify-acquires-helicone"
+    publisher: "Mintlify"
+  - title: "OpenRouter FAQ"
+    url: "https://openrouter.ai/docs/faq"
+    publisher: "OpenRouter"
+related: ["tool:portkey", "tool:helicone", "tool:litellm", "guide:llm-cost-latency-engineering", "skill:prompt-cache-optimizer", "agent:llm-cost-optimizer", "guide:calling-any-model-gateways", "tool:openrouter", "guide:litellm-vs-openrouter", "guide:best-llm-observability-tools-2026"]
 ---
 
-Once more than one app talks to an LLM, you start wanting a single place to handle caching, fallback, keys, cost, and budgets — instead of reimplementing them in every service. That place is an **[LLM gateway](/glossary/ai-gateway)**. This guide compares the three most common choices for **caching and cost control** — [Portkey](/tools/portkey), [LiteLLM](/tools/litellm), and [Helicone](/tools/helicone) — including each one's current status, which matters more than usual in 2026.
+If you have one Next.js app calling Claude or OpenAI, **you probably do not need an [LLM gateway](/glossary/ai-gateway) yet**—adding an extra network hop, another container to patch, and another place where streaming SSE chunks can stall solves a problem you don't have.
 
-## What a gateway gives you
+You earn a gateway the moment two or more services (or internal teams) need **one place to issue virtual keys, cap monthly spend before a runaway loop burns $4,000 overnight, fail over across inference providers, and unify OpenAI-compatible routing**.
 
-- **Caching** — serve repeated calls from cache to cut cost and latency (the cost lever that matters most).
-- **Reliability** — fallback across providers and load balancing so one outage doesn't take you down.
-- **Cost control** — central key management, per-team budgets, cost tracking, and rate limits.
-- **One interface** — usually OpenAI-compatible, so existing code and SDKs work with a base-URL change.
+The catch in late 2026 is that the three names every older tutorial recommends—[Portkey](/tools/portkey), [LiteLLM](/tools/litellm), and [Helicone](/tools/helicone)—no longer have remotely similar trajectories. Two were acquired in 2026, one entered maintenance mode, and a fast Go-native challenger (**Bifrost**) showed up for teams hitting Python-proxy ceilings.
 
-## The three, by shape
+## Live repo pulse and status (December 2026)
 
-### Portkey — gateway + LLMOps control plane
+Before putting any proxy in your production request path, check whether its open-source repository is actually shipping. We pulled live GitHub release and commit timestamps on **December 15, 2026**:
 
-[Portkey](/tools/portkey) is the most platform-complete option. An **open-source (MIT) routing gateway** — 1,600+ models, retries, fallbacks, load balancing, and both **simple and semantic caching** — paired with a **freemium hosted control plane** for observability, prompt management, virtual keys, budgets, guardrails, and governance — the [LLMOps](/glossary/llmops) layer on top of the raw gateway. Best when you want caching and cost control as a managed, batteries-included service. (Palo Alto Networks completed its acquisition of Portkey on May 29, 2026 — unlike Helicone's, a continuity move: it becomes the gateway in PANW's AI-security platform and stays actively developed. It is now sold as **Prisma AIRS AI Gateway**, and as of November 2026 `portkey.ai/pricing` redirects to a Palo Alto Networks contact form; the docs still describe a free managed plan with 10k requests per month.)
+| Gateway | Live repo pulse (Dec 15, 2026) | Architecture & licence | Caching | Cost & governance | Real 2026 status |
+| --- | --- | --- | --- | --- | --- |
+| **[LiteLLM](/tools/litellm)** | **65,089 stars**, `v1.113.5` (Dec 15), pushed Dec 15 | Python library or self-hosted proxy (MIT core + Enterprise) | Exact / Redis proxy cache | Virtual keys, per-team budgets, rate limits, spend logs | Hyper-active default for self-hosting |
+| **[Portkey](/tools/portkey)** *(Prisma AIRS)* | **13,517 stars**, last OSS release `v1.15.2` (Jan 12, 2026), last push Nov 20 | TypeScript/Node OSS gateway (MIT) + hosted enterprise control plane | Simple + semantic caching | Virtual keys, budgets, guardrails, prompt management | Acquired by Palo Alto Networks (May 29, 2026); enterprise-focused |
+| **Bifrost** (`maximhq/bifrost`) | **10,456 stars**, `v2.9.1` (Dec 11), pushed Dec 15 | **Go** self-hosted proxy (Apache-2.0) | Exact + semantic caching | Virtual keys, budgets, fallbacks, OTel | Strong high-concurrency alternative to Python proxies |
+| **[Helicone](/tools/helicone)** | **6,317 stars**, last release `v2025.08.21-1` (Aug 21, 2025) | Apache-2.0 proxy + observability | Proxy exact cache | Cost/latency analytics | **Maintenance mode** since March 2026 Mintlify deal |
+| **[OpenRouter](/tools/openrouter)** *(hosted router)* | Hosted SaaS (no proxy to run) | Multi-provider hosted marketplace | Provider prompt-cache passthrough | Per-key limits; **5.5% credit-purchase fee** | Best zero-ops router under ~$1K/mo spend |
 
-### LiteLLM — open-source library or self-hosted proxy
+## The four options, assessed honestly
 
-[LiteLLM](/tools/litellm) lets you call 100+ models through one OpenAI-format interface as a **library**, or run its **proxy** as a self-hosted gateway with central keys, fallbacks, caching, cost tracking, and rate limits. Best when you want to **own** the gateway end-to-end — for data control, custom policy, or on-prem — with no third party in the request path. (It's also the unified-access layer covered in [Calling Any Model](/guides/concepts/calling-any-model-gateways).)
+### LiteLLM: broadest ecosystem, heaviest ops responsibility
 
-### Helicone — observability-first, one-line proxy
+[LiteLLM](/tools/litellm) dominates self-hosted deployments for a practical reason: it supports 100+ providers as either an in-process Python library or a standalone OpenAI-compatible proxy (`litellm --config config.yaml`), with Postgres-backed virtual keys, per-team spend caps, fallbacks, and model-alias routing (detailed in [Calling Any Model](/guides/concepts/calling-any-model-gateways)).
 
-[Helicone](/tools/helicone) is famous for the lowest-friction on-ramp: change your base URL and your calls are logged, traced, and analyzed, with proxy-level **caching** and great cost/latency visibility. Open source (Apache-2.0) and self-hostable.
+Two real operational trade-offs come with it:
+1. **Python overhead under heavy concurrent streaming:** At moderate traffic (tens of requests/sec), LiteLLM Proxy is fine. At high concurrency with thousands of simultaneous SSE streams, Python's memory footprint and worker overhead become noticeable—where a compiled proxy like Go-based Bifrost runs leaner.
+2. **Release velocity cuts both ways:** Shipping nearly daily releases (`v1.113.5`) means new models land within hours, but blind `latest` upgrades invite regressions. Treat version upgrades with a staging canary and pin exact versions.
+
+**Pick it** when you want full self-hosted ownership, virtual keys, and day-one coverage of every niche provider. **Skip it** if you have zero appetite to patch and secure a proxy container—or if ultra-high-throughput low-latency proxying is your bottleneck.
+
+### Portkey (now Palo Alto Networks Prisma AIRS AI Gateway)
+
+[Portkey](/tools/portkey) paired a lightweight MIT routing gateway (1,600+ models, retries, fallbacks, simple + semantic caching) with a polished [LLMOps](/glossary/llmops) control plane for virtual keys, guardrails, prompt management, and budgets.
+
+The big 2026 shift is corporate gravity: **Palo Alto Networks closed its acquisition of Portkey on May 29, 2026**, folding the managed platform into **Prisma AIRS AI Gateway**. As of December 2026, `portkey.ai/pricing` routes straight to a Palo Alto Networks sales form (while docs still note a 10k-request free tier), and the public `Portkey-AI/gateway` GitHub repo has not cut a tagged release since **January 12, 2026** (last commit November 20).
+
+**Pick it** if you are an enterprise security/platform team already working with Palo Alto Networks and want a vendor-managed AI security + governance control plane. **Skip it** if you want a fast-moving community-driven self-hosted OSS gateway or transparent self-serve startup pricing.
+
+### Bifrost: the compiled Go alternative to Python proxies
+
+For teams who want LiteLLM's self-hosted ownership without Python worker overhead, Apache-2.0 **Bifrost** (`maximhq/bifrost`, 10.5k stars, shipping actively through December 2026) runs as a single Go binary with OpenAI/Anthropic/Bedrock/Vertex routing, virtual keys, fallback policies, semantic caching, and OpenTelemetry export. It adds sub-millisecond proxy overhead and far lower RAM per concurrent stream than Python-based gateways.
+
+**Pick it** when you are self-hosting at high concurrency or prefer deploying a single Go binary over a Python+Postgres stack. **Skip it** if you rely on LiteLLM's long tail of obscure community provider adapters.
+
+### Helicone: do not start a new gateway here
 
 > [!WARNING]
-> **Helicone's 2026 status:** Mintlify [acquired Helicone](https://www.mintlify.com/blog/mintlify-acquires-helicone) in March 2026, and it's now in **maintenance mode** — security and bug fixes only, no new features or roadmap, with migration assistance for customers. The open-source proxy still works and self-hosts fine, so existing users aren't stranded, but for a **new** project weigh that it's no longer actively developed. As of November 2026, a banner on helicone.ai also says "Helicone is now part of Experiential Labs. Details to come soon," so its ownership is changing again.
+> **Helicone's 2026 status:** Mintlify [acquired Helicone](https://www.mintlify.com/blog/mintlify-acquires-helicone) in March 2026 and placed it in **maintenance mode** (no new feature roadmap; last tagged GitHub release and Docker images date to August 21, 2025; a November 2026 site banner announced a further move to Experiential Labs with no roadmap). Existing self-hosted proxies keep working, so migrate on your own schedule—do not adopt it for a greenfield project.
 
-## Caching & cost control, head to head
+For observability once you leave Helicone, use an OTel-native backend from [best LLM observability tools](/guides/comparisons/best-llm-observability-tools-2026) (Langfuse, MLflow, Phoenix, or Logfire).
 
-All three cache and track cost; the difference is how much is managed for you:
+## The two traps that waste money on gateways
 
-| | Caching | Cost control | Form factor | 2026 status |
-|---|---|---|---|---|
-| **Portkey** | Simple + semantic | Budgets, virtual keys, rate limits, cost analytics | OSS gateway + hosted plane | Actively developed; Palo Alto Networks since May 29, 2026 (docs now "Prisma AIRS AI Gateway") |
-| **LiteLLM** | Proxy cache | Cost tracking, budgets, rate limits (self-run) | Library or self-hosted proxy | Actively developed |
-| **Helicone** | Proxy cache | Cost/latency analytics | One-line proxy / self-host | Maintenance mode |
+### 1. OpenRouter's 5.5% credit fee crossover math
 
-## Operate a self-hosted gateway like security infrastructure
+Many teams ask whether they should just use [OpenRouter](/tools/openrouter) instead of running a gateway at all (see [LiteLLM vs OpenRouter](/guides/comparisons/litellm-vs-openrouter)). Do the arithmetic against your monthly token spend:
 
-A gateway sees **every prompt and every key** you route through it, so self-hosting one is a security decision, not just an ops one. 2026 made this concrete for LiteLLM: a brief **supply-chain compromise** of its PyPI packages (remediated in a clean release with a hardened CI pipeline) and a critical proxy **SQL-injection vulnerability** (CVE-2026-42208, patched) that was exploited soon after disclosure. None of this makes LiteLLM a bad choice — it's a mature, widely used project that responded with hardening — but it's the reminder that applies to **any** self-hosted gateway, Portkey's included: pin and verify package versions, patch promptly, lock down network and key access, and monitor the proxy.
+- At **$200/month** in LLM usage, OpenRouter's 5.5% credit-purchase fee is **$11/month**—far cheaper than the cloud VM and engineering time to run LiteLLM. Use OpenRouter.
+- At **$1,000/month**, the fee is **$55/month**—still borderline worth paying for zero ops.
+- At **$5,000/month**, the fee hits **$275/month ($3,300/year)** purely for routing convenience—and at **$20,000/month** it hits **$1,100/month ($13,200/year)**. Above ~$2,500–$3,000/month, self-hosting LiteLLM or Bifrost directly against provider keys pays back quickly and gives you direct zero-data-retention agreements and committed discounts.
 
-## How to choose
+### 2. Fix provider prompt caching BEFORE turning on semantic caching
 
-- **Want a managed, batteries-included caching + cost-control plane** → **Portkey**.
-- **Want to self-host and fully own the gateway** → **LiteLLM**.
-- **Already running Helicone** → keep the self-hosted proxy if it serves you; **starting fresh** → factor in its maintenance-mode status and consider the actively-developed options.
-- **Just need a hosted router with zero ops** (not a full control plane) → the hosted [OpenRouter](/tools/openrouter) is the lighter-weight cousin.
+Gateway vendors love demoing **semantic caching** (embedding incoming prompts and returning a previous LLM answer when cosine similarity exceeds ~0.95). In real applications, semantic caching is treacherous: `"Cancel invoice #4812"` and `"Cancel invoice #4821"` have near-identical embeddings, and returning a cached answer for a slightly different date, user role, or SQL filter causes silent data bugs.
 
-For the techniques these gateways automate — caching, right-sizing, and p95 budgets — see [LLM Cost and Latency Engineering](/guides/advanced/llm-cost-latency-engineering), restructure prompts for cache hits with the [prompt-cache-optimizer](/skills/performance/prompt-cache-optimizer), and let the [llm-cost-optimizer](/agents/data-ai/llm-cost-optimizer) run the whole optimization loop.
+Flip the order of operations:
+1. **Fix provider-side prompt caching first** (system prompt + tool schemas + static context first, variable input last). Anthropic, OpenAI, Google, and DeepSeek discount cached input tokens by **90%–95% deterministically** with zero false-hit risk—use our [prompt-cache-optimizer](/skills/performance/prompt-cache-optimizer) skill to structure prefixes cleanly.
+2. **Use exact-match proxy caching** only for idempotent, deterministic calls (`temperature=0`, identical prompt + model, e.g., document classification or static FAQ lookup).
+3. **Save semantic caching** strictly for narrow, read-only public FAQ bots where you have calibrated the similarity threshold against real adversarial near-duplicate pairs.
 
-## Continue exploring
+## Harden a self-hosted gateway like an auth server
 
-- [LiteLLM vs OpenRouter: One API for Every Model (2026)](/guides/comparisons/litellm-vs-openrouter) — LiteLLM vs OpenRouter compared — self-hosted gateway library vs hosted model marketplace.
+A gateway is a high-value target because it holds **every master provider API key** and logs **every customer prompt** in plaintext. 2026 made that threat concrete: LiteLLM suffered both a briefly compromised PyPI release (remediated with a hardened CI pipeline) and a critical proxy SQL-injection flaw (**CVE-2026-42208**, patched) that attackers actively scanned for within hours of disclosure.
+
+Before putting *any* self-hosted gateway (LiteLLM, Bifrost, or Portkey OSS) into production:
+
+- **Pin immutable versions and container digests** (`@sha256:...`), never `:latest`, and verify lockfiles in CI.
+- **Keep the proxy and its admin UI off the public internet**—bind to private VPC/internal mesh ingress only.
+- **Separate master provider keys from app virtual keys**, issuing one scoped virtual key per service with a **hard monthly dollar ceiling** so a leaked staging key stops at $50 instead of draining your corporate card.
+- **Turn off raw prompt-body logging** on routes carrying PII or secrets, keeping only token counts, latency, status codes, and hashed user IDs.
+
+## Quick selection guide
+
+- **Under ~$1,000/mo spend, zero ops appetite:** [OpenRouter](/tools/openrouter) (or direct provider SDKs with a lightweight fallback wrapper).
+- **Self-hosted default with widest provider ecosystem:** [LiteLLM](/tools/litellm) (hardened, pinned, private network).
+- **Self-hosted at high streaming concurrency (Go, single binary):** **Bifrost** (`maximhq/bifrost`).
+- **Enterprise governance & PANW security stack:** [Portkey](/tools/portkey) (Prisma AIRS AI Gateway).
+- **On Helicone today:** keep existing proxy running stably while migrating observability to Langfuse/MLflow/Phoenix and routing to LiteLLM or Bifrost.
+
+For the full cost-reduction stack behind the gateway, see [LLM Cost and Latency Engineering](/guides/advanced/llm-cost-latency-engineering), [LiteLLM vs OpenRouter](/guides/comparisons/litellm-vs-openrouter), and our [llm-cost-optimizer](/agents/data-ai/llm-cost-optimizer) agent.
