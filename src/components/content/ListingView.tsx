@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Search } from "lucide-react";
+import { ChevronDown, Search } from "lucide-react";
 import type { CardItem } from "@/lib/content/card";
 import { ContentCard } from "./ContentCard";
 import { ContentGrid } from "./ContentGrid";
@@ -34,38 +34,25 @@ function sortItems(items: CardItem[], sort: SortKey): CardItem[] {
       );
     case "newest":
     default:
-      // Only 22 guides and 29 tools carry `updated`, so a separate "recently
-      // updated" sort would be indistinguishable from this one.
       return out.sort(
         (a, b) =>
-          (b.updated ?? b.date ?? "").localeCompare(a.updated ?? a.date ?? "") ||
-          a.title.localeCompare(b.title),
+          (b.updated ?? b.date ?? "").localeCompare(
+            a.updated ?? a.date ?? "",
+          ) || a.title.localeCompare(b.title),
       );
   }
 }
 
-/**
- * `items` arrive in the server's default order. Filter/sort/page state lives in
- * the URL so a view can be shared, bookmarked and restored.
- *
- * NOTE: this deliberately does NOT use `useSearchParams`. These listings are
- * statically prerendered with PPR off; `useSearchParams` forces a Suspense
- * boundary, and on a static route Next renders the *fallback* into the
- * prerendered HTML and defers the subtree to the client — which would strip
- * every ContentCard link out of guides.html. Reading `window.location.search`
- * and writing through the History API (which the App Router patches) keeps the
- * cards in the static HTML. Same approach as SearchResults.tsx.
- *
- * Unfiltered, default-sorted browsing is paged by the URL path instead
- * (/guides, /guides/page/2, …): each page is prerendered with `initialPage` and
- * the pagination renders real links, so crawlers reach every card. Filtering or
- * re-sorting switches to client paging in `?page=`.
- */
 export interface FilterOption {
   value: string;
   label: string;
   count: number;
 }
+
+const pillActive =
+  "cursor-pointer rounded-md border border-primary bg-primary px-3 py-1.5 text-sm font-medium text-primary-foreground shadow-card transition-colors hover:bg-primary-hover";
+const pillIdle =
+  "cursor-pointer rounded-md border border-border bg-card px-3 py-1.5 text-sm text-secondary-foreground shadow-card transition-colors hover:border-border-strong hover:text-foreground";
 
 export function ListingView({
   items,
@@ -81,20 +68,15 @@ export function ListingView({
   pageSize?: number;
   sorts: SortKey[];
   defaultSort: SortKey;
-  /** The page this route prerenders (path-based paging). */
   initialPage?: number;
-  /** Listing base path; enables link pagination when browsing unfiltered. */
   basePath?: string;
-  /** Optional cadence/kind filter pills (used on /news). */
   kindFilters?: FilterOption[];
-  /** Optional category filter pills (used on flat types without category routes). */
   categoryFilters?: FilterOption[];
 }) {
   const [query, setQuery] = useState("");
   const [kind, setKind] = useState("");
   const [category, setCategory] = useState("");
   const [sort, setSort] = useState<SortKey>(defaultSort);
-  // Page within filtered / re-sorted results; browsing uses `initialPage`.
   const [page, setPage] = useState(1);
   const hydrated = useRef(false);
   const browsing =
@@ -106,19 +88,13 @@ export function ListingView({
     const k = p.get("kind") ?? "";
     const c = p.get("category") ?? "";
     setQuery(p.get("q") ?? "");
-    setKind(
-      kindFilters?.some((f) => f.value === k) ? k : "",
-    );
-    setCategory(
-      categoryFilters?.some((f) => f.value === c) ? c : "",
-    );
+    setKind(kindFilters?.some((f) => f.value === k) ? k : "");
+    setCategory(categoryFilters?.some((f) => f.value === c) ? c : "");
     setSort(s && sorts.includes(s as SortKey) ? (s as SortKey) : defaultSort);
     const n = Number(p.get("page"));
     setPage(Number.isFinite(n) && n > 0 ? n : 1);
   }, [sorts, defaultSort, kindFilters, categoryFilters]);
 
-  // State starts at the server defaults so the hydration render matches the
-  // prerendered HTML exactly; URL params are applied one frame later.
   useEffect(() => {
     readUrl();
     hydrated.current = true;
@@ -127,8 +103,6 @@ export function ListingView({
     return () => window.removeEventListener("popstate", onPop);
   }, [readUrl]);
 
-  // Write state back to the URL. Typing replaces (so it can't spam history);
-  // sort and page push (so Back undoes them).
   const lastQuery = useRef(query);
   useEffect(() => {
     if (!hydrated.current) return;
@@ -185,7 +159,7 @@ export function ListingView({
     <div>
       {kindFilters && kindFilters.length > 1 && (
         <div
-          className="mb-4 flex flex-wrap gap-2"
+          className="mb-3 flex flex-wrap gap-2"
           role="group"
           aria-label="Filter by format"
         >
@@ -196,13 +170,12 @@ export function ListingView({
               setPage(1);
             }}
             aria-pressed={!kind}
-            className={
-              !kind
-                ? "cursor-pointer rounded-md bg-primary px-3 py-1.5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary-hover"
-                : "cursor-pointer rounded-md bg-secondary px-3 py-1.5 text-sm text-secondary-foreground transition-colors hover:bg-secondary-hover"
-            }
+            className={!kind ? pillActive : pillIdle}
           >
-            All ({items.length})
+            All{" "}
+            <span className="ml-1 font-mono text-xs tabular-nums">
+              {items.length}
+            </span>
           </button>
           {kindFilters.map((f) => {
             const active = kind === f.value;
@@ -215,13 +188,12 @@ export function ListingView({
                   setPage(1);
                 }}
                 aria-pressed={active}
-                className={
-                  active
-                    ? "cursor-pointer rounded-md bg-primary px-3 py-1.5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary-hover"
-                    : "cursor-pointer rounded-md bg-secondary px-3 py-1.5 text-sm text-secondary-foreground transition-colors hover:bg-secondary-hover"
-                }
+                className={active ? pillActive : pillIdle}
               >
-                {f.label} ({f.count})
+                {f.label}{" "}
+                <span className="ml-1 font-mono text-xs tabular-nums">
+                  {f.count}
+                </span>
               </button>
             );
           })}
@@ -241,11 +213,7 @@ export function ListingView({
               setPage(1);
             }}
             aria-pressed={!category}
-            className={
-              !category
-                ? "cursor-pointer rounded-md bg-primary px-3 py-1.5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary-hover"
-                : "cursor-pointer rounded-md bg-secondary px-3 py-1.5 text-sm text-secondary-foreground transition-colors hover:bg-secondary-hover"
-            }
+            className={!category ? pillActive : pillIdle}
           >
             All topics
           </button>
@@ -260,22 +228,24 @@ export function ListingView({
                   setPage(1);
                 }}
                 aria-pressed={active}
-                className={
-                  active
-                    ? "cursor-pointer rounded-md bg-primary px-3 py-1.5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary-hover"
-                    : "cursor-pointer rounded-md bg-secondary px-3 py-1.5 text-sm text-secondary-foreground transition-colors hover:bg-secondary-hover"
-                }
+                className={active ? pillActive : pillIdle}
               >
-                {f.label} ({f.count})
+                {f.label}{" "}
+                <span className="ml-1 font-mono text-xs tabular-nums">
+                  {f.count}
+                </span>
               </button>
             );
           })}
         </div>
       )}
 
-      <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center">
+      <div className="mb-6 flex flex-col gap-3 rounded-lg border border-border bg-secondary p-3 sm:flex-row sm:items-center sm:gap-4">
         <div className="relative w-full sm:max-w-sm">
-          <Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+          <Search
+            className="absolute left-2.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
+            aria-hidden
+          />
           <Input
             type="search"
             placeholder="Filter by name, description or tag"
@@ -284,38 +254,47 @@ export function ListingView({
               setQuery(e.target.value);
               setPage(1);
             }}
-            className="pl-9"
+            className="pl-8"
             aria-label="Filter list"
           />
         </div>
 
+        <p
+          className="font-mono text-xs tabular-nums text-muted-foreground sm:ml-auto"
+          aria-live="polite"
+        >
+          {filtered.length
+            ? `Showing ${rangeStart}–${rangeEnd} of ${filtered.length}`
+            : "0 results"}
+        </p>
+
         {sorts.length > 1 && (
-          <label className="flex items-center gap-2 text-sm text-muted-foreground sm:ml-auto">
-            <span>Sort</span>
-            <select
-              value={sort}
-              onChange={(e) => {
-                setSort(e.target.value as SortKey);
-                setPage(1);
-              }}
-              aria-label="Sort"
-              className="h-10 rounded-md border border-input bg-card px-2 text-sm text-foreground"
-            >
-              {sorts.map((s) => (
-                <option key={s} value={s}>
-                  {SORT_LABELS[s]}
-                </option>
-              ))}
-            </select>
+          <label className="flex items-center gap-2 text-sm text-muted-foreground">
+            <span className="font-mono text-xs">Sort</span>
+            <span className="relative inline-flex items-center">
+              <select
+                value={sort}
+                onChange={(e) => {
+                  setSort(e.target.value as SortKey);
+                  setPage(1);
+                }}
+                aria-label="Sort"
+                className="h-10 cursor-pointer appearance-none rounded-md border border-input bg-card pl-3 pr-8 text-sm text-foreground shadow-card transition-colors hover:border-foreground"
+              >
+                {sorts.map((s) => (
+                  <option key={s} value={s}>
+                    {SORT_LABELS[s]}
+                  </option>
+                ))}
+              </select>
+              <ChevronDown
+                className="pointer-events-none absolute right-2.5 size-4 text-muted-foreground"
+                aria-hidden
+              />
+            </span>
           </label>
         )}
       </div>
-
-      <p className="mb-4 text-sm text-muted-foreground" aria-live="polite">
-        {filtered.length
-          ? `Showing ${rangeStart}–${rangeEnd} of ${filtered.length} ${filtered.length === 1 ? "result" : "results"}`
-          : "0 results"}
-      </p>
 
       {filtered.length ? (
         <>

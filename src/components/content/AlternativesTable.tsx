@@ -3,15 +3,15 @@ import type { ToolItem } from "@/lib/content/types";
 import type { AlternativesEditorial } from "@/lib/seo/alternatives-editorial";
 import { titleCaseLabel } from "@/lib/format";
 import { Badge } from "@/components/ui/badge";
+import { Panel } from "@/components/ui/panel";
+import { Eyebrow } from "@/components/ui/eyebrow";
 import { label, sectionHeading } from "@/components/ui/typography";
 
 export const pricingLabel = (p: ToolItem["pricing"]) => p.replace("-", " ");
 
 /**
- * Intro + quick-pick switching verdicts + comparison table for a tool's
- * alternatives page. Uses hand-written switching editorial when available
- * (`src/lib/seo/alternatives-editorial.ts`), falling back to data-derived
- * summary facts from the real tool profiles.
+ * Intro + quick-pick switching verdicts + framed comparison table for a tool's
+ * alternatives page.
  */
 export function AlternativesTable({
   tool,
@@ -28,8 +28,9 @@ export function AlternativesTable({
     (t) => t.pricing === "free" || t.pricing === "open-source",
   ).length;
   const categories = [...new Set(items.map((t) => titleCaseLabel(t.category)))];
-  const th = `px-3 py-2 text-left ${label}`;
-  const td = "px-3 py-2 align-top";
+  const th = `px-4 py-3 text-left ${label}`;
+  const td = "px-4 py-3 align-top";
+
   return (
     <div className="mt-6">
       {editorial ? (
@@ -38,32 +39,35 @@ export function AlternativesTable({
             {editorial.whySwitch}
           </p>
           {editorial.picks.length > 0 && (
-            <section className="rounded-lg border border-border bg-card p-5">
-              <h2 className={sectionHeading}>
-                Quick picks: which {tool.title} alternative fits best
-              </h2>
-              <ul className="mt-3 space-y-2.5 text-sm leading-relaxed text-muted-foreground">
-                {editorial.picks.map((pick) => {
-                  const target = bySlug.get(pick.slug);
-                  if (!target) return null;
-                  return (
-                    <li key={pick.slug}>
-                      <Link
-                        href={target.href}
-                        className="font-semibold text-foreground hover:text-primary hover:underline"
-                      >
-                        {target.title}
-                      </Link>
-                      {" — "}
-                      <span className="font-medium text-foreground">
-                        {pick.bestFor}:
-                      </span>{" "}
-                      {pick.note}
-                    </li>
-                  );
-                })}
-              </ul>
-            </section>
+            <Panel variant="raised" padding="md" asChild>
+              <section>
+                <Eyebrow className="mb-2 text-primary">Quick picks</Eyebrow>
+                <h2 className={sectionHeading}>
+                  Which {tool.title} alternative fits best
+                </h2>
+                <ul className="mt-4 divide-y divide-border text-sm leading-relaxed text-muted-foreground">
+                  {editorial.picks.map((pick) => {
+                    const target = bySlug.get(pick.slug);
+                    if (!target) return null;
+                    return (
+                      <li key={pick.slug} className="py-3 first:pt-0 last:pb-0">
+                        <Link
+                          href={target.href}
+                          className="font-semibold text-primary hover:underline"
+                        >
+                          {target.title}
+                        </Link>
+                        {" — "}
+                        <span className="font-medium text-foreground">
+                          {pick.bestFor}:
+                        </span>{" "}
+                        {pick.note}
+                      </li>
+                    );
+                  })}
+                </ul>
+              </section>
+            </Panel>
           )}
         </div>
       ) : (
@@ -87,9 +91,10 @@ export function AlternativesTable({
           , ordered by closest overlap first.
         </p>
       )}
-      <div className="mt-6 overflow-x-auto rounded-md border border-border">
+
+      <div className="mt-8 overflow-x-auto rounded-lg border border-border bg-card shadow-card">
         <table className="w-full min-w-[640px] text-sm">
-          <thead className="bg-secondary">
+          <thead className="border-b border-border bg-secondary">
             <tr>
               <th className={th}>Tool</th>
               <th className={th}>Pricing</th>
@@ -98,11 +103,17 @@ export function AlternativesTable({
               <th className={th}>Category</th>
             </tr>
           </thead>
-          <tbody>
+          <tbody className="divide-y divide-border">
             {items.map((t) => (
-              <tr key={t.href} className="border-b border-border last:border-b-0">
+              <tr
+                key={t.href}
+                className="transition-colors hover:bg-background"
+              >
                 <td className={td}>
-                  <Link href={t.href} className="font-medium text-primary hover:underline">
+                  <Link
+                    href={t.href}
+                    className="font-medium text-primary hover:underline"
+                  >
                     {t.title}
                   </Link>
                   {t.deprecated && (
@@ -111,10 +122,20 @@ export function AlternativesTable({
                     </Badge>
                   )}
                 </td>
-                <td className={`${td} capitalize`}>{pricingLabel(t.pricing)}</td>
-                <td className={td}>{t.license ?? "—"}</td>
-                <td className={td}>{t.os.length ? t.os.join(", ") : "—"}</td>
-                <td className={td}>{titleCaseLabel(t.category)}</td>
+                <td className={td}>
+                  <Badge variant="brand" className="lowercase">
+                    {pricingLabel(t.pricing)}
+                  </Badge>
+                </td>
+                <td className={`${td} font-mono text-xs text-muted-foreground`}>
+                  {t.license ?? "—"}
+                </td>
+                <td className={`${td} text-muted-foreground`}>
+                  {t.os.length ? t.os.join(", ") : "—"}
+                </td>
+                <td className={`${td} text-muted-foreground`}>
+                  {titleCaseLabel(t.category)}
+                </td>
               </tr>
             ))}
           </tbody>

@@ -3,29 +3,95 @@ import { Eyebrow } from "@/components/ui/eyebrow";
 import type { GuideItem } from "@/lib/content/types";
 
 /**
- * The two inset blocks that open a long-form page.
- *
- * "Key takeaways" used to render three different ways — bordered-card with a
- * muted heading in ArtifactDetail, mint-tinted with a mint heading in
- * GuideDetail, and a third combination for the steps box beside it. One recipe
- * now, and the mint tint goes: it was the only accented box on the site, and a
- * per-type accent means "this is a guide", not "this is important".
- *
- * The headings are <p>, not <h2>. They named a box rather than a region, and as
- * <h2> they sat in the document outline between the h1 and the article's own
- * headings while being absent from the table of contents — so the outline and
- * the ToC disagreed about the shape of the page.
+ * Unified 2-zone editorial brief combining the direct-answer summary and key
+ * takeaways into one cohesive card rather than two stacked boxes.
  */
+export function ExecutiveBrief({
+  summary,
+  takeaways,
+}: {
+  summary?: string;
+  takeaways: string[];
+}) {
+  if (!summary && takeaways.length === 0) return null;
+  return (
+    <Panel
+      variant="raised"
+      padding="none"
+      className="mb-8 overflow-hidden"
+    >
+      {summary && (
+        <div className="bg-card p-6">
+          <Eyebrow className="mb-2 text-primary">Bottom line</Eyebrow>
+          <p className="text-base leading-relaxed text-foreground sm:text-lg">
+            {summary}
+          </p>
+        </div>
+      )}
+      {takeaways.length > 0 && (
+        <div
+          className={
+            summary
+              ? "border-t border-border bg-secondary p-6"
+              : "bg-secondary p-6"
+          }
+        >
+          <Eyebrow className="mb-3 text-primary">Key takeaways</Eyebrow>
+          <ul className="space-y-2 text-sm leading-relaxed text-foreground">
+            {takeaways.map((t, i) => (
+              <li key={i} className="flex items-start gap-3">
+                <span
+                  aria-hidden
+                  className="mt-1 font-mono text-xs text-primary"
+                >
+                  —
+                </span>
+                <span>{t}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </Panel>
+  );
+}
+
+export function SummaryBrief({ summary }: { summary?: string }) {
+  if (!summary) return null;
+  return (
+    <Panel variant="raised" padding="md" className="mb-6">
+      <Eyebrow className="mb-2 text-primary">Bottom line</Eyebrow>
+      <p className="text-base leading-relaxed text-foreground sm:text-lg">
+        {summary}
+      </p>
+    </Panel>
+  );
+}
+
 export function StepsAtAGlance({ steps }: { steps: GuideItem["howtoSteps"] }) {
   if (!steps.length) return null;
   return (
-    <Panel variant="recessed" className="mb-6">
-      <Eyebrow className="mb-3">Steps at a glance</Eyebrow>
-      <ol className="ml-4 list-decimal space-y-2 text-sm">
+    <Panel
+      variant="raised"
+      padding="none"
+      className="mb-8 overflow-hidden"
+    >
+      <div className="border-b border-border bg-secondary px-6 py-3">
+        <Eyebrow className="text-primary">Steps at a glance</Eyebrow>
+      </div>
+      <ol className="divide-y divide-border">
         {steps.map((s, i) => (
-          <li key={i}>
-            <span className="font-medium text-foreground">{s.name}.</span>{" "}
-            <span className="text-muted-foreground">{s.text}</span>
+          <li
+            key={i}
+            className="flex items-start gap-4 px-6 py-4 text-sm leading-relaxed"
+          >
+            <span className="mt-0.5 shrink-0 font-serif text-lg font-medium tabular-nums leading-none text-primary">
+              {String(i + 1).padStart(2, "0")}
+            </span>
+            <span>
+              <span className="font-semibold text-foreground">{s.name}.</span>{" "}
+              <span className="text-muted-foreground">{s.text}</span>
+            </span>
           </li>
         ))}
       </ol>
@@ -36,11 +102,16 @@ export function StepsAtAGlance({ steps }: { steps: GuideItem["howtoSteps"] }) {
 export function KeyTakeaways({ items }: { items: string[] }) {
   if (!items.length) return null;
   return (
-    <Panel variant="recessed" className="mb-6">
-      <Eyebrow className="mb-3">Key takeaways</Eyebrow>
-      <ul className="ml-4 list-disc space-y-1.5 text-sm text-foreground">
+    <Panel variant="recessed" padding="md" className="mb-6">
+      <Eyebrow className="mb-3 text-primary">Key takeaways</Eyebrow>
+      <ul className="space-y-2 text-sm leading-relaxed text-foreground">
         {items.map((t, i) => (
-          <li key={i}>{t}</li>
+          <li key={i} className="flex items-start gap-3">
+            <span aria-hidden className="mt-1 font-mono text-xs text-primary">
+              —
+            </span>
+            <span>{t}</span>
+          </li>
         ))}
       </ul>
     </Panel>

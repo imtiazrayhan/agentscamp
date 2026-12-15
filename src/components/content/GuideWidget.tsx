@@ -183,7 +183,7 @@ function LlmCostEstimator() {
               <th className="px-3 py-2 text-right font-medium">vs list</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-border/70">
+          <tbody className="divide-y divide-border">
             {rows.map((r) => (
               <tr key={r.name}>
                 <td className="px-3 py-2 font-medium text-foreground">
@@ -552,7 +552,7 @@ function OpenSourceLlmFinder() {
           {filtered.map((m) => (
             <li
               key={`${m.family}-${m.release}`}
-              className="flex flex-col justify-between rounded-md border border-border bg-secondary/50 p-3 text-xs"
+              className="flex flex-col justify-between rounded-md border border-border bg-secondary p-3 text-xs"
             >
               <div className="flex items-baseline justify-between gap-2">
                 <a
@@ -564,10 +564,10 @@ function OpenSourceLlmFinder() {
                 </a>
                 <span
                   className={cn(
-                    "shrink-0 rounded px-1.5 py-0.5 text-[11px] font-medium",
+                    "shrink-0 rounded-md px-1.5 py-0.5 text-xs font-medium",
                     m.permissive
-                      ? "bg-primary/10 text-primary"
-                      : "bg-secondary text-muted-foreground",
+                      ? "bg-primary-soft text-primary"
+                      : "bg-card text-muted-foreground",
                   )}
                 >
                   {m.licenseLabel}

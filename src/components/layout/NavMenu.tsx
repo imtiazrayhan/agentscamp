@@ -8,21 +8,9 @@ import { cn } from "@/lib/utils";
 import type { NavItem } from "./nav-items";
 
 /**
- * Disclosure for a nav group. The label is a real link to the group's hub page,
- * so touch devices always have somewhere to land; the chevron beside it is a
- * button that opens the panel; hover still opens it for pointers.
- *
- * Deliberately NOT a Radix DropdownMenu: that portals its content and renders
- * nothing until opened, so every link inside would be absent from the server
- * HTML. On a site whose traffic is organic search, site-wide internal links must
- * stay in the markup. Here the <ul> is always rendered and merely hidden.
- *
- * Focus no longer opens the panel. It used `group-focus-within`, so tabbing
- * through the header walked all 13 menu links before reaching Search, and the
- * open panel exposed no expanded state and ignored Escape. A closed panel is
- * `visibility: hidden`, which keeps its links out of the tab order. Escape
- * closes it however it opened (WCAG 1.4.13); one opened by hover stays hidden
- * until the pointer leaves.
+ * Accessible disclosure menu that keeps every sub-link in server-rendered HTML
+ * for organic search crawlers while keeping closed items out of the tab order
+ * via `visibility: hidden`.
  */
 export function NavMenu({ item }: { item: NavItem }) {
   const pathname = usePathname();
@@ -60,10 +48,15 @@ export function NavMenu({ item }: { item: NavItem }) {
     };
   }, [open]);
 
+  const alignRight = item.href === "/how-to-use";
+
   return (
     <div
       ref={rootRef}
-      className="group relative flex items-center"
+      className={cn(
+        "group relative flex items-center rounded-md transition-colors",
+        active ? "bg-secondary" : "hover:bg-secondary",
+      )}
       onPointerLeave={() => setDismissed(false)}
       onBlur={(e) => {
         if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false);
@@ -73,7 +66,7 @@ export function NavMenu({ item }: { item: NavItem }) {
         href={item.href}
         aria-current={active ? "page" : undefined}
         className={cn(
-          "whitespace-nowrap rounded-md py-1.5 pl-2.5 pr-1 text-sm font-medium transition-colors hover:text-foreground",
+          "whitespace-nowrap rounded-l-md py-1.5 pl-3 pr-1 text-sm font-medium transition-colors hover:text-foreground",
           active ? "text-foreground" : "text-muted-foreground",
         )}
       >
@@ -89,12 +82,12 @@ export function NavMenu({ item }: { item: NavItem }) {
           setDismissed(false);
           setOpen((o) => !o);
         }}
-        className="mr-1 inline-flex size-6 items-center justify-center rounded-md text-muted-foreground transition-colors hover:text-foreground"
+        className="mr-1 inline-flex size-6 cursor-pointer items-center justify-center rounded-md text-muted-foreground transition-colors hover:text-foreground"
       >
         <ChevronDown
           aria-hidden
           className={cn(
-            "size-3.5 transition-transform",
+            "size-3.5 transition-transform duration-150",
             open ? "rotate-180" : !dismissed && "group-hover:rotate-180",
           )}
         />
@@ -103,14 +96,15 @@ export function NavMenu({ item }: { item: NavItem }) {
       <div
         id={panelId}
         className={cn(
-          "absolute left-0 top-full z-50 pt-2 transition-[opacity,visibility]",
+          "absolute top-full z-50 pt-2 transition-[opacity,visibility] duration-150",
+          alignRight ? "right-0" : "left-0",
           open
             ? "visible opacity-100"
             : "invisible opacity-0 group-hover:visible group-hover:opacity-100",
           dismissed && "group-hover:invisible group-hover:opacity-0",
         )}
       >
-        <ul className="w-72 rounded-lg border border-border bg-popover p-1.5 shadow-overlay">
+        <ul className="w-80 rounded-lg border border-border bg-popover p-2 shadow-overlay">
           {item.children?.map((c) => (
             <li key={c.href}>
               <Link
@@ -119,9 +113,11 @@ export function NavMenu({ item }: { item: NavItem }) {
                 className="block rounded-md px-3 py-2 transition-colors hover:bg-secondary"
               >
                 <span className="flex items-baseline justify-between gap-3">
-                  <span className="text-sm font-medium">{c.label}</span>
+                  <span className="text-sm font-medium text-foreground">
+                    {c.label}
+                  </span>
                   {c.count !== undefined && (
-                    <span className="text-xs tabular-nums text-muted-foreground">
+                    <span className="font-mono text-xs tabular-nums text-muted-foreground">
                       {c.count.toLocaleString("en-US")}
                     </span>
                   )}

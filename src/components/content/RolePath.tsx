@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { contentTypes } from "@/lib/content/registry";
 import type { ContentItem } from "@/lib/content/types";
 import type { AudienceGroup } from "@/lib/seo/collections";
@@ -7,11 +8,11 @@ import { ContentGrid } from "./ContentGrid";
 import { ContentCard } from "./ContentCard";
 import { Panel } from "@/components/ui/panel";
 import { Eyebrow } from "@/components/ui/eyebrow";
+import { cn, getColorClasses } from "@/lib/utils";
 
 /**
- * Body of a role path (/for/<role>): the numbered "Start here" sequence, then
- * every other curated item grouped by type. Renders exactly the collection's
- * `items` in the same order, so the page's ItemList and the visible page agree.
+ * Role path curriculum (/for/<role>): a symmetrical numbered editorial track
+ * (zero orphan cards regardless of step count), followed by grouped type grids.
  */
 export function RolePath({
   startHere,
@@ -21,42 +22,56 @@ export function RolePath({
   groups: AudienceGroup[];
 }) {
   return (
-    <div className="space-y-2">
+    <div className="space-y-4">
       {startHere.length > 0 && (
         <Section
           title="Start here"
-          description="Read these in order — each one assumes the last."
+          description="Read these in order — each step builds on the last."
           className="pt-0"
         >
-          <ContentGrid cols={2} asChild>
-            <ol>
-            {startHere.map((item, i) => (
-              <li key={item.href}>
-                <Panel variant="interactive" padding="sm" asChild>
-                  <Link
-                    href={item.href}
-                    className="group flex h-full gap-4"
-                  >
-                    <span className="text-2xl font-bold tabular-nums leading-none text-primary">
-                      {String(i + 1).padStart(2, "0")}
-                    </span>
-                    <span className="min-w-0">
-                      <Eyebrow as="span" className="block">
-                        {contentTypes[item.type].singular}
-                      </Eyebrow>
-                      <span className="mt-1 block font-semibold leading-snug group-hover:text-primary">
-                        {item.title}
+          <Panel variant="raised" padding="none" className="overflow-hidden">
+            <ol className="divide-y divide-border">
+              {startHere.map((item, i) => {
+                const def = contentTypes[item.type];
+                const Icon = def.icon;
+                const accent = getColorClasses(item.type);
+                return (
+                  <li key={item.href}>
+                    <Link
+                      href={item.href}
+                      className="group flex items-start gap-4 p-6 transition-colors hover:bg-secondary sm:items-center sm:gap-6"
+                    >
+                      <span className="w-10 shrink-0 font-serif text-3xl font-medium tabular-nums leading-none text-primary">
+                        {String(i + 1).padStart(2, "0")}
                       </span>
-                      <span className="mt-1.5 line-clamp-2 block text-sm text-muted-foreground">
-                        {item.seoDescription ?? item.description}
+                      <span className="min-w-0 flex-1">
+                        <Eyebrow
+                          as="span"
+                          className="inline-flex items-center gap-1.5"
+                        >
+                          <Icon
+                            className={cn("size-3.5", accent.text)}
+                            aria-hidden
+                          />
+                          {def.singular}
+                        </Eyebrow>
+                        <span className="mt-1 block text-base font-semibold leading-snug text-foreground transition-colors group-hover:text-primary sm:text-lg">
+                          {item.title}
+                        </span>
+                        <span className="mt-1 line-clamp-2 block text-sm leading-relaxed text-muted-foreground">
+                          {item.seoDescription ?? item.description}
+                        </span>
                       </span>
-                    </span>
-                  </Link>
-                </Panel>
-              </li>
-            ))}
-          </ol>
-        </ContentGrid>
+                      <ArrowRight
+                        className="mt-1 size-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:text-primary sm:mt-0"
+                        aria-hidden
+                      />
+                    </Link>
+                  </li>
+                );
+              })}
+            </ol>
+          </Panel>
         </Section>
       )}
 

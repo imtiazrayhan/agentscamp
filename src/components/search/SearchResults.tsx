@@ -5,55 +5,140 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Search } from "lucide-react";
 import { useSearch } from "./useSearch";
-import { contentTypes } from "@/lib/content/registry";
+import { contentTypes, contentTypeList } from "@/lib/content/registry";
+import type { ContentTypeId } from "@/lib/content/types";
 import { ContentGrid } from "@/components/content/ContentGrid";
 import { EmptyState } from "@/components/content/EmptyState";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { Panel } from "@/components/ui/panel";
 import { Button } from "@/components/ui/button";
+import { cn, getColorClasses } from "@/lib/utils";
 
-/**
- * Client results for the /search page. Reads ?q= (the WebSite SearchAction
- * target) and runs the same FlexSearch index the command palette uses, so the
- * URL form of search stays in lockstep with ⌘K.
- */
+const SUGGESTIONS = [
+  "Claude Code",
+  "MCP",
+  "API pricing",
+  "RAG",
+  "video",
+  "code review",
+];
+
+const pillActive =
+  "cursor-pointer rounded-md border border-primary bg-primary px-3 py-1.5 text-sm font-medium text-primary-foreground shadow-card transition-colors hover:bg-primary-hover";
+const pillIdle =
+  "cursor-pointer rounded-md border border-border bg-card px-3 py-1.5 text-sm text-secondary-foreground shadow-card transition-colors hover:border-border-strong hover:text-foreground";
+
 export function SearchResults() {
   const params = useSearchParams();
   const initial = params.get("q") ?? "";
   const [q, setQ] = useState(initial);
+  const [typeFilter, setTypeFilter] = useState<ContentTypeId | "">("");
   const { ready, error, retry, search } = useSearch(true);
 
   useEffect(() => setQ(initial), [initial]);
 
   const results = useMemo(
-    () => (ready ? search(q, 30) : []),
+    () => (ready ? search(q, 60) : []),
     [ready, search, q],
+  );
+
+  const countsByType = useMemo(() => {
+    const map = new Map<ContentTypeId, number>();
+    for (const r of results) {
+      map.set(r.type, (map.get(r.type) ?? 0) + 1);
+    }
+    return map;
+  }, [results]);
+
+  const visible = useMemo(
+    () =>
+      typeFilter ? results.filter((r) => r.type === typeFilter) : results,
+    [results, typeFilter],
   );
 
   const onChange = (value: string) => {
     setQ(value);
+    setTypeFilter("");
     const url = value ? `/search?q=${encodeURIComponent(value)}` : "/search";
     window.history.replaceState(null, "", url);
   };
 
   return (
     <div>
-      {/* The `$` prompt glyph that used to sit inside this field went with the
-          terminal theme; it read as stray content beside a real search input. */}
-      <label className="group flex h-12 w-full max-w-2xl items-center gap-3 rounded-lg border border-input bg-card px-4 text-base shadow-raised focus-within:border-border-strong">
-        <Search className="size-5 shrink-0 text-primary" aria-hidden />
-        <input
-          type="search"
-          value={q}
-          onChange={(e) => onChange(e.target.value)}
-          placeholder="Search guides, news, tools, glossary, agents, skills, commands…"
-          aria-label="Search AgentsCamp"
-          autoFocus
-          className="flex-1 bg-transparent outline-none placeholder:text-muted-foreground"
-        />
-      </label>
+      <Panel variant="recessed" padding="md" className="mb-8">
+        <label className="group flex h-12 w-full max-w-2xl items-center gap-3 rounded-lg border border-input bg-card px-4 text-base shadow-raised transition-colors hover:border-foreground focus-within:border-foreground">
+          <Search className="size-5 shrink-0 text-primary" aria-hidden />
+          <input
+            type="search"
+            value={q}
+            onChange={(e) => onChange(e.target.value)}
+            placeholder="Search guides, news, tools, glossary, agents, skills, commands…"
+            aria-label="Search AgentsCamp"
+            autoFocus
+            // unslop-anything-ignore focus-removed
+            className="flex-1 bg-transparent outline-none placeholder:text-muted-foreground"
+          />
+        </label>
 
-      <div className="mt-8">
+        {!q && (
+          <div className="mt-4 flex flex-wrap items-center gap-2">
+            <span className="font-mono text-xs text-muted-foreground">
+              Try:
+            </span>
+            {SUGGESTIONS.map((term) => (
+              <button
+                key={term}
+                type="button"
+                onClick={() => onChange(term)}
+                className="cursor-pointer rounded-md border border-border bg-card px-2.5 py-1 text-xs font-medium text-secondary-foreground shadow-card transition-colors hover:border-primary-border hover:bg-primary-soft hover:text-primary"
+              >
+                {term}
+              </button>
+            ))}
+          </div>
+        )}
+
+        {results.length > 0 && (
+          <div
+            className="mt-4 flex flex-wrap gap-2 border-t border-border pt-4"
+            role="group"
+            aria-label="Filter results by type"
+          >
+            <button
+              type="button"
+              onClick={() => setTypeFilter("")}
+              aria-pressed={!typeFilter}
+              className={!typeFilter ? pillActive : pillIdle}
+            >
+              All{" "}
+              <span className="ml-1 font-mono text-xs tabular-nums">
+                {results.length}
+              </span>
+            </button>
+            {contentTypeList
+              .filter((def) => (countsByType.get(def.id) ?? 0) > 0)
+              .map((def) => {
+                const active = typeFilter === def.id;
+                return (
+                  <button
+                    key={def.id}
+                    type="button"
+                    onClick={() => setTypeFilter(active ? "" : def.id)}
+                    aria-pressed={active}
+                    className={active ? pillActive : pillIdle}
+                  >
+                    {def.label}{" "}
+                    <span className="ml-1 font-mono text-xs tabular-nums">
+                      {countsByType.get(def.id)}
+                    </span>
+                  </button>
+                );
+              })}
+          </div>
+        )}
+      </Panel>
+
+      <div>
         {error && (
           <EmptyState
             title="Search didn’t load"
@@ -62,7 +147,9 @@ export function SearchResults() {
           />
         )}
         {!ready && !error && q && (
-          <p className="text-sm text-muted-foreground">Loading index…</p>
+          <p className="font-mono text-xs text-muted-foreground">
+            Loading search index…
+          </p>
         )}
         {ready && q && results.length === 0 && (
           <EmptyState
@@ -80,30 +167,34 @@ export function SearchResults() {
             }
           />
         )}
-        {/* Every other listing on the site is a card grid; this was the only
-            divide-y list, another survivor of the terminal theme. */}
-        <ContentGrid>
-          {results.map((r) => {
-            const def = contentTypes[r.type];
-            const Icon = def.icon;
-            return (
-              <Panel key={r.href} variant="interactive" padding="sm" asChild>
-                <Link href={r.href} className="group flex flex-col">
-                  <Eyebrow as="div" className="mb-3 flex items-center gap-1.5">
-                    <Icon className="size-3.5" />
-                    {def.singular}
-                  </Eyebrow>
-                  <span className="font-semibold leading-snug tracking-tight group-hover:text-primary">
-                    {r.title}
-                  </span>
-                  <span className="mt-1 line-clamp-2 text-sm text-muted-foreground">
-                    {r.description}
-                  </span>
-                </Link>
-              </Panel>
-            );
-          })}
-        </ContentGrid>
+        {visible.length > 0 && (
+          <ContentGrid>
+            {visible.map((r) => {
+              const def = contentTypes[r.type];
+              const Icon = def.icon;
+              const accent = getColorClasses(r.type);
+              return (
+                <Panel key={r.href} variant="interactive" padding="md" asChild>
+                  <Link href={r.href} className="group flex h-full flex-col">
+                    <Eyebrow as="div" className="mb-3 flex items-center gap-1.5">
+                      <Icon
+                        className={cn("size-3.5", accent.text)}
+                        aria-hidden
+                      />
+                      {def.singular}
+                    </Eyebrow>
+                    <span className="font-semibold leading-snug tracking-tight text-foreground transition-colors group-hover:text-primary">
+                      {r.title}
+                    </span>
+                    <span className="mt-2 line-clamp-2 text-sm leading-relaxed text-muted-foreground">
+                      {r.description}
+                    </span>
+                  </Link>
+                </Panel>
+              );
+            })}
+          </ContentGrid>
+        )}
       </div>
     </div>
   );

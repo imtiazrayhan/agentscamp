@@ -1,3 +1,4 @@
+import { ArrowUpRight } from "lucide-react";
 import { Markdown } from "./Markdown";
 import { Breadcrumbs } from "./Breadcrumbs";
 import { RelatedItems } from "./RelatedItems";
@@ -9,7 +10,7 @@ import { MobileToc } from "./MobileToc";
 import { ArticleMeta } from "./ArticleMeta";
 import { FiledUnder } from "./FiledUnder";
 import { AuthorBox } from "./AuthorBox";
-import { KeyTakeaways } from "./ArticleBoxes";
+import { ExecutiveBrief } from "./ArticleBoxes";
 import { DigestSignup } from "@/components/sections/DigestSignup";
 import { extractToc } from "@/lib/toc";
 import { breadcrumbsFor, graphFor, jsonLdHtml } from "@/lib/seo/jsonld";
@@ -17,8 +18,9 @@ import { canonicalUrl } from "@/lib/seo/artifact";
 import { titleCaseLabel } from "@/lib/format";
 import type { NewsItem, ContentItem } from "@/lib/content/types";
 import { sectionHeading } from "@/components/ui/typography";
+import { Badge } from "@/components/ui/badge";
+import { Panel } from "@/components/ui/panel";
 import { externalLinkProps } from "@/lib/utils";
-import { PageHeader } from "./PageHeader";
 import { SponsorCard, SponsorSlot } from "@/components/sponsors/SponsorSlot";
 import { resolveSponsor } from "@/lib/sponsors";
 
@@ -31,7 +33,10 @@ const KIND_LABELS: Record<NewsItem["kind"], string> = {
 function Sources({ sources }: { sources: NewsItem["sources"] }) {
   if (!sources.length) return null;
   return (
-    <section className="mt-8" aria-labelledby="sources-heading">
+    <section
+      className="mt-12 border-t border-border pt-8"
+      aria-labelledby="sources-heading"
+    >
       <h2 id="sources-heading" className={sectionHeading}>
         Primary sources
       </h2>
@@ -39,29 +44,36 @@ function Sources({ sources }: { sources: NewsItem["sources"] }) {
         Official announcements, documentation, and release notes verified for
         this report.
       </p>
-      <ul className="mt-4 space-y-2 text-sm">
-        {sources.map((source) => (
-          <li key={source.url}>
-            <a
-              href={source.url}
-              {...externalLinkProps(source.url, { vouch: true })}
-              className="font-medium text-primary hover:underline"
-            >
-              {source.title}
-            </a>{" "}
-            <span className="text-muted-foreground">— {source.publisher}</span>
-          </li>
-        ))}
-      </ul>
+      <Panel variant="raised" padding="none" className="mt-4 overflow-hidden">
+        <ul className="divide-y divide-border text-sm">
+          {sources.map((source) => (
+            <li key={source.url}>
+              <a
+                href={source.url}
+                {...externalLinkProps(source.url, { vouch: true })}
+                className="group flex items-baseline justify-between gap-4 px-4 py-3 transition-colors hover:bg-background"
+              >
+                <span className="min-w-0">
+                  <span className="font-medium text-foreground transition-colors group-hover:text-primary">
+                    {source.title}
+                  </span>
+                  <span className="ml-2 font-mono text-xs text-muted-foreground">
+                    {source.publisher}
+                  </span>
+                </span>
+                <ArrowUpRight
+                  className="size-3.5 shrink-0 text-muted-foreground transition-colors group-hover:text-primary"
+                  aria-hidden
+                />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </Panel>
     </section>
   );
 }
 
-/**
- * News report & recap detail template (NewsArticle JSON-LD). Mirrors
- * GuideDetail's reading measure, primary-source citation block, and sticky TOC
- * rail while framing reports by cadence (notable update, weekly, monthly).
- */
 export function NewsDetail({
   item,
   related,
@@ -80,10 +92,6 @@ export function NewsDetail({
   };
   const railCampaign = resolveSponsor("rail", sponsorContext);
   const showRail = withToc || Boolean(railCampaign);
-  const metaBadge =
-    item.kind === "update"
-      ? `${KIND_LABELS[item.kind]} · ${titleCaseLabel(item.category)}`
-      : KIND_LABELS[item.kind];
 
   return (
     <article>
@@ -93,45 +101,68 @@ export function NewsDetail({
       />
       <Breadcrumbs items={breadcrumbsFor(item)} />
 
-      <PageHeader className="measure" title={item.title} lead={item.description}>
+      {/* Full-width newsroom dispatch masthead */}
+      <header className="mb-8 border-b border-border pb-6">
+        <div className="mb-4 flex flex-wrap items-center gap-2">
+          <Badge variant="brand" size="sm">
+            {KIND_LABELS[item.kind]}
+          </Badge>
+          {item.kind === "update" && (
+            <Badge variant="subtle" size="sm">
+              {titleCaseLabel(item.category)}
+            </Badge>
+          )}
+        </div>
+
+        <h1 className="max-w-4xl font-serif text-3xl font-medium leading-[1.1] tracking-[-0.025em] text-foreground sm:text-4xl lg:text-5xl">
+          {item.title}
+        </h1>
+
+        <p className="mt-4 max-w-4xl text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg">
+          {item.description}
+        </p>
+
         <ArticleMeta
           author={item.author}
           date={item.date}
           updated={item.updated}
           reviewed={item.reviewed}
           readingTime={item.readingTime}
-          badge={metaBadge}
+          actions={<InstallActions item={item} />}
         />
-      </PageHeader>
+      </header>
 
       <div
         className={
           showRail
-            ? "lg:grid lg:grid-cols-[minmax(0,41rem)_18rem] lg:justify-between lg:gap-12"
-            : undefined
+            ? "lg:grid lg:grid-cols-[minmax(0,1fr)_17rem] lg:gap-8 xl:grid-cols-[minmax(0,1fr)_18rem] xl:gap-12"
+            : "max-w-4xl"
         }
       >
-        <div className="min-w-0 measure">
+        <div className="min-w-0">
           <MobileToc items={toc} />
 
-          {item.summary && (
-            <p className="mb-8 text-lg leading-relaxed text-foreground">
-              {item.summary}
-            </p>
-          )}
-
-          {item.keyTakeaways.length > 0 && (
-            <KeyTakeaways items={item.keyTakeaways} />
-          )}
+          <ExecutiveBrief
+            summary={item.summary}
+            takeaways={item.keyTakeaways}
+          />
 
           {item.body && <Markdown source={item.body} />}
 
-          <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
-            <ShareRow url={canonicalUrl(item)} title={item.title} />
+          <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-border pt-6">
+            <ShareRow
+              url={canonicalUrl(item)}
+              title={item.title}
+              contentType="news"
+            />
             <InstallActions item={item} />
           </div>
 
-          <DigestSignup source="news-detail" className="mt-8" />
+          <DigestSignup
+            source="news-detail"
+            layout="horizontal"
+            className="mt-8"
+          />
 
           <Sources sources={item.sources} />
           <FaqSection faq={item.faq} />
@@ -146,7 +177,8 @@ export function NewsDetail({
 
         {showRail && (
           <aside className="hidden lg:block">
-            <div className="sticky top-24 max-h-[calc(100vh-8rem)] space-y-6 overflow-y-auto overscroll-contain pr-2">
+            <div className="sticky top-24 max-h-[calc(100vh-8rem)] space-y-6 overflow-y-auto overscroll-contain pr-1">
+              {withToc && <Toc items={toc} />}
               {railCampaign && (
                 <SponsorCard
                   slot="rail"
@@ -154,7 +186,6 @@ export function NewsDetail({
                   layout="rail"
                 />
               )}
-              {withToc && <Toc items={toc} />}
             </div>
           </aside>
         )}

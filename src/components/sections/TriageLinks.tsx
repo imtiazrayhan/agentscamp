@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import { track } from "@/lib/analytics";
 
 export interface TriageLane {
@@ -11,23 +12,29 @@ export interface TriageLane {
 }
 
 /**
- * Three concrete lanes answering "what am I looking at" better than a generic
- * browse button. The GA4 event is the point: it is the first signal of what
- * share of first-time visitors are non-developers, which is the open question
- * behind the whole content-first pivot.
+ * Three balanced entry lanes for first-time visitors, arranged in a clean
+ * symmetrical row on desktop so no link strands on an orphan line.
  */
 export function TriageLinks({ lanes }: { lanes: TriageLane[] }) {
   return (
-    <ul className="mt-6 flex flex-col gap-x-6 gap-y-2 text-sm sm:flex-row sm:flex-wrap sm:items-center">
+    <ul className="mt-6 grid grid-cols-1 gap-4 border-t border-border pt-4 text-sm sm:grid-cols-3">
       {lanes.map((lane) => (
-        <li key={lane.id} className="flex items-center gap-1.5">
-          <span className="text-muted-foreground">{lane.question}</span>
+        <li key={lane.id}>
           <Link
             href={lane.href}
             onClick={() => track("home_triage", { lane: lane.id })}
-            className="font-medium text-foreground underline underline-offset-4 hover:text-primary"
+            className="group block"
           >
-            {lane.label}
+            <span className="block font-mono text-xs text-muted-foreground">
+              {lane.question}
+            </span>
+            <span className="mt-0.5 inline-flex items-center gap-1 font-medium text-foreground underline decoration-border-strong underline-offset-4 transition-colors group-hover:text-primary group-hover:decoration-primary">
+              {lane.label}
+              <ArrowUpRight
+                className="size-3.5 text-muted-foreground transition-colors group-hover:text-primary"
+                aria-hidden
+              />
+            </span>
           </Link>
         </li>
       ))}

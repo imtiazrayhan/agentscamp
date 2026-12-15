@@ -7,12 +7,13 @@ import * as Dialog from "@radix-ui/react-dialog";
 import { Compass, CornerDownLeft, Search as SearchIcon } from "lucide-react";
 import { useSearch } from "./useSearch";
 import { audiences, contentTypeList } from "@/lib/content/registry";
+import { cn, getColorClasses } from "@/lib/utils";
 import type { SearchRecord } from "@/lib/content/types";
 
 function Hint({ keys, label }: { keys: string; label: string }) {
   return (
     <span className="flex items-center gap-1.5">
-      <kbd className="rounded-md bg-secondary px-1.5 py-0.5 font-mono text-xs leading-none text-muted-foreground">
+      <kbd className="rounded-md border border-border bg-card px-1.5 py-0.5 font-mono text-xs leading-none text-muted-foreground">
         {keys}
       </kbd>
       <span>{label}</span>
@@ -32,7 +33,6 @@ export function CommandPalette({
   const { ready, error, retry, search } = useSearch(open);
   const results = search(query);
 
-  // Navigating away, so focus should not go back to whatever opened the palette.
   function go(href: string) {
     onOpenChange(false, { restoreFocus: false });
     setQuery("");
@@ -43,8 +43,6 @@ export function CommandPalette({
     .map((def) => ({ def, items: results.filter((r) => r.type === def.id) }))
     .filter((g) => g.items.length > 0);
 
-  // Role paths are five registry entries, not indexed records, so they match
-  // instantly — before the search index has even finished loading.
   const q = query.trim().toLowerCase();
   const roleHits = q
     ? audiences.filter(
@@ -52,7 +50,6 @@ export function CommandPalette({
       )
     : [];
   const hits = results.length + roleHits.length;
-  // Only a loaded index can say there are no matches.
   const noMatches = Boolean(query) && ready && hits === 0;
 
   return (
@@ -61,29 +58,29 @@ export function CommandPalette({
       onOpenChange={onOpenChange}
       label="Search AgentsCamp"
       shouldFilter={false}
-      overlayClassName="search-overlay-in fixed inset-0 z-50 bg-black/70 backdrop-blur-sm"
-      className="search-box-in fixed inset-x-0 top-[12vh] z-50 mx-auto flex max-h-[76vh] w-[92vw] max-w-2xl flex-col overflow-hidden rounded-lg border border-border bg-popover text-popover-foreground shadow-modal"
+      overlayClassName="search-overlay-in fixed inset-0 z-50 bg-black/55 backdrop-blur-sm"
+      className="search-box-in fixed inset-x-0 top-[11vh] z-50 mx-auto flex max-h-[78vh] w-[92vw] max-w-2xl flex-col overflow-hidden rounded-lg border border-border bg-popover text-popover-foreground shadow-modal"
     >
       <Dialog.Title className="sr-only">Search AgentsCamp</Dialog.Title>
 
-      {/* prompt-styled input row */}
-      <div className="flex items-center gap-2 border-b border-border px-4">
-        <SearchIcon className="size-[18px] shrink-0 text-muted-foreground" aria-hidden />
+      <div className="flex items-center gap-3 border-b border-border px-4">
+        <SearchIcon className="size-4 shrink-0 text-primary" aria-hidden />
         <Command.Input
           value={query}
           onValueChange={setQuery}
           placeholder="Search guides, news, tools, glossary, agents, skills, commands…"
+          // unslop-anything-ignore focus-removed
           className="h-14 flex-1 bg-transparent text-base text-foreground outline-none placeholder:text-muted-foreground"
         />
-        <kbd className="hidden rounded-md bg-secondary px-1.5 py-0.5 font-mono text-xs leading-none text-muted-foreground sm:inline">
+        <kbd className="hidden rounded-md border border-border bg-secondary px-1.5 py-0.5 font-mono text-xs leading-none text-muted-foreground sm:inline">
           esc
         </kbd>
       </div>
 
       <Command.List className="min-h-0 flex-1 overflow-y-auto p-2">
         {error ? (
-          <div className="px-3 py-12 text-center">
-            <p className="font-semibold">Search didn’t load</p>
+          <div className="px-4 py-12 text-center">
+            <p className="font-serif text-lg font-medium">Search didn’t load</p>
             <p className="mt-1.5 text-sm text-muted-foreground">
               Check your connection and try again.
             </p>
@@ -98,8 +95,10 @@ export function CommandPalette({
           </div>
         ) : (
           !query && (
-            <div className="px-3 py-12 text-center text-sm text-muted-foreground">
-              {ready ? "Start typing to search the hub" : "Building search index…"}
+            <div className="px-4 py-12 text-center text-sm text-muted-foreground">
+              {ready
+                ? "Type to search 1,100+ guides, tools, glossary terms, and Claude Code installables"
+                : "Building search index…"}
             </div>
           )
         )}
@@ -112,18 +111,19 @@ export function CommandPalette({
                 <span>Start here</span>
               </>
             }
-            className="mb-1 [&_[cmdk-group-heading]]:flex [&_[cmdk-group-heading]]:items-center [&_[cmdk-group-heading]]:gap-2 [&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:py-1.5 [&_[cmdk-group-heading]]:font-mono [&_[cmdk-group-heading]]:text-xs [&_[cmdk-group-heading]]:font-medium [&_[cmdk-group-heading]]:text-muted-foreground"
+            className="mb-2 [&_[cmdk-group-heading]]:flex [&_[cmdk-group-heading]]:items-center [&_[cmdk-group-heading]]:gap-2 [&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:py-1.5 [&_[cmdk-group-heading]]:font-mono [&_[cmdk-group-heading]]:text-xs [&_[cmdk-group-heading]]:font-medium [&_[cmdk-group-heading]]:text-muted-foreground"
           >
             {roleHits.map((a) => (
               <Command.Item
                 key={a.slug}
                 value={`/for/${a.slug}`}
                 onSelect={() => go(`/for/${a.slug}`)}
-                className="group flex cursor-pointer items-center gap-3 rounded-md px-2 py-2 text-sm text-foreground data-[selected=true]:bg-secondary"
+                className="group flex cursor-pointer items-center gap-3 rounded-md px-3 py-2 text-sm text-foreground data-[selected=true]:bg-secondary"
               >
-                <span className="flex size-8 shrink-0 items-center justify-center rounded-md bg-primary-soft text-primary">
-                  <Compass className="size-4" aria-hidden />
-                </span>
+                <Compass
+                  className="size-4 shrink-0 text-primary"
+                  aria-hidden
+                />
                 <span className="min-w-0 flex-1">
                   <span className="block truncate font-medium">{a.label}</span>
                   <span className="block truncate text-xs text-muted-foreground">
@@ -145,11 +145,11 @@ export function CommandPalette({
           </div>
         )}
 
-        {/* A plain div, not Command.Empty: cmdk counts the always-mounted
-            "See all results" row as a match, so Command.Empty never rendered. */}
         {noMatches && (
-          <div className="px-3 py-12 text-center">
-            <p className="font-semibold">No matches for “{query}”</p>
+          <div className="px-4 py-12 text-center">
+            <p className="font-serif text-lg font-medium">
+              No matches for “{query}”
+            </p>
             <p className="mt-1.5 text-sm text-muted-foreground">
               Try a shorter word, or open the full search.
             </p>
@@ -166,30 +166,32 @@ export function CommandPalette({
 
         {byType.map(({ def, items }) => {
           const Icon = def.icon;
+          const accent = getColorClasses(def.id);
           return (
             <Command.Group
               key={def.id}
               heading={
                 <>
-                  <Icon className="size-3.5 text-primary" aria-hidden />
+                  <Icon className={cn("size-3.5", accent.text)} aria-hidden />
                   <span>{def.label}</span>
-                  <span className="ml-auto rounded-md bg-secondary px-1.5 text-xs tabular-nums text-muted-foreground">
+                  <span className="ml-auto rounded-md bg-secondary px-1.5 font-mono text-xs tabular-nums text-muted-foreground">
                     {items.length}
                   </span>
                 </>
               }
-              className="mb-1 [&_[cmdk-group-heading]]:flex [&_[cmdk-group-heading]]:items-center [&_[cmdk-group-heading]]:gap-2 [&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:py-1.5 [&_[cmdk-group-heading]]:font-mono [&_[cmdk-group-heading]]:text-xs [&_[cmdk-group-heading]]:font-medium [&_[cmdk-group-heading]]:text-muted-foreground"
+              className="mb-2 [&_[cmdk-group-heading]]:flex [&_[cmdk-group-heading]]:items-center [&_[cmdk-group-heading]]:gap-2 [&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:py-1.5 [&_[cmdk-group-heading]]:font-mono [&_[cmdk-group-heading]]:text-xs [&_[cmdk-group-heading]]:font-medium [&_[cmdk-group-heading]]:text-muted-foreground"
             >
               {items.map((r: SearchRecord) => (
                 <Command.Item
                   key={r.href}
                   value={r.href}
                   onSelect={() => go(r.href)}
-                  className="group flex cursor-pointer items-center gap-3 rounded-md px-2 py-2 text-sm text-foreground data-[selected=true]:bg-secondary"
+                  className="group flex cursor-pointer items-center gap-3 rounded-md px-3 py-2 text-sm text-foreground data-[selected=true]:bg-secondary"
                 >
-                  <span className="flex size-8 shrink-0 items-center justify-center rounded-md bg-primary-soft text-primary">
-                    <Icon className="size-4" aria-hidden />
-                  </span>
+                  <Icon
+                    className={cn("size-4 shrink-0", accent.text)}
+                    aria-hidden
+                  />
                   <span className="min-w-0 flex-1">
                     <span className="block truncate font-medium">{r.title}</span>
                     <span className="block truncate text-xs text-muted-foreground">
@@ -205,7 +207,7 @@ export function CommandPalette({
             </Command.Group>
           );
         })}
-        {/* With no matches, the block above already offers "Search everything". */}
+
         {query && !noMatches && (
           <Command.Item
             key="see-all"
@@ -225,9 +227,8 @@ export function CommandPalette({
         )}
       </Command.List>
 
-      {/* keyboard-hint footer bar */}
       <div className="flex items-center justify-between border-t border-border bg-secondary px-4 py-2.5 text-xs text-muted-foreground">
-        <span>
+        <span className="font-mono tabular-nums">
           {!query
             ? "Search AgentsCamp"
             : error

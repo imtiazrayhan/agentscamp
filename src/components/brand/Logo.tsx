@@ -1,17 +1,8 @@
 import { cn } from "@/lib/utils";
 
 /**
- * Brand mark: a terminal prompt chevron `>` landing on the phosphor block cursor
- * `▍` — i.e. `>▍`, a literal command line. The block cursor is the heart of the
- * AgentsCamp identity (also the typing cursor in the Hero). `currentColor` lets
- * callers set the hue (use `text-primary`). The cursor is static: a perpetually
- * blinking mark in a sticky header is a distraction on every page, and the
- * geometry alone carries the identity.
- *
- * The viewBox is cropped tight to the glyph so the mark optically matches
- * adjacent text when sized with `h-[1em]`. Pure geometry — no fonts, no chip —
- * so it sits inline anywhere. The chip/tile treatment lives in the favicon
- * (`src/app/icon.svg`) and the standalone lockup (`public/logo.svg`).
+ * Brand mark: terminal prompt chevron `>` landing on block cursor `▍`.
+ * Pure crisp geometry — inherits `currentColor` (`text-primary`).
  */
 export function LogoMark({ className }: { className?: string }) {
   return (
@@ -33,7 +24,7 @@ export function LogoMark({ className }: { className?: string }) {
         y="8.5"
         width="6"
         height="15"
-        rx="0.5"
+        rx="0.8"
         fill="currentColor"
       />
     </svg>
@@ -51,11 +42,13 @@ export function Logo({
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 font-mono font-semibold",
+        "inline-flex items-center gap-2 font-mono font-semibold tracking-tight text-foreground",
         className,
       )}
     >
-      <LogoMark className={cn("h-[1.05em] w-auto text-primary", markClassName)} />
+      <LogoMark
+        className={cn("h-[1.05em] w-auto text-primary", markClassName)}
+      />
       <span>agentscamp</span>
     </span>
   );

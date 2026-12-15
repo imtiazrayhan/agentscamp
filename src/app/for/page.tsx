@@ -7,6 +7,7 @@ import { hubGraph, jsonLdHtml } from "@/lib/seo/jsonld";
 import { Breadcrumbs } from "@/components/content/Breadcrumbs";
 import { EmptyState } from "@/components/content/EmptyState";
 import { Panel } from "@/components/ui/panel";
+import { Eyebrow } from "@/components/ui/eyebrow";
 import { PageHeader } from "@/components/content/PageHeader";
 import { Button } from "@/components/ui/button";
 import { ContentGrid } from "@/components/content/ContentGrid";
@@ -46,7 +47,11 @@ export default function Page() {
       <Breadcrumbs
         items={[{ label: "Home", href: "/" }, { label: "Start here" }]}
       />
-      <PageHeader title="Start here" lead={DESCRIPTION} />
+      <PageHeader
+        eyebrow={<Eyebrow>{entries.length} role paths</Eyebrow>}
+        title="Start here"
+        lead={DESCRIPTION}
+      />
       {entries.length === 0 ? (
         <EmptyState
           title="Role paths are on the way"
@@ -58,33 +63,41 @@ export default function Page() {
           }
         />
       ) : (
-        <ContentGrid cols={2} asChild>
+        <ContentGrid cols={3} asChild>
           <ul>
-          {entries.map((a) => (
-            <li key={a.slug}>
-              <Panel variant="interactive" asChild>
-                <Link
-                  href={`/for/${a.slug}`}
-                  className="group flex h-full items-start justify-between gap-4"
-                >
-                  <span>
-                    <span className="block font-semibold group-hover:text-primary">
-                      {a.label}
+            {entries.map((a) => (
+              <li key={a.slug}>
+                <Panel variant="interactive" padding="md" asChild>
+                  <Link
+                    href={`/for/${a.slug}`}
+                    className="group flex h-full flex-col justify-between gap-4"
+                  >
+                    <div>
+                      <div className="flex items-baseline justify-between gap-3">
+                        <span className="font-serif text-xl font-medium leading-snug text-foreground transition-colors group-hover:text-primary">
+                          {a.label}
+                        </span>
+                        <span className="shrink-0 font-mono text-xs tabular-nums text-muted-foreground">
+                          {a.count}
+                        </span>
+                      </div>
+                      <span className="mt-2 block text-sm leading-relaxed text-muted-foreground">
+                        {a.description}
+                      </span>
+                    </div>
+                    <span className="inline-flex items-center gap-1.5 border-t border-border pt-3 text-sm font-medium text-primary">
+                      Open path
+                      <ArrowRight
+                        className="size-3.5 transition-transform group-hover:translate-x-0.5"
+                        aria-hidden
+                      />
                     </span>
-                    <span className="mt-1 block text-sm text-muted-foreground">
-                      {a.description}
-                    </span>
-                    <span className="mt-2 block text-xs tabular-nums text-muted-foreground">
-                      {a.count} resources
-                    </span>
-                  </span>
-                  <ArrowRight className="mt-1 size-4 shrink-0 text-primary transition-transform group-hover:translate-x-0.5" />
-                </Link>
-              </Panel>
-            </li>
-          ))}
-        </ul>
-      </ContentGrid>
+                  </Link>
+                </Panel>
+              </li>
+            ))}
+          </ul>
+        </ContentGrid>
       )}
     </div>
   );

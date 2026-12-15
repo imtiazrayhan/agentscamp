@@ -1,12 +1,21 @@
 import type { Metadata } from "next";
-import { proseClasses } from "@/components/ui/prose";
-import { cn } from "@/lib/utils";
 import Link from "next/link";
+import {
+  ArrowRight,
+  BookOpen,
+  BookText,
+  FileCode2,
+  Terminal,
+  Wrench,
+} from "lucide-react";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import { faqPageGraph, jsonLdHtml } from "@/lib/seo/jsonld";
 import { FaqSection } from "@/components/content/FaqSection";
-import { PageHeader } from "@/components/content/PageHeader";
 import { Breadcrumbs } from "@/components/content/Breadcrumbs";
+import { CopyButton } from "@/components/content/CopyButton";
+import { Panel } from "@/components/ui/panel";
+import { Eyebrow } from "@/components/ui/eyebrow";
+import { sectionHeading } from "@/components/ui/typography";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "How to use",
@@ -46,9 +55,70 @@ const faq = [
   },
 ];
 
+const PILLARS = [
+  {
+    icon: BookOpen,
+    title: "Start with the guides",
+    body: "Deep-dives, side-by-side comparisons, and practical workflows — each opening with a bottom-line summary, steps at a glance, and primary sources.",
+    href: "/guides",
+    cta: "Browse guides",
+  },
+  {
+    icon: Wrench,
+    title: "Compare AI tools",
+    body: "Evaluated profiles of editors, CLIs, MCP servers, SDKs, and platforms with pricing tiers, platforms, licenses, and alternatives tables.",
+    href: "/tools",
+    cta: "Open tool directory",
+  },
+  {
+    icon: BookText,
+    title: "Decode AI terms",
+    body: "Plain-language, answer-first definitions of AI and LLM engineering terms, each linking out to the deeper comparison or implementation guide.",
+    href: "/glossary",
+    cta: "Open A–Z glossary",
+  },
+  {
+    icon: Terminal,
+    title: "Install into Claude Code",
+    body: "Every agent, skill, and slash command ships in Claude Code's real Markdown format — copy directly, download, or install via npx.",
+    href: "/for/developers",
+    cta: "Developer path",
+  },
+];
+
+const ARTIFACT_PATHS = [
+  {
+    kind: "Agents",
+    href: "/agents",
+    projectPath: ".claude/agents/<name>.md",
+    personalPath: "~/.claude/agents/<name>.md",
+    how: "Subagents with isolated context windows; Claude delegates automatically from the description or on explicit request.",
+  },
+  {
+    kind: "Skills",
+    href: "/skills",
+    projectPath: ".claude/skills/<name>/SKILL.md",
+    personalPath: "~/.claude/skills/<name>/SKILL.md",
+    how: "Loaded on demand via progressive disclosure so they only consume context when relevant; multi-file skills bundle extra resources.",
+  },
+  {
+    kind: "Slash commands",
+    href: "/commands",
+    projectPath: ".claude/commands/<name>.md",
+    personalPath: "~/.claude/commands/<name>.md",
+    how: "Reusable prompts invoked explicitly with /<name>; accept parameters via $ARGUMENTS.",
+  },
+];
+
+const CLI_SNIPPET = `npx agentscamp              # interactive picker
+npx agentscamp --all        # install the whole catalog
+npx agentscamp install agents   # all agents
+npx agentscamp add skills/dependency-audit commands/plan-feature
+npx agentscamp search "code review"`;
+
 export default function Page() {
   return (
-    <>
+    <div>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -58,137 +128,222 @@ export default function Page() {
       <Breadcrumbs
         items={[{ label: "Home", href: "/" }, { label: "How to use" }]}
       />
-      <PageHeader
-        className="measure"
-        title="How to use AgentsCamp"
-        lead="A reading-first hub: start with the guides, use the tool directory to compare options, and the glossary to decode terms."
-      />
-      <article className={cn(proseClasses, "measure")}>
-        <p>
-          AgentsCamp is a reading-first hub. Start with the guides, use the tool
-          directory to compare options, and the glossary to decode terms. When
-          you&apos;re ready to act, every agent, skill, and command page has copy
-          and download actions in Claude Code&apos;s real file format — and an
-          optional CLI if you&apos;d rather install from the terminal.
-        </p>
 
-        <h2>Start with the guides</h2>
-        <p>
-          Guides are tutorials and deep-dives, each opening with a summary, steps
-          at a glance, and key takeaways. If you&apos;re new, read{" "}
-          <Link href="/guides/getting-started/what-is-claude-code">
-            What Is Claude Code?
-          </Link>
-          , then{" "}
-          <Link href="/guides/getting-started/installing-claude-code">
-            Installing Claude Code
-          </Link>{" "}
-          and{" "}
-          <Link href="/guides/getting-started/getting-started-with-agents">
-            Getting Started with Claude Code Agents
-          </Link>
-          . From there, <Link href="/guides">browse all guides</Link> or explore{" "}
-          <Link href="/topics">by topic</Link>. Not a developer? The{" "}
-          <Link href="/for">Start here</Link> page has a curated path for AI
-          engineers, DevOps and security engineers, founders, marketers,
-          designers, and analysts.
+      <header className="mb-12 border-b border-border pb-8">
+        <Eyebrow className="mb-3 text-primary">Guide to the hub</Eyebrow>
+        <h1 className="max-w-4xl font-serif text-3xl font-medium leading-[1.08] tracking-[-0.025em] text-foreground sm:text-4xl lg:text-5xl">
+          How to use AgentsCamp
+        </h1>
+        <p className="measure mt-4 text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg">
+          A reading-first hub: start with the guides, use the tool directory to
+          compare options, and use the glossary to decode terms. When you are
+          ready to build, copy or CLI-install Claude Code agents, skills, and
+          commands directly into your repo.
         </p>
+      </header>
 
-        <h2>Tools</h2>
-        <p>
-          The tools directory points you to editors, CLIs, extensions, and SDKs
-          for AI-assisted development. Each entry links to the official site and
-          source where available.
-        </p>
+      {/* 4-column hub workflow cards */}
+      <section aria-label="How the hub fits together" className="mb-12">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {PILLARS.map((p) => {
+            const Icon = p.icon;
+            return (
+              <Panel
+                key={p.title}
+                variant="interactive"
+                padding="md"
+                asChild
+              >
+                <Link href={p.href} className="group flex h-full flex-col">
+                  <Icon className="size-5 text-primary" aria-hidden />
+                  <h2 className="mt-4 font-serif text-xl font-medium leading-snug text-foreground transition-colors group-hover:text-primary">
+                    {p.title}
+                  </h2>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                    {p.body}
+                  </p>
+                  <span className="mt-auto inline-flex items-center gap-1.5 pt-4 text-sm font-medium text-primary">
+                    {p.cta}
+                    <ArrowRight
+                      className="size-3.5 transition-transform group-hover:translate-x-0.5"
+                      aria-hidden
+                    />
+                  </span>
+                </Link>
+              </Panel>
+            );
+          })}
+        </div>
+      </section>
 
-        <h2>Glossary</h2>
-        <p>
-          The <Link href="/glossary">glossary</Link> gives plain-language,
-          answer-first definitions of the AI and LLM-engineering terms you&apos;ll
-          meet across the hub. Each term links to the deeper guide when you want
-          more than the definition.
-        </p>
+      {/* Where Claude Code files live */}
+      <section aria-labelledby="install-paths" className="mb-12">
+        <div className="mb-6 border-b border-border pb-4">
+          <h2 id="install-paths" className={sectionHeading}>
+            Installing Claude Code artifacts
+          </h2>
+          <p className="measure mt-1.5 text-sm text-muted-foreground sm:text-base">
+            Project files commit cleanly to git for your whole team; personal
+            files under <code className="font-mono text-xs">~/.claude/</code>{" "}
+            apply across every repo.
+          </p>
+        </div>
 
-        <h2>Agents</h2>
-        <p>
-          Claude Code subagents are Markdown files with frontmatter. Copy or
-          download the file from its page, then save it to your project at{" "}
-          <code>.claude/agents/&lt;name&gt;.md</code> (committed to version
-          control) or personally at <code>~/.claude/agents/&lt;name&gt;.md</code>{" "}
-          (available across all your projects). Claude delegates to it
-          automatically based on its <code>description</code>, or you can invoke
-          it explicitly.
-        </p>
+        <div className="overflow-x-auto rounded-lg border border-border bg-card shadow-card">
+          <table className="w-full min-w-[640px] text-left text-sm">
+            <thead className="border-b border-border bg-secondary font-mono text-xs text-muted-foreground">
+              <tr>
+                <th className="px-4 py-3 font-medium">Type</th>
+                <th className="px-4 py-3 font-medium">Project scope</th>
+                <th className="px-4 py-3 font-medium">Personal scope</th>
+                <th className="px-4 py-3 font-medium">How Claude uses it</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-border">
+              {ARTIFACT_PATHS.map((row) => (
+                <tr key={row.kind}>
+                  <td className="px-4 py-3 align-top font-semibold">
+                    <Link
+                      href={row.href}
+                      className="text-primary hover:underline"
+                    >
+                      {row.kind}
+                    </Link>
+                  </td>
+                  <td className="px-4 py-3 align-top font-mono text-xs text-foreground">
+                    {row.projectPath}
+                  </td>
+                  <td className="px-4 py-3 align-top font-mono text-xs text-muted-foreground">
+                    {row.personalPath}
+                  </td>
+                  <td className="px-4 py-3 align-top text-muted-foreground">
+                    {row.how}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
 
-        <h2>Skills</h2>
-        <p>
-          Copy or download the skill from its page, then save it to{" "}
-          <code>.claude/skills/&lt;name&gt;/SKILL.md</code> (project, committed to
-          version control) or <code>~/.claude/skills/&lt;name&gt;/SKILL.md</code>{" "}
-          (personal, available across all your projects). Skills load on demand
-          (progressive disclosure) so they only consume context when relevant.
-          Multi-file skills bundle additional resources alongside the SKILL.md.
-        </p>
+      {/* CLI + Machine-readable endpoints side by side */}
+      <section
+        id="cli"
+        aria-labelledby="cli-heading"
+        className="mb-12 scroll-mt-24 grid grid-cols-1 gap-6 lg:grid-cols-12"
+      >
+        <Panel
+          variant="raised"
+          padding="none"
+          className="overflow-hidden shadow-raised lg:col-span-7"
+        >
+          <div className="flex items-center justify-between border-b border-border bg-secondary px-6 py-4">
+            <div className="flex items-center gap-2">
+              <Terminal className="size-4 text-primary" aria-hidden />
+              <h2
+                id="cli-heading"
+                className="font-mono text-xs font-semibold text-foreground"
+              >
+                Optional: install with the CLI
+              </h2>
+            </div>
+            <CopyButton
+              text={CLI_SNIPPET}
+              label="Copy commands"
+              copiedLabel="Copied"
+              eventLabel="how_to_use:cli"
+            />
+          </div>
+          <div className="p-6">
+            <p className="text-sm leading-relaxed text-muted-foreground">
+              The <code className="font-mono text-xs text-foreground">agentscamp</code>{" "}
+              npm package bundles the full catalog with zero runtime
+              dependencies. Bulk installs default to{" "}
+              <code className="font-mono text-xs text-foreground">~/.claude/</code>;
+              targeted <code className="font-mono text-xs text-foreground">add</code>{" "}
+              writes to your current project&apos;s{" "}
+              <code className="font-mono text-xs text-foreground">.claude/</code>{" "}
+              (pass <code className="font-mono text-xs text-foreground">-g</code>{" "}
+              or <code className="font-mono text-xs text-foreground">--project</code>{" "}
+              to override).
+            </p>
+            <pre className="mt-4 overflow-x-auto rounded-lg border border-border bg-background p-4 font-mono text-xs leading-relaxed text-foreground">
+              <code>{CLI_SNIPPET}</code>
+            </pre>
+          </div>
+        </Panel>
 
-        <h2>Slash commands</h2>
-        <p>
-          Copy or download the command from its page, save it to{" "}
-          <code>.claude/commands/&lt;name&gt;.md</code>, and invoke it with{" "}
-          <code>/&lt;name&gt;</code>. Commands can take arguments via{" "}
-          <code>$ARGUMENTS</code>.
-        </p>
-
-        <h2>For AI agents &amp; LLMs</h2>
-        <p>
-          AgentsCamp is built to be read by machines as well as people. Every page
-          has a clean Markdown twin at the same URL plus a <code>.md</code> suffix
-          — for example, <code>/agents/&lt;category&gt;/&lt;slug&gt;.md</code> — and
-          a request for the page itself with <code>Accept: text/markdown</code>{" "}
-          gets that twin. For the whole catalog, fetch{" "}
-          <a href="/llms.txt">
-            <code>/llms.txt</code>
-          </a>{" "}
-          (a short map linking a full index per type, such as{" "}
-          <a href="/agents/llms.txt">
-            <code>/agents/llms.txt</code>
-          </a>
-          ) or{" "}
-          <a href="/llms-full.txt">
-            <code>/llms-full.txt</code>
-          </a>{" "}
-          (every page concatenated as Markdown).
-        </p>
-
-        <h2 id="cli">Optional: install with the CLI</h2>
-        <p>
-          The <code>agentscamp</code> npm package bundles the full catalog, so
-          you can install anything in one command with npx — nothing to set up.
-          Run it with no arguments to pick what you want, or install everything
-          at once:
-        </p>
-        <pre>
-          <code>
-            {`npx agentscamp              # interactive picker
-npx agentscamp --all        # install the whole catalog
-npx agentscamp install agents   # all agents
-npx agentscamp add skills/dependency-audit commands/plan-feature
-npx agentscamp search "code review"`}
-          </code>
-        </pre>
-        <p>
-          Bulk installs (<code>--all</code>, <code>install</code>, or the picker)
-          default to <code>~/.claude/</code> so the items work in every project;
-          targeted <code>add</code> writes into the current project&apos;s{" "}
-          <code>.claude/</code> directory. Pass <code>-g</code> or{" "}
-          <code>--project</code> anywhere to override. Every agent, skill, and
-          command page on this site also shows its exact <code>add</code>{" "}
-          command.
-        </p>
-      </article>
+        <Panel variant="recessed" padding="md" className="flex flex-col lg:col-span-5">
+          <div className="flex items-center gap-2">
+            <FileCode2 className="size-4 text-primary" aria-hidden />
+            <Eyebrow as="h2" className="text-primary">
+              For AI agents &amp; LLMs
+            </Eyebrow>
+          </div>
+          <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+            Every content page has a clean Markdown twin at the same URL plus a{" "}
+            <code className="font-mono text-xs text-foreground">.md</code>{" "}
+            suffix, and requests carrying{" "}
+            <code className="font-mono text-xs text-foreground">
+              Accept: text/markdown
+            </code>{" "}
+            receive it automatically.
+          </p>
+          <ul className="mt-4 divide-y divide-border border-t border-border text-sm">
+            <li className="flex items-center justify-between py-2.5">
+              <a
+                href="/llms.txt"
+                className="font-mono text-xs font-medium text-primary hover:underline"
+              >
+                /llms.txt
+              </a>
+              <span className="text-xs text-muted-foreground">
+                Catalog overview
+              </span>
+            </li>
+            <li className="flex items-center justify-between py-2.5">
+              <a
+                href="/agents/llms.txt"
+                className="font-mono text-xs font-medium text-primary hover:underline"
+              >
+                /agents/llms.txt
+              </a>
+              <span className="text-xs text-muted-foreground">
+                Per-type index
+              </span>
+            </li>
+            <li className="flex items-center justify-between py-2.5">
+              <a
+                href="/llms-full.txt"
+                className="font-mono text-xs font-medium text-primary hover:underline"
+              >
+                /llms-full.txt
+              </a>
+              <span className="text-xs text-muted-foreground">
+                Full Markdown corpus
+              </span>
+            </li>
+          </ul>
+          <p className="mt-auto pt-4 text-xs text-muted-foreground">
+            New to Claude Code? Start with{" "}
+            <Link
+              href="/guides/getting-started/what-is-claude-code"
+              className="font-medium text-primary hover:underline"
+            >
+              What Is Claude Code?
+            </Link>{" "}
+            or pick your role on{" "}
+            <Link href="/for" className="font-medium text-primary hover:underline">
+              Start here
+            </Link>
+            .
+          </p>
+        </Panel>
+      </section>
 
       <div className="measure">
         <FaqSection faq={faq} />
       </div>
-    </>
+    </div>
   );
 }

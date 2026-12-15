@@ -1,23 +1,33 @@
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { Panel } from "@/components/ui/panel";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { Toc } from "./Toc";
 import { extractToc } from "@/lib/toc";
 import { externalLinkProps } from "@/lib/utils";
-import { formatDate, pageDates } from "@/lib/format";
+import { formatDate, pageDates, titleCaseLabel } from "@/lib/format";
 import type { ContentItem } from "@/lib/content/types";
 import type { SponsorCampaign } from "@/lib/sponsors";
 import { SponsorCard } from "@/components/sponsors/SponsorSlot";
 
 const host = (url: string) => new URL(url).hostname.replace(/^www\./, "");
-
 const factLink = "font-medium text-primary hover:underline";
 
-function Fact({ label, children }: { label: string; children: React.ReactNode }) {
+function Fact({
+  label,
+  children,
+}: {
+  label: string;
+  children: React.ReactNode;
+}) {
   return (
-    <div className="flex gap-3">
-      <dt className="w-20 shrink-0 text-muted-foreground">{label}</dt>
-      <dd className="min-w-0 break-words text-foreground">{children}</dd>
+    <div className="flex gap-3 py-2 first:pt-0 last:pb-0">
+      <dt className="w-20 shrink-0 font-mono text-xs text-muted-foreground">
+        {label}
+      </dt>
+      <dd className="min-w-0 flex-1 break-words text-sm text-foreground">
+        {children}
+      </dd>
     </div>
   );
 }
@@ -46,11 +56,11 @@ function ToolFacts({
       </Fact>
       <Fact label="Category">
         {categoryHref ? (
-          <Link href={categoryHref} className={`capitalize ${factLink}`}>
-            {item.category}
+          <Link href={categoryHref} className={factLink}>
+            {titleCaseLabel(item.category)}
           </Link>
         ) : (
-          <span className="capitalize">{item.category}</span>
+          <span>{titleCaseLabel(item.category)}</span>
         )}
       </Fact>
       {item.os.length > 0 && (
@@ -94,7 +104,6 @@ const ToolNames = ({ names }: { names: string[] }) => (
   <span className="font-mono text-xs">{names.join(", ")}</span>
 );
 
-/** The frontmatter an installer cares about, per installable type. */
 function InstallableFacts({ item }: { item: ContentItem }) {
   if (item.type === "agent") {
     return (
@@ -153,11 +162,6 @@ function InstallableFacts({ item }: { item: ContentItem }) {
   return null;
 }
 
-/**
- * The right rail on tool, agent, skill and command pages: the spec sheet for
- * the type, a tool's closest alternatives, and the page contents. On small
- * screens only the spec sheet shows, inline under the header.
- */
 export function DetailRail({
   item,
   showSpecSheet = true,
@@ -181,16 +185,20 @@ export function DetailRail({
   return (
     <aside
       className={
-        showSpecSheet
-          ? "mb-8 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mb-0"
-          : "hidden lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:block"
+        showSpecSheet ? "mb-8 lg:mb-0" : "hidden lg:block"
       }
     >
-      <div className="space-y-6 lg:sticky lg:top-24 lg:max-h-[calc(100vh-8rem)] lg:overflow-y-auto lg:overscroll-contain lg:pr-2">
+      <div className="space-y-6 lg:sticky lg:top-24 lg:max-h-[calc(100vh-8rem)] lg:overflow-y-auto lg:overscroll-contain lg:pr-1">
+        {toc.length >= 2 && (
+          <div className="hidden lg:block">
+            <Toc items={toc} />
+          </div>
+        )}
+
         {showSpecSheet && (
-          <Panel variant="recessed" padding="sm">
-            <Eyebrow className="mb-3">At a glance</Eyebrow>
-            <dl className="space-y-2 text-sm">
+          <Panel variant="raised" padding="md">
+            <Eyebrow className="mb-3 text-primary">At a glance</Eyebrow>
+            <dl className="divide-y divide-border">
               {item.type === "tool" ? (
                 <ToolFacts
                   item={item}
@@ -202,12 +210,20 @@ export function DetailRail({
               )}
               {dates.date && (
                 <Fact label={dates.label}>
-                  <time dateTime={dates.date}>{formatDate(dates.date)}</time>
+                  <time
+                    dateTime={dates.date}
+                    className="font-mono text-xs tabular-nums"
+                  >
+                    {formatDate(dates.date)}
+                  </time>
                 </Fact>
               )}
               {dates.reviewed && (
                 <Fact label="Reviewed">
-                  <time dateTime={dates.reviewed}>
+                  <time
+                    dateTime={dates.reviewed}
+                    className="font-mono text-xs tabular-nums"
+                  >
                     {formatDate(dates.reviewed)}
                   </time>
                 </Fact>
@@ -216,41 +232,42 @@ export function DetailRail({
           </Panel>
         )}
 
+        {alternatives.length > 0 && (
+          <Panel variant="raised" padding="md" asChild className="hidden lg:block">
+            <nav aria-label="Alternatives" className="text-sm">
+              <Eyebrow className="mb-3">Top alternatives</Eyebrow>
+              <ul className="divide-y divide-border">
+                {alternatives.map((alt) => (
+                  <li key={alt.slug}>
+                    <Link
+                      href={alt.href}
+                      className="flex items-center justify-between py-2 text-muted-foreground transition-colors first:pt-0 hover:text-primary"
+                    >
+                      <span>{alt.title}</span>
+                      <ArrowRight className="size-3.5 text-border-strong" aria-hidden />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+              {alternativesHref && (
+                <Link
+                  href={alternativesHref}
+                  className={`group mt-3 inline-flex items-center gap-1 ${factLink}`}
+                >
+                  <span>Compare all alternatives</span>
+                  <ArrowRight
+                    className="size-3.5 transition-transform group-hover:translate-x-0.5"
+                    aria-hidden
+                  />
+                </Link>
+              )}
+            </nav>
+          </Panel>
+        )}
+
         {railCampaign && (
           <div className="hidden lg:block">
             <SponsorCard slot="rail" campaign={railCampaign} layout="rail" />
-          </div>
-        )}
-
-        {alternatives.length > 0 && (
-          <nav aria-label="Alternatives" className="hidden text-sm lg:block">
-            <Eyebrow className="mb-3">Alternatives</Eyebrow>
-            <ul className="space-y-1.5">
-              {alternatives.map((alt) => (
-                <li key={alt.slug}>
-                  <Link
-                    href={alt.href}
-                    className="text-muted-foreground transition-colors hover:text-foreground"
-                  >
-                    {alt.title}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-            {alternativesHref && (
-              <Link
-                href={alternativesHref}
-                className={`mt-3 inline-flex ${factLink}`}
-              >
-                Compare all alternatives
-              </Link>
-            )}
-          </nav>
-        )}
-
-        {toc.length >= 2 && (
-          <div className="hidden lg:block">
-            <Toc items={toc} />
           </div>
         )}
       </div>

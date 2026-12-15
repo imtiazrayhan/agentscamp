@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { getContentByType, latestDate } from "@/lib/content";
+import { ArrowRight, BookOpen, Terminal } from "lucide-react";
+import { getContentByType, getFeatured, latestDate } from "@/lib/content";
 import { contentTypes } from "@/lib/content/registry";
 import { collectionGraph, jsonLdHtml } from "@/lib/seo/jsonld";
 import {
@@ -14,23 +15,24 @@ import { listingPageHref } from "@/lib/content/paths";
 import { titleCaseLabel } from "@/lib/format";
 import { Breadcrumbs } from "./Breadcrumbs";
 import { ListingView, type FilterOption, type SortKey } from "./ListingView";
+import { CopyButton } from "./CopyButton";
 import { toCard } from "@/lib/content/card";
 import { FaqSection } from "./FaqSection";
-import type { ContentTypeId, NewsItem, ToolItem } from "@/lib/content/types";
+import type {
+  ContentTypeId,
+  GuideItem,
+  NewsItem,
+  ToolItem,
+} from "@/lib/content/types";
 import { Eyebrow } from "@/components/ui/eyebrow";
-import { PageHeader } from "./PageHeader";
+import { Badge } from "@/components/ui/badge";
+import { Panel } from "@/components/ui/panel";
 import { SponsorSlot } from "@/components/sponsors/SponsorSlot";
 import { DigestSignup } from "@/components/sections/DigestSignup";
+import { cn, getColorClasses } from "@/lib/utils";
 
-// Category facets become indexable (and so worth crawl-linking) at >= MIN_INDEXABLE
-// indexable items, matching lib/seo/indexability and lib/seo/collections.
 const MIN_LINKABLE = MIN_INDEXABLE;
 
-/**
- * Guides are a feed, so they lead with the newest. The catalog types were
- * previously rendered in `fs.readdirSync` order — effectively arbitrary — so
- * they default to A–Z, which a returning visitor can predict.
- */
 const SORTS: Record<ContentTypeId, { options: SortKey[]; default: SortKey }> = {
   guide: { options: ["newest", "title", "reading-time"], default: "newest" },
   news: { options: ["newest", "title", "reading-time"], default: "newest" },
@@ -41,10 +43,9 @@ const SORTS: Record<ContentTypeId, { options: SortKey[]; default: SortKey }> = {
   glossary: { options: ["title"], default: "title" },
 };
 
-function sortForListing<T extends { title: string; date?: string; updated?: string }>(
-  items: T[],
-  sort: SortKey,
-): T[] {
+function sortForListing<
+  T extends { title: string; date?: string; updated?: string },
+>(items: T[], sort: SortKey): T[] {
   if (sort === "title") {
     return [...items].sort((a, b) => a.title.localeCompare(b.title));
   }
@@ -61,14 +62,15 @@ const SORT_PHRASE: Record<SortKey, string> = {
   "reading-time": "quickest read first",
 };
 
-/** Static params for /[base]/page/[n] — pages 2..n (page 1 is the listing). */
 export function listingPageParams(type: ContentTypeId): { n: string }[] {
   const pages = listingPageCount(getContentByType(type).length);
   return Array.from({ length: pages - 1 }, (_, i) => ({ n: String(i + 2) }));
 }
 
-/** Metadata for listing page `page` (>= 2): noindex, follow (kept out of sitemap). */
-export function listingPageMetadata(type: ContentTypeId, page: number): Metadata {
+export function listingPageMetadata(
+  type: ContentTypeId,
+  page: number,
+): Metadata {
   const def = contentTypes[type];
   const count = getContentByType(type).length;
   const pages = listingPageCount(count);
@@ -90,29 +92,26 @@ export function TypeListing({
   page = 1,
 }: {
   type: ContentTypeId;
-  /** 1 = the listing itself; >= 2 renders /[base]/page/[n]. */
   page?: number;
 }) {
   const def = contentTypes[type];
+  const Icon = def.icon;
+  const accent = getColorClasses(type);
   const seo = listingSeo[type];
   const sortConfig = SORTS[type];
   const first = page === 1;
-  // Sort ONCE, then feed the same order to both collectionGraph and the grid —
-  // the ItemList positions previously described the raw loader order while the
-  // page rendered something else.
   const all = sortForListing(getContentByType(type), sortConfig.default);
-  // Project to the card DTO: these cross into a client component, so anything
-  // left on them (faq, sources, howtoSteps, summary…) ships to every visitor.
   const items = all.map(toCard);
 
-  // Real <a> links to indexable category landing pages — internal-linking /
-  // crawl depth the client-side filter toggles can't provide.
   const counts = new Map<string, number>();
   const indexableCounts = new Map<string, number>();
   for (const it of all) {
     counts.set(it.category, (counts.get(it.category) ?? 0) + 1);
     if (isItemIndexable(it)) {
-      indexableCounts.set(it.category, (indexableCounts.get(it.category) ?? 0) + 1);
+      indexableCounts.set(
+        it.category,
+        (indexableCounts.get(it.category) ?? 0) + 1,
+      );
     }
   }
   const categoryLinks =
@@ -125,7 +124,9 @@ export function TypeListing({
             label: titleCaseLabel(cat),
             count: n,
             href:
-              type === "tool" ? `/tools/category/${cat}` : `${def.basePath}/${cat}`,
+              type === "tool"
+                ? `/tools/category/${cat}`
+                : `${def.basePath}/${cat}`,
           }));
 
   let kindFilters: FilterOption[] | undefined;
@@ -155,23 +156,38 @@ export function TypeListing({
         count,
       }));
   }
+
   const pricingCounts = new Map<string, number>();
   if (type === "tool") {
     for (const tool of all as ToolItem[]) {
-      pricingCounts.set(tool.pricing, (pricingCounts.get(tool.pricing) ?? 0) + 1);
+      pricingCounts.set(
+        tool.pricing,
+        (pricingCounts.get(tool.pricing) ?? 0) + 1,
+      );
     }
   }
   const pricingLinks = [...pricingCounts.entries()]
     .filter(([, n]) => n >= 2)
     .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
     .map(([pricing, n]) => ({
+      pricing,
       label: titleCaseLabel(pricing),
       count: n,
       href: `/tools/pricing/${pricing}`,
     }));
 
-  // Render parity: every listing page's ItemList JSON-LD describes only the
-  // cards rendered in static HTML for that page (24 per page).
+  const featuredGuide =
+    first && type === "guide"
+      ? ((getFeatured("guide", 1)[0] ?? all[0]) as GuideItem | undefined)
+      : undefined;
+
+  const isInstallable =
+    type === "agent" || type === "skill" || type === "command";
+  const bulkInstallCmd = `npx agentscamp install ${def.label.toLowerCase()}`;
+  const sampleAddCmd = all[0]
+    ? `npx agentscamp add ${def.label.toLowerCase()}/${all[0].slug}`
+    : bulkInstallCmd;
+
   const slice = all.slice(
     (page - 1) * LISTING_PAGE_SIZE,
     page * LISTING_PAGE_SIZE,
@@ -193,6 +209,13 @@ export function TypeListing({
     ...(first ? { faq: seo.faq } : {}),
   });
 
+  const hasRightSpotlight =
+    first &&
+    (Boolean(featuredGuide) ||
+      type === "news" ||
+      (type === "tool" && pricingLinks.length > 0) ||
+      isInstallable);
+
   return (
     <div>
       <script
@@ -200,81 +223,214 @@ export function TypeListing({
         dangerouslySetInnerHTML={{ __html: jsonLdHtml(graph) }}
       />
       <Breadcrumbs items={crumbs} />
-      <PageHeader
-        title={first ? def.label : `${def.label}, page ${page}`}
-        lead={def.description}
+
+      {/* Split Editorial Hub Masthead */}
+      <header
+        className={cn(
+          "mb-8 border-b border-border pb-8",
+          hasRightSpotlight &&
+            "grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center",
+        )}
       >
-        {/* Answer-engine explainer copy — kept, but set apart so the header
-            stops reading as two stacked grey paragraphs. Page 1 only. */}
-        {first && (
-          <p className="measure mt-4 text-base leading-relaxed text-muted-foreground">
-            {seo.intro}
+        <div className={cn(hasRightSpotlight && "lg:col-span-7")}>
+          <Eyebrow
+            as="div"
+            className="mb-3 inline-flex items-center gap-1.5 tabular-nums"
+          >
+            <Icon className={cn("size-3.5", accent.text)} aria-hidden />
+            <span>
+              {all.length.toLocaleString("en-US")} {def.label.toLowerCase()}
+            </span>
+          </Eyebrow>
+
+          <h1 className="font-serif text-3xl font-medium leading-[1.1] tracking-[-0.02em] text-foreground sm:text-4xl lg:text-5xl">
+            {first ? def.label : `${def.label}, page ${page}`}
+          </h1>
+
+          <p className="measure mt-4 text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg">
+            {first ? seo.intro : def.description}
           </p>
+
+          {first && seo.startHere && (
+            <p className="mt-4 text-sm text-muted-foreground">
+              New here? Start with{" "}
+              <Link
+                href={seo.startHere.href}
+                className="group inline-flex items-center gap-1 font-medium text-primary underline decoration-primary-border underline-offset-4 transition-colors hover:text-primary-hover hover:decoration-primary"
+              >
+                {seo.startHere.label}
+                <ArrowRight
+                  className="size-3.5 transition-transform group-hover:translate-x-0.5"
+                  aria-hidden
+                />
+              </Link>
+            </p>
+          )}
+        </div>
+
+        {/* Context-specific right spotlight */}
+        {featuredGuide && (
+          <aside
+            aria-label="Featured guide"
+            className="lg:col-span-5"
+          >
+            <Panel variant="interactive" padding="md" asChild className="shadow-raised">
+              <Link href={featuredGuide.href} className="group block">
+                <div className="flex items-center justify-between gap-2">
+                  <Eyebrow
+                    as="span"
+                    className="inline-flex items-center gap-1.5 text-primary"
+                  >
+                    <BookOpen className="size-3.5" aria-hidden />
+                    Featured · {titleCaseLabel(featuredGuide.category)}
+                  </Eyebrow>
+                  <span className="font-mono text-xs tabular-nums text-muted-foreground">
+                    {featuredGuide.readingTime} min
+                  </span>
+                </div>
+                <p className="mt-3 font-serif text-xl font-medium leading-snug text-foreground transition-colors group-hover:text-primary sm:text-2xl">
+                  {featuredGuide.title}
+                </p>
+                <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-muted-foreground">
+                  {featuredGuide.description}
+                </p>
+                <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-primary">
+                  Read guide
+                  <ArrowRight
+                    className="size-3.5 transition-transform group-hover:translate-x-0.5"
+                    aria-hidden
+                  />
+                </span>
+              </Link>
+            </Panel>
+          </aside>
         )}
-        {first && seo.startHere && (
-          <p className="mt-4 text-sm">
-            New here? Start with{" "}
-            <Link
-              href={seo.startHere.href}
-              className="font-medium text-primary hover:underline"
-            >
-              {seo.startHere.label}
-            </Link>
-          </p>
+
+        {first && type === "news" && (
+          <div className="lg:col-span-5">
+            <DigestSignup source="news-index" />
+          </div>
         )}
-        {categoryLinks.length > 1 && (
-          <nav className="mt-6" aria-label={`Browse ${def.label} by category`}>
-            <Eyebrow as="h2" className="mb-3">
-              Browse by category
-            </Eyebrow>
-            <ul className="flex flex-wrap gap-x-5 gap-y-1.5">
-              {categoryLinks.map((c) => (
-                <li key={c.href}>
+
+        {first && type === "tool" && pricingLinks.length > 0 && (
+          <aside aria-label="Browse tools by pricing" className="lg:col-span-5">
+            <Panel variant="raised" padding="md" className="shadow-raised">
+              <Eyebrow as="h2" className="mb-3 text-primary">
+                By pricing model
+              </Eyebrow>
+              <ul className="divide-y divide-border">
+                {pricingLinks.map((p) => {
+                  const badgeVariant =
+                    p.pricing === "open-source" || p.pricing === "free"
+                      ? "brand"
+                      : p.pricing === "freemium"
+                        ? "subtle"
+                        : "outline";
+                  return (
+                    <li key={p.href}>
+                      <Link
+                        href={p.href}
+                        rel="nofollow"
+                        className="group flex items-center justify-between gap-3 py-2 text-sm transition-colors first:pt-0 last:pb-0 hover:text-primary"
+                      >
+                        <Badge variant={badgeVariant} className="lowercase">
+                          {p.label}
+                        </Badge>
+                        <span className="flex items-center gap-2 font-mono text-xs tabular-nums text-muted-foreground group-hover:text-primary">
+                          <span>{p.count} tools</span>
+                          <ArrowRight className="size-3.5" aria-hidden />
+                        </span>
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+            </Panel>
+          </aside>
+        )}
+
+        {first && isInstallable && (
+          <aside aria-label="Install via CLI" className="lg:col-span-5">
+            <Panel variant="recessed" padding="md" className="space-y-4">
+              <div className="flex items-center justify-between gap-2">
+                <Eyebrow className="inline-flex items-center gap-1.5 text-primary">
+                  <Terminal className="size-3.5" aria-hidden />
+                  Quick install via CLI
+                </Eyebrow>
+                <Link
+                  href="/how-to-use#cli"
+                  className="font-mono text-xs text-muted-foreground transition-colors hover:text-primary"
+                >
+                  CLI docs →
+                </Link>
+              </div>
+              <p className="text-sm leading-relaxed text-muted-foreground">
+                Install all {all.length} {def.label.toLowerCase()} into{" "}
+                <code className="font-mono text-xs text-foreground">
+                  ~/.claude/
+                </code>{" "}
+                or pick a single file for your repo:
+              </p>
+              <div className="space-y-2">
+                <div className="flex items-center gap-1 rounded-md border border-border bg-card py-1.5 pl-3 pr-1.5 shadow-card">
+                  <code className="min-w-0 flex-1 truncate font-mono text-xs text-foreground">
+                    <span className="select-none text-primary">$ </span>
+                    {bulkInstallCmd}
+                  </code>
+                  <CopyButton
+                    text={bulkInstallCmd}
+                    iconOnly
+                    className="shrink-0 border-0 bg-transparent shadow-none hover:bg-secondary"
+                    eventLabel={`listing_cli:${type}_all`}
+                  />
+                </div>
+                <div className="flex items-center gap-1 rounded-md border border-border bg-card py-1.5 pl-3 pr-1.5 shadow-card">
+                  <code className="min-w-0 flex-1 truncate font-mono text-xs text-muted-foreground">
+                    <span className="select-none text-primary">$ </span>
+                    {sampleAddCmd}
+                  </code>
+                  <CopyButton
+                    text={sampleAddCmd}
+                    iconOnly
+                    className="shrink-0 border-0 bg-transparent shadow-none hover:bg-secondary"
+                    eventLabel={`listing_cli:${type}_one`}
+                  />
+                </div>
+              </div>
+            </Panel>
+          </aside>
+        )}
+      </header>
+
+      {/* Category index strip */}
+      {categoryLinks.length > 1 && (
+        <nav
+          className="mb-8"
+          aria-label={`Browse ${def.label} by category`}
+        >
+          <Eyebrow as="h2" className="mb-3">
+            Browse by category
+          </Eyebrow>
+          <ul className="flex flex-wrap gap-2">
+            {categoryLinks.map((c) => (
+              <li key={c.href}>
+                <Badge variant="neutral" size="md" asChild>
                   <Link
                     href={c.href}
-                    className="inline-flex items-baseline gap-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
+                    className="hover:border-primary-border hover:bg-primary-soft hover:text-primary"
                   >
-                    <span className="underline-offset-4 hover:underline">
-                      {c.label}
-                    </span>
-                    <span className="text-xs tabular-nums text-muted-foreground">
+                    <span>{c.label}</span>
+                    <span className="font-mono text-xs tabular-nums text-muted-foreground">
                       {c.count}
                     </span>
                   </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-        )}
-        {pricingLinks.length > 1 && (
-          <nav className="mt-4" aria-label="Browse Tools by pricing">
-            <Eyebrow as="h2" className="mb-3">
-              Browse by pricing
-            </Eyebrow>
-            <ul className="flex flex-wrap gap-x-5 gap-y-1.5">
-              {pricingLinks.map((pricing) => (
-                <li key={pricing.href}>
-                  <Link
-                    href={pricing.href}
-                    rel="nofollow"
-                    className="inline-flex items-baseline gap-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
-                  >
-                    <span className="underline-offset-4 hover:underline">
-                      {pricing.label}
-                    </span>
-                    <span className="text-xs tabular-nums text-muted-foreground">
-                      {pricing.count}
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-        )}
-      </PageHeader>
-      {first && type === "news" && (
-        <DigestSignup source="news-index" className="mb-8 max-w-2xl" />
+                </Badge>
+              </li>
+            ))}
+          </ul>
+        </nav>
       )}
+
       {first && (
         <SponsorSlot
           slot="category-banner"
@@ -283,7 +439,7 @@ export function TypeListing({
           className="mb-8"
         />
       )}
-      {/* The cards are h3s; without this they sit under "Browse by pricing". */}
+
       <Eyebrow as="h2" className="mb-4">
         All {def.label.toLowerCase()}
       </Eyebrow>

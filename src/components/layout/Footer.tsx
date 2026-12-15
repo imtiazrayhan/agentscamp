@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Search, Kanban, Sparkles } from "lucide-react";
+import { ArrowUpRight, Search, Kanban, SlidersHorizontal } from "lucide-react";
 import { contentTypes, audiences } from "@/lib/content/registry";
 import { getCountsByType, getByAudience } from "@/lib/content";
 import { Logo } from "@/components/brand/Logo";
@@ -10,15 +10,6 @@ import type { ComponentType, SVGProps } from "react";
 import type { ContentTypeDef } from "@/lib/content/registry";
 import { Eyebrow } from "@/components/ui/eyebrow";
 
-/**
- * Editorial sitemap footer. Plain SERVER component — no "use client", no hooks.
- * Counts come from the sync getCountsByType(); columns are driven from the
- * registry (never hardcoded). Copyright year is static per codebase convention.
- *
- * The search box that used to live here is gone: the nav search is sticky on
- * every page, so a second one 300 lines down was redundant chrome.
- */
-
 /** Icon per network sibling, keyed by its `id` in the site registry. */
 const networkIcons: Record<
   (typeof network)[number]["id"],
@@ -26,7 +17,7 @@ const networkIcons: Record<
 > = {
   optimizecamp: Search,
   gritship: Kanban,
-  sureprompts: Sparkles,
+  sureprompts: SlidersHorizontal,
 };
 
 const endpoints = [
@@ -46,34 +37,17 @@ function TypeLink({ def, count }: { def: ContentTypeDef; count: number }) {
         href={def.basePath}
         className="group flex items-baseline justify-between gap-3 py-1"
       >
-        <span className="flex items-baseline gap-2">
-          <Icon className={cn("size-3.5 shrink-0 translate-y-0.5", accent.text)} />
+        <span className="flex items-center gap-2">
+          <Icon className={cn("size-3.5 shrink-0", accent.text)} aria-hidden />
           <span className="text-sm text-muted-foreground transition-colors group-hover:text-foreground">
             {def.label}
           </span>
         </span>
-        <span className="text-xs tabular-nums text-muted-foreground">
+        <span className="font-mono text-xs tabular-nums text-muted-foreground">
           {count.toLocaleString("en-US")}
         </span>
       </Link>
     </li>
-  );
-}
-
-function Column({
-  title,
-  children,
-}: {
-  title: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <div>
-      <Eyebrow as="h3" className="mb-3 text-foreground">
-        {title}
-      </Eyebrow>
-      <ul className="space-y-0.5">{children}</ul>
-    </div>
   );
 }
 
@@ -84,7 +58,6 @@ function TextLink({
 }: {
   href: string;
   children: React.ReactNode;
-  /** First-party identity link (our own profile/package) — keeps it dofollow. */
   vouch?: boolean;
 }) {
   return (
@@ -107,58 +80,104 @@ export function Footer() {
     .filter((a) => a.count > 0);
 
   return (
-    <footer className="mt-24 border-t border-border">
-      <Container className="py-12">
+    <footer className="mt-24 border-t border-border bg-card">
+      <Container className="py-12 lg:py-16">
         <h2 className="sr-only">Site footer — browse AgentsCamp</h2>
 
-        <div className="grid grid-cols-2 gap-x-8 gap-y-10 md:grid-cols-4">
-          <Column title="Read">
-            <TypeLink def={contentTypes.guide} count={counts.guide} />
-            <TypeLink def={contentTypes.news} count={counts.news} />
-            <TypeLink def={contentTypes.tool} count={counts.tool} />
-            <TypeLink def={contentTypes.glossary} count={counts.glossary} />
-            <TextLink href="/topics">Topics</TextLink>
-          </Column>
-
-          <Column title="For Claude Code">
-            <TypeLink def={contentTypes.agent} count={counts.agent} />
-            <TypeLink def={contentTypes.skill} count={counts.skill} />
-            <TypeLink def={contentTypes.command} count={counts.command} />
-            <TextLink href="/how-to-use">How to use</TextLink>
-            <TextLink href="https://www.npmjs.com/package/agentscamp" vouch>
-              npm: agentscamp
-            </TextLink>
-          </Column>
-
-          <Column title="Start here">
-            {roles.map((r) => (
-              <TextLink key={r.slug} href={`/for/${r.slug}`}>
-                {r.label}
-              </TextLink>
-            ))}
-          </Column>
-
-          <div>
+        {/* Balanced 12-col editorial footer: brand anchored left, 3 even-height link groups */}
+        <div className="grid grid-cols-1 gap-8 md:grid-cols-12">
+          <div className="md:col-span-4">
             <Link href="/" aria-label="AgentsCamp home" className="text-base">
               <Logo />
             </Link>
-            <p className="mt-3 max-w-xs text-sm leading-relaxed text-muted-foreground">
+            <p className="mt-3 max-w-sm text-sm leading-relaxed text-muted-foreground">
               {site.description}
             </p>
-            <ul className="mt-3 space-y-0.5">
-              <TextLink href="/about">About &amp; editorial standards</TextLink>
-              <TextLink href="/sponsor">Sponsor</TextLink>
-              <TextLink href="/contact">Contact</TextLink>
-              <TextLink href="https://x.com/agentscamp" vouch>
-                X ({site.xHandle})
+            <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-sm">
+              <li>
+                <Link
+                  href="/about"
+                  className="text-muted-foreground transition-colors hover:text-foreground"
+                >
+                  About
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/sponsor"
+                  className="text-muted-foreground transition-colors hover:text-foreground"
+                >
+                  Sponsor
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/contact"
+                  className="text-muted-foreground transition-colors hover:text-foreground"
+                >
+                  Contact
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="https://x.com/agentscamp"
+                  {...externalLinkProps("https://x.com/agentscamp", {
+                    vouch: true,
+                  })}
+                  className="text-muted-foreground transition-colors hover:text-foreground"
+                >
+                  X ({site.xHandle})
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          <div className="md:col-span-2">
+            <Eyebrow as="h3" className="mb-3 text-foreground">
+              Read
+            </Eyebrow>
+            <ul className="space-y-0.5">
+              <TypeLink def={contentTypes.guide} count={counts.guide} />
+              <TypeLink def={contentTypes.news} count={counts.news} />
+              <TypeLink def={contentTypes.tool} count={counts.tool} />
+              <TypeLink def={contentTypes.glossary} count={counts.glossary} />
+              <TextLink href="/topics">Topics</TextLink>
+            </ul>
+          </div>
+
+          <div className="md:col-span-2">
+            <Eyebrow as="h3" className="mb-3 text-foreground">
+              For Claude Code
+            </Eyebrow>
+            <ul className="space-y-0.5">
+              <TypeLink def={contentTypes.agent} count={counts.agent} />
+              <TypeLink def={contentTypes.skill} count={counts.skill} />
+              <TypeLink def={contentTypes.command} count={counts.command} />
+              <TextLink href="/how-to-use">How to use</TextLink>
+              <TextLink href="https://www.npmjs.com/package/agentscamp" vouch>
+                npm: agentscamp
               </TextLink>
+            </ul>
+          </div>
+
+          <div className="md:col-span-4">
+            <Eyebrow as="h3" className="mb-3 text-foreground">
+              Start here
+            </Eyebrow>
+            <ul className="space-y-0.5 sm:columns-2 sm:gap-x-6">
+              {roles.map((r) => (
+                <TextLink key={r.slug} href={`/for/${r.slug}`}>
+                  {r.label}
+                </TextLink>
+              ))}
+              <TextLink href="/for">All role paths →</TextLink>
             </ul>
           </div>
         </div>
 
-        {/* sibling products in the same network */}
-        <div className="mt-12">
-          <Eyebrow as="h3" className="mb-3 text-foreground">
+        {/* Symmetrical 3-col studio projects strip */}
+        <div className="mt-12 border-t border-border pt-8">
+          <Eyebrow as="h3" className="mb-4 text-foreground">
             Our projects
           </Eyebrow>
           <ul className="grid grid-cols-1 gap-4 sm:grid-cols-3">
@@ -169,17 +188,26 @@ export function Footer() {
                   <Link
                     href={n.url}
                     {...externalLinkProps(n.url)}
-                    className="group flex items-start gap-2"
+                    className="group flex h-full items-start justify-between gap-3 rounded-lg border border-border bg-background p-4 transition-colors hover:border-border-strong hover:bg-secondary"
                   >
-                    <Icon className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
-                    <span>
-                      <span className="block text-sm font-medium transition-colors group-hover:text-primary">
-                        {n.name}
-                      </span>
-                      <span className="block text-xs text-muted-foreground">
-                        {n.tagline}
+                    <span className="flex items-start gap-3">
+                      <Icon
+                        className="mt-0.5 size-4 shrink-0 text-primary"
+                        aria-hidden
+                      />
+                      <span>
+                        <span className="block text-sm font-medium text-foreground transition-colors group-hover:text-primary">
+                          {n.name}
+                        </span>
+                        <span className="mt-0.5 block text-xs leading-relaxed text-muted-foreground">
+                          {n.tagline}
+                        </span>
                       </span>
                     </span>
+                    <ArrowUpRight
+                      className="size-4 shrink-0 text-muted-foreground transition-colors group-hover:text-primary"
+                      aria-hidden
+                    />
                   </Link>
                 </li>
               );
@@ -187,9 +215,9 @@ export function Footer() {
           </ul>
         </div>
 
-        <div className="mt-8 flex flex-col gap-3 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-8 flex flex-col gap-3 border-t border-border pt-6 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
           <p>© 2026 AgentsCamp. All rights reserved.</p>
-          <ul className="flex flex-wrap gap-4">
+          <ul className="flex flex-wrap gap-x-6 gap-y-2 font-mono">
             {endpoints.map((e) => (
               <li key={e.href}>
                 <Link

@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionState, useEffect, useRef } from "react";
-import { CheckCircle2 } from "lucide-react";
+import { CheckCircle2, ChevronDown } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -31,7 +31,7 @@ export function ContactForm() {
   if (state.status === "sent") {
     return (
       // Focused on mount so screen readers announce the result.
-      <div ref={(el) => el?.focus()} tabIndex={-1} className="flex items-start gap-3 focus:outline-none">
+      <div ref={(el) => el?.focus()} tabIndex={-1} className="flex items-start gap-3">
         <CheckCircle2 aria-hidden className="mt-0.5 size-5 shrink-0 text-type-mint-ink" />
         <div>
           <p className="font-medium">Thanks, your message is on its way.</p>
@@ -49,8 +49,8 @@ export function ContactForm() {
       : {};
 
   return (
-    <form action={formAction} className="space-y-5">
-      <div className="grid gap-5 sm:grid-cols-2">
+    <form action={formAction} className="space-y-6">
+      <div className="grid gap-4 sm:grid-cols-2">
         <FieldRow id="name" label="Name" error={state.errors?.name}>
           <Input
             id="contact-name"
@@ -77,21 +77,27 @@ export function ContactForm() {
       </div>
 
       <FieldRow id="topic" label="Topic" error={state.errors?.topic}>
-        <select
-          ref={topicRef}
-          id="contact-topic"
-          name="topic"
-          required
-          defaultValue={state.values?.topic ?? "general"}
-          className={cn(control, "h-10")}
-          {...errorProps("topic")}
-        >
-          {Object.entries(contactTopics).map(([value, label]) => (
-            <option key={value} value={value}>
-              {label}
-            </option>
-          ))}
-        </select>
+        <div className="relative">
+          <select
+            ref={topicRef}
+            id="contact-topic"
+            name="topic"
+            required
+            defaultValue={state.values?.topic ?? "general"}
+            className={cn(control, "h-10 cursor-pointer appearance-none pr-8 shadow-card")}
+            {...errorProps("topic")}
+          >
+            {Object.entries(contactTopics).map(([value, label]) => (
+              <option key={value} value={value}>
+                {label}
+              </option>
+            ))}
+          </select>
+          <ChevronDown
+            className="pointer-events-none absolute right-2.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
+            aria-hidden
+          />
+        </div>
       </FieldRow>
 
       <FieldRow id="message" label="Message" error={state.errors?.message}>

@@ -4,24 +4,18 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  // No `focus-visible:outline-none` here. It used to be, with no variant adding
-  // a ring back, so every Button on the site suppressed the global
-  // `:focus-visible` outline in globals.css and showed no focus indicator at
-  // all (WCAG 2.4.7). Letting the global rule through is the whole fix, and it
-  // keeps one focus style everywhere instead of two.
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0",
+  "inline-flex cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0",
   {
     variants: {
       variant: {
-        default: "bg-primary text-primary-foreground hover:bg-primary-hover",
-        // border-input, not border-border: an outline button is a control, and
-        // --input is the token that clears 3:1 for a control boundary. It is
-        // also what keeps `outline` distinguishable from `ghost`, which shares
-        // its hover fill.
-        outline: "border border-input bg-card hover:bg-secondary",
+        default:
+          "bg-primary text-primary-foreground shadow-card hover:bg-primary-hover",
+        ink: "bg-foreground text-card shadow-card hover:bg-secondary-foreground",
+        outline:
+          "border border-input bg-card text-foreground shadow-card hover:border-foreground hover:bg-secondary",
         secondary:
-          "bg-secondary text-secondary-foreground hover:bg-secondary-hover",
-        ghost: "hover:bg-secondary",
+          "border border-border bg-secondary text-secondary-foreground hover:bg-secondary-hover",
+        ghost: "text-foreground hover:bg-secondary",
         link: "text-primary underline-offset-4 hover:underline",
       },
       size: {

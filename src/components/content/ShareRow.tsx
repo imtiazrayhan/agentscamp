@@ -5,10 +5,18 @@ import { externalLinkProps } from "@/lib/utils";
 import { CopyButton } from "./CopyButton";
 
 const btn =
-  "inline-flex items-center gap-1.5 rounded-md border border-input bg-card px-2.5 py-1.5 text-xs font-medium text-muted-foreground transition-colors hover:bg-secondary";
+  "inline-flex items-center gap-1.5 rounded-md border border-border bg-card px-3 py-1.5 text-xs font-medium text-muted-foreground shadow-card transition-colors hover:border-border-strong hover:text-foreground";
 
-/** Share links for a guide — text labels only, no third-party scripts. */
-export function ShareRow({ url, title }: { url: string; title: string }) {
+/** Share links for an article — text labels only, no third-party scripts. */
+export function ShareRow({
+  url,
+  title,
+  contentType = "guide",
+}: {
+  url: string;
+  title: string;
+  contentType?: "guide" | "news";
+}) {
   const u = encodeURIComponent(url);
   const links = [
     {
@@ -24,14 +32,18 @@ export function ShareRow({ url, title }: { url: string; title: string }) {
   ];
   return (
     <div className="flex flex-wrap items-center gap-2">
-      <span className="text-sm text-muted-foreground">Share</span>
+      <span className="font-mono text-xs text-muted-foreground">Share</span>
       {links.map((l) => (
         <a
           key={l.method}
           href={l.href}
           {...externalLinkProps(l.href)}
           onClick={() =>
-            track("share", { method: l.method, content_type: "guide", item_id: url })
+            track("share", {
+              method: l.method,
+              content_type: contentType,
+              item_id: url,
+            })
           }
           className={btn}
         >

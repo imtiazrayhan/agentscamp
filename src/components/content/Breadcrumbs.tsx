@@ -7,17 +7,28 @@ export function Breadcrumbs({
   items: { label: string; href?: string }[];
 }) {
   return (
-    <nav aria-label="Breadcrumb" className="mb-4">
-      <ol className="flex flex-wrap items-center gap-1 text-sm text-muted-foreground">
+    <nav aria-label="Breadcrumb" className="mb-6">
+      <ol className="flex flex-wrap items-center gap-1.5 font-mono text-xs text-muted-foreground">
         {items.map((item, i) => (
-          <li key={i} className="flex items-center gap-1">
-            {i > 0 && <ChevronRight className="size-3.5" aria-hidden />}
+          <li key={i} className="flex items-center gap-1.5">
+            {i > 0 && (
+              <ChevronRight
+                className="size-3 shrink-0 text-border-strong"
+                aria-hidden
+              />
+            )}
             {item.href ? (
-              <Link href={item.href} className="hover:text-foreground">
+              <Link
+                href={item.href}
+                className="py-1 transition-colors hover:text-foreground"
+              >
                 {item.label}
               </Link>
             ) : (
-              <span className="text-foreground" aria-current="page">
+              <span
+                className="py-1 font-medium text-foreground"
+                aria-current="page"
+              >
                 {item.label}
               </span>
             )}

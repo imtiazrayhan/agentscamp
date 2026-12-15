@@ -23,28 +23,33 @@ export function Section({
   className,
 }: SectionProps) {
   return (
-    <section className={cn("py-8", className)}>
-      <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
+    <section className={cn("py-12", className)}>
+      <div className="mb-6 flex flex-wrap items-end justify-between gap-4 border-b border-border pb-4">
         <div>
-          <h2 className={cn("flex items-center gap-2", sectionHeading)}>
-            {title}
+          <h2 className={cn("flex items-baseline gap-3", sectionHeading)}>
+            <span>{title}</span>
             {count !== undefined && (
-              <span className="text-sm font-normal text-muted-foreground">
-                {count}
+              <span className="font-mono text-sm font-normal tabular-nums text-muted-foreground">
+                {count.toLocaleString("en-US")}
               </span>
             )}
           </h2>
           {description && (
-            <p className="mt-1 text-muted-foreground">{description}</p>
+            <p className="mt-1.5 text-sm text-muted-foreground sm:text-base">
+              {description}
+            </p>
           )}
         </div>
         {browseHref && (
           <Link
             href={browseHref}
-            className="inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline"
+            className="group inline-flex items-center gap-1.5 text-sm font-medium text-primary transition-colors hover:text-primary-hover"
           >
-            {browseLabel}
-            <ArrowRight className="size-4" />
+            <span>{browseLabel}</span>
+            <ArrowRight
+              className="size-4 transition-transform group-hover:translate-x-0.5"
+              aria-hidden
+            />
           </Link>
         )}
       </div>

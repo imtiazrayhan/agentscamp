@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { audienceParams } from "@/lib/seo/params";
 import { audienceCollection } from "@/lib/seo/collections";
+import { getByAudience } from "@/lib/content";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import { CollectionView } from "@/components/content/CollectionView";
 import { RolePath } from "@/components/content/RolePath";
@@ -32,6 +33,8 @@ export default async function Page({ params }: { params: Params }) {
   const { role } = await params;
   const c = audienceCollection(role);
   if (!c) notFound();
+  const fullRoleItems = getByAudience(role);
+  const typeTotals = c.groups.map((g) => ({ type: g.def.id, total: g.total }));
   return (
     <CollectionView
       title={c.title}
@@ -39,6 +42,8 @@ export default async function Page({ params }: { params: Params }) {
       path={`/for/${role}`}
       items={c.items}
       crumbs={c.crumbs}
+      totalCount={fullRoleItems.length}
+      typeTotals={typeTotals}
       banner={
         <SponsorSlot
           slot="category-banner"

@@ -2,28 +2,43 @@
 @plugin "@tailwindcss/typography";
 
 /* ---------------------------------------------------------------------------
-   Editorial content hub (light-only). Warm-neutral surfaces, a single green
-   brand accent for actions, and six per-type accents (matching the OG social
-   cards) so readers can tell a guide from a tool at a glance. Monospace is
-   for code and small micro-labels only.
+   AgentsCamp Editorial Design System — Crisp Editorial Paper & Ink (light-only).
 
-   The palette is two layers and the distinction is load-bearing:
+   Layer 1  Absolute color ramps (stone/accent ramps preserved in lockstep with
+            src/lib/palette.ts for Satori OG cards, plus bespoke editorial
+            paper, ink, and forest-emerald ramps).
+   Layer 2  Semantic tokens referenced by components via `@theme inline`.
 
-     Layer 1  the ramps below. Absolute values, defined once. Components must
-              not reference them directly.
-     Layer 2  the semantic aliases. They point at ramp steps and are the only
-              tokens components reference.
-
-   Corollary, and the rule this file exists to enforce: a lighter or dimmer
-   version of a colour is a ramp step, never an opacity. Alpha is legal only
-   for translucency over content you cannot predict — the scrims and the
-   backdrop-blurred nav. Deriving shades with /10 and /70 is what put four
-   pieces of text below AA contrast before this rewrite.
+   No opacity-derived shades for text or borders: alpha is used strictly for
+   translucent overlays (nav backdrop blur, modal scrims, and soft shadows).
 --------------------------------------------------------------------------- */
 
 /* --- Layer 1: the ramps -------------------------------------------------- */
 
 :root {
+  /* Editorial warm-paper & deep-ink neutral ramp */
+  --paper-0: #ffffff;
+  --paper-50: #fafaf7;
+  --paper-100: #f3f2ed;
+  --paper-200: #e7e5dd;
+  --paper-300: #d9d6cc;
+  --paper-400: #b8b4a8;
+  --paper-500: #7c786d;
+  --ink-500: #6b675e;
+  --ink-600: #555148;
+  --ink-800: #2c2a26;
+  --ink-950: #141311;
+
+  /* Bespoke deep forest-emerald brand ramp */
+  --forest-50: #edf7f3;
+  --forest-100: #d6ede4;
+  --forest-200: #a8d9c7;
+  --forest-600: #0f7a5a;
+  --forest-700: #0b664b;
+  --forest-800: #084f3a;
+  --forest-900: #063b2b;
+
+  /* OG-mirrored ramps (verified by scripts/validate-content.ts) */
   --stone-50: #fafaf9;
   --stone-100: #f5f5f4;
   --stone-200: #e7e5e4;
@@ -137,91 +152,93 @@
 
 :root {
   color-scheme: light;
-  --radius: 0.5rem;
+  --radius: 0.625rem;
 
-  /* Three surface levels, and they mean different things:
-       --background  the page
-       --card        a surface ABOVE the page (white + a hairline)
-       --secondary   a block RECESSED into it (code, callouts, takeaways)
-     The page sits on stone-100 rather than stone-50 specifically so white has
-     somewhere to lift to: the card/page step goes 1.04:1 -> 1.09:1. That is
-     still slight, and deliberately so — staying on the ramp is worth more than
-     the extra tenth an off-ramp value would buy. The real work is done by
-     --secondary at 1.26:1 below the card, which is why every box that loses
-     its border in this pass becomes recessed rather than raised. */
-  --background: var(--stone-100);
-  --foreground: var(--stone-900);
-  --card: #ffffff;
-  --card-foreground: var(--stone-900);
-  --popover: #ffffff;
-  --popover-foreground: var(--stone-900);
-  --secondary: var(--stone-200);
-  --secondary-foreground: var(--stone-800);
-  --secondary-hover: var(--stone-300);
-  --muted: var(--stone-200);
-  --muted-foreground: var(--stone-600);
+  /* Crisp 3-tier surface system:
+       --background  bright warm alabaster paper (#fafaf7)
+       --card        crisp white editorial sheet (#ffffff) with subtle shadow
+       --secondary   soft linen well (#f3f2ed) for callouts, specs, & bands */
+  --background: var(--paper-50);
+  --foreground: var(--ink-950);
+  --card: var(--paper-0);
+  --card-foreground: var(--ink-950);
+  --popover: var(--paper-0);
+  --popover-foreground: var(--ink-950);
+  --secondary: var(--paper-100);
+  --secondary-foreground: var(--ink-800);
+  --secondary-hover: var(--paper-200);
+  --muted: var(--paper-100);
+  --muted-foreground: var(--ink-600);
 
-  /* --border is a decorative hairline, --border-strong the hover/emphasis
-     rule, --input a real control boundary (WCAG 1.4.11 wants 3:1 and this
-     clears 4.4:1 against both the card and the page). */
-  --border: var(--stone-300);
-  --border-strong: var(--stone-400);
-  --input: var(--stone-500);
+  /* Crisp warm architectural hairlines + WCAG 1.4.11 control boundaries */
+  --border: var(--paper-300);
+  --border-strong: var(--paper-400);
+  --input: var(--paper-500);
 
-  /* brand action colour — four shades, one job each */
-  --primary: var(--emerald-700);
-  --primary-hover: var(--emerald-800);
-  --primary-soft: var(--emerald-50);
-  --primary-foreground: #ffffff;
+  /* Signature deep forest-emerald action palette */
+  --primary: var(--forest-700);
+  --primary-hover: var(--forest-800);
+  --primary-soft: var(--forest-50);
+  --primary-tint: var(--forest-100);
+  --primary-border: var(--forest-200);
+  --primary-foreground: var(--paper-0);
 
-  /* neutral focus ring (never the brand hue — it must read on any surface) */
-  --ring: var(--stone-600);
+  /* Error / destructive semantic tokens (AA on card & background) */
+  --destructive: var(--rose-700);
+  --destructive-soft: var(--rose-50);
 
-  /* per-type accents: base = rules/fills, soft = tint background,
-     ink = AA text on --card, on --background and on its own -soft */
+  /* Neutral deep ink focus ring — legible on every light surface */
+  --ring: var(--ink-800);
+
+  /* Per-type editorial accents: -ink clears AA on card, background & -soft */
   --type-coral: var(--rose-600);
   --type-coral-soft: var(--rose-50);
   --type-coral-ink: var(--rose-700);
-  --type-turquoise: var(--teal-500);
+  --type-turquoise: var(--teal-600);
   --type-turquoise-soft: var(--teal-50);
   --type-turquoise-ink: var(--teal-700);
-  --type-mint: var(--green-500);
+  --type-mint: var(--green-600);
   --type-mint-soft: var(--green-50);
   --type-mint-ink: var(--green-700);
-  --type-amber: var(--amber-500);
+  --type-amber: var(--amber-600);
   --type-amber-soft: var(--amber-50);
-  --type-amber-ink: var(--amber-700);
-  --type-violet: var(--violet-500);
+  --type-amber-ink: var(--amber-800);
+  --type-violet: var(--violet-600);
   --type-violet-soft: var(--violet-50);
   --type-violet-ink: var(--violet-700);
-  --type-sky: var(--sky-500);
+  --type-sky: var(--sky-600);
   --type-sky-soft: var(--sky-50);
   --type-sky-ink: var(--sky-700);
-  --type-indigo: var(--indigo-500);
+  --type-indigo: var(--indigo-600);
   --type-indigo-soft: var(--indigo-50);
   --type-indigo-ink: var(--indigo-700);
 
-  /* GitHub-style callouts reuse the accent inks — one palette, not two. They
-     stay out of @theme inline on purpose: only .markdown-alert-* reads them,
-     so exposing them would emit ten unused utility families. */
+  /* Framed editorial callout alerts (remark-github-blockquote-alert) */
   --note: var(--type-sky-ink);
   --note-soft: var(--type-sky-soft);
-  --tip: var(--type-mint-ink);
-  --tip-soft: var(--type-mint-soft);
+  --note-border: var(--sky-200);
+  --tip: var(--forest-700);
+  --tip-soft: var(--forest-50);
+  --tip-border: var(--forest-200);
   --important: var(--type-violet-ink);
   --important-soft: var(--type-violet-soft);
+  --important-border: var(--violet-200);
   --warning: var(--type-amber-ink);
   --warning-soft: var(--type-amber-soft);
+  --warning-border: var(--amber-200);
   --caution: var(--type-coral-ink);
   --caution-soft: var(--type-coral-soft);
+  --caution-border: var(--rose-200);
 
-  /* Elevation — three levels, named for the job. Static surfaces get none:
-     the card/page step above is their elevation. */
-  --elevation-raised: 0 1px 2px 0 rgb(28 25 23 / 0.06),
-    0 1px 3px 0 rgb(28 25 23 / 0.08);
-  --elevation-overlay: 0 4px 12px -2px rgb(28 25 23 / 0.1),
-    0 2px 6px -3px rgb(28 25 23 / 0.08);
-  --elevation-modal: 0 16px 48px -12px rgb(28 25 23 / 0.24);
+  /* Refined tactile elevation tokens — warm ink tint, crisp architectural edge */
+  --elevation-card: 0 1px 2px 0 rgb(20 19 17 / 0.04),
+    0 1px 1px 0 rgb(20 19 17 / 0.02);
+  --elevation-raised: 0 4px 14px -4px rgb(20 19 17 / 0.08),
+    0 1px 3px 0 rgb(20 19 17 / 0.04);
+  --elevation-overlay: 0 10px 28px -6px rgb(20 19 17 / 0.12),
+    0 2px 6px -2px rgb(20 19 17 / 0.06);
+  --elevation-modal: 0 24px 60px -12px rgb(20 19 17 / 0.24),
+    0 4px 12px -2px rgb(20 19 17 / 0.08);
 }
 
 @theme inline {
@@ -234,7 +251,11 @@
   --color-primary: var(--primary);
   --color-primary-hover: var(--primary-hover);
   --color-primary-soft: var(--primary-soft);
+  --color-primary-tint: var(--primary-tint);
+  --color-primary-border: var(--primary-border);
   --color-primary-foreground: var(--primary-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-soft: var(--destructive-soft);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
   --color-secondary-hover: var(--secondary-hover);
@@ -267,38 +288,46 @@
   --color-type-indigo-soft: var(--type-indigo-soft);
   --color-type-indigo-ink: var(--type-indigo-ink);
 
+  --shadow-card: var(--elevation-card);
   --shadow-raised: var(--elevation-raised);
   --shadow-overlay: var(--elevation-overlay);
   --shadow-modal: var(--elevation-modal);
 
-  /* Two radii, and the rule is one sentence: chips and controls are md,
-     surfaces are lg, and only genuinely circular things are full. */
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
 
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-serif: var(--font-newsreader), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-geist-sans), -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo,
+    monospace;
 }
 
 @layer base {
   * {
     border-color: var(--border);
   }
+  html {
+    scroll-behavior: smooth;
+    accent-color: var(--primary);
+  }
   body {
     background: var(--background);
     color: var(--foreground);
-    font-family: var(--font-geist-sans), -apple-system, BlinkMacSystemFont,
-      "Segoe UI", sans-serif;
+    font-family: var(--font-sans);
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
+    caret-color: var(--primary);
+  }
+  ::selection {
+    background: var(--primary-tint);
+    color: var(--ink-950);
   }
   :focus-visible {
     outline: 2px solid var(--ring);
     outline-offset: 2px;
   }
-  /* Long-form reading: never let a heading strand at the foot of a screen.
-     This is why no component carries a `text-balance` utility. */
   h1,
   h2,
   h3 {
@@ -306,57 +335,156 @@
   }
 }
 
-/* Root stays at the browser default so a reader's own font-size setting is
-   honoured. Long-form article bodies get their reading size here instead —
-   18px, the same step as every standfirst on the site. */
+/* Long-form editorial reading column: fills its bounded article column cleanly
+   at a comfortable 18px editorial scale with generous line-height. */
 .prose {
   font-size: 1.125rem;
-  line-height: 1.75;
+  line-height: 1.78;
+  color: var(--ink-800);
+}
+.prose strong {
+  color: var(--ink-950);
+  font-weight: 600;
+}
+.prose h2 {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: 1.75rem;
+  line-height: 1.22;
+  letter-spacing: -0.02em;
+  color: var(--ink-950);
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+}
+.prose > h2:first-child {
+  padding-top: 0;
+  border-top: 0;
+  margin-top: 0;
+}
+.prose h3 {
+  color: var(--ink-950);
+  letter-spacing: -0.015em;
+}
+.prose a {
+  text-decoration-color: var(--primary-border);
+  text-underline-offset: 3px;
+  transition: color 140ms ease, text-decoration-color 140ms ease;
+}
+.prose a:hover {
+  color: var(--primary-hover);
+  text-decoration-color: var(--primary);
+}
+.prose :not(pre) > code {
+  background: var(--secondary);
+  border: 1px solid var(--border);
+  border-radius: 0.3125rem;
+  padding: 0.12rem 0.36rem;
+  font-size: 0.85em;
+  font-weight: 500;
+  color: var(--ink-950);
+}
+.prose blockquote {
+  border-left: 0;
+  background: var(--secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem 1.25rem;
+  font-style: normal;
+  color: var(--ink-800);
+}
+.prose blockquote p:first-child {
+  margin-top: 0;
+}
+.prose blockquote p:last-child {
+  margin-bottom: 0;
+}
+.prose hr {
+  border-color: var(--border);
+  margin: 2.5rem 0;
+}
+.prose ul > li::marker,
+.prose ol > li::marker {
+  color: var(--ink-500);
+}
+.prose img {
+  border: 1px solid var(--border);
+  box-shadow: var(--elevation-card);
 }
 
-/* Tables in article bodies. The typography plugin sets them at 0.875em of the
-   18px body (15.75px) on a 1.7 line height, which stacked a seven-column
-   comparison into 150–180px rows inside the 41rem column. These are 14px on
-   1.5 with tighter cells. The first column names the row, so it stays put
-   while the rest scrolls sideways on a phone, painted with the page background
-   so scrolled cells pass under it rather than through it. */
+/* Framed editorial comparison tables: clean white surface, crisp subtle header
+   band, comfortable cell padding, readable minimum column widths, and sticky
+   first-column label when scrolling horizontally. */
+.prose .prose-table-wrap {
+  margin: 1.75rem 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+  box-shadow: var(--elevation-card);
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
 .prose table {
+  width: 100%;
+  margin: 0;
+  border-collapse: separate;
+  border-spacing: 0;
   font-size: 0.875rem;
-  line-height: 1.5;
+  line-height: 1.55;
 }
 .prose thead th {
-  padding: 0 0.75rem 0.5rem;
+  background: var(--secondary);
+  color: var(--ink-950);
+  font-weight: 600;
+  font-size: 0.8125rem;
+  padding: 0.625rem 0.75rem;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: bottom;
   text-wrap: balance;
 }
 .prose tbody td {
-  padding: 0.5rem 0.75rem;
+  padding: 0.625rem 0.75rem;
+  border-bottom: 1px solid var(--paper-200);
+  vertical-align: top;
+  color: var(--ink-800);
+}
+.prose tbody tr:last-child td {
+  border-bottom: 0;
+}
+.prose tbody tr:hover td {
+  background: var(--paper-50);
 }
 .prose :is(thead th, tbody td):first-child {
   position: sticky;
   left: 0;
   z-index: 1;
-  padding-left: 0;
-  background: var(--background);
-  box-shadow: inset -1px 0 var(--border);
+  min-width: 7rem;
+  font-weight: 500;
+  color: var(--ink-950);
+  box-shadow: inset -1px 0 var(--paper-200);
 }
-.prose :is(thead th, tbody td):last-child {
-  padding-right: 0;
+.prose thead th:first-child {
+  background: var(--secondary);
+  z-index: 2;
+}
+.prose tbody td:first-child {
+  background: var(--card);
+}
+.prose tbody tr:hover td:first-child {
+  background: var(--paper-50);
 }
 
-/* The reading measure — one token for every long-form column. ~73 characters
-   per line at the article's 18px size. */
+/* Reading measure for unconstrained standalone leads and single-column copy. */
 .measure {
-  max-width: 41rem;
+  max-width: 48rem;
 }
 
-/* Set before paint by the inline script in layout.tsx, so a dismissed promo bar
-   never renders and never shifts the page. */
+/* Pre-paint promo dismissal (set by inline script in layout.tsx). */
 [data-promo="off"] .promo-bar {
   display: none;
 }
 
-/* command palette entrance — no tailwindcss-animate dep; the reduced-motion
-   block below neutralizes these automatically. */
+/* Command palette & sheet entrance animations. */
 @keyframes search-overlay-in {
   from {
     opacity: 0;
@@ -368,7 +496,7 @@
 @keyframes search-box-in {
   from {
     opacity: 0;
-    transform: translateY(-8px) scale(0.97);
+    transform: translateY(-8px) scale(0.98);
   }
   to {
     opacity: 1;
@@ -382,8 +510,6 @@
   animation: search-box-in 180ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* side sheet (mobile nav) — hand-rolled so we don't pull in tailwindcss-animate
-   for two keyframes; the reduced-motion block below neutralizes them. */
 @keyframes sheet-overlay-in {
   from {
     opacity: 0;
@@ -421,8 +547,6 @@
 [data-rehype-pretty-code-figure] code {
   display: grid;
 }
-/* The block sits on --card, so a highlighted line steps to the recessed
-   ground to mark itself out. */
 [data-highlighted-line] {
   background: var(--secondary);
 }
@@ -433,18 +557,19 @@
 }
 .prose .heading-anchor:hover {
   text-decoration: underline;
-  text-decoration-color: var(--border);
+  text-decoration-color: var(--border-strong);
 }
 
-/* GitHub-style alert callouts (remark-github-blockquote-alert). Each hue gets
-   its own tinted ground: on the shared --secondary the tip and warning titles
-   measured 4.03:1 and 4.04:1, i.e. below AA. */
+/* Framed editorial callout boxes (remark-github-blockquote-alert). Uniform
+   1px border + soft tinted surface (no loud left-border stripes). */
 .markdown-alert {
-  border-left: 3px solid var(--border);
+  border: 1px solid var(--border);
   background: var(--secondary);
   border-radius: var(--radius);
-  padding: 0.75rem 1rem;
-  margin: 1.25rem 0;
+  padding: 1rem 1.25rem;
+  margin: 1.5rem 0;
+  font-size: 0.9375rem;
+  line-height: 1.65;
 }
 .markdown-alert > :first-child {
   margin-top: 0;
@@ -455,43 +580,42 @@
 .markdown-alert-title {
   display: flex;
   align-items: center;
-  gap: 0.4rem;
+  gap: 0.45rem;
+  font-family: var(--font-mono);
   font-weight: 600;
-  font-size: 0.8rem;
-  text-transform: uppercase;
-  letter-spacing: 0.03em;
-  margin-bottom: 0.35rem;
+  font-size: 0.75rem;
+  margin-bottom: 0.45rem;
 }
 .markdown-alert-note {
-  border-left-color: var(--note);
+  border-color: var(--note-border);
   background: var(--note-soft);
 }
 .markdown-alert-note .markdown-alert-title {
   color: var(--note);
 }
 .markdown-alert-tip {
-  border-left-color: var(--tip);
+  border-color: var(--tip-border);
   background: var(--tip-soft);
 }
 .markdown-alert-tip .markdown-alert-title {
   color: var(--tip);
 }
 .markdown-alert-important {
-  border-left-color: var(--important);
+  border-color: var(--important-border);
   background: var(--important-soft);
 }
 .markdown-alert-important .markdown-alert-title {
   color: var(--important);
 }
 .markdown-alert-warning {
-  border-left-color: var(--warning);
+  border-color: var(--warning-border);
   background: var(--warning-soft);
 }
 .markdown-alert-warning .markdown-alert-title {
   color: var(--warning);
 }
 .markdown-alert-caution {
-  border-left-color: var(--caution);
+  border-color: var(--caution-border);
   background: var(--caution-soft);
 }
 .markdown-alert-caution .markdown-alert-title {
@@ -499,6 +623,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
   *,
   *::before,
   *::after {

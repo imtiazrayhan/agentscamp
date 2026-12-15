@@ -9,21 +9,6 @@ import type {
   ContentItem,
 } from "./types";
 
-/**
- * The projection a ContentCard actually renders.
- *
- * `TypeListing` hands its items to a client component, so everything on them is
- * serialized into the RSC payload. Stripping only `body` left `faq`,
- * `keyTakeaways`, `howtoSteps`, `sources`, `summary`, `seoDescription` and
- * `wordCount` on every item — ~5 KB each, so /guides shipped ~1.2 MB of HTML to
- * render nine cards.
- *
- * Each member is a `Pick` of a union member, so the `type` literal survives and
- * ContentCard's existing switch still narrows. ContentItem stays assignable to
- * CardItem, so server-rendered callers can keep passing full items.
- *
- * CLIENT-SAFE: no `fs`, no loaders.
- */
 type Base =
   | "type"
   | "slug"
@@ -39,10 +24,19 @@ export type CardItem =
   | Pick<AgentItem, Base | "model" | "tools">
   | Pick<SkillItem, Base | "userInvocable" | "multiFile" | "version">
   | Pick<GuideItem, Base | "readingTime" | "author" | "depth">
-  | Pick<ToolItem, Base | "pricing">
+  | (Pick<ToolItem, Base | "pricing" | "license"> & { host?: string })
   | Pick<CommandItem, Base | "argumentHint">
   | Pick<GlossaryItem, Base>
   | Pick<NewsItem, Base | "kind" | "readingTime" | "author">;
+
+function safeHost(url?: string): string | undefined {
+  if (!url) return undefined;
+  try {
+    return new URL(url).hostname.replace(/^www\./, "");
+  } catch {
+    return undefined;
+  }
+}
 
 export function toCard(i: ContentItem): CardItem {
   const base = {
@@ -77,7 +71,13 @@ export function toCard(i: ContentItem): CardItem {
         depth: i.depth,
       };
     case "tool":
-      return { ...base, type: "tool", pricing: i.pricing };
+      return {
+        ...base,
+        type: "tool",
+        pricing: i.pricing,
+        license: i.license,
+        host: safeHost(i.url),
+      };
     case "command":
       return { ...base, type: "command", argumentHint: i.argumentHint };
     case "glossary":

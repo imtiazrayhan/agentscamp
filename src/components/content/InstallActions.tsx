@@ -1,55 +1,64 @@
 import { Download, ExternalLink, FileText, Github } from "lucide-react";
 import type { ContentItem } from "@/lib/content/types";
 import { contentTypes } from "@/lib/content/registry";
-import { buildArtifact, artifactFilename, cliInstallCommand } from "@/lib/seo/artifact";
+import {
+  buildArtifact,
+  artifactFilename,
+  cliInstallCommand,
+} from "@/lib/seo/artifact";
 import { AgentExport } from "./AgentExport";
 import { CopyButton } from "./CopyButton";
 import { Button } from "@/components/ui/button";
+import { Eyebrow } from "@/components/ui/eyebrow";
 import { externalLinkProps } from "@/lib/utils";
 
 function downloadHref(content: string) {
   return `data:text/markdown;charset=utf-8,${encodeURIComponent(content)}`;
 }
 
-/** "View as Markdown" — the page's clean .md twin, handy for humans and LLMs/agents. */
-function MarkdownLink({ item }: { item: ContentItem }) {
+export function MarkdownLink({ item }: { item: ContentItem }) {
   return (
     <a
       href={`${item.href}.md`}
       rel="nofollow"
-      className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground"
+      className="inline-flex items-center gap-1.5 font-mono text-xs text-muted-foreground transition-colors hover:text-foreground"
     >
-      <FileText className="size-3.5" /> View as Markdown
+      <FileText className="size-3.5" aria-hidden /> View as Markdown
     </a>
   );
 }
 
-export function InstallActions({ item }: { item: ContentItem }) {
+export function InstallActions({
+  item,
+  embedded = false,
+}: {
+  item: ContentItem;
+  /** When embedded inside the ArtifactDetail workbench header, drop the outer card frame. */
+  embedded?: boolean;
+}) {
   const def = contentTypes[item.type];
 
   if (item.type === "tool") {
     return (
-      <div className="space-y-3">
-        <div className="flex flex-wrap gap-2">
-          <Button asChild>
-            <a href={item.url} {...externalLinkProps(item.url)}>
-              Visit website <ExternalLink className="size-4" />
+      <div className="flex flex-wrap items-center gap-3">
+        <Button asChild>
+          <a href={item.url} {...externalLinkProps(item.url)}>
+            Visit website <ExternalLink className="size-4" />
+          </a>
+        </Button>
+        {item.repo && (
+          <Button asChild variant="outline">
+            <a href={item.repo} {...externalLinkProps(item.repo)}>
+              <Github className="size-4" /> Source
             </a>
           </Button>
-          {item.repo && (
-            <Button asChild variant="outline">
-              <a href={item.repo} {...externalLinkProps(item.repo)}>
-                <Github className="size-4" /> Source
-              </a>
-            </Button>
-          )}
-        </div>
+        )}
         <MarkdownLink item={item} />
       </div>
     );
   }
 
-  if (item.type === "guide" || item.type === "news") {
+  if (item.type === "guide" || item.type === "news" || item.type === "glossary") {
     return <MarkdownLink item={item} />;
   }
 
@@ -59,7 +68,20 @@ export function InstallActions({ item }: { item: ContentItem }) {
   const cliCommand = cliInstallCommand(item);
 
   return (
-    <div className="space-y-3">
+    <div
+      className={
+        embedded
+          ? "space-y-4"
+          : "space-y-4 rounded-lg border border-border bg-card p-6 shadow-card"
+      }
+    >
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <Eyebrow className="text-primary">
+          Install this {def.singular.toLowerCase()}
+        </Eyebrow>
+        <MarkdownLink item={item} />
+      </div>
+
       <div className="flex flex-wrap gap-2">
         <CopyButton
           text={file}
@@ -67,6 +89,7 @@ export function InstallActions({ item }: { item: ContentItem }) {
           label={`Copy ${def.singular.toLowerCase()} file`}
           copiedLabel="Copied!"
           eventLabel={`file:${item.type}`}
+          className="flex-1"
         />
         <Button asChild variant="outline">
           <a href={downloadHref(file)} download={filename.replace("/", "-")}>
@@ -74,48 +97,55 @@ export function InstallActions({ item }: { item: ContentItem }) {
           </a>
         </Button>
       </div>
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-        {def.installPath && (
-          <p className="text-xs text-muted-foreground">
-            Install to{" "}
-            <code className="rounded-md bg-secondary px-1 py-0.5 font-mono">
-              {def.installPath.replace("<slug>", item.slug)}
-            </code>
-          </p>
-        )}
-        <MarkdownLink item={item} />
-      </div>
-      {item.type === "agent" && (
-        <AgentExport
-          item={{
-            slug: item.slug,
-            href: item.href,
-            title: item.title,
-            description: item.description,
-            body: item.body,
-            tools: item.tools,
-          }}
-        />
+
+      {def.installPath && (
+        <p className="text-xs text-muted-foreground">
+          Save to{" "}
+          <code className="rounded-md border border-border bg-card px-1.5 py-0.5 font-mono text-foreground">
+            {def.installPath.replace("<slug>", item.slug)}
+          </code>
+        </p>
       )}
+
+      <div className="space-y-1.5 border-t border-border pt-4">
+        <span className="block font-mono text-xs text-muted-foreground">
+          Or install via CLI
+        </span>
+        <div className="flex items-center gap-1 rounded-md border border-border bg-card py-1 pl-3 pr-1 shadow-card">
+          <code className="min-w-0 flex-1 truncate font-mono text-xs text-foreground">
+            <span className="select-none text-primary">$ </span>
+            {cliCommand}
+          </code>
+          <CopyButton
+            text={cliCommand}
+            iconOnly
+            className="shrink-0 border-0 bg-transparent shadow-none hover:bg-secondary"
+            eventLabel={`cli:${item.type}`}
+          />
+        </div>
+      </div>
+
+      {item.type === "agent" && (
+        <div className="border-t border-border pt-3">
+          <AgentExport
+            item={{
+              slug: item.slug,
+              href: item.href,
+              title: item.title,
+              description: item.description,
+              body: item.body,
+              tools: item.tools,
+            }}
+          />
+        </div>
+      )}
+
       {item.type === "skill" && item.multiFile && (
         <p className="text-xs text-muted-foreground">
           This skill references additional resource files — see its source for
           the full bundle.
         </p>
       )}
-      {/* Secondary path: the npm CLI. */}
-      <div className="flex flex-wrap items-center gap-2">
-        <span className="text-xs text-muted-foreground">or via CLI:</span>
-        <code className="rounded-md bg-secondary px-3 py-2 font-mono text-xs text-foreground">
-          {cliCommand}
-        </code>
-        <CopyButton
-          text={cliCommand}
-          iconOnly
-          className="shrink-0"
-          eventLabel={`cli:${item.type}`}
-        />
-      </div>
     </div>
   );
 }

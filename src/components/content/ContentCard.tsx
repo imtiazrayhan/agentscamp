@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Clock, Wrench, ExternalLink } from "lucide-react";
+import { Clock, Wrench } from "lucide-react";
 import type { CardItem } from "@/lib/content/card";
 import { contentTypes } from "@/lib/content/registry";
 import { getColorClasses, cn } from "@/lib/utils";
@@ -8,78 +8,115 @@ import { Badge } from "@/components/ui/badge";
 import { Panel } from "@/components/ui/panel";
 import { Eyebrow } from "@/components/ui/eyebrow";
 
+function categoryLabel(item: CardItem): string | null {
+  switch (item.type) {
+    case "news":
+      return item.kind === "weekly"
+        ? "Weekly recap"
+        : item.kind === "monthly"
+          ? "Monthly recap"
+          : titleCaseLabel(item.category);
+    case "glossary":
+      return null;
+    default:
+      return item.category ? titleCaseLabel(item.category) : null;
+  }
+}
+
+function rightMeta(item: CardItem): string | null {
+  if (item.type === "tool" && item.host) return item.host;
+  if (item.type === "guide" && item.depth === "cornerstone") return "In-depth";
+  return null;
+}
+
 function Footer({ item }: { item: CardItem }) {
-  const meta = "text-xs text-muted-foreground";
+  const meta = "font-mono text-xs tabular-nums text-muted-foreground";
   switch (item.type) {
     case "agent":
       return (
-        <div className="flex items-center gap-2">
+        <div className="flex items-center justify-between gap-2">
           <Badge variant="brand" className="lowercase">
             {item.model}
           </Badge>
           {item.tools && item.tools.length > 0 && (
-            <span className={`inline-flex items-center gap-1 ${meta}`}>
-              <Wrench className="size-3" />
-              {item.tools.length}
+            <span className={cn("inline-flex items-center gap-1", meta)}>
+              <Wrench className="size-3" aria-hidden />
+              {item.tools.length} {item.tools.length === 1 ? "tool" : "tools"}
             </span>
           )}
         </div>
       );
     case "skill":
       return (
-        <div className="flex flex-wrap items-center gap-1.5">
-          {item.userInvocable && <Badge variant="outline">invocable</Badge>}
-          {item.multiFile && <Badge variant="outline">multi-file</Badge>}
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center gap-1.5">
+            {item.userInvocable && <Badge variant="subtle">invocable</Badge>}
+            {item.multiFile && <Badge variant="subtle">multi-file</Badge>}
+          </div>
           {item.version && <span className={meta}>v{item.version}</span>}
         </div>
       );
     case "guide":
       return (
-        <div className={`inline-flex items-center gap-1.5 ${meta}`}>
-          <Clock className="size-3" />
-          {item.readingTime}m read
-          {item.date && <span>· {formatDate(item.date)}</span>}
-          {item.author && <span>· {item.author}</span>}
+        <div className={cn("flex flex-wrap items-center gap-x-2 gap-y-1", meta)}>
+          <span className="inline-flex items-center gap-1">
+            <Clock className="size-3" aria-hidden />
+            {item.readingTime} min
+          </span>
+          {item.date && (
+            <>
+              <span aria-hidden>·</span>
+              <span>{formatDate(item.date)}</span>
+            </>
+          )}
+          {item.author && (
+            <>
+              <span aria-hidden>·</span>
+              <span className="font-sans">{item.author}</span>
+            </>
+          )}
         </div>
       );
-    case "tool":
+    case "tool": {
+      const pricingVariant =
+        item.pricing === "open-source" || item.pricing === "free"
+          ? "brand"
+          : item.pricing === "freemium"
+            ? "subtle"
+            : "outline";
       return (
-        <div className="flex items-center gap-2">
-          <Badge variant="brand" className="lowercase">
+        <div className="flex items-center justify-between gap-2">
+          <Badge variant={pricingVariant} className="lowercase">
             {item.pricing.replace("-", " ")}
           </Badge>
-          <span className={`inline-flex items-center gap-1 ${meta}`}>
-            <ExternalLink className="size-3" />
-            {item.category}
-          </span>
-        </div>
-      );
-    case "command":
-      return (
-        <div className={`inline-flex items-center gap-2 ${meta}`}>
-          <Badge variant="code">/{item.slug}</Badge>
-          {item.argumentHint && <span>{item.argumentHint}</span>}
-        </div>
-      );
-    case "news": {
-      const label =
-        item.kind === "weekly"
-          ? "Weekly recap"
-          : item.kind === "monthly"
-            ? "Monthly recap"
-            : titleCaseLabel(item.category);
-      return (
-        <div className="flex flex-wrap items-center gap-2">
-          <Badge variant="outline">{label}</Badge>
-          <span className={`inline-flex items-center gap-1.5 ${meta}`}>
-            {item.date && <span>{formatDate(item.date)}</span>}
-            {item.date && <span>·</span>}
-            <Clock className="size-3" />
-            {item.readingTime}m read
-          </span>
+          {item.license && (
+            <span className={cn("truncate", meta)}>{item.license}</span>
+          )}
         </div>
       );
     }
+    case "command":
+      return (
+        <div className={cn("flex flex-wrap items-center gap-2", meta)}>
+          <Badge variant="code">/{item.slug}</Badge>
+          {item.argumentHint && (
+            <span className="truncate">{item.argumentHint}</span>
+          )}
+        </div>
+      );
+    case "news":
+      return (
+        <div className={cn("flex flex-wrap items-center gap-x-2 gap-y-1", meta)}>
+          {item.date && <span>{formatDate(item.date)}</span>}
+          {item.date && <span aria-hidden>·</span>}
+          <span className="inline-flex items-center gap-1">
+            <Clock className="size-3" aria-hidden />
+            {item.readingTime} min
+          </span>
+        </div>
+      );
+    case "glossary":
+      return null;
   }
 }
 
@@ -88,40 +125,70 @@ export function ContentCard({
   showType = true,
 }: {
   item: CardItem;
-  /** The type eyebrow only carries information on mixed-type grids. */
   showType?: boolean;
 }) {
   const def = contentTypes[item.type];
   const Icon = def.icon;
   const accent = getColorClasses(item.type);
+  const category = categoryLabel(item);
+  const rightTag = rightMeta(item);
   const footer = Footer({ item });
 
   return (
     <Panel
       variant="interactive"
-      padding="sm"
-      className="group relative flex flex-col has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-ring has-[a:focus-visible]:ring-offset-2 has-[a:focus-visible]:ring-offset-background"
+      padding="md"
+      className="group relative flex h-full flex-col has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-ring has-[a:focus-visible]:ring-offset-2 has-[a:focus-visible]:ring-offset-background"
     >
-      {showType && (
-        <Eyebrow as="div" className="mb-3 flex items-center gap-1.5">
-          <Icon className={cn("size-3.5", accent.text)} />
-          {def.singular}
-        </Eyebrow>
+      {(showType || category || rightTag) && (
+        <div className="mb-3 flex items-center justify-between gap-2">
+          <Eyebrow as="div" className="flex min-w-0 items-center gap-1.5">
+            {showType ? (
+              <>
+                <Icon
+                  className={cn("size-3.5 shrink-0", accent.text)}
+                  aria-hidden
+                />
+                <span className="shrink-0">{def.singular}</span>
+                {category && (
+                  <>
+                    <span aria-hidden>·</span>
+                    <span className="truncate">{category}</span>
+                  </>
+                )}
+              </>
+            ) : (
+              <span className="truncate">{category}</span>
+            )}
+          </Eyebrow>
+          {rightTag && (
+            <span
+              className={cn(
+                "shrink-0 font-mono text-xs",
+                item.type === "guide" ? "text-primary" : "text-muted-foreground",
+              )}
+            >
+              {rightTag}
+            </span>
+          )}
+        </div>
       )}
 
-      <h3 className="font-semibold leading-snug tracking-tight">
+      <h3 className="text-base font-semibold leading-snug tracking-tight text-foreground">
         <Link
           href={item.href}
-          className="before:absolute before:inset-0 focus-visible:outline-none group-hover:text-primary"
+          className="transition-colors before:absolute before:inset-0 focus-visible:outline-none group-hover:text-primary"
         >
           {item.title}
         </Link>
       </h3>
-      <p className="mt-1 line-clamp-2 text-sm text-muted-foreground">
+      <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-muted-foreground">
         {item.description}
       </p>
 
-      {footer && <div className="mt-auto pt-4">{footer}</div>}
+      {footer && (
+        <div className="mt-auto border-t border-border pt-3">{footer}</div>
+      )}
     </Panel>
   );
 }

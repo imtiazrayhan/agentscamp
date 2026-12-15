@@ -10,32 +10,31 @@ export function NavLinks({ items }: { items: NavItem[] }) {
   const pathname = usePathname();
 
   return (
-    // From lg: the row needs ~896px, and between md (768) and that it pushed
-    // Search off-screen. The drawer covers below lg.
-    <nav className="ml-6 hidden items-center gap-1 lg:flex">
-      {items.map((item) =>
-        item.children?.length ? (
+    <nav
+      aria-label="Primary"
+      className="ml-6 hidden items-center gap-1 lg:flex"
+    >
+      {items.map((item) => {
+        const isActive =
+          pathname === item.href || pathname.startsWith(`${item.href}/`);
+        return item.children?.length ? (
           <NavMenu key={item.href} item={item} />
         ) : (
           <Link
             key={item.href}
             href={item.href}
-            aria-current={
-              pathname === item.href || pathname.startsWith(`${item.href}/`)
-                ? "page"
-                : undefined
-            }
+            aria-current={isActive ? "page" : undefined}
             className={cn(
-              "whitespace-nowrap rounded-md px-2.5 py-1.5 text-sm font-medium transition-colors hover:text-foreground",
-              pathname === item.href || pathname.startsWith(`${item.href}/`)
-                ? "text-foreground"
-                : "text-muted-foreground",
+              "whitespace-nowrap rounded-md px-3 py-1.5 text-sm font-medium transition-colors",
+              isActive
+                ? "bg-secondary text-foreground"
+                : "text-muted-foreground hover:bg-secondary hover:text-foreground",
             )}
           >
             {item.label}
           </Link>
-        ),
-      )}
+        );
+      })}
     </nav>
   );
 }

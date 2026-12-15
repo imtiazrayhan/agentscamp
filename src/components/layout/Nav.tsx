@@ -15,9 +15,13 @@ export function Nav() {
   const items = buildNav(counts, roleCounts);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-background/85 backdrop-blur">
-      <Container className="flex items-center gap-3 py-3">
-        <Link href="/" aria-label="AgentsCamp home" className="text-base">
+    <header className="sticky top-0 z-40 border-b border-border bg-background/90 backdrop-blur-md">
+      <Container className="flex h-16 items-center gap-4">
+        <Link
+          href="/"
+          aria-label="AgentsCamp home"
+          className="shrink-0 text-base transition-opacity hover:opacity-85"
+        >
           <Logo />
         </Link>
 

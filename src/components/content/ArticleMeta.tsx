@@ -1,20 +1,13 @@
 import Link from "next/link";
 import { formatDate, pageDates } from "@/lib/format";
 
-/**
- * The guide byline. Previously the author rendered as a grey outline Badge next
- * to a reading-time Badge — but the site's E-E-A-T rests on a named author, and
- * `authorNode()` in lib/seo/jsonld.ts emits a Person with url /about#who-writes-this.
- * This makes the visible byline and the structured data agree.
- */
 export function ArticleMeta({
   author,
   date,
   updated,
   reviewed,
   readingTime,
-  cornerstone = false,
-  badge,
+  actions,
 }: {
   author?: string;
   date?: string;
@@ -23,54 +16,81 @@ export function ArticleMeta({
   readingTime: number;
   cornerstone?: boolean;
   badge?: string;
+  actions?: React.ReactNode;
 }) {
   const dates = pageDates({ date, updated, reviewed });
+  const initials = author
+    ? author
+        .split(/\s+/)
+        .map((w) => w[0])
+        .join("")
+        .slice(0, 2)
+    : null;
+
   const items: React.ReactNode[] = [];
   if (author)
     items.push(
-      <>
-        By{" "}
-        <Link
-          href="/about#who-writes-this"
-          className="font-medium text-foreground hover:underline"
-        >
-          {author}
-        </Link>
-      </>,
+      <span className="inline-flex items-center gap-2">
+        {initials && (
+          <span
+            aria-hidden
+            className="inline-flex size-6 shrink-0 items-center justify-center rounded-full border border-primary-border bg-primary-soft font-serif text-xs font-medium text-primary"
+          >
+            {initials}
+          </span>
+        )}
+        <span>
+          By{" "}
+          <Link
+            href="/about#who-writes-this"
+            className="font-medium text-foreground underline decoration-border-strong underline-offset-4 transition-colors hover:text-primary hover:decoration-primary"
+          >
+            {author}
+          </Link>
+        </span>
+      </span>,
     );
   if (dates.date)
     items.push(
       <>
         {dates.label}{" "}
-        <time dateTime={dates.date}>{formatDate(dates.date)}</time>
+        <time dateTime={dates.date} className="font-mono text-xs">
+          {formatDate(dates.date)}
+        </time>
       </>,
     );
   if (dates.reviewed)
     items.push(
       <>
         Reviewed{" "}
-        <time dateTime={dates.reviewed}>{formatDate(dates.reviewed)}</time>
+        <time dateTime={dates.reviewed} className="font-mono text-xs">
+          {formatDate(dates.reviewed)}
+        </time>
       </>,
     );
-  items.push(<>{readingTime} min read</>);
-  if (badge) items.push(<span className="text-foreground">{badge}</span>);
-  else if (cornerstone)
-    items.push(<span className="text-foreground">In-depth guide</span>);
+  items.push(
+    <span className="font-mono text-xs tabular-nums">
+      {readingTime} min read
+    </span>,
+  );
 
-  // Each separator travels with the item after it, so a wrapped line on a
-  // phone never ends on a dangling "·".
   return (
-    <p className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted-foreground">
-      {items.map((item, i) => (
-        <span key={i} className="whitespace-nowrap">
-          {i > 0 && (
-            <span aria-hidden className="mr-2">
-              ·
+    <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-border pt-4 text-sm text-muted-foreground">
+      <div className="overflow-hidden">
+        <div className="-ml-4 flex flex-wrap items-center gap-y-2">
+          {items.map((item, i) => (
+            <span
+              key={i}
+              className="relative whitespace-nowrap pl-4 before:absolute before:left-1.5 before:text-border-strong before:content-['·']"
+            >
+              {item}
             </span>
-          )}
-          {item}
-        </span>
-      ))}
-    </p>
+          ))}
+        </div>
+      </div>
+      {actions && (
+        <div className="flex flex-wrap items-center gap-3">{actions}</div>
+      )}
+    </div>
   );
 }

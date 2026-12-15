@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Newsreader } from "next/font/google";
 import "./globals.css";
 import { site } from "@/lib/site";
 import { agentSearchMeta } from "@/lib/seo/agent-search";
@@ -12,14 +12,23 @@ import { Container } from "@/components/ui/container";
 import { SearchProvider } from "@/components/search/SearchProvider";
 import { Toaster } from "sonner";
 
-const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
-// Mono sets the wordmark and the small box labels on every page, but none of
-// the LCP text, so it is not preloaded: a preload would compete with the body
-// font, and next/font's metric-adjusted fallback keeps the swap from shifting.
+const newsreader = Newsreader({
+  variable: "--font-newsreader",
+  subsets: ["latin"],
+  style: ["normal", "italic"],
+  display: "swap",
+});
+const geistSans = Geist({
+  variable: "--font-geist-sans",
+  subsets: ["latin"],
+  display: "swap",
+});
+// Mono sets the wordmark, code, and micro-labels; not LCP text so skip preload.
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
   preload: false,
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -68,7 +77,9 @@ export default function RootLayout({
 
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
+      <body
+        className={`${newsreader.variable} ${geistSans.variable} ${geistMono.variable} antialiased`}
+      >
         <script
           defer
           src="https://collect.trimstats.com/t.js"

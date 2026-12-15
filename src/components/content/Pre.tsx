@@ -1,27 +1,43 @@
 "use client";
 
-import { useRef } from "react";
+import { isValidElement, useRef } from "react";
 import { CopyButton } from "./CopyButton";
 import { cn } from "@/lib/utils";
+
+interface PreProps extends React.HTMLAttributes<HTMLPreElement> {
+  "data-language"?: string;
+}
 
 export function Pre({
   className,
   children,
+  "data-language": dataLanguage,
   ...props
-}: React.HTMLAttributes<HTMLPreElement>) {
+}: PreProps) {
   const ref = useRef<HTMLPreElement>(null);
+  const childLang = isValidElement<{ "data-language"?: string }>(children)
+    ? children.props["data-language"]
+    : undefined;
+  const language = dataLanguage ?? childLang;
+
   return (
-    <div className="group relative my-4">
-      <CopyButton
-        iconOnly
-        eventLabel="code_block"
-        getText={() => ref.current?.textContent ?? ""}
-        className="absolute right-2 top-2 z-10 opacity-100 transition-opacity sm:opacity-70 sm:group-hover:opacity-100 sm:focus-visible:opacity-100"
-      />
+    <div className="prose-code-block my-6 overflow-hidden rounded-lg border border-border bg-card shadow-card">
+      <div className="flex items-center justify-between gap-2 border-b border-border bg-secondary px-4 py-2">
+        <span className="font-mono text-xs text-muted-foreground">
+          {language && language !== "plaintext" ? language : "code"}
+        </span>
+        <CopyButton
+          label="Copy"
+          copiedLabel="Copied"
+          eventLabel="code_block"
+          getText={() => ref.current?.textContent ?? ""}
+          className="h-8 border-border bg-card px-2.5 text-xs shadow-none"
+        />
+      </div>
       <pre
         ref={ref}
         className={cn(
-          "overflow-x-auto rounded-lg bg-card p-4 text-sm leading-relaxed",
+          "!my-0 !rounded-none !border-0 !bg-card overflow-x-auto p-4 text-sm leading-relaxed",
           className,
         )}
         {...props}

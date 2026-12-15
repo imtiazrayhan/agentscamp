@@ -1,8 +1,9 @@
 import { cn } from "@/lib/utils";
 
 /**
- * The one page-width rule. Every full-width band (nav, main, footer) wraps its
- * content in this so the site has a single measure to change.
+ * The one page-width rule across nav, main, and footer. Wide enough for
+ * balanced 3-column editorial grids and comfortable reading + sticky rail
+ * layouts without stranding whitespace.
  */
 export function Container({
   className,
@@ -12,7 +13,9 @@ export function Container({
   children: React.ReactNode;
 }) {
   return (
-    <div className={cn("mx-auto w-full max-w-6xl px-4 sm:px-6", className)}>
+    <div
+      className={cn("mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8", className)}
+    >
       {children}
     </div>
   );

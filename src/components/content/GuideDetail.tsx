@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import { Markdown } from "./Markdown";
 import { Breadcrumbs } from "./Breadcrumbs";
 import { RelatedItems } from "./RelatedItems";
@@ -9,17 +11,20 @@ import { MobileToc } from "./MobileToc";
 import { ArticleMeta } from "./ArticleMeta";
 import { FiledUnder } from "./FiledUnder";
 import { AuthorBox } from "./AuthorBox";
-import { StepsAtAGlance, KeyTakeaways } from "./ArticleBoxes";
+import { ExecutiveBrief, StepsAtAGlance } from "./ArticleBoxes";
 import { GuideInstallStrip } from "./GuideInstallStrip";
 import { GuideWidget } from "./GuideWidget";
 import { DigestSignup } from "@/components/sections/DigestSignup";
 import { extractToc } from "@/lib/toc";
 import { breadcrumbsFor, graphFor, jsonLdHtml } from "@/lib/seo/jsonld";
 import { canonicalUrl } from "@/lib/seo/artifact";
+import { categoryCollection } from "@/lib/seo/collections";
+import { titleCaseLabel } from "@/lib/format";
 import type { GuideItem, ContentItem } from "@/lib/content/types";
 import { sectionHeading } from "@/components/ui/typography";
+import { Badge } from "@/components/ui/badge";
+import { Panel } from "@/components/ui/panel";
 import { externalLinkProps } from "@/lib/utils";
-import { PageHeader } from "./PageHeader";
 import { SponsorCard, SponsorSlot } from "@/components/sponsors/SponsorSlot";
 import { resolveSponsor } from "@/lib/sponsors";
 
@@ -27,7 +32,7 @@ function Sources({ sources }: { sources: GuideItem["sources"] }) {
   if (!sources.length) return null;
   return (
     <section
-      className="mt-8"
+      className="mt-12 border-t border-border pt-8"
       aria-labelledby="sources-heading"
     >
       <h2 id="sources-heading" className={sectionHeading}>
@@ -36,31 +41,40 @@ function Sources({ sources }: { sources: GuideItem["sources"] }) {
       <p className="mt-2 text-sm text-muted-foreground">
         Primary documentation used to verify this guide.
       </p>
-      <ul className="mt-4 space-y-2 text-sm">
-        {sources.map((source) => (
-          <li key={source.url}>
-            <a
-              href={source.url}
-              {...externalLinkProps(source.url, { vouch: true })}
-              className="font-medium text-primary hover:underline"
-            >
-              {source.title}
-            </a>{" "}
-            <span className="text-muted-foreground">— {source.publisher}</span>
-          </li>
-        ))}
-      </ul>
+      <Panel variant="raised" padding="none" className="mt-4 overflow-hidden">
+        <ul className="divide-y divide-border text-sm">
+          {sources.map((source) => (
+            <li key={source.url}>
+              <a
+                href={source.url}
+                {...externalLinkProps(source.url, { vouch: true })}
+                className="group flex items-baseline justify-between gap-4 px-4 py-3 transition-colors hover:bg-background"
+              >
+                <span className="min-w-0">
+                  <span className="font-medium text-foreground transition-colors group-hover:text-primary">
+                    {source.title}
+                  </span>
+                  <span className="ml-2 font-mono text-xs text-muted-foreground">
+                    {source.publisher}
+                  </span>
+                </span>
+                <ArrowUpRight
+                  className="size-3.5 shrink-0 text-muted-foreground transition-colors group-hover:text-primary"
+                  aria-hidden
+                />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </Panel>
     </section>
   );
 }
 
 /**
- * The long-form article template. Split out of the old six-type DetailView
- * because a guide is a different document from an installable's spec sheet:
- * byline, reading measure, contents, standfirst and share placement all differ.
- *
- * JSON-LD (`graphFor`) and breadcrumbs are carried over verbatim — that is where
- * the SEO lives and it is entirely type-driven.
+ * Long-form editorial guide template. Full-width editorial masthead above a
+ * 2-column reading grid (44rem text measure with wide-breakout tables/code
+ * beside a sticky 18rem TOC + sponsor rail).
  */
 export function GuideDetail({
   item,
@@ -82,6 +96,8 @@ export function GuideDetail({
   };
   const railCampaign = resolveSponsor("rail", sponsorContext);
   const showRail = withToc || Boolean(railCampaign);
+  const hasIndexableCategory =
+    Boolean(item.category) && !categoryCollection("guide", item.category)?.noindex;
 
   return (
     <article>
@@ -91,43 +107,63 @@ export function GuideDetail({
       />
       <Breadcrumbs items={breadcrumbsFor(item)} />
 
-      {/* No type/category kicker here — the breadcrumb directly above already
-          reads Home > Guides > Getting Started > Title. */}
-      <PageHeader
-        className="measure"
-        title={item.title}
-        lead={item.description}
-      >
+      {/* Full-width editorial masthead */}
+      <header className="mb-8 border-b border-border pb-6">
+        <div className="mb-4 flex flex-wrap items-center gap-2">
+          {hasIndexableCategory ? (
+            <Badge variant="neutral" size="sm" asChild>
+              <Link
+                href={`/guides/${item.category}`}
+                className="hover:border-primary-border hover:bg-primary-soft hover:text-primary"
+              >
+                {titleCaseLabel(item.category)}
+              </Link>
+            </Badge>
+          ) : (
+            <Badge variant="subtle" size="sm">
+              {titleCaseLabel(item.category)}
+            </Badge>
+          )}
+          {item.depth === "cornerstone" && (
+            <Badge variant="brand" size="sm">
+              In-depth guide
+            </Badge>
+          )}
+        </div>
+
+        <h1 className="max-w-4xl font-serif text-3xl font-medium leading-[1.1] tracking-[-0.025em] text-foreground sm:text-4xl lg:text-5xl">
+          {item.title}
+        </h1>
+
+        <p className="mt-4 max-w-4xl text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg">
+          {item.description}
+        </p>
+
         <ArticleMeta
           author={item.author}
           date={item.date}
           updated={item.updated}
           reviewed={item.reviewed}
           readingTime={item.readingTime}
-          cornerstone={item.depth === "cornerstone"}
+          actions={<InstallActions item={item} />}
         />
-      </PageHeader>
+      </header>
 
       <div
         className={
           showRail
-            ? "lg:grid lg:grid-cols-[minmax(0,41rem)_18rem] lg:justify-between lg:gap-12"
-            : undefined
+            ? "lg:grid lg:grid-cols-[minmax(0,1fr)_17rem] lg:gap-8 xl:grid-cols-[minmax(0,1fr)_18rem] xl:gap-12"
+            : "max-w-4xl"
         }
       >
-        <div className="min-w-0 measure">
+        <div className="min-w-0">
           <MobileToc items={toc} />
 
-          {item.summary && (
-            <p className="mb-8 text-lg leading-relaxed text-foreground">
-              {item.summary}
-            </p>
-          )}
-
+          <ExecutiveBrief
+            summary={item.summary}
+            takeaways={item.keyTakeaways}
+          />
           <StepsAtAGlance steps={item.howtoSteps} />
-          {item.keyTakeaways.length > 0 && (
-            <KeyTakeaways items={item.keyTakeaways} />
-          )}
           {installables.length > 0 && (
             <GuideInstallStrip items={installables} />
           )}
@@ -135,8 +171,12 @@ export function GuideDetail({
 
           {item.body && <Markdown source={item.body} />}
 
-          <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
-            <ShareRow url={canonicalUrl(item)} title={item.title} />
+          <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-border pt-6">
+            <ShareRow
+              url={canonicalUrl(item)}
+              title={item.title}
+              contentType="guide"
+            />
             <InstallActions item={item} />
           </div>
 
@@ -144,6 +184,7 @@ export function GuideDetail({
             source="guide-detail"
             feedHref="/guides/feed.xml"
             feedLabel="Guides RSS"
+            layout="horizontal"
             className="mt-8"
           />
 
@@ -160,9 +201,8 @@ export function GuideDetail({
 
         {showRail && (
           <aside className="hidden lg:block">
-            {/* max-h + overflow: the longest guide has 20 headings, which
-                overflowed a short viewport with no way to reach the rest. */}
-            <div className="sticky top-24 max-h-[calc(100vh-8rem)] space-y-6 overflow-y-auto overscroll-contain pr-2">
+            <div className="sticky top-24 max-h-[calc(100vh-8rem)] space-y-6 overflow-y-auto overscroll-contain pr-1">
+              {withToc && <Toc items={toc} />}
               {railCampaign && (
                 <SponsorCard
                   slot="rail"
@@ -170,7 +210,6 @@ export function GuideDetail({
                   layout="rail"
                 />
               )}
-              {withToc && <Toc items={toc} />}
             </div>
           </aside>
         )}

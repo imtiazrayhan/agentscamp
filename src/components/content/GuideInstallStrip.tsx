@@ -13,7 +13,7 @@ function InstallRow({ item }: { item: ContentItem }) {
   const cmd = cliInstallCommand(item);
   const typeLabel = contentTypes[item.type].singular;
   return (
-    <li className="flex flex-wrap items-center justify-between gap-2 py-2 first:pt-0 last:pb-0">
+    <li className="flex flex-wrap items-center justify-between gap-2 py-3 first:pt-0 last:pb-0">
       <div className="min-w-0 flex-1">
         <div className="flex items-baseline gap-2">
           <Link
@@ -22,7 +22,7 @@ function InstallRow({ item }: { item: ContentItem }) {
           >
             {item.title}
           </Link>
-          <span className="shrink-0 text-xs text-muted-foreground">
+          <span className="shrink-0 font-mono text-xs text-muted-foreground">
             {typeLabel}
           </span>
         </div>
@@ -40,11 +40,6 @@ function InstallRow({ item }: { item: ContentItem }) {
   );
 }
 
-/**
- * Inline one-click CLI install strip for guides that recommend AgentsCamp
- * skills, agents, or commands. Surfaces install commands early in the article
- * (where readers actually are) without repeating raw markdown across guides.
- */
 export function GuideInstallStrip({ items }: { items: ContentItem[] }) {
   if (!items.length) return null;
 
@@ -53,11 +48,11 @@ export function GuideInstallStrip({ items }: { items: ContentItem[] }) {
   const bundleCmd = items.map(cliInstallCommand).join("\n");
 
   return (
-    <Panel variant="recessed" className="mb-6">
-      <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+    <Panel variant="raised" padding="md" className="mb-6">
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-border pb-3">
         <div className="flex items-center gap-2">
           <Terminal className="size-4 text-primary" aria-hidden />
-          <Eyebrow>Install from this guide</Eyebrow>
+          <Eyebrow className="text-primary">Install from this guide</Eyebrow>
         </div>
         {items.length > 1 && (
           <CopyButton
@@ -69,19 +64,19 @@ export function GuideInstallStrip({ items }: { items: ContentItem[] }) {
         )}
       </div>
 
-      <ul className="divide-y divide-border/70">
+      <ul className="divide-y divide-border">
         {visible.map((it) => (
           <InstallRow key={it.href} item={it} />
         ))}
       </ul>
 
       {rest.length > 0 && (
-        <details className="mt-3 border-t border-border/70 pt-2.5">
+        <details className="mt-3 border-t border-border pt-3">
           <summary className="cursor-pointer select-none text-xs font-medium text-primary hover:underline">
             Show {rest.length} more installable{rest.length === 1 ? "" : "s"} in
             this guide
           </summary>
-          <ul className="mt-2 divide-y divide-border/70">
+          <ul className="mt-3 divide-y divide-border">
             {rest.map((it) => (
               <InstallRow key={it.href} item={it} />
             ))}
@@ -89,12 +84,13 @@ export function GuideInstallStrip({ items }: { items: ContentItem[] }) {
         </details>
       )}
 
-      <p className="mt-3 text-xs text-muted-foreground">
-        Installs into <code className="font-mono">.claude/</code> (pass{" "}
-        <code className="font-mono">-g</code> for user scope).{" "}
+      <p className="mt-4 border-t border-border pt-3 text-xs text-muted-foreground">
+        Installs into <code className="font-mono text-foreground">.claude/</code>{" "}
+        (pass <code className="font-mono text-foreground">-g</code> for user
+        scope).{" "}
         <Link
           href="/how-to-use#cli"
-          className="text-foreground underline underline-offset-4 hover:text-primary"
+          className="font-medium text-foreground underline underline-offset-4 hover:text-primary"
         >
           CLI docs
         </Link>

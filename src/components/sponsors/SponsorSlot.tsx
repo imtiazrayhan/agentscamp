@@ -122,11 +122,11 @@ export function SponsorCard({
     );
   }
 
-  // Horizontal card for "strip" (full container width) and "measure" (656px article-end).
+  // Horizontal card for "strip" (full container width) and "measure" (fills its article column).
   return (
     <aside
       aria-label={isPaid ? `Sponsor: ${campaign.brand}` : disclosure}
-      className={cn(layout === "measure" && "measure", className)}
+      className={cn(className)}
     >
       <Panel variant="raised" padding="sm">
         {campaign.banner && campaign.imageOnly ? (
