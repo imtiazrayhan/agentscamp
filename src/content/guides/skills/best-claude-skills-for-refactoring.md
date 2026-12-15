@@ -3,28 +3,30 @@ title: "10 Best Claude Skills for Refactoring"
 description: "Compare Claude skills and commands for clean-code passes, renames, module splits, dead code, upgrades, import cycles, flags, strict types, and migrations."
 author: "Imtiaz Rayhan"
 date: "2026-09-11"
+updated: "2026-12-15"
+reviewed: "2026-12-15"
 color: "green"
 topics: ["coding-languages", "architecture"]
 audience: ["developers"]
 tags: ["claude-skills", "refactoring", "clean-code", "technical-debt", "code-quality", "best-of"]
 seoTitle: "10 Best Claude Skills for Refactoring"
-seoDescription: "The best Claude refactoring and clean-code skills: behavior-preserving cleanup, safe renames, module splits, dead code, import cycles, and strict types."
-summary: "Start with the refactor command for a behavior-preserving clean-code pass and rename-symbol for safe renames. Add extract-module for overgrown files and dead-code-finder for cleanup, then reach for the specialist skills (upgrades, import cycles, stale flags, strict types, strangler-fig migrations, monorepo boundaries) as that debt appears."
+seoDescription: "Compare 10 Claude refactoring skills and commands by tool permissions, failure modes, and static-analysis loops: renames, splits, dead code, and types."
+summary: "Vague cleanup prompts cause silent behavior drift, false-positive deletions, and giant unreviewable diffs. Match the smell to the right scoped skill or command: all ten add only ~837 tokens to startup context and separate full test-loop runners from edit-only and read-only planners."
 keyTakeaways:
-  - "The refactor command records a green test baseline first, and it and rename-symbol treat a changed assertion as proof that behavior moved, not as something to update."
-  - "Split files by cohesion and a narrow interface, not by line count, and move shared types into a leaf module first so the split does not create import cycles."
-  - "Static analysis misses dynamic imports, reflection, framework entry points, and public APIs, so dead code and stale flags are removed one item at a time with the build and tests after each."
-  - "Map an import cycle with a tool such as madge, then break the edge that carries the fewest extractable symbols; deferring the import stops the crash but leaves the cycle."
-  - "Large restructurings stay shippable only in small steps: one major version per commit for upgrades, and a runtime seam you can flip back for legacy replacement."
+  - "All ten refactoring commands and skills combined add only ~837 tokens of startup metadata; full bodies (~1,155–1,944 tokens) load only when triggered."
+  - "Check tool permissions before delegating: four items include both Edit and Bash to run the build/test loop themselves, three are Edit-only (so you or a hook must run verification), and three omit Edit/Write entirely to act as safe analyzers or planners first."
+  - "Never accept a refactoring diff where a test assertion changed alongside the code—both refactor and rename-symbol treat a modified test assertion as proof that behavior shifted."
+  - "Static dead-code scanners miss dynamic template imports, Next.js file-system routes, reflection, and published exports; remove one candidate per commit and re-run build and tests after each."
+  - "Break import cycles by mapping them with madge or dpdm and extracting a leaf module—not by dumping files into a shared/ folder or silencing errors with lazy require()."
 faq:
   - q: "Is there a clean code skill for Claude?"
-    a: "The closest match in the AgentsCamp library is the refactor slash command. It targets the classic clean-code smells (vague names, duplication, long functions, deep nesting, dead code) while keeping behavior identical and re-running tests after each step. For file-level structure add extract-module, and to delegate a larger cleanup use the refactoring-specialist agent."
+    a: "Start with the refactor slash command. It establishes a green test baseline first, targets named smells (deep nesting, duplication, vague identifiers, mixed abstraction levels) one transformation at a time, and reverts if tests fail. Add extract-module for overgrown files, or invoke the refactoring-specialist subagent when you want an isolated multi-step cleanup."
   - q: "What is the best Claude refactoring skill?"
-    a: "It depends on the smell. Use extract-module for an overgrown file, circular-dependency-breaker for import cycles, dead-code-finder for unused exports and dependencies, and type-coverage-improver to reach TypeScript strict mode one flag at a time."
-  - q: "Can a Claude agent refactor code without breaking it?"
-    a: "The refactoring-specialist subagent works from a green test baseline, applies one named refactoring at a time, and re-runs the tests after every step, reverting any step that turns them red. If there are no tests and no fast way to add a characterization test, it flags the risk and stops before refactoring."
+    a: "Match the specific failure mode rather than asking for a general cleanup. Use extract-module for god files, circular-dependency-breaker for load-order undefined crashes, dead-code-finder for unused exports and dependencies, feature-flag-retirer for settled rollouts, and type-coverage-improver to reach TypeScript strict mode without a 400-error diff."
+  - q: "Why do some refactoring skills omit Bash or Edit from allowed-tools?"
+    a: "To match blast radius to the job. Planners and auditors (dependency-upgrade-planner, monorepo-boundary-auditor) intentionally omit Edit and Write so an audit cannot mutate your tree. Edit-only skills (extract-module, feature-flag-retirer, strangler-fig-migrator) omit Bash so Claude cannot run arbitrary shell commands without explicit approval—pair them with a manual test step or a PostToolUse hook."
   - q: "Why not use find-and-replace to rename a symbol?"
-    a: "A blind replace also changes substrings and unrelated symbols with the same name, such as user inside username or currentUser. The rename-symbol command matches whole words, checks each hit against the definition's scope, prefers language-server rename, and finishes with typecheck, build, and tests."
+    a: "Project-wide string replace mangles substrings (user inside username), same-name locals in other scopes, and wire contracts like JSON keys or DI tokens. The rename-symbol command inspects definition scope, prefers language-server rename when available, leaves serialized wire names intact unless instructed, and verifies with typecheck, build, and tests."
 related: ["guide:best-claude-skills-for-code-review", "guide:best-claude-skills-2026", "command:refactor", "skill:extract-module", "skill:dead-code-finder", "skill:circular-dependency-breaker"]
 sources:
   - title: "Extend Claude with skills"
@@ -47,90 +49,127 @@ sources:
     publisher: "martinfowler.com"
 ---
 
-The best Claude refactoring skill depends on the smell, not on how bad the code looks. A muddled function, a misleading name, a 1,200-line file, an import cycle, a stale flag, and a loosely typed codebase each need a different procedure, and a vague "clean this up" prompt tends to change behavior along with structure.
+Telling a coding agent to "clean up this module" produces four predictable bugs in real codebases: it quietly rewrites a failing unit test to match a broken refactor; it deletes a file-system route or dynamic `import(\`./handlers/\${name}\`)` that static search couldn't trace; it breaks an import cycle by stuffing unrelated code into a `shared/` junk drawer; or it flips TypeScript `--strict` on all at once and papers over 200 compiler errors with `as any`.
 
-The picks below start with the refactors developers run every week and end with system-level restructuring. Two are slash commands; the other eight are skills.
+The ten installable slash commands and skills below prevent those failure modes by pairing each smell with a deterministic tool (`knip`, `madge`, `tsc --noEmit`, `gopls rename`, lockfile audits) and strict guardrails on what Claude is allowed to mutate. Two are slash commands for weekly inner-loop edits; eight are specialized skills for heavier structural debt.
 
-Scope note: the ten installable skills and slash commands below are curated from AgentsCamp's open-source catalog for [Anthropic's Claude Code skills format](https://code.claude.com/docs/en/skills), alongside Anthropic's first-party examples in [anthropics/skills](https://github.com/anthropics/skills).
+Scope note: all ten items below come from AgentsCamp's open-source catalog built for [Anthropic's Claude Code skills format](https://code.claude.com/docs/en/skills), alongside Anthropic's reference examples in [anthropics/skills](https://github.com/anthropics/skills).
 
-| Skill | Best for | Typical artifact | Writes files? |
-| --- | --- | --- | --- |
-| [refactor](/commands/refactor/refactor) (command) | A clean-code pass on one target | Small refactorings, tests green | Yes |
-| [rename-symbol](/commands/refactor/rename-symbol) (command) | Renaming across the project | Scoped edits, file renames | Yes |
-| [extract-module](/skills/refactor/extract-module) | Splitting an overgrown file | Boundary map and move plan | Yes |
-| [dead-code-finder](/skills/refactor/dead-code-finder) | Unused exports, files, deps | Verified removals | Yes, one at a time |
-| [dependency-upgrade-planner](/skills/refactor/dependency-upgrade-planner) | Majors-behind dependencies | Version path and plan | No |
-| [circular-dependency-breaker](/skills/refactor/circular-dependency-breaker) | Import cycles | Cycle diagram and fix | Yes |
-| [feature-flag-retirer](/skills/refactor/feature-flag-retirer) | Stale feature flags | Per-flag removal record | Yes |
-| [type-coverage-improver](/skills/refactor/type-coverage-improver) | Reaching TypeScript strict | Flag-by-flag plan and fixes | Yes |
-| [strangler-fig-migrator](/skills/refactor/strangler-fig-migrator) | Replacing a legacy module | Seam and slice plan | Mostly plans |
-| [monorepo-boundary-auditor](/skills/workflow/monorepo-boundary-auditor) | Package boundaries | Findings and repair plan | No |
+## Tool permissions and context cost at a glance
 
-## 1. refactor: run a behavior-preserving clean-code pass
+Measured directly across AgentsCamp's ten refactoring files as of December 2026 (~4 bytes per token), installing the entire stack adds only **~837 tokens** of startup metadata (`~782` tokens across the eight skills plus `~55` tokens for the two slash commands). Full bodies (`~1,155` to `~1,944` tokens each) load only when triggered.
 
-[refactor](/commands/refactor/refactor) is the command to reach for when a file or function works but reads badly. It first runs the relevant tests to record a passing baseline; if nothing covers the target, it says so and adds a minimal characterization test or asks how to proceed. It then targets named smells: vague identifiers, duplication, long functions, deep nesting, dead code, and mixed levels of abstraction.
+More operationally useful is checking each item's `allowed-tools` boundary before running it on a sensitive repo:
 
-Each change is one focused transformation, such as replacing nested conditionals with guard clauses, followed by a test run. It stops and reports a genuine bug instead of silently fixing it, and treats any test that had to change as evidence that behavior changed.
+| Item | Best for | `allowed-tools` scope | Permission class | Body size |
+| --- | --- | --- | --- | --- |
+| [refactor](/commands/refactor/refactor) (cmd) | Clean-code pass on one target | `Read, Grep, Glob, Edit, Write, Bash` | Edit + self-verifying test loop | ~1,267 tok |
+| [rename-symbol](/commands/refactor/rename-symbol) (cmd) | Scoped cross-repo renames | `Read, Grep, Glob, Edit, Bash` | Edit + self-verifying test loop | ~1,905 tok |
+| [extract-module](/skills/refactor/extract-module) | Splitting an overgrown file | `Read, Grep, Glob, Edit` | Edit-only (no `Bash`) | ~1,417 tok |
+| [dead-code-finder](/skills/refactor/dead-code-finder) | Unused exports, files, deps | `Read, Grep, Glob, Bash` | Analyzer + shell-gated cleanup | ~1,155 tok |
+| [dependency-upgrade-planner](/skills/refactor/dependency-upgrade-planner) | Majors-behind upgrades | `Read, Grep, Glob, Bash` | Read-only planner (no `Edit`) | ~1,452 tok |
+| [circular-dependency-breaker](/skills/refactor/circular-dependency-breaker) | Breaking import cycles | `Read, Grep, Glob, Edit, Bash` | Edit + self-verifying cycle check | ~1,618 tok |
+| [feature-flag-retirer](/skills/refactor/feature-flag-retirer) | Removing settled flags | `Read, Grep, Glob, Edit` | Edit-only (no `Bash`) | ~1,290 tok |
+| [type-coverage-improver](/skills/refactor/type-coverage-improver) | Incremental TS `--strict` | `Read, Grep, Glob, Edit, Bash` | Edit + self-verifying `tsc` loop | ~1,678 tok |
+| [strangler-fig-migrator](/skills/refactor/strangler-fig-migrator) | Incremental legacy replacement | `Read, Grep, Glob, Edit` | Architecture plan + seam edits | ~1,944 tok |
+| [monorepo-boundary-auditor](/skills/workflow/monorepo-boundary-auditor) | Package graph & layer rules | `Read, Grep, Glob, Bash` | Read-only auditor (no `Edit`) | ~1,843 tok |
 
-## 2. rename-symbol: rename without collateral damage
+Watch that middle column when running in a locked-down Claude Code session:
+- **Edit + Bash (4 items):** `refactor`, `rename-symbol`, `circular-dependency-breaker`, and `type-coverage-improver` can edit code and re-run `tsc`, `madge`, or your test suite autonomously in one loop.
+- **Edit-only, no Bash (3 items):** `extract-module`, `feature-flag-retirer`, and `strangler-fig-migrator` intentionally omit `Bash` from `allowed-tools` to keep blast radius narrow. Claude will ask your approval before running builds/tests unless you wire a test command or `PostToolUse` verification hook.
+- **Bash-only, no Edit/Write (3 items):** `dependency-upgrade-planner` and `monorepo-boundary-auditor` are strictly read-only planners that use `Bash` to inspect lockfiles and package graphs without touching source files. `dead-code-finder` uses `Bash` to run `knip`/`vulture`/`staticcheck` and build checks, gating removals behind explicit verification rather than bulk edits.
 
-[rename-symbol](/commands/refactor/rename-symbol) takes an old and a new name. It reads the definition to learn the symbol's kind, scope, and export surface, then separates real references from same-name symbols in other scopes and from substrings such as `user` inside `username`. It prefers language-server rename (for example `gopls rename`) and sweeps again for the old name afterward.
+## 1. refactor: behavior-preserving cleanup without silent fixes
 
-It usually leaves wire-compatible strings, such as DI tokens or serialized keys, unchanged, renames a file only when the filename encodes the symbol, and finishes with typecheck, build, and tests. If the new name collides with an existing symbol in that scope, it stops and reports.
+[refactor](/commands/refactor/refactor) is the weekly workhorse when a module works in production but has turned unreadable—deeply nested conditionals, duplicated parsing blocks, or mixed HTTP and domain logic. Its first move is running the relevant tests to record a passing baseline. If nothing covers the target, it stops and either writes a minimal characterization test or asks how you want to proceed instead of editing blind.
 
-## 3. extract-module: split a file by cohesion
+Two rules separate it from a freeform prompt: it reports genuine bugs it discovers rather than quietly "fixing" them mid-refactor, and it treats any test assertion that had to change as proof that behavior shifted.
 
-When one file mixes HTTP handling, business rules, and persistence, [extract-module](/skills/refactor/extract-module) maps each top-level symbol to its purpose and the state it touches, then looks for seams where the call graph is narrow. It designs each new module's exports before moving a line, pulls shared types and pure helpers into a dependency-free leaf module first, and moves one cluster at a time with the build and tests run after each.
+**Pick it** for focused cleanups on code that already has fast unit or integration tests. **Skip it** when you also want to change behavior or fix a bug—do the refactor in one commit and the behavior change in a second commit so code review stays sane.
 
-The original file stays as a temporary re-export barrel so callers keep working, and is later kept as a thin barrel or deleted in a final, isolated commit. Its central rule: do not split by line count.
+## 2. rename-symbol: rename across scopes without breaking wire contracts
 
-## 4. dead-code-finder: delete only what is provably unused
+Global search-and-replace fails in two expensive ways: it corrupts substrings and shadowed locals (`user` inside `username`, or a same-named prop in an unrelated component), and it blindly renames serialized JSON keys, database column names, or dependency-injection string tokens that external callers depend on.
 
-[dead-code-finder](/skills/refactor/dead-code-finder) walks from the real entry points and runs ecosystem tools (`knip`, `ts-prune`, `depcheck`, `vulture`, `deptry`, `staticcheck`) to list unreferenced exports, unreachable files, and unused dependencies. It then greps the whole repository, including configs, CI scripts, and dynamic-import strings, before trusting any candidate.
+[rename-symbol](/commands/refactor/rename-symbol) reads the symbol's definition first to determine kind, scope, and export surface, prefers a language-server rename (`gopls rename`, TypeScript language service) where available, leaves wire-compatible strings untouched unless asked, renames files only when filenames encode the symbol, and finishes with typecheck, build, and tests.
 
-Removals happen one at a time, each followed by the build and tests; a red result reverts that single change and marks the candidate as a false positive. Public-API surface and generated code go to a manual-review list. The [code review list](/guides/skills/best-claude-skills-for-code-review) uses it to question a diff; here it performs the cleanup.
+**Pick it** for exported types, services, hooks, or domain models referenced across dozens of files. **Skip it** for a private local variable inside one 20-line function—your editor's `F2` rename is faster and costs zero tokens.
 
-## 5. dependency-upgrade-planner: plan a major upgrade before bumping
+## 3. extract-module: split god files without creating import cycles
 
-[dependency-upgrade-planner](/skills/refactor/dependency-upgrade-planner) turns "several majors behind" into a sequenced plan. It reads the installed version from the lockfile, not the manifest range, lists every hop to the target, and reads the migration guide for each intermediate major. It then greps your imports so only breaking changes that hit real call sites remain, and checks peer-dependency and minimum-runtime requirements that would block the install.
+Splitting a 1,200-line file by line count ("make three 400-line files") almost always introduces circular imports between the new siblings. [extract-module](/skills/refactor/extract-module) maps every top-level symbol to the state it mutates and looks for narrow call-graph seams first. It designs each target module's public interface before moving code, extracts shared types and pure helpers into a dependency-free leaf module first, and keeps the original file as a temporary re-export barrel so callers do not break mid-move.
 
-The plan puts codemods first and one major per commit, each behind a build-and-test checkpoint, and records the rollback (manifest and lockfile revert plus a frozen reinstall) before anything changes.
+Remember that its `allowed-tools` omits `Bash`, so confirm your build and test suite after each extracted cluster (and delete the temporary barrel in a final, isolated commit).
 
-## 6. circular-dependency-breaker: cut the right edge
+**Pick it** when a single file causes constant merge conflicts because unrelated features keep editing it. **Skip it** on a long but cohesive file (such as a single protocol parser or state machine) where splitting scatters tightly coupled invariants across five tabs.
 
-An `undefined` export or a "cannot access before initialization" error that depends on load order usually means an import cycle. [circular-dependency-breaker](/skills/refactor/circular-dependency-breaker) maps the exact chain with a tool (`madge --circular`, `dpdm`, `import-linter`, `pydeps`, or `go list`) instead of reading the stack trace, finds the edge that imports the fewest extractable symbols, and breaks it: extract the shared piece into a leaf module, invert a layering dependency, or merge two falsely split modules.
+## 4. dead-code-finder: delete provably unused code without breaking dynamic routes
 
-Deferring the import is a labeled last resort, because the cycle remains. The proof is re-running the same tool and seeing no cycle, then checking that import-time side effects still fire in the right order.
+Static dead-code scanners have a notorious blind spot: framework entry points (Next.js App Router `page.tsx`/`route.ts`, CLI subcommands, migrations), template-literal dynamic imports (`await import(\`./handlers/\${name}\`)`), reflection/DI containers, and published package exports. Deleting everything `knip` lists in one batch breaks production in ways typecheck will not always catch.
 
-## 7. feature-flag-retirer: collapse flags that already won
+[dead-code-finder](/skills/refactor/dead-code-finder) starts from real entry points, runs ecosystem scanners (`knip`, `ts-prune`, `depcheck`, `vulture`, `deptry`, `staticcheck`), and then greps the entire repository—including configs, CI scripts, and string literals—before trusting any candidate. It removes **one item at a time**, running build and tests after each deletion and immediately reverting false positives. The [code review skills guide](/guides/skills/best-claude-skills-for-code-review) uses it to challenge diffs; here it performs the cleanup.
 
-[feature-flag-retirer](/skills/refactor/feature-flag-retirer) first confirms a flag's decided final state (permanently on or abandoned) from the flag system and a human owner, and rejects flags that are still rolling out, running an experiment, or kept as kill switches. It greps both the flag key and its identifier across helpers, definitions, tests, analytics, routes, and docs.
+**Pick it** after deprecating a major feature or auditing bloated `package.json` dependencies on a dedicated branch. **Skip it** on published libraries without first checking your public `exports` map—an export unused inside your own repo may still be imported by downstream consumers.
 
-It then collapses each conditional to the winning branch, deletes code that only the losing branch reached, removes the flag definition and flag-only tests, and retires one flag per commit with the suite green.
+## 5. dependency-upgrade-planner: map multi-major upgrades before touching `package.json`
 
-## 8. type-coverage-improver: reach strict mode one flag at a time
+Bumping a core framework or ORM three majors at once turns one upgrade into an un-bisectable wall of breaking changes. [dependency-upgrade-planner](/skills/refactor/dependency-upgrade-planner) is strictly read-only (`Read, Grep, Glob, Bash`): it reads the **installed** version from your lockfile rather than the caret range in `package.json`, enumerates every intermediate major hop, checks peer-dependency and Node/Python runtime floors, and greps your actual imports so only breaking changes affecting live call sites make the plan.
 
-[type-coverage-improver](/skills/refactor/type-coverage-improver) measures the baseline (explicit `any` count, suppressions, errors under `--strict`, and a `type-coverage` percentage when available), then enables strict sub-flags one at a time, starting with `noImplicitAny` and `strictNullChecks`. It fixes the highest-traffic files and data boundaries first, typing external data as `unknown` and narrowing it.
+Its output sequences official codemods first, isolates one major version per commit behind build/test gates, and documents the exact rollback path (manifest + lockfile revert + frozen reinstall) before any dependency changes.
 
-It refuses to clear errors with `any` casts or `@ts-ignore`, keeps `tsc --noEmit` passing at every commit, and puts any real bug it uncovers in a separate commit with a test.
+**Pick it** whenever a critical package is two or more majors behind or a CVE forces an unplanned major jump. **Skip it** for routine minor/patch updates covered by Dependabot or Renovate.
 
-## 9. strangler-fig-migrator: replace legacy code without a big bang
+## 6. circular-dependency-breaker: cut the cycle instead of masking it
 
-For a load-bearing legacy module, [strangler-fig-migrator](/skills/refactor/strangler-fig-migrator) plans an incremental replacement. Its first deliverable is an interception seam, such as a facade, proxy route, or flag, that sends each call to old or new code and can be flipped at runtime. It then orders capability slices from smallest and safest, shadow-runs new against old with a concrete equivalence definition, and ramps traffic gradually. Legacy code is deleted only after instrumentation shows zero traffic over a full usage cycle.
+An `undefined` import at runtime or a `"Cannot access 'X' before initialization"` error that disappears when you reorder two import lines is almost always a cycle. Guessing from the stack trace wastes hours because bundlers and ESM evaluate cycles non-obviously.
 
-## 10. monorepo-boundary-auditor: find the coupling before you move code
+[circular-dependency-breaker](/skills/refactor/circular-dependency-breaker) runs a real graph tool first (`madge --circular`, `dpdm`, `import-linter`, `pydeps`, or `go list`), identifies the edge carrying the fewest extractable symbols, and breaks it structurally: extracting shared code into a leaf module, inverting a layering dependency, or merging two over-split files. Lazy or deferred imports are flagged explicitly as a last resort because they hide the crash without fixing the dependency graph. Done means re-running the cycle tool and getting zero cycles.
 
-[monorepo-boundary-auditor](/skills/workflow/monorepo-boundary-auditor) is read-only. It builds the package graph from manifests and real imports, checks allowed layer direction, and reports deep imports into private paths, cycles, coupling hotspots, and tasks that invalidate too much of the build. Its output is a staged repair plan with enforcement rules such as import lint or dependency-cruiser checks. It warns against moving code into a `shared` package just to break a cycle.
+**Pick it** as soon as a linter flags a cycle or bundler output behaves differently between dev and prod builds. **Skip it** if you only have an unused import warning—run `optimize-imports` instead.
 
-## Smaller commands and a refactoring agent
+## 7. feature-flag-retirer: clear dead branches without deleting kill switches
 
-Two narrow commands cover the most mechanical edits. [extract-function](/commands/refactor/extract-function) pulls a region into a named function after working out its inputs, outputs, mutations, early returns, and closure captures. [optimize-imports](/commands/refactor/optimize-imports) removes unused imports and orders the rest, preferring the project's configured tool, while keeping side-effect, type-only, and dynamically referenced imports.
+Stale feature flags double test combinations and keep dead code paths alive for years, yet ripping out the wrong flag takes down a live kill switch or an active A/B test. [feature-flag-retirer](/skills/refactor/feature-flag-retirer) refuses to edit until the flag's decided final state (100% rolled out or abandoned) is confirmed with a human owner and checked against the flag system.
 
-For a larger job such as breaking up a god object, the [refactoring-specialist](/agents/developer-tools/refactoring-specialist) subagent applies one named refactoring at a time from a green baseline and stops if it cannot establish a safety net.
+It then greps both the string key and its wrapper identifier across handlers, tests, analytics events, routes, and docs, collapses conditionals to the winning branch, deletes code reachable only from the losing path, and removes one flag per commit. Like `extract-module`, it omits `Bash`, so run your test suite after each retired flag.
 
-## Recommended refactoring stacks
+**Pick it** during quarterly flag-debt sweeps once a rollout has held at 100% past its rollback window. **Skip it** for operational circuit breakers or compliance kill switches that are meant to stay permanent.
 
-For everyday clean-code work, install the two commands plus the file-level skills:
+## 8. type-coverage-improver: reach TypeScript `--strict` without a big-bang branch
+
+Turning on `"strict": true` in a legacy TypeScript codebase dumps hundreds of errors into one PR that immediately goes stale against `main`—and tempts developers into silencing errors with `as any` or `@ts-ignore`, leaving type safety worse than before.
+
+[type-coverage-improver](/skills/refactor/type-coverage-improver) measures the baseline first (explicit `any` count, suppression comments, `--strict` error count, and `type-coverage` percentage), then enables strict sub-flags **one at a time** (typically `noImplicitAny`, then `strictNullChecks`, then the rest). It types external boundaries as `unknown` with proper narrowing, bans `any` casts or `@ts-ignore` escape hatches, keeps `tsc --noEmit` green at every commit, and isolates any real runtime bug uncovered by stricter null checks into a separate commit with a regression test.
+
+**Pick it** when a TypeScript repo has accumulated `any` creep and production null-dereference bugs. **Skip it** on throwaway prototypes or repos migrating away from JavaScript before basic `.ts` compilation even passes.
+
+## 9. strangler-fig-migrator: replace load-bearing legacy code without a freeze
+
+Big-bang rewrites fail because the legacy module keeps receiving bug fixes while the rewrite drags on for months. [strangler-fig-migrator](/skills/refactor/strangler-fig-migrator) forces an incremental replacement: its first deliverable is an interception seam (a facade, router, or feature-flagged adapter) that can route traffic to old or new code and flip back at runtime.
+
+From there it sequences capability slices from lowest risk upward, defines concrete equivalence checks for shadow runs, ramps traffic gradually, and blocks deleting legacy code until production telemetry shows zero traffic over a full billing or usage cycle.
+
+**Pick it** for revenue-critical billing, auth, or pricing engines you cannot freeze or break. **Skip it** for small internal utilities that take two hours to rewrite and verify with existing unit tests.
+
+## 10. monorepo-boundary-auditor: map workspace coupling before moving folders
+
+Monorepos slow down when one utility package quietly imports from an app layer, invalidating Turborepo/Nx caches across every target on every commit. [monorepo-boundary-auditor](/skills/workflow/monorepo-boundary-auditor) is strictly read-only (`Read, Grep, Glob, Bash`): it graphs actual package manifests and source imports, flags deep imports reaching into private `src/` paths, surfaces cycles and cache-busting hotspots, and outputs a staged repair plan complete with lint or `dependency-cruiser` enforcement rules.
+
+Its sharpest rule is negative: **never dump tangled modules into a catch-all `packages/shared` folder just to break a cycle**—that turns one cycle into a permanent build bottleneck.
+
+**Pick it** before restructuring workspaces or debugging why tiny PRs trigger full monorepo rebuilds. **Skip it** on single-package repositories where `circular-dependency-breaker` is enough.
+
+## Narrow commands and a dedicated subagent
+
+When a full skill is overkill, two compact slash commands handle mechanical inner-loop edits:
+- [extract-function](/commands/refactor/extract-function) (`Read, Grep, Glob, Edit`, ~1,290 tok) pulls a selected block into a named function after checking inputs, mutations, early returns, and closure captures.
+- [optimize-imports](/commands/refactor/optimize-imports) (`Read, Grep, Glob, Edit, Bash`, ~820 tok) strips unused imports and sorts the rest using your repo's configured formatter while preserving side-effect, type-only, and dynamically referenced imports.
+
+For a multi-step cleanup you want isolated from your main conversation context—such as breaking apart a god object—delegate to the [refactoring-specialist](/agents/developer-tools/refactoring-specialist) subagent (~1,187 tok). It follows the same green-baseline-first discipline and stops if it cannot establish a test safety net.
+
+## Practical installation stacks
+
+Avoid installing every structural-debt skill on day one. Start with the four everyday tools:
 
 ```bash
 npx agentscamp add commands/refactor
@@ -139,7 +178,7 @@ npx agentscamp add skills/extract-module
 npx agentscamp add skills/dead-code-finder
 ```
 
-For a debt-reduction project on an older codebase, add:
+Add the heavier debt-reduction trio only when you are actively scheduling a cleanup sprint on an older codebase:
 
 ```bash
 npx agentscamp add skills/dependency-upgrade-planner
@@ -147,11 +186,11 @@ npx agentscamp add skills/circular-dependency-breaker
 npx agentscamp add skills/type-coverage-improver
 ```
 
-Keep each refactor on its own branch with one change per commit, and ask Claude to report the baseline test command, each named change, and the final green run. If a test assertion had to change, treat the result as a behavior change and review it that way.
+Keep refactoring branches strictly separate from feature work, commit one named transformation at a time, and require Claude to report the baseline test command, each change, and the final passing run. The moment a test assertion changes, stop treating the diff as a refactor and review it as a behavior change.
 
-## Official docs and static-analysis tools
+## Underlying static-analysis tools and references
 
-These refactoring skills rely on deterministic static-analysis tools rather than model guesswork: [Knip](https://knip.dev/) for finding unused exports and dependencies, [Madge](https://github.com/pahen/madge) for mapping import cycles, [TypeScript's `--strict` compiler reference](https://www.typescriptlang.org/tsconfig/#strict) for incremental type coverage, and Martin Fowler's [Strangler Fig Application](https://martinfowler.com/bliki/StranglerFigApplication.html) pattern for legacy replacement.
+These skills avoid LLM guesswork by shelling out to deterministic analyzers: [Knip](https://knip.dev/) for unused exports, files, and dependencies; [Madge](https://github.com/pahen/madge) for import-cycle graphs; [TypeScript's `--strict` compiler reference](https://www.typescriptlang.org/tsconfig/#strict) for staged type hardening; and Martin Fowler's [Strangler Fig Application](https://martinfowler.com/bliki/StranglerFigApplication.html) pattern for incremental legacy replacement.
 
 ## Continue exploring
 
