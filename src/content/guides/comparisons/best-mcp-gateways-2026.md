@@ -1,11 +1,12 @@
 ---
 title: "Best MCP Gateways in 2026"
-description: "Docker, Composio, Microsoft, IBM ContextForge, Kong, Cloudflare, Portkey, Obot, AWS AgentCore and Lasso MCP gateways compared on auth, policy, audit and hosting."
+description: "Docker, Composio, Microsoft, IBM ContextForge, Kong, Cloudflare, Portkey, Obot, AWS, AnythingMCP and Lasso compared on auth, policy, audit and hosting."
 seoTitle: "Best MCP Gateways 2026: Docker, Composio, Kong, Cloudflare and More"
-seoDescription: "The best MCP gateways in 2026 compared: Docker, Composio, Microsoft, IBM ContextForge, Kong, Cloudflare, Portkey, Obot and AWS on auth, policy and audit."
+seoDescription: "The best MCP gateways in 2026 compared: Docker, Composio, Microsoft, IBM ContextForge, Kong, Cloudflare, Portkey, Obot, AWS and AnythingMCP on auth and audit."
 author: "Imtiaz Rayhan"
 date: 2026-11-19
-reviewed: 2026-11-22
+updated: 2026-12-15
+reviewed: 2026-12-15
 color: "blue"
 depth: standard
 topics: ["mcp"]
@@ -13,10 +14,10 @@ audience: ["developers", "devops", "security"]
 tags: ["comparison", "mcp", "mcp-gateway", "security", "governance", "best-of"]
 featured: false
 keywords: ["best mcp gateways", "mcp gateway", "mcp gateway comparison", "docker mcp gateway", "open source mcp gateway", "enterprise mcp gateway"]
-summary: "The best MCP gateway depends on where your agents and servers run. Docker suits local, containerized servers; Composio suits hosted SaaS connections with managed OAuth; Microsoft's gateway and IBM ContextForge suit self-hosted Kubernetes; Cloudflare, Kong, Portkey and AWS AgentCore suit teams already on those platforms; Obot is the open-source all-in-one."
+summary: "The best MCP gateway depends on where your agents and servers run. Docker suits local containers; Composio suits SaaS with managed OAuth; Microsoft and IBM ContextForge suit self-hosted Kubernetes; Cloudflare, Kong, Portkey and AWS suit teams on those platforms; Obot is the MIT all-in-one; AnythingMCP turns legacy APIs, SOAP and SQL into governed MCP tools."
 keyTakeaways:
   - "An MCP gateway is one governed endpoint between agents and many MCP servers. It centralizes authentication, credentials, tool allowlists, policy and audit logs, so you set them once instead of in every client."
-  - "Open-source, self-hosted options: Docker's MCP Gateway (MIT), Microsoft MCP Gateway (MIT, Kubernetes), IBM ContextForge (Apache-2.0) and Obot (MIT). Lasso's MIT gateway has had no commits since January 2026."
+  - "Open-source, self-hosted options: Docker's MCP Gateway (MIT), Microsoft MCP Gateway (MIT, Kubernetes), IBM ContextForge (Apache-2.0), Obot (MIT), and AnythingMCP (AGPL-3.0, free up to 3 active users). Lasso's MIT gateway has had no commits since January 2026."
   - "Managed options: Composio, Cloudflare MCP server portals (generally available since September 24, 2026), Amazon Bedrock AgentCore Gateway and Portkey, which Palo Alto Networks acquired in May 2026. Kong's MCP plugins need its AI Gateway Enterprise offering."
   - "Smithery is no longer a gateway or host. It shut down its hosting, CLI and API on October 31, 2026, and survives as a directory powered by Arcade.dev."
   - "A registry is not a gateway. The official MCP Registry is a metadata catalog, and it is in preview as of November 2026."
@@ -26,7 +27,7 @@ faq:
   - q: "What is the difference between an MCP gateway and an MCP registry?"
     a: "A registry tells you which servers exist; a gateway sits in the request path and controls how agents use them. The official MCP Registry is a metadata catalog, described as intended to be consumed primarily by downstream aggregators, and it is in preview as of November 2026 with a warning that breaking changes or data resets may occur. Some gateways can read from it: Docker's gateway can build a catalog from registry.modelcontextprotocol.io."
   - q: "What is the best open-source MCP gateway?"
-    a: "For a single developer or a small team on Docker, Docker's MIT-licensed MCP Gateway is the easiest start because Docker Desktop runs it for you. For a self-hosted platform, IBM ContextForge (Apache-2.0) federates MCP, A2A and REST or gRPC APIs, Obot (MIT) adds virtual MCP servers and registries, and Microsoft's MCP Gateway (MIT) targets Kubernetes with Entra ID. Lasso's gateway is MIT too, but it has seen no commits since January 2026."
+    a: "For a single developer or a small team on Docker, Docker's MIT-licensed MCP Gateway is the easiest start because Docker Desktop runs it for you. For a self-hosted platform, IBM ContextForge (Apache-2.0) federates MCP, A2A and REST or gRPC APIs, Obot (MIT) adds virtual MCP servers and registries, Microsoft's MCP Gateway (MIT) targets Kubernetes with Entra ID, and AnythingMCP (AGPL-3.0, free self-hosted up to 3 active users) turns existing REST, SOAP, OData and SQL systems into governed MCP tools without writing servers. Lasso's gateway is MIT too, but it has seen no commits since January 2026."
   - q: "Is Smithery still an MCP gateway?"
     a: "No. Arcade.dev acquired Smithery on August 5, 2026, and on October 31, 2026 Smithery shut down its proxy and hosting, its API, Connect and Toolbox, accounts and API keys, and its CLI and SDKs. Smithery.ai remains as a public, non-proxied directory of MCP servers, now powered by Arcade.dev. If you relied on Smithery-hosted URLs, you need a new host or gateway."
   - q: "Do I need an MCP gateway?"
@@ -59,6 +60,12 @@ sources:
   - title: "Amazon Bedrock AgentCore Gateway"
     url: "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway.html"
     publisher: "Amazon Web Services"
+  - title: "HelpCode-ai/anythingmcp"
+    url: "https://github.com/HelpCode-ai/anythingmcp"
+    publisher: "helpcode.ai"
+  - title: "Open-Source MCP Gateway"
+    url: "https://anythingmcp.com/mcp-gateway"
+    publisher: "AnythingMCP"
   - title: "lasso-security/mcp-gateway"
     url: "https://github.com/lasso-security/mcp-gateway"
     publisher: "Lasso Security"
@@ -71,7 +78,7 @@ sources:
 related: ["tool:docker-mcp-toolkit", "tool:composio", "tool:portkey", "guide:govern-mcp-servers", "guide:best-mcp-servers-2026", "glossary:mcp-gateway", "guide:deploy-remote-mcp-server", "agent:mcp-security-reviewer", "skill:mcp-config-auditor"]
 ---
 
-**The best MCP gateway in 2026 is the one that fits where your agents and servers already run.** If you work in Docker, start with [Docker's open-source MCP Gateway](/tools/docker-mcp-toolkit), which Docker Desktop runs for you when the MCP Toolkit is on. If you want hosted connections to SaaS apps with managed OAuth and per-team endpoints, use [Composio](/tools/composio). If you self-host on Kubernetes, look at Microsoft's MCP Gateway and IBM ContextForge. If you already live on Cloudflare, Kong, AWS or Portkey, their gateways put MCP behind the identity and logging you already run. Obot is the open-source all-in-one, and Lasso is a small local proxy whose development has stalled. One former option is gone: Smithery shut down its hosting on October 31, 2026.
+**The best MCP gateway in 2026 is the one that fits where your agents and servers already run.** If you work in Docker, start with [Docker's open-source MCP Gateway](/tools/docker-mcp-toolkit), which Docker Desktop runs for you when the MCP Toolkit is on. If you want hosted connections to SaaS apps with managed OAuth and per-team endpoints, use [Composio](/tools/composio). If you self-host on Kubernetes, look at Microsoft's MCP Gateway and IBM ContextForge. If you already live on Cloudflare, Kong, AWS or Portkey, their gateways put MCP behind the identity and logging you already run. Obot is the MIT all-in-one, AnythingMCP turns existing REST, SOAP, OData, ERP and SQL systems into governed MCP tools (self-hosted AGPL-3.0 or EU Cloud), and Lasso is a small local proxy whose development has stalled. One former option is gone: Smithery shut down its hosting on October 31, 2026.
 
 ## What an MCP gateway does
 
@@ -87,17 +94,18 @@ A gateway is not a registry. The official MCP Registry is a metadata catalog "in
 
 ## The summary table
 
-| Gateway | Deployment | License | Standout | Status, November 2026 |
+| Gateway | Deployment | License | Standout | Status |
 | --- | --- | --- | --- | --- |
-| [Docker MCP Gateway](/tools/docker-mcp-toolkit) | Local Docker Desktop or Docker CE | MIT | Each server in an isolated container; profiles with tool allowlists | Toolkit in beta as of November 2026; gateway tag v0.44.3 |
+| [Docker MCP Gateway](/tools/docker-mcp-toolkit) | Local Docker Desktop or Docker CE | MIT | Each server in an isolated container; profiles with tool allowlists | Toolkit in beta (Nov 2026); gateway tag v0.44.3 |
 | [Composio](/tools/composio) | Composio Cloud; VPC or self-hosted on Enterprise | MIT SDKs; hosted gateway | Managed OAuth for SaaS apps; per-team endpoints | Current |
-| Microsoft MCP Gateway | Self-hosted on Kubernetes; deploy to Azure | MIT | Entra ID auth with role-based access | v1.0.1 |
-| IBM ContextForge | PyPI, Docker, Kubernetes | Apache-2.0 | Federates MCP, A2A and REST/gRPC; 40+ plugins | v1.1.1 |
+| Microsoft MCP Gateway | Self-hosted on Kubernetes; deploy to Azure | MIT | Entra ID auth with role-based access | v1.0.1 (Nov 2026) |
+| IBM ContextForge | PyPI, Docker, Kubernetes | Apache-2.0 | Federates MCP, A2A and REST/gRPC; 40+ plugins | v1.1.1 (Nov 2026) |
 | Kong AI Gateway | Self-managed or Konnect | Apache-2.0 core; MCP plugins Enterprise | REST-to-MCP conversion; per-tool ACLs | Current |
 | Cloudflare MCP server portals | Managed (Cloudflare One) | Proprietary | One endpoint behind Cloudflare Access; DLP routing | Generally available since September 24, 2026 |
 | [Portkey](/tools/portkey) MCP Gateway | Hosted; hybrid self-hosting | Platform feature | Per-user tool provisioning; token-based rate limits | Current; Palo Alto Networks owned |
-| Obot | Self-hosted (Docker, Kubernetes) | MIT | Virtual MCP servers; MCP and Skills registries | v0.28.2 |
+| Obot | Self-hosted (Docker, Kubernetes) | MIT | Virtual MCP servers; MCP and Skills registries | v0.28.2 (Nov 2026) |
 | Amazon Bedrock AgentCore Gateway | Managed (AWS) | Proprietary | Turns APIs and Lambda functions into MCP tools | Current |
+| AnythingMCP | Self-hosted (Docker) or EU Cloud (Frankfurt) | AGPL-3.0 (free self-hosted up to 3 active users) | Generates MCP tools from REST, SOAP, OData, GraphQL, gRPC and SQL; response field filtering | v0.55.35 (Dec 2026) |
 | Lasso MCP Gateway | Local proxy | MIT | Sanitizes sensitive data; scans server reputation | Last commit January 2026 |
 
 ## Docker MCP Gateway and Toolkit
@@ -154,6 +162,14 @@ AWS describes AgentCore Gateway as "a fully managed AI gateway that provides a s
 
 **Verdict:** the shortest path for AWS teams that want to expose existing APIs and Lambda functions to agents without writing MCP servers.
 
+## AnythingMCP
+
+[AnythingMCP](https://anythingmcp.com/mcp-gateway) ([HelpCode-ai/anythingmcp](https://github.com/HelpCode-ai/anythingmcp), built by helpcode.ai in Germany) starts one step ahead of pure MCP proxies: in addition to bridging existing MCP servers behind one governed `/mcp` endpoint, it generates MCP tools without code from OpenAPI/REST specs, Postman collections, SOAP/WSDL services, GraphQL, gRPC, OData (including SAP Gateway), IMAP/SMTP mailboxes, and read-only SQL/MongoDB databases (PostgreSQL, MySQL, MariaDB, SQL Server, Oracle, SAP HANA, SQLite, and MongoDB). It also ships a large JSON adapter catalog for ERP, e-commerce, and logistics systems (some adapters are generated from vendor API docs and marked as untested against live tenants). On the governance side, every edition includes OAuth 2.0 and per-user MCP API keys, AES-256-GCM encrypted credentials in PostgreSQL, role-based per-tool allowlists and minute/hour rate limits, full input/output audit logs, and JSON response mapping that strips sensitive fields before they reach the model (set `"fallbackToRaw": false` to fail closed if a mapping breaks). Around the core sit sandboxed Code Mode, a workspace knowledge graph, and AI skills.
+
+Check three practical boundaries before deploying. First, the code is **AGPL-3.0** (`v0.55.35` as of December 2026), and the free self-hosted Community edition caps at **3 active users** (with unlimited connectors and servers); larger teams, OIDC SSO and SCIM, self-hosted File Search beyond 30 days, write-enabled Code Mode, and Company Memory require a paid Enterprise license (and SSO/SCIM is self-hosted Enterprise only, not offered on Frankfurt-hosted AnythingMCP Cloud). Second, the Docker quickstart image is `amd64`-only as of December 2026 (running under emulation on Apple Silicon) and binds to `127.0.0.1` until you configure TLS via `./setup.sh` and Caddy. Third, if every service you care about already exposes a clean MCP server, a pure federation proxy like IBM ContextForge or Obot has fewer moving parts.
+
+**Verdict:** the standout self-hostable option when your hardest problem is exposing legacy ERPs, SOAP services, and on-prem SQL databases to Claude or ChatGPT with field-level redaction and role limits—just factor in the 3-user Community cap, AGPL-3.0 terms, and Enterprise gating for SSO/SCIM.
+
 ## Lasso MCP Gateway
 
 Lasso's open-source gateway is a local proxy with a security focus. It "intercepts requests and responses to sanitize sensitive information", and a scanner "analyzes server reputation and security risks before loading MCP servers". It installs with `pip install mcp-gateway` and wraps an existing client config, for example `mcp-gateway --mcp-json-path ~/.cursor/mcp.json -p basic`. It is MIT-licensed, but the last release was v1.2.0 in January 2026 and the repository has had no commits since January 22, 2026.
@@ -175,6 +191,7 @@ Smithery used to host MCP servers and proxy connections to them. Arcade.dev acqu
 - **Kong already fronts your APIs.** Kong AI Gateway, if you have the Enterprise offering.
 - **Your LLM traffic already runs through Portkey.** Portkey's MCP Gateway.
 - **You are on AWS and want APIs and Lambda functions as tools.** AgentCore Gateway.
+- **You need to expose legacy REST, SOAP, OData, ERP or SQL systems as governed MCP tools without writing servers.** AnythingMCP (self-hosted AGPL-3.0 free up to 3 active users, or EU-hosted Cloud; Enterprise for larger teams or SSO/SCIM).
 
 Whichever you pick, a gateway enforces policy but does not make a server trustworthy. Review servers before they go behind it. The [mcp-security-reviewer](/agents/quality-security/mcp-security-reviewer) agent reads a server's code and tool descriptions, and the [mcp-config-auditor](/skills/security/mcp-config-auditor) skill checks the client configs that remain.
 
