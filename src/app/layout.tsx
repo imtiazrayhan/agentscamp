@@ -85,6 +85,15 @@ export default function RootLayout({
 
   return (
     <html lang="en" suppressHydrationWarning>
+      <head>
+        {/* Impact site verification requires the non-standard `value` attribute, which Next.js `metadata.other` (emits `content`) cannot produce. */}
+        <meta
+          name="impact-site-verification"
+          {...({
+            value: "ed3da380-c6a1-481d-8350-34d2d2659c72",
+          } as Record<string, string>)}
+        />
+      </head>
       <body
         className={`${newsreader.variable} ${geistSans.variable} ${geistMono.variable} antialiased`}
       >
