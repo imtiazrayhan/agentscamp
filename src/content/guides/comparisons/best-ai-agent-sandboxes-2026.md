@@ -1,35 +1,36 @@
 ---
 title: "Best AI Agent Sandboxes in 2026: E2B vs Daytona vs Modal vs Vercel vs Sprites"
 seoTitle: "Best AI Agent Sandboxes (2026): E2B, Daytona, Modal & More"
-description: "E2B, Daytona, Modal, Vercel Sandbox, Fly.io Sprites, Blaxel, Cloudflare Sandboxes, and Microsandbox compared on isolation, pause/resume, idle billing, and GPUs."
+description: "E2B, Daytona, Modal, Vercel Sandbox, Fly.io Sprites, Blaxel, Cloudflare, Depot Sandboxes, and Microsandbox compared on isolation, pause/resume, billing & GPUs."
 author: "Imtiaz Rayhan"
 date: "2026-12-04"
-reviewed: "2026-12-04"
+updated: "2026-12-16"
+reviewed: "2026-12-16"
 color: "green"
 depth: standard
 topics: ["ai-agents-systems", "devops-infra", "ai-safety-security"]
 audience: ["developers", "ai-engineers", "devops", "security"]
 tags: ["comparison", "best-of", "sandboxes", "ai-agents", "microvms", "security"]
 keywords: ["ai agent sandboxes 2026", "e2b alternatives", "e2b vs daytona vs modal", "code execution sandbox for ai agents", "fly io sprites vs e2b", "cloudflare sandboxes vs vercel sandbox"]
-summary: "AI agent sandboxes isolate untrusted code without turning LLM waits into runaway bills. E2B leads on Apache-2.0 Firecracker maturity, Modal and Daytona on GPUs (Daytona adds macOS/Windows), Vercel Sandbox on Active CPU and Drives, Fly.io Sprites and Blaxel on auto-pause compute, Cloudflare on default-deny egress, and Microsandbox on local-first OSS."
+summary: "AI agent sandboxes isolate untrusted code without turning LLM waits into runaway bills. E2B leads on Apache-2.0 Firecracker maturity, Modal and Daytona on GPUs (Daytona adds macOS/Windows), Vercel Sandbox on Active CPU and Drives, Fly.io Sprites and Blaxel on auto-pause compute, Cloudflare on default-deny egress, Depot Sandboxes on bare-metal microVMs, and Microsandbox on local-first OSS."
 keyTakeaways:
-  - "Do not equate every sandbox with a microVM: E2B, Vercel Sandbox, Fly.io Sprites, Blaxel, Cloudflare Containers, and Microsandbox isolate with microVMs by default, whereas Modal defaults to gVisor (with opt-in Linux VMs) and Daytona defaults to shared-kernel Linux containers (with opt-in VM classes)."
-  - "Idle 'LLM thinking time' billing splits into four models: auto-pause to zero compute (Fly.io Sprites, Blaxel), hybrid Active CPU plus wall-clock provisioned RAM (Vercel Sandbox, Cloudflare Sandboxes), bursting from a tiny default floor (Modal), and wall-clock billing until explicit pause or stop (E2B, Daytona, Microsandbox Cloud)."
+  - "Do not equate every sandbox with a microVM: E2B, Vercel Sandbox, Fly.io Sprites, Blaxel, Cloudflare Containers, Depot Sandboxes, and Microsandbox isolate with microVMs by default, whereas Modal defaults to gVisor (with opt-in Linux VMs) and Daytona defaults to shared-kernel Linux containers (with opt-in VM classes)."
+  - "Idle 'LLM thinking time' billing splits into four models: auto-pause to zero compute (Fly.io Sprites, Blaxel), hybrid Active CPU plus wall-clock provisioned RAM (Vercel Sandbox, Cloudflare Sandboxes), bursting from a tiny default floor (Modal), and wall-clock billing until explicit pause or stop (E2B, Daytona, Depot Sandboxes, Microsandbox Cloud)."
   - "Cloudflare Sandboxes 1.0 is the only cloud platform here with default-deny outbound internet (enableInternet: true is opt-in); every other cloud option defaults to open internet (except Daytona Tier 1–2 accounts)."
-  - "Only Modal (NVIDIA T4 through B300 on gVisor) and Daytona (NVIDIA plus AMD MI355X on ephemeral Linux containers) offer GPU sandboxes; the other six platforms are CPU-only as of December 2026."
+  - "Only Modal (NVIDIA T4 through B300 on gVisor) and Daytona (NVIDIA plus AMD MI355X on ephemeral Linux containers) document GPU sandboxes as of December 2026."
   - "Check open-source maintenance before betting on self-hosting: E2B's runtime (e2b-dev/runtime) and Microsandbox (beta as of December 2026) are actively maintained under Apache-2.0, whereas Daytona archived its AGPL-3.0 open-source repo in 2026 after moving core development private."
-  - "Watch preview boundaries carefully: Blaxel's Carbon snapshots/forking and Proxy domain filtering, Cloudflare's durable_object scheduling policy and Container Snapshots, Modal's Exit Snapshots and Sidecars, and E2B's Volumes all carry beta or preview caveats as of December 2026."
+  - "Watch preview boundaries carefully: Blaxel's Carbon snapshots/forking and Proxy domain filtering, Cloudflare's durable_object scheduling policy and Container Snapshots, Modal's Exit Snapshots and Sidecars, E2B's Volumes, and Depot's @depot/sandbox SDK (v0.1.0-beta.8) and detached commands all carry beta or preview caveats as of December 2026."
 faq:
   - q: "Which AI agent sandbox avoids paying for compute while the agent waits on LLM calls?"
     a: "Fly.io Sprites (two-stage auto-pause after roughly 30 seconds idle) and Blaxel (automatic standby after roughly 5–15 seconds idle) drop compute charges to zero automatically while keeping state ready to resume. Vercel Sandbox and Cloudflare Sandboxes drop CPU billing during waits via Active CPU metering, but still bill provisioned memory (and disk on Cloudflare) wall-clock until stopped. Modal keeps idle cost low if you leave its tiny default reservation (0.125 CPU cores and 128 MiB RAM) and let sandboxes burst."
   - q: "Which agent sandboxes support GPUs or non-Linux operating systems?"
-    a: "Only Modal Sandboxes (NVIDIA T4 through B300, requiring gVisor runtime) and Daytona (NVIDIA H100/H200/B200/B300/RTX/L40S and AMD MI355X on ephemeral Linux containers) offer GPU sandboxes. For non-Linux guests, only Daytona offers Windows VMs and macOS VMs (on dedicated Apple Silicon Mac minis reserved in 24-hour blocks); the other seven platforms run Linux guests."
+    a: "Only Modal Sandboxes (NVIDIA T4 through B300, requiring gVisor runtime) and Daytona (NVIDIA H100/H200/B200/B300/RTX/L40S and AMD MI355X on ephemeral Linux containers) document GPU sandboxes. For non-Linux guests, only Daytona offers Windows VMs and macOS VMs (on dedicated Apple Silicon Mac minis reserved in 24-hour blocks); the other eight platforms run Linux guests."
   - q: "Which AI agent sandboxes can I actually self-host under an open-source license?"
-    a: "Two runtimes here are actively maintained open source under Apache-2.0 as of December 2026: E2B's production runtime (e2b-dev/runtime, cloud Terraform or single-node E2B Embed) and Microsandbox (local-first zero-daemon libkrun microVMs, explicitly beta as of December 2026). Daytona archived its AGPL-3.0 open-source repository (v0.190.0) in 2026; Modal, Vercel Sandbox, Fly.io Sprites, Blaxel, and Cloudflare Sandboxes are proprietary managed platforms with open-source SDKs."
+    a: "Two runtimes here are actively maintained open source under Apache-2.0 as of December 2026: E2B's production runtime (e2b-dev/runtime, cloud Terraform or single-node E2B Embed) and Microsandbox (local-first zero-daemon libkrun microVMs, explicitly beta as of December 2026). Daytona archived its AGPL-3.0 open-source repository (v0.190.0) in 2026; Modal, Vercel Sandbox, Fly.io Sprites, Blaxel, Cloudflare Sandboxes, and Depot Sandboxes are proprietary managed platforms with open-source SDKs."
   - q: "Which sandbox has the strictest default network security?"
     a: "Cloudflare Sandboxes 1.0 is the only cloud sandbox here that starts with outbound internet disabled by default (requiring enableInternet: true), pairing programmable Worker outbound handlers for credential injection. E2B, Modal (OutboundPolicy), Vercel Sandbox (Firewall), Fly.io Sprites (DNS policy + Connectors), and Microsandbox (placeholder substitution with block-and-terminate) all offer strong opt-in egress controls and secret brokering."
   - q: "How does this guide differ from the sandboxing security guide?"
-    a: "Our sandboxing AI-generated code guide focuses on threat models, OS/microVM isolation mechanics, and policy design across four core runtimes. This guide compares eight production platforms head-to-head on pause/resume semantics, idle thinking-time billing, GPU and OS coverage, egress defaults, MCP support, and late-2026 maturity caveats."
+    a: "Our sandboxing AI-generated code guide focuses on threat models, OS/microVM isolation mechanics, and policy design across four core runtimes. This guide compares nine production platforms head-to-head on pause/resume semantics, idle thinking-time billing, GPU and OS coverage, egress defaults, MCP support, and late-2026 maturity caveats."
 sources:
   - title: "E2B Documentation and Runtime"
     url: "https://docs.e2b.dev/"
@@ -58,6 +59,21 @@ sources:
   - title: "Cloudflare Sandbox SDK 1.0 Changelog"
     url: "https://developers.cloudflare.com/changelog/post/2026-09-30-sandbox-sdk-1-0/"
     publisher: "Cloudflare"
+  - title: "Depot Sandboxes Overview"
+    url: "https://depot.dev/docs/sandboxes/overview"
+    publisher: "Depot"
+  - title: "Depot Sandbox SDK Reference"
+    url: "https://depot.dev/docs/api/sandbox-sdk-reference"
+    publisher: "Depot"
+  - title: "Announcing Depot Metal"
+    url: "https://depot.dev/blog/announcing-depot-metal"
+    publisher: "Depot"
+  - title: "Depot Network Policies"
+    url: "https://depot.dev/docs/network-policies"
+    publisher: "Depot"
+  - title: "Depot MCP Server"
+    url: "https://depot.dev/docs/mcp"
+    publisher: "Depot"
   - title: "Microsandbox Documentation"
     url: "https://docs.microsandbox.dev/getting-started/introduction"
     publisher: "Microsandbox"
@@ -66,7 +82,7 @@ related: ["tool:e2b", "tool:daytona", "tool:modal", "tool:vercel-sandbox", "guid
 
 Executing LLM-generated code on your application server is a security incident waiting to happen—[sandboxing AI-generated code](/guides/advanced/sandboxing-ai-generated-code) explains why containers alone often leave too much host kernel exposed. Once you decide to isolate agent tool runs in dedicated sandboxes, however, the real engineering trade-offs shift quickly: **who pays while the VM sits idle waiting on a 45-second reasoning call**, whether pause/resume preserves live RAM or only disk, whether egress starts open or denied, and whether you need GPUs, macOS, or an open-source runtime you can self-host.
 
-Prices change frequently; the linked tool pages and vendor pricing pages track current rates. This guide compares eight production sandbox platforms on architecture, billing mechanics, egress controls, and December 2026 maturity boundaries.
+Prices change frequently; the linked tool pages and vendor pricing pages track current rates. This guide compares nine production sandbox platforms on architecture, billing mechanics, egress controls, and December 2026 maturity boundaries.
 
 ## The summary table
 
@@ -79,6 +95,7 @@ Prices change frequently; the linked tool pages and vendor pricing pages track c
 | Fly.io Sprites | Firecracker/KVM microVM | Automatic 2-stage pause: warm RAM-frozen (~30s idle) → cold disk-only | Auto-pause to zero compute (~30s idle); bills storage only | No | Open (live DNS domain policy + Connectors credential gateway) | No (proprietary SaaS; MIT SDKs) |
 | Blaxel | Dedicated microVM (VMM unnamed in docs) | Automatic perpetual standby (~5–15s idle, RAM + disk kept); manual Fork (private preview as of Dec 2026) | Auto-standby to zero compute (~5–15s idle); bills snapshot storage only | No | Open (Proxy secret injection & domain filtering public preview as of Dec 2026) | No OSS runtime (Enterprise BYOM; MIT/Apache-2.0 SDKs) |
 | Cloudflare Sandboxes | Linux microVM (Containers) + V8 isolates (Dynamic Workers) | Disk-only via Container Snapshots (public beta as of Dec 2026) or R2 backup | Hybrid: Active CPU + wall-clock Provisioned Memory & Disk (Workers Paid required) | No | **Default-deny** in SDK 1.0 (`enableInternet: true` opt-in + Worker handlers) | No (proprietary edge SaaS; Apache-2.0 SDK) |
+| Depot Sandboxes | Dedicated Linux microVM on Depot Metal (VMM unnamed; full Linux syscalls + Docker) | Disk-only via `sandbox.snapshot()` (home dir minus caches/toolchains + all of `/workspace`, up to 25 GiB; skips `/tmp`); no restart | Wall-clock per vCPU-second (no 1m minimum; shared 4-product minutes pool measured at 2 vCPU) until stopped or timeout | Not documented | Open unless a Network Policy profile is assigned (Tailscale auto-join when enabled for sandboxes) | No OSS runtime (Business adds custom regions + deploy-in-your-AWS; MIT Node.js SDK) |
 | Microsandbox | `libkrun` microVM (KVM / Apple HVF / Windows WHP preview as of Dec 2026) | Local: full RAM pause/resume + live fork; Cloud: stopped disk snapshots only | Local: zero cloud cost. Cloud: running CPU+RAM+disk (cheaper Shared CPU tier) | No | Open public IPs (private/metadata blocked; placeholder secrets + block-and-terminate) | Yes: local-first Apache-2.0 (`superradcompany/microsandbox`, beta as of Dec 2026) |
 
 ## Four idle-billing models to understand first
@@ -88,7 +105,7 @@ Coding and research agents spend most of their wall-clock time waiting on model 
 - **Automatic scale-to-zero compute.** Fly.io Sprites (~30 seconds idle) and Blaxel (~5–15 seconds idle) automatically freeze memory and stop compute charges during waits, billing only storage until the next command or HTTP request wakes the VM.
 - **Active CPU plus wall-clock provisioned memory.** Vercel Sandbox and Cloudflare Sandboxes bill CPU only while code executes, so waiting on an LLM call burns zero CPU—**but** provisioned RAM (and disk on Cloudflare) keeps billing every minute until you stop the sandbox or an inactivity timeout fires.
 - **Elastic bursting from a tiny reservation floor.** Modal bills `max(request, actual)` at a 3x non-preemptible CPU/RAM multiplier, yet its default reservation is just 0.125 physical cores and 128 MiB RAM—leaving idle cost low if you avoid inflating explicit resource requests and pair sandboxes with `idle_timeout`.
-- **Allocated wall-clock until explicit pause or stop.** E2B, Daytona, and Microsandbox Cloud bill reserved compute continuously while running; you must rely on pause/stop calls or automatic timeout policies to stop the meter.
+- **Allocated wall-clock until explicit pause or stop.** E2B, Daytona, Depot Sandboxes, and Microsandbox Cloud bill reserved compute continuously while running; you must rely on pause/stop calls or automatic timeout policies to stop the meter.
 
 ## The platforms, one at a time
 
@@ -158,6 +175,20 @@ Important December 2026 catches: there is **no free tier** (Workers Paid plan re
 
 **Verdict:** the best fit for TypeScript teams already running on Cloudflare Workers and Durable Objects who want default-deny egress, programmable credential proxies, and V8 isolate speed alongside Linux microVMs.
 
+### Depot Sandboxes: bare-metal Linux microVMs with Docker, Tailscale, and durable logs
+
+[Depot Sandboxes](https://depot.dev/docs/sandboxes/overview) exposes the same **[Depot Metal](https://depot.dev/blog/announcing-depot-metal)** bare-metal compute and storage layer that powers Depot CI and Depot Managed Agents: isolated Linux microVMs running on AWS bare-metal EC2 hosts (5th-generation AMD EPYC CPUs in a 1:1 vCPU-to-core layout, NVMe-backed storage servers over NVMe-oF/TCP, and S3 for base images and snapshots; Depot's docs do not name a specific VMM). Each sandbox provides a full Linux syscall interface—including **Docker inside the sandbox**—on either **`amd64` (x86-64) or `arm64`**, configurable from **2 to 64 vCPUs** (defaulting to 2 vCPUs, 4,096 MB RAM, and 100 GB disk) with a default 120-minute timeout and a **24-hour maximum lifetime** measured from sandbox creation (`sandbox.setTimeout()` resets the deadline but cannot extend past that 24-hour cap).
+
+Programmatic control runs through the MIT-licensed Node.js/TypeScript SDK ([`@depot/sandbox`](https://depot.dev/docs/api/sandbox-sdk-reference), `v0.1.0-beta.8` as of December 2026, requiring Node.js 20+), which pairs direct-exec command streaming (`sandbox.runCommand()`, with `detached: true` in beta), a `node:fs/promises`-shaped filesystem API (`sandbox.fs()`), and **durable logs** (`sandbox.logs.tail()`, `fetch()`, and `stream()`) queryable even after a sandbox stops. Sandboxes automatically join your organization's **Tailscale** tailnet when the Tailscale integration is configured and enabled for sandboxes (`disableTailnet: true` to opt out), inject **Depot CI secrets** as environment variables, and auto-configure **Depot Cache** for build tools like Bazel, Gradle, Maven, Turborepo, Nx, and `sccache`. Compute bills **wall-clock per vCPU-second** with no one-minute minimum from one monthly minutes pool (included minutes measured at 2 vCPU) shared across four products—**Depot Sandboxes, Depot CI, Depot Managed Agents, and Depot Review Agents** (Managed Agents also runs Claude Code, Claude Managed Agents, Amp, Devin, and OpenAI directly on Depot Sandboxes with automatic workspace snapshots).
+
+Read the December 2026 boundaries carefully before wiring up untrusted agent fleets:
+- **Disk-only snapshots and no restart:** `sandbox.snapshot()` preserves the user's home directory (skipping package caches and image toolchain directories) and **all of writable `/workspace`** (including `node_modules`) up to 25 GiB, while `/tmp` is not saved (requires `/bin/sh` and Node.js 22.19+ in the image)—not live RAM or running processes. You cannot restart a stopped sandbox—you boot a fresh one with `Sandbox.create(client, {snapshot})`, and sandboxes carrying repository- or environment-scoped CI secrets cannot be snapshotted.
+- **Idle billing and SDK scope:** Wall-clock vCPU-second billing runs while the sandbox is alive (including LLM wait time), there is no permanent free tier (7-day no-card trial; paid Developer/Startup/Business plans), and `@depot/sandbox` is Node.js/TypeScript-only (`v0.1.0-beta.8` as of December 2026, with named runtimes still on the roadmap).
+- **Custom images and OS:** Custom images must be **Depot snapshot images** in Depot Registry (standard container images such as `ubuntu:24.04` or `docker build` images cannot boot directly), and Depot Sandboxes are **Linux-only** (macOS sandboxes live on Depot CI).
+- **Security defaults for untrusted code:** Outbound internet is unrestricted unless an organization [Network policy](https://depot.dev/docs/network-policies) profile (allow/deny profiles up to 500 rules) is assigned; Network Logs list Sandboxes as a traffic source and let you search across a 31-day date range. Depot's own SDK docs warn to set `disableDepotCache: true` when running untrusted code (so it cannot read or poison shared build caches) and note that command output does not mask injected CI secret values. Note too that Depot's hosted OAuth [MCP server](https://depot.dev/docs/mcp) (`https://mcp.depot.dev/mcp`, launched December 2026) is for CI/build failure investigation, usage queries, and docs search—not direct sandbox code execution. Proprietary cloud with **US and EU regions on every plan**; Business adds custom regions alongside AWS-account deployment, PrivateLink, static outbound IPs, and audit logging.
+
+**Verdict:** a strong fit for TypeScript/Node.js teams—especially those already on Depot CI or running Docker-heavy agent builds—that want bare-metal x86-64/ARM64 Linux microVMs up to 64 vCPUs, Tailscale private networking, and durable post-stop logs, and can manage explicit `snapshot()`/`stop()` lifecycles and cache opt-outs for untrusted code.
+
 ### Microsandbox: local-first Apache-2.0 `libkrun` microVMs
 
 [Microsandbox](https://docs.microsandbox.dev/getting-started/introduction) (`superradcompany/microsandbox`, formerly `zerocore-ai/microsandbox`, Apache-2.0) takes a local-first, zero-daemon approach: every sandbox spawns directly as a non-root child process using Red Hat's **`libkrun`** microVM library and `smoltcp` userspace networking—running on Linux KVM, Apple Silicon macOS (Hypervisor.framework), and Windows 10+ (Windows Hypervisor Platform, preview as of December 2026) with vendor-claimed guest boot times under 100 ms on Apple M1. Five official SDKs (TypeScript, Python, Rust, Go, Ruby) and an Apache-2.0 **`microsandbox-mcp`** server work identically locally or against **Microsandbox Managed Cloud** (`MSB_BACKEND=remote`).
@@ -177,6 +208,7 @@ Two big caveats govern adoption today. First, its own README warns clearly that 
 - **Long-lived persistent Linux agent computers that auto-pause to zero compute billing:** Fly.io Sprites.
 - **Fast perpetual RAM standby and a built-in streamable HTTP MCP server per sandbox:** Blaxel (avoid relying on its snapshot/proxy features, still in preview as of December 2026, in production yet).
 - **Default-deny outbound internet and programmable Worker proxies inside a Cloudflare stack:** Cloudflare Sandboxes.
+- **Bare-metal x86-64/ARM64 Linux microVMs up to 64 vCPUs with Docker inside, Tailscale, and durable logs in a Node.js/Depot stack:** [Depot Sandboxes](https://depot.dev/docs/sandboxes/overview) (noting disk-only snapshots and `v0.1.0-beta.8` SDK status as of December 2026).
 - **Zero-daemon Apache-2.0 microVMs on your own Mac or KVM server:** Microsandbox (accepting pre-1.0 beta status as of December 2026).
 
 For the underlying security threat model—and why execution sandboxes should pair with crash-proof orchestration—read [sandboxing AI-generated code](/guides/advanced/sandboxing-ai-generated-code) and [the best durable execution engines for AI agents](/guides/comparisons/best-durable-execution-engines-for-ai-agents-2026).

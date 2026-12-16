@@ -1,44 +1,46 @@
 ---
 title: "Best Web Search APIs for AI Agents in 2026: Tavily vs Exa vs Brave vs Parallel"
 seoTitle: "Best Web Search APIs for AI Agents (2026): Tavily Alternatives"
-description: "Context.dev, Tavily, Exa, Brave, Parallel, Keenable, Jina, Firecrawl & String compared on live MCP token overhead, index ownership, extraction, and real costs."
+description: "Context.dev, Tavily, Exa, Brave, Parallel, Keenable, Jina, Firecrawl, String & TinyFish compared on MCP token overhead, index ownership, extraction & costs."
 author: "Imtiaz Rayhan"
 date: "2026-09-11"
-updated: "2026-12-15"
-reviewed: "2026-12-15"
+updated: "2026-12-16"
+reviewed: "2026-12-16"
 depth: "cornerstone"
 color: "green"
 topics: ["ai-agents-systems", "rag-retrieval"]
 audience: ["ai-engineers", "developers"]
 tags: ["comparison", "best-of", "web-search", "search-api", "web-data", "mcp"]
 keywords: ["tavily alternatives", "tavily competitors", "tavily open source alternative", "tavily free alternative", "jina reader alternative", "tavily vs parallel", "exa vs tavily", "web search api for ai agents"]
-summary: "Split web search from page extraction before picking an API. Context.dev and Tavily cover both on one key; Exa, Brave, Parallel, and Keenable run their own indexes; Jina Reader, Firecrawl, and String lead on extraction. Our live December 2026 MCP probe found startup context overhead swings 65x across their hosted MCP servers—from ~690 tokens (Exa) to ~44,720 tokens (Context.dev)."
+summary: "Split web search from page extraction before picking an API. Context.dev, Tavily, and TinyFish cover both on one key (TinyFish adds browser automation); Exa, Brave, Parallel, and Keenable run their own indexes; Jina Reader, Firecrawl, and String lead on extraction. Our live MCP probe found startup context overhead swings 65x—from ~690 tokens (Exa) to ~44,720 tokens (Context.dev)."
 keyTakeaways:
   - "Before paying any extractor API for developer docs, try Accept: text/markdown directly—14 of 20 major docs sites now return native Markdown in ~150 ms for free."
   - "Live MCP startup context cost varies 65x across hosted search servers (probed Dec 15, 2026): Exa loads 2 tools (~690 tokens), filtered Jina ~1,547, Keenable ~2,454, Firecrawl ~4,749, Parallel ~5,618, keyless String ~6,214, and unfiltered Context.dev 51 tools (~44,720 tokens)."
   - "Your downstream LLM input bill usually dwarfs the search API fee: dumping 10,000 raw tokens per query burns 10M LLM tokens per 1,000 calls, making focused excerpts or JSON Schema extraction cheaper end-to-end."
-  - "Brave, Exa, Parallel, and Keenable run their own web indexes; s.jina.ai and String query third-party engines; Firecrawl mixes an upstream provider with specialty indexes; Tavily and Context.dev do not disclose index provenance."
-  - "Context.dev and Tavily (owned by Nebius since Feb 2026) cover search + extraction behind one key; Firecrawl (AGPL-3.0) and Jina Reader (Apache-2.0, Elastic-owned since Oct 2025) are the main self-hostable extractors; String targets bot-protected and JS-heavy sites."
+  - "Brave, Exa, Parallel, and Keenable run their own web indexes; s.jina.ai and String query third-party engines; Firecrawl mixes an upstream provider with specialty indexes; Tavily, Context.dev, and TinyFish do not publicly state index sourcing."
+  - "Context.dev, Tavily (owned by Nebius since Feb 2026), and TinyFish cover search + extraction behind one key (TinyFish adds browser automation and CDP sessions); Firecrawl (AGPL-3.0) and Jina Reader (Apache-2.0, Elastic-owned since Oct 2025) are the main self-hostable extractors; String targets bot-protected and JS-heavy sites."
   - "Every vendor publishes flattering self-benchmarks—score 30 to 50 of your own messy agent queries on top-5 recall, returned token weight, and p95 failures before committing."
 faq:
   - q: "What is the best Tavily alternative?"
-    a: "It depends on which Tavily capability you rely on (Tavily has been owned by Nebius since February 2026). For search plus extraction behind one key, Context.dev pairs web search with Markdown and JSON Schema scraping. For independent search indexes, choose Exa, Brave Search API, Parallel, or Keenable. For pure extraction, Firecrawl, Jina Reader, and String specialize in turning pages into clean text."
+    a: "It depends on which Tavily capability you rely on (Tavily has been owned by Nebius since February 2026). For search plus extraction behind one key, Context.dev pairs web search with Markdown and JSON Schema scraping, and TinyFish bundles TinySearch and TinyFetch with browser automation (TinyAgent) and remote CDP sessions (TinyBrowser). For independent search indexes, choose Exa, Brave Search API, Parallel, or Keenable. For pure extraction, Firecrawl, Jina Reader, and String specialize in turning pages into clean text."
   - q: "Which web search MCP server uses the fewest context tokens at startup?"
     a: "In our live December 15, 2026 Streamable HTTP tools/list probe, Exa's hosted MCP server was the lightest by far at 2 tools and 2,761 bytes (~690 tokens), followed by filtered Jina MCP (?include_tags=search,read: 7 tools, ~1,547 tokens) and Keenable MCP (3 tools, ~2,454 tokens). Unfiltered Context.dev MCP exposed 51 tools (178,880 bytes, ~44,720 tokens) because it bundles brand/company tools alongside web tools."
   - q: "What is Context.dev?"
     a: "Context.dev, formerly Brand.dev, is a web data API for AI agents. One key covers URL scraping to Markdown or JSON matching your JSON Schema, web search with optional full-page Markdown per result, site crawling, and cited Answers. Its hosted OAuth MCP server adds to Claude Code with one command (watch its 51-tool startup footprint if context budget is tight, or call REST directly)."
   - q: "Is there a free or open-source alternative to Tavily?"
-    a: "Firecrawl's core is AGPL-3.0 and Jina Reader's pipeline is Apache-2.0, both self-hostable via Docker (extraction-first, not independent search indexes). For free hosted tiers, Parallel Search MCP, Firecrawl MCP, Keenable search/fetch (1,000 req/hr), and String MCP (within a daily keyless allowance) work without a key; Keenable adds 100,000 free requests/month with a no-card key, Tavily/Firecrawl/Context.dev start at 1,000 free credits/month with no card, and String gives eligible new organizations $1 (personal/disposable email) or $5 (other emails) in no-card credit."
+    a: "Firecrawl's core is AGPL-3.0 and Jina Reader's pipeline is Apache-2.0, both self-hostable via Docker (extraction-first, not independent search indexes). For free hosted tiers, Parallel Search MCP, Firecrawl MCP, Keenable search/fetch (1,000 req/hr), and String MCP (within a daily keyless allowance) work without a key; Keenable adds 100,000 free requests/month with a no-card key, TinyFish includes 500 free TinySearch requests/hour and 1,000 free TinyFetch URLs/day on Hobby plus $8 in no-card starter Wallet funds, Tavily/Firecrawl/Context.dev start at 1,000 free credits/month with no card, and String gives eligible new organizations $1 (personal/disposable email) or $5 (other emails) in no-card credit."
   - q: "Tavily vs Parallel: which should I use?"
     a: "Choose Tavily for broad single-key coverage (search, extract, crawl, map, research) in one credit pool, now under Nebius. Choose Parallel for objective-based queries across four latency modes on its own index, plus asynchronous deep research via its Task API."
   - q: "What is a good Jina Reader alternative for AI agents?"
     a: "First check if the target site answers Accept: text/markdown natively for free. For arbitrary HTML sites, Firecrawl adds full-site crawling and mapping, while String handles bot-protected sites with automatic JS rendering, proxy routing, and default captcha solving. If you want text bundled with search results, Exa contents, Parallel Extract, Context.dev search+Markdown, and Brave LLM Context skip a separate scrape call."
   - q: "Which web search APIs run their own index?"
-    a: "Brave, Exa, Parallel, and Keenable each state they serve results from their own web index. Jina's s.jina.ai queries third-party search engines (Google/Bing in OSS code), String queries Google, DuckDuckGo, or Brave, Firecrawl uses an unnamed upstream provider for general web search alongside specialty indexes, and Tavily and Context.dev do not disclose index ownership."
+    a: "Brave, Exa, Parallel, and Keenable each state they serve results from their own web index. Jina's s.jina.ai queries third-party search engines (Google/Bing in OSS code), String queries Google, DuckDuckGo, or Brave, Firecrawl uses an unnamed upstream provider for general web search alongside specialty indexes, and Tavily, Context.dev, and TinyFish do not publicly state index sourcing."
   - q: "What is Keenable?"
     a: "Keenable is a web search and fetch API built on its own crawler (KeenableBot) and index (>100B documents per TechCrunch, Aug 2026). Search returns ranked pages with acquired_at freshness timestamps in pro or realtime mode; Fetch returns clean Markdown or schema-matched JSON. Keyless access allows 1,000 req/hr; a free key adds 100,000 requests/month before dropping to $4 per 1,000 requests (as of December 2026)."
   - q: "What is String?"
     a: "String is a web access API and MCP server built for fetching bot-protected and JS-heavy pages that break plain fetchers. POST /v1/fetch returns JSON, raw bytes, or Markdown with automatic JS rendering, proxy tiering, default captcha solving, optional JSON Schema extraction, and browser actions, alongside remote Chrome CDP sessions and multi-engine POST /v1/search (Google, DuckDuckGo, Brave)."
+  - q: "What is TinyFish?"
+    a: "TinyFish is a hosted web-infrastructure platform for AI agents behind one API key and one hosted OAuth MCP server. On Hobby (free, no card required), TinySearch handles web, news, and research-paper search (30 requests/minute, 500 requests/hour resetting hourly) and TinyFetch extracts up to 10 URLs per call to Markdown, HTML, or JSON (1,000 URLs/day resetting at 00:00 UTC). On Builder, every request is billed at $0.005/query and $0.001/URL, with higher rate limits; TinyAgent runs goal-driven browser automation ($0.016/step) and TinyBrowser provides remote stealth Chromium sessions over CDP ($0.002/minute). New accounts start with $8 in Wallet funds."
 sources:
   - title: "Tavily Search API reference"
     url: "https://docs.tavily.com/documentation/api-reference/endpoint/search"
@@ -124,16 +126,37 @@ sources:
   - title: "String pricing"
     url: "https://docs.usestring.ai/get-started/pricing"
     publisher: "String"
-related: ["tool:context-dev", "tool:tavily", "tool:exa", "tool:brave-search-api", "tool:parallel", "tool:keenable", "tool:jina-reader", "tool:firecrawl", "guide:jina-reader-api", "guide:do-ai-crawlers-read-llms-txt", "guide:mcp-server-token-overhead-benchmark", "guide:web-data-for-ai-agents", "guide:exa-vs-tavily"]
+  - title: "TinySearch — TinyFish"
+    url: "https://www.tinyfish.ai/search"
+    publisher: "TinyFish"
+  - title: "TinyFish documentation"
+    url: "https://docs.tinyfish.ai"
+    publisher: "TinyFish"
+  - title: "TinySearch API reference"
+    url: "https://docs.tinyfish.ai/tinysearch/reference"
+    publisher: "TinyFish"
+  - title: "TinyFetch API reference"
+    url: "https://docs.tinyfish.ai/tinyfetch/reference"
+    publisher: "TinyFish"
+  - title: "TinyBrowser API reference"
+    url: "https://docs.tinyfish.ai/tinybrowser/reference"
+    publisher: "TinyFish"
+  - title: "TinyFish MCP integration"
+    url: "https://docs.tinyfish.ai/mcp-integration"
+    publisher: "TinyFish"
+  - title: "TinyFish pricing"
+    url: "https://www.tinyfish.ai/pricing"
+    publisher: "TinyFish"
+related: ["tool:context-dev", "tool:tavily", "tool:exa", "tool:brave-search-api", "tool:parallel", "tool:keenable", "tool:jina-reader", "tool:firecrawl", "tool:tinyfish", "guide:jina-reader-api", "guide:do-ai-crawlers-read-llms-txt", "guide:mcp-server-token-overhead-benchmark", "guide:web-data-for-ai-agents", "guide:exa-vs-tavily"]
 ---
 
 Most agent stacks waste money on web data in one of two ways: buying an extractor when they actually have a search-recall problem, or dumping 10,000 tokens of raw scraped page chrome into a frontier model on every query—paying far more in downstream LLM input tokens than the search API call ever cost.
 
 Before you wire in any paid vendor, check Layer 0: in our [December 2026 audit of 20 major developer documentation sites](/guides/marketing/do-ai-crawlers-read-llms-txt), **14 of 20** (Stripe, Cloudflare, Vercel, Anthropic, GitHub Docs, Next.js, Linear, and others) returned clean Markdown directly when requested with `Accept: text/markdown`—in ~150 ms, at zero cost. Save paid search and extraction APIs for the open web, discovery queries, PDFs, client-rendered apps, and bot-protected sites.
 
-When you do need a web API, split the job cleanly: **[Context.dev](/tools/context-dev)** and **[Tavily](/tools/tavily)** (owned by Nebius since February 2026) cover search plus extraction on one key; **[Exa](/tools/exa)**, **[Brave Search API](/tools/brave-search-api)**, **[Parallel](/tools/parallel)**, and **[Keenable](/tools/keenable)** serve results from their own independent web indexes; and **[Jina Reader](/tools/jina-reader)**, **[Firecrawl](/tools/firecrawl)**, and **String** specialize in extraction, crawling, and tough targets.
+When you do need a web API, split the job cleanly: **[Context.dev](/tools/context-dev)**, **[Tavily](/tools/tavily)** (owned by Nebius since February 2026), and **[TinyFish](/tools/tinyfish)** cover search plus extraction on one key (TinyFish adds browser automation and remote CDP sessions); **[Exa](/tools/exa)**, **[Brave Search API](/tools/brave-search-api)**, **[Parallel](/tools/parallel)**, and **[Keenable](/tools/keenable)** serve results from their own independent web indexes; and **[Jina Reader](/tools/jina-reader)**, **[Firecrawl](/tools/firecrawl)**, and **String** specialize in extraction, crawling, and tough targets.
 
-## The nine APIs at a glance
+## The ten APIs at a glance
 
 | API | Primary strength | Index ownership | Official MCP | Free start (as of December 2026) | 2025–2026 status |
 | --- | --- | --- | --- | --- | --- |
@@ -146,14 +169,15 @@ When you do need a web API, split the job cleanly: **[Context.dev](/tools/contex
 | [Jina Reader](/tools/jina-reader) | Zero-setup URL/PDF-to-Markdown; search + read (`s.jina.ai`) | Third-party engines | Hosted, Apache-2.0 | 20 RPM keyless Reader; 10M free tokens per new key | Elastic-owned since Oct 2025 |
 | [Firecrawl](/tools/firecrawl) | High-volume scrape, crawl, map, `/agent` extraction | Upstream provider + specialty indexes | Hosted, MIT | 1,000 credits/mo, no card + keyless MCP | Independent (AGPL-3.0 core) |
 | [String](https://usestring.ai/) | Bot-protected & JS-heavy fetch, JSON Schema, CDP, multi-engine search | Third-party (Google, DuckDuckGo, Brave) | Hosted (keyless/OAuth/key); `@usestring/mcp` MIT | $1 (personal/disposable) or $5 (other) no-card credit + daily keyless tier | Independent; NYC-based |
+| [TinyFish](/tools/tinyfish) | Search (TinySearch), fetch (TinyFetch), browser agent (TinyAgent), CDP browser (TinyBrowser), research | Not publicly stated | Hosted OAuth 2.1; local proxy `@tiny-fish/mcp` MIT | TinySearch (30/min, 500/hr) and TinyFetch (1,000 URLs/day) free on Hobby + $8 Wallet credit, no card | Independent; $47M Series A led by ICONIQ (Aug 2025) |
 
 Prices change frequently; check each linked tool profile and vendor pricing page before locking in volume commitments.
 
 ## Live MCP startup context-token benchmark (December 2026)
 
-Every one of these nine vendors now ships an official MCP server—and almost every comparison stops after pasting `claude mcp add`. In real coding-agent work, **how many context tokens the server dumps into `tools/list` on startup** matters just as much as REST latency, because your agent pays that schema tax on every single turn.
+Every one of these ten vendors now ships an official MCP server—and almost every comparison stops after pasting `claude mcp add`. In real coding-agent work, **how many context tokens the server dumps into `tools/list` on startup** matters just as much as REST latency, because your agent pays that schema tax on every single turn.
 
-We probed all eight hosted Streamable HTTP endpoints live on **December 15, 2026** (`initialize` + `tools/list`, no auth headers) to measure their exact unauthenticated schema footprints:
+We probed all nine hosted Streamable HTTP endpoints live in **December 2026** (`initialize` + `tools/list`, no auth headers) to measure their exact unauthenticated schema footprints:
 
 | Hosted MCP endpoint | Tools exposed | `tools/list` payload | Est. startup tokens | Handshake + list latency | Exposed tools *(sample)* |
 | --- | ---: | ---: | ---: | ---: | --- |
@@ -166,6 +190,7 @@ We probed all eight hosted Streamable HTTP endpoints live on **December 15, 2026
 | **String MCP keyless** (`mcp.usestring.ai`) | 3 | 24,856 B | ~6,214 | 270 ms | `web_access_fetch`, `web_access_search`, `web_access_product_help` |
 | **Context.dev MCP** (`mcp.context.dev/mcp`) | **51** | **178,880 B** | **~44,720** | 751 ms | 5 web tools (`web-scrape`, `web-search`…) + 46 brand/company/people tools |
 | **Tavily MCP** (`mcp.tavily.com/mcp/`) | — | HTTP 401 | *Auth required* | 184 ms | Requires OAuth / key before `tools/list` |
+| **TinyFish MCP** (`agent.tinyfish.ai/mcp`) | — | HTTP 401 | *Auth required* | 436 ms | Requires OAuth 2.1 Bearer token before `tools/list` |
 
 *Token estimates use ~4 bytes/token over serialized JSON tool schemas. Brave's official `@brave/brave-search-mcp-server` runs locally over stdio/HTTP rather than hosted.*
 
@@ -196,6 +221,8 @@ claude mcp login string
 claude mcp add tavily-remote-mcp --transport http https://mcp.tavily.com/mcp/
 # Context.dev (OAuth: run /mcp to sign in; note 51-tool footprint)
 claude mcp add --transport http context https://mcp.context.dev/mcp
+# TinyFish (OAuth 2.1: sign in when browser opens, or run local proxy @tiny-fish/mcp with TINYFISH_API_KEY)
+claude mcp add --transport http tinyfish https://agent.tinyfish.ai/mcp
 ```
 
 For Brave, install `@brave/brave-search-mcp-server` locally with `BRAVE_API_KEY` (skip the deprecated `@modelcontextprotocol/server-brave-search` package still copied in older blog posts). See [adding MCP servers to Claude Code](/guides/mcp/claude-code-mcp-setup) and our [16-server MCP token overhead benchmark](/guides/mcp/mcp-server-token-overhead-benchmark) for deeper context budgeting.
@@ -204,9 +231,9 @@ For Brave, install `@brave/brave-search-mcp-server` locally with `BRAVE_API_KEY`
 
 Most bad vendor picks happen when teams treat search, extraction, and answer synthesis as interchangeable:
 
-- **Search results** return ranked URLs and focused snippets so your agent decides what is worth opening (Brave Web Search, Exa `/search`, Parallel Search, Keenable Search, Tavily Search, Firecrawl `/search`, Context.dev `/web/search`, String `/v1/search`).
-- **Content extraction** turns a known URL into clean Markdown or schema-bound JSON (Jina Reader, Firecrawl, Context.dev, String, plus companion endpoints from Tavily, Exa, Parallel, Keenable, and Brave's LLM Context).
-- **Synthesized answers** put a vendor-managed LLM between the search index and your app (Tavily `include_answer`, Exa `/answer`, Brave Answers, Parallel Responses, Context.dev `/web/answers`; String can surface Google AI Mode / AI Overviews).
+- **Search results** return ranked URLs and focused snippets so your agent decides what is worth opening (Brave Web Search, Exa `/search`, Parallel Search, Keenable Search, Tavily Search, Firecrawl `/search`, Context.dev `/web/search`, String `/v1/search`, TinyFish `TinySearch`).
+- **Content extraction** turns a known URL into clean Markdown or schema-bound JSON (Jina Reader, Firecrawl, Context.dev, String, TinyFish `TinyFetch`, plus companion endpoints from Tavily, Exa, Parallel, Keenable, and Brave's LLM Context).
+- **Synthesized answers** put a vendor-managed LLM between the search index and your app (Tavily `include_answer`, Exa `/answer`, Brave Answers, Parallel Responses, Context.dev `/web/answers`; String can surface Google AI Mode / AI Overviews; TinyFish's `TinyResearch` runs multi-source cited research reports rather than a single-turn answer endpoint).
 
 Unless you are building a thin FAQ bot, **skip synthesized answer endpoints** when your own agent already runs a strong reasoning model. Answer endpoints hide source provenance behind a second model's summary and make debugging hallucinations harder. Better to feed tight, grounded excerpts straight into your own model—the [grounding](/glossary/grounding) loop detailed in our [agentic RAG guide](/guides/concepts/agentic-rag).
 
@@ -227,8 +254,9 @@ Whether a provider maintains its own crawler determines freshness control, ranki
 | **Firecrawl** | Unnamed upstream search provider + own Research/Developer indexes | Great scrape front door, not a standalone general web index |
 | **Jina (`s.jina.ai`)** | Third-party engines (Google on hosted; Google/Bing/cache in OSS) | Easy search+full-page combo; 10,000-token minimum per search |
 | **String** | Third-party engines: Google (default), DuckDuckGo, or Brave + Google AI Mode | Exact Google SERP tabs/verticals when you explicitly want Google results |
+| **TinyFish (`TinySearch`)** | Not publicly stated | One-key search, fetch, and browser automation; index sourcing not disclosed |
 
-## The nine APIs, honestly assessed
+## The ten APIs, honestly assessed
 
 ### Context.dev: single-key search, scraping, and strict JSON Schema extraction
 
@@ -331,6 +359,22 @@ Its hosted MCP server at `https://mcp.usestring.ai` works keyless within a daily
 
 **Pick it** when your agent must reliably extract bot-protected storefronts, interactive JS apps, or specific Google SERP verticals that break simpler fetchers. **Skip it** if you need an independent web index (choose Exa, Brave, Parallel, or Keenable) or a self-hosted open-source extraction container (Firecrawl or Jina Reader).
 
+### TinyFish: search, fetch, browser agent, and CDP sessions on one key
+
+[TinyFish](https://www.tinyfish.ai/search) ([tool profile](/tools/tinyfish)) puts four core web APIs behind one `X-API-Key` header and one hosted MCP server: **TinySearch** for ranked web search, **TinyFetch** for page extraction, **TinyAgent** for goal-driven browser automation, and **TinyBrowser** for direct remote browser sessions over CDP. If an agent starts with search and Markdown extraction and later hits interactive forms, pagination, or authenticated dashboards, it stays on the same key and billing Wallet rather than adding a second browser vendor.
+
+`TinySearch` (`GET https://api.search.tinyfish.ai`) returns ranked titles, snippets, and URLs across `domain_type` modes for general `"web"`, `"news"` (adding publisher and date), and `"research_paper"` (adding authors, venue, year, citation count, and `pdf_url`). It supports country and language targeting (with auto-resolution when only one is supplied), `include_domains` and `exclude_domains`, freshness windows (`recency_minutes`, `after_date` / `before_date`, or `pub_year_min` / `pub_year_max` for papers), pagination (`page` 0–10), and an optional `purpose` intent field. `TinyFetch` (`POST https://api.fetch.tinyfish.ai`) accepts up to 10 URLs per call and returns `markdown` (default), `html`, or a `json` document tree with per-URL `errors[]` so one failed URL does not sink the batch. It tries plain HTTP first and renders JavaScript-heavy SPAs in a real browser when needed, extracts PDFs and CSVs up to 50 MB (other documents up to 20 MB), and adds CSS `include_selectors` / `exclude_selectors`, `page_metadata`, link/image/iframe extraction, `ttl` cache control, stateless `ETag`/`Last-Modified` pass-through on single URLs, and beta-gated verbatim `highlights`.
+
+When reading a static URL isn't enough, `TinyAgent` (`POST https://agent.tinyfish.ai/v1/automation/run`, `/run-async`, `/run-batch`, or `/run-sse`) uses TinyFish's web-native model (Mako) to navigate a live `lite` or `stealth` Chromium browser toward a natural-language `goal` and optional JSON `output_schema`, with live `streaming_url` previews, persistent login cookies via `TinyProfile`, and 1Password/Bitwarden sign-ins via `TinyVault`. `TinyBrowser` (`POST https://api.browser.tinyfish.ai`) returns a `cdp_url` WebSocket for Playwright or Puppeteer over a sticky US (or country-selected / custom) residential proxy. The same key also unlocks **TinyResearch** (cited multi-source reports, `$2` Deep or `$3` Max), **TinyMonitor** (scheduled page/topic change alerts, `$0.005` per completed check; failed checks are free), and **TinySet** (web-populated tables, `$0.10`/complete row).
+
+The hosted MCP server at `https://agent.tinyfish.ai/mcp` signs in with OAuth 2.1 (and pairs with official connectors for ChatGPT, Claude, and Grok); for local-only clients or API-key auth in CI, TinyFish publishes an MIT-licensed local reverse proxy (`@tiny-fish/mcp`, Node.js >= 22). SDKs cover Python (`tinyfish`) and TypeScript (`@tiny-fish/sdk`), alongside a CLI (`@tiny-fish/cli`) and LangChain, Google ADK, LiteLLM, n8n, Dify, and Fireworks AI integrations. On [TinyFish's pricing](https://www.tinyfish.ai/pricing) (as of December 2026), there is no monthly subscription: on **Hobby** (free, no card required), `TinySearch` includes 30 requests/minute and **500 requests/hour** (resetting hourly) and `TinyFetch` includes 150 URLs/minute and **1,000 URLs/day** (resetting at 00:00 UTC); both keep working at a `$0` balance, and requests past the allowance pause until the next reset rather than being billed. Switching on **Builder** mode in your Wallet unlocks higher rate limits (150 req/min on TinySearch, 250 URLs/min on TinyFetch) and bills every request at `$0.005`/query and `$0.001`/URL (pausing the Hobby free allowance until you switch back). `TinyAgent` bills `$0.016`/step (inference, proxies, and anti-bot included) and `TinyBrowser` bills `$0.002`/browser-minute (`$0.12`/hour); new accounts start with `$8` in Wallet funds (`$10` minimum top-up).
+
+Check three production details before standardizing on it: the core platform and Mako model are hosted-only proprietary SaaS (not self-hostable); default self-serve concurrency starts at 2 TinyAgent runs and 5 TinyBrowser sessions (TinyFish reports TinyBrowser session startup at 2 seconds p95, though navigating websites and completing multi-step tasks takes longer); and while TinyFish documents ISO 27001 certification, teams needing zero data retention or custom deployment terms should use an Enterprise contract.
+
+**Pick it** when your agent needs free-capped web search and page fetch today and a direct upgrade path to goal-driven browser automation (`TinyAgent`) or remote CDP browsers (`TinyBrowser`) on one key and MCP server. **Skip it** if you need to self-host your extraction pipeline (Firecrawl or Jina Reader) or need higher default self-serve concurrency without upgrading.
+
+Sources: [TinySearch](https://www.tinyfish.ai/search) · [TinyFish docs](https://docs.tinyfish.ai) · [Pricing](https://www.tinyfish.ai/pricing) · [MCP Integration](https://docs.tinyfish.ai/mcp-integration)
+
 ## Also on the shortlist
 
 - **SerpApi:** Structured Google/Bing SERP JSON with no independent index; Google sued SerpApi in December 2025, though SerpApi states operations continue unchanged.
@@ -352,6 +396,7 @@ Vendor leaderboards never match your edge cases. Before wiring one provider into
 
 - **Layer 0 (always free):** Check `Accept: text/markdown` directly on modern developer docs before calling any third-party extractor.
 - **One key for search + Markdown + JSON Schema:** Context.dev (or Tavily if you want the longest-running single-key bundle).
+- **One key for search, fetch, and browser automation:** [TinyFish](/tools/tinyfish) (free Hobby caps on TinySearch and TinyFetch, plus TinyAgent and TinyBrowser on the same key and hosted OAuth MCP server).
 - **Best semantic research + lightest hosted MCP (~690 tokens):** Exa.
 - **Best independent index + huge no-card free tier (100K/mo):** Keenable.
 - **Best independent index + token-budgeted grounding chunks:** Brave Search API (`LLM Context`).
