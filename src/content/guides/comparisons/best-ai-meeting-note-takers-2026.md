@@ -138,7 +138,7 @@ The limits are the flip side of the design. There is no shared live transcript f
 
 Otter's bot, [Otter Notetaker](https://help.otter.ai/hc/en-us/articles/39339238308503-Recording-Permissions-with-Otter), joins Zoom, Microsoft Teams and Google Meet as a named participant and posts a link to the live transcript in the chat. That live transcript is the product: everyone with the link can follow along, and the summary and action items arrive after. Otter layers more on top than anyone else here: briefings before a call, live coaching based on what has been said, chat across all your meetings, and agents for sales, SDR work (conversations with prospects through your website), recruiting (Greenhouse sync), education and media. The desktop app for Mac and Windows adds botless recording, and the pricing page lists an MCP server on the Pro plan.
 
-The constraints are minute caps on the free and Pro plans, six transcription languages (English, Spanish, French, German, Japanese and Chinese), and Enterprise-only versions of the stronger consent tools such as pre-recording emails to every invitee.
+The constraints are minute caps on the free and Pro plans, 17 transcription languages ([Otter's list](https://help.otter.ai/hc/en-us/articles/360047247414-Supported-languages) covers the major European and East Asian ones, but not Arabic or Hindi), and Enterprise-only versions of the stronger consent tools such as pre-recording emails to every invitee.
 
 **Verdict:** the pick when the live transcript and the agents matter more than language coverage, and you accept a visible participant.
 

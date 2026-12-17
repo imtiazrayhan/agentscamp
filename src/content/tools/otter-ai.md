@@ -3,6 +3,7 @@ name: "Otter.ai"
 description: "Otter.ai sends its Notetaker bot into Zoom, Teams and Meet calls, or records from desktop and mobile, producing live transcripts, summaries and action items."
 seoDescription: "Otter.ai in 2026: the Notetaker bot and botless desktop recording, plan prices and minute caps as of October 2026, the Otter MCP server, and alternatives."
 date: 2026-10-12
+updated: 2026-12-17
 url: "https://otter.ai"
 pricing: "freemium"
 category: "assistant"
@@ -23,7 +24,7 @@ faq:
   - q: "Is Otter.ai free?"
     a: "There is a Basic plan that Otter describes as free forever, but it is capped: as of October 2026 the pricing table gives Basic 300 transcription minutes per user per month, 30 minutes per conversation, three lifetime file imports and access to the 25 most recent conversations. Paid plans lift those caps; the list prices are in the Good to know section below."
   - q: "What languages does Otter transcribe?"
-    a: "Six, per the pricing page: English, Spanish, French, German, Japanese and Chinese. That is narrower than the 100-plus languages Fireflies claims and the 32 Granola supports, so teams that meet in other languages should test before committing."
+    a: "Seventeen, per the pricing page and help center as of December 2026: English (US and UK), French, Spanish, Japanese, Mandarin Chinese (Simplified), German, Italian, Cantonese, Korean, Portuguese (Brazil), Russian, Indonesian, Malay, Dutch, Turkish, Vietnamese and Polish. That is narrower than the 100-plus languages Fireflies claims and the 32 Granola supports, so teams that meet in other languages should test before committing."
   - q: "Does Otter have an MCP server?"
     a: "Yes. Otter's pricing page lists MCP server integration for AI assistants, flagged as new on the Pro plan, which lets a client such as Claude query your Otter conversations. Otter also offers an API and webhooks on Business and above, plus a Zapier integration."
 ---
@@ -40,7 +41,7 @@ It suits teams that want the shared live transcript and accept a visible partici
 - **Botless desktop recording.** The Mac and Windows desktop app adds botless recording for meetings, meeting reminders and automatic recording.
 - **Agents.** The SDR Agent lets you "launch instant conversations with prospects, directly through your website", with lead qualification, live demos and booked meetings; the Recruiting Agent syncs with Greenhouse.
 - **MCP, API and CRM.** An MCP server on Pro, API and webhooks on Business, Zapier, and synced notes to Salesforce or HubSpot for one user on Pro, five on Business and unlimited on Enterprise.
-- **Six transcription languages.** English, Spanish, French, German, Japanese and Chinese.
+- **17 transcription languages.** English, French, Spanish, German, Italian, Portuguese (Brazil), Dutch, Polish, Russian, Turkish, Japanese, Korean, Mandarin, Cantonese, Vietnamese, Indonesian and Malay.
 
 ## In an AI-assisted workflow
 
