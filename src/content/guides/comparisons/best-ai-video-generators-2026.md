@@ -33,7 +33,7 @@ faq:
   - q: "Is OpenAI Sora still available?"
     a: "No. OpenAI discontinued Sora's web and mobile apps on April 26, 2026 and shut down the Sora 2 Videos API on September 24, 2026, noting in its API docs that no one-to-one replacement API exists."
   - q: "Can I use AI-generated video for paid client work?"
-    a: "Usually on paid tiers, but check both ownership and training clauses first. Paid Runway and Higgsfield plans remove visible watermarks and do not restrict commercial use (though consumer web outputs can train models unless opted out—and Higgsfield's API training opt-out starts off by default). Google adds SynthID (plus C2PA on consumer outputs) without claiming ownership; Luma grants full output ownership; Kling requires a paid plan to lift free-tier branding and written-permission clauses; ChatCut allows commercial use without stating ownership; MiniMax H3 open weights exclude the US, EU, UK, and Korea; Wan2.2 is clean Apache-2.0."
+    a: "Usually on paid tiers, but check both ownership and training clauses first. Paid Runway and Higgsfield plans remove visible watermarks and do not restrict commercial use (though consumer web outputs can train models unless opted out—and Higgsfield's API training opt-out starts off by default). Google adds SynthID (plus C2PA on consumer outputs) without claiming ownership; Luma grants full output ownership; Kling requires a paid plan to lift free-tier branding and written-permission clauses; ChatCut allows commercial use and says you own what you export; MiniMax H3 open weights exclude the US, EU, UK, and Korea; Wan2.2 is clean Apache-2.0."
   - q: "Which AI video models can I self-host?"
     a: "Alibaba's Wan2.1, Wan2.2 (14B MoE and 5B, 720p silent), Wan-Animate-2, and Wan-Dancer are clean Apache-2.0 on GitHub and Hugging Face. MiniMax open-sourced MiniMax H3 (33B with stereo audio) on August 3, 2026, but its community licence excludes the US, EU, UK, and South Korea and requires visible attribution. Kling, FLUX 3.1 Video, Veo, Luma, Seedance, Grok Imagine, and Wan 2.5–3.0 are closed."
 sources:
@@ -101,13 +101,13 @@ Headline clip length is the easiest trap in AI video comparisons. Generating a 4
 
 In real commercial and marketing production, three operational details decide which generator actually works: **how tightly you can anchor characters and products from still references**, **how cheaply you can iterate drafts before rendering 1080p/4K finals** (real projects routinely burn 3×–5× generated seconds per finished cut second), and **whether the platform's licensing and training clauses survive client review**.
 
-Also separate **multi-model studios** ([Higgsfield](/tools/higgsfield), [Runway](/tools/runway), Pika, [ChatCut](https://chatcut.io), [Luma](/tools/luma) Agents) from **underlying model makers** ([Kling](/tools/kling), Black Forest Labs, Google, MiniMax, ByteDance, Alibaba, xAI). You can often invoke the exact same Kling or Seedance model inside three different apps under completely different API, MCP, and commercial terms. (OpenAI's Sora is no longer in the field—its web/mobile apps shut down on April 26, 2026, and the Sora 2 API closed on September 24, 2026 with no direct replacement.)
+Also separate **multi-model studios** ([Higgsfield](https://higgsfield.ai/), [Runway](/tools/runway), Pika, [ChatCut](https://chatcut.io), [Luma](/tools/luma) Agents) from **underlying model makers** ([Kling](/tools/kling), Black Forest Labs, Google, MiniMax, ByteDance, Alibaba, xAI). You can often invoke the exact same Kling or Seedance model inside three different apps under completely different API, MCP, and commercial terms. (OpenAI's Sora is no longer in the field—its web/mobile apps shut down on April 26, 2026, and the Sora 2 API closed on September 24, 2026 with no direct replacement.)
 
 ## All twelve platforms and models at a glance (December 2026)
 
 | Tool / Model | Flagship engine | Max clip & resolution | Native audio | Multi-ref / I2V | API / MCP / CLI | Commercial rights note |
 | --- | --- | --- | --- | --- | --- | --- |
-| [Higgsfield](/tools/higgsfield) | Cinema Studio 4.0 + hosted Kling, Veo 3.1, Seedance 2.5, Wan 3.0, MAGI-2, MiniMax H3, Grok Imagine 1.5 | 30 s (Help Center) to 1 min (Studio 4.0 FAQ), native 4K | Yes | Yes (up to 50 Studio refs) | 50+ model API, OAuth MCP, `@higgsfield/cli` | Unrestricted commercial; web trains unless deleted; API opt-out off by default |
+| [Higgsfield](https://higgsfield.ai/) | Cinema Studio 4.0 + hosted Kling, Veo 3.1, Seedance 2.5, Wan 3.0, MAGI-2, MiniMax H3, Grok Imagine 1.5 | 30 s (Help Center) to 1 min (Studio 4.0 FAQ), native 4K | Yes | Yes (up to 50 Studio refs) | 50+ model API, OAuth MCP, `@higgsfield/cli` | Unrestricted commercial; web trains unless deleted; API opt-out off by default |
 | [Runway](/tools/runway) | Gen-4.5, Aleph 2.0, GWM-1 + 54 hosted models | 2–10 s API (720p, 4K app upscale); Aleph 30 s; GWM-1 2 min | Yes (app) | Yes | API, MCP (Pro/Max), Adobe plugins | Unrestricted commercial; web terms allow training; watermarks off on paid |
 | [Kling](/tools/kling) | Kling 4.5 Preview (Dec 14, 2026), 4.0, 3.0 | **45 s** on 4.5 Preview (+ 480p Draft Mode); 30 s on 4.0; 4K on 3.0 | Yes (multilingual dialogue) | Yes (Omni Ref up to 15 assets) | API (3.0 & 4.5 Preview), MCP, CLI | Free terms require branding & written permission; paid grants commercial use |
 | **Black Forest Labs FLUX 3.1 Video** | FLUX 3.1 Video (Dec 9, 2026) | 5–20 s; HD up to **4K** | Yes (SFX, ambient, lip-sync) | **Up to 8 mixed image/video/audio refs** + clip editing | `api.bfl.ai` + partner studios | Per BFL commercial API terms |
@@ -116,14 +116,14 @@ Also separate **multi-model studios** ([Higgsfield](/tools/higgsfield), [Runway]
 | [Luma](/tools/luma) | Luma Agents + Ray3.2 & hosted Veo/Kling/Seedance | 5–10 s; Modify Video 20 s; 1080p; **16-bit EXR** | No on Ray3.2 *(hosted audio models available)* | Yes (up to 16 keyframes) | API + Luma MCP (Nov 2026) | Customer retains full output ownership |
 | **Hailuo / MiniMax H3** | MiniMax H3 & H3 Max *(open weights Aug 3, 2026)* | 5–15 s; up to 2K | Yes (32 kHz stereo, 11 languages) | Up to 9 images, 3 videos, 3 audio | API + open weights | Open-weight licence **excludes US, EU, UK, Korea** + requires attribution |
 | **Pika** | New Pika + Pika 2.5 + 100+ hosted models | 30 s multi-shot | Yes (app level) | Up to 50 characters/props/styles | API Club (100+ models) | Commercial use gated to eligible paid plans |
-| [ChatCut](https://chatcut.io) | Timeline hosting Seedance 2.5, Kling 4.0, MiniMax H3, Omni 1.1 Flash | 30 s (Seedance 2.5 / Kling 4.0), native 4K | Per model | Up to 30 img / 10 vid / 10 audio (Seedance) | MCP server (no public REST API) | Commercial allowed; ownership unstated; no model training |
+| [ChatCut](https://chatcut.io) | Timeline hosting Seedance 2.5, Kling 4.5 Preview & 4.0, MiniMax H3, Gemini Omni | 45 s (Kling 4.5 Preview); native 4K (Seedance 2.5 / Kling 4.0) | Per model | Up to 30 img / 10 vid / 10 audio (Seedance) | MCP server (no public REST API) | Commercial allowed; you own exports; no training on user media |
 | **Wan (Alibaba)** | Open: Wan2.2 / Wan-Animate-2; API: Wan3.0 | Open 5 s @ 720p; Wan3.0 30 s @ 1080p | Open: no; Wan3.0: yes | Yes | Self-host (`Wan2.2`) or Model Studio (`Wan3.0`) | Open weights: **Apache-2.0** (no output rights claimed) |
 
 ## Multi-model studios and editing suites
 
 ### Higgsfield: strongest agent-ready studio, watch the Unlimited caveat
 
-[Higgsfield](/tools/higgsfield) wraps nearly every leading video generator (Kling 4.0/3.0, Veo 3.1, Gemini Omni Flash, Seedance 2.5, Wan 2.6–3.0, MAGI-2, MiniMax H3, Grok Imagine 1.5) inside one subscription alongside its own Soul image models, Genjutsu motion transfer, Lipsync Studio, and Cinema Studio 4.0—a horizontal directing console with camera-body/lens/aperture controls, 50+ color-grading looks, and reusable AI Cast actors (Help Center specifies up to 50 references and 30-second clips; the Cinema Studio 4.0 FAQ advertises native 4K up to one minute).
+[Higgsfield](https://higgsfield.ai/) ([profile](/tools/higgsfield)) wraps nearly every leading video generator (Kling 4.0/3.0, Veo 3.1, Gemini Omni Flash, Seedance 2.5, Wan 2.6–3.0, MAGI-2, MiniMax H3, Grok Imagine 1.5) inside one subscription alongside its own Soul image models, Genjutsu motion transfer, Lipsync Studio, and Cinema Studio 4.0—a horizontal directing console with camera-body/lens/aperture controls, 50+ color-grading looks, and reusable AI Cast actors (Help Center specifies up to 50 references and 30-second clips; the Cinema Studio 4.0 FAQ advertises native 4K up to one minute).
 
 For engineering and automation teams, Higgsfield goes furthest on tooling: an OAuth hosted MCP server (`https://mcp.higgsfield.ai/mcp`) for [Claude](/tools/claude) and [ChatGPT](/tools/chatgpt) (walked through in [generating AI videos with MCP](/guides/mcp/how-to-generate-ai-videos-with-mcp)), an MIT-licensed `@higgsfield/cli` + skills package (`npx skills add higgsfield-ai/skills`) for [Claude Code](/tools/claude-code), [Cursor](/tools/cursor), and [Codex](/tools/codex-cli), and a separate pay-as-you-go Developer API (`api.higgsfield.ai`) with signed webhooks and pre-flight cost `/estimate` calls across 50+ models.
 
@@ -137,12 +137,21 @@ Watch one billing detail before wiring agents into it: **Unlimited model access 
 
 **Pick it** when editing, restyling, and matching shots inside Premiere/After Effects matters more than long single-pass raw generations. **Skip it** if you need raw 30–45s single-pass API output or zero-training default terms on consumer plans.
 
-### ChatCut & Pika: timeline-native vs guided creative apps
+### ChatCut: several models on one editing timeline
 
-- **[ChatCut](https://chatcut.io)** embeds Seedance 2.5, Kling 4.0, MiniMax H3, and Gemini Omni 1.1 Flash straight onto a multi-track editor with captions, voiceover, Premiere/DaVinci XML export, and a local MCP server for Claude Code, Codex, Cursor, and Manus (compare servers in [best MCP servers for video editing](/guides/mcp/best-mcp-servers-for-video-editing)). Nice billing nuance: external agent timeline edits cost zero credits while video generation deducts from your credit balance. No public REST API, and terms omit explicit output-ownership language (though they confirm zero training on user media).
-- **Pika** relaunched in September 2026 around guided creative apps over 100+ hosted models, with multi-shot 30-second Video Studio (up to 50 character/prop/style references) and an API Club reseller endpoint. Commercial rights stay gated behind eligible paid tiers.
+[ChatCut](https://chatcut.io) is a video editor with a generation panel, not a model maker. Its [model matrix](https://chatcut.io/docs/model-capability-matrix) lists 14 video models on one credit balance as of December 2026. Seedance 2.5 makes 4–30 second clips at up to native 4K from as many as 30 image, 10 video, and 10 audio references, with Edit and Extend modes for footage you already have. Kling 4.5 Preview reaches 45 seconds with a 480p Draft Mode, Kling 4.0 runs 3–30 seconds at up to native 4K (HDR in the desktop app), and MiniMax H3, HappyWan, MAGI-2, and Gemini Omni sit in the same picker.
 
-**Pick ChatCut** if you want to generate shots and finish the cut on one timeline (or script edits from Claude Code/Codex). **Pick Pika** for non-specialist marketers who prefer guided ad templates over manual camera settings. **Skip both** for custom backend API pipelines with strict enterprise IP contracts.
+Generated clips land on a multi-track timeline where you add captions, music, voiceover, and motion graphics by chat or by hand. The handoff to a finishing editor is unusually good: the web app exports XML for Premiere Pro or DaVinci Resolve, while the desktop app (macOS, Windows, and Linux) exports native `.prproj` and `.drp` projects.
+
+For agent-driven editing, ChatCut Desktop registers a local MCP server with [Claude Code](/tools/claude-code), [Codex](/tools/codex-cli), and other MCP agents, while [Cursor](/tools/cursor) and [Manus](/tools/manus) connect to the web app (compare servers in [best MCP servers for video editing](/guides/mcp/best-mcp-servers-for-video-editing)). The agent's own plan pays for its reasoning, and ChatCut charges credits only for paid services such as generation or cloud exports past the free allowance. The free plan covers the editor, captions, and local export up to 1080p, but most video models need a paid plan. The docs list no public REST API. The terms (updated December 10, 2026) say you own what you export and that user media is not used to train AI models.
+
+**Pick it** if you want to generate a shot on Seedance, Kling, or MiniMax H3 and finish the cut in the same project, or drive the edit from a coding agent. **Skip it** if you need a REST API for a custom backend pipeline.
+
+### Pika: guided creative apps over 100+ models
+
+Pika relaunched in September 2026 around guided creative apps over 100+ hosted models, with multi-shot 30-second Video Studio (up to 50 character/prop/style references) and an API Club reseller endpoint. Commercial rights stay gated behind eligible paid tiers.
+
+**Pick it** for non-specialist marketers who prefer guided ad templates over manual camera settings. **Skip it** for custom backend pipelines with strict enterprise IP contracts.
 
 ## Frontier model makers (direct APIs and specialty strengths)
 
@@ -187,7 +196,7 @@ No vendor here indemnifies you against third-party copyright claims; what varies
 | **Kling** | Yes (paid removes free restrictions) | Check tier terms | Paid removes watermark | Free tier requires Kling branding & written commercial permission |
 | **Google Veo / Omni** | Yes (Google claims no ownership) | Per Vertex / Gemini paid API terms | **SynthID on all API videos** (+ C2PA consumer) | Invisible provenance markers cannot be stripped |
 | **Luma** | Yes (customer owns full output) | Per Luma tier terms | Display licence on free tier | Ray3.2 itself is silent—plan audio separately |
-| **ChatCut** | Commercial allowed; **ownership unstated** | Explicitly **no training** on user media | — | Clarify IP ownership before agency delivery |
+| **ChatCut** | Yes (you own exported content) | Explicitly **no training** on user media | — | Most video models need a paid plan |
 | **MiniMax H3 (weights)** | Attribution required | Self-hosted | — | **US, EU, UK, and South Korea excluded from open-weight licence** |
 | **Wan2.2 (weights)** | Yes (**Apache-2.0**) | Self-hosted | None | Silent 5s 720p ceiling; closed Wan3.0 needed for 30s + audio |
 

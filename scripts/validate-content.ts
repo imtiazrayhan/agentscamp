@@ -615,6 +615,101 @@ function run() {
 
   checkPaletteMirror();
   for (const problem of validateSponsorCampaigns()) err(problem);
+  checkKeptEntries();
+}
+
+interface KeptEntry {
+  name: string;
+  /** Path under src/content. */
+  file: string;
+  /** Heading id of the entry's own section; omit for a page-level entry. */
+  section?: string;
+  minWords?: number;
+  links?: string[];
+  titleIncludes?: string;
+  /** Exact position in the page's first table and among its tool sections. */
+  rank?: number;
+  rankUntil?: string;
+}
+
+/**
+ * Entries a refresh must not merge, move, shrink or unlink. The list is
+ * local-only (docs/ is untracked), so this runs wherever content is edited and
+ * is skipped, with a note, on a checkout that does not have it.
+ */
+function checkKeptEntries() {
+  const list = path.join(process.cwd(), "docs/kept-entries.json");
+  if (!fs.existsSync(list)) {
+    console.log("  - kept entries: docs/kept-entries.json not present, skipped");
+    return;
+  }
+  const entries = JSON.parse(fs.readFileSync(list, "utf8")) as KeptEntry[];
+  for (const e of entries) {
+    const fail = (m: string) => err(`kept entry "${e.name}" (${e.file}): ${m}`);
+    const file = path.join(process.cwd(), "src/content", e.file);
+    if (!fs.existsSync(file)) {
+      fail("page is missing");
+      continue;
+    }
+    const raw = fs.readFileSync(file, "utf8");
+    const end = raw.indexOf("\n---", 3);
+    const front = raw.slice(0, end);
+    const body = raw.slice(end + 4);
+
+    const slugger = new GithubSlugger();
+    const headings: { id: string; text: string; level: number; at: number }[] =
+      [];
+    const lines = body.split("\n");
+    let fenced = false;
+    lines.forEach((line, at) => {
+      if (line.startsWith("```")) fenced = !fenced;
+      const m = fenced ? null : /^(#{1,6}) (.+)$/.exec(line);
+      if (!m) return;
+      const text = nodeText(markdownParser.parse(line) as MarkdownNode);
+      headings.push({ id: slugger.slug(text), text, level: m[1].length, at });
+    });
+
+    let scope = body;
+    const own = headings.find((h) => h.id === e.section);
+    if (e.section) {
+      if (!own) {
+        fail(`section #${e.section} is gone (merged, renamed or deleted)`);
+        continue;
+      }
+      const next = headings.find((h) => h.at > own.at && h.level <= own.level);
+      scope = lines.slice(own.at + 1, next?.at).join("\n");
+    }
+    const words = scope.split(/\s+/).filter(Boolean).length;
+    if (e.minWords && words < e.minWords)
+      fail(`cut to ${words} words (minimum ${e.minWords})`);
+    for (const url of e.links ?? [])
+      if (!scope.includes(`](${url})`)) fail(`link to ${url} is gone`);
+    if (
+      e.titleIncludes &&
+      !/^title: (.*)$/m.exec(front)?.[1].includes(e.titleIncludes)
+    )
+      fail(`title no longer includes "${e.titleIncludes}"`);
+
+    if (e.rank && (!e.rankUntil || TODAY <= e.rankUntil)) {
+      const start = lines.findIndex((l) => l.startsWith("|"));
+      const names: string[] = [];
+      for (let i = start + 2; lines[i]?.startsWith("|"); i++)
+        names.push(
+          nodeText(
+            markdownParser.parse(lines[i].split("|")[1].trim()) as MarkdownNode,
+          ),
+        );
+      const row = names.findIndex((n) => n.includes(e.name)) + 1;
+      if (row !== e.rank) fail(`table row ${row || "missing"}, not #${e.rank}`);
+      const tools = headings.filter((h) =>
+        names.some((n) => h.text.startsWith(n)),
+      );
+      const place = tools.findIndex((h) => h.id === e.section) + 1;
+      if (e.section && place !== e.rank)
+        fail(`section is ${place || "missing"} in order, not #${e.rank}`);
+    }
+  }
+  console.log(`  ✓ kept entries: ${entries.length} checked`);
 }
 
 /**
