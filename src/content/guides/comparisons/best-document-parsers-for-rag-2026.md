@@ -5,7 +5,7 @@ seoTitle: "Best PDF & Document Parsers for RAG (2026): LlamaParse Alternatives"
 seoDescription: "Docling (72k stars), Marker, LlamaParse, Reducto, Mistral OCR 4.1 & Unstructured compared on live releases, weight licences, table fidelity, and RAG fit."
 author: "Imtiaz Rayhan"
 date: "2026-09-11"
-updated: "2026-12-15"
+updated: "2026-12-17"
 reviewed: "2026-12-15"
 depth: "standard"
 color: "green"
@@ -183,11 +183,11 @@ Its procurement sheet is the strongest among specialized startups: SOC 2 Type II
 
 **Pick it** when pulling continuously from SharePoint, S3, Confluence, and Google Drive straight into a vector store matters more than squeezing the last 2% out of gnarly PDF tables. **Skip it** if you only need a local PDF-to-Markdown library—Docling and Marker beat the bare `unstructured` library on complex tables.
 
-## Cloud & vertical alternatives worth noting
+## Also on the shortlist: a library, cloud services and vertical intake
 
 - **`pymupdf4llm`:** Fast local Markdown extraction with OCR detection, but licensed **AGPL-3.0** (commercial Artifex licence required for closed SaaS).
 - **Hyperscaler services:** **[Azure Document Intelligence](https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/overview?view=doc-intel-4.0.0)** (v4.0 GA inside Azure Content Understanding; note v2.1 retires Sept 15, 2027), **Google Document AI**, and **AWS Textract** make sense when your documents and procurement already live inside that cloud.
-- **[Onymos DocKnow](https://onymos.com/solutions/intelligent-document-processing/):** Specialized healthcare and clinical-lab intake rather than generic RAG Markdown—extracts handwritten requisitions, medical records, and insurance cards directly into LIS/LIMS and EHR systems over FHIR/JSON inside your own cloud/on-prem boundary (HIPAA, SOC 2 Type II).
+- **[Onymos DocKnow](https://onymos.com/solutions/intelligent-document-processing/):** A healthcare and clinical-lab intake platform rather than a general RAG parser. It extracts handwritten test requisitions, medical records, and insurance cards into your existing LIS/LIMS and EHR systems over FHIR, HL7, and JSON APIs, deploys inside your own cloud or on-prem environment so documents stay within your boundary, and lists HIPAA compliance and SOC 2 Type II.
 
 ## Run a 30-minute bake-off before wiring your vector DB
 

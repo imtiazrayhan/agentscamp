@@ -5,7 +5,7 @@ seoTitle: "Best LLM Observability Tools 2026: Langfuse vs LangSmith vs Logfire"
 seoDescription: "Langfuse, LangSmith, Braintrust, Phoenix, Logfire, MLflow, Helicone & AgentOps compared on live Dec 2026 activity, self-hosting cost, OTel, and agent traces."
 author: "Imtiaz Rayhan"
 date: "2026-09-11"
-updated: "2026-12-15"
+updated: "2026-12-17"
 reviewed: "2026-12-15"
 depth: "standard"
 color: "green"
@@ -33,7 +33,7 @@ faq:
   - q: "Is AgentOps still a good choice for monitoring agents?"
     a: "No for new production services. Although AgentOps built a useful session-replay UI, its last SDK release was 0.4.21 on August 29, 2025 and its GitHub repository has not seen a push since June 25, 2026. Langfuse, LangSmith, Phoenix, Braintrust, Logfire, and MLflow all actively maintain agent session tracing."
   - q: "Is Pydantic Logfire only for Pydantic AI?"
-    a: "No. Logfire is a general OpenTelemetry observability backend with MIT SDKs for Python, TypeScript, and Rust plus OTLP ingest for any language. It instruments OpenAI, Anthropic, LiteLLM, and 26+ agent frameworks alongside your normal web/DB spans; Pydantic AI is simply its tightest two-line integration."
+    a: "No. Logfire is a general OpenTelemetry observability backend with MIT SDKs for Python, TypeScript, and Rust plus OTLP ingest for any language. It instruments OpenAI, Anthropic, LiteLLM, and 26+ agent frameworks alongside your normal web/DB spans; Pydantic AI is simply its deepest integration, where two lines of code send every agent run to Logfire. The free Personal plan includes 10 million records a month."
   - q: "What is prompt observability?"
     a: "Prompt observability tags every production trace with the exact prompt template version that produced it, letting you measure whether a prompt edit actually improved quality, latency, or token spend. Langfuse, LangSmith, Braintrust, Phoenix, and MLflow all link versioned prompts directly to traces."
 sources:
@@ -96,6 +96,8 @@ related: ["tool:langfuse", "tool:langsmith", "tool:braintrust", "tool:arize-phoe
 
 The biggest mistake teams make picking an LLM observability tool is hard-wiring a proprietary tracing SDK into fifty files before realizing their data-residency or pricing needs changed six months later. In late 2026, all six active platforms below ingest **OpenTelemetry (`OTLP`) traces with GenAI semantic conventions natively**. Instrument with OpenTelemetry once, and choosing between [Langfuse](/tools/langfuse), [LangSmith](/tools/langsmith), [Braintrust](/tools/braintrust), [Arize Phoenix](/tools/arize-phoenix), [MLflow](https://mlflow.org/docs/latest/genai/tracing), and [Pydantic Logfire](https://pydantic.dev/logfire) turns from a risky architecture bet into an exporter config change.
 
+As a starting point, Langfuse is the default for most teams. Choose LangSmith on LangChain or LangGraph, Braintrust when evals already gate your releases, Phoenix for a light source-available tracer, MLflow for full Apache-2.0 tracing without ClickHouse, or Logfire for AI traces alongside full-stack app telemetry.
+
 Two other reality checks save wasted weeks up front: **"free open source" still has an ops bill** (self-hosting Langfuse means operating ClickHouse, Postgres, Redis/Valkey, and object storage, whereas MLflow starts on SQLite/Postgres and Phoenix runs in one container), and **two familiar names are no longer safe defaults**—[Helicone](/tools/helicone) has been in maintenance mode since Mintlify acquired it in March 2026, and [AgentOps](/tools/agentops) has not shipped an SDK release in nearly 16 months.
 
 (This guide covers production tracing, latency/cost attribution, and agent debugging; for offline test harnesses like DeepEval and promptfoo, see [the best LLM eval tools](/guides/evaluation/best-llm-eval-tools-2026). For caching and routing proxies, see [LLM gateways compared](/guides/advanced/llm-gateways-compared).)
@@ -114,6 +116,17 @@ We checked the open-source repositories via the GitHub API on **December 15, 202
 | [MLflow](https://mlflow.org/docs/latest/genai/tracing) | Linux Foundation; **29.2k stars**, `v3.18.1` (Dec 9) | **Apache-2.0 (full)** | Free: SQLite default; Postgres + blob for prod | Yes (HTTP) | Pure OSS tracing + ML registry |
 | [Helicone](/tools/helicone) | Mintlify / Experiential Labs; **6.3k stars**, last release Aug 21, 2025 | Apache-2.0 | Stale Docker images (Aug 2025) | Via OpenLLMetry | Maintenance mode — migrate off |
 | [AgentOps](/tools/agentops) | **6.0k stars**, last push Jun 25, 2026; SDK `0.4.21` (Aug 2025) | MIT SDK; `app/` ELv2 conflict | Docker Compose | OTel-based SDK | Stalled — avoid for new builds |
+
+## Pick by need
+
+| Need | Pick | Why |
+| --- | --- | --- |
+| Traces stay on your infrastructure, on a budget | Langfuse, MLflow, or Phoenix | Free self-hosting; Langfuse needs the biggest stack, Phoenix and MLflow the smallest |
+| You build on LangChain or LangGraph | LangSmith | Native tracing of chains and graph nodes |
+| AI traces next to the rest of your telemetry | Logfire | General observability built on OpenTelemetry, with LLM, agent, and eval views on the same traces |
+| Evals decide what ships | Braintrust | Experiments, scorers, and online scoring are the core product |
+| Debugging multi-step agents | LangSmith, Phoenix, Braintrust, MLflow, or Logfire | Thread and session views; Logfire finds agent runs automatically from OTel GenAI, OpenInference, and OpenLLMetry spans |
+| Cost per user, model, or step | Langfuse, LangSmith, Braintrust, Phoenix, or Logfire | Built-in or overrideable token-cost tables; Logfire uses Pydantic's open-source `genai-prices` dataset |
 
 ## The six active tools, assessed honestly
 
@@ -159,22 +172,35 @@ Check the licence before building a product on top of it: Phoenix uses **Elastic
 
 **Pick it** for fast local agent debugging and low-ops internal self-hosting via Docker or Helm. **Skip it** if procurement insists strictly on OSI-approved MIT/Apache-2.0 licences.
 
-### Pydantic Logfire: best when AI calls live inside a real backend
+### Pydantic Logfire: AI traces inside full-stack observability
 
-Dedicated LLM tracers have one glaring blind spot: when an agent endpoint spikes to 14 seconds, they show the 3-second LLM call and leave you guessing whether the other 11 seconds disappeared inside a Postgres lock, an upstream webhook, or a slow vector query. [Logfire](https://pydantic.dev/logfire) solves that by putting LLM, agent, and live-eval views inside a **full-stack OpenTelemetry platform** with SQL querying over every span, Slack/PagerDuty alerts, a hosted remote MCP server, and cost estimation via Pydantic's open `genai-prices` dataset.
+Dedicated LLM tracers have one glaring blind spot: when an agent endpoint spikes to 14 seconds, they show the 3-second LLM call and leave you guessing whether the other 11 seconds disappeared inside a Postgres lock, an upstream webhook, or a slow vector query. [Logfire](https://pydantic.dev/logfire), from the team behind Pydantic, closes it. It's a general observability platform for application traces, logs, metrics, and infrastructure with LLM, agent, and eval views on top, so a model call sits in the same trace as the database queries and HTTP requests around it. It's built on OpenTelemetry and accepts OTLP from any OpenTelemetry SDK, with native SDKs for Python, TypeScript, and Rust. The SDKs are MIT; the platform is proprietary.
 
-Its free Personal tier is unusually generous (as of November 2026: **10 million records/month**, 30-day retention, no card, zero overage surprises); Team starts at $49/month (5 seats, adds evals and human review) and Growth at $249/month (unlimited seats, 90-day retention, HIPAA BAA option; $2/M records above 10M). Self-hosting requires Enterprise Kubernetes.
+For AI workloads it adds:
+
+- an LLMs view with calls, errors, latency, tokens, cache reads, and cost per model, estimated from Pydantic's open-source `genai-prices` dataset;
+- LLM panels that show the messages, tool calls, tokens, and cost of each model call;
+- an Agents view that finds agent runs automatically from OTel GenAI, OpenInference, and OpenLLMetry spans;
+- offline evals, live evals on production traffic, and human review;
+- SQL over every trace with PostgreSQL-compatible syntax, plus dashboards and alerts to Slack and PagerDuty;
+- a hosted remote MCP server, so a coding agent can query your traces.
+
+The Pydantic AI integration is two lines:
 
 ```python
 import logfire
 
 logfire.configure()
-logfire.instrument_pydantic_ai()  # 26+ other frameworks supported via OTel/OpenInference
+logfire.instrument_pydantic_ai()
 ```
 
-**Pick it** when you want LLM calls, Postgres queries, FastAPI/Node HTTP handlers, and agent loops inside one unified trace—especially on Python/TypeScript backends or Pydantic AI. **Skip it** if you require free self-hosting or deep non-technical prompt CMS workflows.
+Similar one-line calls cover OpenAI, Anthropic, and LiteLLM, and the docs have setup guides for 26+ agent frameworks across Python, TypeScript, Go, Rust, and .NET, including the OpenAI Agents SDK, CrewAI, Google ADK, the Claude Agent SDK, and Mastra. LangChain and LangGraph traces arrive through LangSmith's OpenTelemetry settings; use OpenInference instead if you want those runs on the Agents page.
 
-### MLflow: pure Apache-2.0 without commercial `ee/` walls
+Pricing counts records, where one span, log, or metric is one record. As of December 2026, the free Personal plan is unusually generous: **10 million records a month**, 30-day retention, no card, and no overage billing. Team costs $49 a month with five seats and adds output evaluations with human review, and Growth costs $249 a month with unlimited seats and up to 90-day retention; both include 10 million records, then charge $2 per million. Data stays in a US or EU region, Logfire is SOC 2 Type 2 certified, and Growth includes a boilerplate HIPAA BAA. Self-hosting is Enterprise-only, on Kubernetes with a Helm chart.
+
+**Pick it** when you want LLM and agent traces in the same tool as the rest of your application's telemetry (Postgres queries, FastAPI or Node handlers, agent loops), especially on Python or TypeScript backends or Pydantic AI. **Skip it** if you need free self-hosting (use Langfuse, MLflow, or Phoenix) or a prompt CMS for non-technical teammates.
+
+### MLflow: full Apache-2.0 tracing, evals and prompt registry
 
 [MLflow](https://mlflow.org/docs/latest/genai/tracing) (29.2k GitHub stars, `v3.18.1` shipped December 9, 2026) quietly became the cleanest **100% Apache-2.0** alternative to Langfuse and Phoenix. There are no commercial `ee/` directories and no ELv2 source-available caveats. It brings native OTLP ingest/export (`/v1/traces`), 40+ one-line `autolog()` hooks (including coding agents like Claude Code, OpenCode, Codex CLI, and Gemini CLI), `session_id`/`user` grouping, integrated LLM/code scorers, Prompt Registry, and an experimental MCP server (`mlflow[mcp]>=3.5.1`). Self-hosting starts with `uvx mlflow server` (SQLite default since 3.7.0, scaling cleanly to Postgres + object storage—no ClickHouse required).
 

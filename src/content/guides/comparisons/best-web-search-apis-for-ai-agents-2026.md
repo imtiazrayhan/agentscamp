@@ -4,7 +4,7 @@ seoTitle: "Best Web Search APIs for AI Agents (2026): Tavily Alternatives"
 description: "Context.dev, Tavily, Exa, Brave, Parallel, Keenable, Jina, Firecrawl, String & TinyFish compared on MCP token overhead, index ownership, extraction & costs."
 author: "Imtiaz Rayhan"
 date: "2026-09-11"
-updated: "2026-12-16"
+updated: "2026-12-17"
 reviewed: "2026-12-16"
 depth: "cornerstone"
 color: "green"
@@ -12,33 +12,36 @@ topics: ["ai-agents-systems", "rag-retrieval"]
 audience: ["ai-engineers", "developers"]
 tags: ["comparison", "best-of", "web-search", "search-api", "web-data", "mcp"]
 keywords: ["tavily alternatives", "tavily competitors", "tavily open source alternative", "tavily free alternative", "jina reader alternative", "tavily vs parallel", "exa vs tavily", "web search api for ai agents"]
-summary: "Split web search from page extraction before picking an API. Context.dev, Tavily, and TinyFish cover both on one key (TinyFish adds browser automation); Exa, Brave, Parallel, and Keenable run their own indexes; Jina Reader, Firecrawl, and String lead on extraction. Our live MCP probe found startup context overhead swings 65x—from ~690 tokens (Exa) to ~44,720 tokens (Context.dev)."
+summary: "Most agents need a search API and an extractor. Context.dev covers both on one key (Markdown or JSON); Tavily is the established default, and TinyFish adds browser automation. Exa, Brave, Parallel, and Keenable run their own indexes; Keenable adds a fast mode and big free tier. Jina Reader, Firecrawl, and String lead on extraction, with String built for bot-protected pages."
 keyTakeaways:
   - "Before paying any extractor API for developer docs, try Accept: text/markdown directly—14 of 20 major docs sites now return native Markdown in ~150 ms for free."
-  - "Live MCP startup context cost varies 65x across hosted search servers (probed Dec 15, 2026): Exa loads 2 tools (~690 tokens), filtered Jina ~1,547, Keenable ~2,454, Firecrawl ~4,749, Parallel ~5,618, keyless String ~6,214, and unfiltered Context.dev 51 tools (~44,720 tokens)."
+  - "If you'd rather buy both jobs from one vendor, Context.dev covers search and scraping to Markdown or JSON that follows your schema on one key and one credit pool, with a hosted MCP server."
+  - "MCP schema size varies 63x across hosted search servers (probed Dec 17, 2026): Exa ~669 tokens, filtered Jina ~1,701, Keenable ~2,388, Parallel ~3,630, keyless String ~5,826, Firecrawl ~7,501, and Context.dev ~42,294 for its full 50-tool platform. Claude Code's tool search defers those schemas by default; clients that load tools upfront pay in full."
   - "Your downstream LLM input bill usually dwarfs the search API fee: dumping 10,000 raw tokens per query burns 10M LLM tokens per 1,000 calls, making focused excerpts or JSON Schema extraction cheaper end-to-end."
   - "Brave, Exa, Parallel, and Keenable run their own web indexes; s.jina.ai and String query third-party engines; Firecrawl mixes an upstream provider with specialty indexes; Tavily, Context.dev, and TinyFish do not publicly state index sourcing."
-  - "Context.dev, Tavily (owned by Nebius since Feb 2026), and TinyFish cover search + extraction behind one key (TinyFish adds browser automation and CDP sessions); Firecrawl (AGPL-3.0) and Jina Reader (Apache-2.0, Elastic-owned since Oct 2025) are the main self-hostable extractors; String targets bot-protected and JS-heavy sites."
-  - "Every vendor publishes flattering self-benchmarks—score 30 to 50 of your own messy agent queries on top-5 recall, returned token weight, and p95 failures before committing."
+  - "Tavily (owned by Nebius since Feb 2026) and TinyFish (browser automation and CDP sessions) also cover search + extraction behind one key; Firecrawl (AGPL-3.0) and Jina Reader (Apache-2.0, Elastic-owned since Oct 2025) are the main self-hostable extractors; String targets bot-protected and JS-heavy sites."
+  - "Free starting points are easy to find: Parallel's, Firecrawl's, Keenable's, String's, and Context.dev's hosted MCP servers work without a key, and Keenable's free key adds 100,000 requests a month with no card. Score 30 to 50 of your own agent queries on two candidates before committing, because every vendor benchmarks itself."
 faq:
   - q: "What is the best Tavily alternative?"
     a: "It depends on which Tavily capability you rely on (Tavily has been owned by Nebius since February 2026). For search plus extraction behind one key, Context.dev pairs web search with Markdown and JSON Schema scraping, and TinyFish bundles TinySearch and TinyFetch with browser automation (TinyAgent) and remote CDP sessions (TinyBrowser). For independent search indexes, choose Exa, Brave Search API, Parallel, or Keenable. For pure extraction, Firecrawl, Jina Reader, and String specialize in turning pages into clean text."
   - q: "Which web search MCP server uses the fewest context tokens at startup?"
-    a: "In our live December 15, 2026 Streamable HTTP tools/list probe, Exa's hosted MCP server was the lightest by far at 2 tools and 2,761 bytes (~690 tokens), followed by filtered Jina MCP (?include_tags=search,read: 7 tools, ~1,547 tokens) and Keenable MCP (3 tools, ~2,454 tokens). Unfiltered Context.dev MCP exposed 51 tools (178,880 bytes, ~44,720 tokens) because it bundles brand/company tools alongside web tools."
+    a: "In our live December 17, 2026 Streamable HTTP tools/list probe, Exa's hosted MCP server was the lightest by far at 2 tools and 2,675 bytes (~669 tokens), followed by filtered Jina MCP (?include_tags=search,read: 7 tools, ~1,701 tokens) and Keenable MCP (3 tools, ~2,388 tokens). Context.dev's was the largest at 50 tools (~42,294 tokens) because it exposes its whole platform, including batch jobs and change monitors. Claude Code's tool search defers MCP schemas by default, so the size matters most in clients that load every tool upfront."
   - q: "What is Context.dev?"
-    a: "Context.dev, formerly Brand.dev, is a web data API for AI agents. One key covers URL scraping to Markdown or JSON matching your JSON Schema, web search with optional full-page Markdown per result, site crawling, and cited Answers. Its hosted OAuth MCP server adds to Claude Code with one command (watch its 51-tool startup footprint if context budget is tight, or call REST directly)."
+    a: "Context.dev, formerly Brand.dev, is a web data API for AI agents. It scrapes any URL into Markdown or JSON that follows a JSON Schema you supply, searches the web, news, research papers, people, and companies, crawls sites, and answers research tasks with sources, all on one key. Basic web search and scraping also work without a key. Its hosted MCP server adds to Claude Code with one command and signs in with OAuth for the full toolset."
   - q: "Is there a free or open-source alternative to Tavily?"
-    a: "Firecrawl's core is AGPL-3.0 and Jina Reader's pipeline is Apache-2.0, both self-hostable via Docker (extraction-first, not independent search indexes). For free hosted tiers, Parallel Search MCP, Firecrawl MCP, Keenable search/fetch (1,000 req/hr), and String MCP (within a daily keyless allowance) work without a key; Keenable adds 100,000 free requests/month with a no-card key, TinyFish includes 500 free TinySearch requests/hour and 1,000 free TinyFetch URLs/day on Hobby plus $8 in no-card starter Wallet funds, Tavily/Firecrawl/Context.dev start at 1,000 free credits/month with no card, and String gives eligible new organizations $1 (personal/disposable email) or $5 (other emails) in no-card credit."
+    a: "Firecrawl's core is AGPL-3.0 and Jina Reader's pipeline is Apache-2.0, both self-hostable via Docker (extraction-first, not independent search indexes). For free hosted tiers, Parallel Search MCP, Firecrawl MCP, Keenable search/fetch (rate-limited per IP), Context.dev's basic search and scrape, and String MCP (within a daily keyless allowance) work without a key; Keenable adds 100,000 free requests/month with a no-card key, TinyFish includes 500 free TinySearch requests/hour and 1,000 free TinyFetch URLs/day on Hobby plus $8 in no-card starter Wallet funds, Tavily/Firecrawl/Context.dev start at 1,000 free credits/month with no card, and String gives eligible new organizations $1 (personal/disposable email) or $5 (other emails) in no-card credit."
   - q: "Tavily vs Parallel: which should I use?"
     a: "Choose Tavily for broad single-key coverage (search, extract, crawl, map, research) in one credit pool, now under Nebius. Choose Parallel for objective-based queries across four latency modes on its own index, plus asynchronous deep research via its Task API."
   - q: "What is a good Jina Reader alternative for AI agents?"
-    a: "First check if the target site answers Accept: text/markdown natively for free. For arbitrary HTML sites, Firecrawl adds full-site crawling and mapping, while String handles bot-protected sites with automatic JS rendering, proxy routing, and default captcha solving. If you want text bundled with search results, Exa contents, Parallel Extract, Context.dev search+Markdown, and Brave LLM Context skip a separate scrape call."
+    a: "First check if the target site answers Accept: text/markdown natively for free. For arbitrary HTML sites, Firecrawl adds full-site crawling and mapping, while String handles bot-protected sites with automatic JS rendering, proxy routing, and default captcha solving. If you want text bundled with search results, Exa contents, Parallel Extract, Context.dev search highlights, and Brave LLM Context skip a separate scrape call."
   - q: "Which web search APIs run their own index?"
     a: "Brave, Exa, Parallel, and Keenable each state they serve results from their own web index. Jina's s.jina.ai queries third-party search engines (Google/Bing in OSS code), String queries Google, DuckDuckGo, or Brave, Firecrawl uses an unnamed upstream provider for general web search alongside specialty indexes, and Tavily, Context.dev, and TinyFish do not publicly state index sourcing."
   - q: "What is Keenable?"
-    a: "Keenable is a web search and fetch API built on its own crawler (KeenableBot) and index (>100B documents per TechCrunch, Aug 2026). Search returns ranked pages with acquired_at freshness timestamps in pro or realtime mode; Fetch returns clean Markdown or schema-matched JSON. Keyless access allows 1,000 req/hr; a free key adds 100,000 requests/month before dropping to $4 per 1,000 requests (as of December 2026)."
+    a: "Keenable is a web search and fetch API for AI agents built on its own crawler (KeenableBot), index (>100B documents per TechCrunch, Aug 2026), and ranking. Search returns ranked pages with citable excerpts and acquired_at freshness timestamps in pro or realtime mode; Fetch turns any URL into clean Markdown, a prompt answer, or schema-matched JSON. It runs through REST, a hosted MCP server, SDKs, and a CLI. Search and fetch work without a key under per-IP limits; a free key adds 100,000 requests a month, and after that requests cost $4 per 1,000 (as of December 2026)."
   - q: "What is String?"
-    a: "String is a web access API and MCP server built for fetching bot-protected and JS-heavy pages that break plain fetchers. POST /v1/fetch returns JSON, raw bytes, or Markdown with automatic JS rendering, proxy tiering, default captcha solving, optional JSON Schema extraction, and browser actions, alongside remote Chrome CDP sessions and multi-engine POST /v1/search (Google, DuckDuckGo, Brave)."
+    a: "String is a web access API and MCP server built for fetching bot-protected and JS-heavy pages that block standard scrapers and agents. POST /v1/fetch returns JSON, raw bytes, or Markdown and picks JavaScript rendering, proxy tier, and captcha solving automatically, with optional JSON Schema extraction and browser actions; a separate WebSocket endpoint offers remote Chrome CDP sessions. POST /v1/search queries Google, DuckDuckGo, or Brave. Keyless fetch and search work within a daily allowance, and eligible new organizations get $1 in no-card credit with a personal or disposable email or $5 with other addresses."
+  - q: "Which web search APIs have an official MCP server?"
+    a: "All ten covered here. Context.dev, Tavily, Exa, Parallel, Keenable, Jina, Firecrawl, String, and TinyFish run hosted remote servers you can add to Claude Code with one command. Brave's official MIT-licensed server runs locally over stdio or HTTP."
   - q: "What is TinyFish?"
     a: "TinyFish is a hosted web-infrastructure platform for AI agents behind one API key and one hosted OAuth MCP server. On Hobby (free, no card required), TinySearch handles web, news, and research-paper search (30 requests/minute, 500 requests/hour resetting hourly) and TinyFetch extracts up to 10 URLs per call to Markdown, HTML, or JSON (1,000 URLs/day resetting at 00:00 UTC). On Builder, every request is billed at $0.005/query and $0.001/URL, with higher rate limits; TinyAgent runs goal-driven browser automation ($0.016/step) and TinyBrowser provides remote stealth Chromium sessions over CDP ($0.002/minute). New accounts start with $8 in Wallet funds."
 sources:
@@ -154,18 +157,18 @@ Most agent stacks waste money on web data in one of two ways: buying an extracto
 
 Before you wire in any paid vendor, check Layer 0: in our [December 2026 audit of 20 major developer documentation sites](/guides/marketing/do-ai-crawlers-read-llms-txt), **14 of 20** (Stripe, Cloudflare, Vercel, Anthropic, GitHub Docs, Next.js, Linear, and others) returned clean Markdown directly when requested with `Accept: text/markdown`—in ~150 ms, at zero cost. Save paid search and extraction APIs for the open web, discovery queries, PDFs, client-rendered apps, and bot-protected sites.
 
-When you do need a web API, split the job cleanly: **[Context.dev](/tools/context-dev)**, **[Tavily](/tools/tavily)** (owned by Nebius since February 2026), and **[TinyFish](/tools/tinyfish)** cover search plus extraction on one key (TinyFish adds browser automation and remote CDP sessions); **[Exa](/tools/exa)**, **[Brave Search API](/tools/brave-search-api)**, **[Parallel](/tools/parallel)**, and **[Keenable](/tools/keenable)** serve results from their own independent web indexes; and **[Jina Reader](/tools/jina-reader)**, **[Firecrawl](/tools/firecrawl)**, and **String** specialize in extraction, crawling, and tough targets.
+When you do need a web API, split the job cleanly: **[Context.dev](/tools/context-dev)** does both on one key, searching the web and scraping any URL into Markdown or schema-shaped JSON; **[Tavily](/tools/tavily)** (owned by Nebius since February 2026) is the established one-key default, and **[TinyFish](/tools/tinyfish)** adds browser automation and remote CDP sessions; **[Exa](/tools/exa)**, **[Brave Search API](/tools/brave-search-api)**, **[Parallel](/tools/parallel)**, and **[Keenable](/tools/keenable)** serve results from their own independent web indexes; and **[Jina Reader](/tools/jina-reader)**, **[Firecrawl](/tools/firecrawl)**, and **String** specialize in extraction, crawling, and tough targets.
 
 ## The ten APIs at a glance
 
 | API | Primary strength | Index ownership | Official MCP | Free start (as of December 2026) | 2025–2026 status |
 | --- | --- | --- | --- | --- | --- |
-| [Context.dev](/tools/context-dev) | Search + scrape to Markdown or JSON Schema, crawl, answers | Not disclosed | Hosted OAuth (not OSS) | [1,000 credits/mo](https://www.context.dev/pricing), no card | Renamed from Brand.dev (Mar 2026); seed round (Oct 2026) |
+| [Context.dev](/tools/context-dev) | Search + scrape to Markdown or JSON Schema, crawl, batch, monitors, answers | Not disclosed | Hosted, keyless basics + OAuth (not OSS) | [1,000 credits/mo](https://www.context.dev/pricing), no card + keyless search and scrape | Renamed from Brand.dev (Mar 2026); seed round (Oct 2026) |
 | [Tavily](/tools/tavily) | All-in-one search, extract, crawl, map, research | Not disclosed | Hosted, MIT | 1,000 credits/mo, no card + keyless mode | Nebius-owned since Feb 2026 |
 | [Exa](/tools/exa) | Semantic search, highlights, answers, Websets | Own | Hosted, MIT | Signup & monthly credits | Independent; Series C (May 2026) |
 | [Brave Search API](/tools/brave-search-api) | Independent web search + token-budgeted LLM Context | Own | Local server, MIT | Monthly credits (card required) | LLM Context launched Feb 2026 |
 | [Parallel](/tools/parallel) | Objective-based search (4 latency modes) + deep research | Own | Hosted, keyless (config MIT) | Monthly credits (card on file) | Series B (Apr 2026) |
-| [Keenable](/tools/keenable) | Independent search (`pro`/`realtime`) + Markdown/JSON fetch | Own | Hosted, keyless or key (bridge MIT) | 100,000 req/mo, no card + 1,000 req/hr keyless | Public API Apr 2026; seed round (Aug 2026) |
+| [Keenable](/tools/keenable) | Independent search (`pro`/`realtime`) + Markdown/JSON fetch | Own | Hosted, keyless or key (bridge MIT) | 100,000 req/mo, no card + keyless tier | Public API Apr 2026; seed round (Aug 2026) |
 | [Jina Reader](/tools/jina-reader) | Zero-setup URL/PDF-to-Markdown; search + read (`s.jina.ai`) | Third-party engines | Hosted, Apache-2.0 | 20 RPM keyless Reader; 10M free tokens per new key | Elastic-owned since Oct 2025 |
 | [Firecrawl](/tools/firecrawl) | High-volume scrape, crawl, map, `/agent` extraction | Upstream provider + specialty indexes | Hosted, MIT | 1,000 credits/mo, no card + keyless MCP | Independent (AGPL-3.0 core) |
 | [String](https://usestring.ai/) | Bot-protected & JS-heavy fetch, JSON Schema, CDP, multi-engine search | Third-party (Google, DuckDuckGo, Brave) | Hosted (keyless/OAuth/key); `@usestring/mcp` MIT | $1 (personal/disposable) or $5 (other) no-card credit + daily keyless tier | Independent; NYC-based |
@@ -175,51 +178,51 @@ Prices change frequently; check each linked tool profile and vendor pricing page
 
 ## Live MCP startup context-token benchmark (December 2026)
 
-Every one of these ten vendors now ships an official MCP server—and almost every comparison stops after pasting `claude mcp add`. In real coding-agent work, **how many context tokens the server dumps into `tools/list` on startup** matters just as much as REST latency, because your agent pays that schema tax on every single turn.
+Every one of these ten vendors now ships an official MCP server—and almost every comparison stops after pasting `claude mcp add`. In real coding-agent work, **how many context tokens the server dumps into `tools/list` on startup** matters just as much as REST latency, because a client that loads tools upfront pays that schema tax on every single turn. Claude Code is the exception: its [tool search](/guides/mcp/mcp-server-token-overhead-benchmark) is on by default and defers each schema until a tool is needed, so read these numbers as the cost in other clients, or with tool search off.
 
-We probed all nine hosted Streamable HTTP endpoints live in **December 2026** (`initialize` + `tools/list`, no auth headers) to measure their exact unauthenticated schema footprints:
+We probed all nine hosted Streamable HTTP endpoints live on **December 17, 2026** (`initialize` + `tools/list`, no auth headers, median latency of five runs) to measure their exact unauthenticated schema footprints:
 
 | Hosted MCP endpoint | Tools exposed | `tools/list` payload | Est. startup tokens | Handshake + list latency | Exposed tools *(sample)* |
 | --- | ---: | ---: | ---: | ---: | --- |
-| **Exa MCP** (`mcp.exa.ai/mcp`) | **2** | **2,761 B** | **~690** | 286 ms | `web_search_exa`, `web_fetch_exa` |
-| **Jina MCP filtered** (`mcp.jina.ai/v1?include_tags=search,read`) | 7 | 6,187 B | **~1,547** | 234 ms | `read_url`, `search_web`, `search_arxiv`, `capture_screenshot_url`… |
-| **Jina MCP default** (`mcp.jina.ai/v1`) | 12 | 8,898 B | ~2,224 | 134 ms | All 12 tools incl. `primer`, `guess_datetime_url`, `search_jina_blog` |
-| **Keenable MCP** (`api.keenable.ai/mcp`) | 3 | 9,817 B | ~2,454 | 302 ms | `search_web_pages`, `fetch_page_content`, `get_billing` |
-| **Firecrawl MCP** (`mcp.firecrawl.dev/v2/mcp`) | 3 | 18,995 B | ~4,749 | 160 ms | `firecrawl_scrape`, `firecrawl_search`, `firecrawl_parse` |
-| **Parallel Search MCP** (`search.parallel.ai/mcp`) | 3 | 22,474 B | ~5,618 | 344 ms | `web_search`, `web_fetch`, `send_feedback` |
-| **String MCP keyless** (`mcp.usestring.ai`) | 3 | 24,856 B | ~6,214 | 270 ms | `web_access_fetch`, `web_access_search`, `web_access_product_help` |
-| **Context.dev MCP** (`mcp.context.dev/mcp`) | **51** | **178,880 B** | **~44,720** | 751 ms | 5 web tools (`web-scrape`, `web-search`…) + 46 brand/company/people tools |
-| **Tavily MCP** (`mcp.tavily.com/mcp/`) | — | HTTP 401 | *Auth required* | 184 ms | Requires OAuth / key before `tools/list` |
-| **TinyFish MCP** (`agent.tinyfish.ai/mcp`) | — | HTTP 401 | *Auth required* | 436 ms | Requires OAuth 2.1 Bearer token before `tools/list` |
+| **Exa MCP** (`mcp.exa.ai/mcp`) | **2** | **2,675 B** | **~669** | 370 ms | `web_search_exa`, `web_fetch_exa` |
+| **Jina MCP filtered** (`mcp.jina.ai/v1?include_tags=search,read`) | 7 | 6,805 B | **~1,701** | 159 ms | `read_url`, `search_web`, `search_arxiv`, `capture_screenshot_url`… |
+| **Jina MCP default** (`mcp.jina.ai/v1`) | 14 | 13,116 B | ~3,279 | 101 ms | All 14 tools incl. `primer`, `guess_datetime_url`, `extract_pdf` |
+| **Keenable MCP** (`api.keenable.ai/mcp`) | 3 | 9,550 B | ~2,388 | 75 ms | `search_web_pages`, `fetch_page_content`, `get_billing` |
+| **Firecrawl MCP** (`mcp.firecrawl.dev/v2/mcp`) | 3 | 30,002 B | ~7,501 | 43 ms | `firecrawl_scrape`, `firecrawl_search`, `firecrawl_parse` |
+| **Parallel Search MCP** (`search.parallel.ai/mcp`) | 2 | 14,519 B | ~3,630 | 223 ms | `web_search`, `web_fetch` |
+| **String MCP keyless** (`mcp.usestring.ai`) | 3 | 23,303 B | ~5,826 | 49 ms | `web_access_fetch`, `web_access_search`, `web_access_product_help` |
+| **Context.dev MCP** (`mcp.context.dev/mcp`) | 50 | 169,177 B | ~42,294 | 292 ms | `web-search`, `web-scrape`, `web-crawl`, `web-map`, `web-answers`, plus company and people data, news, papers, batch jobs, and monitors |
+| **Tavily MCP** (`mcp.tavily.com/mcp/`) | — | HTTP 401 | *Auth required* | 19 ms | Requires OAuth / key before `tools/list` |
+| **TinyFish MCP** (`agent.tinyfish.ai/mcp`) | — | HTTP 401 | *Auth required* | 86 ms | Requires OAuth 2.1 Bearer token before `tools/list` |
 
 *Token estimates use ~4 bytes/token over serialized JSON tool schemas. Brave's official `@brave/brave-search-mcp-server` runs locally over stdio/HTTP rather than hosted.*
 
 Two findings here will immediately save you context budget:
 
-1. **Tool count misleads badly.** Parallel (3 tools, ~5,618 tokens), Firecrawl (3 tools, ~4,749 tokens), and keyless String (3 tools, ~6,214 tokens) each carry 2×–3× more schema tokens than **all 12 tools of Jina MCP combined (~2,224 tokens)** because they pack verbose parameter descriptions and nested option schemas into each tool. **Exa MCP (~690 tokens)** is the leanest hosted search MCP we measured—nearly 9× lighter than String/Parallel and 65× lighter than unfiltered Context.dev.
-2. **Watch Context.dev's 51-tool bundle before wiring it into a tight session.** Because Context.dev grew out of Brand.dev, its hosted MCP currently advertises 46 brand/company/people tools alongside its 5 web search and scrape tools—consuming **~44,720 tokens** on startup (over 22% of a 200K context window before your first message). If you only need Context.dev's web search and JSON scraping in an automated agent, call its REST API directly or scope tools cleanly rather than attaching all 51 MCP schemas to every coding session.
+1. **Tool count misleads badly.** Parallel (2 tools, ~3,630 tokens), keyless String (3 tools, ~5,826 tokens), and Firecrawl (3 tools, ~7,501 tokens) each carry more schema than **all 14 tools of Jina MCP combined (~3,279 tokens)** because they pack long parameter descriptions and nested option schemas into each tool. **Exa MCP (~669 tokens)** is the leanest hosted search MCP we measured, 11× lighter than Firecrawl.
+2. **A broad server buys capability with schema.** Context.dev's MCP exposes its whole platform rather than two search tools: five web tools, eight for brand, company, people, news, and paper data, and the rest for parsing, batch jobs, change monitors, access policies, logs, and usage. That adds up to **~42,294 tokens** if your client loads every schema upfront. In Claude Code, tool search keeps them out of context until needed; in a client without deferred loading, enable only the tools you use or call its REST API.
 
 For Claude Code installation commands (note the filtered `?include_tags=search,read` flag on Jina):
 
 ```bash
-# Exa (~690 startup tokens — lightest hosted search MCP)
+# Exa (~669 tokens of schema, the lightest hosted search MCP)
 claude mcp add --transport http exa https://mcp.exa.ai/mcp
-# Jina (filtered to search+read: ~1,547 tokens vs ~2,224 unfiltered)
+# Jina (filtered to search+read: ~1,701 tokens vs ~3,279 unfiltered)
 claude mcp add -s user --transport http jina 'https://mcp.jina.ai/v1?include_tags=search,read' \
   --header "Authorization: Bearer ${JINA_API_KEY}"
-# Keenable (omit --header for keyless 1,000 req/hr tier)
+# Keenable (omit --header for the keyless public tier)
 claude mcp add keenable --transport http https://api.keenable.ai/mcp --scope user \
   --header "X-API-Key: keen_<your_key>"
 # Firecrawl (keyless hosted)
 claude mcp add --transport http firecrawl https://mcp.firecrawl.dev/v2/mcp
 # Parallel Search MCP (keyless hosted)
 claude mcp add --transport http "Parallel-Search-MCP" https://search.parallel.ai/mcp
-# String (OAuth for all 9 tools; omit ?login and second line for keyless 3-tool tier)
+# String (OAuth for the full toolset; omit ?login and the second line for the keyless 3-tool tier)
 claude mcp add --transport http --scope user string "https://mcp.usestring.ai?login"
 claude mcp login string
 # Tavily (OAuth)
 claude mcp add tavily-remote-mcp --transport http https://mcp.tavily.com/mcp/
-# Context.dev (OAuth: run /mcp to sign in; note 51-tool footprint)
+# Context.dev (search and scrape work right away; run /mcp to sign in for the rest)
 claude mcp add --transport http context https://mcp.context.dev/mcp
 # TinyFish (OAuth 2.1: sign in when browser opens, or run local proxy @tiny-fish/mcp with TINYFISH_API_KEY)
 claude mcp add --transport http tinyfish https://agent.tinyfish.ai/mcp
@@ -231,7 +234,7 @@ For Brave, install `@brave/brave-search-mcp-server` locally with `BRAVE_API_KEY`
 
 Most bad vendor picks happen when teams treat search, extraction, and answer synthesis as interchangeable:
 
-- **Search results** return ranked URLs and focused snippets so your agent decides what is worth opening (Brave Web Search, Exa `/search`, Parallel Search, Keenable Search, Tavily Search, Firecrawl `/search`, Context.dev `/web/search`, String `/v1/search`, TinyFish `TinySearch`).
+- **Search results** return ranked URLs and focused snippets so your agent decides what is worth opening (Brave Web Search, Exa `/search`, Parallel Search, Keenable Search, Tavily Search, Firecrawl `/search`, Context.dev `/search`, String `/v1/search`, TinyFish `TinySearch`).
 - **Content extraction** turns a known URL into clean Markdown or schema-bound JSON (Jina Reader, Firecrawl, Context.dev, String, TinyFish `TinyFetch`, plus companion endpoints from Tavily, Exa, Parallel, Keenable, and Brave's LLM Context).
 - **Synthesized answers** put a vendor-managed LLM between the search index and your app (Tavily `include_answer`, Exa `/answer`, Brave Answers, Parallel Responses, Context.dev `/web/answers`; String can surface Google AI Mode / AI Overviews; TinyFish's `TinyResearch` runs multi-source cited research reports rather than a single-turn answer endpoint).
 
@@ -256,13 +259,21 @@ Whether a provider maintains its own crawler determines freshness control, ranki
 | **String** | Third-party engines: Google (default), DuckDuckGo, or Brave + Google AI Mode | Exact Google SERP tabs/verticals when you explicitly want Google results |
 | **TinyFish (`TinySearch`)** | Not publicly stated | One-key search, fetch, and browser automation; index sourcing not disclosed |
 
+## Pick by need
+
+- **You want search and extraction from one API.** Context.dev is built for this: one key covers search across web, news, papers, people, and companies, scraping to Markdown or JSON, crawling, and cited answers, so the agent doesn't need a second vendor to read what it finds. Tavily is the long-running alternative, with search, extract, crawl, and research in one credit pool, and TinyFish is the pick when the same key also has to drive a browser.
+- **You want the Tavily experience from someone else.** Exa and Parallel are the closest full-stack substitutes, each covering search, content, answers, and longer research on its own index. Keenable covers the search-and-read core on its own index and publishes [migration guides](https://docs.keenable.ai/migrate.md) from Tavily, Exa, Brave, and eight other APIs. If you only need a search layer, Brave's Web Search is the leaner choice.
+- **You need page content, not links.** Start with our [Jina Reader API guide](/guides/advanced/jina-reader-api) for single URLs and PDFs, and move to Firecrawl for crawls and volume. When target sites block agents with bot protection, JavaScript rendering, or captchas, String is built for reading them as clean Markdown or JSON Schema fields, with browser actions and remote Chrome sessions when a page needs clicks. Context.dev pairs its scraper with search on one key and fills a JSON Schema from each page when you need fields rather than prose.
+- **You want a free or open-source option.** Firecrawl's AGPL-3.0 core and Jina Reader's Apache-2.0 pipeline self-host with Docker, though neither gives you an independent search index. Hosted and keyless: Parallel's Search MCP, Firecrawl's MCP, Keenable's search and fetch, Context.dev's basic search and scrape, and String's MCP within a daily allowance.
+- **You want an independent index.** Brave adds Goggles for custom re-ranking, Exa adds semantic retrieval, Parallel adds objective-based queries, and Keenable adds `acquired_at` index timestamps and a `realtime` mode.
+
 ## The ten APIs, honestly assessed
 
 ### Context.dev: single-key search, scraping, and strict JSON Schema extraction
 
-[Context.dev](https://www.context.dev) (formerly Brand.dev until March 2026; General Catalyst seed in October 2026) is built for teams that want search, full-page Markdown, and structured JSON extraction behind one key and one credit pool. `POST /web/scrape` lets you request Markdown, HTML, screenshots, CSS fields, highlights, and schema-enforced JSON in one call—reporting per-format success so a failed screenshot does not discard the Markdown. JavaScript rendering and managed proxies stay on by default, PDFs and Office docs up to 50 MiB work straight by URL, and authenticated browser profiles handle logged-in pages.
+[Context.dev](https://www.context.dev), called Brand.dev until March 2026, is built so an agent can find pages, read them, and pull structured fields out of them without a second vendor. `POST /web/scrape` turns a URL into any mix of Markdown, HTML, a screenshot, images, CSS-selected fields, highlights, or JSON in one call, and each output reports its own success, so a failed screenshot doesn't sink the Markdown. JavaScript rendering and managed proxies are always on, PDFs and Office documents up to 50 MiB scrape straight from a URL, and authenticated browser profiles handle pages behind a login.
 
-The JSON Schema endpoint is the sharpest feature because it replaces brittle post-scrape LLM parsing pipelines (use nullable fields so missing facts return `null` instead of guesses):
+The JSON output is the sharpest feature because it removes a parsing step. You pass a JSON Schema and optional plain-language instructions, and a model fills the schema from the page's Markdown, JSON-LD, and meta tags. Use nullable fields, so a fact the page doesn't state comes back as `null` instead of a guess:
 
 ```bash
 curl https://api.context.dev/v1/web/scrape \
@@ -286,9 +297,11 @@ curl https://api.context.dev/v1/web/scrape \
   }'
 ```
 
-`POST /web/search` (added May 2026) accepts natural language or Google operators, returns up to 100 relevance-tiered results, and can attach full Markdown per result in the same call. Around it sit site mapping, 500-page crawls, 100,000-URL batch jobs, webhook change monitors, and cited Answers. Plans start at [1,000 free credits/month](https://www.context.dev/pricing) (no card), SOC 2 Type II compliance is reported as of September 2026, and per-call zero data retention is available on request.
+Web search arrived in May 2026 and now sits behind one `POST /search` endpoint with five indexes: web, news, research papers, people, and companies. It takes natural language or Google-style operators (`site:`, `intitle:`, `"exact phrase"`), returns up to 100 results per call, and filters web results by domain, language, and publish date. Ask for `highlights` and each web or news result carries the passages that match the query, so an agent can often skip opening the page. Around search and scrape sit site mapping, crawls of up to 500 pages per call, batch jobs of up to 100,000 URLs, change monitors with webhooks, and an Answers endpoint that researches a task and returns JSON with its sources.
 
-**Pick it** when you want one API to find pages and return clean Markdown or schema-validated JSON without gluing two vendors together. **Skip it** if you must self-host (hosted only), need verifiable independent-index provenance, or plan to attach its 51-tool MCP server unfiltered to a context-constrained coding agent.
+The hosted MCP server, live since August 2026, lets clients such as Claude Code, Cursor, and Codex use its `web-search` and `web-scrape` tools before you sign in, then uses OAuth for everything else, and it caps each tool response at 80,000 characters. SDKs cover TypeScript, Python, Ruby, Go, and PHP. Basic search (10 results) and scraping to Markdown or HTML work without a key, rate limited and never billed; a free key adds [1,000 credits a month](https://www.context.dev/pricing) with no card. Plans are sized by concurrent requests, zero data retention is available per request once support enables it, and the company reports SOC 2 Type 2 compliance. Two limits are worth knowing: it's hosted only, with no self-hosted edition, and its docs don't say whether search runs on its own index. Context.dev raised a seed round led by General Catalyst in October 2026.
+
+**Pick it** when an agent needs search, full-page Markdown, and schema-shaped JSON from one key and one credit pool: it's our pick for that job. **Skip it** if you need to self-host (choose Firecrawl) or an independent index matters most (Exa, Parallel, Brave, or Keenable). If your MCP client loads every schema upfront, call the REST API or enable only the tools you need.
 
 Sources: [Context.dev](https://www.context.dev) · [Pricing](https://www.context.dev/pricing)
 
@@ -304,7 +317,7 @@ The catch is post-acquisition uncertainty: **Nebius closed its acquisition of Ta
 
 [Exa](https://exa.ai/docs/reference/search) (independent; a16z Series C in May 2026) runs its own curated web index tuned for meaning-based retrieval rather than exact keyword overlap. `/search` exposes `lite` (fast, cached), `auto` (default), `deep-lite`, and `deep` (replacing legacy `instant`, `fast`, and `deep-reasoning` as of October 2026), returning full `text`, LLM-picked `highlights`, `summary`, or `outputSchema` structured fields. Websets, Monitors, and Exa Agent handle broader research workflows (replacing the retired Research API from April 2026).
 
-In our live MCP probe, Exa also beat every competitor on startup context hygiene—just **2 tools and ~690 tokens** (`web_search_exa`, `web_fetch_exa`), usable casually without a key.
+In our live MCP probe, Exa also beat every competitor on startup context hygiene—just **2 tools and ~669 tokens** (`web_search_exa`, `web_fetch_exa`), usable casually without a key.
 
 **Pick it** for research agents, competitive intelligence, and coding assistants where finding conceptually right sources—and keeping MCP context lean—matters most. **Skip it** for simple navigational/exact-phrase queries where keyword SERPs are cheaper and more predictable. See [Exa vs Tavily](/guides/comparisons/exa-vs-tavily) for the head-to-head breakdown.
 
@@ -325,15 +338,19 @@ Web Search also supports **Goggles** for custom domain boosting/re-ranking, and 
 
 [Parallel](https://docs.parallel.ai/search/search-quickstart) (Sequoia Series B in April 2026) drops keyword queries in favor of a natural-language `objective` against its own index, offering four latency modes from `turbo` (~200 ms) to `advanced` (~3 seconds, default). Extract converts JS-heavy pages and PDFs to Markdown, OpenAI-compatible Responses/Chat endpoints emit cited answers, and the asynchronous **Task API** handles multi-minute-to-two-hour deep research jobs returning citations, reasoning, and confidence scores. Search and Extract are GA on `v1` (avoid legacy `/v1beta`); FindAll, Entity Search, and Chat remained beta as of September 2026.
 
-**Pick it** when your app combines fast agent search with heavy asynchronous deep research from a single vendor on its own index. **Skip it** if you want lightweight MCP startup overhead—its 3-tool hosted Search MCP loaded **~5,618 tokens** in our live probe—or no-card REST signup.
+**Pick it** when your app combines fast agent search with heavy asynchronous deep research from a single vendor on its own index. **Skip it** if you want the lightest MCP schema (its 2-tool hosted Search MCP measured **~3,630 tokens** in our live probe, against Exa's ~669) or no-card REST signup.
 
 ### Keenable: huge free tier, independent index, and freshness timestamps
 
-[Keenable](https://keenable.ai) (public API April 2026; $26M Accel seed August 2026) runs its own crawler (`KeenableBot`, >100B documents per TechCrunch) and stamps every search hit with `acquired_at` so your agent can reject stale pages programmatically instead of trusting ambiguous page dates. Search offers `pro` (deeper retrieval) and `realtime` (advertised <250 ms p95 US East), returning 10–50 results with domain and date filters; Fetch converts up to 20 URLs per POST call into Markdown, prompt answers, or JSON Schema output.
+[Keenable](https://keenable.ai) sells web search for AI agents built on its own crawler, index, and ranking. Its crawler, `KeenableBot`, builds the index, which Keenable told TechCrunch holds more than 100 billion documents, and every search hit is stamped with `acquired_at` so your agent can reject stale pages programmatically instead of trusting ambiguous page dates. Search returns 10 ranked pages with citable excerpts by default and up to 50, filtered by site, excluded domains, and publish date. It has two modes: `pro`, the default, for deeper retrieval, and `realtime` for the fastest response (advertised under 250 ms at p95 from US East). Fetch turns any URL into clean Markdown, and its POST endpoint reads up to 20 pages per call and can return an answer to a prompt, or JSON that matches your schema, for each page.
 
-Its pricing is the most aggressive free on-ramp in the independent-index tier as of December 2026: **1,000 keyless requests/hour** per IP, **100,000 free requests/month** with a no-card key, then **$4 per 1,000 requests** from non-expiring prepaid credits ($1/1,000 on dedicated ≥100 RPS capacity). On Artificial Analysis's Search Index (dated November 19, 2026), Keenable `pro` tied Parallel `advanced` at 83 while averaging [15.8 seconds per task](https://artificialanalysis.ai/agents/search-api/keenable) against a 26.9-second median. Its hosted MCP stayed compact in our probe (3 tools, ~2,454 tokens). Check two production constraints: default org throughput is 10 RPS, and zero data retention is Enterprise-only rather than a console toggle.
+Its pricing is the most generous free on-ramp in the independent-index tier as of December 2026. Search in either mode and fetch share one list price: with an API key and no card, **100,000 free requests a month**, then **$4 per 1,000 requests** from a prepaid balance that never expires. Dedicated capacity drops to $1 per 1,000 at 100 or more requests a second. Search, fetch, and the hosted MCP server also work without a key, under per-IP limits that Keenable says may change. SDKs cover Python, TypeScript, Go, and Rust, and a single-binary CLI adds Keenable to Claude Code, Codex, and other clients over MCP.
 
-**Pick it** when you want an independent index, explicit freshness timestamps, and 100K free monthly calls before spending a dollar. **Skip it** if you need long-running autonomous deep-research tasks or self-serve zero data retention today.
+On Artificial Analysis's Search Index, which averages one answer model's scores on three question benchmarks (DeepSearchQA, BrowseComp, and AA-Omniscience) as it searches with each API, Keenable's `pro` mode scored 83 when we checked on December 17, 2026. That ranks fourth of 16 providers, level with Parallel's advanced mode and well above the median of 75, and it was the second-fastest of the 16 at [16.0 seconds per task](https://artificialanalysis.ai/agents/search-api/keenable) against a 22.8-second median, a time that covers the answer model's work as well as the searches. Its hosted MCP stayed compact in our probe (3 tools, ~2,388 tokens).
+
+Two things to check before production: zero data retention is part of the Enterprise offer, with no console switch, and a key's default limit is 10 requests a second per organization, rising to 25 after $1,000 of top-ups in 90 days. Keenable released its API in April 2026 and announced a $26 million seed round led by Accel in August.
+
+**Pick it** when you want an independent index, a fast mode, explicit freshness timestamps, and 100K free monthly calls before spending a dollar. **Skip it** if you also need long-running research or answer endpoints (Parallel or Exa) or self-serve zero data retention today.
 
 ### Jina Reader: fastest zero-setup extractor, expensive snippet-only search
 
@@ -341,23 +358,23 @@ Its pricing is the most aggressive free on-ramp in the independent-index tier as
 
 Its search sibling `s.jina.ai` queries third-party engines, requires a key (HTTP 401 without one), and bills a **10,000-token minimum per query** even with `X-Respond-With: no-content`.
 
-**Pick it** as the zero-friction extractor for known URLs and PDFs, paired with an independent search API—and always filter its MCP URL (`?include_tags=search,read`, ~1,547 tokens). **Skip `s.jina.ai`** if you only want ranked links/snippets without full-page bodies.
+**Pick it** as the zero-friction extractor for known URLs and PDFs, paired with an independent search API—and always filter its MCP URL (`?include_tags=search,read`, ~1,701 tokens). **Skip `s.jina.ai`** if you only want ranked links/snippets without full-page bodies.
 
 ### Firecrawl: full-site crawling and self-hostable extraction workhorse
 
-[Firecrawl](https://docs.firecrawl.dev/features/search) shines when a single-page read is not enough: `/scrape`, `/crawl`, `/map`, and `/agent` (successor to `/extract` as of September 2026) handle entire documentation trees, sitemap discovery, and structured site-wide ingestion, backed by an AGPL-3.0 open-source core (~179,000 GitHub stars as of September 2026) and a keyless hosted MCP server (3 tools, ~4,749 tokens in our probe). Its `/search` endpoint layers an unnamed upstream web search provider (plus Firecrawl's Research and Developer indexes) in front of its scraper.
+[Firecrawl](https://docs.firecrawl.dev/features/search) shines when a single-page read is not enough: `/scrape`, `/crawl`, `/map`, and `/agent` (successor to `/extract` as of September 2026) handle entire documentation trees, sitemap discovery, and structured site-wide ingestion, backed by an AGPL-3.0 open-source core (~179,000 GitHub stars as of September 2026) and a keyless hosted MCP server (3 tools, ~7,501 tokens in our probe). Its `/search` endpoint layers an unnamed upstream web search provider (plus Firecrawl's Research and Developer indexes) in front of its scraper.
 
 **Pick it** when crawling, mapping, or monitoring whole sites at volume is the main workload—or when you need a self-hostable crawler. **Skip it** as your primary general web search index if ranking transparency matters.
 
 ### String: built for bot-protected pages, JS-heavy apps, and Google SERP verticals
 
-[String](https://usestring.ai/) is built specifically for the URLs where plain fetchers and standard Markdown extractors hit 403s, empty JS shells, or bot walls. `POST /v1/fetch` (`https://request.usestring.ai/v1/fetch`) returns JSON, raw bytes, or clean Markdown while selecting JavaScript rendering, standard vs premium proxy tiers, and captcha solving automatically (captcha solving is on by default on `/v1/fetch` and toggleable per request via `solveCaptcha: false` or per key; new OAuth MCP keys start with captcha permission unchecked). Fetch also supports `jsonSchema` extraction (up to 10 nesting levels, 200 keys, 50 KB serialized, returning a structured fallback envelope on missing required fields), browser `actions`, PNG/JPEG screenshots, XHR capture, iframe extraction, custom headers, and non-GET HTTP methods (`POST`, `PUT`, `PATCH`, `DELETE`, `HEAD`, `OPTIONS`).
+[String](https://usestring.ai/) is a web access API and MCP server built specifically for the URLs where plain fetchers and standard Markdown extractors hit 403s, empty JS shells, or bot walls. `POST /v1/fetch` (`https://request.usestring.ai/v1/fetch`) takes a URL and returns JSON, raw bytes, or clean Markdown, deciding JavaScript rendering, standard vs premium proxy tiers, and captcha solving automatically (captcha solving is on by default on `/v1/fetch` and toggleable per request via `solveCaptcha: false` or per key; new OAuth MCP keys start with captcha permission unchecked). Fetch also supports `jsonSchema` extraction (up to 10 nesting levels, 200 keys, 50 KB serialized, returning a structured fallback envelope on missing required fields), browser `actions`, PNG/JPEG screenshots, XHR capture, iframe extraction, custom headers, and non-GET HTTP methods (`POST`, `PUT`, `PATCH`, `DELETE`, `HEAD`, `OPTIONS`).
 
-`POST /v1/search` queries Google (default), DuckDuckGo, or Brave with country/language controls, Google vertical tabs (`images`, `shopping`, `places`, `videos`, `books`, `forums`), raw Google HTML, optional streamed Google AI Overviews (`"aiOverview": true`, billed at 2× normal search), and Google AI Mode (`engine: "google_ai_mode"`). Surrounding fetch and search sit quote-and-approve `/v1/sitemap` crawls (up to 10,000 pages with a `budgetUsd` cap), remote Chrome CDP sessions over WebSocket (`wss://request.usestring.ai/v1/wss`, 30-min max / 5-min idle timeout) with saved browser contexts for Playwright/Puppeteer, typed Site Integrations (Yelp, Amazon, Reddit, SEC EDGAR, and more), a CLI (`string`), and Composer (limited beta as of December 2026).
+`POST /v1/search` queries Google (default), DuckDuckGo, or Brave with country and language controls and returns structured organic results as JSON, plus Google vertical tabs (`images`, `shopping`, `places`, `videos`, `books`, `forums`), raw Google HTML, optional streamed Google AI Overviews (`"aiOverview": true`, billed at 2× normal search), and Google AI Mode (`engine: "google_ai_mode"`). Surrounding fetch and search sit quote-and-approve `/v1/sitemap` crawls (up to 10,000 pages with a `budgetUsd` cap), remote Chrome CDP sessions over WebSocket (`wss://request.usestring.ai/v1/wss`, 30-min max / 5-min idle timeout) with saved browser contexts for Playwright/Puppeteer, typed Site Integrations (Yelp, Amazon, Reddit, SEC EDGAR, and more), a CLI (`string`), and Composer (limited beta as of December 2026) for scheduled feeds.
 
-Its hosted MCP server at `https://mcp.usestring.ai` works keyless within a daily allowance (3 tools, ~6,214 tokens in our live probe: `web_access_fetch`, `web_access_search`, `web_access_product_help`) or via OAuth/API key for all nine tools, alongside an MIT local stdio wrapper `@usestring/mcp`. Keyless REST/MCP allows 50 requests and 100 credits/day per IPv4 or IPv6 `/64` (1 credit standard fetch, 5 for `executeJS: true` or search, resetting 00:00 UTC); eligible new orgs receive $1 (personal/disposable email) or $5 (other emails) in no-card credit as of December 2026, and monthly fees roll into non-expiring USD balances. Check four billing/ops limits before scaling: String has no independent search index; `jsonSchema` charges its dynamic extraction fee even on `schema_mismatch` or `unparseable_output` fallbacks; destination `404`s (wrapped in HTTP `200`), blocked custom-header calls, and `502`s carrying `x-billed-request-type` are billed; and restricted destinations/methods require approval or KYC.
+Its hosted MCP server at `https://mcp.usestring.ai` works keyless within a daily allowance (3 tools, ~5,826 tokens in our live probe: `web_access_fetch`, `web_access_search`, `web_access_product_help`), or with browser OAuth sign-in (`https://mcp.usestring.ai?login`) or a Bearer API key for the full toolset. A separate `/integration` endpoint exposes the site integrations, and the local stdio package `@usestring/mcp` is MIT-licensed (calls still go to String's API over HTTPS). Keyless REST/MCP allows 50 requests and 100 credits/day per IPv4 or IPv6 `/64` (1 credit standard fetch, 5 for `executeJS: true` or search, resetting 00:00 UTC); eligible new orgs receive $1 (personal/disposable email) or $5 (other emails) in no-card credit as of December 2026, and monthly plans convert their fee into a rolling USD balance that doesn't expire and stays usable after cancellation. Check four billing/ops limits before scaling: String has no independent search index; `jsonSchema` charges its dynamic extraction fee even on `schema_mismatch` or `unparseable_output` fallbacks; destination `404`s (wrapped in HTTP `200`), blocked custom-header calls, and `502`s carrying `x-billed-request-type` are billed; and restricted destinations/methods require approval or KYC.
 
-**Pick it** when your agent must reliably extract bot-protected storefronts, interactive JS apps, or specific Google SERP verticals that break simpler fetchers. **Skip it** if you need an independent web index (choose Exa, Brave, Parallel, or Keenable) or a self-hosted open-source extraction container (Firecrawl or Jina Reader).
+**Pick it** when your agent must read bot-protected storefronts, JS-heavy apps, interactive pages, or specific Google SERP verticals that break plain fetchers, with a keyless MCP tier and no-card signup credit to test on your own targets. **Skip it** if you need an independent web index (choose Exa, Brave, Parallel, or Keenable) or a self-hosted open-source extraction container (Firecrawl or Jina Reader).
 
 ### TinyFish: search, fetch, browser agent, and CDP sessions on one key
 
@@ -395,10 +412,10 @@ Vendor leaderboards never match your edge cases. Before wiring one provider into
 ## Bottom-line pairing guide
 
 - **Layer 0 (always free):** Check `Accept: text/markdown` directly on modern developer docs before calling any third-party extractor.
-- **One key for search + Markdown + JSON Schema:** Context.dev (or Tavily if you want the longest-running single-key bundle).
+- **One key for search + Markdown + JSON Schema:** Context.dev, our pick for that job (or Tavily if you want the longest-running single-key bundle).
 - **One key for search, fetch, and browser automation:** [TinyFish](/tools/tinyfish) (free Hobby caps on TinySearch and TinyFetch, plus TinyAgent and TinyBrowser on the same key and hosted OAuth MCP server).
-- **Best semantic research + lightest hosted MCP (~690 tokens):** Exa.
-- **Best independent index + huge no-card free tier (100K/mo):** Keenable.
+- **Best semantic research + lightest hosted MCP (~669 tokens):** Exa.
+- **Best independent index + low latency and a huge no-card free tier (100K/mo):** Keenable.
 - **Best independent index + token-budgeted grounding chunks:** Brave Search API (`LLM Context`).
 - **Best search + multi-minute deep research:** Parallel.
 - **Best single-URL/PDF quick extractor or whole-site crawler:** Jina Reader for ad-hoc URLs/PDFs; Firecrawl for crawls and self-hosting; String for bot-protected and JS-heavy targets.

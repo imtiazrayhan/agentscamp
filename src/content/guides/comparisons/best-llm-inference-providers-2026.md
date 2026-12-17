@@ -4,7 +4,7 @@ description: "Groq, fal, Cerebras, Together AI, Fireworks, Applied Compute, Base
 seoTitle: "Best LLM Inference Providers (2026): Groq Alternatives Compared"
 author: "Imtiaz Rayhan"
 date: "2026-09-11"
-updated: "2026-12-15"
+updated: "2026-12-17"
 reviewed: "2026-12-15"
 depth: "standard"
 color: "green"
@@ -15,7 +15,7 @@ keywords: ["groq alternatives", "groq competitors", "together ai alternatives", 
 summary: "Match your inference provider to your real bottleneck: Cerebras and Groq collapse multi-step agent turn times from ~19s down to 0.5–3s on small catalogues; Together AI, Fireworks AI, and Applied Compute pair open-model serving with fine-tuning/RL; fal, Baseten, and Modal run your own vLLM/SGLang or media workloads; Replicate (Cloudflare-owned) covers long-tail media."
 keyTakeaways:
   - "Do the latency math before paying for custom silicon: generating a 1,500-token code diff takes ~18.8s at 80 tok/s, ~3.0s on Groq gpt-oss-120b (500 tok/s), and ~0.5s on Cerebras (3,000 tok/s)—transformative for multi-turn voice/coding loops, irrelevant for async batch jobs."
-  - "'OpenAI-compatible' rarely means drop-in identical: Groq drops logprobs/logit_bias/n>1, Cerebras gpt-oss-120b rejects tools combined with response_format, Fireworks adds Anthropic /v1/messages support, and fal Serverless/Modal require deploying your own vLLM or SGLang server."
+  - "'OpenAI-compatible' rarely means drop-in identical: Groq drops logprobs/logit_bias/n>1, Cerebras gpt-oss-120b rejects tools combined with response_format, Fireworks, Baseten, and Applied Compute's AC2 Routers also speak Anthropic's Messages API, and fal Serverless and Modal expose an endpoint once you deploy your own vLLM or SGLang server."
   - "Ownership and pricing shifted hard in 2025–2026: NVIDIA licensed Groq's inference tech (Dec 2025; Groq Llama models are now Enterprise-only), Cloudflare acquired Replicate (Dec 2025), Cerebras IPO'd (May 2026), Fireworks added a 50% US-only serverless surcharge (Sept 2026), and Palo Alto Networks agreed to acquire Applied Compute for $4.5B (Nov 18, 2026)."
   - "fal is no longer media-only: fal Serverless runs external Dockerized vLLM/SGLang servers with scale-to-zero on H100/H200/B200 GPUs alongside dedicated H100 SSH instances on fal Compute, though it does not sell a managed per-token LLM API."
   - "Watch hidden billing traps: Together AI has no free trial (prepaid minimum required), Fireworks charges 1.5x for US-only region pinning, and Replicate private models bill for hardware idle time unless using fast-booting fine-tunes."
@@ -117,18 +117,18 @@ related: ["tool:groq", "tool:fal", "tool:cerebras", "tool:together-ai", "tool:fi
 
 Picking an LLM inference host off a tokens-per-second leaderboard is an easy way to paint yourself into a corner. Custom silicon hits jaw-dropping decode speeds—generating a 1,500-token code diff drops from **~18.8 seconds** on an 80 tok/s GPU endpoint down to **3.0 seconds on Groq** (`gpt-oss-120b` at 500 tok/s) and **0.5 seconds on Cerebras** (3,000 tok/s)—until you discover your required model isn't on its two-model menu, or `tools` + `response_format` throws a 400 error.
 
-Split the market into four actual jobs instead: **ultra-low-latency custom silicon** ([Groq](/tools/groq), [Cerebras](/tools/cerebras)), **managed open-weight clouds with post-training** ([Together AI](/tools/together-ai), [Fireworks AI](/tools/fireworks-ai), [Applied Compute](/tools/applied-compute)), **bring-your-own-container GPU clouds** ([fal](/tools/fal), [Baseten](/tools/baseten), [Modal](/tools/modal)), and **long-tail media hosting** ([Replicate](/tools/replicate), owned by Cloudflare). For exact per-million-token rates across hosts, cross-reference [LLM API pricing in 2026](/guides/advanced/llm-api-pricing-2026).
+Split the market into four actual jobs instead: **ultra-low-latency custom silicon** ([Groq](/tools/groq), [Cerebras](/tools/cerebras)), **managed open-weight clouds with post-training** ([Together AI](/tools/together-ai), [Fireworks AI](/tools/fireworks-ai), [Applied Compute](/tools/applied-compute)), **bring-your-own-container GPU clouds** ([fal](/tools/fal), [Baseten](/tools/baseten), [Modal](/tools/modal)), and **long-tail media hosting** ([Replicate](/tools/replicate), owned by Cloudflare). Within those groups, pick fal when you need media APIs and autoscaling or dedicated GPUs from one vendor, and Applied Compute when you want custom AI model training (RL post-training) paired with dedicated Blackwell serving and workload-trained routers. For exact per-million-token rates across hosts, cross-reference [LLM API pricing in 2026](/guides/advanced/llm-api-pricing-2026).
 
 ## Nine providers compared
 
 | Provider | Hardware | Billing model | API compatibility | Post-training / fine-tuning | Real strength |
 | --- | --- | --- | --- | --- | --- |
 | [Groq](/tools/groq) | LPU (+ planned NVIDIA) | Per token; rate-limited free tier | OpenAI *(drops `logprobs`, `logit_bias`, `n>1`)* | Enterprise LoRA on Llama 3.1 8B only | Fast GPT-OSS & Whisper |
-| [fal](/tools/fal) | NVIDIA H100, H200, B200 (+ B300 via sales) | Per output (media); per sec (Serverless); hourly (Compute) | BYO vLLM/SGLang Docker server | LoRA + full SSH training on Compute | Production media + scale-to-zero vLLM |
+| [fal](/tools/fal) | NVIDIA H100, H200, B200 (+ B300 via sales) | Per output (media); per sec (Serverless); hourly (Compute) | BYO vLLM/SGLang Docker server | LoRA + full SSH training on Compute | Media APIs, autoscaling custom servers, dedicated H100s |
 | [Cerebras](/tools/cerebras) | Wafer-scale WSE-3T | Per token; free trial credits | OpenAI *(`n=1`; no `tools`+`response_format` on 120B)* | Enterprise custom only | Highest raw decode speed |
 | [Together AI](/tools/together-ai) | NVIDIA GPUs (up to B300 / GB300) | Serverless, batch, PTUs, dedicated, clusters | Full OpenAI | LoRA, full SFT, DPO *(downloadable)* | Broadest self-serve buying options |
 | [Fireworks AI](/tools/fireworks-ai) | NVIDIA GPUs | Serverless, batch (50%), GPU-second dedicated | OpenAI **+ Anthropic `/v1/messages`** | SFT, DPO, reinforcement fine-tuning (RFT) | Customized open models at scale |
-| [Applied Compute](/tools/applied-compute) | Dedicated NVIDIA Blackwell; VPC/BYOC | Enterprise contract / GPU-hours / tokens | OpenAI **+ Anthropic** (on AC2 Routers) | GRPO, SFT, OPSD, VLM, BYOH | Custom RL-trained models you own |
+| [Applied Compute](/tools/applied-compute) | Dedicated NVIDIA Blackwell; VPC/BYOC | Enterprise contract / GPU-hours / tokens | OpenAI **+ Anthropic** (on AC2 Routers) | GRPO, SFT, OPSD, VLM, BYOH | Custom AI model training + dedicated serving you own |
 | [Baseten](/tools/baseten) | NVIDIA T4–B200 | Per-token Model APIs; per-min dedicated GPUs | OpenAI **+ Anthropic** (Model APIs) | Managed Training | SOC 2/HIPAA managed custom endpoints |
 | [Modal](/tools/modal) | NVIDIA T4–B300 + CPUs | Per-second compute; free monthly Starter credits | BYO server (`vLLM`/`SGLang`) | You run it in Python | Programmable GPUs, batch jobs, sandboxes |
 | [Replicate](/tools/replicate) *(Cloudflare)* | GPUs (moving onto Cloudflare infra) | Per second of hardware | Custom API (OpenAI compat unverified) | Fine-tunes via Cog | 50,000+ long-tail open media models |
@@ -143,14 +143,16 @@ Check API edge cases before swapping base URLs to `https://api.groq.com/openai/v
 
 **Pick it** for fast voice transcription (Whisper) or low-latency GPT-OSS loops with a clean free prototyping tier. **Skip it** if you need broad frontier open weights (DeepSeek, Qwen4, Kimi), logprobs, or self-serve Llama access.
 
-### fal: media default + scale-to-zero vLLM/SGLang
+### fal: generative media, serverless autoscaling, and GPU compute
 
-[fal](https://fal.ai) ([profile](/tools/fal)) owns production generative media (1,000+ image, video, audio, and 3D models billed cleanly per output with SDKs across five languages and LoRA training). What many LLM engineers still miss is its two general GPU tiers:
+[fal](https://fal.ai) ([profile](/tools/fal)) owns production generative media: 1,000+ image, video, audio, and 3D models behind one API, billed cleanly per output (per image or per second of video), with clients for Python, JavaScript/TypeScript, Swift, Java, Kotlin, and Dart. Its homepage puts the fal Inference Engine at "up to 10x faster", and the platform also ships LoRA training plus fal Agent, Sandbox, and Workflows products.
 
-- **fal Serverless ([Direct Server Mode](https://fal.ai/docs/documentation/development/migrate-external-docker-server)):** Drop an existing Dockerized **vLLM** or **SGLang** server straight onto autoscaling NVIDIA H100 SXM (80 GB), H200 SXM (141 GB), or B200 (192 GB) [machine types](https://fal.ai/docs/documentation/deployment/machine-types) (`fal deploy` with `min_concurrency`/`keep_alive` and GPU fallback lists like `["GPU-H200", "GPU-B200"]`), scaling down to zero when idle and billing per active second.
-- **[fal Compute](https://fal.ai/docs/documentation/compute/index):** Persistent dedicated `1xH100-SXM` and `8xH100-SXM` instances with root SSH and optional InfiniBand at fixed hourly rates (plus B300 reservations via sales).
+What many LLM engineers still miss is that fal runs two infrastructure tiers for open-weight LLMs and custom models:
 
-**Pick it** as the default for generative media APIs, or to consolidate media + scale-to-zero custom vLLM/SGLang hosting under one vendor. **Skip it** if you want a managed per-token LLM chat catalogue—fal makes you bring the LLM server container.
+- **fal Serverless (custom deployments and autoscaling):** With [Direct Server Mode](https://fal.ai/docs/documentation/development/migrate-external-docker-server) you drop an existing Dockerized **vLLM** or **SGLang** server straight on without rewriting your HTTP wrapper: declare `exposed_port`, `min_concurrency`, `max_concurrency`, and `keep_alive` in `pyproject.toml`, then run `fal deploy`. Runners scale down to zero when idle and bill per second across NVIDIA **H100 SXM** (80 GB), **H200 SXM** (141 GB), and **B200** (192 GB) [machine types](https://fal.ai/docs/documentation/deployment/machine-types), including multi-GPU setups and automatic GPU fallback lists like `["GPU-H200", "GPU-B200"]`. fal's own [vLLM and SGLang walkthrough](https://fal.ai/docs/examples/serverless/serve-llm-vllm-sglang) puts an open model behind an OpenAI-compatible API you call with the OpenAI SDK. B300 capacity is also on offer, set up through sales; we price it in [Where to Rent NVIDIA B300 GPUs in 2026](/guides/comparisons/where-to-rent-nvidia-b300-gpus).
+- **[fal Compute](https://fal.ai/docs/documentation/compute/index) (dedicated GPUs with SSH):** For persistent serving, long fine-tuning runs, or batch pipelines, you get always-on `1xH100-SXM` (80 GB VRAM, 1 TB SSD) and `8xH100-SXM` (640 GB VRAM, 8 TB SSD) instances with SSH access, optional InfiniBand between 8-GPU nodes in the same sector, and fixed hourly rates.
+
+**Pick it** as the production default for media features, and as a strong option when you want one platform for generative media APIs plus autoscaling vLLM/SGLang servers or dedicated H100s. **Skip it** if you want a managed per-token LLM chat catalogue: fal doesn't publish one, so its LLM path is bring-your-own-server (like Modal), or pair it with a per-token host from this list.
 
 ### Cerebras: unmatched decode speed on a tiny menu
 
@@ -174,13 +176,19 @@ Watch one September 1, 2026 pricing trap: **US-only serverless models and region
 
 **Pick it** if you plan to run RFT/DPO fine-tunes at production volume or want drop-in Anthropic SDK compatibility on open models. **Skip it** if strict US-only residency blows up your unit economics compared to flat-rate rivals.
 
-### Applied Compute: enterprise RL post-training + dedicated Blackwell serving
+### Applied Compute: custom AI model training and inference platform
 
-[Applied Compute](https://www.appliedcompute.com) (`AC2`, [profile](/tools/applied-compute)) plays a different game from pay-as-you-go token APIs: it pairs heavy RL post-training (GRPO, SFT, on-policy self-distillation, VLM training, Bring Your Own Harness across 18 self-serve training models) directly with dedicated reserved NVIDIA Blackwell serving (9 catalog models as of December 2026—GLM-5.3/Flash, DeepSeek-V4.1-Flash, Nemotron 3 Ultra/3.5 Lightning, GPT-OSS 120B, Qwen3.8-27B, Qwen3.6-35B-A3B, plus BYO-weight Kimi K3), speculative decoding, VPC/BYOC options, per-deployment zero data retention (`--zdr`), SOC 2 / ISO 42001, and downloadable Hugging Face weights. Its private-beta **AC2 Routers** accept both OpenAI and Anthropic Messages requests.
+[Applied Compute](https://www.appliedcompute.com) ([profile](/tools/applied-compute)) trains open models on a company's own work, serves them, and leaves the customer owning the result. Its **Applied Compute Agent Cloud (AC2)** puts post-training, serving, routing, and continuous improvement for open-weight models in one cloud. Founded by former OpenAI researchers Yash Patil, Rhythm Garg, and Linden Li, it's aimed at enterprises that want to own custom-trained models rather than call static frontier APIs.
 
-Two business signals to weigh alongside the tech: Applied Compute reached a $100M annualized run rate in November 2026 (reporting customer wins at Benchling, Harvey, and Clay), and on **November 18, 2026 Palo Alto Networks agreed to acquire it for $4.5B in stock** (expected close: PANW fiscal Q3 2027). There is no self-serve signup.
+- **Training:** 26 self-serve entries as of December 2026 (19 models, seven of them with a vision variant, from Qwen3-4B up to Kimi K3.1 Pro) across GRPO, SFT, on-policy self-distillation (OPSD), and VLM training, with Bring Your Own Harness (BYOH) and downloadable Hugging Face checkpoints.
+- **Serving (AC2 Inference):** Catalog models or your promoted checkpoints run on dedicated reserved NVIDIA Blackwell GPUs by default, with fixed or concurrency-autoscaled replicas, speculative decoding, North America or Europe region locking, a 99.9% availability target with custom SLAs, VPC/BYOC options, and per-deployment zero data retention (`--zdr`). The [catalog](https://docs.appliedcompute.com/platform/serving/models.md) lists 9 open-weight models: GLM-5.3, GLM-5.3-Flash, DeepSeek-V4.1-Flash, Nemotron 3 Ultra, Nemotron 3.5 Lightning, GPT-OSS 120B, Qwen3.8-27B, Qwen3.6-35B-A3B, and Kimi K3 with bring-your-own weights. You call deployments through OpenAI-compatible Chat Completions with a `<project>/<name>` serving name.
+- **Routing (AC2 Routers, private beta):** One stable endpoint in front of several deployments, with decision-model, custom classifier, weighted, or shadow policies to cut inference cost at scale. Routers accept OpenAI Chat Completions and Responses requests, plus Anthropic Messages passed through to targets that support that API.
 
-**Pick it** if you are an enterprise or AI-native company with serious RL budget wanting custom-owned open weights on dedicated Blackwell VPCs. **Skip it** if you want instant self-serve tokens (use Together or Fireworks) or need multi-year independent-vendor certainty while the Palo Alto Networks acquisition closes.
+The published case studies are company-reported but specific: a Benchling model scoring 71.8% on a wet-lab protocol benchmark, 11 points above the strongest frontier model evaluated; a Harvey model that beat frontier models on answer quality for document review at 54.8% lower cost per cell than Claude Sonnet 5; and a custom router that cut Clay's agent inference costs by up to 47%.
+
+On the business side, Applied Compute reported a $100M annualized run rate on November 2, 2026, reached in under 18 months, with customers including Microsoft, Shopify, DoorDash, Harvey, Cognition, and Clay, more than 1 trillion tokens a day on AC Inference, and a $350M raise at a $3.25B valuation with NVIDIA participating. On **November 18, 2026 Palo Alto Networks agreed to acquire it for $4.5B in stock** (expected close: PANW fiscal Q3 2027) and said it will keep serving AI-native and enterprise customers.
+
+**Pick it** if you're an AI-native company or enterprise AI team that wants to train, run, and own models that beat frontier models on your specific task, with RL post-training, dedicated Blackwell serving, VPC/BYOC control, and SOC 2 / ISO 42001 certifications. **Skip it** if you want instant self-serve tokens (access goes through an Applied Compute contact, so use Together or Fireworks) or need multi-year independent-vendor certainty while the Palo Alto Networks acquisition closes.
 
 ### Baseten & Modal: managed endpoints vs programmable Python GPUs
 
@@ -194,6 +202,29 @@ Two business signals to weigh alongside the tech: Applied Compute reached a $100
 Acquired by [Cloudflare](https://replicate.com/blog/replicate-cloudflare) on December 1, 2025 (team merged into Cloudflare AI Platform by April 2026), [Replicate](/tools/replicate) still leads on sheer breadth—50,000+ community and official models packaged with Apache-2.0 `Cog`, billed per hardware second. Watch private deployments closely: most private models bill for **cold setup and idle hardware time** (outside fast-booting fine-tunes), which quietly inflates spiky workloads compared to fal Serverless or Modal.
 
 **Pick it** to prototype obscure community models in five minutes or consolidate inside a Cloudflare AI Gateway stack. **Skip it** for steady private LLM workloads where idle-hardware billing erodes margins.
+
+## OpenAI-compatible endpoints at a glance
+
+| Provider | Base URL | Notes |
+| --- | --- | --- |
+| Groq | `https://api.groq.com/openai/v1` | No `logprobs`, `logit_bias`, or `n` above 1 |
+| fal Serverless | Your own deployment | Your vLLM or SGLang Docker server through Direct Server Mode |
+| Cerebras | `https://api.cerebras.ai/v1` | `n` must be 1; base64 images only |
+| Together AI | `https://api.together.ai/v1` | Chat, vision, images, TTS, embeddings |
+| Fireworks AI | See its docs | Anthropic SDK base: `https://api.fireworks.ai/inference` |
+| Applied Compute | `https://inference.appliedcompute.com/v1` | `<project>/<name>` serving names; AC2 Routers (private beta) use `https://router.appliedcompute.com/v1`, or `https://router.appliedcompute.com/anthropic/rtr_<router-id>` for Anthropic Messages |
+| Baseten Model APIs | `https://inference.baseten.co/v1` | Also Anthropic-compatible |
+| Modal | Your own deployment | For example, a vLLM server |
+| Replicate | Custom API | OpenAI compatibility unverified |
+
+Test the parameters your code actually sends, especially tool calling with structured output and image inputs, before you swap a base URL.
+
+## How to choose
+
+- **Latency is the product:** Cerebras if your model is on its list, otherwise Groq.
+- **You want open models with fine-tuning or post-training:** Together AI for flexible capacity, Fireworks AI for self-serve reinforcement fine-tuning and Anthropic-compatible clients, or Applied Compute to train, run, and own custom open-weight models with RL post-training (GRPO, OPSD, BYOH), dedicated Blackwell serving, and VPC/BYOC deployment.
+- **You have your own model or a vLLM/SGLang container:** fal Serverless for scale-to-zero Docker servers on H100–B200 (or fal Compute for dedicated H100s with SSH), Baseten for a managed endpoint, Modal for Python-first control.
+- **You generate images, video, or audio:** fal for production, Replicate for breadth.
 
 ## Don't hard-code one provider
 

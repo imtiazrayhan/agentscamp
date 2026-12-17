@@ -44,7 +44,7 @@ faq:
   - q: "Do Unlimited web models apply when Claude generates videos over MCP or CLI?"
     a: "No. Higgsfield's Help Center states that Unlimited model access and free generations apply only on higgsfield.ai. Anything generated through MCP, CLI, Canvas, Supercomputer, or other automated tools always deducts subscription credits at standard rates, so lock your brief and shot specs with Claude before triggering batch generations."
   - q: "Can I run Claude-automated Higgsfield video ads in paid social campaigns commercially?"
-    a: "Under Section 4.4 of Higgsfield's Terms of Use (updated October 23, 2026), Higgsfield does not claim ownership of your inputs or outputs and does not restrict commercial use, and paid plans remove visible watermarks. Section 6.4 allows invisible machine-readable provenance or C2PA markers (which Section 5.5 bars removing), Section 4.2(b) requires you to hold legal consents for any uploaded face or voice, and Section 11.12 treats automated MCP or CLI actions as your own account activity."
+    a: "Under Section 4.4 of Higgsfield's Terms of Use (updated December 16, 2026), Higgsfield does not claim ownership of your inputs or outputs and does not restrict commercial use, and paid plans remove visible watermarks. Section 6.4 allows invisible machine-readable provenance or C2PA markers (which Section 5.5 bars removing), Section 4.2(b) requires you to hold legal consents for any uploaded face or voice, and Section 11.12 treats automated MCP or CLI actions as your own account activity."
 sources:
   - title: "Higgsfield MCP"
     url: "https://higgsfield.ai/mcp"
@@ -343,7 +343,7 @@ Audit these 3 generated Loom & Salt video ad scripts and manifests before we upl
 
 Keep five platform and legal rules documented in your team's `CLAUDE.md` so every automated run respects them:
 
-- **Ownership and watermarks:** Under Section 4.4 of Higgsfield's Terms of Use (updated October 23, 2026), Higgsfield does not claim ownership of your inputs or outputs and does not restrict commercial use, and paid plans remove visible watermarks. However, Section 6.4 allows invisible machine-readable provenance or C2PA markers, and Section 5.5 prohibits removing them.
+- **Ownership and watermarks:** Under Section 4.4 of Higgsfield's Terms of Use (updated December 16, 2026), Higgsfield does not claim ownership of your inputs or outputs and does not restrict commercial use, and paid plans remove visible watermarks. However, Section 6.4 allows invisible machine-readable provenance or C2PA markers, and Section 5.5 prohibits removing them.
 - **Training data defaults:** On consumer plans, inputs and outputs may be used to train Higgsfield's models unless you delete the content or account (stopping training going forward). Enterprise agreements exclude customer content from training, and Developer API users can enable **Exclude data from training** in Higgsfield Console Settings (off by default as of December 2026).
 - **Face and voice consents:** Sections 4.2(b) and 5.3 require you to hold all legally required consents and releases for any uploaded person or voice. Unlike [Synthesia](/tools/synthesia), Higgsfield does not publish an automated live-webcam verification check for uploaded portraits, so maintain signed talent releases internally.
 - **Agent accountability:** Section 11.12 treats all actions triggered by an MCP or CLI agent using your credentials as your own account activity, including credit consumption and content-policy compliance.

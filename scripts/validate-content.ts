@@ -626,6 +626,9 @@ interface KeptEntry {
   section?: string;
   minWords?: number;
   links?: string[];
+  /** Exact name to count across the whole page, and its minimum. */
+  mention?: string;
+  minMentions?: number;
   titleIncludes?: string;
   /** Exact position in the page's first table and among its tool sections. */
   rank?: number;
@@ -682,6 +685,9 @@ function checkKeptEntries() {
     const words = scope.split(/\s+/).filter(Boolean).length;
     if (e.minWords && words < e.minWords)
       fail(`cut to ${words} words (minimum ${e.minWords})`);
+    const mentions = e.mention ? raw.split(e.mention).length - 1 : 0;
+    if (e.minMentions && mentions < e.minMentions)
+      fail(`page names it ${mentions} times (minimum ${e.minMentions})`);
     for (const url of e.links ?? [])
       if (!scope.includes(`](${url})`)) fail(`link to ${url} is gone`);
     if (
