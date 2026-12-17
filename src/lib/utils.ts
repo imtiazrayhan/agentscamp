@@ -91,6 +91,7 @@ const SPONSORED_DOMAINS = [
   "seomonitor.com",
   "depot.dev",
   "tinyfish.ai",
+  "semrush.sjv.io",
 ];
 
 /**
