@@ -54,8 +54,9 @@ export function NavMenu({ item }: { item: NavItem }) {
     <div
       ref={rootRef}
       className={cn(
-        "group relative flex items-center rounded-md transition-colors",
-        active ? "bg-secondary" : "hover:bg-secondary",
+        "group relative flex items-center py-1 transition-colors",
+        active &&
+          "after:absolute after:inset-x-0 after:-bottom-1 after:h-0.5 after:bg-primary",
       )}
       onPointerLeave={() => setDismissed(false)}
       onBlur={(e) => {
@@ -66,8 +67,8 @@ export function NavMenu({ item }: { item: NavItem }) {
         href={item.href}
         aria-current={active ? "page" : undefined}
         className={cn(
-          "whitespace-nowrap rounded-l-md py-1.5 pl-3 pr-1 text-sm font-medium transition-colors hover:text-foreground",
-          active ? "text-foreground" : "text-muted-foreground",
+          "whitespace-nowrap pr-1 text-sm transition-colors hover:text-foreground",
+          active ? "font-semibold text-foreground" : "font-medium text-muted-foreground",
         )}
       >
         {item.label}
@@ -82,7 +83,7 @@ export function NavMenu({ item }: { item: NavItem }) {
           setDismissed(false);
           setOpen((o) => !o);
         }}
-        className="mr-1 inline-flex size-6 cursor-pointer items-center justify-center rounded-md text-muted-foreground transition-colors hover:text-foreground"
+        className="inline-flex size-4 cursor-pointer items-center justify-center text-muted-foreground transition-colors hover:text-foreground"
       >
         <ChevronDown
           aria-hidden
@@ -104,7 +105,7 @@ export function NavMenu({ item }: { item: NavItem }) {
           dismissed && "group-hover:invisible group-hover:opacity-0",
         )}
       >
-        <ul className="w-80 rounded-lg border border-border bg-popover p-2 shadow-overlay">
+        <ul className="floating-surface w-80 border border-border bg-popover p-2 shadow-overlay">
           {item.children?.map((c) => (
             <li key={c.href}>
               <Link

@@ -8,7 +8,7 @@ export function Breadcrumbs({
 }) {
   return (
     <nav aria-label="Breadcrumb" className="mb-6">
-      <ol className="flex flex-wrap items-center gap-1.5 font-mono text-xs text-muted-foreground">
+      <ol className="flex flex-wrap items-center gap-1.5 font-mono text-xs font-medium text-muted-foreground">
         {items.map((item, i) => (
           <li key={i} className="flex items-center gap-1.5">
             {i > 0 && (
@@ -26,7 +26,7 @@ export function Breadcrumbs({
               </Link>
             ) : (
               <span
-                className="py-1 font-medium text-foreground"
+                className="py-1 font-semibold text-foreground"
                 aria-current="page"
               >
                 {item.label}

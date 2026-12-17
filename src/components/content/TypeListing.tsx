@@ -227,7 +227,7 @@ export function TypeListing({
       {/* Split Editorial Hub Masthead */}
       <header
         className={cn(
-          "mb-8 border-b border-border pb-8",
+          "mb-8 border-b-2 border-foreground pb-8",
           hasRightSpotlight &&
             "grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center",
         )}
@@ -243,7 +243,7 @@ export function TypeListing({
             </span>
           </Eyebrow>
 
-          <h1 className="font-serif text-3xl font-medium leading-[1.1] tracking-[-0.02em] text-foreground sm:text-4xl lg:text-5xl">
+          <h1 className="text-3xl font-bold leading-[1.06] tracking-[-0.032em] text-foreground sm:text-4xl lg:text-5xl">
             {first ? def.label : `${def.label}, page ${page}`}
           </h1>
 
@@ -256,7 +256,7 @@ export function TypeListing({
               New here? Start with{" "}
               <Link
                 href={seo.startHere.href}
-                className="group inline-flex items-center gap-1 font-medium text-primary underline decoration-primary-border underline-offset-4 transition-colors hover:text-primary-hover hover:decoration-primary"
+                className="group inline-flex items-center gap-1 font-medium text-foreground underline decoration-border-strong underline-offset-4 transition-colors hover:text-primary hover:decoration-primary"
               >
                 {seo.startHere.label}
                 <ArrowRight
@@ -274,7 +274,7 @@ export function TypeListing({
             aria-label="Featured guide"
             className="lg:col-span-5"
           >
-            <Panel variant="interactive" padding="md" asChild className="shadow-raised">
+            <Panel variant="interactive" padding="md" asChild className="border-t-2 border-t-primary shadow-raised">
               <Link href={featuredGuide.href} className="group block">
                 <div className="flex items-center justify-between gap-2">
                   <Eyebrow
@@ -284,11 +284,11 @@ export function TypeListing({
                     <BookOpen className="size-3.5" aria-hidden />
                     Featured · {titleCaseLabel(featuredGuide.category)}
                   </Eyebrow>
-                  <span className="font-mono text-xs tabular-nums text-muted-foreground">
+                  <span className="font-mono text-xs font-medium tabular-nums text-muted-foreground">
                     {featuredGuide.readingTime} min
                   </span>
                 </div>
-                <p className="mt-3 font-serif text-xl font-medium leading-snug text-foreground transition-colors group-hover:text-primary sm:text-2xl">
+                <p className="font-editorial mt-3 text-2xl font-medium leading-snug tracking-[-0.018em] text-foreground transition-colors group-hover:text-primary">
                   {featuredGuide.title}
                 </p>
                 <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-muted-foreground">
@@ -314,7 +314,7 @@ export function TypeListing({
 
         {first && type === "tool" && pricingLinks.length > 0 && (
           <aside aria-label="Browse tools by pricing" className="lg:col-span-5">
-            <Panel variant="raised" padding="md" className="shadow-raised">
+            <Panel variant="raised" padding="md" className="border-t-2 border-t-primary shadow-raised">
               <Eyebrow as="h2" className="mb-3 text-primary">
                 By pricing model
               </Eyebrow>
@@ -372,7 +372,7 @@ export function TypeListing({
                 or pick a single file for your repo:
               </p>
               <div className="space-y-2">
-                <div className="flex items-center gap-1 rounded-md border border-border bg-card py-1.5 pl-3 pr-1.5 shadow-card">
+                <div className="flex items-center gap-1 rounded-full border border-border bg-card py-1.5 pl-4 pr-1.5">
                   <code className="min-w-0 flex-1 truncate font-mono text-xs text-foreground">
                     <span className="select-none text-primary">$ </span>
                     {bulkInstallCmd}
@@ -384,7 +384,7 @@ export function TypeListing({
                     eventLabel={`listing_cli:${type}_all`}
                   />
                 </div>
-                <div className="flex items-center gap-1 rounded-md border border-border bg-card py-1.5 pl-3 pr-1.5 shadow-card">
+                <div className="flex items-center gap-1 rounded-full border border-border bg-card py-1.5 pl-4 pr-1.5">
                   <code className="min-w-0 flex-1 truncate font-mono text-xs text-muted-foreground">
                     <span className="select-none text-primary">$ </span>
                     {sampleAddCmd}
@@ -414,13 +414,15 @@ export function TypeListing({
           <ul className="flex flex-wrap gap-2">
             {categoryLinks.map((c) => (
               <li key={c.href}>
-                <Badge variant="neutral" size="md" asChild>
-                  <Link
-                    href={c.href}
-                    className="hover:border-primary-border hover:bg-primary-soft hover:text-primary"
-                  >
+                <Badge
+                  variant="neutral"
+                  size="md"
+                  className="rounded-full hover:border-foreground hover:bg-secondary hover:text-foreground"
+                  asChild
+                >
+                  <Link href={c.href}>
                     <span>{c.label}</span>
-                    <span className="font-mono text-xs tabular-nums text-muted-foreground">
+                    <span className="font-mono text-xs font-medium tabular-nums text-muted-foreground">
                       {c.count}
                     </span>
                   </Link>

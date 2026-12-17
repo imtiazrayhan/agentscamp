@@ -4,15 +4,15 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 /**
- * Unified chip/badge primitive. Every chip on the site routes through this.
+ * Unified Swiss index tag / badge primitive. Uses sharp 8px corners to visually
+ * distinguish passive metadata from rounded-full interactive pill buttons.
  */
 const badgeVariants = cva(
   "inline-flex items-center gap-1.5 rounded-md font-medium transition-colors",
   {
     variants: {
       variant: {
-        neutral:
-          "border border-border bg-card text-secondary-foreground shadow-card",
+        neutral: "border border-border bg-card text-secondary-foreground",
         subtle: "bg-secondary text-secondary-foreground",
         outline: "border border-border bg-background text-muted-foreground",
         brand: "border border-primary-border bg-primary-soft text-primary",

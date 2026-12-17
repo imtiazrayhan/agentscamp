@@ -31,7 +31,7 @@ export function LogoMark({ className }: { className?: string }) {
   );
 }
 
-/** Mark + lowercase monospace wordmark — the horizontal lockup used in chrome. */
+/** Mark + tight neo-grotesk wordmark — horizontal lockup used in chrome. */
 export function Logo({
   className,
   markClassName,
@@ -42,12 +42,12 @@ export function Logo({
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-2 font-mono font-semibold tracking-tight text-foreground",
+        "inline-flex items-center gap-2 font-sans font-semibold tracking-[-0.03em] text-foreground",
         className,
       )}
     >
       <LogoMark
-        className={cn("h-[1.05em] w-auto text-primary", markClassName)}
+        className={cn("h-[1em] w-auto text-primary", markClassName)}
       />
       <span>agentscamp</span>
     </span>

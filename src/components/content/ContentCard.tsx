@@ -30,7 +30,7 @@ function rightMeta(item: CardItem): string | null {
 }
 
 function Footer({ item }: { item: CardItem }) {
-  const meta = "font-mono text-xs tabular-nums text-muted-foreground";
+  const meta = "font-mono text-xs font-medium tabular-nums text-muted-foreground";
   switch (item.type) {
     case "agent":
       return (
@@ -165,7 +165,9 @@ export function ContentCard({
             <span
               className={cn(
                 "shrink-0 font-mono text-xs",
-                item.type === "guide" ? "text-primary" : "text-muted-foreground",
+                item.type === "guide"
+                  ? "font-semibold uppercase tracking-[0.06em] text-primary"
+                  : "font-medium text-muted-foreground",
               )}
             >
               {rightTag}
@@ -174,7 +176,7 @@ export function ContentCard({
         </div>
       )}
 
-      <h3 className="text-base font-semibold leading-snug tracking-tight text-foreground">
+      <h3 className="text-base font-semibold leading-snug tracking-[-0.015em] text-foreground">
         <Link
           href={item.href}
           className="transition-colors before:absolute before:inset-0 focus-visible:outline-none group-hover:text-primary"
@@ -182,7 +184,7 @@ export function ContentCard({
           {item.title}
         </Link>
       </h3>
-      <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-muted-foreground">
+      <p className="mt-2 mb-4 line-clamp-2 text-sm leading-relaxed text-muted-foreground">
         {item.description}
       </p>
 

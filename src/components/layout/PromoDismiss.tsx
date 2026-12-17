@@ -16,7 +16,7 @@ export function PromoDismiss({ storageKey }: { storageKey: string }) {
         document.documentElement.dataset.promo = "off";
       }}
       aria-label="Dismiss announcement"
-      className="absolute right-3 top-1/2 -translate-y-1/2 rounded-md p-1 text-muted-foreground transition-colors hover:bg-background hover:text-foreground"
+      className="absolute right-3 top-1/2 -translate-y-1/2 cursor-pointer rounded-full p-1 text-obsidian-muted transition-colors hover:bg-obsidian-surface hover:text-obsidian-foreground"
     >
       <X className="size-4" />
     </button>

@@ -45,11 +45,11 @@ export function PromoBar({
   const isPaid = campaign.kind === "paid";
 
   return (
-    <div className="promo-bar relative border-b border-border bg-secondary">
-      <div className="mx-auto flex max-w-7xl items-center justify-center gap-2 px-12 py-2 text-center text-xs text-muted-foreground sm:text-sm">
+    <div className="promo-bar relative border-b border-obsidian-border bg-obsidian">
+      <div className="mx-auto flex max-w-7xl items-center justify-center gap-2 px-12 py-2 text-center text-xs text-obsidian-secondary sm:text-sm">
         <span>
           {isPaid && (
-            <span className="mr-2 font-mono text-xs font-medium text-muted-foreground">
+            <span className="mr-2 font-mono text-xs font-medium uppercase tracking-[0.08em] text-obsidian-accent">
               {campaign.label ?? "Sponsor"}
             </span>
           )}
@@ -57,7 +57,7 @@ export function PromoBar({
           <SponsorLink
             campaign={campaign}
             slot="top-bar"
-            className="font-medium text-foreground underline decoration-border-strong underline-offset-4 transition-colors hover:text-primary hover:decoration-primary"
+            className="font-medium text-obsidian-foreground underline decoration-obsidian-border-strong underline-offset-4 transition-colors hover:text-obsidian-accent hover:decoration-obsidian-accent"
           >
             {campaign.brand}
           </SponsorLink>{" "}

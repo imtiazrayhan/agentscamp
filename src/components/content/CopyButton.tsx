@@ -58,7 +58,7 @@ export function CopyButton({
       className={cn(
         variant === "primary"
           ? buttonVariants()
-          : "inline-flex items-center gap-1.5 rounded-md border border-input bg-card px-2.5 py-1.5 text-xs font-medium text-muted-foreground transition-colors hover:bg-secondary",
+          : "inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-border bg-card px-3 py-1.5 text-xs font-medium text-muted-foreground transition-colors hover:border-border-strong hover:bg-secondary hover:text-foreground",
         className,
       )}
     >

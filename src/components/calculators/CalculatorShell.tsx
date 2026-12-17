@@ -101,14 +101,14 @@ export function CalculatorShell({
         ]}
       />
 
-      <header className="mb-8 border-b border-border pb-8">
+      <header className="mb-8 border-b-2 border-foreground pb-8">
         <div className="mb-3 flex flex-wrap items-center gap-3">
           <Eyebrow className="text-primary">Interactive calculator</Eyebrow>
           <span className="font-mono text-xs text-muted-foreground">
             {meta.badge} · Updated {meta.updated}
           </span>
         </div>
-        <h1 className="font-serif text-3xl font-medium leading-[1.1] tracking-[-0.025em] text-foreground sm:text-4xl">
+        <h1 className="text-3xl font-bold leading-[1.06] tracking-[-0.032em] text-foreground sm:text-4xl lg:text-5xl">
           {heading}
         </h1>
         <p className="measure mt-3 text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg">

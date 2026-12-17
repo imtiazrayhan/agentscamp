@@ -52,7 +52,7 @@ function TypeLink({ def, count }: { def: ContentTypeDef; count: number }) {
             {def.label}
           </span>
         </span>
-        <span className="font-mono text-xs tabular-nums text-muted-foreground">
+        <span className="font-mono text-xs font-medium tabular-nums text-muted-foreground">
           {count.toLocaleString("en-US")}
         </span>
       </Link>
@@ -89,7 +89,7 @@ export function Footer() {
     .filter((a) => a.count > 0);
 
   return (
-    <footer className="mt-24 border-t border-border bg-card">
+    <footer className="mt-24 border-t-2 border-foreground bg-secondary">
       <Container className="py-12 lg:py-16">
         <h2 className="sr-only">Site footer — browse AgentsCamp</h2>
 
@@ -198,12 +198,12 @@ export function Footer() {
                   <Link
                     href={n.url}
                     {...externalLinkProps(n.url)}
-                    className="group flex h-full flex-col justify-between gap-3 rounded-lg border border-border bg-background p-4 transition-colors hover:border-border-strong hover:bg-secondary"
+                    className="group flex h-full flex-col justify-between gap-3 rounded-lg border border-border bg-card p-4 transition-[border-color,box-shadow] duration-200 hover:border-foreground hover:shadow-raised"
                   >
                     <span className="flex items-center justify-between gap-2">
                       <span className="inline-flex items-center gap-2 text-sm font-medium text-foreground transition-colors group-hover:text-primary">
                         <Icon
-                          className="size-4 shrink-0 text-primary"
+                          className="size-4 shrink-0 text-muted-foreground transition-colors group-hover:text-primary"
                           aria-hidden
                         />
                         {n.name}
@@ -225,7 +225,7 @@ export function Footer() {
 
         <div className="mt-8 flex flex-col gap-3 border-t border-border pt-6 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
           <p>© 2026 AgentsCamp. All rights reserved.</p>
-          <ul className="flex flex-wrap gap-x-6 gap-y-2 font-mono">
+          <ul className="flex flex-wrap gap-x-6 gap-y-2 font-mono font-medium">
             {endpoints.map((e) => (
               <li key={e.href}>
                 <Link

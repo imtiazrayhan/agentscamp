@@ -51,7 +51,7 @@ function Sources({ sources }: { sources: NewsItem["sources"] }) {
               <a
                 href={source.url}
                 {...externalLinkProps(source.url, { vouch: true })}
-                className="group flex items-baseline justify-between gap-4 px-4 py-3 transition-colors hover:bg-background"
+                className="group flex items-baseline justify-between gap-4 px-4 py-3 transition-colors hover:bg-secondary"
               >
                 <span className="min-w-0">
                   <span className="font-medium text-foreground transition-colors group-hover:text-primary">
@@ -101,8 +101,8 @@ export function NewsDetail({
       />
       <Breadcrumbs items={breadcrumbsFor(item)} />
 
-      {/* Full-width newsroom dispatch masthead */}
-      <header className="mb-8 border-b border-border pb-6">
+      {/* Full-width broadsheet newsroom dispatch masthead */}
+      <header className="mb-8 border-b-2 border-foreground pb-6">
         <div className="mb-4 flex flex-wrap items-center gap-2">
           <Badge variant="brand" size="sm">
             {KIND_LABELS[item.kind]}
@@ -114,7 +114,7 @@ export function NewsDetail({
           )}
         </div>
 
-        <h1 className="max-w-4xl font-serif text-3xl font-medium leading-[1.1] tracking-[-0.025em] text-foreground sm:text-4xl lg:text-5xl">
+        <h1 className="display-article max-w-4xl text-foreground">
           {item.title}
         </h1>
 

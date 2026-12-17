@@ -81,7 +81,7 @@ export function GlossaryDirectory({ items }: { items: GlossaryEntry[] }) {
               <a
                 key={l}
                 href={`#${l}`}
-                className="inline-flex size-9 items-center justify-center rounded-md border border-border bg-card font-mono text-xs font-semibold text-foreground shadow-card transition-colors hover:border-primary-border hover:bg-primary-soft hover:text-primary"
+                className="inline-flex size-9 items-center justify-center rounded-md border border-border bg-card font-mono text-xs font-semibold text-foreground transition-colors hover:border-foreground hover:bg-foreground hover:text-card"
               >
                 {l}
               </a>
@@ -107,8 +107,8 @@ export function GlossaryDirectory({ items }: { items: GlossaryEntry[] }) {
                 aria-label={`Terms starting with ${l}`}
                 className="scroll-mt-24"
               >
-                <div className="mb-3 flex items-baseline justify-between">
-                  <h2 className="font-serif text-3xl font-medium text-primary">
+                <div className="mb-3 flex items-baseline justify-between border-t-2 border-foreground pt-4">
+                  <h2 className="text-2xl font-semibold tracking-[-0.025em] text-primary sm:text-3xl">
                     {l}
                   </h2>
                   <span className="font-mono text-xs tabular-nums text-muted-foreground">
@@ -131,7 +131,7 @@ export function GlossaryDirectory({ items }: { items: GlossaryEntry[] }) {
                       >
                         <Link
                           href={item.href}
-                          className="group flex h-full items-start justify-between gap-4 p-4 transition-colors hover:bg-background sm:p-6"
+                          className="group flex h-full items-start justify-between gap-4 p-4 transition-colors hover:bg-secondary sm:p-6"
                         >
                           <div className="min-w-0">
                             <span className="block text-base font-semibold leading-snug text-foreground transition-colors group-hover:text-primary">

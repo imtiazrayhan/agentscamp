@@ -24,9 +24,9 @@ const SUGGESTIONS = [
 ];
 
 const pillActive =
-  "cursor-pointer rounded-md border border-primary bg-primary px-3 py-1.5 text-sm font-medium text-primary-foreground shadow-card transition-colors hover:bg-primary-hover";
+  "cursor-pointer rounded-full border border-foreground bg-foreground px-3 py-1.5 text-sm font-medium text-card transition-colors hover:bg-secondary-foreground";
 const pillIdle =
-  "cursor-pointer rounded-md border border-border bg-card px-3 py-1.5 text-sm text-secondary-foreground shadow-card transition-colors hover:border-border-strong hover:text-foreground";
+  "cursor-pointer rounded-full border border-border bg-card px-3 py-1.5 text-sm text-secondary-foreground transition-colors hover:border-border-strong hover:text-foreground";
 
 export function SearchResults() {
   const params = useSearchParams();
@@ -66,8 +66,8 @@ export function SearchResults() {
   return (
     <div>
       <Panel variant="recessed" padding="md" className="mb-8">
-        <label className="group flex h-12 w-full max-w-2xl items-center gap-3 rounded-lg border border-input bg-card px-4 text-base shadow-raised transition-colors hover:border-foreground focus-within:border-foreground">
-          <Search className="size-5 shrink-0 text-primary" aria-hidden />
+        <label className="group flex h-12 w-full max-w-2xl items-center gap-3 rounded-full border border-border bg-card px-4 text-base shadow-raised transition-colors hover:border-foreground focus-within:border-foreground">
+          <Search className="size-4 shrink-0 text-muted-foreground transition-colors group-focus-within:text-primary" aria-hidden />
           <input
             type="search"
             value={q}
@@ -90,7 +90,7 @@ export function SearchResults() {
                 key={term}
                 type="button"
                 onClick={() => onChange(term)}
-                className="cursor-pointer rounded-md border border-border bg-card px-2.5 py-1 text-xs font-medium text-secondary-foreground shadow-card transition-colors hover:border-primary-border hover:bg-primary-soft hover:text-primary"
+                className="cursor-pointer rounded-full border border-border bg-card px-3 py-1 text-xs font-medium text-secondary-foreground transition-colors hover:border-foreground hover:text-foreground"
               >
                 {term}
               </button>

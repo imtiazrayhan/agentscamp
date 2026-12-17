@@ -73,11 +73,11 @@ export default function SponsorPage() {
         items={[{ label: "Home", href: "/" }, { label: "Sponsor" }]}
       />
 
-      {/* Split Editorial Masthead with Live Inventory Metrics */}
-      <header className="mb-12 grid grid-cols-1 gap-8 border-b border-border pb-12 lg:grid-cols-12 lg:items-center">
+      {/* Split Apple × Swiss Masthead with Live Inventory Metrics */}
+      <header className="mb-12 grid grid-cols-1 gap-8 border-b-2 border-foreground pb-12 lg:grid-cols-12 lg:items-center">
         <div className="lg:col-span-7">
           <Eyebrow className="mb-3 text-primary">Sponsor AgentsCamp</Eyebrow>
-          <h1 className="font-serif text-3xl font-medium leading-[1.08] tracking-[-0.025em] text-foreground sm:text-4xl lg:text-5xl">
+          <h1 className="text-3xl font-bold leading-[1.06] tracking-[-0.032em] text-foreground sm:text-4xl lg:text-5xl">
             Reach AI builders comparing tools and workflows
           </h1>
           <p className="measure mt-4 text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg">
@@ -106,7 +106,7 @@ export default function SponsorPage() {
         <Panel
           variant="raised"
           padding="md"
-          className="shadow-raised lg:col-span-5"
+          className="border-t-2 border-t-primary shadow-raised lg:col-span-5"
         >
           <Eyebrow as="h2" className="mb-4 text-primary">
             What your sponsorship runs across
@@ -116,7 +116,7 @@ export default function SponsorPage() {
               <dt className="font-mono text-xs text-muted-foreground">
                 Published resources
               </dt>
-              <dd className="mt-1 font-serif text-3xl font-medium tabular-nums tracking-tight text-foreground">
+              <dd className="mt-1 text-3xl font-semibold tabular-nums tracking-[-0.03em] text-foreground">
                 {totalResources.toLocaleString("en-US")}
               </dd>
             </div>
@@ -124,7 +124,7 @@ export default function SponsorPage() {
               <dt className="font-mono text-xs text-muted-foreground">
                 In-depth guides
               </dt>
-              <dd className="mt-1 font-serif text-3xl font-medium tabular-nums tracking-tight text-foreground">
+              <dd className="mt-1 text-3xl font-semibold tabular-nums tracking-[-0.03em] text-foreground">
                 {counts.guide.toLocaleString("en-US")}
               </dd>
             </div>
@@ -132,7 +132,7 @@ export default function SponsorPage() {
               <dt className="font-mono text-xs text-muted-foreground">
                 AI tools &amp; alternatives
               </dt>
-              <dd className="mt-1 font-serif text-3xl font-medium tabular-nums tracking-tight text-foreground">
+              <dd className="mt-1 text-3xl font-semibold tabular-nums tracking-[-0.03em] text-foreground">
                 {counts.tool.toLocaleString("en-US")}
               </dd>
             </div>
@@ -140,7 +140,7 @@ export default function SponsorPage() {
               <dt className="font-mono text-xs text-muted-foreground">
                 Claude Code files
               </dt>
-              <dd className="mt-1 font-serif text-3xl font-medium tabular-nums tracking-tight text-foreground">
+              <dd className="mt-1 text-3xl font-semibold tabular-nums tracking-[-0.03em] text-foreground">
                 {(counts.agent + counts.skill + counts.command).toLocaleString(
                   "en-US",
                 )}
@@ -169,7 +169,7 @@ export default function SponsorPage() {
               padding="md"
               className="flex flex-col"
             >
-              <h3 className="font-serif text-xl font-medium tracking-tight text-foreground">
+              <h3 className="text-xl font-semibold tracking-[-0.02em] text-foreground">
                 {pkg.name}
               </h3>
               <p className="mt-2 font-mono text-xs text-primary">{pkg.scope}</p>
@@ -196,7 +196,7 @@ export default function SponsorPage() {
           {SPONSOR_SLOTS.map((slot) => (
             <Panel key={slot.id} variant="raised" padding="md">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <h3 className="font-serif text-xl font-medium tracking-tight text-foreground">
+                <h3 className="text-xl font-semibold tracking-[-0.02em] text-foreground">
                   {slot.name}
                 </h3>
                 <Eyebrow as="p">{slot.id}</Eyebrow>
@@ -284,7 +284,7 @@ export default function SponsorPage() {
         className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between"
       >
         <div>
-          <h2 className="font-serif text-2xl font-medium tracking-tight text-foreground">
+          <h2 className="text-2xl font-semibold tracking-[-0.025em] text-foreground">
             Check availability and rates
           </h2>
           <p className="mt-1 text-sm text-muted-foreground">

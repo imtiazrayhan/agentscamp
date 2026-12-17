@@ -35,10 +35,10 @@ interface WidgetProps {
 
 const pill = (active: boolean) =>
   cn(
-    "rounded-md border px-2.5 py-1 text-xs font-medium transition-colors",
+    "cursor-pointer rounded-full border px-3 py-1 text-xs font-medium transition-colors",
     active
-      ? "border-primary bg-primary text-primary-foreground"
-      : "border-border bg-secondary text-muted-foreground hover:border-border-strong hover:text-foreground",
+      ? "border-foreground bg-foreground text-card"
+      : "border-border bg-card text-muted-foreground hover:border-border-strong hover:text-foreground",
   );
 
 function replaceQuery(params: URLSearchParams) {
@@ -265,7 +265,7 @@ export function McpStackCalculator({
             <p className="font-mono text-xs text-muted-foreground">
               {deferredSearch ? "Est. deferred load" : "Upfront o200k tokens"}
             </p>
-            <p className="mt-1 font-serif text-2xl font-medium tabular-nums text-foreground">
+            <p className="mt-1 text-2xl font-semibold tracking-[-0.025em] tabular-nums text-foreground">
               {stats.effectiveO200k.toLocaleString("en-US")}
             </p>
             {deferredSearch && (
@@ -278,13 +278,13 @@ export function McpStackCalculator({
             <p className="font-mono text-xs text-muted-foreground">
               Share of {contextWindow === 1_000_000 ? "1M" : `${contextWindow / 1000}K`}
             </p>
-            <p className="mt-1 font-serif text-2xl font-medium tabular-nums text-primary">
+            <p className="mt-1 text-2xl font-semibold tracking-[-0.025em] tabular-nums text-primary">
               {stats.pct.toFixed(2)}%
             </p>
           </div>
           <div>
             <p className="font-mono text-xs text-muted-foreground">Mounted tools</p>
-            <p className="mt-1 font-serif text-2xl font-medium tabular-nums text-foreground">
+            <p className="mt-1 text-2xl font-semibold tracking-[-0.025em] tabular-nums text-foreground">
               {stats.totalTools}
             </p>
             <p className="text-xs text-muted-foreground">
@@ -321,7 +321,7 @@ export function McpStackCalculator({
                   setDeferredSearch(e.target.checked);
                   track("guide_widget", { widget: "mcp_stack", action: "deferred" });
                 }}
-                className="size-4 rounded border-input accent-[var(--primary)]"
+                className="size-4 rounded border-input accent-primary"
               />
               Simulate deferred tool search (~85% schema reduction upfront, e.g. Claude Code)
             </label>
@@ -351,7 +351,7 @@ export function McpStackCalculator({
                   type="checkbox"
                   checked={checked}
                   onChange={() => toggleServer(s.id)}
-                  className="mt-0.5 size-4 shrink-0 rounded border-input accent-[var(--primary)]"
+                  className="mt-0.5 size-4 shrink-0 rounded border-input accent-primary"
                 />
                 <span>
                   <span className="block font-semibold text-foreground">{s.name}</span>
@@ -534,7 +534,7 @@ export function LlmCostEstimator({
               setInputM(Number(e.target.value));
               track("guide_widget", { widget: "llm_cost", action: "input" });
             }}
-            className="mt-2 w-full accent-[var(--primary)]"
+            className="mt-2 w-full accent-primary"
           />
         </label>
 
@@ -553,7 +553,7 @@ export function LlmCostEstimator({
               setOutputM(Number(e.target.value));
               track("guide_widget", { widget: "llm_cost", action: "output" });
             }}
-            className="mt-2 w-full accent-[var(--primary)]"
+            className="mt-2 w-full accent-primary"
           />
         </label>
 
@@ -572,7 +572,7 @@ export function LlmCostEstimator({
               setCachePct(Number(e.target.value));
               track("guide_widget", { widget: "llm_cost", action: "cache" });
             }}
-            className="mt-2 w-full accent-[var(--primary)]"
+            className="mt-2 w-full accent-primary"
           />
         </label>
       </div>
@@ -586,7 +586,7 @@ export function LlmCostEstimator({
               setBatch(e.target.checked);
               track("guide_widget", { widget: "llm_cost", action: "batch" });
             }}
-            className="size-4 rounded border-input accent-[var(--primary)]"
+            className="size-4 rounded border-input accent-primary"
           />
           Apply Batch API discount (50% off; 20% off on Grok)
         </label>
@@ -892,7 +892,7 @@ export function ClaudePlanPicker({
               type="checkbox"
               checked={annual}
               onChange={(e) => setAnnual(e.target.checked)}
-              className="size-4 rounded border-input accent-[var(--primary)]"
+              className="size-4 rounded border-input accent-primary"
             />
             Show annual billing where available
           </label>
@@ -1044,7 +1044,7 @@ export function OpenSourceLlmFinder({
             type="checkbox"
             checked={multimodalOnly}
             onChange={(e) => setMultimodalOnly(e.target.checked)}
-            className="size-3.5 rounded border-input accent-[var(--primary)]"
+            className="size-3.5 rounded border-input accent-primary"
           />
           Multimodal only
         </label>

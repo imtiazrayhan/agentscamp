@@ -106,7 +106,7 @@ export function ArtifactDetail({
           variant="raised"
           padding="none"
           asChild
-          className="mb-8 overflow-hidden shadow-raised"
+          className="mb-8 overflow-hidden border-t-2 border-t-foreground shadow-raised"
         >
           <header className="grid grid-cols-1 lg:grid-cols-12">
             <div className="p-6 lg:col-span-8 lg:p-8">
@@ -115,7 +115,7 @@ export function ArtifactDetail({
                   <Badge variant="neutral" size="sm" asChild>
                     <Link
                       href={toolCategoryHref}
-                      className="hover:border-primary-border hover:bg-primary-soft hover:text-primary"
+                      className="hover:border-foreground hover:bg-secondary hover:text-foreground"
                     >
                       {titleCaseLabel(item.category)}
                     </Link>
@@ -155,7 +155,7 @@ export function ArtifactDetail({
                 </span>
               </div>
 
-              <h1 className="mt-4 font-serif text-3xl font-medium leading-[1.1] tracking-[-0.02em] text-foreground sm:text-4xl lg:text-5xl">
+              <h1 className="mt-4 text-3xl font-bold leading-[1.06] tracking-[-0.032em] text-foreground sm:text-4xl lg:text-5xl">
                 {item.title}
               </h1>
 
@@ -210,7 +210,7 @@ export function ArtifactDetail({
           variant="raised"
           padding="none"
           asChild
-          className="mb-8 overflow-hidden shadow-raised"
+          className="mb-8 overflow-hidden border-t-2 border-t-foreground shadow-raised"
         >
           <header>
             <div className="p-6 lg:p-8">
@@ -231,7 +231,7 @@ export function ArtifactDetail({
                 </Link>
               </div>
 
-              <h1 className="mt-4 font-serif text-3xl font-medium leading-[1.1] tracking-[-0.02em] text-foreground sm:text-4xl lg:text-5xl">
+              <h1 className="display-article mt-4 text-foreground">
                 {item.title}
               </h1>
 
@@ -272,7 +272,7 @@ export function ArtifactDetail({
           variant="raised"
           padding="none"
           asChild
-          className="mb-8 overflow-hidden shadow-raised"
+          className="mb-8 overflow-hidden border-t-2 border-t-foreground shadow-raised"
         >
           <header className="grid grid-cols-1 lg:grid-cols-12">
             <div className="flex flex-col p-6 lg:col-span-7 lg:p-8">
@@ -301,7 +301,7 @@ export function ArtifactDetail({
                 )}
               </Eyebrow>
 
-              <h1 className="mt-4 font-serif text-3xl font-medium leading-[1.1] tracking-[-0.02em] text-foreground sm:text-4xl lg:text-5xl">
+              <h1 className="mt-4 text-3xl font-bold leading-[1.06] tracking-[-0.032em] text-foreground sm:text-4xl lg:text-5xl">
                 {item.title}
               </h1>
 
@@ -310,7 +310,7 @@ export function ArtifactDetail({
               </p>
 
               {item.summary && item.description !== item.summary && (
-                <details className="mt-4 rounded-md border border-border bg-background px-4 py-3 text-sm">
+                <details className="mt-4 rounded-md border border-border bg-secondary px-4 py-3 text-sm">
                   <summary className="cursor-pointer select-none font-mono text-xs font-medium text-muted-foreground hover:text-foreground">
                     Claude trigger description
                   </summary>

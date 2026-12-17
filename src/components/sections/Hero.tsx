@@ -1,19 +1,20 @@
 import Link from "next/link";
-import { ArrowRight, BookOpen, Newspaper } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { SearchCommandBox } from "@/components/search/SearchCommandBox";
 import { TriageLinks, type TriageLane } from "./TriageLinks";
-import { Panel } from "@/components/ui/panel";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { formatDate, titleCaseLabel } from "@/lib/format";
+import { cn } from "@/lib/utils";
 import type { GuideItem, NewsItem } from "@/lib/content/types";
 
 /**
- * Balanced 2-column editorial masthead:
- *   Left  (7 cols): catalog index meta, Newsreader display H1, value prop,
- *                   elevated ⌘K search bar, and three triage shortcuts.
- *   Right (5 cols): live editorial desk brief showcasing a flagship guide and
- *                   the two latest primary-sourced AI news dispatches so real
- *                   editorial content is immediately visible above the fold.
+ * Monumental Apple × Swiss broadsheet front page:
+ *   1. Double-rule publication masthead bar with live catalog counts.
+ *   2. Full-width sweeping headline combining ultra-tight neo-grotesk with
+ *      optical Newsreader italic in AgentsCamp's deep forest-emerald.
+ *   3. Asymmetric 5/7 ruled split: editorial deck, Spotlight search pill, and
+ *      indexed entry lanes on the left; borderless cover story + 2-column
+ *      lower-fold AI dispatch strip on the right.
  */
 export function Hero({
   total,
@@ -29,63 +30,78 @@ export function Hero({
   briefNews: NewsItem[];
 }) {
   return (
-    <section className="grid grid-cols-1 gap-8 border-b border-border pb-12 pt-4 lg:grid-cols-12 lg:items-center lg:gap-12 lg:pb-16 lg:pt-8">
-      <div className="lg:col-span-7">
-        <p className="font-mono text-xs tabular-nums text-muted-foreground">
+    <section className="pb-12 pt-0 lg:pb-16">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border border-t-2 border-t-foreground py-2.5">
+        <p className="font-mono text-xs font-medium uppercase tracking-[0.06em] tabular-nums text-muted-foreground">
+          <span
+            aria-hidden
+            className="mr-2 inline-block size-1.5 -translate-y-px rounded-full bg-primary align-middle"
+          />
           {stats}
         </p>
-
-        <h1 className="mt-4 max-w-3xl font-serif text-4xl font-medium leading-[1.06] tracking-[-0.025em] text-foreground sm:text-5xl lg:text-6xl">
-          The field guide to building with AI.
-          <br />
-          <span className="italic text-primary">Read. Build. Ship.</span>
-        </h1>
-
-        <p className="measure mt-6 text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg">
-          In-depth guides, a curated AI tool directory, and a plain-language
-          glossary for anyone working with AI — plus ready-to-use agents,
-          skills, and commands if you build with Claude Code.
-        </p>
-
-        <SearchCommandBox total={total} className="mt-8" />
-
-        <TriageLinks lanes={lanes} />
+        <span className="hidden font-mono text-xs font-semibold uppercase tracking-[0.08em] text-foreground sm:inline">
+          Independent AI Field Guide · 2026
+        </span>
       </div>
 
-      {(featuredGuide || briefNews.length > 0) && (
-        <aside aria-label="Featured from AgentsCamp" className="lg:col-span-5">
-          <Panel
-            variant="raised"
-            padding="none"
-            className="overflow-hidden shadow-raised"
+      <div className="py-8 lg:py-12">
+        <h1 className="display-hero font-semibold text-foreground">
+          The field guide to building with AI.{" "}
+          <span className="display-hero-accent text-primary">
+            Read. Build. Ship.
+          </span>
+        </h1>
+      </div>
+
+      <div className="grid grid-cols-1 gap-8 border-t border-border pt-8 lg:grid-cols-12 lg:gap-0">
+        <div className="flex flex-col justify-between lg:col-span-5 lg:pr-8">
+          <div>
+            <p className="text-pretty text-base leading-relaxed text-secondary-foreground sm:text-lg">
+              In-depth guides, a curated AI tool directory, and a plain-language
+              glossary for anyone working with AI — plus ready-to-use agents,
+              skills, and commands if you build with Claude Code.
+            </p>
+            <SearchCommandBox total={total} className="mt-6" />
+          </div>
+
+          <TriageLinks lanes={lanes} />
+        </div>
+
+        {(featuredGuide || briefNews.length > 0) && (
+          <aside
+            aria-label="Featured from AgentsCamp"
+            className="flex flex-col justify-between border-t border-border pt-8 lg:col-span-7 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0"
           >
             {featuredGuide && (
               <Link
                 href={featuredGuide.href}
-                className="group block border-b border-border bg-card p-6 transition-colors hover:bg-secondary"
+                className="group block pb-6 lg:pb-8"
               >
-                <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center justify-between gap-3">
                   <Eyebrow
                     as="span"
-                    className="inline-flex items-center gap-1.5 text-primary"
+                    className="inline-flex items-center gap-2 text-primary"
                   >
-                    <BookOpen className="size-3.5" aria-hidden />
-                    Featured guide · {titleCaseLabel(featuredGuide.category)}
+                    <span
+                      aria-hidden
+                      className="inline-block size-2 bg-primary"
+                    />
+                    Cover guide · {titleCaseLabel(featuredGuide.category)}
                   </Eyebrow>
-                  <span className="font-mono text-xs tabular-nums text-muted-foreground">
-                    {featuredGuide.readingTime} min
+                  <span className="font-mono text-xs font-medium uppercase tracking-[0.06em] tabular-nums text-muted-foreground">
+                    {featuredGuide.readingTime} min read
                   </span>
                 </div>
-                <h2 className="mt-3 font-serif text-2xl font-medium leading-snug tracking-tight text-foreground transition-colors group-hover:text-primary">
+                <h2 className="display-cover mt-4 text-foreground transition-colors group-hover:text-primary">
                   {featuredGuide.title}
                 </h2>
-                <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-muted-foreground">
+                <p className="mt-4 line-clamp-3 text-base leading-relaxed text-muted-foreground">
                   {featuredGuide.description}
                 </p>
-                <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-primary">
-                  Read guide
+                <span className="mt-6 inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.08em] text-foreground underline decoration-border-strong underline-offset-4 transition-colors group-hover:text-primary group-hover:decoration-primary">
+                  Read the cover guide
                   <ArrowRight
-                    className="size-3.5 transition-transform group-hover:translate-x-0.5"
+                    className="size-3.5 text-primary transition-transform group-hover:translate-x-0.5"
                     aria-hidden
                   />
                 </span>
@@ -93,65 +109,57 @@ export function Hero({
             )}
 
             {briefNews.length > 0 && (
-              <div className="bg-background">
-                <div className="flex items-center justify-between border-b border-border px-6 py-3">
-                  <Eyebrow
-                    as="span"
-                    className="inline-flex items-center gap-1.5 text-foreground"
-                  >
-                    <Newspaper
-                      className="size-3.5 text-type-indigo-ink"
-                      aria-hidden
-                    />
-                    Latest AI dispatches
+              <div className="border-t border-border pt-6">
+                <div className="mb-4 flex items-center justify-between gap-2">
+                  <Eyebrow as="span" className="text-foreground">
+                    Dispatches ·{" "}
+                    <span className="text-muted-foreground">Latest wire</span>
                   </Eyebrow>
                   <Link
                     href="/news"
-                    className="font-mono text-xs text-primary transition-colors hover:text-primary-hover"
+                    className="font-mono text-xs font-semibold uppercase tracking-[0.08em] text-primary transition-colors hover:text-primary-hover"
                   >
                     All news →
                   </Link>
                 </div>
-                <ul className="divide-y divide-border">
-                  {briefNews.map((item) => (
-                    <li key={item.href}>
-                      <Link
-                        href={item.href}
-                        className="group flex items-start justify-between gap-3 px-6 py-4 transition-colors hover:bg-card"
-                      >
-                        <div className="min-w-0">
-                          <span className="block text-sm font-medium leading-snug text-foreground transition-colors group-hover:text-primary">
-                            {item.title}
+                <ul className="grid grid-cols-1 divide-y divide-border sm:grid-cols-2 sm:divide-x sm:divide-y-0">
+                  {briefNews.map((item, idx) => (
+                    <li
+                      key={item.href}
+                      className={cn(
+                        idx === 0
+                          ? "pb-4 sm:pb-0 sm:pr-6"
+                          : "pt-4 sm:pl-6 sm:pt-0",
+                      )}
+                    >
+                      <Link href={item.href} className="group block">
+                        <span className="flex flex-wrap items-center gap-2 font-mono text-xs font-medium uppercase tracking-[0.06em] tabular-nums text-muted-foreground">
+                          <span>
+                            {item.kind === "weekly"
+                              ? "Weekly recap"
+                              : item.kind === "monthly"
+                                ? "Monthly recap"
+                                : titleCaseLabel(item.category)}
                           </span>
-                          <span className="mt-1 flex flex-wrap items-center gap-2 font-mono text-xs text-muted-foreground">
-                            <span>
-                              {item.kind === "weekly"
-                                ? "Weekly recap"
-                                : item.kind === "monthly"
-                                  ? "Monthly recap"
-                                  : titleCaseLabel(item.category)}
-                            </span>
-                            {item.date && (
-                              <>
-                                <span aria-hidden>·</span>
-                                <span>{formatDate(item.date)}</span>
-                              </>
-                            )}
-                          </span>
-                        </div>
-                        <ArrowRight
-                          className="mt-1 size-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:text-primary"
-                          aria-hidden
-                        />
+                          {item.date && (
+                            <>
+                              <span aria-hidden>·</span>
+                              <span>{formatDate(item.date)}</span>
+                            </>
+                          )}
+                        </span>
+                        <span className="mt-2 block text-base font-semibold leading-snug tracking-[-0.015em] text-foreground transition-colors group-hover:text-primary">
+                          {item.title}
+                        </span>
                       </Link>
                     </li>
                   ))}
                 </ul>
               </div>
             )}
-          </Panel>
-        </aside>
-      )}
+          </aside>
+        )}
+      </div>
     </section>
   );
 }

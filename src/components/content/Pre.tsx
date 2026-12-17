@@ -21,9 +21,9 @@ export function Pre({
   const language = dataLanguage ?? childLang;
 
   return (
-    <div className="prose-code-block my-6 overflow-hidden rounded-lg border border-border bg-card shadow-card">
+    <div className="prose-code-block my-6 overflow-hidden rounded-lg border border-border bg-card">
       <div className="flex items-center justify-between gap-2 border-b border-border bg-secondary px-4 py-2">
-        <span className="font-mono text-xs text-muted-foreground">
+        <span className="font-mono text-xs uppercase tracking-[0.06em] text-muted-foreground">
           {language && language !== "plaintext" ? language : "code"}
         </span>
         <CopyButton

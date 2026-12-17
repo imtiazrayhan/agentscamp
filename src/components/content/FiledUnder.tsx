@@ -17,21 +17,27 @@ export function FiledUnder({ item }: { item: ContentItem }) {
 
       <div className="flex flex-wrap items-center gap-2">
         {item.topics.map((topic) => (
-          <Badge key={topic} size="md" variant="neutral" asChild>
-            <Link
-              href={`/topics/${topic}`}
-              className="hover:border-primary-border hover:bg-primary-soft hover:text-primary"
-            >
+          <Badge
+            key={topic}
+            size="md"
+            variant="neutral"
+            className="rounded-full hover:border-foreground hover:bg-secondary hover:text-foreground"
+            asChild
+          >
+            <Link href={`/topics/${topic}`}>
               {topicBySlug.get(topic)?.label ?? titleCaseLabel(topic)}
             </Link>
           </Badge>
         ))}
         {item.audience.map((role) => (
-          <Badge key={role} size="md" variant="neutral" asChild>
-            <Link
-              href={`/for/${role}`}
-              className="hover:border-primary-border hover:bg-primary-soft hover:text-primary"
-            >
+          <Badge
+            key={role}
+            size="md"
+            variant="neutral"
+            className="rounded-full hover:border-foreground hover:bg-secondary hover:text-foreground"
+            asChild
+          >
+            <Link href={`/for/${role}`}>
               For {titleCaseLabel(role)}
             </Link>
           </Badge>

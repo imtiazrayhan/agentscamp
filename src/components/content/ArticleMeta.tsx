@@ -34,7 +34,7 @@ export function ArticleMeta({
         {initials && (
           <span
             aria-hidden
-            className="inline-flex size-6 shrink-0 items-center justify-center rounded-full border border-primary-border bg-primary-soft font-serif text-xs font-medium text-primary"
+            className="inline-flex size-6 shrink-0 items-center justify-center rounded-full border border-foreground bg-foreground font-mono text-xs font-medium text-card"
           >
             {initials}
           </span>
@@ -75,7 +75,7 @@ export function ArticleMeta({
   );
 
   return (
-    <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-border pt-4 text-sm text-muted-foreground">
+    <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-border pt-4 text-sm font-medium text-muted-foreground">
       <div className="overflow-hidden">
         <div className="-ml-4 flex flex-wrap items-center gap-y-2">
           {items.map((item, i) => (

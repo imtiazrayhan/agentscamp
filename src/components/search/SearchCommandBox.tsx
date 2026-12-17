@@ -23,11 +23,11 @@ export function SearchCommandBox({
       aria-label={`Search ${total.toLocaleString("en-US")} resources`}
       aria-keyshortcuts="Meta+K Control+K"
       className={cn(
-        "group flex h-14 w-full max-w-2xl cursor-pointer items-center gap-3 rounded-lg border border-input bg-card px-4 text-left text-base text-muted-foreground shadow-raised transition-colors hover:border-foreground hover:text-foreground",
+        "group flex h-14 w-full max-w-2xl cursor-pointer items-center gap-3 rounded-full border border-border bg-card px-6 text-left text-base text-muted-foreground shadow-raised transition-colors hover:border-foreground hover:text-foreground",
         className,
       )}
     >
-      <Search className="size-5 shrink-0 text-primary" aria-hidden />
+      <Search className="size-4 shrink-0 text-muted-foreground transition-colors group-hover:text-primary" aria-hidden />
       <span className="flex-1 truncate">
         {`Search ${total.toLocaleString("en-US")} guides, tools, terms & skills…`}
       </span>

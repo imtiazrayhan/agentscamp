@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 236 48" width="236" height="48" role="img" aria-label="AgentsCamp">
-  <rect width="236" height="48" rx="8" fill="#fafaf7"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 48" width="220" height="48" role="img" aria-label="AgentsCamp">
+  <rect width="220" height="48" rx="10" fill="#ffffff"/>
   <g transform="translate(8 8)">
-    <rect width="32" height="32" rx="7" fill="#0b664b"/>
+    <rect width="32" height="32" rx="8" fill="#0b664b"/>
     <g transform="translate(16.6 16) scale(0.95) translate(-16 -16)">
       <path d="M7 8.5 L15.5 16 L7 23.5" fill="none" stroke="#ffffff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
       <rect x="19" y="8.5" width="6" height="15" rx="0.8" fill="#ffffff"/>
     </g>
   </g>
-  <text x="50" y="31" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="21" font-weight="600" letter-spacing="-0.6" fill="#141311">agentscamp</text>
+  <text x="50" y="31" font-family="'Geist', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="22" font-weight="600" letter-spacing="-0.7" fill="#111112">agentscamp</text>
 </svg>

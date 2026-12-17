@@ -7,6 +7,7 @@ import { siteGraph, jsonLdHtml } from "@/lib/seo/jsonld";
 import { Nav } from "@/components/layout/Nav";
 import { Footer } from "@/components/layout/Footer";
 import { PromoBar } from "@/components/layout/PromoBar";
+import { ScrollReset } from "@/components/layout/ScrollReset";
 import { resolveSponsor } from "@/lib/sponsors";
 import { Container } from "@/components/ui/container";
 import { SearchProvider } from "@/components/search/SearchProvider";
@@ -16,6 +17,7 @@ const newsreader = Newsreader({
   variable: "--font-newsreader",
   subsets: ["latin"],
   style: ["normal", "italic"],
+  axes: ["opsz"],
   display: "swap",
 });
 const geistSans = Geist({
@@ -23,7 +25,7 @@ const geistSans = Geist({
   subsets: ["latin"],
   display: "swap",
 });
-// Mono sets the wordmark, code, and micro-labels; not LCP text so skip preload.
+// Mono sets tracked Swiss micro-labels, indices, and code; skip preload.
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
@@ -111,9 +113,10 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: jsonLdHtml(jsonLd) }}
         />
         <SearchProvider>
+          <ScrollReset />
           <a
             href="#main"
-            className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground"
+            className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground"
           >
             Skip to content
           </a>

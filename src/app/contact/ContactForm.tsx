@@ -84,7 +84,7 @@ export function ContactForm() {
             name="topic"
             required
             defaultValue={state.values?.topic ?? "general"}
-            className={cn(control, "h-10 cursor-pointer appearance-none pr-8 shadow-card")}
+            className={cn(control, "h-10 cursor-pointer appearance-none pr-8")}
             {...errorProps("topic")}
           >
             {Object.entries(contactTopics).map(([value, label]) => (
@@ -126,7 +126,7 @@ export function ContactForm() {
           {pending ? "Sending…" : "Send message"}
         </Button>
         {state.status === "error" && state.message && (
-          <p role="alert" className="text-sm text-type-coral-ink">
+          <p role="alert" className="text-sm text-destructive">
             {state.message}
           </p>
         )}
@@ -153,7 +153,7 @@ function FieldRow({
       </label>
       <div className="mt-1.5">{children}</div>
       {error && (
-        <p id={`contact-${id}-error`} className="mt-1.5 text-sm text-type-coral-ink">
+        <p id={`contact-${id}-error`} className="mt-1.5 text-sm text-destructive">
           {error}
         </p>
       )}

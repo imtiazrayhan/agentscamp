@@ -22,7 +22,7 @@ export function AuthorBox({ name }: { name?: string }) {
         <div className="flex items-start gap-4">
           <span
             aria-hidden
-            className="flex size-12 shrink-0 items-center justify-center rounded-full border border-primary-border bg-primary-soft font-serif text-base font-medium text-primary"
+            className="flex size-12 shrink-0 items-center justify-center rounded-full border border-foreground bg-foreground font-mono text-sm font-medium text-card"
           >
             {initials}
           </span>

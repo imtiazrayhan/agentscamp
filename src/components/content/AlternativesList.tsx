@@ -4,7 +4,7 @@ import type { GuideItem, ToolItem } from "@/lib/content/types";
 import { titleCaseLabel } from "@/lib/format";
 import { Badge } from "@/components/ui/badge";
 import { Panel } from "@/components/ui/panel";
-import { pricingLabel } from "./AlternativesTable";
+import { pricingBadgeVariant, pricingLabel } from "./AlternativesTable";
 import { sectionHeading } from "@/components/ui/typography";
 
 /**
@@ -38,7 +38,7 @@ export function AlternativesList({
               <li key={t.href}>
                 <Link
                   href={t.href}
-                  className="inline-flex items-center gap-2 rounded-md border border-border bg-card px-3 py-1.5 text-sm font-medium text-foreground shadow-card transition-colors hover:border-border-strong hover:text-primary"
+                  className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1.5 text-sm font-medium text-foreground transition-colors hover:border-foreground hover:text-primary"
                 >
                   {t.title}
                   <Badge variant="brand" className="lowercase">
@@ -61,7 +61,7 @@ export function AlternativesList({
             <li key={t.href}>
               <Panel variant="raised" padding="md">
                 <div className="flex flex-wrap items-baseline justify-between gap-3">
-                  <h3 className="font-serif text-xl font-medium tracking-tight text-foreground sm:text-2xl">
+                  <h3 className="text-xl font-semibold tracking-[-0.02em] text-foreground sm:text-2xl">
                     <span className="mr-2 font-mono text-xs text-muted-foreground">
                       {String(i + 1).padStart(2, "0")}
                     </span>
@@ -76,7 +76,7 @@ export function AlternativesList({
                     {t.deprecated && (
                       <Badge variant="outline">Deprecated</Badge>
                     )}
-                    <Badge variant="brand" className="lowercase">
+                    <Badge variant={pricingBadgeVariant(t.pricing)} className="lowercase">
                       {pricingLabel(t.pricing)}
                     </Badge>
                     {t.license && <span>{t.license}</span>}

@@ -66,9 +66,9 @@ export default function CalculatorsPage() {
         items={[{ label: "Home", href: "/" }, { label: "Calculators" }]}
       />
 
-      <header className="mb-12 border-b border-border pb-8">
+      <header className="mb-12 border-b-2 border-foreground pb-8">
         <Eyebrow className="mb-3 text-primary">Interactive tools &amp; open data</Eyebrow>
-        <h1 className="font-serif text-3xl font-medium leading-[1.1] tracking-[-0.025em] text-foreground sm:text-4xl lg:text-5xl">
+        <h1 className="text-3xl font-bold leading-[1.06] tracking-[-0.032em] text-foreground sm:text-4xl lg:text-5xl">
           AI Calculators &amp; Public Datasets
         </h1>
         <p className="measure mt-4 text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg">
@@ -101,7 +101,7 @@ export default function CalculatorsPage() {
                       Updated {c.updated}
                     </span>
                   </div>
-                  <h3 className="font-serif text-xl font-medium text-foreground">
+                  <h3 className="text-xl font-semibold tracking-[-0.02em] text-foreground">
                     <Link href={c.href} className="hover:text-primary hover:underline">
                       {c.title}
                     </Link>

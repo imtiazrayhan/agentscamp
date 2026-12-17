@@ -63,7 +63,7 @@ export default function ContactPage() {
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start lg:gap-12">
         <div className="lg:col-span-5">
           <Eyebrow className="mb-3 text-primary">Contact</Eyebrow>
-          <h1 className="font-serif text-3xl font-medium leading-[1.1] tracking-[-0.02em] text-foreground sm:text-4xl lg:text-5xl">
+          <h1 className="text-3xl font-bold leading-[1.06] tracking-[-0.032em] text-foreground sm:text-4xl lg:text-5xl">
             Get in touch
           </h1>
           <p className="mt-4 text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg">

@@ -29,7 +29,7 @@ export function MobileNav({ items }: { items: NavItem[] }) {
         <button
           type="button"
           aria-label="Open menu"
-          className="inline-flex size-9 items-center justify-center rounded-md border border-border text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground lg:hidden"
+          className="inline-flex size-9 items-center justify-center rounded-full border border-border bg-secondary text-muted-foreground transition-colors hover:border-border-strong hover:text-foreground lg:hidden"
         >
           <Menu className="size-4" />
         </button>
@@ -45,7 +45,7 @@ export function MobileNav({ items }: { items: NavItem[] }) {
             setOpen(false);
             palette.open();
           }}
-          className="flex w-full items-center gap-2 rounded-md border border-input px-3 py-2 text-sm text-muted-foreground"
+          className="flex w-full items-center gap-2 rounded-full border border-border bg-secondary px-4 py-2 text-sm text-muted-foreground transition-colors hover:border-border-strong hover:text-foreground"
         >
           <Search className="size-4" />
           Search everything
@@ -85,7 +85,7 @@ export function MobileNav({ items }: { items: NavItem[] }) {
                         >
                           <span>{c.label}</span>
                           {c.count !== undefined && (
-                            <span className="text-xs tabular-nums text-muted-foreground">
+                            <span className="font-mono text-xs tabular-nums text-muted-foreground">
                               {c.count.toLocaleString("en-US")}
                             </span>
                           )}

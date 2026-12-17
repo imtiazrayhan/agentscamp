@@ -58,13 +58,13 @@ export function CommandPalette({
       onOpenChange={onOpenChange}
       label="Search AgentsCamp"
       shouldFilter={false}
-      overlayClassName="search-overlay-in fixed inset-0 z-50 bg-black/55 backdrop-blur-sm"
-      className="search-box-in fixed inset-x-0 top-[11vh] z-50 mx-auto flex max-h-[78vh] w-[92vw] max-w-2xl flex-col overflow-hidden rounded-lg border border-border bg-popover text-popover-foreground shadow-modal"
+      overlayClassName="search-overlay-in fixed inset-0 z-50 bg-black/45 backdrop-blur-md"
+      className="search-box-in floating-surface fixed inset-x-0 top-[11vh] z-50 mx-auto flex max-h-[78vh] w-[92vw] max-w-2xl flex-col overflow-hidden border border-border bg-popover text-popover-foreground shadow-modal"
     >
       <Dialog.Title className="sr-only">Search AgentsCamp</Dialog.Title>
 
       <div className="flex items-center gap-3 border-b border-border px-4">
-        <SearchIcon className="size-4 shrink-0 text-primary" aria-hidden />
+        <SearchIcon className="size-4 shrink-0 text-muted-foreground" aria-hidden />
         <Command.Input
           value={query}
           onValueChange={setQuery}
@@ -80,14 +80,14 @@ export function CommandPalette({
       <Command.List className="min-h-0 flex-1 overflow-y-auto p-2">
         {error ? (
           <div className="px-4 py-12 text-center">
-            <p className="font-serif text-lg font-medium">Search didn’t load</p>
+            <p className="text-lg font-semibold tracking-tight">Search didn’t load</p>
             <p className="mt-1.5 text-sm text-muted-foreground">
               Check your connection and try again.
             </p>
             <Command.Item
               value="__retry__"
               onSelect={retry}
-              className="mt-6 inline-flex cursor-pointer items-center gap-2 rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary-hover data-[selected=true]:bg-primary-hover"
+              className="mt-6 inline-flex cursor-pointer items-center gap-2 rounded-full bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary-hover data-[selected=true]:bg-primary-hover"
             >
               Retry
               <CornerDownLeft className="size-3.5" aria-hidden />
@@ -111,7 +111,7 @@ export function CommandPalette({
                 <span>Start here</span>
               </>
             }
-            className="mb-2 [&_[cmdk-group-heading]]:flex [&_[cmdk-group-heading]]:items-center [&_[cmdk-group-heading]]:gap-2 [&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:py-1.5 [&_[cmdk-group-heading]]:font-mono [&_[cmdk-group-heading]]:text-xs [&_[cmdk-group-heading]]:font-medium [&_[cmdk-group-heading]]:text-muted-foreground"
+            className="mb-2 [&_[cmdk-group-heading]]:flex [&_[cmdk-group-heading]]:items-center [&_[cmdk-group-heading]]:gap-2 [&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:py-1.5 [&_[cmdk-group-heading]]:font-mono [&_[cmdk-group-heading]]:text-xs [&_[cmdk-group-heading]]:font-medium [&_[cmdk-group-heading]]:uppercase [&_[cmdk-group-heading]]:tracking-[0.08em] [&_[cmdk-group-heading]]:text-muted-foreground"
           >
             {roleHits.map((a) => (
               <Command.Item
@@ -147,7 +147,7 @@ export function CommandPalette({
 
         {noMatches && (
           <div className="px-4 py-12 text-center">
-            <p className="font-serif text-lg font-medium">
+            <p className="text-lg font-semibold tracking-tight">
               No matches for “{query}”
             </p>
             <p className="mt-1.5 text-sm text-muted-foreground">
@@ -156,7 +156,7 @@ export function CommandPalette({
             <Command.Item
               value={`search-all-${query}`}
               onSelect={() => go(`/search?q=${encodeURIComponent(query)}`)}
-              className="mt-6 inline-flex cursor-pointer items-center gap-2 rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary-hover data-[selected=true]:bg-primary-hover"
+              className="mt-6 inline-flex cursor-pointer items-center gap-2 rounded-full bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary-hover data-[selected=true]:bg-primary-hover"
             >
               Open full search
               <CornerDownLeft className="size-3.5" aria-hidden />
@@ -179,7 +179,7 @@ export function CommandPalette({
                   </span>
                 </>
               }
-              className="mb-2 [&_[cmdk-group-heading]]:flex [&_[cmdk-group-heading]]:items-center [&_[cmdk-group-heading]]:gap-2 [&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:py-1.5 [&_[cmdk-group-heading]]:font-mono [&_[cmdk-group-heading]]:text-xs [&_[cmdk-group-heading]]:font-medium [&_[cmdk-group-heading]]:text-muted-foreground"
+              className="mb-2 [&_[cmdk-group-heading]]:flex [&_[cmdk-group-heading]]:items-center [&_[cmdk-group-heading]]:gap-2 [&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:py-1.5 [&_[cmdk-group-heading]]:font-mono [&_[cmdk-group-heading]]:text-xs [&_[cmdk-group-heading]]:font-medium [&_[cmdk-group-heading]]:uppercase [&_[cmdk-group-heading]]:tracking-[0.08em] [&_[cmdk-group-heading]]:text-muted-foreground"
             >
               {items.map((r: SearchRecord) => (
                 <Command.Item

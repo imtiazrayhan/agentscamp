@@ -12,9 +12,9 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 
 const pillActive =
-  "cursor-pointer rounded-md border border-primary bg-primary px-3 py-1.5 text-sm font-medium text-primary-foreground shadow-card transition-colors hover:bg-primary-hover";
+  "cursor-pointer rounded-full border border-foreground bg-foreground px-3 py-1.5 text-sm font-medium text-card transition-colors hover:bg-secondary-foreground";
 const pillIdle =
-  "cursor-pointer rounded-md border border-border bg-card px-3 py-1.5 text-sm text-secondary-foreground shadow-card transition-colors hover:border-border-strong hover:text-foreground";
+  "cursor-pointer rounded-full border border-border bg-card px-3 py-1.5 text-sm text-secondary-foreground transition-colors hover:border-border-strong hover:text-foreground";
 
 /**
  * Interactive filterable grid for topic, category, and pricing collections.

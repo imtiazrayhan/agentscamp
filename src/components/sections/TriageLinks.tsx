@@ -12,29 +12,36 @@ export interface TriageLane {
 }
 
 /**
- * Three balanced entry lanes for first-time visitors, arranged in a clean
- * symmetrical row on desktop so no link strands on an orphan line.
+ * Three hairline-ruled Swiss index rows beneath the hero search pill so
+ * first-time visitors orient immediately without competing boxed cards.
  */
 export function TriageLinks({ lanes }: { lanes: TriageLane[] }) {
   return (
-    <ul className="mt-6 grid grid-cols-1 gap-4 border-t border-border pt-4 text-sm sm:grid-cols-3">
-      {lanes.map((lane) => (
+    <ul className="mt-8 divide-y divide-border border-y border-border text-sm">
+      {lanes.map((lane, i) => (
         <li key={lane.id}>
           <Link
             href={lane.href}
             onClick={() => track("home_triage", { lane: lane.id })}
-            className="group block"
+            className="group flex items-center justify-between gap-4 py-3 transition-colors"
           >
-            <span className="block font-mono text-xs text-muted-foreground">
-              {lane.question}
+            <span className="flex min-w-0 items-baseline gap-3">
+              <span className="shrink-0 font-mono text-xs font-semibold tabular-nums text-primary">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <span className="min-w-0 truncate">
+                <span className="font-mono text-xs font-medium text-muted-foreground">
+                  {lane.question}
+                </span>
+                <span className="ml-2 font-semibold text-foreground transition-colors group-hover:text-primary">
+                  {lane.label}
+                </span>
+              </span>
             </span>
-            <span className="mt-0.5 inline-flex items-center gap-1 font-medium text-foreground underline decoration-border-strong underline-offset-4 transition-colors group-hover:text-primary group-hover:decoration-primary">
-              {lane.label}
-              <ArrowUpRight
-                className="size-3.5 text-muted-foreground transition-colors group-hover:text-primary"
-                aria-hidden
-              />
-            </span>
+            <ArrowUpRight
+              className="size-4 shrink-0 text-muted-foreground transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-primary"
+              aria-hidden
+            />
           </Link>
         </li>
       ))}

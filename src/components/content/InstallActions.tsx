@@ -111,7 +111,7 @@ export function InstallActions({
         <span className="block font-mono text-xs text-muted-foreground">
           Or install via CLI
         </span>
-        <div className="flex items-center gap-1 rounded-md border border-border bg-card py-1 pl-3 pr-1 shadow-card">
+        <div className="flex items-center gap-1 rounded-full border border-border bg-card py-1 pl-4 pr-1">
           <code className="min-w-0 flex-1 truncate font-mono text-xs text-foreground">
             <span className="select-none text-primary">$ </span>
             {cliCommand}

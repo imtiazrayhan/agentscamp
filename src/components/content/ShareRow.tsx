@@ -5,7 +5,7 @@ import { externalLinkProps } from "@/lib/utils";
 import { CopyButton } from "./CopyButton";
 
 const btn =
-  "inline-flex items-center gap-1.5 rounded-md border border-border bg-card px-3 py-1.5 text-xs font-medium text-muted-foreground shadow-card transition-colors hover:border-border-strong hover:text-foreground";
+  "inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-3 py-1.5 text-xs font-medium text-muted-foreground transition-colors hover:border-border-strong hover:bg-secondary hover:text-foreground";
 
 /** Share links for an article — text labels only, no third-party scripts. */
 export function ShareRow({

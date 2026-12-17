@@ -2,41 +2,54 @@
 @plugin "@tailwindcss/typography";
 
 /* ---------------------------------------------------------------------------
-   AgentsCamp Editorial Design System — Crisp Editorial Paper & Ink (light-only).
+   AgentsCamp Design System — Apple × Swiss (Cupertino optical calm meets
+   Zurich International Typographic Style, light-only).
 
    Layer 1  Absolute color ramps (stone/accent ramps preserved in lockstep with
-            src/lib/palette.ts for Satori OG cards, plus bespoke editorial
-            paper, ink, and forest-emerald ramps).
+            src/lib/palette.ts for Satori OG cards, plus cool-neutral Swiss
+            surfaces, deep obsidian inks, and the original forest-emerald ramp).
    Layer 2  Semantic tokens referenced by components via `@theme inline`.
 
    No opacity-derived shades for text or borders: alpha is used strictly for
-   translucent overlays (nav backdrop blur, modal scrims, and soft shadows).
+   translucent overlays (frosted nav blur, modal scrims, and soft shadows).
 --------------------------------------------------------------------------- */
 
 /* --- Layer 1: the ramps -------------------------------------------------- */
 
 :root {
-  /* Editorial warm-paper & deep-ink neutral ramp */
-  --paper-0: #ffffff;
-  --paper-50: #fafaf7;
-  --paper-100: #f3f2ed;
-  --paper-200: #e7e5dd;
-  --paper-300: #d9d6cc;
-  --paper-400: #b8b4a8;
-  --paper-500: #7c786d;
-  --ink-500: #6b675e;
-  --ink-600: #555148;
-  --ink-800: #2c2a26;
-  --ink-950: #141311;
+  /* Cool-neutral Apple/Swiss surface & hairline ramp (zero muddy warmth) */
+  --swiss-0: #ffffff;
+  --swiss-50: #f5f5f7;
+  --swiss-100: #e8e8ed;
+  --swiss-200: #d2d2d7;
+  --swiss-300: #b0b0b8;
+  --swiss-400: #86868b;
 
-  /* Bespoke deep forest-emerald brand ramp */
+  /* Calibrated obsidian neutral ink ramp — rich optical contrast on light surfaces */
+  --ink-500: #4a4a50;
+  --ink-600: #3f3f44;
+  --ink-800: #1d1d1f;
+  --ink-950: #111112;
+
+  /* Original deep forest-emerald brand ramp */
   --forest-50: #edf7f3;
   --forest-100: #d6ede4;
   --forest-200: #a8d9c7;
+  --forest-300: #6ee7b7;
+  --forest-400: #34d399;
   --forest-600: #0f7a5a;
   --forest-700: #0b664b;
   --forest-800: #084f3a;
   --forest-900: #063b2b;
+
+  /* Deep forest-obsidian showcase ramp (Apple Pro dark band & top ribbon) */
+  --obsidian-950: #080f0c;
+  --obsidian-900: #0e1814;
+  --obsidian-800: #1b2b24;
+  --obsidian-700: #294036;
+  --obsidian-300: #c2d2cb;
+  --obsidian-100: #e7eeeb;
+  --obsidian-0: #f7faf8;
 
   /* OG-mirrored ramps (verified by scripts/validate-content.ts) */
   --stone-50: #fafaf9;
@@ -152,68 +165,79 @@
 
 :root {
   color-scheme: light;
-  --radius: 0.625rem;
+  --radius: 0.25rem;
 
-  /* Crisp 3-tier surface system:
-       --background  bright warm alabaster paper (#fafaf7)
-       --card        crisp white editorial sheet (#ffffff) with subtle shadow
-       --secondary   soft linen well (#f3f2ed) for callouts, specs, & bands */
-  --background: var(--paper-50);
+  /* Luminous 2-surface Apple × Swiss architecture:
+       --background  pure gallery white (#ffffff)
+       --card        crisp white sheet (#ffffff), separated by 1px hairlines
+       --secondary   cool Apple studio gray (#f5f5f7) for wells, tables & footer */
+  --background: var(--swiss-0);
   --foreground: var(--ink-950);
-  --card: var(--paper-0);
+  --card: var(--swiss-0);
   --card-foreground: var(--ink-950);
-  --popover: var(--paper-0);
+  --popover: var(--swiss-0);
   --popover-foreground: var(--ink-950);
-  --secondary: var(--paper-100);
+  --secondary: var(--swiss-50);
   --secondary-foreground: var(--ink-800);
-  --secondary-hover: var(--paper-200);
-  --muted: var(--paper-100);
+  --secondary-hover: var(--swiss-100);
+  --muted: var(--swiss-50);
   --muted-foreground: var(--ink-600);
 
-  /* Crisp warm architectural hairlines + WCAG 1.4.11 control boundaries */
-  --border: var(--paper-300);
-  --border-strong: var(--paper-400);
-  --input: var(--paper-500);
+  /* Precision 1px architectural hairlines + WCAG 1.4.11 control boundaries */
+  --border: var(--swiss-200);
+  --border-strong: var(--swiss-300);
+  --input: var(--swiss-400);
 
-  /* Signature deep forest-emerald action palette */
+  /* Original deep forest-emerald brand palette (7.0:1 on white, 6.4:1 on #f5f5f7) */
   --primary: var(--forest-700);
   --primary-hover: var(--forest-800);
+  --primary-deep: var(--forest-900);
   --primary-soft: var(--forest-50);
   --primary-tint: var(--forest-100);
   --primary-border: var(--forest-200);
-  --primary-foreground: var(--paper-0);
+  --primary-foreground: var(--swiss-0);
+
+  /* Dark forest-obsidian band semantic tokens (AA/AAA verified on #080f0c) */
+  --obsidian: var(--obsidian-950);
+  --obsidian-surface: var(--obsidian-900);
+  --obsidian-border: var(--obsidian-800);
+  --obsidian-border-strong: var(--obsidian-700);
+  --obsidian-foreground: var(--obsidian-0);
+  --obsidian-secondary: var(--obsidian-100);
+  --obsidian-muted: var(--obsidian-300);
+  --obsidian-accent: var(--forest-300);
 
   /* Error / destructive semantic tokens (AA on card & background) */
   --destructive: var(--rose-700);
   --destructive-soft: var(--rose-50);
 
-  /* Neutral deep ink focus ring — legible on every light surface */
-  --ring: var(--ink-800);
+  /* Neutral obsidian focus ring — crisp on every light surface */
+  --ring: var(--ink-950);
 
-  /* Per-type editorial accents: -ink clears AA on card, background & -soft */
+  /* Per-type calibrated icon accents: -ink clears AA on card, background & -soft */
   --type-coral: var(--rose-600);
   --type-coral-soft: var(--rose-50);
-  --type-coral-ink: var(--rose-700);
+  --type-coral-ink: var(--rose-800);
   --type-turquoise: var(--teal-600);
   --type-turquoise-soft: var(--teal-50);
-  --type-turquoise-ink: var(--teal-700);
+  --type-turquoise-ink: var(--teal-800);
   --type-mint: var(--green-600);
   --type-mint-soft: var(--green-50);
-  --type-mint-ink: var(--green-700);
+  --type-mint-ink: var(--green-800);
   --type-amber: var(--amber-600);
   --type-amber-soft: var(--amber-50);
   --type-amber-ink: var(--amber-800);
   --type-violet: var(--violet-600);
   --type-violet-soft: var(--violet-50);
-  --type-violet-ink: var(--violet-700);
+  --type-violet-ink: var(--violet-800);
   --type-sky: var(--sky-600);
   --type-sky-soft: var(--sky-50);
-  --type-sky-ink: var(--sky-700);
+  --type-sky-ink: var(--sky-800);
   --type-indigo: var(--indigo-600);
   --type-indigo-soft: var(--indigo-50);
-  --type-indigo-ink: var(--indigo-700);
+  --type-indigo-ink: var(--indigo-800);
 
-  /* Framed editorial callout alerts (remark-github-blockquote-alert) */
+  /* Framed callout alerts (remark-github-blockquote-alert) */
   --note: var(--type-sky-ink);
   --note-soft: var(--type-sky-soft);
   --note-border: var(--sky-200);
@@ -230,15 +254,14 @@
   --caution-soft: var(--type-coral-soft);
   --caution-border: var(--rose-200);
 
-  /* Refined tactile elevation tokens — warm ink tint, crisp architectural edge */
-  --elevation-card: 0 1px 2px 0 rgb(20 19 17 / 0.04),
-    0 1px 1px 0 rgb(20 19 17 / 0.02);
-  --elevation-raised: 0 4px 14px -4px rgb(20 19 17 / 0.08),
-    0 1px 3px 0 rgb(20 19 17 / 0.04);
-  --elevation-overlay: 0 10px 28px -6px rgb(20 19 17 / 0.12),
-    0 2px 6px -2px rgb(20 19 17 / 0.06);
-  --elevation-modal: 0 24px 60px -12px rgb(20 19 17 / 0.24),
-    0 4px 12px -2px rgb(20 19 17 / 0.08);
+  /* Optical Apple elevation: flat Swiss planes at rest, diffused lift on hover/overlays */
+  --elevation-card: 0 0 transparent;
+  --elevation-raised: 0 12px 32px -12px rgb(17 17 18 / 0.1),
+    0 2px 6px -2px rgb(17 17 18 / 0.04);
+  --elevation-overlay: 0 16px 40px -12px rgb(17 17 18 / 0.14),
+    0 4px 12px -4px rgb(17 17 18 / 0.06);
+  --elevation-modal: 0 28px 72px -16px rgb(17 17 18 / 0.28),
+    0 8px 20px -6px rgb(17 17 18 / 0.1);
 }
 
 @theme inline {
@@ -250,10 +273,19 @@
   --color-popover-foreground: var(--popover-foreground);
   --color-primary: var(--primary);
   --color-primary-hover: var(--primary-hover);
+  --color-primary-deep: var(--primary-deep);
   --color-primary-soft: var(--primary-soft);
   --color-primary-tint: var(--primary-tint);
   --color-primary-border: var(--primary-border);
   --color-primary-foreground: var(--primary-foreground);
+  --color-obsidian: var(--obsidian);
+  --color-obsidian-surface: var(--obsidian-surface);
+  --color-obsidian-border: var(--obsidian-border);
+  --color-obsidian-border-strong: var(--obsidian-border-strong);
+  --color-obsidian-foreground: var(--obsidian-foreground);
+  --color-obsidian-secondary: var(--obsidian-secondary);
+  --color-obsidian-muted: var(--obsidian-muted);
+  --color-obsidian-accent: var(--obsidian-accent);
   --color-destructive: var(--destructive);
   --color-destructive-soft: var(--destructive-soft);
   --color-secondary: var(--secondary);
@@ -293,12 +325,12 @@
   --shadow-overlay: var(--elevation-overlay);
   --shadow-modal: var(--elevation-modal);
 
-  --radius-md: calc(var(--radius) - 2px);
+  --radius-md: 0.125rem;
   --radius-lg: var(--radius);
 
-  --font-serif: var(--font-newsreader), Georgia, "Times New Roman", serif;
+  --font-editorial: var(--font-newsreader), Georgia, "Times New Roman", serif;
   --font-sans: var(--font-geist-sans), -apple-system, BlinkMacSystemFont,
-    "Segoe UI", sans-serif;
+    "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo,
     monospace;
 }
@@ -311,18 +343,31 @@
     scroll-behavior: smooth;
     accent-color: var(--primary);
   }
+  /* Next.js App Router calls scrollIntoView() on the route's first host child
+     when smooth-scrolling across routes; offset it past the promo bar, sticky
+     nav, and main top padding so transitions glide all the way to y = 0
+     without shifting deeper in-page #anchor headings (which use scroll-mt-24). */
+  #main {
+    scroll-margin-top: 4rem;
+  }
+  #main > div > * {
+    scroll-margin-top: 12rem;
+  }
   body {
     background: var(--background);
     color: var(--foreground);
     font-family: var(--font-sans);
-    line-height: 1.6;
+    line-height: 1.55;
+    letter-spacing: -0.006em;
+    overflow-x: clip;
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
     caret-color: var(--primary);
   }
   ::selection {
     background: var(--primary-tint);
-    color: var(--ink-950);
+    color: var(--foreground);
   }
   :focus-visible {
     outline: 2px solid var(--ring);
@@ -332,28 +377,29 @@
   h2,
   h3 {
     text-wrap: balance;
+    font-variant-numeric: lining-nums;
   }
 }
 
-/* Long-form editorial reading column: fills its bounded article column cleanly
-   at a comfortable 18px editorial scale with generous line-height. */
+/* Long-form reading column: 17px Apple Newsroom scale with crisp Swiss pacing. */
 .prose {
-  font-size: 1.125rem;
-  line-height: 1.78;
-  color: var(--ink-800);
+  font-size: 1.0625rem;
+  line-height: 1.72;
+  letter-spacing: -0.006em;
+  color: var(--secondary-foreground);
 }
 .prose strong {
-  color: var(--ink-950);
+  color: var(--foreground);
   font-weight: 600;
 }
 .prose h2 {
-  font-family: var(--font-serif);
-  font-weight: 500;
-  font-size: 1.75rem;
-  line-height: 1.22;
-  letter-spacing: -0.02em;
-  color: var(--ink-950);
-  padding-top: 1.5rem;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 1.625rem;
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+  color: var(--foreground);
+  padding-top: 2rem;
   border-top: 1px solid var(--border);
 }
 .prose > h2:first-child {
@@ -362,35 +408,47 @@
   margin-top: 0;
 }
 .prose h3 {
-  color: var(--ink-950);
-  letter-spacing: -0.015em;
+  color: var(--foreground);
+  font-weight: 600;
+  letter-spacing: -0.02em;
 }
 .prose a {
-  text-decoration-color: var(--primary-border);
+  color: var(--foreground);
+  text-decoration: underline;
+  text-decoration-color: var(--border-strong);
+  text-decoration-thickness: 1px;
   text-underline-offset: 3px;
   transition: color 140ms ease, text-decoration-color 140ms ease;
 }
 .prose a:hover {
-  color: var(--primary-hover);
+  color: var(--primary);
   text-decoration-color: var(--primary);
 }
 .prose :not(pre) > code {
   background: var(--secondary);
   border: 1px solid var(--border);
-  border-radius: 0.3125rem;
-  padding: 0.12rem 0.36rem;
+  border-radius: 0.1875rem;
+  padding: 0.1rem 0.35rem;
   font-size: 0.85em;
   font-weight: 500;
-  color: var(--ink-950);
+  color: var(--foreground);
 }
 .prose blockquote {
-  border-left: 0;
+  border-top: 0;
+  border-right: 0;
+  border-bottom: 0;
+  border-left: 2px solid var(--primary);
   background: var(--secondary);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 1rem 1.25rem;
-  font-style: normal;
-  color: var(--ink-800);
+  border-radius: 0;
+  padding: 1.25rem 1.5rem;
+  font-family: var(--font-newsreader), Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-weight: 500;
+  font-variation-settings: "opsz" 18;
+  font-size: 1.25rem;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+  color: var(--foreground);
 }
 .prose blockquote p:first-child {
   margin-top: 0;
@@ -408,18 +466,15 @@
 }
 .prose img {
   border: 1px solid var(--border);
-  box-shadow: var(--elevation-card);
 }
 
-/* Framed editorial comparison tables: clean white surface, crisp subtle header
-   band, comfortable cell padding, readable minimum column widths, and sticky
-   first-column label when scrolling horizontally. */
+/* Swiss hairline comparison tables: flat white plane, tracked mono header band,
+   comfortable cell padding, and sticky first column on horizontal scroll. */
 .prose .prose-table-wrap {
-  margin: 1.75rem 0;
+  margin: 2rem 0;
   border: 1px solid var(--border);
   border-radius: var(--radius);
   background: var(--card);
-  box-shadow: var(--elevation-card);
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
 }
@@ -430,53 +485,120 @@
   border-spacing: 0;
   font-size: 0.875rem;
   line-height: 1.55;
+  font-variant-numeric: tabular-nums;
 }
 .prose thead th {
   background: var(--secondary);
-  color: var(--ink-950);
+  color: var(--muted-foreground);
+  font-family: var(--font-mono);
   font-weight: 600;
-  font-size: 0.8125rem;
-  padding: 0.625rem 0.75rem;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 0.625rem 0.875rem;
   border-bottom: 1px solid var(--border);
   text-align: left;
   vertical-align: bottom;
   text-wrap: balance;
 }
 .prose tbody td {
-  padding: 0.625rem 0.75rem;
-  border-bottom: 1px solid var(--paper-200);
+  padding: 0.75rem 0.875rem;
+  border-bottom: 1px solid var(--swiss-100);
   vertical-align: top;
-  color: var(--ink-800);
+  color: var(--secondary-foreground);
 }
 .prose tbody tr:last-child td {
   border-bottom: 0;
 }
 .prose tbody tr:hover td {
-  background: var(--paper-50);
+  background: var(--secondary);
 }
 .prose :is(thead th, tbody td):first-child {
   position: sticky;
   left: 0;
   z-index: 1;
   min-width: 7rem;
-  font-weight: 500;
-  color: var(--ink-950);
-  box-shadow: inset -1px 0 var(--paper-200);
+  font-weight: 600;
+  color: var(--foreground);
+  box-shadow: inset -1px 0 var(--swiss-100);
 }
 .prose thead th:first-child {
   background: var(--secondary);
+  color: var(--muted-foreground);
   z-index: 2;
 }
 .prose tbody td:first-child {
   background: var(--card);
 }
 .prose tbody tr:hover td:first-child {
-  background: var(--paper-50);
+  background: var(--secondary);
 }
 
-/* Reading measure for unconstrained standalone leads and single-column copy. */
+/* Apple-smooth radius strictly for floating popovers & command palette. */
+.floating-surface {
+  border-radius: 0.75rem;
+}
 .measure {
   max-width: 48rem;
+}
+
+/* Full-bleed viewport breakout for homepage editorial bands (safe with sticky
+   headers because body uses overflow-x: clip, not hidden). */
+.full-bleed {
+  width: 100vw;
+  margin-inline: calc(50% - 50vw);
+}
+
+/* Keep Newsreader hairlines rich and grounded (default opsz:72 thins strokes
+   out too far beside Geist). */
+.font-editorial {
+  font-variation-settings: "opsz" 22;
+}
+
+/* Monumental editorial display scale (fluid clamp, zero arbitrary TSX sizes). */
+.display-hero {
+  font-size: clamp(2.625rem, 6.2vw, 5.25rem);
+  line-height: 0.97;
+  letter-spacing: -0.04em;
+  font-weight: 600;
+}
+.display-hero-accent {
+  font-family: var(--font-newsreader), Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-weight: 560;
+  font-variation-settings: "opsz" 24;
+  letter-spacing: -0.022em;
+}
+.display-cover {
+  font-family: var(--font-newsreader), Georgia, "Times New Roman", serif;
+  font-size: clamp(1.95rem, 3.1vw, 2.75rem);
+  line-height: 1.07;
+  letter-spacing: -0.022em;
+  font-weight: 540;
+  font-variation-settings: "opsz" 26;
+}
+.display-lead {
+  font-family: var(--font-newsreader), Georgia, "Times New Roman", serif;
+  font-size: clamp(1.625rem, 2.5vw, 2.25rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  font-weight: 540;
+  font-variation-settings: "opsz" 24;
+}
+.display-article {
+  font-family: var(--font-newsreader), Georgia, "Times New Roman", serif;
+  font-size: clamp(2.25rem, 4.4vw, 3.625rem);
+  line-height: 1.05;
+  letter-spacing: -0.024em;
+  font-weight: 540;
+  font-variation-settings: "opsz" 28;
+}
+.display-stat {
+  font-size: clamp(2.5rem, 4.4vw, 3.75rem);
+  line-height: 1;
+  letter-spacing: -0.045em;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
 }
 
 /* Pre-paint promo dismissal (set by inline script in layout.tsx). */
@@ -560,8 +682,7 @@
   text-decoration-color: var(--border-strong);
 }
 
-/* Framed editorial callout boxes (remark-github-blockquote-alert). Uniform
-   1px border + soft tinted surface (no loud left-border stripes). */
+/* Framed callout boxes (remark-github-blockquote-alert). */
 .markdown-alert {
   border: 1px solid var(--border);
   background: var(--secondary);
@@ -584,6 +705,8 @@
   font-family: var(--font-mono);
   font-weight: 600;
   font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
   margin-bottom: 0.45rem;
 }
 .markdown-alert-note {

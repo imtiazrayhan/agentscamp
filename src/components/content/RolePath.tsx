@@ -27,7 +27,7 @@ export function RolePath({
         <Section
           title="Start here"
           description="Read these in order — each step builds on the last."
-          className="pt-0"
+          className="border-t-0 pt-0"
         >
           <Panel variant="raised" padding="none" className="overflow-hidden">
             <ol className="divide-y divide-border">
@@ -41,7 +41,7 @@ export function RolePath({
                       href={item.href}
                       className="group flex items-start gap-4 p-6 transition-colors hover:bg-secondary sm:items-center sm:gap-6"
                     >
-                      <span className="w-10 shrink-0 font-serif text-3xl font-medium tabular-nums leading-none text-primary">
+                      <span className="w-10 shrink-0 font-mono text-2xl font-semibold tabular-nums leading-none text-primary">
                         {String(i + 1).padStart(2, "0")}
                       </span>
                       <span className="min-w-0 flex-1">

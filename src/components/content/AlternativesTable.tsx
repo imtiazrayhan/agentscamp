@@ -9,6 +9,13 @@ import { label, sectionHeading } from "@/components/ui/typography";
 
 export const pricingLabel = (p: ToolItem["pricing"]) => p.replace("-", " ");
 
+export const pricingBadgeVariant = (p: ToolItem["pricing"]) =>
+  p === "open-source" || p === "free"
+    ? ("brand" as const)
+    : p === "freemium"
+      ? ("subtle" as const)
+      : ("outline" as const);
+
 /**
  * Intro + quick-pick switching verdicts + framed comparison table for a tool's
  * alternatives page.
@@ -92,7 +99,7 @@ export function AlternativesTable({
         </p>
       )}
 
-      <div className="mt-8 overflow-x-auto rounded-lg border border-border bg-card shadow-card">
+      <div className="mt-8 overflow-x-auto rounded-lg border border-border bg-card">
         <table className="w-full min-w-[640px] text-sm">
           <thead className="border-b border-border bg-secondary">
             <tr>
@@ -107,7 +114,7 @@ export function AlternativesTable({
             {items.map((t) => (
               <tr
                 key={t.href}
-                className="transition-colors hover:bg-background"
+                className="transition-colors hover:bg-secondary"
               >
                 <td className={td}>
                   <Link
@@ -123,7 +130,7 @@ export function AlternativesTable({
                   )}
                 </td>
                 <td className={td}>
-                  <Badge variant="brand" className="lowercase">
+                  <Badge variant={pricingBadgeVariant(t.pricing)} className="lowercase">
                     {pricingLabel(t.pricing)}
                   </Badge>
                 </td>

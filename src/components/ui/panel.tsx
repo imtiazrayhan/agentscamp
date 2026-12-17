@@ -4,18 +4,18 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 /**
- * Unified surface primitive for AgentsCamp's editorial paper-and-ink system:
- *   raised       Crisp white sheet above the warm alabaster page with subtle depth
- *   interactive  Tactile card surface with crisp border + elevated hover response
- *   recessed     Soft linen structural well with subtle hairline containment
- *   quiet        Dashed outline for empty states
+ * Unified surface primitive for AgentsCamp's Apple × Swiss system:
+ *   raised       Flat pure-white sheet bounded by a 1px architectural hairline
+ *   interactive  Flat at rest; subtle Apple optical lift & deeper rule on hover
+ *   recessed     Cool Apple studio-gray (#f5f5f7) structural well
+ *   quiet        Dashed hairline outline for empty states
  */
 const panelVariants = cva("rounded-lg", {
   variants: {
     variant: {
-      raised: "border border-border bg-card shadow-card",
+      raised: "border border-border bg-card",
       interactive:
-        "border border-border bg-card shadow-card transition-[border-color,box-shadow,transform] duration-150 hover:border-border-strong hover:shadow-raised",
+        "border border-border bg-card transition-[border-color,box-shadow] duration-200 hover:border-foreground hover:shadow-raised",
       recessed: "border border-border bg-secondary",
       quiet: "border border-dashed border-border bg-card",
     },

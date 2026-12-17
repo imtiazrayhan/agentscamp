@@ -88,7 +88,7 @@ export default function Page() {
                 >
                   <div>
                     <div className="flex items-baseline justify-between gap-3">
-                      <span className="font-serif text-xl font-medium leading-snug text-foreground transition-colors group-hover:text-primary">
+                      <span className="text-lg font-semibold leading-snug tracking-[-0.02em] text-foreground transition-colors group-hover:text-primary">
                         {t.label}
                       </span>
                       <span className="shrink-0 font-mono text-xs tabular-nums text-muted-foreground">

@@ -48,7 +48,7 @@ function Sources({ sources }: { sources: GuideItem["sources"] }) {
               <a
                 href={source.url}
                 {...externalLinkProps(source.url, { vouch: true })}
-                className="group flex items-baseline justify-between gap-4 px-4 py-3 transition-colors hover:bg-background"
+                className="group flex items-baseline justify-between gap-4 px-4 py-3 transition-colors hover:bg-secondary"
               >
                 <span className="min-w-0">
                   <span className="font-medium text-foreground transition-colors group-hover:text-primary">
@@ -107,14 +107,14 @@ export function GuideDetail({
       />
       <Breadcrumbs items={breadcrumbsFor(item)} />
 
-      {/* Full-width editorial masthead */}
-      <header className="mb-8 border-b border-border pb-6">
+      {/* Full-width Apple × Swiss broadsheet article masthead */}
+      <header className="mb-8 border-b-2 border-foreground pb-6">
         <div className="mb-4 flex flex-wrap items-center gap-2">
           {hasIndexableCategory ? (
             <Badge variant="neutral" size="sm" asChild>
               <Link
                 href={`/guides/${item.category}`}
-                className="hover:border-primary-border hover:bg-primary-soft hover:text-primary"
+                className="hover:border-foreground hover:bg-secondary hover:text-foreground"
               >
                 {titleCaseLabel(item.category)}
               </Link>
@@ -131,7 +131,7 @@ export function GuideDetail({
           )}
         </div>
 
-        <h1 className="max-w-4xl font-serif text-3xl font-medium leading-[1.1] tracking-[-0.025em] text-foreground sm:text-4xl lg:text-5xl">
+        <h1 className="display-article max-w-4xl text-foreground">
           {item.title}
         </h1>
 

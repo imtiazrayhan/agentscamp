@@ -6,7 +6,7 @@ export default function NotFound() {
   return (
     <div className="flex flex-col items-center justify-center py-24 text-center">
       <Eyebrow className="text-primary">404</Eyebrow>
-      <h1 className="mt-3 font-serif text-3xl font-medium tracking-tight text-foreground sm:text-4xl">
+      <h1 className="mt-3 text-3xl font-bold tracking-[-0.032em] text-foreground sm:text-4xl">
         Page not found
       </h1>
       <p className="mt-3 max-w-md text-base leading-relaxed text-muted-foreground">

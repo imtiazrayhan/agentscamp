@@ -18,7 +18,7 @@ export function ExecutiveBrief({
     <Panel
       variant="raised"
       padding="none"
-      className="mb-8 overflow-hidden"
+      className="mb-8 overflow-hidden border-t-2 border-t-primary"
     >
       {summary && (
         <div className="bg-card p-6">
@@ -59,7 +59,7 @@ export function ExecutiveBrief({
 export function SummaryBrief({ summary }: { summary?: string }) {
   if (!summary) return null;
   return (
-    <Panel variant="raised" padding="md" className="mb-6">
+    <Panel variant="raised" padding="md" className="mb-6 border-t-2 border-t-primary">
       <Eyebrow className="mb-2 text-primary">Bottom line</Eyebrow>
       <p className="text-base leading-relaxed text-foreground sm:text-lg">
         {summary}
@@ -74,7 +74,7 @@ export function StepsAtAGlance({ steps }: { steps: GuideItem["howtoSteps"] }) {
     <Panel
       variant="raised"
       padding="none"
-      className="mb-8 overflow-hidden"
+      className="mb-8 overflow-hidden border-t-2 border-t-primary"
     >
       <div className="border-b border-border bg-secondary px-6 py-3">
         <Eyebrow className="text-primary">Steps at a glance</Eyebrow>
@@ -85,7 +85,7 @@ export function StepsAtAGlance({ steps }: { steps: GuideItem["howtoSteps"] }) {
             key={i}
             className="flex items-start gap-4 px-6 py-4 text-sm leading-relaxed"
           >
-            <span className="mt-0.5 shrink-0 font-serif text-lg font-medium tabular-nums leading-none text-primary">
+            <span className="mt-0.5 shrink-0 font-mono text-sm font-semibold tabular-nums leading-none text-primary">
               {String(i + 1).padStart(2, "0")}
             </span>
             <span>

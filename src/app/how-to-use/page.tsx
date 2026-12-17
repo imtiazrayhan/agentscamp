@@ -129,9 +129,9 @@ export default function Page() {
         items={[{ label: "Home", href: "/" }, { label: "How to use" }]}
       />
 
-      <header className="mb-12 border-b border-border pb-8">
+      <header className="mb-12 border-b-2 border-foreground pb-8">
         <Eyebrow className="mb-3 text-primary">Guide to the hub</Eyebrow>
-        <h1 className="max-w-4xl font-serif text-3xl font-medium leading-[1.08] tracking-[-0.025em] text-foreground sm:text-4xl lg:text-5xl">
+        <h1 className="max-w-4xl text-3xl font-bold leading-[1.06] tracking-[-0.032em] text-foreground sm:text-4xl lg:text-5xl">
           How to use AgentsCamp
         </h1>
         <p className="measure mt-4 text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg">
@@ -156,7 +156,7 @@ export default function Page() {
               >
                 <Link href={p.href} className="group flex h-full flex-col">
                   <Icon className="size-5 text-primary" aria-hidden />
-                  <h2 className="mt-4 font-serif text-xl font-medium leading-snug text-foreground transition-colors group-hover:text-primary">
+                  <h2 className="mt-4 text-lg font-semibold leading-snug tracking-[-0.02em] text-foreground transition-colors group-hover:text-primary">
                     {p.title}
                   </h2>
                   <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
@@ -267,7 +267,7 @@ export default function Page() {
               or <code className="font-mono text-xs text-foreground">--project</code>{" "}
               to override).
             </p>
-            <pre className="mt-4 overflow-x-auto rounded-lg border border-border bg-background p-4 font-mono text-xs leading-relaxed text-foreground">
+            <pre className="mt-4 overflow-x-auto rounded-lg border border-border bg-secondary p-4 font-mono text-xs leading-relaxed text-foreground">
               <code>{CLI_SNIPPET}</code>
             </pre>
           </div>

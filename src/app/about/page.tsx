@@ -118,11 +118,11 @@ export default function AboutPage() {
         items={[{ label: "Home", href: "/" }, { label: "About" }]}
       />
 
-      {/* Split Editorial Masthead */}
-      <header className="mb-12 grid grid-cols-1 gap-8 border-b border-border pb-12 lg:grid-cols-12 lg:items-center">
+      {/* Split Apple × Swiss Masthead */}
+      <header className="mb-12 grid grid-cols-1 gap-8 border-b-2 border-foreground pb-12 lg:grid-cols-12 lg:items-center">
         <div className="lg:col-span-8">
           <Eyebrow className="mb-3 text-primary">About AgentsCamp</Eyebrow>
-          <h1 className="font-serif text-3xl font-medium leading-[1.08] tracking-[-0.025em] text-foreground sm:text-4xl lg:text-5xl">
+          <h1 className="text-3xl font-bold leading-[1.06] tracking-[-0.032em] text-foreground sm:text-4xl lg:text-5xl">
             Useful AI resources, with the work shown
           </h1>
           <p className="measure mt-4 text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg">
@@ -137,7 +137,7 @@ export default function AboutPage() {
         <Panel
           variant="raised"
           padding="md"
-          className="shadow-raised lg:col-span-4"
+          className="border-t-2 border-t-primary shadow-raised lg:col-span-4"
         >
           <Eyebrow className="mb-4 text-primary">Catalog snapshot</Eyebrow>
           <dl className="grid grid-cols-2 gap-4">
@@ -145,7 +145,7 @@ export default function AboutPage() {
               <dt className="font-mono text-xs text-muted-foreground">
                 Total indexed
               </dt>
-              <dd className="mt-1 font-serif text-3xl font-medium tabular-nums text-foreground">
+              <dd className="mt-1 text-3xl font-semibold tracking-[-0.03em] tabular-nums text-foreground">
                 {total.toLocaleString("en-US")}
               </dd>
             </div>
@@ -153,7 +153,7 @@ export default function AboutPage() {
               <dt className="font-mono text-xs text-muted-foreground">
                 Guides &amp; news
               </dt>
-              <dd className="mt-1 font-serif text-3xl font-medium tabular-nums text-foreground">
+              <dd className="mt-1 text-3xl font-semibold tracking-[-0.03em] tabular-nums text-foreground">
                 {(counts.guide + counts.news).toLocaleString("en-US")}
               </dd>
             </div>
@@ -161,7 +161,7 @@ export default function AboutPage() {
               <dt className="font-mono text-xs text-muted-foreground">
                 AI tools
               </dt>
-              <dd className="mt-1 font-serif text-3xl font-medium tabular-nums text-foreground">
+              <dd className="mt-1 text-3xl font-semibold tracking-[-0.03em] tabular-nums text-foreground">
                 {counts.tool.toLocaleString("en-US")}
               </dd>
             </div>
@@ -169,7 +169,7 @@ export default function AboutPage() {
               <dt className="font-mono text-xs text-muted-foreground">
                 Claude Code files
               </dt>
-              <dd className="mt-1 font-serif text-3xl font-medium tabular-nums text-foreground">
+              <dd className="mt-1 text-3xl font-semibold tracking-[-0.03em] tabular-nums text-foreground">
                 {(counts.agent + counts.skill + counts.command).toLocaleString(
                   "en-US",
                 )}
@@ -196,7 +196,7 @@ export default function AboutPage() {
           {STANDARDS.map((s) => (
             <li key={s.num}>
               <Panel variant="raised" padding="md" className="h-full">
-                <span className="font-serif text-2xl font-medium tabular-nums text-primary">
+                <span className="font-mono text-sm font-semibold tabular-nums text-primary">
                   {s.num}
                 </span>
                 <h3 className="mt-3 text-base font-semibold leading-snug text-foreground">
@@ -229,7 +229,7 @@ export default function AboutPage() {
               <div className="flex items-start gap-4">
                 <span
                   aria-hidden
-                  className="flex size-14 shrink-0 items-center justify-center rounded-full border border-primary-border bg-primary-soft font-serif text-xl font-medium text-primary"
+                  className="flex size-14 shrink-0 items-center justify-center rounded-full border border-foreground bg-foreground font-mono text-base font-medium text-card"
                 >
                   {initials}
                 </span>

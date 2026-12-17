@@ -1,4 +1,5 @@
 import { cn } from "@/lib/utils";
+import { pageTitle } from "@/components/ui/typography";
 
 /**
  * Unified editorial page title block across listings, collections, detail
@@ -19,11 +20,9 @@ export function PageHeader({
   children?: React.ReactNode;
 }) {
   return (
-    <header className={cn("mb-8", className)}>
+    <header className={cn("mb-8 border-b-2 border-foreground pb-6", className)}>
       {eyebrow && <div className="mb-3">{eyebrow}</div>}
-      <h1 className="font-serif text-3xl font-medium leading-[1.12] tracking-[-0.02em] text-foreground sm:text-4xl lg:text-5xl">
-        {title}
-      </h1>
+      <h1 className={pageTitle}>{title}</h1>
       {lead && (
         <p className="measure mt-3 text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg">
           {lead}
