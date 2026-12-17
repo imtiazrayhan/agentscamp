@@ -8,7 +8,7 @@ import rehypeAutolinkHeadings from "rehype-autolink-headings";
 import rehypePrettyCode from "rehype-pretty-code";
 import rehypeReact from "rehype-react";
 import * as prod from "react/jsx-runtime";
-import { Children, isValidElement } from "react";
+import { Children, Fragment, isValidElement } from "react";
 import type { ComponentProps, ReactNode } from "react";
 import { Pre } from "./Pre";
 import { proseClasses } from "@/components/ui/prose";
@@ -62,7 +62,7 @@ function Table({ children, ...props }: ComponentProps<"table">) {
   );
 }
 
-const processor = unified()
+const markdownBase = unified()
   .use(remarkParse)
   .use(remarkGfm)
   .use(remarkAlert)
@@ -77,26 +77,74 @@ const processor = unified()
     keepBackground: false,
     bypassInlineCode: true,
   })
-  .use(rehypeReact, {
-    Fragment: prod.Fragment,
-    jsx: prod.jsx,
-    jsxs: prod.jsxs,
-    components: {
-      h1: (props: ComponentProps<"h1">) => <h2 {...props} />,
-      a: Anchor,
-      pre: Pre as unknown as (props: ComponentProps<"pre">) => ReactNode,
-      table: Table,
-    },
-  } as Parameters<typeof rehypeReact>[0]);
+  .freeze();
+
+const baseComponents = {
+  h1: (props: ComponentProps<"h1">) => <h2 {...props} />,
+  a: Anchor,
+  pre: Pre as unknown as (props: ComponentProps<"pre">) => ReactNode,
+  table: Table,
+};
+
+const processor = markdownBase().use(rehypeReact, {
+  Fragment: prod.Fragment,
+  jsx: prod.jsx,
+  jsxs: prod.jsxs,
+  components: baseComponents,
+} as Parameters<typeof rehypeReact>[0]);
+
+type HastNode = { type?: string; tagName?: string; properties?: Record<string, unknown>; children?: HastNode[] };
+
+function markFirstTable(node: HastNode): boolean {
+  if (node.type === "element" && node.tagName === "table") {
+    node.properties = { ...node.properties, "data-first-table": "true" };
+    return true;
+  }
+  for (const child of node.children ?? []) {
+    if (markFirstTable(child)) return true;
+  }
+  return false;
+}
+
+const rehypeMarkFirstTable = () => (tree: HastNode) => {
+  markFirstTable(tree);
+};
 
 export async function Markdown({
   source,
   className,
+  afterFirstTable,
 }: {
   source: string;
   className?: string;
+  /** Optional React node rendered immediately after the first Markdown table. */
+  afterFirstTable?: ReactNode;
 }) {
-  const file = await processor.process(source);
+  const active = afterFirstTable
+    ? markdownBase()
+        .use(rehypeMarkFirstTable)
+        .use(rehypeReact, {
+          Fragment: prod.Fragment,
+          jsx: prod.jsx,
+          jsxs: prod.jsxs,
+          components: {
+            ...baseComponents,
+            table: ({
+              "data-first-table": first,
+              ...props
+            }: ComponentProps<"table"> & { "data-first-table"?: string }) =>
+              first === "true" ? (
+                <Fragment>
+                  <Table {...props} />
+                  <div className="not-prose -mt-4 mb-8">{afterFirstTable}</div>
+                </Fragment>
+              ) : (
+                <Table {...props} />
+              ),
+          },
+        } as Parameters<typeof rehypeReact>[0])
+    : processor;
+  const file = await active.process(source);
   return (
     <div className={cn(proseClasses, className)}>
       {file.result as ReactNode}

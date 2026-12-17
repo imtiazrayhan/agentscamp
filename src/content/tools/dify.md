@@ -15,7 +15,7 @@ topics: ["ai-agents-systems", "llm-app-dev"]
 audience: ["ai-engineers"]
 tags: ["workflows", "low-code", "agents", "rag", "platform"]
 featured: false
-alternativeTo: ["n8n", "langchain"]
+alternativeTo: ["n8n", "lindy", "zapier-agents", "langchain", "flowise"]
 sameAs:
   - "https://github.com/langgenius/dify"
   - "https://docs.dify.ai"

@@ -15,7 +15,7 @@ topics: ["ai-agents-systems"]
 audience: ["ai-engineers", "devops"]
 tags: ["sandbox", "code-execution", "agents", "firecracker"]
 featured: false
-alternativeTo: ["daytona", "modal", "vercel-sandbox"]
+alternativeTo: ["daytona", "modal", "vercel-sandbox", "browserbase"]
 sameAs:
   - "https://github.com/e2b-dev/E2B"
   - "https://docs.e2b.dev/"

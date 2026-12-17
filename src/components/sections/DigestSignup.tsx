@@ -27,12 +27,12 @@ export function DigestSignup({
   layout = "stacked",
   className,
 }: {
-  source: "home" | "news-index" | "news-detail" | "guide-detail";
+  source: "home" | "news-index" | "news-detail" | "guide-detail" | "guide-table";
   feedHref?: string;
   feedLabel?: string;
   heading?: string;
   description?: string;
-  layout?: "stacked" | "horizontal";
+  layout?: "stacked" | "horizontal" | "compact";
   className?: string;
 }) {
   const [state, action, pending] = useActionState(subscribeDigest, initial);
@@ -45,6 +45,67 @@ export function DigestSignup({
       track("newsletter_subscribe", { source });
     }
   }, [state.status, source]);
+
+  if (layout === "compact") {
+    return (
+      <div className={cn("min-w-0", className)}>
+        <Eyebrow as="p" className="text-primary">
+          {heading}
+        </Eyebrow>
+        <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
+          {description}
+        </p>
+        {state.status === "subscribed" ? (
+          <p
+            role="status"
+            className="mt-2.5 inline-flex items-center gap-1.5 text-xs font-medium text-primary"
+          >
+            <Check className="size-3.5 shrink-0" aria-hidden />
+            {state.message}
+          </p>
+        ) : (
+          <form
+            action={action}
+            noValidate
+            className="mt-2.5 flex items-center gap-1.5"
+          >
+            <div aria-hidden className="sr-only">
+              <label htmlFor={`${inputId}-website`}>Website</label>
+              <input
+                id={`${inputId}-website`}
+                name="website"
+                type="text"
+                tabIndex={-1}
+                autoComplete="off"
+              />
+            </div>
+            <label htmlFor={inputId} className="sr-only">
+              Email address
+            </label>
+            <input
+              id={inputId}
+              name="email"
+              type="email"
+              required
+              autoComplete="email"
+              defaultValue={state.email ?? ""}
+              placeholder="you@company.com"
+              aria-invalid={state.status === "error" || undefined}
+              className="h-8 min-w-0 flex-1 rounded-full border border-input bg-card px-3 text-xs text-foreground transition-colors placeholder:text-muted-foreground hover:border-foreground focus:border-foreground"
+            />
+            <Button type="submit" size="sm" disabled={pending} className="h-8 px-3 text-xs">
+              {pending ? "…" : "Join"}
+            </Button>
+          </form>
+        )}
+        {state.status === "error" && state.message && (
+          <p role="alert" className="mt-1.5 text-xs font-medium text-destructive">
+            {state.message}
+          </p>
+        )}
+      </div>
+    );
+  }
 
   const wide = layout === "horizontal";
 

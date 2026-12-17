@@ -13,7 +13,7 @@ topics: ["mlops-ai-infra", "multimodal-ai"]
 audience: ["ai-engineers"]
 tags: ["stt", "speech-to-text", "voice", "api", "transcription"]
 featured: false
-alternativeTo: ["deepgram", "whisper", "cartesia"]
+alternativeTo: ["deepgram", "whisper", "elevenlabs"]
 sameAs:
   - "https://github.com/AssemblyAI"
   - "https://www.linkedin.com/company/assemblyai"

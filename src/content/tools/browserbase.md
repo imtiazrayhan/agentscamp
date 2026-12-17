@@ -13,7 +13,7 @@ topics: ["ai-agents-systems", "mlops-ai-infra"]
 audience: ["ai-engineers"]
 tags: ["browser", "automation", "headless", "agents", "infrastructure"]
 featured: false
-alternativeTo: ["browser-use", "stagehand", "skyvern", "e2b", "playwright-mcp"]
+alternativeTo: ["browser-use", "stagehand", "skyvern", "playwright-mcp", "chrome-devtools-mcp", "e2b", "tinyfish"]
 sameAs:
   - "https://www.browserbase.com"
   - "https://docs.browserbase.com"

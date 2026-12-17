@@ -13,7 +13,7 @@ color: "green"
 topics: ["coding-languages"]
 audience: ["developers"]
 tags: ["vscode", "open-source"]
-alternativeTo: ["roo-code", "kilo-code", "continue", "cursor", "claude-code"]
+alternativeTo: ["kilo-code", "continue", "augment-code", "cursor", "claude-code", "aider", "roo-code"]
 related: ["tool:roo-code", "tool:kilo-code", "tool:continue", "guide:ai-coding-agents-cli-2026"]
 summary: "Cline is an Apache-2.0 coding agent that runs as a VS Code extension, a JetBrains plugin, a terminal CLI (npm i -g cline) and a desktop app. It plans in Plan mode, then edits files and runs commands in Act mode, asking approval at each step. The agent is free; you pay for inference through your own key, Cline's at-cost provider, or ClinePass."
 faq:

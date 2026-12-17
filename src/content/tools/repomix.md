@@ -19,7 +19,7 @@ sameAs:
   - "https://github.com/yamadashy/repomix"
   - "https://www.npmjs.com/package/repomix"
 related: ["tool:serena", "tool:claude-context", "tool:claude-code", "guide:best-mcp-servers-2026", "guide:claude-code-plugins", "guide:claude-code-mcp-setup"]
-alternativeTo: ["serena", "claude-code", "claude-context"]
+alternativeTo: ["claude-context", "serena", "filesystem-mcp", "claude-code"]
 summary: "Repomix is an MIT-licensed tool that packs an entire repository, local or on GitHub, into one AI-friendly file. Use it as a CLI, or as an MCP server (repomix --mcp) whose tools pack a codebase and let the agent grep and read the output in slices, with optional Tree-sitter compression and secret detection. It needs Node.js 22+ or Docker."
 faq:
   - q: "What does Repomix add to Claude Code?"

@@ -15,7 +15,7 @@ topics: ["ai-agents-systems"]
 audience: ["ai-engineers"]
 tags: ["browser-agents", "automation", "typescript", "browserbase"]
 featured: false
-alternativeTo: ["browser-use", "skyvern", "playwright-mcp"]
+alternativeTo: ["browser-use", "playwright-mcp", "chrome-devtools-mcp", "skyvern", "browserbase"]
 sameAs:
   - "https://github.com/browserbase/stagehand"
   - "https://docs.stagehand.dev"

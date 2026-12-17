@@ -18,7 +18,7 @@ topics: ["ai-agents-systems", "coding-languages"]
 audience: ["developers", "ai-engineers"]
 tags: ["agents", "coding", "droids", "cli", "automation"]
 featured: false
-alternativeTo: ["devin", "claude-code", "codex-cli", "cursor", "amp"]
+alternativeTo: ["devin", "jules", "amp", "claude-code", "codex-cli", "cursor", "openhands"]
 summary: "Factory is an agent-native software development platform. Its autonomous coding agents, called Droids, plan, write, test, and ship code across the terminal (Droid CLI), IDE, and web, pulling in organizational context from GitHub, Jira, Slack, and your codebase. It targets individual developers and enterprise engineering teams."
 related: ["guide:ai-coding-agents-cli-2026", "guide:claude-code-vs-codex-cli", "guide:best-ai-app-builders-2026", "guide:ai-coding-statistics-2026"]
 faq:

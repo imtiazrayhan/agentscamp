@@ -14,7 +14,7 @@ audience: ["developers", "ai-engineers"]
 tags: ["agent", "sourcegraph"]
 related: ["tool:cody", "tool:claude-code", "tool:devin"]
 featured: false
-alternativeTo: ["claude-code", "codex-cli", "cody", "cursor", "devin"]
+alternativeTo: ["claude-code", "codex-cli", "devin", "factory", "goose", "cursor", "cody"]
 summary: "Amp is an agentic coding tool that spun out of Sourcegraph in December 2025: a CLI plus apps for the web, Mac, iPhone, and iPad that run frontier models to read, edit, and run commands across a repository. Subagents parallelize independent sub-tasks, the Oracle adds a second-opinion reasoning model, and threads can be shared with a workspace."
 faq:
   - q: "What is Amp?"

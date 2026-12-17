@@ -18,7 +18,7 @@ audience: ["ai-engineers"]
 tags: ["mcp", "python", "sdk", "open-source"]
 featured: false
 related: ["guide:building-an-mcp-server", "agent:mcp-server-engineer", "tool:mcp-inspector", "guide:deploy-remote-mcp-server", "skill:mcp-server-scaffolder"]
-alternativeTo: []
+alternativeTo: ["cloudflare-mcp", "modal", "e2b", "vercel-sandbox"]
 summary: "FastMCP is a Pythonic framework for Model Context Protocol servers and clients: decorate functions with @mcp.tool, @mcp.resource, or @mcp.prompt to generate schemas from type hints and docstrings. v1.0 was folded into the official MCP Python SDK (now MCPServer in SDK v2); standalone FastMCP 4.x adds sessionless protocol support, auth, MCP Apps, and Skills."
 faq:
   - q: "What is FastMCP?"

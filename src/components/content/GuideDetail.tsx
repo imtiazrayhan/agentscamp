@@ -14,6 +14,7 @@ import { AuthorBox } from "./AuthorBox";
 import { ExecutiveBrief, StepsAtAGlance } from "./ArticleBoxes";
 import { GuideInstallStrip } from "./GuideInstallStrip";
 import { GuideWidget } from "./GuideWidget";
+import { hasSummaryTableCta, SummaryTableCta } from "./SummaryTableCta";
 import { DigestSignup } from "@/components/sections/DigestSignup";
 import { extractToc } from "@/lib/toc";
 import { breadcrumbsFor, graphFor, jsonLdHtml } from "@/lib/seo/jsonld";
@@ -169,7 +170,19 @@ export function GuideDetail({
           )}
           <GuideWidget slug={item.slug} />
 
-          {item.body && <Markdown source={item.body} />}
+          {item.body && (
+            <Markdown
+              source={item.body}
+              afterFirstTable={
+                hasSummaryTableCta(item.slug) ? (
+                  <SummaryTableCta
+                    slug={item.slug}
+                    sponsorContext={sponsorContext}
+                  />
+                ) : undefined
+              }
+            />
+          )}
 
           <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-border pt-6">
             <ShareRow

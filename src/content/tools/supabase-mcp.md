@@ -19,7 +19,7 @@ sameAs:
   - "https://github.com/supabase/mcp"
   - "https://supabase.com/docs/guides/getting-started/mcp"
 related: ["guide:best-mcp-servers-2026", "guide:claude-code-mcp-setup", "tool:postgres-mcp", "command:db-migrate", "agent:postgres-migration-engineer", "command:scaffold-pgvector-schema"]
-alternativeTo: ["postgres-mcp", "pgroll", "github-mcp-server"]
+alternativeTo: ["postgres-mcp", "pgroll"]
 summary: "Supabase MCP is Supabase's official, Apache-2.0 MCP server, hosted at mcp.supabase.com. An agent can run SQL, apply migrations, query logs, read advisors, generate types and deploy Edge Functions. URL parameters scope it down: project_ref pins one project, read_only=true runs every query as a read-only Postgres user, and features limits the tool groups."
 faq:
   - q: "How do I connect Supabase to Claude Code?"

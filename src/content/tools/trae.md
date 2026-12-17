@@ -15,7 +15,7 @@ topics: ["coding-languages", "ai-agents-systems"]
 audience: ["developers"]
 tags: ["ide", "bytedance", "coding", "agent", "editor"]
 featured: false
-alternativeTo: ["cursor", "windsurf", "zed", "void", "kilo-code"]
+alternativeTo: ["cursor", "windsurf", "zed", "kiro", "antigravity", "kilo-code", "void"]
 summary: "Trae is an AI IDE that originated at ByteDance. Its desktop app has an Agent window for running tasks in parallel and an IDE window with a hands-on IDE mode and an autonomous SOLO mode, plus CUE autocomplete. The Free plan is Auto mode only with a one-time usage allowance; paid plans include a monthly dollar balance of model usage."
 related: ["guide:cursor-vs-windsurf", "guide:cursor-vs-claude-code-vs-copilot-vs-windsurf-2026", "guide:ai-coding-agents-cli-2026", "guide:ai-coding-statistics-2026"]
 faq:

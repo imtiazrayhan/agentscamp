@@ -8,7 +8,7 @@ repo: "https://github.com/TabbyML/tabby"
 related: ["tool:tabnine", "tool:continue", "tool:github-copilot"]
 license: "Apache-2.0"
 os: ["macOS", "Windows", "Linux"]
-alternativeTo: ["github-copilot", "continue", "cody"]
+alternativeTo: ["continue", "cody", "github-copilot", "tabnine", "augment-code", "cline"]
 sameAs:
   - "https://github.com/TabbyML/tabby"
   - "https://tabby.tabbyml.com/docs/welcome/"

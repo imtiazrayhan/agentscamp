@@ -15,7 +15,7 @@ topics: ["mlops-ai-infra"]
 tags: ["local-llm", "desktop", "gui", "inference"]
 featured: false
 related: ["tool:ollama", "tool:vllm", "guide:self-host-vs-api-llm", "agent:llm-inference-engineer"]
-alternativeTo: ["ollama", "jan", "llama-cpp", "vllm"]
+alternativeTo: ["ollama", "jan", "open-webui", "llama-cpp", "vllm", "mlx-lm"]
 summary: "LM Studio is a desktop app for running open-weight LLMs on your own machine: search and download models, chat, connect MCP servers, then serve the loaded model on an OpenAI-compatible endpoint at localhost:1234. It runs GGUF models through llama.cpp and MLX models on Apple Silicon, and is free at home and at work. Bionic is its newer, separate agent app."
 faq:
   - q: "Is LM Studio free?"

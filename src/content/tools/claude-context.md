@@ -18,7 +18,7 @@ featured: false
 sameAs:
   - "https://www.npmjs.com/package/@zilliz/claude-context-mcp"
 related: ["tool:serena", "tool:milvus", "tool:repomix", "guide:best-mcp-servers-2026", "guide:claude-code-mcp-setup", "guide:hybrid-search-reranking"]
-alternativeTo: ["serena", "claude-code", "repomix"]
+alternativeTo: ["serena", "repomix", "claude-code", "aider"]
 summary: "Claude Context is Zilliz's MIT-licensed MCP server for semantic code search. It indexes your repository into Milvus or Zilliz Cloud using AST-based chunking, then answers natural-language queries with hybrid BM25 and dense-vector search through four tools. It runs locally over stdio and needs Node.js 20+, an embedding provider, and a vector database."
 faq:
   - q: "What does Claude Context add to Claude Code?"

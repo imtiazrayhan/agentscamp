@@ -13,7 +13,7 @@ category: "ide"
 color: "cyan"
 topics: ["coding-languages"]
 tags: ["ide", "editor"]
-alternativeTo: ["cursor", "antigravity", "void", "zed", "github-copilot"]
+alternativeTo: ["cursor", "antigravity", "zed", "kiro", "trae", "github-copilot", "augment-code", "void"]
 summary: "Devin Desktop is the new name for the Windsurf editor, rebranded by Cognition AI on June 2, 2026. Its local agent, Devin Local, replaced Cascade, and an Agent Command Center for local, cloud and third-party ACP agents is now the main view. As of November 2026 plans run from Free at $0 to Pro at $20 and Max at $200 a month."
 faq:
   - q: "What is Devin Desktop (formerly Windsurf)?"

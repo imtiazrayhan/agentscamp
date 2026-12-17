@@ -10,7 +10,7 @@ pricing: "open-source"
 category: "ide"
 repo: "https://github.com/zed-industries/zed"
 related: ["tool:cursor", "tool:void", "tool:windsurf"]
-alternativeTo: ["cursor", "void", "windsurf", "antigravity"]
+alternativeTo: ["cursor", "windsurf", "antigravity", "trae", "kiro", "void"]
 color: "pink"
 topics: ["coding-languages"]
 audience: ["developers"]

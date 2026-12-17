@@ -16,7 +16,7 @@ topics: ["rag-retrieval", "data-ml"]
 audience: ["ai-engineers"]
 tags: ["vector-database", "rag", "rust", "open-source"]
 featured: false
-alternativeTo: ["pinecone", "weaviate", "milvus", "chroma", "pgvector"]
+alternativeTo: ["pinecone", "weaviate", "milvus", "lancedb", "turbopuffer", "chroma", "pgvector"]
 summary: "Qdrant is an Apache-2.0 vector database written in Rust. It stores embeddings with JSON payloads and runs filtered, hybrid (dense plus sparse) similarity search, with quantization to cut memory. Run it from one Docker container, scale it to a sharded cluster, or use Qdrant Cloud, which has a free single-node tier."
 related: ["guide:hybrid-search-reranking", "agent:rag-pipeline-engineer", "tool:cohere-rerank", "tool:voyage-ai", "tool:chonkie"]
 faq:

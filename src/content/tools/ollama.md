@@ -18,7 +18,7 @@ audience: ["developers"]
 tags: ["local-llm", "cli", "inference", "open-source"]
 featured: false
 related: ["tool:lm-studio", "guide:self-host-vs-api-llm", "agent:llm-inference-engineer", "tool:vllm"]
-alternativeTo: ["lm-studio", "llama-cpp", "jan", "vllm"]
+alternativeTo: ["lm-studio", "llama-cpp", "jan", "vllm", "mlx-lm", "hugging-face"]
 summary: "Ollama is an MIT-licensed runtime for open-weight LLMs. ollama run gemma4 downloads a model and starts a chat with no account, and a local server on port 11434 speaks the Ollama, OpenAI and Anthropic API formats. Local use is free. Ollama Cloud runs larger models on Ollama's servers, pay per token or on Pro and Max plans with monthly usage credits."
 faq:
   - q: "Is Ollama free?"

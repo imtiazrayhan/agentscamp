@@ -13,7 +13,7 @@ topics: ["workflow-prompting", "ai-agents-systems"]
 tags: ["cli", "agent", "terminal", "openai", "codex"]
 featured: true
 related: ["guide:openai-codex-guide", "guide:codex-cli-vs-opencode-vs-gemini-cli", "guide:codex-agents-md", "guide:codex-config-toml", "guide:codex-skills-guide", "guide:codex-mcp-setup", "guide:codex-subagents", "guide:codex-automations", "guide:codex-troubleshooting", "tool:claude-code", "tool:aider", "tool:gemini-cli"]
-alternativeTo: ["claude-code", "aider", "gemini-cli", "opencode"]
+alternativeTo: ["claude-code", "opencode", "aider", "gemini-cli", "crush", "goose", "qwen-code"]
 summary: "Codex CLI is OpenAI's open-source (Apache-2.0) terminal coding agent: it reads files, edits them on disk, and runs shell commands in an OS-level sandbox with network off by default and, in trusted folders, workspace-scoped writes. Sandbox modes and approval policies control what it can do and when it must ask; sign in with a ChatGPT plan or API key."
 faq:
   - q: "What is Codex CLI?"

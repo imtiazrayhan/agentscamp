@@ -18,7 +18,7 @@ audience: ["ai-engineers"]
 tags: ["llm", "inference", "serving", "gpu", "open-source"]
 featured: false
 related: ["agent:llm-inference-engineer", "guide:self-host-vs-api-llm", "command:scaffold-vllm-config", "tool:ollama", "tool:lm-studio"]
-alternativeTo: ["ollama", "lm-studio", "llama-cpp", "litellm"]
+alternativeTo: ["sglang", "llama-cpp", "ollama", "lm-studio", "mlx-lm"]
 summary: "vLLM is an Apache-2.0 inference and serving engine for open-weight LLMs, started at UC Berkeley's Sky Computing Lab. PagedAttention and continuous batching keep a GPU busy under concurrent load, and `vllm serve` exposes an OpenAI-compatible API on port 8000. It targets Linux with Python 3.11 to 3.14; the latest release is v0.34.0, from November 2026."
 faq:
   - q: "How do I install vLLM and serve a model?"

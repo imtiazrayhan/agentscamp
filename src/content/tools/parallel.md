@@ -14,7 +14,7 @@ color: "blue"
 topics: ["ai-agents-systems"]
 audience: ["ai-engineers"]
 tags: ["search", "web-data", "api", "research", "mcp"]
-alternativeTo: ["exa", "tavily", "firecrawl"]
+alternativeTo: ["exa", "tavily", "firecrawl", "brave-search-api", "keenable", "context-dev", "tinyfish"]
 sameAs:
   - "https://github.com/parallel-web"
   - "https://x.com/p0"

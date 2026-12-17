@@ -17,7 +17,7 @@ featured: false
 sameAs:
   - "https://linear.app/changelog/2025-05-01-mcp"
 related: ["guide:best-mcp-servers-2026", "guide:claude-code-mcp-setup", "command:plan-feature", "command:breakdown-task", "command:create-pr", "tool:github-mcp-server"]
-alternativeTo: ["github-mcp-server", "notion-mcp", "slack-mcp", "sentry-mcp"]
+alternativeTo: ["atlassian-mcp", "github-mcp-server", "notion-mcp"]
 summary: "Linear's MCP server is hosted by Linear at mcp.linear.app/mcp and lets an agent find, create and update issues, projects and comments. Setup in Claude Code is one command plus an OAuth sign-in. You can grant read-only access, limit the connection to chosen teams, or skip the browser flow with an API key in a bearer header."
 faq:
   - q: "How do I add the Linear MCP server to Claude Code?"

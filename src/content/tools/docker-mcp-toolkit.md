@@ -16,7 +16,7 @@ topics: ["mcp"]
 audience: ["developers", "devops"]
 tags: ["docker", "mcp", "mcp-gateway", "containers", "mcp-catalog", "security"]
 featured: false
-alternativeTo: ["composio", "portkey"]
+alternativeTo: ["composio", "portkey", "litellm"]
 sameAs:
   - "https://github.com/docker/mcp-gateway"
   - "https://hub.docker.com/mcp"

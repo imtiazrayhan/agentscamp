@@ -17,7 +17,7 @@ topics: ["mlops-ai-infra", "llm-app-dev"]
 audience: ["ai-engineers"]
 tags: ["inference", "fine-tuning", "open-models", "gpu", "openai-compatible"]
 featured: false
-alternativeTo: ["fireworks-ai", "groq", "replicate", "baseten", "openrouter"]
+alternativeTo: ["fireworks-ai", "groq", "cerebras", "replicate", "baseten", "openrouter", "fal", "hugging-face", "unsloth", "adaption", "applied-compute"]
 summary: "Together AI is a hosted cloud for open-weight models. Serverless inference covers 100+ models behind an OpenAI-compatible API billed per token; above that sit batch inference, provisioned throughput, dedicated deployments billed by the minute, fine-tuning and GPU clusters. It is prepaid, with no free trial and a $15 first credit purchase."
 related: ["guide:deploying-llms-to-production", "guide:self-host-vs-api-llm", "guide:best-local-llm-tools-2026", "guide:finetune-vs-rag-vs-prompt", "guide:choosing-the-right-model", "tool:applied-compute"]
 faq:

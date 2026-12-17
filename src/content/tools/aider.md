@@ -16,7 +16,7 @@ topics: ["coding-languages"]
 audience: ["developers"]
 related: ["guide:aider-vs-claude-code", "tool:claude-code", "tool:cline", "guide:testing-ai-generated-code", "glossary:vibe-coding"]
 tags: ["cli", "open-source"]
-alternativeTo: ["codex-cli", "claude-code", "gemini-cli", "cline", "continue"]
+alternativeTo: ["opencode", "claude-code", "codex-cli", "gemini-cli", "crush", "qwen-code", "goose", "cline", "continue", "swe-agent"]
 summary: "Aider is a free, Apache-2.0 terminal tool for AI pair programming. Run it inside a Git repository, describe a change, and it edits the files and commits each change, so /undo or git revert takes anything back. You bring an API key for Claude, GPT, DeepSeek or a local model. Releases have slowed: the latest on PyPI is 0.86.2, from February 2026."
 faq:
   - q: "Is Aider free?"

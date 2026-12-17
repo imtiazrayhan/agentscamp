@@ -19,7 +19,7 @@ color: "green"
 topics: ["rag-retrieval", "data-ml"]
 tags: ["document-processing", "pdf", "rag", "ocr", "parsing"]
 featured: false
-alternativeTo: ["marker", "unstructured", "llamaparse", "reducto"]
+alternativeTo: ["marker", "llamaparse", "reducto", "mistral-ocr", "unstructured", "qwen3-vl", "abbyy-finereader-pdf"]
 summary: "Docling is an MIT-licensed Python library that converts PDFs, Office files, HTML, images and audio into structured Markdown or JSON, keeping layout, reading order, tables, formulas and code. It runs locally, was started at IBM Research Zurich, is hosted by the LF AI & Data Foundation, and integrates with LangChain, LlamaIndex, Crew AI and Haystack."
 related: ["guide:how-rag-works", "guide:multimodal-rag-images-pdfs", "guide:vlm-ocr-documents", "guide:best-rag-frameworks-2026", "skill:multimodal-document-extractor"]
 faq:

@@ -20,7 +20,7 @@ sameAs:
   - "https://github.com/getsentry/toolkit"
   - "https://www.npmjs.com/package/@sentry/mcp-server"
 related: ["guide:best-mcp-servers-2026", "guide:claude-code-mcp-setup", "agent:debugger", "command:explain-error", "command:find-bug", "guide:claude-code-plugins"]
-alternativeTo: ["github-mcp-server", "postgres-mcp", "playwright-mcp"]
+alternativeTo: ["arize-phoenix", "opik", "braintrust"]
 summary: "Sentry MCP connects a coding agent to your Sentry data: it searches issues, errors, traces, logs and replays, reads stack traces, updates issues and can run Seer root-cause analysis. Use the hosted server at mcp.sentry.dev/mcp with OAuth, or run it locally with the Sentry CLI's sentry mcp command, which is also the route for self-hosted Sentry."
 faq:
   - q: "How do I add Sentry MCP to Claude Code?"

@@ -13,7 +13,7 @@ audience: ["developers"]
 tags: ["extension", "completion", "privacy"]
 featured: false
 related: ["tool:github-copilot", "tool:cody", "tool:continue"]
-alternativeTo: ["github-copilot", "cody", "continue", "tabby"]
+alternativeTo: ["github-copilot", "cody", "continue", "tabby", "augment-code", "cursor"]
 summary: "Tabnine is an AI coding assistant built around code privacy and governance: inline completions, in-editor chat, and agentic workflows that deploy as SaaS, in your VPC, on-premises, or air-gapped, with zero code retention. It offers LLMs from Anthropic, OpenAI, Google, Meta, Mistral, and others, and is paid-only from $39/user/month as of September 2026."
 faq:
   - q: "What is Tabnine?"

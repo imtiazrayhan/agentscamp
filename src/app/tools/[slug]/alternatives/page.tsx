@@ -12,6 +12,7 @@ import { buildPageMetadata } from "@/lib/seo/metadata";
 import { CollectionView } from "@/components/content/CollectionView";
 import { AlternativesTable } from "@/components/content/AlternativesTable";
 import { AlternativesList } from "@/components/content/AlternativesList";
+import { FaqSection } from "@/components/content/FaqSection";
 import { SponsorSlot } from "@/components/sponsors/SponsorSlot";
 
 type Params = Promise<{ slug: string }>;
@@ -28,9 +29,10 @@ export async function generateMetadata({
   const { slug } = await params;
   const c = toolAlternativesCollection(slug);
   if (!c) return {};
+  const editorial = ALTERNATIVES_EDITORIAL[slug];
   return buildPageMetadata({
     title: c.title,
-    description: c.description,
+    description: editorial?.description ?? c.description,
     path: `/tools/${slug}/alternatives`,
     noindex: c.noindex,
     // The parent tool's own accented card; this route has no colocated generator.
@@ -48,13 +50,15 @@ export default async function Page({ params }: { params: Params }) {
   // Only a roundup of this tool's own alternatives is its "full comparison";
   // any other guide (e.g. Copilot's roundup on Cursor's page) is just related.
   const ownRoundup = roundup && `-${roundup.slug}`.includes(`-${slug}-alternatives`);
+  const faq = editorial?.faq;
   return (
     <CollectionView
       title={c.title}
-      description={c.description}
+      description={editorial?.description ?? c.description}
       path={`/tools/${slug}/alternatives`}
       items={c.items}
       crumbs={c.crumbs}
+      faq={faq}
       intro={
         <>
           {roundup && (
@@ -90,7 +94,13 @@ export default async function Page({ params }: { params: Params }) {
           items={c.items}
           guides={guides}
           notes={editorial?.notes}
+          groups={editorial?.groups}
         />
+      }
+      after={
+        faq?.length ? (
+          <FaqSection faq={faq} heading={`${c.tool.title} alternatives FAQ`} />
+        ) : undefined
       }
     />
   );

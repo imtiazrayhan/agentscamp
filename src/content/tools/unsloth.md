@@ -4,8 +4,8 @@ title: "Unsloth"
 description: "An open-source library that makes LoRA/QLoRA fine-tuning of LLMs roughly 2x faster and far more memory-efficient, so you can fine-tune on a single GPU."
 url: "https://unsloth.ai"
 date: 2026-06-04
-updated: 2026-11-27
-reviewed: 2026-11-27
+updated: 2026-12-16
+reviewed: 2026-12-16
 pricing: "open-source"
 category: "sdk"
 repo: "https://github.com/unslothai/unsloth"
@@ -17,8 +17,8 @@ topics: ["mlops-ai-infra"]
 audience: ["ai-engineers"]
 tags: ["fine-tuning", "lora", "qlora", "llm", "open-source"]
 featured: false
-related: ["agent:finetuning-engineer", "skill:qlora-finetune-runner", "guide:finetune-dataset-prep", "tool:vllm"]
-alternativeTo: ["hugging-face", "together-ai", "fireworks-ai"]
+related: ["agent:finetuning-engineer", "skill:qlora-finetune-runner", "guide:finetune-dataset-prep", "tool:vllm", "tool:llama-factory", "tool:axolotl", "tool:trl"]
+alternativeTo: ["llama-factory", "axolotl", "trl", "mlx-lm", "verl", "hugging-face", "together-ai", "fireworks-ai", "modal", "adaption"]
 summary: "Unsloth is an open-source fine-tuning library (Apache-2.0 core) that trains open-weight models about 2x faster with around 70% less VRAM, so LoRA and QLoRA runs fit on one GPU or a free Colab notebook. It comes as a Python package, a web UI (Studio), and a desktop app, and exports to GGUF for local serving. About 80,000 GitHub stars as of November 2026."
 faq:
   - q: "What is Unsloth?"
@@ -106,4 +106,4 @@ Swap `model_name` for any model in Unsloth's Hugging Face catalog. `max_steps = 
 
 **Limits.** The speed and memory figures are the project's own, measured on its notebooks, so benchmark on your model and data before you plan around them. Unsloth handles training and local inference; it is not a production serving engine. The docs point multi-user deployments to [vLLM](/tools/vllm).
 
-Against the alternatives: the [Hugging Face](/tools/hugging-face) libraries (Transformers, PEFT, TRL) are what Unsloth builds on, and using them directly gives you the same adapters without Unsloth's optimizations or its opinions. [Together AI](/tools/together-ai) and [Fireworks AI](/tools/fireworks-ai) run fine-tuning as a managed service: you upload a dataset and get a hosted endpoint, with no GPU to manage and no local copy of the training loop. Pick Unsloth when you want the weights and the run on hardware you control. For the end-to-end decision and evaluation, use the [finetuning-engineer](/agents/data-ai/finetuning-engineer) agent. For side-by-side switching trade-offs, browse [Unsloth alternatives](/tools/unsloth/alternatives).
+Against the alternatives: on the open-source side, [LLaMA-Factory](/tools/llama-factory) covers 100+ LLMs/VLMs with an Apache-2.0 web UI (LlamaBoard) and optional Unsloth kernels, [Axolotl](/tools/axolotl) leads for YAML-driven multi-GPU DeepSpeed/FSDP recipes, [Hugging Face TRL](/tools/trl) is the underlying Python trainer library Unsloth wraps (with day-zero model support and `AsyncGRPOTrainer`), [MLX-LM](/tools/mlx-lm) runs MIT-licensed LoRA/QLoRA directly on Apple Silicon unified memory, and [verl](/tools/verl) handles distributed cluster RL (PPO/GRPO) with vLLM/SGLang rollouts. On the managed side, [Hugging Face](/tools/hugging-face), [Together AI](/tools/together-ai), [Fireworks AI](/tools/fireworks-ai), [Modal](/tools/modal), and [Adaption](/tools/adaption) eliminate GPU babysitting or automate dataset-to-checkpoint iteration. Pick Unsloth when you want fast single-GPU runs on hardware you control. For the end-to-end decision and evaluation, use the [finetuning-engineer](/agents/data-ai/finetuning-engineer) agent. For side-by-side switching trade-offs, browse [Unsloth alternatives](/tools/unsloth/alternatives).

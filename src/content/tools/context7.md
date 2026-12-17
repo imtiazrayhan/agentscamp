@@ -2,7 +2,8 @@
 name: "Context7"
 description: "Upstash's MCP server that pulls up-to-date, version-specific library documentation into your agent's context — the cure for hallucinated APIs."
 date: 2026-06-11
-updated: "2026-09-11"
+updated: "2026-12-16"
+reviewed: "2026-12-16"
 url: "https://context7.com"
 pricing: "freemium"
 category: "mcp"
@@ -19,7 +20,7 @@ sameAs:
   - "https://context7.com/docs"
   - "https://www.npmjs.com/package/@upstash/context7-mcp"
 related: ["guide:best-mcp-servers-2026", "guide:serena-vs-context7", "guide:best-mcp-servers-for-coding", "guide:claude-code-mcp-setup", "command:add-mcp-server", "tool:smithery", "agent:documentation-engineer", "guide:govern-mcp-servers"]
-alternativeTo: ["exa", "firecrawl", "jina-reader"]
+alternativeTo: ["ref-tools", "gitmcp", "deepwiki-mcp", "firecrawl", "jina-reader", "exa", "tavily"]
 summary: "Context7 (~62k GitHub stars as of September 2026) resolves a library name to its indexed docs and injects current, version-specific documentation and code examples into the model's context at query time. Two tools — resolve-library-id and query-docs — kill the 'trained on last year's API' failure mode. Hosted at mcp.context7.com or local via npx."
 faq:
   - q: "What does Context7 actually do?"

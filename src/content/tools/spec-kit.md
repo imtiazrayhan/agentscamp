@@ -19,7 +19,7 @@ sameAs:
   - "https://github.com/github/spec-kit"
   - "https://github.github.io/spec-kit/"
 related: ["guide:spec-driven-development", "guide:vibe-coding-guide", "command:plan-feature", "command:breakdown-task", "tool:claude-code", "tool:github-copilot"]
-alternativeTo: ["claude-code", "codex-cli", "aider", "opencode"]
+alternativeTo: ["taskmaster", "claude-code", "codex-cli", "opencode", "aider"]
 summary: "Spec Kit (GitHub, MIT, about 152k stars as of November 2026) productized spec-driven development: specify init scaffolds a project, then /speckit.constitution, .specify, .plan, .tasks, .implement and .converge walk your coding agent through the pipeline, each phase emitting a markdown artifact that feeds the next. It works with 40+ agent integrations."
 faq:
   - q: "What is Spec Kit?"

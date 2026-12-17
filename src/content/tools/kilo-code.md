@@ -11,10 +11,7 @@ os:
   - macOS
   - Windows
   - Linux
-alternativeTo:
-  - "cline"
-  - "roo-code"
-  - "cursor"
+alternativeTo: ["cline", "continue", "augment-code", "cody", "cursor", "trae", "roo-code"]
 sameAs:
   - "https://github.com/Kilo-Org/kilocode"
   - "https://marketplace.visualstudio.com/items?itemName=kilocode.Kilo-Code"

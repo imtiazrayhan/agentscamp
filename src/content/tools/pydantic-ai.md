@@ -15,7 +15,7 @@ topics: ["ai-agents-systems"]
 audience: ["ai-engineers"]
 tags: ["agents", "framework", "python", "type-safety", "pydantic"]
 featured: false
-alternativeTo: ["langchain", "crewai", "openai-agents-sdk"]
+alternativeTo: ["langchain", "langgraph", "crewai", "openai-agents-sdk", "google-adk", "claude-agent-sdk", "agno", "dspy"]
 sameAs:
   - "https://github.com/pydantic/pydantic-ai"
   - "https://pydantic.dev/docs/ai/overview/"

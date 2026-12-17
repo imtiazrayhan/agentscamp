@@ -16,7 +16,7 @@ color: "pink"
 topics: ["mlops-ai-infra", "multimodal-ai"]
 tags: ["inference", "image", "video", "diffusion", "generative-media"]
 featured: false
-alternativeTo: ["replicate", "modal", "baseten", "together-ai", "fireworks-ai"]
+alternativeTo: ["replicate", "modal", "baseten", "together-ai", "fireworks-ai", "hugging-face"]
 related: ["guide:deploying-llms-to-production", "guide:self-host-vs-api-llm", "guide:best-llm-inference-providers-2026", "guide:where-to-rent-nvidia-b300-gpus", "guide:how-to-generate-ai-videos-with-mcp", "guide:best-mcp-servers-for-video-editing", "guide:add-image-understanding-to-your-app", "guide:vision-language-models-compared-2026"]
 summary: "fal is a generative-media and GPU inference cloud. It serves 1,000+ image, video, audio, and 3D models through one pay-per-output API with client SDKs, plus fal Serverless for autoscaling custom Docker, vLLM, or SGLang deployments on H100, H200, and B200 GPUs and fal Compute for dedicated H100 SXM instances with SSH."
 faq:

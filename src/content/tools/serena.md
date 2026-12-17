@@ -3,8 +3,8 @@ name: "Serena"
 title: "Serena"
 description: "An MCP toolkit that gives coding agents IDE-grade powers — symbol-level retrieval and editing via language servers, across 40+ languages."
 date: 2026-06-11
-updated: 2026-11-27
-reviewed: 2026-11-27
+updated: 2026-12-16
+reviewed: 2026-12-16
 url: "https://oraios.github.io/serena"
 pricing: "open-source"
 category: "mcp"
@@ -19,7 +19,7 @@ featured: false
 sameAs:
   - "https://pypi.org/project/serena-agent/"
 related: ["guide:best-mcp-servers-2026", "guide:serena-vs-context7", "guide:best-mcp-servers-for-coding", "guide:claude-code-mcp-setup", "agent:refactoring-specialist", "skill:dead-code-finder", "command:extract-function", "tool:claude-code"]
-alternativeTo: ["claude-context", "context7", "claude-code", "aider"]
+alternativeTo: ["claude-context", "repomix", "desktop-commander", "claude-code", "aider", "crush", "opencode"]
 summary: "Serena is an MCP server that gives coding agents symbol-level tools backed by language servers: find a symbol, list its references, replace its body, rename it, across 40+ languages. Version 2.0 in October 2026 moved the application from MIT to GPL-3.0-or-later and added a REPL interface where one tool runs Python against Serena's operations."
 faq:
   - q: "What does Serena add that Claude Code doesn't have?"

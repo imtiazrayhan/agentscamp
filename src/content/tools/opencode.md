@@ -14,7 +14,7 @@ color: "green"
 topics: ["coding-languages"]
 tags: ["cli", "agent", "terminal", "open-source", "byo-model"]
 featured: true
-alternativeTo: ["claude-code", "codex-cli", "gemini-cli", "aider"]
+alternativeTo: ["claude-code", "codex-cli", "gemini-cli", "aider", "crush", "qwen-code", "goose"]
 sameAs:
   - "https://github.com/anomalyco/opencode"
   - "https://opencode.ai/docs/"

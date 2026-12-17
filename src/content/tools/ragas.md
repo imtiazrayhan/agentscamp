@@ -16,7 +16,7 @@ topics: ["llm-evals", "rag-retrieval"]
 audience: ["ai-engineers"]
 tags: ["evals", "rag", "retrieval", "open-source", "python"]
 featured: false
-alternativeTo: ["deepeval", "promptfoo", "braintrust", "arize-phoenix"]
+alternativeTo: ["deepeval", "promptfoo", "braintrust", "arize-phoenix", "opik", "langsmith"]
 summary: "Ragas is an Apache-2.0 Python library for scoring RAG pipelines. Metrics such as faithfulness, context precision and context recall show whether a bad answer came from retrieval or from generation, and several need no hand-written reference answer. Install with pip install ragas; most metrics call an LLM as judge, so each run costs tokens."
 related: ["tool:deepeval", "guide:best-llm-eval-tools-2026", "guide:how-rag-works", "agent:rag-pipeline-engineer", "tool:langfuse"]
 faq:

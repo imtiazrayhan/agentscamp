@@ -15,7 +15,7 @@ color: "yellow"
 topics: ["mcp"]
 tags: ["mcp", "chrome", "browser", "debugging", "performance", "automation"]
 featured: false
-alternativeTo: ["playwright-mcp", "browserbase", "stagehand", "browser-use"]
+alternativeTo: ["playwright-mcp", "browserbase", "stagehand", "browser-use", "skyvern"]
 sameAs:
   - "https://www.npmjs.com/package/chrome-devtools-mcp"
 related: ["guide:best-mcp-servers-2026", "guide:playwright-mcp-vs-chrome-devtools-mcp", "guide:best-mcp-servers-for-browser-automation", "guide:claude-code-mcp-setup", "tool:playwright-mcp", "agent:performance-engineer", "agent:accessibility-auditor", "agent:debugger"]

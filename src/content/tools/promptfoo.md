@@ -17,7 +17,7 @@ topics: ["llm-evals", "ai-safety-security"]
 audience: ["ai-engineers"]
 tags: ["evals", "testing", "red-teaming", "security", "open-source", "cli"]
 featured: false
-alternativeTo: ["deepeval"]
+alternativeTo: ["deepeval", "ragas", "braintrust", "arize-phoenix", "opik", "langsmith"]
 summary: "promptfoo is an MIT-licensed CLI for evaluating LLM prompts and models from a YAML config, with a red-teaming mode that generates attacks such as prompt injections and jailbreaks against your app. Evals run locally and drop into CI. The company joined OpenAI in March 2026 and says the tool stays open source; paid editions add team features."
 related: ["guide:best-llm-eval-tools-2026", "tool:deepeval", "agent:llm-evaluation-engineer", "guide:defending-prompt-injection", "command:red-team-llm"]
 faq:

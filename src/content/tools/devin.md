@@ -13,7 +13,7 @@ audience: ["developers", "ai-engineers"]
 tags: ["autonomous", "agent", "cloud"]
 featured: false
 related: ["tool:claude-code", "tool:goose", "tool:amp"]
-alternativeTo: ["openhands", "swe-agent", "amp", "goose", "claude-code"]
+alternativeTo: ["openhands", "claude-code", "factory", "jules", "amp", "goose", "swe-agent", "replit-agent"]
 summary: "Devin is Cognition's autonomous AI software engineer. You hand it a task — a bug, refactor, or ticket — and it works unattended in a sandboxed cloud VM with an editor, terminal, and browser, then opens a pull request you review. Trigger it from Slack, Teams, or Linear, run sessions in parallel, and pay through usage quotas plus prepaid on-demand credits."
 faq:
   - q: "What is Devin?"

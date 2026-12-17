@@ -15,7 +15,7 @@ topics: ["llm-evals"]
 audience: ["ai-engineers", "devops"]
 tags: ["observability", "tracing", "evals", "monitoring"]
 featured: false
-alternativeTo: ["langfuse", "arize-phoenix", "braintrust"]
+alternativeTo: ["langfuse", "arize-phoenix", "braintrust", "opik", "weave", "helicone"]
 summary: "LangSmith is LangChain's commercial platform for tracing, evaluating and monitoring LLM apps and agents, and it works with or without LangChain. The free Developer plan covers one seat and 5,000 base traces a month; Plus is $39 per seat as of November 2026. Base traces are kept 14 days, and self-hosting is reserved for the Enterprise plan."
 related: ["tool:langfuse", "tool:arize-phoenix", "guide:best-llm-eval-tools-2026", "agent:llm-observability-engineer"]
 faq:

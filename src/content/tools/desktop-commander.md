@@ -4,6 +4,8 @@ title: "Desktop Commander"
 seoTitle: "Desktop Commander MCP: Terminal and File Editing for Claude"
 description: "MIT-licensed MCP server that gives Claude Desktop and other MCP clients terminal control, file system search, and diff-based file editing."
 date: "2026-09-11"
+updated: "2026-12-16"
+reviewed: "2026-12-16"
 url: "https://desktopcommander.app/"
 pricing: "open-source"
 category: "mcp"
@@ -17,8 +19,8 @@ tags: ["mcp", "terminal", "filesystem", "file-editing", "claude-desktop"]
 featured: false
 sameAs:
   - "https://github.com/wonderwhy-er/DesktopCommanderMCP"
-related: ["tool:claude-code", "tool:serena", "tool:claude", "guide:best-mcp-servers-2026", "guide:claude-code-mcp-setup", "guide:govern-mcp-servers"]
-alternativeTo: ["claude-code", "serena"]
+related: ["tool:filesystem-mcp", "tool:claude-code", "tool:serena", "tool:goose", "tool:claude", "guide:best-mcp-servers-2026", "guide:claude-code-mcp-setup", "guide:govern-mcp-servers"]
+alternativeTo: ["filesystem-mcp", "serena", "claude-code", "goose", "codex-cli", "opencode", "aider", "claude-cowork", "warp"]
 summary: "Desktop Commander is an MIT-licensed MCP server that gives Claude terminal control, file system search, and diff-based file editing. Built on the MCP Filesystem Server with extra search-and-replace editing, it turns a chat client like Claude Desktop into something closer to a coding agent. It installs through npx and needs Node.js 18 or newer."
 faq:
   - q: "What does Desktop Commander add to Claude Code?"
@@ -36,7 +38,7 @@ faq:
 - **Terminal control** — Claude can run commands in your shell, the first capability the repo's own description lists.
 - **File system search** — the agent can search across your directories instead of waiting for you to paste paths.
 - **Diff-based editing** — targeted search-and-replace edits rather than whole-file rewrites, which keeps each change small and easy to review.
-- **Built on the MCP Filesystem Server** — the README describes it as that server plus additional search-and-replace editing.
+- **Built on the [MCP Filesystem Server](/tools/filesystem-mcp)** — the README describes it as that server plus additional search-and-replace editing.
 - **More than one way to run it** — the npx package is a local server, and the README also lists a separate Desktop Commander App for macOS and Windows (in beta as of September 2026) and a Remote MCP at `mcp.desktopcommander.app`.
 - **MIT and very active** — v0.2.50 shipped on September 9, 2026, and the repo has about 9.5k GitHub stars as of September 2026.
 

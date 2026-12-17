@@ -142,6 +142,8 @@ export function CollectionView({
   intro,
   banner,
   list,
+  after,
+  faq,
   totalCount,
   typeTotals,
 }: {
@@ -153,6 +155,10 @@ export function CollectionView({
   intro?: React.ReactNode;
   banner?: React.ReactNode;
   list?: React.ReactNode;
+  /** Optional content rendered below the list (e.g. visible FaqSection paired 1:1 with `faq`). */
+  after?: React.ReactNode;
+  /** Optional FAQ entries emitted as FAQPage JSON-LD inside the connected @graph. */
+  faq?: { q: string; a: string }[];
   /** True uncapped total when `items` is a capped render slice (e.g. role paths). */
   totalCount?: number;
   /** True uncapped per-type breakdown for the header snapshot card. */
@@ -178,6 +184,7 @@ export function CollectionView({
               items,
               crumbs,
               lastModified: latestDate(items),
+              faq,
             }),
           ),
         }}
@@ -216,6 +223,8 @@ export function CollectionView({
           <CollectionFilterGrid items={cardItems} mixedTypes={mixedTypes} />
         </>
       )}
+
+      {after}
     </div>
   );
 }

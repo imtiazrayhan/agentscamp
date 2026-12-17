@@ -15,7 +15,7 @@ topics: ["rag-retrieval"]
 audience: ["ai-engineers"]
 tags: ["rag", "data-framework", "documents", "python", "llm"]
 featured: false
-alternativeTo: ["langchain"]
+alternativeTo: ["langchain", "langgraph", "chonkie", "dspy", "mastra", "pydantic-ai"]
 sameAs:
   - "https://github.com/run-llama/llama_index"
   - "https://developers.llamaindex.ai"

@@ -17,7 +17,7 @@ topics: ["mlops-ai-infra", "llm-app-dev"]
 audience: ["ai-engineers"]
 tags: ["inference", "gpu", "deployment", "autoscaling", "truss", "mlops"]
 featured: false
-alternativeTo: ["modal", "replicate", "together-ai", "fireworks-ai"]
+alternativeTo: ["modal", "replicate", "together-ai", "fireworks-ai", "fal", "groq", "cerebras", "applied-compute"]
 summary: "Baseten runs ML and LLM models in production. You describe a model in a Truss config, run truss push, and get an autoscaling GPU endpoint that can scale to zero. Dedicated deployments bill per minute of GPU time, from a T4 to a B200, and per-token Model APIs cover popular open models. It suits teams serving their own or fine-tuned models."
 related: ["guide:deploying-llms-to-production", "guide:self-host-vs-api-llm", "skill:cold-start-optimizer", "guide:llm-cost-latency-engineering"]
 faq:

@@ -16,7 +16,7 @@ topics: ["mcp", "ai-agents-systems"]
 audience: ["developers", "ai-engineers"]
 tags: ["composio", "mcp", "mcp-gateway", "oauth", "integrations", "agents"]
 featured: false
-alternativeTo: ["docker-mcp-toolkit", "zapier-agents", "portkey"]
+alternativeTo: ["docker-mcp-toolkit", "portkey", "litellm", "zapier-agents", "n8n", "lindy"]
 sameAs:
   - "https://github.com/ComposioHQ"
   - "https://x.com/composio"

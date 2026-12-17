@@ -14,7 +14,7 @@ color: "orange"
 topics: ["coding-languages"]
 audience: ["developers"]
 tags: ["vscode", "open-source"]
-alternativeTo: ["cline", "kilo-code", "continue", "cursor"]
+alternativeTo: ["cline", "kilo-code", "continue", "augment-code", "cody", "cursor"]
 related: ["tool:cline", "tool:kilo-code", "tool:continue", "guide:ai-coding-agents-cli-2026"]
 summary: "Roo Code was an Apache-2.0 AI coding agent for VS Code, forked from Cline and known for its modes: Code, Architect, Ask, Debug and custom ones. Roo Code, Inc. shut the extension down on May 15, 2026 and archived the repository; the last release is v3.54.0. The README points users to ZooCode, a community fork, and to Cline."
 faq:

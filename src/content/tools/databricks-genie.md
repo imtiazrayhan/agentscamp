@@ -12,7 +12,7 @@ topics: ["ai-at-work", "data-ml", "mlops-ai-infra"]
 audience: ["analysts"]
 tags: ["conversational-analytics", "text-to-sql", "unity-catalog", "semantic-layer", "databricks"]
 featured: false
-alternativeTo: ["thoughtspot-spotter", "hex"]
+alternativeTo: ["hex", "thoughtspot-spotter", "vanna", "deepnote", "julius", "pandasai"]
 sameAs: ["https://docs.databricks.com/aws/en/genie/"]
 related: ["guide:claude-for-data-analysis", "guide:best-ai-tools-for-data-analysts-2026", "guide:best-text-to-sql-tools-2026", "tool:thoughtspot-spotter", "tool:hex", "glossary:conversational-analytics", "glossary:semantic-layer"]
 keywords: ["Databricks Genie", "Genie Agents", "AI/BI Genie", "Unity Catalog", "conversational analytics"]

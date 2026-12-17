@@ -12,7 +12,7 @@ repo: "https://github.com/lancedb/lancedb"
 license: "Apache-2.0"
 sameAs: ["https://github.com/lancedb/lancedb", "https://docs.lancedb.com"]
 os: ["Linux", "macOS", "Windows"]
-alternativeTo: ["chroma", "qdrant", "pgvector"]
+alternativeTo: ["chroma", "qdrant", "pgvector", "turbopuffer", "milvus", "pinecone", "weaviate"]
 color: "pink"
 topics: ["rag-retrieval", "data-ml"]
 audience: ["ai-engineers"]

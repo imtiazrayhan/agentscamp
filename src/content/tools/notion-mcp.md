@@ -18,7 +18,7 @@ sameAs:
   - "https://www.notion.com/blog/notions-hosted-mcp-server-an-inside-look"
   - "https://github.com/makenotion/notion-mcp-server"
 related: ["guide:best-mcp-servers-2026", "guide:claude-code-mcp-setup", "skill:adr-writer", "skill:readme-generator", "tool:linear-mcp", "guide:govern-mcp-servers"]
-alternativeTo: ["linear-mcp", "slack-mcp", "context7", "github-mcp-server"]
+alternativeTo: ["atlassian-mcp", "linear-mcp"]
 summary: "Notion MCP is Notion's hosted server at mcp.notion.com/mcp. An agent can search the workspace, read and edit pages in Markdown, manage databases, comments, files and calendars, and use Notion Skills. It works on every plan through OAuth; MCP tokens, connected-source search and unlimited SQL queries need Business or Enterprise."
 faq:
   - q: "How do I connect Notion to Claude Code?"

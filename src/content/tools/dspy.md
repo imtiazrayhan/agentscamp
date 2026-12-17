@@ -17,7 +17,7 @@ topics: ["workflow-prompting"]
 audience: ["ai-engineers"]
 tags: ["prompt-optimization", "framework", "open-source", "python", "stanford"]
 featured: false
-alternativeTo: ["langchain", "baml", "pydantic-ai"]
+alternativeTo: ["baml", "instructor", "pydantic-ai", "langchain", "llamaindex"]
 summary: "DSPy, from Stanford NLP, lets you build LLM pipelines as Python code instead of prompt strings. You declare each step as a typed signature, compose modules like ChainOfThought and ReAct, then run an optimizer (BootstrapFewShot, MIPROv2, GEPA) that tunes instructions and few-shot examples against your metric. Change models and you recompile."
 related: ["guide:dspy-prompt-optimization", "guide:prompting-techniques-2026", "skill:prompt-optimizer"]
 faq:

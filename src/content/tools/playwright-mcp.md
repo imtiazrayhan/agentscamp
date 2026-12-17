@@ -14,7 +14,7 @@ audience: ["developers"]
 tags: ["mcp", "browser", "testing", "automation"]
 featured: false
 related: ["tool:claude-code", "agent:test-engineer", "guide:playwright-mcp-vs-chrome-devtools-mcp", "guide:best-mcp-servers-for-browser-automation"]
-alternativeTo: ["chrome-devtools-mcp", "browser-use", "stagehand", "skyvern"]
+alternativeTo: ["chrome-devtools-mcp", "browserbase", "stagehand", "browser-use", "skyvern"]
 summary: "Playwright MCP is Microsoft's open-source MCP server that lets AI agents drive a real browser via Playwright. It acts on the accessibility tree rather than screenshots, so interactions are deterministic, token-efficient, and need no vision model — navigation, clicks, forms, tabs, and console/network inspection across Chromium, Firefox, and WebKit."
 faq:
   - q: "What is Playwright MCP?"

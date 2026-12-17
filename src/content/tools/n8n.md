@@ -14,7 +14,7 @@ color: "orange"
 topics: ["ai-agents-systems"]
 tags: ["automation", "workflows", "agents", "integrations", "low-code"]
 featured: false
-alternativeTo: ["dify"]
+alternativeTo: ["dify", "lindy", "zapier-agents", "flowise"]
 sameAs:
   - "https://github.com/n8n-io/n8n"
   - "https://docs.n8n.io"

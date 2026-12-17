@@ -18,7 +18,7 @@ sameAs:
   - "https://github.com/run-llama/llama-parse-py"
   - "https://developers.llamaindex.ai/llamaparse/parse/"
   - "https://cloud.llamaindex.ai"
-alternativeTo: ["unstructured", "reducto", "docling", "marker"]
+alternativeTo: ["reducto", "unstructured", "docling", "marker", "mistral-ocr", "abbyy-finereader-pdf"]
 related: ["guide:how-rag-works", "guide:best-rag-frameworks-2026", "guide:multimodal-rag-images-pdfs", "skill:chunking-strategy-optimizer", "skill:multimodal-document-extractor"]
 summary: "LlamaParse is LlamaIndex's hosted document-processing platform. Its Parse product converts PDFs, scans, Office files and images into Markdown, text or JSON, keeping tables and reading order, in four tiers from Fast to Agentic Plus. Extract, Classify and Split sit beside it. Every account gets 10,000 free credits a month, and a page costs 1 to 25 credits."
 faq:

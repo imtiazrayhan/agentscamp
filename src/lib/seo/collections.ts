@@ -347,28 +347,24 @@ export function toolAlternativesCollection(
   slug: string,
 ): (Collection & { tool: ToolItem; items: ToolItem[] }) | null {
   const all = tools();
-  const tool = all.find((t) => t.slug === slug);
+  const bySlug = new Map(all.map((t) => [t.slug, t]));
+  const tool = bySlug.get(slug);
   if (!tool) return null;
+  // Direct curated substitutes only (`tool.alternativeTo`). Blind reverse-match
+  // union previously leaked unrelated tools across mega-categories (e.g.
+  // sequential-thinking-mcp onto context7, sentry-mcp onto playwright-mcp).
+  // Preserves author-curated order, moving deprecated tools to the end.
   const seen = new Set<string>([slug]);
   const alts: ToolItem[] = [];
-  for (const t of all) {
-    if (seen.has(t.slug)) continue;
-    const related =
-      t.alternativeTo.includes(slug) ||
-      tool.alternativeTo.includes(t.slug);
-    if (related) {
-      alts.push(t);
-      seen.add(t.slug);
-    }
+  for (const targetSlug of tool.alternativeTo) {
+    if (seen.has(targetSlug)) continue;
+    const match = bySlug.get(targetSlug);
+    if (!match) continue;
+    alts.push(match);
+    seen.add(targetSlug);
   }
-  // Direct alternatives (listed in tool.alternativeTo) before reverse matches;
-  // same category first within each; deprecated tools last of all. Stable sort
-  // keeps loader order for ties.
-  const rank = (t: ToolItem) =>
-    (t.deprecated ? 4 : 0) +
-    (tool.alternativeTo.includes(t.slug) ? 0 : 2) +
-    (t.category === tool.category ? 0 : 1);
-  alts.sort((a, b) => rank(a) - rank(b));
+  alts.sort((a, b) => Number(a.deprecated) - Number(b.deprecated));
+  const activeCount = alts.filter((t) => !t.deprecated).length;
   return {
     tool,
     title: `${tool.title} Alternatives`,
@@ -380,7 +376,7 @@ export function toolAlternativesCollection(
       { label: tool.title, href: tool.href },
       { label: "Alternatives" },
     ],
-    noindex: !isAlternativeIndexable(slug, alts.length),
+    noindex: tool.noindex || !isAlternativeIndexable(slug, activeCount),
   };
 }
 

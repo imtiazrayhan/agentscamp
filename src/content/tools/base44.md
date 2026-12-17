@@ -14,7 +14,7 @@ topics: ["ai-at-work", "workflow-prompting"]
 audience: ["founders"]
 tags: ["app-builder", "no-code", "vibe-coding", "wix", "founders"]
 featured: false
-alternativeTo: ["lovable", "bolt", "softr"]
+alternativeTo: ["lovable", "bolt", "emergent", "softr", "v0", "replit-agent", "bubble"]
 sameAs: ["https://docs.base44.com"]
 related: ["guide:base44-vs-lovable", "guide:best-ai-app-builders-2026", "guide:claude-code-for-non-developers", "tool:lovable", "tool:emergent", "glossary:ai-app-builder"]
 keywords: ["Base44", "AI app builder", "Wix Base44", "no-code app builder", "vibe coding"]

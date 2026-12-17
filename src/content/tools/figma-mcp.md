@@ -18,7 +18,7 @@ sameAs:
   - "https://help.figma.com/hc/en-us/articles/32132100833559-Guide-to-the-Figma-MCP-server"
   - "https://github.com/figma/mcp-server-guide"
 related: ["guide:best-mcp-servers-2026", "guide:claude-code-mcp-setup", "guide:claude-code-plugins", "agent:frontend-developer", "agent:react-specialist", "command:new-component"]
-alternativeTo: ["lovable", "bolt"]
+alternativeTo: ["figma-make", "claude-design", "stitch", "v0", "lovable", "bolt"]
 summary: "Figma's official MCP server gives agents the structure of a design rather than a picture of it: layout, components, variables and Code Connect mappings to your real components. The hosted remote server at mcp.figma.com/mcp also writes back to the canvas. Read calls are rate-limited by plan and seat, from 20 a month on Starter to 600 a day on Enterprise."
 faq:
   - q: "What does the Figma MCP server give a coding agent?"

@@ -15,7 +15,7 @@ topics: ["ai-agents-systems"]
 audience: ["ai-engineers"]
 tags: ["browser-agents", "rpa", "automation", "workflows"]
 featured: false
-alternativeTo: ["browser-use", "stagehand"]
+alternativeTo: ["browser-use", "stagehand", "playwright-mcp", "browserbase", "claude-for-chrome"]
 sameAs:
   - "https://github.com/Skyvern-AI/skyvern"
   - "https://app.skyvern.com"

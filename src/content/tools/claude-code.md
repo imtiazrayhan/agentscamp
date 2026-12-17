@@ -14,7 +14,7 @@ color: "orange"
 topics: ["workflow-prompting"]
 tags: ["cli", "agent", "anthropic"]
 featured: true
-alternativeTo: ["codex-cli", "aider", "gemini-cli", "cursor", "amp"]
+alternativeTo: ["codex-cli", "opencode", "aider", "gemini-cli", "cursor", "amp", "cline", "devin", "goose", "crush", "qwen-code", "factory", "jules"]
 summary: "Claude Code is Anthropic's agentic coding tool: it reads your codebase, edits files, runs commands and iterates on test output. It runs in the terminal, VS Code, JetBrains, a desktop app and the browser, and extends through CLAUDE.md, skills, subagents, hooks, MCP and plugins. It needs a paid Claude plan, a Console account or a cloud provider."
 faq:
   - q: "How much does Claude Code cost?"

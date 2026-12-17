@@ -30,12 +30,15 @@ export const INDEXABLE_GLOSSARY_SLUGS = new Set<string>([
   "eval-dataset",
 ]);
 
+/** Minimum active (non-deprecated) curated substitutes before `/tools/[slug]/alternatives` is indexed. */
+export const MIN_ALTERNATIVES_INDEXABLE = 5;
+
 /**
  * Tool slugs whose `/tools/[slug]/alternatives` page is eligible for indexing
- * (still requires >= 2 alternatives). Gated to proven click winners from GSC
- * (all 53 slugs with >= 2 clicks over Sep–Dec 2026) plus core coding-agent and
- * AI-infra flagships, keeping ~170+ zero-click templated alternatives pages out
- * of the index while preserving ~98% of organic alternatives clicks.
+ * (still requires >= MIN_ALTERNATIVES_INDEXABLE active curated substitutes).
+ * Gated to proven click winners from GSC (all 53 slugs with >= 2 clicks over
+ * Sep–Dec 2026) plus core coding-agent and AI-infra flagships, keeping thin or
+ * zero-click templated alternatives pages out of the index.
  */
 export const INDEXABLE_ALTERNATIVE_SLUGS = new Set<string>([
   // Top click-earning /alternatives pages (GSC Sep–Dec 2026, >= 2 clicks)
@@ -157,5 +160,5 @@ export function isItemIndexable(item: ContentItem): boolean {
 
 /** Whether `/tools/[slug]/alternatives` should be indexed and in sitemap.xml. */
 export function isAlternativeIndexable(slug: string, altCount: number): boolean {
-  return altCount >= 2 && INDEXABLE_ALTERNATIVE_SLUGS.has(slug);
+  return altCount >= MIN_ALTERNATIVES_INDEXABLE && INDEXABLE_ALTERNATIVE_SLUGS.has(slug);
 }

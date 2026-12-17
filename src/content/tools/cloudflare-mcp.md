@@ -3,8 +3,8 @@ name: "Cloudflare MCP"
 title: "Cloudflare MCP"
 description: "Cloudflare's official MCP servers — a Code Mode server covering 2,500 API endpoints in ~1k tokens, plus hosted product servers for docs, containers and browser."
 date: 2026-06-11
-updated: 2026-11-27
-reviewed: 2026-11-27
+updated: 2026-12-16
+reviewed: 2026-12-16
 url: "https://developers.cloudflare.com/agents/model-context-protocol/cloudflare/servers-for-cloudflare/"
 pricing: "free"
 category: "mcp"
@@ -20,8 +20,8 @@ sameAs:
   - "https://github.com/cloudflare/mcp-server-cloudflare"
   - "https://github.com/cloudflare/mcp"
   - "https://blog.cloudflare.com/code-mode-mcp/"
-related: ["guide:best-mcp-servers-2026", "guide:claude-code-mcp-setup", "guide:claude-code-plugins", "agent:devops-engineer", "agent:cloud-architect", "guide:deploy-remote-mcp-server"]
-alternativeTo: ["github-mcp-server", "supabase-mcp", "sentry-mcp"]
+related: ["guide:best-mcp-servers-2026", "guide:claude-code-mcp-setup", "guide:claude-code-plugins", "agent:devops-engineer", "agent:cloud-architect", "guide:deploy-remote-mcp-server", "guide:best-mcp-servers-for-devops"]
+alternativeTo: ["aws-mcp", "azure-mcp", "gcp-mcp", "vercel-mcp", "netlify-mcp", "docker-mcp-toolkit", "composio", "portkey", "litellm", "fastmcp", "modal", "e2b", "daytona", "vercel-sandbox"]
 summary: "Cloudflare's main MCP server, at mcp.cloudflare.com/mcp, covers the whole Cloudflare API (over 2,500 endpoints) in about 1,000 tokens: the agent writes JavaScript against the API spec and the code runs server-side. Cloudflare recommends it for most uses and keeps a few product servers (docs, containers, Browser Run); ten older ones are deprecated."
 faq:
   - q: "How do I add Cloudflare's MCP server to Claude Code?"
@@ -100,4 +100,4 @@ Trade-offs to weigh:
 - **Token rules.** Account tokens need Account Resources: Read, and tokens with Client IP Address Filtering are not supported.
 - **Hosted only.** There is no local stdio option for the API server; you connect to Cloudflare's endpoint.
 
-Cloudflare's server is not interchangeable with other vendors' servers, since each one fronts its own platform, but the design choices differ in ways that matter when you pick a stack. The [Supabase MCP server](/tools/supabase-mcp) exposes typed tools for a Postgres-centered backend, the [GitHub MCP server](/tools/github-mcp-server) does the same for repositories and pull requests, and [Sentry MCP](/tools/sentry-mcp) covers production errors. Many setups pair one of those with Cloudflare's server rather than choosing between them. For the general mechanics of adding remote servers, see [Adding MCP Servers to Claude Code](/guides/mcp/claude-code-mcp-setup). For side-by-side switching trade-offs, browse [Cloudflare MCP alternatives](/tools/cloudflare-mcp/alternatives).
+Cloudflare's server is not interchangeable with complementary stack servers like [Supabase MCP](/tools/supabase-mcp) (Postgres/backend data), [GitHub MCP](/tools/github-mcp-server) (repos and PRs), or [Sentry MCP](/tools/sentry-mcp) (production error triage) — most teams pair those alongside Cloudflare. Its actual substitutes split into three categories: competing cloud-provider servers ([AWS MCP](/tools/aws-mcp), [Azure MCP Server](/tools/azure-mcp), [Google Cloud MCP](/tools/gcp-mcp), [Vercel MCP](/tools/vercel-mcp), and [Netlify MCP](/tools/netlify-mcp)), MCP and AI gateways ([Docker MCP Toolkit](/tools/docker-mcp-toolkit), [Composio](/tools/composio), [Portkey](/tools/portkey), and [LiteLLM](/tools/litellm)), and custom MCP hosting or sandboxed code-execution runtimes ([FastMCP](/tools/fastmcp), [Modal](/tools/modal), [E2B](/tools/e2b), [Daytona](/tools/daytona), and [Vercel Sandbox](/tools/vercel-sandbox)). For the general mechanics of adding remote servers, see [Adding MCP Servers to Claude Code](/guides/mcp/claude-code-mcp-setup). For side-by-side switching trade-offs across all three groups, browse [Cloudflare MCP alternatives](/tools/cloudflare-mcp/alternatives).

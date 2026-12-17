@@ -13,7 +13,7 @@ topics: ["workflow-prompting", "ai-agents-systems"]
 audience: ["developers"]
 tags: ["junie", "jetbrains", "coding-agent", "jetbrains-air", "cli", "code-review"]
 featured: false
-alternativeTo: ["github-copilot", "cursor", "claude-code", "windsurf"]
+alternativeTo: ["github-copilot", "cursor", "claude-code", "windsurf", "codex-cli", "augment-code"]
 sameAs: ["https://github.com/JetBrains/junie", "https://x.com/jetbrains", "https://www.linkedin.com/company/jetbrains/"]
 related: ["tool:claude-code", "tool:github-copilot", "tool:cursor", "tool:windsurf", "guide:best-claude-code-alternatives-2026", "guide:best-github-copilot-alternatives-2026", "guide:ai-code-review-workflow", "glossary:coding-agent"]
 keywords: ["Junie", "JetBrains Junie", "Junie plugin", "Junie CLI", "JetBrains Air", "Junie Lite"]

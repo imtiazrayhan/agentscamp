@@ -18,20 +18,79 @@ export interface AlternativePick {
   note: string;
 }
 
+export interface AlternativeGroup {
+  /** URL anchor slug (e.g. "cloud-mcps"). */
+  id: string;
+  /** Short category heading (e.g. "Cloud MCPs"). */
+  title: string;
+  /** One-sentence explanation of when this substitute category applies. */
+  description: string;
+  /** Ordered tool slugs in this group (each must resolve in `toolAlternativesCollection(slug).items`). */
+  slugs: string[];
+}
+
+export interface AlternativeFaqEntry {
+  q: string;
+  a: string;
+}
+
 export interface AlternativesEditorial {
+  /** Optional custom page/meta description override (70–160 chars recommended). */
+  description?: string;
   /** Why developers look beyond this tool — concrete trade-offs, not filler. */
   whySwitch: string;
   /** Ordered quick-pick verdicts rendered above the comparison table. */
   picks: AlternativePick[];
   /** Optional per-alternative switching notes shown in AlternativesList. */
   notes?: Record<string, string>;
+  /** Optional substitute-category grouping for multi-job tools (e.g. cloudflare-mcp). */
+  groups?: AlternativeGroup[];
+  /** Optional FAQ rendered visibly alongside FAQPage JSON-LD (1:1 parity). */
+  faq?: AlternativeFaqEntry[];
 }
 
 export const ALTERNATIVES_EDITORIAL: Record<string, AlternativesEditorial> = {
   "desktop-commander": {
+    description:
+      "9 Desktop Commander alternatives for local file and shell access — safer read-only MCPs, LSP symbol editors, native CLI agents, and AI terminals.",
     whySwitch:
-      "Desktop Commander is great for giving Claude Desktop local shell and diff-editing access over MCP, but it edits files as raw text and depends on an external MCP client. Developers switch when they want symbol-aware refactoring backed by language servers or a standalone terminal coding agent that handles permissions, Git workflows, and multi-file runs natively.",
+      "Desktop Commander gives Claude Desktop local shell execution, search, and diff-based editing over MCP, which also means every command runs with your full user-account permissions. Developers switch for four distinct reasons: removing shell access with a strictly directory-scoped MCP server, upgrading raw text edits to LSP symbol refactoring, dropping the MCP middle layer for a standalone coding agent or open-source MCP desktop app, or working inside an AI-native terminal.",
+    groups: [
+      {
+        id: "file-code-mcp",
+        title: "Local file & code MCP servers",
+        description:
+          "Stay inside Claude Desktop or any MCP client while narrowing blast radius or upgrading from text diffs to LSP symbols.",
+        slugs: ["filesystem-mcp", "serena"],
+      },
+      {
+        id: "standalone-agents",
+        title: "Standalone local coding & desktop agents",
+        description:
+          "Native shell, diff, permission, and Git tooling with no MCP bridge required.",
+        slugs: [
+          "claude-code",
+          "goose",
+          "codex-cli",
+          "opencode",
+          "aider",
+          "claude-cowork",
+        ],
+      },
+      {
+        id: "ai-terminals",
+        title: "AI-native terminals",
+        description:
+          "Keep your shell workflow front and center with integrated agent workflows.",
+        slugs: ["warp"],
+      },
+    ],
     picks: [
+      {
+        slug: "filesystem-mcp",
+        bestFor: "Directory-scoped file access with zero shell execution",
+        note: "Official MCP reference server supporting --read-only and per-path --read-only-dir boundaries so an agent cannot escape via bash.",
+      },
       {
         slug: "serena",
         bestFor: "Symbol-level editing in large repos over MCP",
@@ -42,28 +101,71 @@ export const ALTERNATIVES_EDITORIAL: Record<string, AlternativesEditorial> = {
         bestFor: "Native agentic coding without MCP plumbing",
         note: "Gives you built-in shell execution, diff approvals, checkpoints, hooks, and subagents directly in the terminal, IDE, desktop, or web.",
       },
+      {
+        slug: "goose",
+        bestFor: "Open-source MCP-native desktop and CLI agent (Apache-2.0)",
+        note: "Runs shell and file workflows locally across 15+ model providers without locking you into Claude Desktop.",
+      },
+      {
+        slug: "claude-cowork",
+        bestFor: "Non-coding knowledge work across local folders and browser",
+        note: "First-party Anthropic agent merged into Claude for multi-step document and folder workflows without running an npx stdio server.",
+      },
     ],
     notes: {
+      "filesystem-mcp":
+        "Pick Filesystem MCP over Desktop Commander whenever you only need file read/edit access inside Claude Desktop and want server-enforced --read-only or --read-only-dir isolation with no terminal tool. Skip both inside Claude Code or Codex CLI (2,926 redundant upfront o200k tokens).",
       serena:
-        "Choose Serena over Desktop Commander when you want to stay inside an MCP client (like Claude Desktop or Cursor) but need accurate symbol lookup and scoped edits instead of whole-file reads.",
+        "Choose Serena when you want to stay inside an MCP client (like Claude Desktop or Cursor) but need accurate LSP symbol lookup and scoped edits instead of whole-file text reads. Note v2.0 moved Serena's app license to GPL-3.0-or-later.",
       "claude-code":
         "Choose Claude Code if you were only using Desktop Commander to turn Claude Desktop into a local coding agent — native file tools, sandboxing, and Git integration remove the MCP middle layer.",
+      goose:
+        "Closest open-source desktop-plus-CLI replacement: native shell and file execution, MCP extensions, and Apache-2.0 licensing with 15+ providers including local models.",
+      "codex-cli":
+        "Strong switch if you run OpenAI models and want OS-level local execution sandboxing plus command approvals built into the binary rather than an unsandboxed stdio MCP server.",
+      opencode:
+        "MIT-licensed terminal, desktop, and mobile coding agent supporting 200+ model providers when you want built-in shell/edit tools without Claude Desktop.",
+      aider:
+        "Prefer Aider for deterministic, Git-commit-per-change editing loops, tree-sitter repo maps, and Apache-2.0 scripting in the terminal.",
+      "claude-cowork":
+        "Skip MCP setup entirely if your work is documents, spreadsheets, and local folders rather than engineering repos — Cowork is built directly into Claude.",
+      warp: "Pick Warp if you prefer driving your own terminal directly with agent-assisted commands, blocks, and file edits instead of delegating a shell from a chat window.",
     },
+    faq: [
+      {
+        q: "What is the safest alternative to Desktop Commander for Claude Desktop?",
+        a: "The official Filesystem MCP Server (@modelcontextprotocol/server-filesystem) is the narrowest replacement: it omits shell execution entirely and enforces explicit CLI-allowed directories plus --read-only and --read-only-dir flags with symlink resolution.",
+      },
+      {
+        q: "Do I still need Desktop Commander if I use Claude Code or Codex CLI?",
+        a: "No. Both already ship native shell execution, file search, and diff-based editing with tighter sandboxing and approval rules. Adding Desktop Commander inside a CLI coding agent duplicates built-in tools and consumes extra startup context tokens.",
+      },
+      {
+        q: "What if I want an open-source Desktop Commander alternative that works with any LLM?",
+        a: "Goose (Apache-2.0) and OpenCode (MIT) both ship desktop and CLI interfaces with built-in shell, file, and MCP support across many cloud and local model providers.",
+      },
+      {
+        q: "Why switch from Desktop Commander to Serena?",
+        a: "Desktop Commander searches and patches files as plain text. Serena runs local language servers across 40+ languages to jump to definitions, inspect callers, rename symbols, and replace function bodies directly over MCP.",
+      },
+    ],
   },
 
   context7: {
+    description:
+      "7 Context7 alternatives for live library docs and web retrieval — Ref Context MCP, GitMCP, DeepWiki MCP, Firecrawl, Jina Reader, Exa, and Tavily.",
     whySwitch:
-      "Context7 solves stale API recall for popular libraries over MCP, but teams look for alternatives when they need private-repo documentation, arbitrary web pages and changelogs, zero-config GitHub repo wikis, or broader live web search beyond indexed library docs.",
+      "Context7 solves stale API recall for indexed public libraries over MCP, but teams hit three limits: private-repo docs require a paid tier, niche or brand-new packages may lag behind Upstash's index, and broad web pages, changelogs, or GitHub issues sit outside its scope. Below are only true documentation and web-retrieval substitutes — complementary tools like Serena (your own repo's LSP symbols), Notion MCP (internal workspace notes), and Sequential Thinking MCP are excluded because they do not replace library docs.",
     picks: [
       {
         slug: "ref-tools",
         bestFor: "Private GitHub repos and lean token budgets",
-        note: "Uses a search-then-read workflow over both public docs and private repositories, returning smaller doc slices than broad fetches.",
+        note: "Uses a search-then-read workflow over both public docs and private repositories, loading far fewer upfront schema tokens than Context7 (172 vs. 1,138 o200k tokens in our benchmark).",
       },
       {
         slug: "gitmcp",
         bestFor: "Free open-source docs straight from any GitHub repo",
-        note: "Point it at any public repo or GitHub Pages site for zero-cost docs and code search without waiting for a central index.",
+        note: "Point it at any public repo or GitHub Pages site for zero-cost docs and code search without waiting for a central index or API key.",
       },
       {
         slug: "deepwiki-mcp",
@@ -72,65 +174,188 @@ export const ALTERNATIVES_EDITORIAL: Record<string, AlternativesEditorial> = {
       },
       {
         slug: "firecrawl",
-        bestFor: "Crawling arbitrary docs sites into clean Markdown",
-        note: "Handles JS-rendered documentation portals, changelogs, and multi-page scrapes when a library is missing from Context7.",
+        bestFor: "Crawling arbitrary JS-rendered docs sites into Markdown",
+        note: "Handles multi-page scrapes, client-side documentation portals, and changelogs when a library is missing from Context7.",
+      },
+      {
+        slug: "jina-reader",
+        bestFor: "Zero-MCP single-URL Markdown extraction",
+        note: "Prefix any known documentation URL with r.jina.ai/ when you want clean Markdown with zero persistent MCP schema overhead.",
       },
     ],
     notes: {
       "ref-tools":
-        "Best direct replacement if Context7 misses your internal repos or returns more text than your agent's context window needs.",
+        "Best direct replacement if Context7 misses your internal repos or returns more text than your context window needs — in our live MCP benchmark, Ref Context loads 172 upfront o200k tokens vs. Context7's 1,138.",
       gitmcp:
-        "Fully Apache-2.0 and free with no API key gate — ideal when the package you need lives on GitHub and isn't freshly indexed elsewhere.",
+        "Fully Apache-2.0 and free with no API key gate — ideal when the package you need lives on GitHub and is not freshly indexed in Upstash's backend.",
       "deepwiki-mcp":
-        "Better than Context7 when you are onboarding onto an open-source codebase and want architectural explanations rather than API snippets.",
-      exa: "Pick Exa when your agent needs semantic web discovery across blog posts, issues, and specs rather than version-pinned library docs.",
+        "Better than Context7 when onboarding onto an open-source codebase and asking architectural questions rather than pulling a single API signature.",
       firecrawl:
-        "Pick Firecrawl when you need reliable scraping and crawling of vendor docs that sit behind client-side rendering.",
+        "Pick Firecrawl when you need reliable scraping and crawling of vendor docs or changelogs that sit behind client-side JavaScript rendering.",
       "jina-reader":
         "Simpler than running an MCP server when you already know the exact doc URL and just want clean Markdown via r.jina.ai/.",
+      exa: "Pick Exa when your agent needs semantic web discovery across blog posts, RFCs, issues, and specs rather than version-pinned library docs.",
+      tavily:
+        "Pick Tavily when you want a general-purpose agent search, extract, and crawl API covering current release announcements and troubleshooting threads beyond official docs.",
     },
+    faq: [
+      {
+        q: "What is the closest free, open-source alternative to Context7?",
+        a: "GitMCP (Apache-2.0) is the closest zero-key alternative: point it at any public GitHub repository or GitHub Pages site to pull llms.txt, docs, and code search without waiting for a proprietary central index.",
+      },
+      {
+        q: "Which Context7 alternative uses the fewest upfront MCP tokens?",
+        a: "In AgentsCamp's live tools/list benchmark, Ref Context MCP loads 172 upfront o200k tokens compared to Context7's 1,138 (a 966-token saving per session). If you already know the exact doc URL, fetching via Jina Reader (r.jina.ai/) or curl adds zero upfront MCP tokens.",
+      },
+      {
+        q: "Is Serena an alternative to Context7?",
+        a: "No — they solve opposite jobs and pair well together. Context7 fetches third-party library documentation; Serena uses language servers to navigate and edit symbols inside your own local repository.",
+      },
+      {
+        q: "What works best when Context7 is missing a library or private SDK?",
+        a: "Use Ref Context MCP for private GitHub repositories, GitMCP for unindexed public GitHub repos, or Firecrawl when a vendor's documentation lives on a JS-rendered portal with no public repo.",
+      },
+    ],
   },
 
   "cloudflare-mcp": {
+    description:
+      "14 Cloudflare MCP alternatives grouped into Cloud MCPs, MCP/AI Gateways, and Hosting & Code-Mode — pricing, licenses, and when to switch.",
     whySwitch:
-      "Cloudflare's MCP servers are built specifically around Cloudflare's platform (Code Mode API coverage, Workers, containers, browser rendering, and docs). Developers look at alternatives either to connect agents to the rest of their engineering stack (repos, databases, errors) or to discover third-party MCP servers across other vendors.",
+      "Cloudflare MCP combines three distinct jobs under one roof: a hosted control plane for Cloudflare's own cloud (2,500+ endpoints compressed into ~1,000 tokens via Code Mode), governed API/tool access, and a reference pattern for hosting remote MCP servers or running agent-written JavaScript in Dynamic Workers. Complementary stack servers like GitHub MCP, Supabase MCP, and Sentry MCP are not alternatives — you pair them with Cloudflare. Below are the 14 actual substitutes, split by the exact job you are replacing.",
+    groups: [
+      {
+        id: "cloud-mcps",
+        title: "Cloud MCPs",
+        description:
+          "First-party MCP servers for competing cloud and edge-hosting control planes — choose the one that owns your infrastructure.",
+        slugs: [
+          "aws-mcp",
+          "azure-mcp",
+          "gcp-mcp",
+          "vercel-mcp",
+          "netlify-mcp",
+        ],
+      },
+      {
+        id: "mcp-ai-gateways",
+        title: "MCP / AI Gateways",
+        description:
+          "Unified routing, OAuth/secret brokerage, container isolation, and guardrails when you want one governed layer in front of many MCP servers or APIs.",
+        slugs: ["docker-mcp-toolkit", "composio", "portkey", "litellm"],
+      },
+      {
+        id: "hosting-code-mode",
+        title: "Hosting & Code-Mode",
+        description:
+          "Frameworks and isolated sandbox runtimes for building custom remote MCP servers or executing agent-generated code outside Cloudflare Workers.",
+        slugs: ["fastmcp", "modal", "e2b", "daytona", "vercel-sandbox"],
+      },
+    ],
     picks: [
       {
-        slug: "github-mcp-server",
-        bestFor: "Repo, PR, Actions, and security workflows",
-        note: "Official MIT-licensed server for automating GitHub operations alongside or instead of infrastructure-side Cloudflare tools.",
+        slug: "aws-mcp",
+        bestFor: "AWS infrastructure with IAM agent condition keys (Cloud MCP)",
+        note: "Combines modular awslabs/mcp servers, a managed remote endpoint, and Agent Toolkit for AWS (GA) with CloudTrail/CloudWatch auditing.",
       },
       {
-        slug: "supabase-mcp",
-        bestFor: "Database schema, SQL, migrations, and Edge Functions",
-        note: "Covers the Postgres and backend data layer that Cloudflare's platform servers do not own.",
+        slug: "azure-mcp",
+        bestFor: "Azure stacks needing low-token server modes (Cloud MCP)",
+        note: "MIT-licensed single server with single/namespace/all modes, enabledServices allowlists, and built-in read-only mode to control token bloat.",
       },
       {
-        slug: "sentry-mcp",
-        bestFor: "Production error triage and trace inspection",
-        note: "Pulls live issues, stack traces, and releases straight into coding agents for root-cause debugging.",
+        slug: "vercel-mcp",
+        bestFor: "Closest zero-install hosted edge/frontend UX (Cloud MCP)",
+        note: "Hosted OAuth 2.1 endpoint at mcp.vercel.com with project-scoped URLs, build logs, env vars, and analytics for Next.js and frontend teams.",
+      },
+      {
+        slug: "docker-mcp-toolkit",
+        bestFor: "Local isolated MCP gateway across 300+ servers (Gateway)",
+        note: "Runs third-party MCP servers in isolated containers with centralized OAuth/secrets via Docker's MIT-licensed MCP Gateway.",
+      },
+      {
+        slug: "composio",
+        bestFor: "Managed multi-app OAuth and hosted MCP gateway (Gateway)",
+        note: "Replaces one-vendor endpoints when your agent needs on-demand OAuth across third-party SaaS apps behind one gateway.",
+      },
+      {
+        slug: "fastmcp",
+        bestFor: "Building custom Python MCP servers (Hosting & Code-Mode)",
+        note: "Apache-2.0 framework with decorator-based tools, auth, sessionless Streamable HTTP, and MCP Apps when you want to own the server.",
+      },
+      {
+        slug: "e2b",
+        bestFor: "Replicating Code Mode sandboxed execution (Hosting & Code-Mode)",
+        note: "Isolated cloud sandboxes for running agent-written Python or JS safely when you are not running Dynamic Workers.",
       },
     ],
     notes: {
-      "github-mcp-server":
-        "Pair or swap in when your agent's work centers on code review, issues, and CI runs rather than edge infrastructure.",
-      "supabase-mcp":
-        "The natural counterpart if your backend runs on Postgres/Supabase instead of Cloudflare D1 and Workers.",
-      "sentry-mcp":
-        "Focuses strictly on observability and incident triage — stronger than raw Workers logs when debugging application exceptions.",
-      smithery:
-        "Use Smithery only as a discovery directory to find servers for other SaaS tools — note its hosted runtime, CLI, and API were retired.",
+      "aws-mcp":
+        "Pick AWS MCP if your stack runs on AWS instead of Cloudflare. Note that awslabs.aws-api-mcp-server is transitioning into maintenance mode — start production teams on Agent Toolkit for AWS or the managed remote AWS MCP Server behind least-privilege IAM roles.",
+      "azure-mcp":
+        "Closest single-server Cloud MCP answer to Cloudflare's token-budget problem: leave serverMode on namespace or single (never all) with enabledServices and readOnly: true so Azure does not dump hundreds of tool schemas into context.",
+      "gcp-mcp":
+        "Closest managed-remote peer for GCP teams (Cloud Run GA, BigQuery, GKE, Cloud SQL, Storage) with IAM and Cloud Audit Logs. Trade-off: separate per-product endpoints instead of one ~1k-token Code Mode API.",
+      "vercel-mcp":
+        "Best match if you only used Cloudflare MCP for frontend/edge deploys and build logs — mcp.vercel.com adds project-scoped URLs (mcp.vercel.com/<team>/<project>), though it is closed-source and lacks Cloudflare's DNS/R2/Zero Trust surface.",
+      "netlify-mcp":
+        "Permissive ISC-licensed choice for Netlify sites (requires Node.js 22+). Runs locally via npx @netlify/mcp rather than a hosted OAuth HTTPS URL, covering deploys, env vars, forms, and Agent Runner previews.",
+      "docker-mcp-toolkit":
+        "Pick Docker MCP Toolkit when you want Cloudflare-style clean governance across many local MCP servers rather than one cloud vendor's API — every server runs containerized with centralized secrets.",
+      composio:
+        "Pick Composio when your goal is one hosted MCP gateway managing OAuth for third-party SaaS apps rather than operating edge infrastructure.",
+      portkey:
+        "Enterprise AI gateway (MIT core; now sold by Palo Alto Networks as Prisma AIRS AI Gateway) when you need routing, retries, guardrails, and centralized governance across LLM and MCP traffic.",
+      litellm:
+        "Self-hosted MIT Python proxy and SDK if you want unified model routing, virtual keys, budgets, and gateway controls on your own infrastructure.",
+      fastmcp:
+        "Choose FastMCP when you want to author and host your own remote MCP server in Python instead of using Cloudflare's Workers/Agents SDK stack.",
+      modal:
+        "Serverless Python container and sandbox platform — strong for hosting custom Python MCP servers, GPU-backed tools, and isolated Code Mode-style execution with fast cold starts.",
+      e2b: "Dedicated cloud sandbox alternative to Cloudflare Dynamic Workers when your agent writes and executes Python or JavaScript against APIs or user data.",
+      daytona:
+        "Choose Daytona for fast, stateful cloud workspaces and isolated code execution when building Code Mode agents outside Cloudflare's runtime.",
+      "vercel-sandbox":
+        "Choose Vercel Sandbox when your app already ships on Vercel and you want ephemeral sandboxed execution paired with Vercel Functions (mcp-handler) for custom MCP hosting.",
     },
+    faq: [
+      {
+        q: "What are the best direct alternatives to Cloudflare MCP?",
+        a: "It depends on which of Cloudflare MCP's three jobs you are replacing. For competing cloud control planes, use AWS MCP, Azure MCP Server, Google Cloud MCP, Vercel MCP, or Netlify MCP. For a unified gateway across many tools, use Docker MCP Toolkit, Composio, Portkey, or LiteLLM. For building/hosting custom remote MCP servers or Code Mode sandboxes, use FastMCP, Modal, E2B, Daytona, or Vercel Sandbox.",
+      },
+      {
+        q: "Are GitHub MCP, Supabase MCP, and Sentry MCP alternatives to Cloudflare MCP?",
+        a: "No. Those are complementary servers — GitHub covers repos and PRs, Supabase covers Postgres and Edge Functions, and Sentry covers production error triage. None of them replaces a cloud control plane, an MCP gateway, or a sandbox runtime; most teams pair them alongside Cloudflare MCP.",
+      },
+      {
+        q: "Which Cloud MCP keeps token overhead as low as Cloudflare's Code Mode?",
+        a: "Cloudflare's Code Mode covers 2,500+ endpoints in roughly 1,000 tokens (versus ~244,000 for per-endpoint minimal schemas). Among competing Cloud MCPs, Azure MCP Server offers single and namespace server modes plus enabledServices allowlists; AWS splits tools into modular servers (or Agent Toolkit skills); and Google Cloud lets you enable managed remote servers per product.",
+      },
+      {
+        q: "What is the best alternative for hosting a custom remote MCP server?",
+        a: "Pair FastMCP with Modal for Python teams, use Vercel's mcp-handler on Vercel Functions/Next.js for TypeScript teams, or deploy a stateless Streamable HTTP container to Google Cloud Run (documented in Google Cloud MCP).",
+      },
+      {
+        q: "What replaces Cloudflare's Dynamic Workers for Code Mode execution?",
+        a: "E2B, Daytona, Modal, and Vercel Sandbox provide isolated sandboxes where agents can execute generated JavaScript or Python against OpenAPI specs and SDKs without mounting hundreds of per-endpoint MCP tool schemas.",
+      },
+      {
+        q: "Why is Smithery not listed as a Cloudflare MCP gateway alternative?",
+        a: "Smithery's hosted runtime, CLI, and API were retired, leaving it primarily as a discovery directory rather than an active gateway or hosting substitute.",
+      },
+    ],
   },
 
   serena: {
+    description:
+      "7 Serena alternatives for codebase navigation and editing — Claude Context, Repomix, Desktop Commander, Claude Code, Aider, Crush, and OpenCode.",
     whySwitch:
-      "Serena brings language-server symbol navigation over MCP, which requires running local language servers and carries a GPL-3.0-or-later license. Developers switch when they want semantic vector search over huge monorepos, zero-LSP whole-repo packing, a permissive MIT/Apache-2.0 license, or an integrated coding agent.",
+      "Serena brings language-server symbol navigation over MCP, which pays off on large repos but requires running local language servers (plus a paid JetBrains plugin for move/inline refactors) and carries a GPL-3.0-or-later license since v2.0. Developers switch when they want semantic vector search over huge monorepos, zero-LSP repo packing, a permissive MIT/Apache-2.0 license, or an integrated coding agent with native tools. Third-party library docs servers like Context7 and reasoning scratchpads like Sequential Thinking MCP are excluded here — they complement Serena rather than replacing it.",
     picks: [
       {
         slug: "claude-context",
         bestFor: "Semantic code search across massive repos (MIT)",
-        note: "Indexes code into Milvus or Zilliz Cloud for hybrid vector + BM25 search when exact symbol names aren't known up front.",
+        note: "Indexes code into Milvus or Zilliz Cloud for hybrid vector + BM25 search when exact symbol names are not known up front.",
       },
       {
         slug: "repomix",
@@ -138,9 +363,14 @@ export const ALTERNATIVES_EDITORIAL: Record<string, AlternativesEditorial> = {
         note: "Packs a repository or subdirectory into one structured file via CLI or MCP without configuring language servers.",
       },
       {
+        slug: "crush",
+        bestFor: "Native LSP diagnostics without GPL-3.0 or a separate MCP server",
+        note: "Terminal coding TUI that keeps LSP diagnostics attached alongside mid-session model switching (source-available FSL-1.1-MIT).",
+      },
+      {
         slug: "desktop-commander",
-        bestFor: "Shell execution alongside file search (MIT)",
-        note: "Adds terminal control and process management that Serena deliberately leaves to the host agent.",
+        bestFor: "Shell execution alongside text diff editing (MIT)",
+        note: "Adds terminal control and process management over MCP when you do not need symbol-level LSP refactoring.",
       },
       {
         slug: "claude-code",
@@ -150,14 +380,38 @@ export const ALTERNATIVES_EDITORIAL: Record<string, AlternativesEditorial> = {
     ],
     notes: {
       "claude-context":
-        "Better than Serena for conceptual queries ('where do we enforce rate limits?') where LSP symbol lookup falls short; also MIT-licensed.",
+        "Better than Serena for conceptual queries ('where do we enforce rate limits?') where LSP symbol lookup falls short; MIT-licensed, though read-only (no symbol editing).",
       repomix:
-        "Skip LSP setup completely on small-to-medium repos where packing the relevant subtree fits comfortably in context.",
+        "Skip LSP setup completely on small-to-medium repos where packing the relevant subtree fits comfortably in context; MIT-licensed and available via CLI or MCP.",
       "desktop-commander":
-        "Lighter setup and MIT-licensed, trading Serena's symbol awareness for direct terminal and filesystem control.",
+        "Lighter setup and MIT-licensed, trading Serena's symbol awareness for direct terminal control, search, and diff-based file editing over MCP.",
+      "claude-code":
+        "Eliminates the extra MCP hop altogether on most day-to-day edits — pair Serena only when you regularly execute cross-repo symbol renames.",
       aider:
-        "If you prefer a standalone Apache-2.0 terminal pair programmer with automatic Git commits and tree-sitter repo maps instead of an MCP toolkit.",
+        "Standalone Apache-2.0 terminal pair programmer with automatic Git commits and tree-sitter repository maps instead of a persistent LSP MCP server.",
+      crush:
+        "Strong choice when you specifically want LSP diagnostics in a terminal workflow with instant mid-session provider swaps and no separate Python/uv MCP daemon.",
+      opencode:
+        "MIT-licensed open-source coding agent (200+ BYOK providers) across TUI, desktop, and mobile when you want permissive licensing and native repo search/edit.",
     },
+    faq: [
+      {
+        q: "What is the best MIT or Apache-2.0 alternative to Serena after the GPL-3.0 license change?",
+        a: "Serena 2.0 (October 2026) relicensed its app to GPL-3.0-or-later (SolidLSP stays MIT). For permissive licensing, use Claude Context (MIT) for semantic code search, Repomix (MIT) for repo packing, Desktop Commander (MIT) for file/shell MCP, Aider (Apache-2.0), or OpenCode (MIT). Pre-2.0 Serena releases also remain MIT.",
+      },
+      {
+        q: "Is Context7 an alternative to Serena?",
+        a: "No. Context7 pulls up-to-date documentation for third-party libraries (like Next.js or Drizzle), while Serena navigates and edits symbols in your own repository. Most developers run them side by side.",
+      },
+      {
+        q: "Which Serena alternative includes LSP awareness without running an MCP server?",
+        a: "Crush keeps native LSP diagnostics attached inside its terminal TUI, and Aider builds automatic tree-sitter repository maps with zero language-server configuration.",
+      },
+      {
+        q: "When should I stick with Serena instead of switching?",
+        a: "Keep Serena when you work inside Claude Desktop, Cursor, or Claude Code on large typed multi-file codebases where reference-accurate rename_symbol, find_referencing_symbols, and replace_symbol_body save retries over grep.",
+      },
+    ],
   },
 
   opencode: {
@@ -202,35 +456,102 @@ export const ALTERNATIVES_EDITORIAL: Record<string, AlternativesEditorial> = {
   },
 
   unsloth: {
+    description:
+      "10 Unsloth alternatives for LLM fine-tuning — LLaMA-Factory, Axolotl, Hugging Face TRL, MLX-LM, verl, plus managed training platforms.",
     whySwitch:
-      "Unsloth dramatically cuts VRAM usage and speeds up single-GPU LoRA/QLoRA fine-tuning, but you still manage GPUs, training runs, and model serving yourself. Teams switch when they want managed fine-tuning APIs, turnkey deployment of custom weights, or dataset curation pipelines.",
+      "Unsloth cuts VRAM and speeds up single-GPU LoRA/QLoRA fine-tuning, but teams switch for five concrete reasons: avoiding Unsloth Studio's AGPL-3.0 UI license, scaling cleanly across multi-GPU DeepSpeed/FSDP clusters with declarative YAML, getting day-zero Hugging Face model support without waiting for custom Triton kernels, training natively on Apple Silicon Macs without a wrapper, or offloading GPU provisioning and serving to a managed API.",
+    groups: [
+      {
+        id: "open-source-frameworks",
+        title: "Open-source fine-tuning & post-training frameworks",
+        description:
+          "Self-hosted libraries for SFT, LoRA/QLoRA, DPO, and distributed RL when you want full control over weights, recipes, and hardware.",
+        slugs: ["llama-factory", "axolotl", "trl", "mlx-lm", "verl"],
+      },
+      {
+        id: "managed-platforms",
+        title: "Managed fine-tuning & model platforms",
+        description:
+          "Hosted services and serverless GPU platforms when you want to upload data, train, and deploy endpoints without babysitting GPUs.",
+        slugs: [
+          "hugging-face",
+          "together-ai",
+          "fireworks-ai",
+          "modal",
+          "adaption",
+        ],
+      },
+    ],
     picks: [
       {
-        slug: "hugging-face",
-        bestFor: "End-to-end open-model hub, datasets, and managed endpoints",
-        note: "Combines dataset hosting, Transformers/PEFT/TRL tooling, and one-click Inference Endpoints without stitching infrastructure together.",
+        slug: "llama-factory",
+        bestFor: "100+ LLMs/VLMs with an Apache-2.0 web UI (LlamaBoard)",
+        note: "Replaces Unsloth Studio's AGPL-3.0 UI with a permissive Apache-2.0 CLI and Gradio UI — and can still toggle Unsloth or Liger kernels on.",
+      },
+      {
+        slug: "axolotl",
+        bestFor: "YAML-driven, multi-GPU DeepSpeed and FSDP pipelines",
+        note: "Commits the entire SFT, LoRA, QLoRA, DPO, or GRPO run to a reviewable YAML recipe built to scale past one GPU.",
+      },
+      {
+        slug: "trl",
+        bestFor: "Day-zero Hugging Face models and custom Python trainers",
+        note: "The exact Apache-2.0 library Unsloth wraps — including SFTTrainer, DPOTrainer, GRPOTrainer, and AsyncGRPOTrainer with vLLM rollouts.",
+      },
+      {
+        slug: "mlx-lm",
+        bestFor: "Native LoRA/QLoRA on Apple Silicon Macs (MIT)",
+        note: "Trains directly on M-series unified memory via Metal without CUDA, Docker, or Unsloth Studio's AGPL-3.0 layer.",
+      },
+      {
+        slug: "verl",
+        bestFor: "Large-scale distributed RL post-training (PPO/GRPO)",
+        note: "Pairs FSDP/Megatron-LM with vLLM and SGLang rollout engines when reasoning RL throughput across GPU clusters dominates cost.",
       },
       {
         slug: "fireworks-ai",
         bestFor: "Serverless hosting of fine-tuned LoRA adapters",
         note: "Lets you train and serve custom open-weight models behind low-latency serverless endpoints with zero GPU babysitting.",
       },
-      {
-        slug: "together-ai",
-        bestFor: "Managed cloud fine-tuning and OpenAI-compatible serving",
-        note: "Handles multi-GPU fine-tuning jobs and immediate deployment for Llama, DeepSeek, and Qwen families.",
-      },
     ],
     notes: {
+      "llama-factory":
+        "Best direct open-source substitute when you want a browser UI (LlamaBoard), 100+ model/VLM templates, and full Apache-2.0 licensing — plus optional Unsloth/Liger kernel acceleration.",
+      axolotl:
+        "Choose Axolotl once your experiments move out of notebooks into version-controlled YAML configs running on multi-GPU DeepSpeed or FSDP clusters (Python 3.12+).",
+      trl: "Skip Unsloth's kernel wrapper when a brand-new architecture just landed on Hugging Face or when you want to subclass SFTTrainer/GRPOTrainer directly in plain Python.",
+      "mlx-lm":
+        "Unsloth's Mac support already delegates to MLX inside AGPL-3.0 Studio; mlx-lm gives you the lean MIT-licensed CLI directly (Apple Silicon only).",
+      verl: "Overkill for simple single-GPU LoRA, but far faster than Unsloth for cluster-scale GRPO/PPO/RLOO runs thanks to decoupled vLLM/SGLang rollout engines (Python 3.10–3.12).",
       "hugging-face":
-        "Choose Hugging Face when you need the broader PEFT/TRL ecosystem, versioned datasets, and hosted inference in one place.",
-      "fireworks-ai":
-        "Best fit if your bottleneck is serving fine-tuned models at low latency in production rather than squeezing a run onto one local GPU.",
+        "Choose the broader Hugging Face platform when you need versioned datasets, Transformers/PEFT/TRL, AutoTrain, and one-click Inference Endpoints in one place.",
       "together-ai":
-        "Easier than self-hosting Unsloth when you want hosted fine-tuning jobs billed per token with instant OpenAI-compatible inference.",
+        "Easier than self-hosting Unsloth when you want hosted multi-GPU fine-tuning jobs billed per token with instant OpenAI-compatible inference.",
+      "fireworks-ai":
+        "Best fit if your bottleneck is serving fine-tuned LoRA adapters at low latency in production rather than squeezing a run onto one local GPU.",
+      modal:
+        "Choose Modal when you want to keep your own Python/TRL/Axolotl training code (and even run Unsloth inside a container) on on-demand serverless GPUs without managing a cluster.",
       adaption:
-        "Consider Adaption when dataset generation and SFT/DPO iteration are bigger bottlenecks than raw kernel speed.",
+        "Consider Adaption when dataset generation (Adaptive Data / Invent a Dataset) and automated iterative SFT/DPO runs (AutoScientist) are bigger bottlenecks than raw kernel speed.",
     },
+    faq: [
+      {
+        q: "What is the best open-source alternative to Unsloth?",
+        a: "LLaMA-Factory is the broadest drop-in alternative (100+ LLMs/VLMs, Apache-2.0 LlamaBoard UI, optional Unsloth kernels). Axolotl is preferred for YAML-driven multi-GPU DeepSpeed/FSDP runs, and Hugging Face TRL is the best choice when you want plain Python trainers with day-zero model support.",
+      },
+      {
+        q: "What happened to PyTorch torchtune as an Unsloth alternative?",
+        a: "Meta's PyTorch team stopped active feature development on meta-pytorch/torchtune in July 2025 (it remains unarchived for critical fixes only) in favor of next-generation PyTorch post-training tooling. For active cluster RL today, evaluate verl, TRL, or Axolotl.",
+      },
+      {
+        q: "Which Unsloth alternative works best on a Mac (Apple Silicon)?",
+        a: "MLX-LM (ml-explore/mlx-lm) is the cleanest MIT-licensed option on M-series Macs. It leverages Apple's unified memory via Metal for local LoRA/QLoRA fine-tuning without CUDA or Unsloth Studio's AGPL-3.0 wrapper.",
+      },
+      {
+        q: "Can I fine-tune without renting or managing my own GPUs?",
+        a: "Yes. Together AI, Fireworks AI, Hugging Face, and Adaption run managed fine-tuning jobs where you supply the dataset and receive hosted inference endpoints or downloadable LoRA checkpoints.",
+      },
+    ],
   },
 
   docling: {
@@ -618,17 +939,10 @@ export const ALTERNATIVES_EDITORIAL: Record<string, AlternativesEditorial> = {
         bestFor: "Building and unit-testing Python MCP servers quickly",
         note: "Decorator-based Apache-2.0 framework with an in-memory client so you can run automated pytest suites without launching Inspector manually.",
       },
-      {
-        slug: "smithery",
-        bestFor: "Discovering existing public MCP servers",
-        note: "Public directory (now powered by Arcade.dev) for browsing community servers before building your own — note its hosting and CLI shut down.",
-      },
     ],
     notes: {
       fastmcp:
         "Not a visual GUI debugger, but FastMCP's in-process test client replaces repetitive manual Inspector clicks during Python server development.",
-      smithery:
-        "Useful only as a lookup directory to check whether a server already exists; use MCP Inspector itself for actual protocol debugging.",
     },
   },
 
@@ -903,23 +1217,23 @@ export const ALTERNATIVES_EDITORIAL: Record<string, AlternativesEditorial> = {
         note: "Pairs Nova-3 and Flux speech-to-text with Aura-2 TTS and a unified Voice Agent API for conversational latency budgets.",
       },
       {
-        slug: "cartesia",
-        bestFor: "Real-time multilingual streaming TTS and turn detection",
-        note: "Built specifically around Sonic streaming TTS across 44 languages and Ink STT with native turn-taking.",
-      },
-      {
         slug: "whisper",
         bestFor: "Self-hosted, MIT-licensed transcription with zero per-minute fees",
         note: "Open-weights standard when data privacy or high batch audio volume favors running transcription on your own GPUs.",
+      },
+      {
+        slug: "elevenlabs",
+        bestFor: "Multilingual Scribe STT paired with expressive TTS",
+        note: "Worth comparing when you want high-accuracy multilingual transcription and full-suite voice generation under one vendor.",
       },
     ],
     notes: {
       deepgram:
         "Strongest direct swap for real-time voice agents where streaming latency and combined STT + TTS matter more than post-call analytics.",
-      cartesia:
-        "Pick Cartesia when expressive, ultra-low-latency streaming voice synthesis across many languages is the top priority.",
       whisper:
         "Choose Whisper when audio cannot leave your infrastructure or batch transcription spend makes self-hosting cheaper.",
+      elevenlabs:
+        "Pick ElevenLabs when Scribe multilingual transcription pairs with TTS, dubbing, or audio workflows in the same stack.",
     },
   },
 
@@ -1488,8 +1802,6 @@ export const ALTERNATIVES_EDITORIAL: Record<string, AlternativesEditorial> = {
         "Independent crawler and index with keyless access and a generous monthly free request tier for citable Search excerpts and Markdown Fetch.",
       "context-dev":
         "Combines search, scraping, crawling, and cited Answers with built-in brand, company, and people enrichment on one API key.",
-      screenshotrender:
-        "Good fit when your workflow combines `POST /search` with browser-rendered scraping, document parsing, and full-page screenshots.",
     },
   },
 
@@ -1776,8 +2088,6 @@ export const ALTERNATIVES_EDITORIAL: Record<string, AlternativesEditorial> = {
         "Stronger fit for complex multi-step back-office workflows across changing external sites (note AGPL-3.0 copyleft for self-hosting).",
       "browser-use":
         "MIT Python agent framework (v1.0 REPL over raw CDP) for standalone autonomous web agents you embed in Python apps.",
-      "sentry-mcp":
-        "Different layer of debugging — pulls live production errors, traces, and replays from Sentry instead of driving a local browser.",
     },
   },
 
@@ -1837,28 +2147,12 @@ export const ALTERNATIVES_EDITORIAL: Record<string, AlternativesEditorial> = {
         bestFor: "Structured engineering issues, cycles, and project tracking",
         note: "Official Linear hosted MCP server — cleaner and tighter scoped when work lives in Linear tickets rather than free-form Notion pages.",
       },
-      {
-        slug: "github-mcp-server",
-        bestFor: "Code repos, PRs, Actions logs, and selective read-only toolsets",
-        note: "MIT-licensed official GitHub server with 25 selective toolsets and Lockdown Mode so you never dump 70 unused schemas into context.",
-      },
-      {
-        slug: "context7",
-        bestFor: "Up-to-date public library and framework documentation",
-        note: "Injects version-pinned external SDK docs and examples rather than searching internal company wikis.",
-      },
     ],
     notes: {
       "atlassian-mcp":
         "Direct equivalent for Atlassian Cloud shops — note retrieval and insight calls consume Rovo credits.",
       "linear-mcp":
         "Better signal-to-noise than Notion MCP when your agent needs issue state, cycles, and engineering backlogs.",
-      "github-mcp-server":
-        "Essential when the source of truth is code, PR diffs, and CI logs rather than wiki pages, with both hosted and local Docker options.",
-      context7:
-        "Pairs with or replaces Notion when you're actually trying to stop agents from hallucinating public API signatures.",
-      "slack-mcp":
-        "MIT self-hosted Go server for pulling live Slack threads — note the community `korotovsky/slack-mcp-server` repo has had no commits since May 2026 (Slack also hosts `mcp.slack.com`).",
     },
   },
 
@@ -1971,11 +2265,6 @@ export const ALTERNATIVES_EDITORIAL: Record<string, AlternativesEditorial> = {
         bestFor: "Vendor-agnostic voice-agent orchestration across any STT/LLM/TTS",
         note: "Replaces Cartesia Managed Agents when you want telephony and turn-taking while freely swapping STT, LLM, and TTS providers (including Cartesia).",
       },
-      {
-        slug: "assemblyai",
-        bestFor: "Transcription-first STT-3.7, audio intelligence, and enterprise self-hosting",
-        note: "Stronger fit for high-accuracy pre-recorded and live transcription with PII redaction add-ons and an on-prem enterprise option.",
-      },
     ],
     notes: {
       deepgram:
@@ -1983,8 +2272,6 @@ export const ALTERNATIVES_EDITORIAL: Record<string, AlternativesEditorial> = {
       elevenlabs:
         "Choose ElevenLabs when you need 90+ languages, dubbing, sound effects, or music alongside streaming TTS (note Free tier is also non-commercial).",
       vapi: "Right move if Cartesia's Line SDK sunset pushes you toward a dedicated voice-orchestration layer without provider lock-in.",
-      assemblyai:
-        "Pick AssemblyAI when speech-to-text accuracy, audio intelligence features, or enterprise self-hosting lead your requirements.",
     },
   },
 
@@ -2039,26 +2326,12 @@ export const ALTERNATIVES_EDITORIAL: Record<string, AlternativesEditorial> = {
         bestFor: "Safe, reversible zero-downtime Postgres schema migrations",
         note: "Apache-2.0 CLI running expand-contract migrations via versioned views from reviewed files without handing an agent live DB credentials.",
       },
-      {
-        slug: "cloudflare-mcp",
-        bestFor: "Cloudflare Workers, D1, KV, and edge infra via compact Code Mode",
-        note: "Covers 2,500+ Cloudflare API endpoints in ~1,000 tokens when your backend lives on Cloudflare rather than Supabase.",
-      },
-      {
-        slug: "github-mcp-server",
-        bestFor: "Repo, PR, Actions, and security workflows with selective toolsets",
-        note: "Official MIT GitHub server with read-only variants and Lockdown Mode for managing code changes alongside or instead of live DB ops.",
-      },
     ],
     notes: {
       "postgres-mcp":
         "Direct replacement when you run self-hosted Postgres, RDS, or Neon instead of Supabase — note packaging has lagged behind commits since v0.3.0.",
       pgroll:
         "Safer production pattern than letting an agent run ad-hoc DDL over MCP: versioned zero-downtime migrations with clean rollback.",
-      "cloudflare-mcp":
-        "Natural backend MCP counterpart for teams standardized on Cloudflare Workers, D1, and R2 instead of Supabase.",
-      "github-mcp-server":
-        "Better entry point when schema and edge-function changes should flow through reviewed GitHub PRs and CI rather than direct MCP mutations.",
     },
   },
 
@@ -2219,9 +2492,9 @@ export const ALTERNATIVES_EDITORIAL: Record<string, AlternativesEditorial> = {
         note: "MIT C/C++ engine running quantized GGUF checkpoints across laptops, Macs, and heterogeneous GPUs where vLLM doesn't fit.",
       },
       {
-        slug: "litellm",
-        bestFor: "Multi-model routing, virtual keys, and budgets in front of GPU servers",
-        note: "Complements or fronts vLLM when you need one OpenAI-compatible gateway across multiple models, fallbacks, and hosted APIs.",
+        slug: "mlx-lm",
+        bestFor: "Native Apple Silicon serving and quantization on unified memory",
+        note: "MIT-licensed Metal runtime and OpenAI-compatible server for M-series Macs where CUDA-only vLLM does not fit.",
       },
     ],
     notes: {
@@ -2233,8 +2506,8 @@ export const ALTERNATIVES_EDITORIAL: Record<string, AlternativesEditorial> = {
         "Best choice when running quantized GGUF models on CPUs, Apple Silicon, or tight consumer VRAM with exact offload control.",
       "lm-studio":
         "Closed-source visual desktop GUI (free at home and work) for exploring local GGUF and MLX models with MCP and a localhost server.",
-      litellm:
-        "Solves vLLM's single-model-per-process and no-auth gaps by adding a unified proxy with virtual keys, fallbacks, and spend tracking.",
+      "mlx-lm":
+        "Cleanest MIT Python runtime for Apple Silicon Macs using unified memory via Metal, with mlx_lm.server for local serving and LoRA support.",
     },
   },
 
@@ -2395,10 +2668,6 @@ export const ALTERNATIVES_EDITORIAL: Record<string, AlternativesEditorial> = {
         "Apache-2.0 Rust CLI and desktop agent with 70+ MCP extensions when you want broader workflow automation beyond Git code edits.",
       "qwen-code":
         "Apache-2.0 multi-protocol CLI supporting OpenAI/Anthropic/Gemini/Qwen APIs and local Ollama with subagents, hooks, and MCP.",
-      "spec-kit":
-        "Complements rather than replaces an agent: MIT spec-driven workflow scaffold (`specify`/`plan`/`tasks`/`implement`) plugging into 40+ coding agents.",
-      serena:
-        "MCP server adding LSP symbol-level navigation and refactoring across 40+ languages to any MCP coding agent (GPL-3.0-or-later since v2.0).",
       "swe-agent":
         "Research-oriented MIT issue-to-patch CLI (maintainers now recommend simpler `mini-swe-agent`) for scripted GitHub issue automation.",
       "gemini-cli":
@@ -2845,22 +3114,12 @@ export const ALTERNATIVES_EDITORIAL: Record<string, AlternativesEditorial> = {
     notes: {
       "linear-mcp":
         "Replace GitHub Issues tools with Linear MCP when sprint planning and issue context live in Linear.",
-      "notion-mcp":
-        "Companion or swap for specs, RFCs, and team wikis stored in Notion pages and databases.",
-      "sentry-mcp":
-        "Pair alongside GitHub MCP when debugging needs live stack traces, replays, and Seer root-cause analysis — not just repo diffs.",
       "atlassian-mcp":
         "Standard choice for organizations anchored on Jira, Confluence, and Bitbucket Cloud rather than GitHub Issues.",
-      "cloudflare-mcp":
-        "Model for low-token remote infra MCP (Code Mode covers 2,500+ Cloudflare API endpoints in ~1,000 tokens).",
       "deepwiki-mcp":
         "Much lighter and keyless when you only need to understand a third-party public GitHub repository.",
       gitmcp:
         "Zero-auth alternative for public-repo documentation and code search without mounting GitHub's full toolset.",
-      "slack-mcp":
-        "Covers engineering incident and thread context living in Slack channels rather than PR comments.",
-      "supabase-mcp":
-        "Adds database schema, SQL, migration, and Edge Function visibility that GitHub MCP cannot inspect.",
     },
   },
 
@@ -2913,21 +3172,12 @@ export const ALTERNATIVES_EDITORIAL: Record<string, AlternativesEditorial> = {
         bestFor: "Teams managing roadmaps, PRDs, and tasks inside Notion databases",
         note: "Adds SQL database queries, Markdown reads, and suggested-edit proposals rather than ticket-only fields.",
       },
-      {
-        slug: "sentry-mcp",
-        bestFor: "Pulling live production stack traces and root causes directly into fixes",
-        note: "Pairs with or replaces manual bug tickets by feeding live errors, traces, and Seer analysis directly to your coding agent.",
-      },
     ],
     notes: {
       "github-mcp-server":
         "Cleanest consolidation if your team already tracks bugs and milestones in GitHub Issues alongside PRs.",
       "notion-mcp":
         "Choose Notion MCP when specs, meeting notes, and sprint trackers live together in Notion.",
-      "sentry-mcp":
-        "Essential engineering companion when bug context starts in production crash traces rather than human-written Linear issues.",
-      "slack-mcp":
-        "Covers ad-hoc bug reports and architecture decisions buried in Slack threads outside formal tickets.",
       "atlassian-mcp":
         "Direct hosted counterpart for enterprises standardized on Jira Cloud and Confluence.",
     },
@@ -2935,40 +3185,30 @@ export const ALTERNATIVES_EDITORIAL: Record<string, AlternativesEditorial> = {
 
   "sentry-mcp": {
     whySwitch:
-      "Sentry MCP is source-available (FSL-1.1, not OSI open source), drops Seer root-cause analysis and requires your own LLM key for AI search on self-hosted Sentry, and rate-limits parallel calls. Because it fronts Sentry's own telemetry, teams pair or swap it with code, browser, database, and infra MCP servers to close the full debugging loop.",
+      "Sentry MCP is source-available (FSL-1.1, not OSI open source), drops Seer root-cause analysis on self-hosted Sentry without your own LLM key, and fronts Sentry's application error telemetry. AgentsCamp does not yet profile competing APM MCP servers (such as Datadog, Grafana, or Honeycomb); below are the closest observability MCPs in our catalog, all focused on LLM/agent traces rather than traditional application stack traces.",
     picks: [
       {
-        slug: "github-mcp-server",
-        bestFor: "Connecting incident stack traces to recent commits, PRs, and Actions runs",
-        note: "Closes the code-and-CI half of an incident with scoped `actions` and `code_security` toolsets plus `/readonly` safety.",
+        slug: "arize-phoenix",
+        bestFor: "Self-hosted OpenTelemetry LLM and agent trace MCP",
+        note: "Exposes remote /mcp on every Phoenix instance for querying OpenInference spans, datasets, and failed agent runs.",
       },
       {
-        slug: "playwright-mcp",
-        bestFor: "Reproducing frontend bugs and user flows in a real browser",
-        note: "Apache-2.0 accessibility-tree browser automation so your agent can reproduce, verify, and regression-test UI errors locally.",
+        slug: "opik",
+        bestFor: "Apache-2.0 LLM observability, evals, and cost tracking over MCP",
+        note: "Inspects failed LLM traces and evaluation scores via hosted or self-hosted MCP (`uvx opik mcp configure`).",
       },
       {
-        slug: "postgres-mcp",
-        bestFor: "Diagnosing slow queries, locks, and missing indexes behind backend errors",
-        note: "MIT Postgres DBA server with `--access-mode=restricted`, `EXPLAIN`, `hypopg` hypothetical indexes, and `pg_stat_statements`.",
-      },
-      {
-        slug: "cloudflare-mcp",
-        bestFor: "Inspecting edge Workers, DNS, and Cloudflare telemetry in ~1,000 tokens",
-        note: "Code Mode exposes 2,500+ Cloudflare API endpoints for edge logs, Workers, and analytics without blowing your context window.",
+        slug: "braintrust",
+        bestFor: "Hosted trace logs, experiments, and automated RCA",
+        note: "Official MCP server connecting coding agents to Braintrust trace logs, experiment diffs, and AI-assisted Loop triage.",
       },
     ],
     notes: {
-      "github-mcp-server":
-        "Primary companion for moving from a Sentry stack trace to git blame, recent deploys, and a fix pull request.",
-      "playwright-mcp":
-        "Closes the loop on frontend regressions by letting the coding agent reproduce the error in Chromium, Firefox, or WebKit.",
-      "postgres-mcp":
-        "Best companion when Sentry traces point to database latency, deadlocks, or unindexed Postgres queries.",
-      "cloudflare-mcp":
-        "Replaces manual Cloudflare dashboard lookups when errors originate at the Workers/edge layer.",
-      "linear-mcp":
-        "Bridges triage to engineering workflows by filing or updating scoped Linear tickets from incident findings.",
+      "arize-phoenix":
+        "Closest open-source peer when the failures you are debugging happen inside LLM spans and tool calls rather than web-app stack traces.",
+      opik: "Apache-2.0 option (unlike Sentry's FSL-1.1) for tracing failed LLM calls, running evaluators, and checking agent token spend.",
+      braintrust:
+        "Hosted alternative when tracing LLM/agent quality regressions and experiment diffs matters more than traditional APM exceptions.",
     },
   },
 
@@ -2999,8 +3239,6 @@ export const ALTERNATIVES_EDITORIAL: Record<string, AlternativesEditorial> = {
         "Better fit for platform teams consolidating LLM API routing, fallbacks, guardrails, and MCP governance in one enterprise proxy.",
       "zapier-agents":
         "Pick Zapier Agents when operations or business users want no-code SaaS workflows without writing agent SDK code.",
-      smithery:
-        "Discovery directory only: Smithery shut down its MCP hosting, CLI, and API on October 31, 2026 and now operates as an Arcade-backed catalog.",
     },
   },
 
@@ -3019,9 +3257,9 @@ export const ALTERNATIVES_EDITORIAL: Record<string, AlternativesEditorial> = {
         note: "Combines LLM model routing, caching, guardrails, and MCP server governance under Palo Alto Networks Prisma AIRS.",
       },
       {
-        slug: "smithery",
-        bestFor: "Browsing public MCP servers across the ecosystem before self-hosting",
-        note: "Directory-only catalog (hosting shut down October 31, 2026) useful strictly for discovering long-tail community servers.",
+        slug: "litellm",
+        bestFor: "Self-hosted MIT proxy with virtual keys and spend budgets",
+        note: "Open-source Python gateway for routing models and centralizing API keys, fallbacks, and usage limits without Docker Desktop.",
       },
     ],
     notes: {
@@ -3029,8 +3267,8 @@ export const ALTERNATIVES_EDITORIAL: Record<string, AlternativesEditorial> = {
         "Best swap when your agent product needs managed end-user SaaS OAuth tokens in the cloud rather than local developer containers.",
       portkey:
         "Right fit for platform/SRE teams managing production LLM + MCP traffic centrally rather than per-laptop Docker Desktop setups.",
-      smithery:
-        "Use Smithery only as a search directory — its runtime hosting and CLI were retired on October 31, 2026.",
+      litellm:
+        "Pick LiteLLM when you want an MIT self-hosted proxy for virtual keys, spend caps, and multi-provider routing on your own servers.",
     },
   },
 

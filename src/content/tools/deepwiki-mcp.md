@@ -16,7 +16,7 @@ featured: false
 sameAs:
   - "https://deepwiki.com"
 related: ["tool:gitmcp", "tool:context7", "tool:devin", "guide:best-mcp-servers-2026", "guide:claude-code-mcp-setup", "command:add-mcp-server"]
-alternativeTo: ["context7", "gitmcp", "github-mcp-server"]
+alternativeTo: ["gitmcp", "context7", "ref-tools", "github-mcp-server", "repomix"]
 summary: "DeepWiki MCP is Cognition's free, remote, no-authentication MCP server for public GitHub repos. Its three tools let an agent list a repo's wiki topics, read DeepWiki's generated documentation, and ask questions that return a context-grounded AI answer. It's a proprietary hosted service; private repos go through the separate Devin MCP with a Devin API key."
 faq:
   - q: "What does DeepWiki MCP add to Claude Code?"

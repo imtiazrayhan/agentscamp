@@ -14,7 +14,7 @@ topics: ["coding-languages"]
 audience: ["developers"]
 tags: ["ide", "agent", "multi-agent", "google", "browser-automation"]
 featured: false
-alternativeTo: ["gemini-cli", "cursor", "windsurf"]
+alternativeTo: ["cursor", "windsurf", "kiro", "zed", "gemini-cli", "jules"]
 sameAs:
   - "https://github.com/google-antigravity"
   - "https://en.wikipedia.org/wiki/Google_Antigravity"

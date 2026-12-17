@@ -15,7 +15,7 @@ topics: ["mlops-ai-infra"]
 audience: ["ai-engineers"]
 tags: ["local-llm", "desktop", "privacy", "open-source"]
 featured: false
-alternativeTo: ["lm-studio", "ollama"]
+alternativeTo: ["lm-studio", "ollama", "open-webui", "anythingllm", "llama-cpp"]
 sameAs:
   - "https://github.com/janhq/jan"
   - "https://huggingface.co/janhq"

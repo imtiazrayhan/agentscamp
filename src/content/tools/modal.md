@@ -14,7 +14,7 @@ topics: ["ai-agents-systems", "mlops-ai-infra"]
 audience: ["ai-engineers", "devops"]
 tags: ["serverless", "gpu", "sandbox", "inference", "python"]
 featured: false
-alternativeTo: ["e2b", "daytona", "vercel-sandbox"]
+alternativeTo: ["baseten", "replicate", "fal", "e2b", "daytona", "vercel-sandbox", "hugging-face", "applied-compute"]
 sameAs:
   - "https://github.com/modal-labs"
   - "https://modal.com/docs"

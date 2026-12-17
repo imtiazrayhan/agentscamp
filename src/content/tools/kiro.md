@@ -18,7 +18,7 @@ sameAs:
   - "https://github.com/kirodotdev"
   - "https://x.com/kirodotdev"
 related: ["tool:claude-code", "tool:cursor", "guide:spec-driven-development", "guide:best-claude-code-alternatives-2026", "guide:best-github-copilot-alternatives-2026", "skill:property-test-designer"]
-alternativeTo: ["cursor", "claude-code", "windsurf", "antigravity", "github-copilot", "codex-cli"]
+alternativeTo: ["cursor", "windsurf", "antigravity", "claude-code", "codex-cli", "github-copilot", "taskmaster"]
 summary: "Kiro is AWS's spec-driven coding agent for the IDE, terminal and web, with a free plan. It turns a prompt into requirements, a design and sequenced tasks, then checks the code against them with property-based tests. It is proprietary, and one agent harness carries specs, hooks and MCP servers across the IDE, the kiro-cli agent and Kiro Web."
 faq:
   - q: "What does Kiro add over Claude Code?"

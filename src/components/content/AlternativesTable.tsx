@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import Link from "next/link";
 import type { ToolItem } from "@/lib/content/types";
 import type { AlternativesEditorial } from "@/lib/seo/alternatives-editorial";
@@ -37,6 +38,39 @@ export function AlternativesTable({
   const categories = [...new Set(items.map((t) => titleCaseLabel(t.category)))];
   const th = `px-4 py-3 text-left ${label}`;
   const td = "px-4 py-3 align-top";
+  const groups = editorial?.groups?.length ? editorial.groups : undefined;
+
+  const renderRow = (t: ToolItem) => (
+    <tr key={t.href} className="transition-colors hover:bg-secondary">
+      <td className={td}>
+        <Link
+          href={t.href}
+          className="font-medium text-primary hover:underline"
+        >
+          {t.title}
+        </Link>
+        {t.deprecated && (
+          <Badge variant="outline" className="ml-2">
+            Deprecated
+          </Badge>
+        )}
+      </td>
+      <td className={td}>
+        <Badge variant={pricingBadgeVariant(t.pricing)} className="lowercase">
+          {pricingLabel(t.pricing)}
+        </Badge>
+      </td>
+      <td className={`${td} font-mono text-xs text-muted-foreground`}>
+        {t.license ?? "—"}
+      </td>
+      <td className={`${td} text-muted-foreground`}>
+        {t.os.length ? t.os.join(", ") : "—"}
+      </td>
+      <td className={`${td} text-muted-foreground`}>
+        {titleCaseLabel(t.category)}
+      </td>
+    </tr>
+  );
 
   return (
     <div className="mt-6">
@@ -99,7 +133,30 @@ export function AlternativesTable({
         </p>
       )}
 
-      <div className="mt-8 overflow-x-auto rounded-lg border border-border bg-card">
+      {groups && (
+        <nav
+          aria-label="Substitute categories"
+          className="mt-6 flex flex-wrap items-center gap-2 text-xs"
+        >
+          <span className="font-mono uppercase tracking-[0.08em] text-muted-foreground">
+            Categories:
+          </span>
+          {groups.map((g) => (
+            <a
+              key={g.id}
+              href={`#${g.id}`}
+              className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-3 py-1 font-medium text-foreground transition-colors hover:border-foreground hover:text-primary"
+            >
+              <span>{g.title}</span>
+              <span className="font-mono text-muted-foreground">
+                {g.slugs.length}
+              </span>
+            </a>
+          ))}
+        </nav>
+      )}
+
+      <div className="mt-6 overflow-x-auto rounded-lg border border-border bg-card">
         <table className="w-full min-w-[640px] text-sm">
           <thead className="border-b border-border bg-secondary">
             <tr>
@@ -107,44 +164,40 @@ export function AlternativesTable({
               <th className={th}>Pricing</th>
               <th className={th}>License</th>
               <th className={th}>Platforms</th>
-              <th className={th}>Category</th>
+              <th className={th}>{groups ? "Form factor" : "Category"}</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-border">
-            {items.map((t) => (
-              <tr
-                key={t.href}
-                className="transition-colors hover:bg-secondary"
-              >
-                <td className={td}>
-                  <Link
-                    href={t.href}
-                    className="font-medium text-primary hover:underline"
-                  >
-                    {t.title}
-                  </Link>
-                  {t.deprecated && (
-                    <Badge variant="outline" className="ml-2">
-                      Deprecated
-                    </Badge>
-                  )}
-                </td>
-                <td className={td}>
-                  <Badge variant={pricingBadgeVariant(t.pricing)} className="lowercase">
-                    {pricingLabel(t.pricing)}
-                  </Badge>
-                </td>
-                <td className={`${td} font-mono text-xs text-muted-foreground`}>
-                  {t.license ?? "—"}
-                </td>
-                <td className={`${td} text-muted-foreground`}>
-                  {t.os.length ? t.os.join(", ") : "—"}
-                </td>
-                <td className={`${td} text-muted-foreground`}>
-                  {titleCaseLabel(t.category)}
-                </td>
-              </tr>
-            ))}
+            {groups
+              ? groups.map((g) => {
+                  const groupItems = g.slugs
+                    .map((s) => bySlug.get(s))
+                    .filter((t): t is ToolItem => Boolean(t));
+                  if (!groupItems.length) return null;
+                  return (
+                    <Fragment key={g.id}>
+                      <tr className="bg-secondary/60">
+                        <th
+                          colSpan={5}
+                          scope="colgroup"
+                          className="px-4 py-2.5 text-left"
+                        >
+                          <a
+                            href={`#${g.id}`}
+                            className="font-mono text-xs font-semibold uppercase tracking-[0.08em] text-foreground hover:text-primary"
+                          >
+                            {g.title}
+                          </a>
+                          <span className="ml-2 text-xs font-normal text-muted-foreground">
+                            — {g.description}
+                          </span>
+                        </th>
+                      </tr>
+                      {groupItems.map(renderRow)}
+                    </Fragment>
+                  );
+                })
+              : items.map(renderRow)}
           </tbody>
         </table>
       </div>

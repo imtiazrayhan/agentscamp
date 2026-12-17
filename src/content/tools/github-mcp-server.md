@@ -19,7 +19,7 @@ sameAs:
   - "https://github.com/github/github-mcp-server"
   - "https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/copilot-for-common-tasks/use-the-github-mcp-server"
 related: ["guide:best-mcp-servers-2026", "guide:claude-code-mcp-setup", "agent:git-github-expert", "command:create-pr", "command:review-pr", "guide:claude-code-ci-github-actions"]
-alternativeTo: ["linear-mcp", "notion-mcp", "sentry-mcp"]
+alternativeTo: ["deepwiki-mcp", "gitmcp", "atlassian-mcp", "linear-mcp"]
 summary: "GitHub's official MCP server gives agents the full GitHub surface — repositories, issues, pull requests, Actions, code and secret scanning, Dependabot, discussions, projects — organized into 25 selective toolsets (each with a read-only variant) plus Lockdown Mode. Use the hosted remote at api.githubcopilot.com/mcp with OAuth or a PAT, or run it locally via Docker."
 faq:
   - q: "How do I add the GitHub MCP server to Claude Code?"

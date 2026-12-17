@@ -30,6 +30,10 @@ import {
   toolAlternativesCollection,
 } from "../src/lib/seo/collections";
 import { ALTERNATIVES_EDITORIAL } from "../src/lib/seo/alternatives-editorial";
+import {
+  INDEXABLE_ALTERNATIVE_SLUGS,
+  MIN_ALTERNATIVES_INDEXABLE,
+} from "../src/lib/seo/indexability";
 import { validateSponsorCampaigns } from "../src/lib/sponsors/schema";
 import { unified } from "unified";
 import remarkParse from "remark-parse";
@@ -535,7 +539,77 @@ function run() {
         );
       }
     }
+    if (ed.groups?.length) {
+      const grouped = new Set<string>();
+      const groupIds = new Set<string>();
+      for (const group of ed.groups) {
+        if (groupIds.has(group.id)) {
+          err(`alternatives-editorial[${slug}]: duplicate group id "${group.id}"`);
+        }
+        groupIds.add(group.id);
+        for (const altSlug of group.slugs) {
+          if (!validAlts.has(altSlug)) {
+            err(
+              `alternatives-editorial[${slug}]: group "${group.id}" references "${altSlug}" not in its alternatives list`,
+            );
+          }
+          if (grouped.has(altSlug)) {
+            err(
+              `alternatives-editorial[${slug}]: "${altSlug}" appears in multiple groups`,
+            );
+          }
+          grouped.add(altSlug);
+        }
+      }
+      for (const altSlug of validAlts) {
+        if (!grouped.has(altSlug)) {
+          err(
+            `alternatives-editorial[${slug}]: "${altSlug}" is missing from groups`,
+          );
+        }
+      }
+    }
+    if (ed.faq?.length) {
+      for (const entry of ed.faq) {
+        if (!entry.q.trim() || !entry.a.trim()) {
+          err(`alternatives-editorial[${slug}]: empty FAQ question or answer`);
+        }
+      }
+      checkClosedGraph(
+        `alternatives/${slug} graph`,
+        collectionGraph({
+          path: `/tools/${slug}/alternatives`,
+          name: col.title,
+          description: ed.description ?? col.description,
+          items: col.items,
+          crumbs: col.crumbs,
+          faq: ed.faq,
+        }),
+        siteIds,
+      );
+    }
+    if (ed.description && ed.description.length > 160) {
+      warn(
+        `alternatives-editorial[${slug}]: description ${ed.description.length} chars (may truncate in SERP)`,
+      );
+    }
   }
+
+  // Report allowlisted alternatives indexability under the >= MIN_ALTERNATIVES_INDEXABLE gate.
+  let indexedAlts = 0;
+  let gatedAlts = 0;
+  for (const slug of INDEXABLE_ALTERNATIVE_SLUGS) {
+    const col = toolAlternativesCollection(slug);
+    if (!col) {
+      err(`indexability: unknown INDEXABLE_ALTERNATIVE_SLUGS entry "${slug}"`);
+      continue;
+    }
+    if (col.noindex) gatedAlts += 1;
+    else indexedAlts += 1;
+  }
+  console.log(
+    `  ✓ alternatives: ${indexedAlts} indexable (>=${MIN_ALTERNATIVES_INDEXABLE} active substitutes), ${gatedAlts} gated noindex`,
+  );
 
   console.log(`  total: ${all.length}`);
 

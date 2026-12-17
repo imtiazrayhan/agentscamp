@@ -11,7 +11,7 @@ color: "blue"
 topics: ["coding-languages"]
 tags: ["ide", "editor"]
 featured: true
-alternativeTo: ["windsurf", "github-copilot", "zed", "void", "antigravity"]
+alternativeTo: ["windsurf", "zed", "antigravity", "kiro", "trae", "claude-code", "github-copilot", "cline", "kilo-code", "augment-code", "void"]
 summary: "Cursor is an AI code editor forked from VS Code, with an Agents Window for parallel agents, cloud agents, and a CLI. SpaceX acquired it in August 2026, and plans now share one subscription with Grok and X: Free, Plus, Premium, Super and Ultra. Paid plans include a weekly pool of Grok and Composer usage; Claude, GPT and Gemini bill separately."
 faq:
   - q: "How much does Cursor cost?"

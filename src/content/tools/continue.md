@@ -15,7 +15,7 @@ topics: ["coding-languages"]
 audience: ["developers"]
 related: ["tool:cursor", "tool:cline", "tool:github-copilot", "guide:cursor-vs-claude-code-vs-copilot-vs-windsurf-2026", "guide:best-local-llm-tools-2026"]
 tags: ["vscode", "jetbrains", "open-source"]
-alternativeTo: ["cody", "tabnine", "github-copilot", "cline"]
+alternativeTo: ["cline", "augment-code", "cody", "github-copilot", "tabnine", "tabby", "aider"]
 summary: "Continue was acquired by Cursor, and continue.dev now shows a farewell notice in place of a product site. The Apache-2.0 repository is public but read-only, with 2.0.0 (June 19, 2026) as the final release of the VS Code extension, JetBrains plugin and cn CLI. That release removed telemetry and sign-in, so it runs only on models you configure yourself."
 faq:
   - q: "Is Continue still maintained?"

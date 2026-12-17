@@ -18,7 +18,7 @@ featured: false
 sameAs:
   - "https://github.com/idosal/git-mcp"
 related: ["tool:context7", "tool:deepwiki-mcp", "tool:github-mcp-server", "guide:best-mcp-servers-2026", "guide:claude-code-mcp-setup", "glossary:llms-txt"]
-alternativeTo: ["context7", "deepwiki-mcp", "github-mcp-server"]
+alternativeTo: ["context7", "deepwiki-mcp", "ref-tools", "github-mcp-server", "repomix", "firecrawl"]
 summary: "GitMCP is a free, Apache-2.0 remote MCP server that turns any public GitHub repo into a documentation endpoint. Point your agent at gitmcp.io/{owner}/{repo} and it can fetch and search that project's docs, preferring llms.txt, and search its code through GitHub's search API. There's no install, signup, or API key, and it only reads public content."
 faq:
   - q: "What does GitMCP add to Claude Code?"

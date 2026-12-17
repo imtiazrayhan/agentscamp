@@ -20,7 +20,7 @@ sameAs:
   - "https://github.com/ref-tools/ref-tools-mcp"
   - "https://www.npmjs.com/package/ref-tools-mcp"
 related: ["tool:context7", "tool:gitmcp", "tool:jina-reader", "guide:best-mcp-servers-2026", "guide:claude-code-mcp-setup", "command:add-mcp-server"]
-alternativeTo: ["context7", "gitmcp", "jina-reader"]
+alternativeTo: ["context7", "gitmcp", "deepwiki-mcp", "firecrawl", "jina-reader", "exa"]
 summary: "Ref Context is Ref's documentation-search MCP server: two tools, ref_search_documentation and ref_read_url, let an agent search public docs, your private GitHub repos, and uploaded PDFs, then read pages trimmed, per Ref, to the relevant section. It runs as a hosted Streamable HTTP endpoint and always needs an API key; the legacy stdio server is MIT."
 faq:
   - q: "What does Ref Context add to Claude Code?"

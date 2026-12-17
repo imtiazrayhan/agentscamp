@@ -13,7 +13,7 @@ audience: ["developers", "founders", "marketers"]
 tags: ["claude", "chrome", "browser-agent", "extension", "computer-use", "anthropic"]
 featured: false
 related: ["tool:claude", "tool:claude-cowork", "tool:claude-code", "tool:browser-use", "tool:skyvern", "tool:claude-for-excel", "guide:browser-agents-compared-2026", "guide:how-computer-use-agents-work", "glossary:computer-use", "glossary:prompt-injection"]
-alternativeTo: ["browser-use", "skyvern"]
+alternativeTo: ["perplexity-comet", "dia-browser", "browser-use", "skyvern", "browserbase"]
 os: ["macOS", "Windows"]
 sameAs: ["https://claude.com/blog/claude-for-chrome"]
 summary: "Claude for Chrome (branded Claude in Chrome) is Anthropic's browser agent extension. Claude sees the page you are on and clicks, types, navigates, and fills forms using your existing logins, with per-site permissions, blocked categories, and confirmation before risky actions. Piloted with 1,000 Max users in August 2025, it is now on all paid plans."

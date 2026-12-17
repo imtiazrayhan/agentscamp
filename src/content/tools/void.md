@@ -13,10 +13,7 @@ os:
   - macOS
   - Windows
   - Linux
-alternativeTo:
-  - "cursor"
-  - "windsurf"
-  - "zed"
+alternativeTo: ["cursor", "windsurf", "zed", "trae", "kiro", "antigravity"]
 sameAs:
   - "https://github.com/voideditor"
 topics:

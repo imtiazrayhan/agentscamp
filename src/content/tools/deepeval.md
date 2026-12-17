@@ -16,7 +16,7 @@ topics: ["llm-evals"]
 audience: ["ai-engineers"]
 tags: ["evals", "testing", "rag", "open-source", "python"]
 featured: false
-alternativeTo: ["ragas", "promptfoo"]
+alternativeTo: ["promptfoo", "ragas", "braintrust", "arize-phoenix", "opik", "langsmith"]
 summary: "DeepEval is an Apache-2.0 Python framework that makes LLM evaluation look like unit testing: write an LLMTestCase, attach metrics such as G-Eval, faithfulness or task completion, and run deepeval test run so a failing score fails the build. It covers RAG, agents, multi-turn chat and voice. Confident AI is the optional paid cloud from the same company."
 related: ["tool:ragas", "guide:best-llm-eval-tools-2026", "guide:write-llm-evals", "skill:llm-eval-suite-scaffolder", "command:run-evals"]
 faq:

@@ -14,7 +14,7 @@ audience: ["developers"]
 tags: ["terminal", "agent"]
 featured: false
 related: ["tool:claude-code", "tool:codex-cli", "tool:wave-terminal", "guide:ai-coding-agents-cli-2026"]
-alternativeTo: ["claude-code", "codex-cli", "gemini-cli", "opencode"]
+alternativeTo: ["wave-terminal", "claude-code", "codex-cli", "gemini-cli", "opencode"]
 summary: "Warp is an AI-powered terminal whose agent can plan, run, and chain commands while you approve what executes. Output is grouped into navigable blocks, workflows share vetted commands, and the agent grounds itself in your indexed codebase. A standalone Warp Agent CLI followed in August 2026. The client is open source (mostly AGPL-3.0), with a free tier."
 faq:
   - q: "What is Warp?"

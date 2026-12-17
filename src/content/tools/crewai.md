@@ -16,7 +16,7 @@ topics: ["ai-agents-systems"]
 audience: ["ai-engineers"]
 tags: ["agents", "framework", "multi-agent", "open-source", "python"]
 featured: false
-alternativeTo: ["langgraph", "autogen", "openai-agents-sdk"]
+alternativeTo: ["langgraph", "pydantic-ai", "autogen", "openai-agents-sdk", "google-adk", "claude-agent-sdk", "mastra", "agno", "langchain"]
 summary: "CrewAI is an MIT-licensed Python framework for multi-agent work. You define agents by role, goal and backstory, give them tasks, and run them as a crew in a sequential or hierarchical process; Flows add event-driven control around crews. It is standalone, not built on LangChain, and the company sells a hosted platform, CrewAI AMP."
 related: ["tool:langgraph", "tool:autogen", "tool:openai-agents-sdk", "guide:agent-frameworks-2026"]
 faq:
