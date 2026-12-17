@@ -5,7 +5,8 @@ description: "Step-by-step guide to generating AI videos with the official fal M
 seoDescription: "Generate AI videos with the official fal MCP: OAuth setup for Claude, Cursor, and ChatGPT, async submit_job patterns, and 7 distinct video workflows."
 author: "Imtiaz Rayhan"
 date: "2026-12-13"
-reviewed: "2026-12-13"
+updated: "2026-12-17"
+reviewed: "2026-12-17"
 color: "green"
 depth: cornerstone
 topics: ["mcp", "multimodal-ai", "workflow-prompting"]
@@ -36,13 +37,13 @@ faq:
   - q: "Do I need a fal API key to use the fal MCP server?"
     a: "No for OAuth-capable clients such as Claude Code, Claude Web/Desktop, Cursor, ChatGPT, and Codex CLI. As of December 2026, https://mcp.fal.ai/mcp-relay uses browser OAuth sign-in, and legacy setups that send an API key in an Authorization header fail with HTTP 401 on OAuth clients. Only non-OAuth MCP clients fall back to sending Authorization: Key <key_id>:<key_secret> to the same URL."
   - q: "Why should I use submit_job instead of run_model for AI video generation?"
-    a: "run_model waits up to 45 seconds by default before returning a processing payload, and most 1080p or 4K video renders take 60 to 240+ seconds. Starting with submit_job returns a request_id and status_url immediately so your assistant can poll with check_job and collect the finished video with get_job_result without risking a client timeout and accidental duplicate billing."
+    a: "run_model waits up to 45 seconds by default before returning a processing payload, and longer or higher-resolution renders can run well past that window. Starting with submit_job returns a request_id and status_url immediately so your assistant can poll with check_job and collect the finished video with get_job_result without risking a client timeout and accidental duplicate billing."
   - q: "How much does generating AI videos through the fal MCP cost?"
     a: "The fal MCP server itself is free; you pay standard pay-as-you-go Model API credit rates per generated output (as of December 2026, examples range from $0.04/s for 768p MiniMax H3 Max Turbo B-roll or $0.05/s for 1080p HeyGen Avatar 6 Turbo up to $0.22–$0.29/s for flagship 1080p FLUX 3.1 / FLUX 3 Max and Kling 4.0 renders). Queue wait time, cold starts, and HTTP 5xx server errors are not billed, though HTTP 422 validation or content-policy rejections may still bill if GPU work ran before detection; call get_pricing before rendering to confirm live rates."
   - q: "Can I use videos generated via fal MCP commercially?"
     a: "Licensing on fal is per model rather than blanket: models carrying the Commercial use badge (license_type: commercial) allow commercial use, while Research only models do not. Every endpoint recommended in this guide was verified active and commercial as of December 2026. Under fal's Terms of Service (updated September 8, 2026), you retain ownership of your inputs, outputs are treated as confidential, fal disclaims uniqueness/non-infringement warranties, and Section 14 bars training competing AI models on third-party outputs."
   - q: "How long do generated video URLs stay live on fal?"
-    a: "Generated media URLs on v3b.fal.media are publicly accessible by default and retained for at least 7 days, after which expired files are permanently deleted and unrecoverable. Always download finished clips to local storage or your own bucket promptly, and use expiration_seconds or store_payload: false on submit_job when you need tighter retention controls."
+    a: "Generated media URLs on v3b.fal.media are publicly accessible by default and retained for at least 7 days, after which expired files are permanently deleted and unrecoverable. Always download finished clips to local storage or your own bucket promptly, and for tighter retention set both on submit_job: expiration_seconds controls the media files, and store_payload: false keeps the request out of fal's 90-day history."
 sources:
   - title: "fal MCP Product Page & FAQ"
     url: "https://fal.ai/mcp"
@@ -85,7 +86,7 @@ This guide walks through setting up the official [fal MCP](https://fal.ai/mcp) s
 
 An MCP server for AI video generation exposes a media platform's model catalog, schemas, pricing, file uploads, and asynchronous job queue as standard tools an AI assistant can call directly. Instead of guessing stale JSON fields from training data, your assistant inspects the live schema, quotes the job cost, submits the render, and polls until an MP4 URL returns.
 
-The official [fal MCP documentation](https://fal.ai/docs/documentation/setting-up/mcp) exposes **11 documented tools** at `https://mcp.fal.ai/mcp-relay`:
+The official [fal MCP documentation](https://fal.ai/docs/documentation/setting-up/mcp) exposes **11 documented tools** at `https://mcp.fal.ai/mcp-relay` (fal's product page also names `estimate_cost`, and outputs save to your fal media library):
 
 | Tool group | Tool names | What it does in a video workflow |
 | --- | --- | --- |
@@ -101,7 +102,7 @@ The official [fal MCP documentation](https://fal.ai/docs/documentation/setting-u
 
 Two mechanics separate smooth video runs from wasted credits:
 
-1. **Always use `submit_job` for video.** `run_model` waits up to 45 seconds before returning a `processing` response, whereas 1080p and 4K video renders commonly take 60 to 240+ seconds. Start with `submit_job` → `check_job` (passing the returned `status_url` and respecting `poll_after_seconds`) → `get_job_result` (passing `response_url`). **Never resubmit on a client timeout** — calling `submit_job` or `run_model` again spawns a second billable render.
+1. **Always use `submit_job` for video.** `run_model` waits up to 45 seconds before returning a `processing` response, and longer or higher-resolution renders can run past that window. Start with `submit_job` → `check_job` (passing the returned `status_url` and respecting `poll_after_seconds`) → `get_job_result` (passing `response_url`). **Never resubmit on a client timeout** — calling `submit_job` or `run_model` again spawns a second billable render.
 2. **Stage local files explicitly.** Because `https://mcp.fal.ai/mcp-relay` is a hosted remote server, it cannot read `/Users/.../shot.png` off your disk. Call `upload_file(prepare_upload: true, file_name, file_size)` for local files between 1 byte and 90 MB, have your coding agent execute a raw HTTP `PUT` to the returned `upload_url` (with no `Authorization` header and no redirects), and pass the returned `file_url` only after receiving a 2xx response.
 
 ## How to Set Up an MCP for Video Generation
@@ -118,6 +119,8 @@ If you use Claude Code, Cursor, Codex CLI, VS Code, Gemini CLI, Devin Desktop, o
 ```bash
 curl -fsSL https://fal.ai/mcp/install.sh | bash
 ```
+
+On Windows, run `irm https://fal.ai/mcp/install.ps1 | iex` in PowerShell instead.
 
 Then open each agent and complete the one-time browser OAuth sign-in.
 
@@ -158,8 +161,8 @@ Product launch videos fail when you rely on open-ended [text-to-video](/glossary
 **Verified December 2026 endpoints on fal:**
 - **Multi-beat morph (up to 10 pinned keyframes):** `blackforestlabs/flux-3-max/keyframes-to-video` (`keyframes: [{ image_url, frame_index }]`, 5–20s, native audio; **$0.17/s** 720p, **$0.29/s** 1080p, **$0.80/s** 4K) or `kling/v4/image-to-video` (`start_image_url`, up to 8 `middle_image_urls`, `end_image_url`, 3–30s; **$0.157/s** 720p, **$0.235/s** 1080p, **$0.549/s** 4K).
 - **Fast start-to-end reveal:** `fal-ai/veo3.1/fast/first-last-frame-to-video` (`first_frame_url` → `last_frame_url`, 4/6/8s; **$0.10/s** silent or **$0.15/s** with audio at 1080p).
-- **Rigid hardware 360° orbit (zero geometry drift):** `minimax/h3-max/camera-controls` (freezes scene geometry while moving a keyframed 3D camera trajectory around one hero photo; **$0.08/s** 768p, **$0.16/s** 1080p).
-- **UI/hardware sound polish:** `mirelo-ai/sfx2.0/video-to-video` (adds synchronized mechanical clicks and risers; **$0.015/s**).
+- **Rigid hardware 360° orbit (geometry held rigid):** `minimax/h3-max/camera-controls` (freezes scene geometry while moving a keyframed 3D camera trajectory around one hero photo; **$0.08/s** 768p, **$0.16/s** 1080p).
+- **UI/hardware sound polish:** `mirelo-ai/sfx2.0/video-to-video` (adds synchronized mechanical clicks and risers; **$0.015/s** per sample, so set `num_samples: 1`).
 
 **MCP prompt pattern (Claude Code / Cursor):**
 
@@ -182,7 +185,7 @@ A 15- to 30-second commercial needs the **exact same bottle, shoe, or spokespers
 **Verified December 2026 endpoints on fal:**
 - **Reference Bible (2K studio stills):** `blackforestlabs/flux-3.1/text-to-image` + `blackforestlabs/flux-3.1/edit-image` (up to 10 reference images; **$0.03** at 1K, **$0.06** at 2K).
 - **Reference-Locked Hero Shots:** `blackforestlabs/flux-3.1/reference-to-video` (up to 8 combined image/video/audio refs, refs not billed, 5–20s; **$0.13/s** 720p, **$0.23/s** 1080p, **$0.44/s** 4K) or `kling/v4/reference-to-video` (`elements` + `multi_prompt` shot list + optional 10-bit `hdr: true` at +$0.047/s 1080p; **$0.235/s** 1080p without video ref). For cheaper draft blocking, use `minimax/h3-max/reference-to-video` (**$0.08/s** 768p / **$0.16/s** 1080p, plus $0.02/1K reference tokens above 4,096 free).
-- **Synchronized Foley & Commercial-Safe Score:** `mirelo-ai/sfx2.0/video-to-video` (`preserve_speech: true`, **$0.015/s**) and `sonilo/v1.1/video-to-music` (frame-synced soundtrack, **$0.009/s**).
+- **Synchronized Foley & Commercial-Safe Score:** `mirelo-ai/sfx2.0/video-to-video` (`preserve_speech: true`, `num_samples: 1`, **$0.015/s** per sample) and `sonilo/v1.1/video-to-music` (frame-synced soundtrack, **$0.009/s**).
 
 **MCP prompt pattern:**
 
@@ -247,7 +250,7 @@ Create a 20-second 9:16 vertical UGC product testimonial from ./scripts/ugc-hook
 ```
 
 > [!NOTE]
-> Always obtain explicit written likeness and voice consent before uploading or cloning any real person's face or voice (required under [fal's Acceptable Use Policy](https://fal.ai/legal/acceptable-use-policy)).
+> Get consent, ideally in writing, before uploading or cloning any real person's face or voice ([fal's Acceptable Use Policy](https://fal.ai/legal/acceptable-use-policy) bars using someone's likeness without their consent to impersonate them).
 
 ## Generate a Music Video with an MCP
 
@@ -258,7 +261,7 @@ Music videos reverse the normal dependency graph: **the audio waveform drives mo
 **Verified December 2026 endpoints on fal:**
 - **Optional Track Generation (if not uploading your own MP3/WAV ≤90 MB via `upload_file`):** `minimax/music-3` (**$0.002/s**, 1–300s, `prompt` + `lyrics` — $0.12 for a 60s song), `elevenlabs/music/v2.5` (**$0.60/min**, rounded up per minute, `composition_plan` + `force_instrumental`), or `sonilo/v1.1/text-to-music` (**$0.0025/s**, commercial-use-safe).
 - **Path A — Purpose-Built Full Music Video from Audio:** `pixverse/music-video/vibemv` (**$0.06/s** 720p, **$0.09/s** 1080p; **10s up to 6 minutes**) takes `audio_url`, optional artist `image_url` and `style_image_url`, 15 `music_style` genres, 16 visual presets (`Cinematic`, `Lo-fi`, `Dreamscape`, `Claymation`, `Voxel`, `Retro Game`, etc.), `lyrics`, and `lip_sync_switch: true`.
-- **Path B — Beat-Synced Chorus/Verse Stems:** `lightricks/ltx-2.5/audio-to-video/fast` (**$0.13/s**) or `/pro` (**$0.17/s**) at 1080p renders video timed directly to an uploaded 8–15s audio slice; for singing close-ups on a still portrait, `minimax/h3-max/lip-sync/image-to-video` explicitly documents setting **`enable_transcription: false`** for singing/music tracks.
+- **Path B — Beat-Synced Chorus/Verse Stems:** `lightricks/ltx-2.5/audio-to-video/fast` (**$0.13/s**) or `/pro` (**$0.17/s**) at 1080p renders video timed directly to an uploaded audio slice (2–20s on `/fast`, up to 10s on `/pro`); for singing close-ups on a still portrait, `minimax/h3-max/lip-sync/image-to-video` explicitly documents setting **`enable_transcription: false`** for singing/music tracks.
 - **Path C — Performance Restyle & Choreography Transfer (V2V):** `kling/v4/video-to-video/edit` (`keep_audio: true`, **$0.094/s** 720p / **$0.141/s** 1080p per billable second — input + output duration, minimum 2× output), `lightricks/ltx-2.5/shot-edit` (propagates one restyled keyframe across a filmed take; **$0.12/s** ≤720p / **$0.17/s** 1080p), or `fal-ai/kling-video/v3/pro/motion-control` (**$0.168/s**, transfers filmed dance choreography onto a stylized character still).
 
 **MCP prompt pattern (Path A — full track):**
@@ -281,7 +284,7 @@ Prompting "2D anime" or "stop-motion clay" in raw text-to-video frequently drift
   - `fal-ai/pixverse/v6/image-to-video` and `fal-ai/pixverse/v6/transition` (`first_image_url` → `end_image_url`) expose an explicit **`style`** enum (`anime`, `3d_animation`, `clay`, `comic`, `cyberpunk`) across 1–15s at **$0.045/s** silent / **$0.060/s** audio at 720p (**$0.090/$0.115** at 1080p).
   - `blackforestlabs/flux-3-max/image-to-video` and `/keyframes-to-video` (**$0.17/s** 720p, **$0.29/s** 1080p) — highlighted by fal for high-adherence animation across up to 10 keyframes.
   - `alibaba/happy-wan/image-to-video` (**$0.10/s** 720p, **$0.20/s** 1080p list; 2–45s continuous takes).
-- **Animation-Specific Upscaler:** `topaz/upscale/video/precision` with **`model: "Gaia 2"`** (specifically tuned for 2× animation upscaling at **$0.10/10s** for 720p/1080p and **$0.30/10s** for 4K — half the 4K cost of live-action models and cleaner on cel-shaded edges).
+- **Animation-Specific Upscaler:** `topaz/upscale/video/precision` with **`model: "Gaia 2"`** (specifically tuned for 2× animation upscaling at **$0.10/10s** for 720p/1080p and **$0.30/10s** for 4K — 40% less at 4K than the live-action models and cleaner on cel-shaded edges).
 
 **MCP prompt pattern:**
 
@@ -289,7 +292,7 @@ Prompting "2D anime" or "stop-motion clay" in raw text-to-video frequently drift
 Create a 3-scene stop-motion claymation sequence (each 5s, 16:9).
 1. Generate a character turnaround sheet for a small brass-and-terracotta robot using blackforestlabs/flux-3.1/text-to-image (1K).
 2. Using that turnaround URL as a reference in blackforestlabs/flux-3.1/edit-image, generate Start and End keyframes for Scene 1 (workshop bench), Scene 2 (rainy windowsill), and Scene 3 (rooftop sunrise).
-3. Quote fal-ai/pixverse/v6/transition (720p, style: "clay", generate_audio_switch: false) + topaz/upscale/video/precision (model: "Gaia 2", upscale_factor: 2 to 1080p).
+3. Quote fal-ai/pixverse/v6/transition (540p, style: "clay", generate_audio_switch: false) + topaz/upscale/video/precision (model: "Gaia 2", upscale_factor: 2 to 1080p).
 4. After my approval, submit the 3 transitions in parallel via submit_job, poll to completion, and upscale the winning takes with Gaia 2.
 ```
 
@@ -306,7 +309,7 @@ A 60- to 180-second narrative short film is an engineering pipeline, not a singl
   - `sand-ai/magi-2/reference-to-video`: **$0.10/s flat at 1080p** (4–30s, up to 10 images + 5 videos + 5 audio clips, **references not billed**) — strong indie short-film economics.
   - `kling/v4/reference-to-video`: supports `elements`, `voice_ids`, `multi_prompt`, and native 4K/HDR (**$0.235/s** 1080p without video ref).
 - **Stage 3 — Extending Hero Takes:** `minimax/h3-max/extend-video` (**$0.08/s** 768p / **$0.16/s** 1080p, adds 0.71–15s), `alibaba/happy-wan/extend-video` (adds 2–45s; bills source + new segment + reference videos if supplied), or `fal-ai/veo3.1/extend-video` (7s hops up to 30s at 720p, **$0.20/s** silent / **$0.40/s** audio).
-- **Stage 4 — Unified Foley, Score & 4K Upscaling:** `mirelo-ai/sfx2.0/video-to-audio` (**$0.015/s** for separate WAV stems), `sonilo/v1.1/video-to-music` (**$0.009/s**), and either `fal-ai/bytedance-upscaler/upscale/video` (**$0.0288/s** at 4K 30fps, `enhancement_preset: "short_series"` or `"aigc"`) for tight budgets or `topaz/upscale/video/precision` (`model: "Proteus"` or `"Rhea"`, **$0.60/10s** at 4K) / `blackforestlabs/flux-video-upscale` (**$0.33/s** 4K precise).
+- **Stage 4 — Unified Foley, Score & 4K Upscaling:** `mirelo-ai/sfx2.0/video-to-audio` (**$0.015/s** per sample for separate WAV stems), `sonilo/v1.1/video-to-music` (**$0.009/s**), and either `fal-ai/bytedance-upscaler/upscale/video` (**$0.0288/s** at 4K 30fps, `enhancement_preset: "short_series"` or `"aigc"`) for tight budgets or `topaz/upscale/video/precision` (`model: "Proteus"` or `"Rhea"`, **$0.50/10s** at 4K) / `blackforestlabs/flux-video-upscale` (**$0.33/s** 4K precise).
 - **Stage 5 — Local Download & FFmpeg Master Cut:** In Claude Code or Cursor, have the agent download every finished MP4 and WAV locally immediately (before 7-day CDN expiry) and run a deterministic `ffmpeg` pass normalizing frame rate, resolution, crossfades (`xfade`), audio mixing (`amix`), and `-14 LUFS` loudness (`loudnorm`).
 
 **MCP prompt pattern (shot-to-shot chaining):**
@@ -320,7 +323,7 @@ We are blocking a 4-shot, 24-second sci-fi noir short film using ./refs/detectiv
 ```
 
 > [!TIP]
-> Avoid retiring legacy model slugs from older 2025 tutorials: per `fal.ai/changelog`, fal has scheduled removals in December 2026–January 2027 for `mirelo-ai/sfx-v1*`, `mirelo-ai/sfx-v1.5*`, `mirelo-ai/sfx1.6*`, `decart/lucy*`, `fal-ai/creatify/aurora`, and legacy `fal-ai/wan-*` (Wan 2.1/2.2). Stick to current active endpoints verified via `search_models`.
+> Avoid legacy model slugs from older 2025 tutorials. Per `fal.ai/changelog`, fal removed `mirelo-ai/sfx-v1*`, `mirelo-ai/sfx-v1.5*`, and `mirelo-ai/sfx1.6*` on December 15, 2026; `decart/lucy*` goes on December 27, `fal-ai/creatify/aurora` on January 3, 2027, and Wan 2.1/2.2 on January 4. Stick to current active endpoints verified via `search_models`.
 
 ## Get Started with the fal MCP
 
@@ -329,5 +332,5 @@ Ready to run your first AI video generation over MCP? Use this 5-minute launch c
 1. **Connect once via OAuth:** Visit [fal MCP](https://fal.ai/mcp) or run `curl -fsSL https://fal.ai/mcp/install.sh | bash`, then complete browser sign-in in Claude, Cursor, ChatGPT, or Codex.
 2. **Set your billing ceiling first:** Fund a modest prepaid credit balance (e.g., $20–$50) on [fal](/tools/fal) before letting an agent run multi-shot loops. Remember that prompt-level approval instructions are advisory only; your prepaid balance is the real self-serve hard cap (Enterprise plans can also enable [Spending Controls](https://fal.ai/docs/documentation/organizations/spending-controls) with alerts and ~1-minute auto-lock). Check **Active MCP account** at `fal.ai/dashboard/ai-tools` if you bill a team workspace. To estimate total multi-shot spend including retakes before funding credits, use [FramesField's AI video cost calculator](https://framesfield.com/tools/video-cost-calculator) or compare cross-vendor API rates in the [AI Media API Pricing & Licensing Index](https://framesfield.com/guides/ai-media-api-pricing-and-licensing-index).
 3. **Follow the safe 5-call rhythm:** `get_model_schema` → `get_pricing` → `submit_job` → `check_job` → `get_job_result`. Never resubmit on timeout, and inspect `request_id` in your dashboard if a client disconnects. If you want your coding agent to compare verified per-second rates and commercial licensing across vendors beyond fal before rendering, pair fal MCP with the free read-only [FramesField MCP server](https://framesfield.com/developers) (`npx -y framesfield-mcp`) and check client clearance against [FramesField's licensing ledger](https://framesfield.com/licensing).
-4. **Control retention and privacy:** By default, fal CDN output URLs (`v3b.fal.media`) are public and expire permanently after **at least 7 days** (see [fal's media expiration docs](https://fal.ai/docs/documentation/model-apis/media-expiration)). Download keepers immediately, and pass `expiration_seconds` or `store_payload: false` on `submit_job` when working with confidential client briefs.
+4. **Control retention and privacy:** By default, fal CDN output URLs (`v3b.fal.media`) are public and expire permanently after **at least 7 days** (see [fal's media expiration docs](https://fal.ai/docs/documentation/model-apis/media-expiration)). Download keepers immediately, and on confidential client briefs pass both `expiration_seconds` (media files) and `store_payload: false` (request history, kept 90 days by default) on `submit_job`.
 5. **Know when to graduate to custom infrastructure:** Once an MCP prototype turns into a production product serving high traffic or custom open-weight pipelines, move from interactive MCP calls to programmatic SDKs or custom autoscaling GPU containers on [fal Serverless](https://fal.ai/serverless) (see [Where to Rent NVIDIA B300 GPUs in 2026](/guides/comparisons/where-to-rent-nvidia-b300-gpus) and [Best AI Video Generators in 2026](/guides/comparisons/best-ai-video-generators-2026)).

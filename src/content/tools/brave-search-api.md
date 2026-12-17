@@ -14,7 +14,7 @@ color: "blue"
 topics: ["ai-agents-systems"]
 audience: ["ai-engineers"]
 tags: ["search", "web-data", "api", "grounding", "mcp"]
-alternativeTo: ["tavily", "exa"]
+alternativeTo: ["tavily", "exa", "parallel", "keenable", "screenshotrender"]
 sameAs:
   - "https://github.com/brave"
   - "https://x.com/bravesearchapi"

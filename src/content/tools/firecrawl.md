@@ -20,7 +20,7 @@ sameAs:
   - "https://docs.firecrawl.dev"
   - "https://www.npmjs.com/package/firecrawl-mcp"
 related: ["guide:best-mcp-servers-2026", "guide:claude-code-mcp-setup", "tool:exa", "agent:data-engineer", "guide:how-rag-works", "skill:chunking-strategy-optimizer"]
-alternativeTo: ["exa", "jina-reader", "tavily", "browser-use"]
+alternativeTo: ["exa", "jina-reader", "tavily", "context-dev", "tinyfish", "keenable", "browser-use", "screenshotrender"]
 summary: "Firecrawl is a web data API for AI agents. Scrape turns a page into clean Markdown or JSON, Crawl and Map cover whole sites, Search queries the web, and Interact drives a live page. The core is AGPL-3.0 and self-hostable, the hosted API has a free tier of 1,000 credits a month, and the MCP server works without a key for search, scrape and parse."
 faq:
   - q: "Is the Firecrawl /extract endpoint going away?"

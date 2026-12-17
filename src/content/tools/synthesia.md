@@ -13,7 +13,7 @@ topics: ["multimodal-ai", "ai-at-work"]
 audience: ["marketers", "designers"]
 tags: ["synthesia", "ai-avatar", "ai-dubbing", "training-video", "scorm", "api", "mcp"]
 featured: false
-alternativeTo: ["heygen", "veed", "descript"]
+alternativeTo: ["heygen", "higgsfield", "veed", "descript"]
 sameAs: ["https://en.wikipedia.org/wiki/Synthesia_(company)", "https://www.linkedin.com/company/synthesia-technologies/", "https://twitter.com/synthesiaio", "https://www.youtube.com/channel/UC0Rqs6pyPoGaMT5HFMFdslg"]
 related: ["tool:heygen", "tool:veed", "tool:descript", "tool:livekit", "guide:best-ai-avatar-video-generators-2026", "guide:ai-localization-review-workflow", "glossary:ai-avatar", "skill:avatar-video-script-writer"]
 keywords: ["Synthesia", "Synthesia pricing", "Synthesia Express-3", "Synthesia AI dubbing", "Synthesia SCORM", "Synthesia vs HeyGen"]

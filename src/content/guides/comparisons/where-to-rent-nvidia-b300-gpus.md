@@ -5,6 +5,7 @@ description: "Neutral 2026 comparison of 14 cloud providers renting NVIDIA HGX B
 seoDescription: "Compare 14 clouds renting NVIDIA B300 and GB300 NVL72 GPUs in 2026: on-demand, serverless, spot, and reserved pricing across Modal, fal, OCI, AWS & more."
 author: "Imtiaz Rayhan"
 date: "2026-12-13"
+updated: "2026-12-17"
 reviewed: "2026-12-13"
 color: "green"
 depth: cornerstone
@@ -202,7 +203,7 @@ If enterprise procurement, VPC data gravity, or compliance keeps you on a Big-4 
 | Workload profile | Shortlist | Why |
 | --- | --- | --- |
 | **Quick B300 prototyping / bursty serverless APIs** | **Modal** (`$8.99/hr` + CPU/RAM) or **RunPod Pods** (`$9.29/hr`) | True self-serve, per-second billing, zero commitment, instant spin-up. |
-| **Steady production baseline + scale-to-zero burst** | **fal** (`$5.99/hr` committed floor + `$12.99/hr` burst) | Lowest committed serverless floor with warm isolated baseline runners, vLLM/SGLang Direct Server Mode, and zero billing for queue wait or 5xx errors (requires sales setup). |
+| **Steady production baseline + scale-to-zero burst** | **fal** (`$5.99/hr` committed floor; burst at your contract's rate, `$12.99/hr` list) | Lowest committed serverless floor with warm isolated baseline runners, vLLM/SGLang Direct Server Mode, and zero billing for queue wait or 5xx errors (requires sales setup). |
 | **Cheapest no-contract B300 VMs / InfiniBand runs** | **Prime Intellect** (`$6.64/hr`, promo through Dec 22), **Nebius** (`$9.50/hr` / `$0.99+` spot), **Crusoe** (`$9.90/hr`), **Hyperstack** (`$10.00/hr`, per-min) | On-demand rates at $10/GPU-hr or under with InfiniBand / 800 Gb/s ConnectX-8 networking and flexible terms. |
 | **Short-to-medium training sprints (3–90 days)** | **Together AI** (`$10.59` / `$9.89/hr`, `$5.75` preemptible) | Published self-serve cluster tiers from 8 to 4,000+ GPUs with Managed K8s and Slurm. |
 | **Self-serve GB300 NVL72 or EU Confidential Computing** | **Verda** (`$15.93/hr` GB300; `$14.13/hr` B300 CC) or **Together Dedicated** (`$15.79/hr`) | Transparent public pricing down to a single 4-GPU GB300 tray with zero enterprise procurement lag. |

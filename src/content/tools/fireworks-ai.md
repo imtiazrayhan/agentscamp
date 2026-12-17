@@ -15,7 +15,7 @@ topics: ["mlops-ai-infra", "llm-app-dev"]
 audience: ["ai-engineers"]
 tags: ["inference", "open-models", "fine-tuning", "serverless", "gpu"]
 featured: false
-alternativeTo: ["together-ai", "groq", "baseten", "replicate", "openrouter"]
+alternativeTo: ["together-ai", "groq", "baseten", "applied-compute", "replicate", "openrouter", "adaption"]
 summary: "Fireworks AI is a hosted inference platform for open models. Serverless bills per token and offers Standard, Priority, Fast, Batch and Spot modes on one endpoint; on-demand deployments bill per GPU-second; and training runs on the same platform. The API is OpenAI-compatible at api.fireworks.ai/inference/v1, with an Anthropic-compatible endpoint as well."
 related: ["guide:deploying-llms-to-production", "guide:self-host-vs-api-llm", "guide:llm-cost-latency-engineering", "guide:best-local-llm-tools-2026", "guide:choosing-the-right-model", "tool:applied-compute"]
 faq:

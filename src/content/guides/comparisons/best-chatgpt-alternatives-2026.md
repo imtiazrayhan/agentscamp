@@ -19,7 +19,7 @@ keyTakeaways:
   - "Switching off ChatGPT rarely works as a 1-for-1 swap; most teams replace it with one primary workspace assistant (Claude, Gemini, or Copilot) plus a specialist for cited search (Perplexity), many labs' models in one app (ChatLLM), or private chat (Duck.ai)."
   - "As of December 2026, ChatGPT has moved past custom GPTs (retired December 11, 2026 in favor of plugins) and added GPT-6.3 Astra alongside GPT-6 Sol and Luna—yet Go plans may carry ads and consumer chats train models by default."
   - "Privacy fine print trips up more switchers than model quality: Google warns human reviewers read a subset of Gemini chats, Mistral Vibe excludes Labs and Public Preview models from opt-out on every plan, and DeepSeek's hosted app stores personal data in China."
-  - "Hidden quota mechanics differ sharply: Claude resets Free usage every five hours and weekly across one shared pool, ChatLLM paces the last 25% of monthly credits to the final week, and Microsoft Copilot Family restricts AI strictly to the subscription owner."
+  - "Usage limits work differently in each app: Claude resets Free usage every five hours and weekly across one shared pool, ChatLLM draws every model from one monthly credit allowance, and Microsoft Copilot Family restricts AI strictly to the subscription owner."
   - "Three products rebranded or consolidated in 2026: Le Chat became Mistral Vibe, xAI merged into SpaceX as SpaceXSI (bundling Grok and Cursor into X Subscriptions), and Claude Cowork folded into the main Claude app."
   - "For coding alongside chat, Claude bundles Claude Code, Mistral Vibe shares one license across Work and Code, Grok Plus bundles Cursor, and MIT-licensed DeepSeek-V4.1-Flash-1214 can run via US serverless hosts without using DeepSeek's hosted app."
 faq:
@@ -91,7 +91,7 @@ No single product beats [ChatGPT](/tools/chatgpt) across every surface. In pract
 | [Gemini](/tools/gemini) | Google Workspace teams | Deep Research and Canvas on Free; native Drive/Gmail/Docs read | Human reviewers read a subset of consumer chats |
 | [Microsoft Copilot](/tools/microsoft-copilot) | Microsoft 365 teams | Unified work/personal app; native Word, Excel, Outlook integration | Free tier throttles on capacity; Family plan locks AI to owner only |
 | [Perplexity](/tools/perplexity) | Research you will publish | Inline citations on every claim; multi-model orchestration | Built for answers, not iterative drafting; Free sticks to basic models |
-| [ChatLLM](/tools/chatllm) | Multi-lab model switchers | GPT, Claude, Gemini, Grok, and open models behind one bill + ZDR | No free tier; opaque credit math; final 25% paced to last week |
+| [ChatLLM](/tools/chatllm) | Multi-lab model switchers | GPT, Claude, Gemini, Grok, and open models behind one bill + ZDR | No free plan; usage runs on credits |
 | [Grok](/tools/grok) | Live news and X monitoring | Direct real-time X and web search; Plus bundles Cursor | Trains on consumer chats by default; X chatter amplifies bad rumors |
 | [DeepSeek](/tools/deepseek) | Zero-cost chat and open weights | Free consumer app; MIT-licensed 1M-context weights + cheap API | Hosted app stores personal data in China and trains by default |
 | [Mistral Vibe](/tools/mistral-vibe) | EU teams + terminal coding | One subscription covers Work chat and Apache-2.0 Code CLI | Trains on Free/Pro/Team unless opted out; Labs models ignore opt-out |
@@ -118,7 +118,7 @@ Most switching regrets come from reading the feature matrix and skipping the pri
 | [Gemini](/tools/gemini) | Depends on Activity setting | Google explicitly warns human reviewers read a subset of consumer chats; 18-month default retention | Temporary / Activity off | No training (Workspace) |
 | [Microsoft Copilot](/tools/microsoft-copilot) | No in M365 Home apps | Consumer web Copilot and M365 app settings differ—verify account mode | Separate personal/work sign-in | Enterprise data protection |
 | [Perplexity](/tools/perplexity) | Opt-out in account settings | Search queries touch third-party web indexes and connectors | Incognito mode | Enterprise no-training |
-| [ChatLLM](/tools/chatllm) | No (claims ZDR upstream) | No customer-managed keys (CMEK); data deleted within 30 days after cancellation | N/A (policy-wide no-train) | Same no-training policy |
+| [ChatLLM](/tools/chatllm) | No (policy states ZDR with model providers) | No customer-managed keys (CMEK); data deleted within 30 days after cancellation | N/A (policy-wide no-train) | Same no-training policy |
 | [Grok](/tools/grok) | Yes (opt-out in settings) | Tied to X Subscription identity; live X search pulls unverified posts | Private Chat | Check X/SpaceXSI enterprise terms |
 | [DeepSeek](/tools/deepseek) | Yes (opt-out available) | **Stores personal data in the People's Republic of China** on hosted app | None for data residency | Self-host MIT weights or use non-China API host |
 | [Mistral Vibe](/tools/mistral-vibe) | Yes on Free, Pro, Team, Student | **Opt-out does NOT apply to Labs or Public Preview models on any plan** | Temporary Chat | No training (Enterprise only—not Team) |
@@ -164,7 +164,7 @@ Where Perplexity frustrates people who try to make it their only assistant is su
 
 Around the model selector sit document and data analysis, web search, Deep Research, image and video generation, Projects, connectors to Slack, Teams, Gmail, and Google Drive, and Abacus AI Agent (formerly DeepAgent), which builds and deploys full-stack web and mobile apps. Paid plans import your ChatGPT and Claude conversations without spending credits, which makes the switch easier. Abacus.AI says it does not train on your prompts or uploads and holds zero-data-retention agreements with every model provider in the product.
 
-Three billing catches belong on the table before you buy. There is **no free tier**. Usage runs on opaque monthly credits rather than published per-model token rates, so you only see credit burn after running prompts—and Abacus.AI paces allowances so the last 25% of monthly credits is reserved for the final week of your billing cycle. Finally, large attachments can trigger rate limits that automatically swap your conversation onto a different LLM.
+Three billing catches belong on the table before you buy. There is **no free tier**. Usage runs on monthly credits, with no published per-model rates—and Abacus.AI paces allowances so the last 25% of monthly credits is reserved for the final week of your billing cycle. Finally, large attachments can trigger rate limits that automatically swap your conversation onto a different LLM.
 
 **Pick it** if you routinely compare Claude, GPT, and Gemini outputs on the same prompt and want one invoice plus no-training terms. **Skip it** if you need predictable per-token billing (use [OpenRouter](/tools/openrouter) instead) or customer-managed encryption keys.
 

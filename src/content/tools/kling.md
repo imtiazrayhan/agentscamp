@@ -13,7 +13,7 @@ topics: ["multimodal-ai", "ai-at-work"]
 audience: ["designers", "marketers"]
 tags: ["video-generation", "kling", "image-to-video", "native-audio", "motion-control", "api", "mcp"]
 featured: false
-alternativeTo: ["runway", "veed"]
+alternativeTo: ["runway", "higgsfield", "luma", "veed", "fal"]
 sameAs: ["https://x.com/Kling_ai", "https://www.instagram.com/klingai_official", "https://ir.kuaishou.com/news-releases/news-release-details/kling-ai-launches-30-model-ushering-era-where-everyone-can-be", "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0702/2026070204065.pdf"]
 related: ["tool:runway", "tool:veed", "tool:ideogram", "guide:best-ai-video-generators-2026", "guide:best-ai-tools-for-designers-2026", "glossary:diffusion-model", "glossary:text-to-image"]
 keywords: ["Kling AI", "Kling 4.0", "Kling pricing", "Kling API", "Kling vs Runway", "Kling commercial use"]

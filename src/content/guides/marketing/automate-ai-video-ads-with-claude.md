@@ -5,7 +5,8 @@ description: "End-to-end workflow to automate AI video ads with Claude, Higgsfie
 seoDescription: "Automate AI video ads with Claude, Higgsfield MCP, and Ad Multiplier: OAuth setup, CLI skills, copy-paste ad prompts, variation testing, and QA guardrails."
 author: "Imtiaz Rayhan"
 date: "2026-12-07"
-reviewed: "2026-12-07"
+updated: "2026-12-17"
+reviewed: "2026-12-17"
 color: "green"
 depth: cornerstone
 topics: ["ai-at-work", "multimodal-ai", "workflow-prompting", "mcp"]
@@ -82,7 +83,7 @@ Higgsfield exposes three automation surfaces, and picking the right one up front
 
 | Surface | Best fit | Auth & billing | Paid-ad capabilities |
 | --- | --- | --- | --- |
-| **Claude web / Desktop + [Higgsfield MCP](https://higgsfield.ai/mcp)** | Marketers, creative strategists, and founders iterating in chat | OAuth at `https://mcp.higgsfield.ai/mcp` (no API key); deducts `higgsfield.ai` subscription credits | 35+ models and tools, Paid Ads bundle (`/marketing`, `/marketing-adapt-video`, `/marketing-hook-variants`, `/marketing-localize-ads`, `/marketing-campaign-manager`), UGC skills, and [Ad Multiplier](https://higgsfield.ai/skills/ad-multiplier) |
+| **Claude web / Desktop + [Higgsfield MCP](https://higgsfield.ai/mcp)** | Marketers, creative strategists, and founders iterating in chat | OAuth at `https://mcp.higgsfield.ai/mcp` (no API key); deducts `higgsfield.ai` subscription credits | 35+ models and tools, Paid Ads bundle (`/marketing`, `/marketing-adapt-video`, `/marketing-hook-variants`, `/marketing-localize-ads`, `/marketing-resize-ads`), UGC skills, and [Ad Multiplier](https://higgsfield.ai/skills/ad-multiplier) |
 | **Claude Code + `@higgsfield/cli` + `higgsfield-ai/skills`** | Growth engineers and performance teams keeping briefs, stills, and scripts in git | `higgsfield auth login` (OAuth); deducts `higgsfield.ai` subscription credits | 40+ models, Marketing Studio CLI (`marketing_studio_video` across 9 modes), Virality Predictor (`brain_activity`), `reframe`, `dubbing`, and 9 MIT-licensed Markdown skills |
 | **Higgsfield Developer API (`api.higgsfield.ai`)** | Production apps, internal ad-ops pipelines, and webhook-driven back ends | API key + separate prepaid USD balance ($5 minimum top-up as of December 2026) | 50+ curated models, Python/TypeScript SDKs, `/estimate` cost check, signed webhooks, and 20 concurrent requests per key |
 
@@ -95,12 +96,12 @@ For most marketing teams, start with **Claude + Higgsfield MCP** for interactive
 
 ### Option A: Claude web or Claude Desktop (recommended for interactive ad creation)
 
-Setup takes under a minute and requires no API key:
+Setup needs an active paid Higgsfield plan but no API key:
 
 1. Copy the hosted connector URL: `https://mcp.higgsfield.ai/mcp`.
 2. In Claude Desktop or `claude.ai`, open **Customize → Connectors**.
 3. Create a new connector named **Higgsfield**, paste `https://mcp.higgsfield.ai/mcp`, and complete the browser OAuth sign-in against your Higgsfield account.
-4. Test the connection in a new chat by typing `@Higgsfield /help` to list the available skills and slash commands.
+4. Test the connection in a new chat by asking "What is my Higgsfield credit balance?" If Claude calls the Higgsfield tools and returns a number, you're connected.
 
 If you are new to how [Model Context Protocol](/glossary/model-context-protocol) connectors work inside Claude, see our [Claude Code MCP setup guide](/guides/mcp/claude-code-mcp-setup).
 
@@ -169,10 +170,10 @@ Once you approve the shot table, generate **one** clean master cut (4–30 secon
 
 ### Path A: Interactive generation with Claude + Higgsfield MCP
 
-In Claude web or Desktop, attach your clean product photo (or reference video) and run a bounded prompt that tells Claude to confirm parameters before calling the tool:
+In Claude web or Desktop, tell Claude you want to use a clean product photo (or reference video) from your computer. It opens Higgsfield's upload window in the chat, because it [can't read files attached to the chat itself](https://higgsfield.ai/creator-hub/help-center/integrations/how-do-i-connect-higgsfield-to-ai-agent). Once the upload is confirmed, run a bounded prompt that tells Claude to confirm parameters before calling the tool:
 
 ```text
-Use @Higgsfield to run /ugc-flow for Loom & Salt Barrier Mist Serum using the attached bottle image and Angle 1 from our approved shot table.
+Use @Higgsfield to run /ugc-flow for Loom & Salt Barrier Mist Serum using the uploaded bottle image and Angle 1 from our approved shot table.
 
 Requirements:
 - Format: 9:16 vertical, 15 seconds, bright natural office-window lighting.
@@ -186,7 +187,7 @@ Show me the final prompt and settings for approval before generating.
 If you already have a high-performing reference ad whose pacing and sales beats you want to adapt for your SKU, swap `/ugc-flow` for `/marketing-adapt-video` (or `/unboxing-ugc-skill`, `/try-on-ugc-skill`, or `/physical-ugc-skill` depending on the product format). For pure product motion without a presenter, direct Seedance 2.5 directly:
 
 ```text
-Use @Higgsfield with Seedance 2.5 to generate a 10-second 9:16 product hero ad from the attached Barrier Mist Serum bottle photo.
+Use @Higgsfield with Seedance 2.5 to generate a 10-second 9:16 product hero ad from the uploaded Barrier Mist Serum bottle photo.
 
 Prompt: Slow macro dolly-in toward the frosted amber glass serum bottle resting on cool wet slate in soft morning window light. Fine mist droplets drift past the glass while the front label stays sharp and undistorted. Subtle mist spray hiss and calm studio room tone. Confirm settings before generating.
 ```
@@ -237,7 +238,7 @@ Three documented CLI constraints from `higgsfield-ai/skills` and `MODELS.md` mat
 
 Once a base video ad converts — or once you have an existing 4–30-second studio or UGC winner — the highest-leverage automation step is structured variation testing rather than generating brand-new concepts from zero.
 
-[Ad Multiplier](https://higgsfield.ai/skills/ad-multiplier) is built specifically for this stage and is callable inside Claude via Higgsfield MCP (as well as other MCP clients or Higgsfield Supercomputer). You upload a single **4–30-second ad** and describe targeted changes to people, animals, products, objects, clothing, backgrounds, attributes, or on-screen text. Ad Multiplier executes each variation independently on **Seedance 2.5** while locking the source video's motion, framing, cuts, timing, aspect ratio, default audio, captions, subtitles, and all untargeted text. If you ask for a character swap without attaching a person reference, it generates an adult replacement automatically.
+[Ad Multiplier](https://higgsfield.ai/skills/ad-multiplier) is built specifically for this stage and is callable inside Claude via Higgsfield MCP (as well as other MCP clients or Higgsfield Supercomputer). You upload a single **4–30-second ad** and describe targeted changes to people, animals, products, objects, clothing, backgrounds, attributes, or on-screen text. Ad Multiplier executes each variation independently on **Seedance 2.5** while locking the source video's motion, framing, cuts, timing, aspect ratio, default audio, captions, subtitles, and all untargeted text. If you ask for a character swap without uploading a person reference, it generates an adult replacement automatically.
 
 ### Isolate one variable per test batch
 
@@ -254,7 +255,7 @@ Paid-media teams lose attribution signal when a variation changes the presenter,
 ### Prompt 1: Controlled talent and setting refresh with Ad Multiplier
 
 ```text
-Use @Higgsfield with Ad Multiplier on the attached 15-second Loom & Salt Barrier Mist Serum ad.
+Use @Higgsfield with Ad Multiplier on the uploaded 15-second Loom & Salt Barrier Mist Serum ad.
 
 Create 3 independent variations to fight creative fatigue while keeping our attribution clean:
 - Variation A (Location test): Move the scene from a modern office desk to a sunlit airplane window seat. Keep the same presenter, wardrobe, bottle design, motion, cuts, timing, aspect ratio, default audio, captions, and all untargeted text unchanged.
@@ -270,13 +271,13 @@ Confirm the 3 variation specs before generating.
 ### Prompt 2: SKU swap on a proven winning structure
 
 ```text
-Use @Higgsfield with Ad Multiplier to replace the featured product in this 12-second winning ad with the attached Loom & Salt Night Recovery Oil dropper bottle. Keep the presenter, hand motion, framing, cuts, timing, aspect ratio, default audio, captions, and all untargeted on-screen text intact.
+Use @Higgsfield with Ad Multiplier to replace the featured product in this 12-second winning ad with the uploaded Loom & Salt Night Recovery Oil dropper bottle. Keep the presenter, hand motion, framing, cuts, timing, aspect ratio, default audio, captions, and all untargeted on-screen text intact.
 ```
 
 ### Prompt 3: Opening-hook testing with Hook Multiplier
 
 ```text
-Use @Higgsfield to run /marketing-hook-variants on the attached 15-second Barrier Mist Serum video. Generate 3 complete edited versions that swap only the opening 3-second hook while keeping the middle demo and closing CTA unchanged:
+Use @Higgsfield to run /marketing-hook-variants on the uploaded 15-second Barrier Mist Serum video. Generate 3 complete edited versions that swap only the opening 3-second hook while keeping the middle demo and closing CTA unchanged:
 1. Visual pattern interrupt: close-up mist burst across backlit window glass.
 2. Pain-point callout: "If office AC turns your face tight by 2 PM, watch this."
 3. Texture proof: quick split-hand shimmer check showing zero greasy residue over sunscreen.
@@ -323,7 +324,7 @@ higgsfield generate workflow dubbing \
   --wait
 ```
 
-After a campaign runs for a week, export your ad-set CSV (CTR, 3-second hold rate, thumb-stop ratio, CPA) and hand it back to Claude with `/marketing-campaign-manager` (**Campaign Analyst**) to identify which angle fatigued and generate the next controlled test batch.
+After a campaign runs for a week, export your ad-set CSV (CTR, 3-second hold rate, thumb-stop ratio, CPA) and hand it back to Claude with `/marketing` to identify which angle fatigued and generate the next controlled test batch.
 
 ## Step 6: Pre-flight QA, brand safety, and commercial compliance
 

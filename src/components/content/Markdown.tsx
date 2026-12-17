@@ -12,6 +12,7 @@ import { Children, Fragment, isValidElement } from "react";
 import type { ComponentProps, ReactNode } from "react";
 import { Pre } from "./Pre";
 import { proseClasses } from "@/components/ui/prose";
+import { HEADING_ALIASES } from "@/lib/heading-aliases";
 import { cn, externalLinkProps } from "@/lib/utils";
 
 function Anchor({ href, children, ...props }: ComponentProps<"a">) {
@@ -62,6 +63,22 @@ function Table({ children, ...props }: ComponentProps<"table">) {
   );
 }
 
+type HastNode = { type?: string; tagName?: string; properties?: Record<string, unknown>; children?: HastNode[] };
+
+/** Keeps links to a renamed heading's earlier ids working (heading-aliases.ts). */
+const rehypeHeadingAliases = () => (tree: HastNode) => {
+  for (const node of tree.children ?? []) {
+    const old = HEADING_ALIASES[String(node.properties?.id)] ?? [];
+    for (const id of old)
+      node.children?.unshift({
+        type: "element",
+        tagName: "span",
+        properties: { id, className: ["scroll-mt-24"] },
+        children: [],
+      });
+  }
+};
+
 const markdownBase = unified()
   .use(remarkParse)
   .use(remarkGfm)
@@ -72,6 +89,7 @@ const markdownBase = unified()
     behavior: "wrap",
     properties: { className: ["heading-anchor"] },
   })
+  .use(rehypeHeadingAliases)
   .use(rehypePrettyCode, {
     theme: "github-light-high-contrast",
     keepBackground: false,
@@ -92,8 +110,6 @@ const processor = markdownBase().use(rehypeReact, {
   jsxs: prod.jsxs,
   components: baseComponents,
 } as Parameters<typeof rehypeReact>[0]);
-
-type HastNode = { type?: string; tagName?: string; properties?: Record<string, unknown>; children?: HastNode[] };
 
 function markFirstTable(node: HastNode): boolean {
   if (node.type === "element" && node.tagName === "table") {

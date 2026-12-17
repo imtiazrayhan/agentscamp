@@ -20,7 +20,7 @@ sameAs:
   - "https://dashboard.exa.ai"
   - "https://www.npmjs.com/package/exa-mcp-server"
 related: ["guide:best-mcp-servers-2026", "guide:claude-code-mcp-setup", "tool:firecrawl", "agent:data-scientist", "guide:how-rag-works", "agent:agent-tool-integration-engineer"]
-alternativeTo: ["tavily", "firecrawl", "jina-reader"]
+alternativeTo: ["tavily", "parallel", "keenable", "brave-search-api", "firecrawl", "jina-reader", "context-dev", "tinyfish", "screenshotrender"]
 summary: "Exa is a web search API built for AI agents instead of human browsers. One /search endpoint runs in Lite, Auto or Deep mode and can return highlights, full text or summaries with each result, and Exa Agent handles long research runs. The hosted MCP server at mcp.exa.ai/mcp offers search and fetch without an API key."
 faq:
   - q: "Which Exa search type should I use?"

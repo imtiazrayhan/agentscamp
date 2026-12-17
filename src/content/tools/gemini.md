@@ -13,7 +13,7 @@ audience: ["founders", "marketers"]
 tags: ["gemini", "google", "assistant", "workspace"]
 featured: false
 os: ["Web", "macOS", "Windows", "iOS", "Android"]
-alternativeTo: ["claude", "chatgpt", "microsoft-copilot"]
+alternativeTo: ["claude", "chatgpt", "microsoft-copilot", "chatllm"]
 related: ["tool:claude", "tool:chatgpt", "tool:microsoft-copilot", "tool:notebooklm", "tool:gemini-cli", "guide:claude-vs-gpt-vs-gemini-coding", "guide:claude-plans-compared-2026"]
 keywords: ["Gemini app", "Google AI Pro", "Google AI Ultra", "Gems", "Deep Research", "Gemini in Workspace"]
 summary: "The Gemini app is Google's general-purpose AI assistant, and the one to pick if your company lives in Gmail, Docs, and Sheets. Deep Research produces editable research plans and cited reports, Gems save reusable instructions and files, and paid Google AI plans put Gemini inside Workspace apps. Not to be confused with Gemini CLI, the developer terminal agent."

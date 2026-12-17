@@ -13,7 +13,7 @@ topics: ["mlops-ai-infra", "data-ml"]
 audience: ["ai-engineers", "developers"]
 tags: ["hugging-face", "open-models", "model-hub", "inference", "transformers", "datasets"]
 featured: false
-alternativeTo: ["replicate", "together-ai", "modal", "fal", "ollama"]
+alternativeTo: ["replicate", "together-ai", "modal", "fal", "ollama", "adaption"]
 sameAs: ["https://github.com/huggingface", "https://en.wikipedia.org/wiki/Hugging_Face", "https://x.com/huggingface", "https://www.linkedin.com/company/huggingface/"]
 related: ["tool:replicate", "tool:together-ai", "tool:openrouter", "tool:ollama", "guide:best-llm-inference-providers-2026", "guide:best-open-source-llms-2026", "agent:open-model-scout", "skill:model-card-writer", "glossary:open-weights"]
 keywords: ["Hugging Face", "Hugging Face Hub", "Hugging Face Inference Providers", "Hugging Face pricing", "Inference Endpoints", "Hugging Face PRO"]

@@ -5,6 +5,7 @@ description: "Neutral 2026 comparison of video editing MCP servers for Claude an
 seoDescription: "Compare the best video editing MCP servers for Claude and Cursor in 2026 — local FFmpeg, NLE bridges, cloud renderers, and generative media servers."
 author: "Imtiaz Rayhan"
 date: "2026-12-13"
+updated: "2026-12-17"
 reviewed: "2026-12-13"
 color: "green"
 depth: cornerstone
@@ -112,7 +113,7 @@ As of December 2026, no single [Model Context Protocol](/glossary/model-context-
 - **Finishing inside a studio NLE:** Use **DaVinci Resolve MCP** (for Resolve Studio timelines, color grading, and Fusion) or **Adobe Premiere Pro MCP** (for Premiere sequences and MOGRT assembly).
 - **Editing interviews, podcasts, and webinars by transcript:** Use **Descript MCP**, then call `export_timeline` when a human editor needs to finish in Premiere or Resolve.
 - **Generating repeatable branded videos from JSON templates in the cloud:** Use **Shotstack MCP** (if you want inline Studio previews and built-in asset quotes) or **Creatomate MCP**.
-- **Generating missing B-roll, video-to-video edits, upscales, and audio:** Connect **fal MCP** (1,000+ curated commercial models with pre-run `get_pricing` and browser OAuth) alongside **ElevenCreative MCP** for voiceovers, dubbing, and sound effects — or choose **Runway MCP**, **Higgsfield MCP**, **HeyGen MCP**, or **Replicate MCP** when your team already standardizes on one of those platforms.
+- **Generating missing B-roll, video-to-video edits, upscales, and audio:** Connect **fal MCP** (1,000+ curated models, most cleared for commercial use, with pre-run `get_pricing` and browser OAuth) alongside **ElevenCreative MCP** for voiceovers, dubbing, and sound effects — or choose **Runway MCP**, **Higgsfield MCP**, **HeyGen MCP**, or **Replicate MCP** when your team already standardizes on one of those platforms.
 
 ## Local FFmpeg and desktop NLE MCP servers
 
@@ -154,7 +155,7 @@ In Cursor (`~/.cursor/mcp.json`), set `"command": "/Applications/Concat.app/Cont
 
 ### DaVinci Resolve MCP: best bridge for color, Fusion, and studio timelines
 
-[davinci-resolve-mcp](https://github.com/samuelgursky/davinci-resolve-mcp) (~4.7k GitHub stars, MIT, v5.14.64 as of December 2026) is the most mature community bridge for Blackmagic Design's Resolve Scripting API. By default it runs in **Compound Mode (37 tools)** — grouping Media Pool, Edit/Timeline, Color grading, Fusion, Fairlight audio, and Deliver actions behind action parameters to keep context overhead manageable — with a `--full` flag exposing all 390 granular API methods. It supports local `stdio` or networked Streamable HTTP with Bearer auth, and bundles an 18-tool Node companion server (`davinci-resolve-advanced-mcp`) that edits `.drp`, `.drt`, and `.drx` project/timeline files offline without Resolve running.
+[davinci-resolve-mcp](https://github.com/samuelgursky/davinci-resolve-mcp) (~4.7k GitHub stars, MIT, v11.3.3 as of December 2026) is the most mature community bridge for Blackmagic Design's Resolve Scripting API. By default it runs in **Compound Mode (37 tools)** — grouping Media Pool, Edit/Timeline, Color grading, Fusion, Fairlight audio, and Deliver actions behind action parameters to keep context overhead manageable — with a `--full` flag exposing all 390 granular API methods. It supports local `stdio` or networked Streamable HTTP with Bearer auth, and bundles an 18-tool Node companion server (`davinci-resolve-advanced-mcp`) that edits `.drp`, `.drt`, and `.drx` project/timeline files offline without Resolve running.
 
 ```bash
 # Universal setup (creates Python venv, detects Resolve paths, configures Claude/Cursor)
@@ -286,13 +287,13 @@ claude mcp add --transport http --scope user elevencreative https://api.elevenla
 
 ### Higgsfield MCP: cinematic remakes and structured ad workflows
 
-[Higgsfield MCP](https://higgsfield.ai/mcp) (`https://mcp.higgsfield.ai/mcp`, official Streamable HTTP + OAuth 2.0 PKCE) is tuned for high-production commercial and social video edits on [Higgsfield](/tools/higgsfield): **Genjutsu** video-to-video remakes (swapping characters, locations, or products while preserving source camera motion and timing), `/editing-room` shot editing, `/sfx`, `/color-grading`, `/Shot-Cleanup`, and multi-scene `/short-drama` workflows across Seedance 2.5 and Kling 3.0.
+[Higgsfield MCP](https://higgsfield.ai/mcp) (`https://mcp.higgsfield.ai/mcp`, official Streamable HTTP + OAuth 2.0 PKCE) is tuned for high-production commercial and social video edits on [Higgsfield](/tools/higgsfield): **Genjutsu** video-to-video remakes (swapping characters, locations, or products while preserving source camera motion and timing), `/editing-room` shot editing, `/sfx`, `/color-grading`, `/Shot-Cleanup`, and multi-scene `/short-drama` workflows.
 
 ```bash
 claude mcp add --transport http higgsfield https://mcp.higgsfield.ai/mcp
 ```
 
-**Trade-offs and caveats:** Web-only "unlimited" subscription access on `higgsfield.ai` **does not apply over MCP** — every MCP job deducts subscription credits (for example, Higgsfield's MCP docs illustrate roughly 75 credits for a 480p draft versus 400 credits for a 1080p render as of December 2026 on [Higgsfield's pricing](https://higgsfield.ai/pricing)). We cover its paid-ad automation workflow in detail in our [Claude + Higgsfield video ad guide](/guides/marketing/automate-ai-video-ads-with-claude).
+**Trade-offs and caveats:** Web-only "unlimited" subscription access on `higgsfield.ai` **does not apply over MCP** — every MCP job deducts subscription credits (for example, a sample short-drama chat on [Higgsfield's MCP page](https://higgsfield.ai/mcp) quotes about 75 credits for the 480p draft and 400 for the 1080p finish as of December 2026). We cover its paid-ad automation workflow in detail in our [Claude + Higgsfield video ad guide](/guides/marketing/automate-ai-video-ads-with-claude).
 
 ### Runway MCP, HeyGen MCP, and Replicate MCP
 

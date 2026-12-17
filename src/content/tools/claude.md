@@ -14,7 +14,7 @@ audience: ["developers", "sales", "founders", "marketers"]
 tags: ["claude", "anthropic", "assistant", "chat", "connectors", "skills"]
 featured: false
 related: ["tool:claude-cowork", "tool:claude-design", "tool:claude-for-excel", "tool:claude-for-chrome", "tool:claude-code", "guide:claude-plans-compared-2026", "guide:claude-skills-on-claude-ai-and-api", "glossary:ai-connectors", "glossary:claude-plugins"]
-alternativeTo: ["chatgpt", "gemini", "perplexity"]
+alternativeTo: ["chatgpt", "gemini", "perplexity", "chatllm"]
 os: ["Web", "macOS", "Windows", "Linux", "iOS", "Android"]
 sameAs: ["https://www.anthropic.com", "https://github.com/anthropics"]
 summary: "Claude is Anthropic's AI assistant app on web, desktop (macOS, Windows, Linux), and mobile. Free includes chat, web search, memory, file creation, up to five Projects, Artifacts, Claude Design, Slides and Docs, skill uploads, and connectors. Pro, Max, Ultra, Team, and Enterprise add more usage, Claude Code, task hand-off, and Claude for Microsoft 365."

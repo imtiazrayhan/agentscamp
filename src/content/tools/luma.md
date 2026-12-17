@@ -13,7 +13,7 @@ topics: ["multimodal-ai"]
 audience: ["designers", "marketers"]
 tags: ["luma", "dream-machine", "video-generation", "image-generation", "ray3-2", "api", "mcp"]
 featured: false
-alternativeTo: ["runway", "kling"]
+alternativeTo: ["runway", "higgsfield", "kling", "veed", "fal"]
 sameAs: ["https://github.com/lumalabs", "https://www.linkedin.com/company/lumalabsai", "https://x.com/LumaLabsAI", "https://www.youtube.com/@lumalabsai"]
 related: ["tool:runway", "tool:kling", "tool:elevenlabs", "guide:best-ai-video-generators-2026", "guide:best-ai-tools-for-designers-2026", "guide:ai-storyboard-from-script", "glossary:text-to-video", "glossary:text-to-image"]
 keywords: ["Luma AI", "Luma Dream Machine", "Dream Machine", "Luma Agents", "Luma Ray3.2", "Luma pricing", "Luma API"]

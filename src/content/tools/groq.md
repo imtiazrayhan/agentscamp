@@ -15,7 +15,7 @@ topics: ["mlops-ai-infra", "llm-app-dev"]
 audience: ["ai-engineers"]
 tags: ["inference", "llm-api", "low-latency", "open-models"]
 featured: false
-alternativeTo: ["together-ai", "fireworks-ai", "cerebras", "openrouter", "replicate", "baseten"]
+alternativeTo: ["together-ai", "fireworks-ai", "cerebras", "openrouter", "replicate", "baseten", "applied-compute"]
 summary: "Groq is a hosted inference service that serves open-weight models — OpenAI GPT-OSS, Whisper, enterprise-only Llama, and Qwen in preview — on its custom LPU chips for unusually high tokens-per-second and low latency. The GroqCloud API is OpenAI-compatible, so most SDKs work by changing the base URL, and pricing is per-token with a free tier."
 related: ["guide:deploying-llms-to-production", "guide:self-host-vs-api-llm", "guide:llm-cost-latency-engineering", "guide:choosing-the-right-model", "guide:calling-any-model-gateways"]
 faq:

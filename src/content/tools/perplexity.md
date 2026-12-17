@@ -14,7 +14,7 @@ audience: ["founders", "marketers"]
 tags: ["perplexity", "answer-engine", "research", "citations"]
 featured: false
 os: ["Web", "macOS", "Windows", "iOS", "Android"]
-alternativeTo: ["chatgpt", "gemini", "notebooklm"]
+alternativeTo: ["chatgpt", "gemini", "notebooklm", "chatllm"]
 sameAs: ["https://x.com/perplexity_ai", "https://www.linkedin.com/company/perplexity-ai/"]
 related: ["tool:chatgpt", "tool:gemini", "tool:notebooklm", "tool:claude", "glossary:ai-connectors"]
 keywords: ["Perplexity", "Perplexity Pro", "Perplexity Max", "Perplexity Research", "answer engine", "Comet browser"]

@@ -3,7 +3,8 @@ name: "Keenable"
 title: "Keenable"
 description: "A web search API for AI agents on its own index: Search in pro or realtime mode, Fetch to clean markdown, and a hosted MCP server that works without a key."
 date: 2026-11-27
-reviewed: "2026-11-27"
+updated: "2026-12-17"
+reviewed: "2026-12-17"
 url: "https://keenable.ai"
 pricing: "freemium"
 category: "platform"
@@ -18,13 +19,13 @@ sameAs:
   - "https://docs.keenable.ai"
   - "https://github.com/keenableai"
 related: ["guide:best-web-search-apis-for-ai-agents-2026", "guide:web-data-for-ai-agents", "tool:parallel", "tool:exa", "tool:brave-search-api", "tool:tavily", "guide:claude-code-mcp-setup"]
-alternativeTo: ["tavily", "exa", "parallel", "brave-search-api", "jina-reader", "firecrawl"]
+alternativeTo: ["tavily", "exa", "parallel", "brave-search-api", "jina-reader", "firecrawl", "tinyfish", "screenshotrender"]
 summary: "Keenable is a web search API for AI agents built on its own crawler, index and ranking. Search returns ranked pages with citable excerpts in a pro or realtime mode, and Fetch turns any URL into clean markdown. Both run over REST, MCP, SDKs and a CLI. Search and fetch work without a key, under per-IP limits, and a key adds 100,000 free requests a month."
 faq:
   - q: "Does Keenable run its own search index?"
     a: "Yes. Keenable's docs say search and fetch run on its own index, built by its crawler, KeenableBot, and the company told TechCrunch in August 2026 that the index holds more than 100 billion documents. Each search result carries an acquired_at time, when Keenable indexed the page, so an agent can judge how fresh a snippet is."
   - q: "How much does Keenable cost?"
-    a: "As of November 2026, an organization with an API key gets 100,000 free requests a month with no credit card (1,000 a month for sign-ups from privacy or disposable mail domains until a card is saved), then pays $4 per 1,000 requests from a prepaid balance that never expires. Search in either mode and Fetch cost the same, MCP calls are billed like HTTP calls, and failed calls cost nothing. Dedicated capacity is $1 per 1,000 requests at 100 or more requests per second. Search and fetch also work without a key, under per-IP limits that Keenable says may change."
+    a: "As of December 2026, an organization with an API key gets 100,000 free requests a month with no credit card (1,000 a month for sign-ups from privacy or disposable mail domains until a card is saved), then pays $4 per 1,000 requests from a prepaid balance that never expires. Search in either mode and Fetch cost the same, MCP calls are billed like HTTP calls, and failed calls cost nothing. Dedicated capacity is $1 per 1,000 requests at 100 or more requests per second. Search and fetch also work without a key, under per-IP limits that Keenable says may change."
   - q: "How do I add Keenable to Claude Code?"
     a: "Run claude mcp add keenable --transport http https://api.keenable.ai/mcp --scope user --header \"X-API-Key: keen_<your_key>\", or leave out the --header flag to use the keyless public tier. The server exposes two web tools, search_web_pages and fetch_page_content. Clients that sign in with OAuth, such as Claude connectors, use https://api.keenable.ai/mcp-oauth instead."
 ---
@@ -64,6 +65,6 @@ Pick `realtime` mode when the agent is on a latency budget and `pro` when retrie
 
 Pricing, as of November 2026 from Keenable's pricing docs: with an API key, each organization gets 100,000 free requests a month with no credit card, and the allowance resets monthly. Sign-ups from disposable or privacy mail domains, such as Proton, start at 1,000 a month until a card is saved. After that, each request costs $4 per 1,000 from a prepaid balance that never expires. Both search modes and Fetch are billed at the same rate, each page in a batch fetch is billed as one fetch though the whole call counts once toward the rate limit, MCP calls cost the same as HTTP calls, and failed calls cost nothing. Dedicated capacity is $1 per 1,000 requests at 100 or more requests per second, in the cloud or on-premises, and prices between the two rates are quoted per organization. Zero data retention is part of the Enterprise offer, not a console setting.
 
-On Artificial Analysis's Search Index, which averages one answer model's scores on three question benchmarks (DeepSearchQA, BrowseComp and AA-Omniscience) when it searches with each API, Keenable Search in `pro` mode scored 83 in data dated November 19, 2026, level with Parallel Search's advanced mode, which Artificial Analysis lists first. On [its Keenable page](https://artificialanalysis.ai/agents/search-api/keenable), the same mode averaged 15.8 seconds per task against a median of 26.9 seconds. That time covers the answer model's work as well as the searches, so it measures a whole task rather than a single search call. The leaderboard updates, so check the live page.
+On Artificial Analysis's Search Index, which averages one answer model's scores on three question benchmarks (DeepSearchQA, BrowseComp and AA-Omniscience) when it searches with each API, Keenable Search in `pro` mode scored 83 in data checked December 17, 2026, against a median of 75 among the search APIs it tests. On [its Keenable page](https://artificialanalysis.ai/agents/search-api/keenable), the same mode averaged 16.0 seconds per task against a median of 22.8 seconds. That time covers the answer model's work as well as the searches, so it measures a whole task rather than a single search call. The leaderboard updates, so check the live page.
 
 Keenable's co-founders are CEO Andrey Styskin, formerly CEO of Search and Ads at Yandex and Director of Web Infra at Amazon AGI, and chief scientist Matthias Petri, formerly a Principal Applied Scientist at Amazon AGI, where Keenable says he built the web grounding service behind Alexa. Accel led the seed round, with Conviction Partners participating. The docs include migration guides from Tavily, Exa, Brave, Perplexity, SerpApi, Serper, Firecrawl, Parallel, Jina and Linkup, and integrations with Baseten, OpenRouter, Cerebras, LangChain, CrewAI, the Vercel AI SDK, n8n and Dify, among others. For objective-based search with long-running research tasks, compare it with [Parallel](/tools/parallel); for search ranked by meaning, see [Exa](/tools/exa).

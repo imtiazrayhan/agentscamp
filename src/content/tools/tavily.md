@@ -15,7 +15,7 @@ topics: ["ai-agents-systems"]
 audience: ["ai-engineers"]
 tags: ["search", "web-data", "api", "agents", "mcp"]
 featured: false
-alternativeTo: ["exa", "firecrawl", "brave-search-api", "parallel", "jina-reader", "keenable", "context-dev"]
+alternativeTo: ["exa", "firecrawl", "brave-search-api", "parallel", "jina-reader", "keenable", "context-dev", "tinyfish", "screenshotrender"]
 sameAs:
   - "https://github.com/tavily-ai"
   - "https://docs.tavily.com"

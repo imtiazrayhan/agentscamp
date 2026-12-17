@@ -30,6 +30,7 @@ import {
   toolAlternativesCollection,
 } from "../src/lib/seo/collections";
 import { ALTERNATIVES_EDITORIAL } from "../src/lib/seo/alternatives-editorial";
+import { HEADING_ALIASES } from "../src/lib/heading-aliases";
 import {
   INDEXABLE_ALTERNATIVE_SLUGS,
   MIN_ALTERNATIVES_INDEXABLE,
@@ -624,6 +625,8 @@ interface KeptEntry {
   file: string;
   /** Heading id of the entry's own section; omit for a page-level entry. */
   section?: string;
+  /** Earlier ids of that heading which must keep working. */
+  aliases?: string[];
   minWords?: number;
   links?: string[];
   /** Exact name to count across the whole page, and its minimum. */
@@ -633,6 +636,10 @@ interface KeptEntry {
   /** Exact position in the page's first table and among its tool sections. */
   rank?: number;
   rankUntil?: string;
+  /** Tools whose /alternatives page must list this tool page. */
+  listedOn?: string[];
+  /** Tools whose /alternatives page must also stay indexable. */
+  indexedOn?: string[];
 }
 
 /**
@@ -679,6 +686,9 @@ function checkKeptEntries() {
         fail(`section #${e.section} is gone (merged, renamed or deleted)`);
         continue;
       }
+      for (const id of e.aliases ?? [])
+        if (!HEADING_ALIASES[e.section]?.includes(id))
+          fail(`old link #${id} no longer opens the section`);
       const next = headings.find((h) => h.at > own.at && h.level <= own.level);
       scope = lines.slice(own.at + 1, next?.at).join("\n");
     }
@@ -695,6 +705,17 @@ function checkKeptEntries() {
       !/^title: (.*)$/m.exec(front)?.[1].includes(e.titleIncludes)
     )
       fail(`title no longer includes "${e.titleIncludes}"`);
+
+    for (const on of e.listedOn ?? [])
+      if (
+        !toolAlternativesCollection(on)?.items.some(
+          (t) => t.slug === path.basename(e.file, ".md"),
+        )
+      )
+        fail(`no longer listed on /tools/${on}/alternatives`);
+    for (const on of e.indexedOn ?? [])
+      if (toolAlternativesCollection(on)?.noindex !== false)
+        fail(`/tools/${on}/alternatives is no longer indexable`);
 
     if (e.rank && (!e.rankUntil || TODAY <= e.rankUntil)) {
       const start = lines.findIndex((l) => l.startsWith("|"));

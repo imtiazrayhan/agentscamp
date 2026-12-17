@@ -13,7 +13,7 @@ topics: ["multimodal-ai", "ai-at-work"]
 audience: ["designers", "marketers"]
 tags: ["video-generation", "runway", "gen-4-5", "image-to-video", "video-editing", "api", "mcp"]
 featured: false
-alternativeTo: ["kling", "veed"]
+alternativeTo: ["kling", "higgsfield", "luma", "veed", "descript"]
 sameAs: ["https://docs.dev.runwayml.com/", "https://runwayml.com/research/introducing-runway-gen-4.5", "https://techcrunch.com/?p=3091124"]
 related: ["tool:kling", "tool:veed", "tool:midjourney", "guide:best-ai-video-generators-2026", "guide:best-ai-image-generators-2026", "guide:best-ai-tools-for-designers-2026", "glossary:diffusion-model"]
 keywords: ["Runway", "Runway Gen-4.5", "Runway API", "Runway pricing", "Runway Aleph 2.0", "Runway vs Kling"]

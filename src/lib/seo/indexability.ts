@@ -138,6 +138,11 @@ export const INDEXABLE_ALTERNATIVE_SLUGS = new Set<string>([
   "vercel-sandbox",
   "claude-agent-sdk",
   "ragas",
+  // AI video platforms with their own comparison notes (Dec 2026)
+  "runway",
+  "kling",
+  "luma",
+  "heygen",
 ]);
 
 function bodyWordCount(body?: string): number {

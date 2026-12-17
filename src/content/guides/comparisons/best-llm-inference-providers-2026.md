@@ -14,10 +14,11 @@ tags: ["comparison", "best-of", "inference", "llm-api", "open-models", "gpu"]
 keywords: ["groq alternatives", "groq competitors", "together ai alternatives", "fireworks ai alternatives", "baseten alternatives", "replicate alternatives", "fal alternatives", "applied compute", "best llm inference providers"]
 summary: "Match your inference provider to your real bottleneck: Cerebras and Groq collapse multi-step agent turn times from ~19s down to 0.5–3s on small catalogues; Together AI, Fireworks AI, and Applied Compute pair open-model serving with fine-tuning/RL; fal, Baseten, and Modal run your own vLLM/SGLang or media workloads; Replicate (Cloudflare-owned) covers long-tail media."
 keyTakeaways:
+  - "Choose by workload, not leaderboard: raw speed (Groq, Cerebras), generative media plus autoscaling custom servers (fal), catalogue and fine-tuning (Together AI, Fireworks AI), custom AI model training with dedicated serving (Applied Compute), or your own model endpoints (Baseten, Modal)."
   - "Do the latency math before paying for custom silicon: generating a 1,500-token code diff takes ~18.8s at 80 tok/s, ~3.0s on Groq gpt-oss-120b (500 tok/s), and ~0.5s on Cerebras (3,000 tok/s)—transformative for multi-turn voice/coding loops, irrelevant for async batch jobs."
   - "'OpenAI-compatible' rarely means drop-in identical: Groq drops logprobs/logit_bias/n>1, Cerebras gpt-oss-120b rejects tools combined with response_format, Fireworks, Baseten, and Applied Compute's AC2 Routers also speak Anthropic's Messages API, and fal Serverless and Modal expose an endpoint once you deploy your own vLLM or SGLang server."
   - "Ownership and pricing shifted hard in 2025–2026: NVIDIA licensed Groq's inference tech (Dec 2025; Groq Llama models are now Enterprise-only), Cloudflare acquired Replicate (Dec 2025), Cerebras IPO'd (May 2026), Fireworks added a 50% US-only serverless surcharge (Sept 2026), and Palo Alto Networks agreed to acquire Applied Compute for $4.5B (Nov 18, 2026)."
-  - "fal is no longer media-only: fal Serverless runs external Dockerized vLLM/SGLang servers with scale-to-zero on H100/H200/B200 GPUs alongside dedicated H100 SSH instances on fal Compute, though it does not sell a managed per-token LLM API."
+  - "fal is no longer media-only: fal Serverless runs external Dockerized vLLM/SGLang servers with scale-to-zero on H100/H200/B200 GPUs alongside dedicated H100 SSH instances on fal Compute; its per-token LLM access runs mainly through a hosted OpenRouter endpoint."
   - "Watch hidden billing traps: Together AI has no free trial (prepaid minimum required), Fireworks charges 1.5x for US-only region pinning, and Replicate private models bill for hardware idle time unless using fast-booting fine-tunes."
   - "Always put a router or fallback wrapper in front of any open-model host so rate limits, precision drift, or regional surcharges stay a config change."
 faq:
@@ -32,7 +33,7 @@ faq:
   - q: "What happened to Replicate?"
     a: "Cloudflare closed its acquisition of Replicate on December 1, 2025 and merged the team into Cloudflare's AI Platform by April 2026. The Replicate brand and API continue while models migrate onto Cloudflare infrastructure and AI Gateway."
   - q: "What are the best alternatives to fal and Replicate?"
-    a: "For production generative media (image/video/audio/3D), fal (1,000+ curated models billed per output) and Replicate (50,000+ community models billed per hardware second) are each other's closest peers. For deploying custom Dockerized vLLM/SGLang servers on autoscaling H100–B200 GPUs, fal Serverless competes directly with Modal and Baseten."
+    a: "For production generative media (image/video/audio/3D), fal (1,500+ models billed per output) and Replicate (50,000+ community models billed per hardware second) are each other's closest peers. For deploying custom Dockerized vLLM/SGLang servers on autoscaling H100–B200 GPUs, fal Serverless competes directly with Modal and Baseten."
 sources:
   - title: "Groq and NVIDIA non-exclusive inference technology licensing agreement"
     url: "https://groq.com/newsroom/groq-and-nvidia-enter-non-exclusive-inference-technology-licensing-agreement-to-accelerate-ai-inference-at-global-scale"
@@ -145,14 +146,14 @@ Check API edge cases before swapping base URLs to `https://api.groq.com/openai/v
 
 ### fal: generative media, serverless autoscaling, and GPU compute
 
-[fal](https://fal.ai) ([profile](/tools/fal)) owns production generative media: 1,000+ image, video, audio, and 3D models behind one API, billed cleanly per output (per image or per second of video), with clients for Python, JavaScript/TypeScript, Swift, Java, Kotlin, and Dart. Its homepage puts the fal Inference Engine at "up to 10x faster", and the platform also ships LoRA training plus fal Agent, Sandbox, and Workflows products.
+[fal](https://fal.ai) ([profile](/tools/fal)) owns production generative media: 1,500+ image, video, audio, and 3D models behind one API, billed cleanly per output (per image or per second of video), with clients for Python, JavaScript/TypeScript, Swift, Java, Kotlin, and Dart. Its homepage puts the fal Inference Engine at "up to 10x faster", and the platform also ships LoRA training plus fal Agent, Sandbox, and Workflows products.
 
 What many LLM engineers still miss is that fal runs two infrastructure tiers for open-weight LLMs and custom models:
 
 - **fal Serverless (custom deployments and autoscaling):** With [Direct Server Mode](https://fal.ai/docs/documentation/development/migrate-external-docker-server) you drop an existing Dockerized **vLLM** or **SGLang** server straight on without rewriting your HTTP wrapper: declare `exposed_port`, `min_concurrency`, `max_concurrency`, and `keep_alive` in `pyproject.toml`, then run `fal deploy`. Runners scale down to zero when idle and bill per second across NVIDIA **H100 SXM** (80 GB), **H200 SXM** (141 GB), and **B200** (192 GB) [machine types](https://fal.ai/docs/documentation/deployment/machine-types), including multi-GPU setups and automatic GPU fallback lists like `["GPU-H200", "GPU-B200"]`. fal's own [vLLM and SGLang walkthrough](https://fal.ai/docs/examples/serverless/serve-llm-vllm-sglang) puts an open model behind an OpenAI-compatible API you call with the OpenAI SDK. B300 capacity is also on offer, set up through sales; we price it in [Where to Rent NVIDIA B300 GPUs in 2026](/guides/comparisons/where-to-rent-nvidia-b300-gpus).
 - **[fal Compute](https://fal.ai/docs/documentation/compute/index) (dedicated GPUs with SSH):** For persistent serving, long fine-tuning runs, or batch pipelines, you get always-on `1xH100-SXM` (80 GB VRAM, 1 TB SSD) and `8xH100-SXM` (640 GB VRAM, 8 TB SSD) instances with SSH access, optional InfiniBand between 8-GPU nodes in the same sector, and fixed hourly rates.
 
-**Pick it** as the production default for media features, and as a strong option when you want one platform for generative media APIs plus autoscaling vLLM/SGLang servers or dedicated H100s. **Skip it** if you want a managed per-token LLM chat catalogue: fal doesn't publish one, so its LLM path is bring-your-own-server (like Modal), or pair it with a per-token host from this list.
+**Pick it** as the production default for media features, and as a strong option when you want one platform for generative media APIs plus autoscaling vLLM/SGLang servers or dedicated H100s. **Skip it** if your main need is a per-token LLM chat catalogue on the provider's own GPUs: fal offers pay-per-token chat through an [OpenRouter endpoint](https://fal.ai/models/openrouter/router), and its own LLM path is bring-your-own-server (like Modal).
 
 ### Cerebras: unmatched decode speed on a tiny menu
 

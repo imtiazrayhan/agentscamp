@@ -15,7 +15,7 @@ topics: ["ai-agents-systems"]
 audience: ["ai-engineers"]
 tags: ["web-data", "scraping", "markdown", "api"]
 featured: false
-alternativeTo: ["firecrawl", "tavily", "exa", "context7", "ref-tools", "context-dev", "keenable", "tinyfish"]
+alternativeTo: ["firecrawl", "tavily", "exa", "context7", "ref-tools", "context-dev", "keenable", "tinyfish", "screenshotrender"]
 sameAs:
   - "https://github.com/jina-ai/reader"
   - "https://r.jina.ai"

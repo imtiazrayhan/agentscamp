@@ -1204,6 +1204,8 @@ export const ALTERNATIVES_EDITORIAL: Record<string, AlternativesEditorial> = {
         "Better fit for repeatable multi-step portal automation where a visual workflow builder beats raw Python scripts.",
       firecrawl:
         "Skip driving a browser agent completely if your actual goal is extracting clean Markdown or JSON from web pages.",
+      tinyfish:
+        "Hosted alternative that takes a URL and a plain-English goal over an API or MCP server, with search and page fetching on the same key.",
     },
   },
 
@@ -1387,6 +1389,10 @@ export const ALTERNATIVES_EDITORIAL: Record<string, AlternativesEditorial> = {
         "Worth testing if you want a search-plus-fetch API backed by an independent web index with realtime mode.",
       "ref-tools":
         "Better suited than general web scrapers when retrieving targeted chunks from public docs and private GitHub repos.",
+      tinyfish:
+        "Adds web search, browser automation, and remote CDP sessions to free-tier page fetching, so logged-in or interactive pages stay on one key.",
+      screenshotrender:
+        "Renders each URL in a real browser and can return Markdown, schema-shaped JSON, and a screenshot from the same call.",
     },
   },
 
@@ -1802,6 +1808,10 @@ export const ALTERNATIVES_EDITORIAL: Record<string, AlternativesEditorial> = {
         "Independent crawler and index with keyless access and a generous monthly free request tier for citable Search excerpts and Markdown Fetch.",
       "context-dev":
         "Combines search, scraping, crawling, and cited Answers with built-in brand, company, and people enrichment on one API key.",
+      tinyfish:
+        "Closest one-key swap when the agent also has to drive a browser: search and fetch sit beside goal-driven browser automation and CDP sessions.",
+      screenshotrender:
+        "Returns search results with each page already scraped to Markdown or JSON in one call, plus document parsing and screenshots on the same key.",
     },
   },
 
@@ -2430,6 +2440,8 @@ export const ALTERNATIVES_EDITORIAL: Record<string, AlternativesEditorial> = {
         "Convenient all-in-one bundle with a no-card free tier when you want Crawl and Map alongside agent search.",
       "context-dev":
         "Choose Context.dev when your agent also needs brand, company, and people enrichment alongside search, scraping, and crawling.",
+      tinyfish:
+        "Switch when the agent must act on pages as well as read them: search and fetch share a key with browser automation and CDP sessions.",
     },
   },
 
@@ -2548,6 +2560,8 @@ export const ALTERNATIVES_EDITORIAL: Record<string, AlternativesEditorial> = {
         "MIT Python agent framework (v1.0 REPL over CDP) that handles autonomous step planning locally or on its own usage-based cloud.",
       "chrome-devtools-mcp":
         "Google's free local MCP server for deep Chrome performance traces, Lighthouse, and network debugging rather than cloud fleet execution.",
+      tinyfish:
+        "Pairs remote Chromium over CDP with built-in web search, page fetching, and a goal-driven browser agent under one key and hosted MCP server.",
     },
   },
 
@@ -3724,6 +3738,162 @@ export const ALTERNATIVES_EDITORIAL: Record<string, AlternativesEditorial> = {
         "Choose Braintrust when you outgrow local score scripts and want a hosted team UI tying offline evals to live traces.",
       "arize-phoenix":
         "Best self-hosted companion or replacement when you need OpenTelemetry trace visibility alongside RAG evaluation.",
+    },
+  },
+
+  runway: {
+    description:
+      "Runway alternatives for AI video: Higgsfield, Kling, Luma, VEED, and Descript compared on models, clip length, editing, and commercial terms.",
+    whySwitch:
+      "Runway pairs its own Gen-4.5 and Aleph 2.0 models with a large hosted catalog, but Gen-4.5 clips top out at 10 seconds through the API and its terms allow inputs and outputs to be used for training. Teams switch for longer single takes, a different mix of hosted models under one subscription, HDR and EXR output for VFX, or an editor built around footage they already have.",
+    picks: [
+      {
+        slug: "higgsfield",
+        bestFor: "Many video models plus a directing workspace on one plan",
+        note: "Hosts Seedance, Kling, Veo, Wan, and others beside its own Cinema Studio 4.0, with an OAuth MCP server and an MIT-licensed CLI for coding agents.",
+      },
+      {
+        slug: "kling",
+        bestFor: "Longer single takes from one model vendor",
+        note: "Kling 4.0 generates clips up to 30 seconds with audio, and the 3.0 series outputs native 4K; read the commercial-use clauses before client work.",
+      },
+      {
+        slug: "luma",
+        bestFor: "HDR and EXR frames for grading and compositing",
+        note: "Ray3.2 covers text-to-video, image-to-video, Modify Video, and Reframe, with 16-bit EXR export and up to 16 keyframes in a clip.",
+      },
+      {
+        slug: "veed",
+        bestFor: "Subtitling and finishing footage in the browser",
+        note: "A timeline editor first, with auto subtitles, translation, dubbing, and generated clips that draw on plan credits.",
+      },
+    ],
+    notes: {
+      higgsfield:
+        "The closest match if you use Runway mainly for its third-party models: pick a model per shot, then keep characters and locations consistent in Cinema Studio.",
+      kling:
+        "Go direct when one long take matters more than breadth; Runway also hosts Kling 3.0, so compare inside Runway before adding a second subscription.",
+      luma: "The other agent-style creative platform with its own and hosted models; plan for separate audio, since Ray3.2 text- and image-to-video clips are silent.",
+      veed: "Better when the job is captions, cuts, and translations for footage you already shot rather than new scenes.",
+      descript:
+        "Edits recorded video by editing its transcript, which suits webinars and podcasts far better than a generation studio does.",
+    },
+  },
+
+  kling: {
+    description:
+      "Kling AI alternatives: Runway, Higgsfield, Luma, VEED, and fal compared on model choice, clip length, API access, and commercial-use terms.",
+    whySwitch:
+      "Kling is one vendor's model family, its API plans did not cover Kling 4.0 as of October 2026, and its terms attach branding and written-permission conditions to commercial use outside paid-plan benefits. Teams switch for simpler output rights, several models under one account, stronger editing of existing footage, or pay-per-use API access.",
+    picks: [
+      {
+        slug: "runway",
+        bestFor: "Editing existing footage and Adobe workflows",
+        note: "Aleph 2.0 changes a whole clip from one edited frame, Act-Two captures performance, and plugins run inside Premiere Pro and After Effects.",
+      },
+      {
+        slug: "higgsfield",
+        bestFor: "Keeping Kling while adding other models beside it",
+        note: "Lists Kling 4.0 and 3.0 next to Seedance, Veo, and Wan under one subscription, with Cinema Studio 4.0 for camera, lens, and cast control.",
+      },
+      {
+        slug: "luma",
+        bestFor: "HDR output and clear ownership wording",
+        note: "Ray3.2 exports HDR and 16-bit EXR, and Luma's terms say the customer owns the output; Luma Agents also host Kling 4.0.",
+      },
+      {
+        slug: "fal",
+        bestFor: "Developers who want video models behind one API",
+        note: "Calls hosted video, image, and audio models by ID with per-output billing and no subscription.",
+      },
+    ],
+    notes: {
+      runway:
+        "Shorter native clips from Gen-4.5, but a broader platform whose terms say it does not restrict commercial use of your outputs.",
+      higgsfield:
+        "The easiest move if you like Kling's output but want a fallback model for the shots it misses, without a second bill.",
+      luma: "Worth it for color-managed post-production; add audio separately, because Ray3.2 text- and image-to-video clips are silent.",
+      veed: "An editor rather than a Kling-style generator: use it to caption, trim, and translate the clips you keep.",
+      fal: "Best fit inside an app or pipeline, where you swap models by changing an endpoint instead of moving to another studio.",
+    },
+  },
+
+  luma: {
+    description:
+      "Luma AI (Dream Machine) alternatives: Runway, Higgsfield, Kling, VEED, and fal compared on clip length, native audio, editing, and API access.",
+    whySwitch:
+      "Luma AI, formerly known for Dream Machine, has no free plan listed, its Ray3.2 text- and image-to-video clips run 5 or 10 seconds without native audio, and 1080p renders cost far more credits than drafts. Teams switch for sound generated with the picture, longer takes, a free tier to test on, or pay-per-use API access.",
+    picks: [
+      {
+        slug: "runway",
+        bestFor: "Closest like-for-like creative platform",
+        note: "Also mixes its own and hosted models, with native audio in Gen-4.5, Aleph 2.0 footage editing, Adobe plugins, and a free tier.",
+      },
+      {
+        slug: "higgsfield",
+        bestFor: "Native audio with film-style camera controls",
+        note: "Cinema Studio 4.0 generates synchronized audio with the shot and sits beside hosted Kling, Veo, Seedance, and Wan models.",
+      },
+      {
+        slug: "kling",
+        bestFor: "30-second takes with audio from one vendor",
+        note: "Kling 4.0 extends single clips well past Ray3.2's 10 seconds; Luma also hosts Kling 4.0 if you only need it occasionally.",
+      },
+      {
+        slug: "fal",
+        bestFor: "Pay-per-output API access without a subscription",
+        note: "Runs many hosted video models through one client library, billed per output.",
+      },
+    ],
+    notes: {
+      runway:
+        "The natural first stop for a studio workflow; check its training clause before uploading confidential footage.",
+      higgsfield:
+        "Covers the same pick-a-model-per-shot habit and adds talking avatars, a hosted MCP server, and a CLI for coding agents.",
+      kling:
+        "Choose it when the longest possible single take decides the project, and read its branding and commercial-use clauses first.",
+      veed: "Handles the finishing work Luma leaves open: subtitles, trims, voice tracks, and dubbing in a browser timeline.",
+      fal: "Suits developers who would rather call models from code than work in a creative canvas.",
+    },
+  },
+
+  heygen: {
+    description:
+      "HeyGen alternatives for AI avatar video: Synthesia, Higgsfield, VEED, Descript, and Runway compared on presenters, dubbing, training, and editing.",
+    whySwitch:
+      "HeyGen covers avatars, video translation, and an API in one product, but its free plan stops at three watermarked videos a month as of November 2026, the v1 and v2 APIs were sunset in October 2026, and real-time avatars moved to a separate product. Teams switch for stricter training and consent controls, a choice of lip-sync models, or an editor that treats avatars as one feature among many.",
+    picks: [
+      {
+        slug: "synthesia",
+        bestFor: "Enterprise training with consent and SCORM controls",
+        note: "Live consent recordings for personal avatars, moderation on every video, EU data storage, and SCORM export with all translated versions.",
+      },
+      {
+        slug: "higgsfield",
+        bestFor: "Choosing the lip-sync model per take",
+        note: "AI Talking Avatar turns a script or audio track plus a portrait into a presenter, with several lip-sync models and full scene generation on the same plan.",
+      },
+      {
+        slug: "veed",
+        bestFor: "Avatars inside a browser video editor",
+        note: "Adds AI avatars, voice cloning, and dubbing to a timeline editor best known for automatic subtitles.",
+      },
+      {
+        slug: "descript",
+        bestFor: "Fixing real recordings instead of generating a presenter",
+        note: "Edits footage through its transcript, with voice clones, Eye Contact correction, and dubbing for videos you filmed yourself.",
+      },
+    ],
+    notes: {
+      synthesia:
+        "The closest rival for learning teams; HeyGen still lists more translation languages and a command-line tool.",
+      higgsfield:
+        "Fits marketers who need a presenter and product or cinematic shots in one project, with an MCP server and CLI for agent-run batches.",
+      veed: "Pick it when most of your videos are filmed and an avatar only fills the odd gap.",
+      descript:
+        "Better when you have a person on camera and need cleaner takes rather than a synthetic stand-in.",
+      runway:
+        "Relevant for real-time characters and performance capture, not for script-to-presenter training videos.",
     },
   },
 };

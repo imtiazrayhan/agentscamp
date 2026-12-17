@@ -15,7 +15,7 @@ topics: ["ai-agents-systems"]
 audience: ["ai-engineers"]
 tags: ["browser-agents", "automation", "computer-use", "python"]
 featured: false
-alternativeTo: ["stagehand", "playwright-mcp", "chrome-devtools-mcp", "skyvern", "browserbase", "firecrawl"]
+alternativeTo: ["stagehand", "playwright-mcp", "chrome-devtools-mcp", "skyvern", "browserbase", "firecrawl", "tinyfish"]
 sameAs:
   - "https://github.com/browser-use/browser-use"
   - "https://docs.browser-use.com"

@@ -3,9 +3,10 @@ name: "Adaption"
 title: "Adaption"
 description: "Training data and custom model platform: Adaptive Data, Invent a Dataset, and AutoScientist for SFT and DPO fine-tuning, with a Python SDK and MCP server."
 date: 2026-12-01
-reviewed: "2026-12-01"
+updated: "2026-12-17"
+reviewed: "2026-12-17"
 url: "https://adaptionlabs.ai"
-pricing: "paid"
+pricing: "freemium"
 category: "platform"
 os: ["Web"]
 color: "purple"
@@ -24,7 +25,7 @@ keywords: ["Adaption", "Adaption Labs", "AutoScientist", "Invent a Dataset", "Ad
 summary: "Adaption is a hosted platform for building training datasets and fine-tuning custom models. Adaptive Data adapts, cleans, and expands existing data across up to 242 languages; Invent a Dataset generates synthetic SFT or DPO datasets from a prompt; and AutoScientist automates iterative training and outputs downloadable checkpoints, via a web app, Python SDK, and hosted MCP server."
 faq:
   - q: "What products does Adaption offer?"
-    a: "Adaption combines three core workflows on one platform: Adaptive Data (cleaning, transforming, expanding, translating, and evaluating existing datasets or raw documents), Invent a Dataset (generating synthetic instruction or preference-pair datasets from a prompt with no seed corpus), and AutoScientist (automated iterative SFT and SFT-to-DPO training with downloadable checkpoints). The API also exposes hosted open models and inference stacks through a Responses API."
+    a: "Adaption combines three core workflows on one platform: Adaptive Data (cleaning, transforming, expanding, translating, and evaluating existing datasets or raw documents), Invent a Dataset (generating synthetic instruction or preference-pair datasets from a prompt with no seed corpus), and AutoScientist (automated iterative SFT and DPO training with downloadable checkpoints). The API also exposes hosted open models and inference stacks through a Responses API."
   - q: "How does Adaption pricing and credit billing work?"
     a: "As of December 2026, Adaption does not publish a public per-tier dollar price list on its site. Jobs are billed in organization credits: monthly allocations add credits on top of your existing balance, and Adaption's FAQ states that unused credits do not expire or reset at the end of a period. Dataset operations — including adapt, invent, augment, translate, localize, and extend_trajectories — accept estimate=True for a pre-run credit estimate, and document extraction provides datasets.get_preprocessing_credits; autoscientist.create has no estimate mode."
   - q: "Can I download models trained with AutoScientist?"
@@ -39,9 +40,9 @@ faq:
 
 - **Adaptive Data.** Imports structured data (CSV, JSON, JSONL, Parquet) from local uploads, Hugging Face, Kaggle, or public S3 and Cloud Storage object URLs — plus Google Sheets tabs — alongside unstructured documents (PDF, DOCX, PPTX, XLSX, HTML, TXT, ZIP) processed through **Forge**, which extracts and splits files `per_document` or `per_page`. An ordered adaptation pipeline maps columns, optionally caps rows and removes exact duplicates, translates across up to 242 languages or localizes to country-language pairs, optionally rephrases prompts, generates `instruction_dataset` or `preference_pairs` completions with **Blueprint** (`brand_controls.blueprint` system instructions), optional web-search `hallucination_mitigation` on text datasets, optional `reasoning_traces`, and `safety_categories` checks. Separate methods expand rows via curated `domain_rows`, `general_rows`, or generated `similar_rows`, extend multi-turn conversation trajectories, combine datasets, and evaluate before-and-after dataset quality.
 - **Invent a Dataset.** Generates a model-ready synthetic dataset from scratch with no seed corpus. You pass at least one of `dataset_prompt` (up to 10,000 characters), `domains`, or qualified `subdomains` discovered from `datasets.invent_domains()`, plus a target `rows` count and `training_type` (`instruction_dataset` or `preference_pairs`). Requests support `translate`, `localize`, `idempotency_key` for safe retries, and `estimate=True` to check indicative credit cost before launching. Finished datasets download as JSONL, JSON, CSV, or Parquet (a `.tar.gz` archive of Parquet shards), or pass straight into AutoScientist.
-- **AutoScientist.** Automates the iterative training and alignment loop (`max_iterations` 1 through 5), co-optimizing data augmentation and training hyperparameters until a run hits `target_win_rate` (above `0.5` up to `1`) or completes its iterations. Supports `training_method="instruction"` (SFT) and `training_method="alignment"` (an SFT-then-DPO pipeline on `preference_pairs` data). As of December 2026, the docs list 19 base models (14 text models and 5 multimodal VLMs) spanning Gemma 3 and 4 (4B–31B), Qwen 3.5 and 3.6 (0.8B–122B), Llama 3.2, 3.3, and 4 Scout (3B–109B), Mistral 7B and Mixtral 8x7B, OpenAI `gpt-oss` (20B and 120B), and NVIDIA Nemotron 3 (30B and 120B), including an in-app Tiny AutoScientist mode for models under 10B parameters (selected by model ID in the SDK). LoRA (`lora_r` 1–64) is available on all models, full fine-tuning on select models, and `warm_start` lets supported models train from your own Hugging Face `.safetensors` checkpoint or LoRA adapter. The best iteration streams out as a `.tgz` archive.
+- **AutoScientist.** Automates the iterative training and alignment loop (`max_iterations` 1 through 5), co-optimizing data augmentation and training hyperparameters until a run hits `target_win_rate` (above `0.5` up to `1`) or completes its iterations. Supports `training_method="instruction"` (SFT) and `training_method="alignment"` (DPO on `preference_pairs` data by default, with `alignment_dpo_fraction` adding an SFT stage first). As of December 2026, the docs list 19 base models (14 text models and 5 multimodal VLMs) spanning Gemma 3 and 4 (4B–31B), Qwen 3.5 and 3.6 (0.8B–122B), Llama 3.3 and 4 Scout (70B–109B), Mistral 7B and Mixtral 8x7B, OpenAI `gpt-oss` (20B and 120B), and NVIDIA Nemotron 3 (30B and 120B), including an in-app Tiny AutoScientist mode for models under 10B parameters (selected by model ID in the SDK). LoRA (`lora_r` 1–64) is available on all models, full fine-tuning on select models, and `warm_start` lets supported models train from your own Hugging Face `.safetensors` checkpoint or LoRA adapter. The best iteration streams out as a `.tgz` archive.
 - **Hosted MCP server and agent plugins.** The hosted Streamable HTTP server (`https://api.prod.adaptionlabs.ai/api/v1/mcp`) exposes tools across datasets, Invent, and AutoScientist (`list_datasets`, `run_dataset_adaptation`, `generate_dataset`, `recommend_autoscientist_hyperparameters`, `create_autoscientist_run`, and more) with OAuth 2.1 or API key auth. MIT-licensed plugins for Claude (claude.ai, Desktop, Cowork, and Claude Code), Cursor, and ChatGPT/Codex configure the server and add three workflow skills (`adaption-dataset`, `adaption-invent`, and `adaption-training`); Hermes Agent configures the MCP server and installs its MIT-licensed skills plugin separately.
-- **Python SDK and Responses API.** The `adaption` package on PyPI (Apache-2.0, Python 3.9+, sync `Adaption` and async `AsyncAdaption`) wraps the datasets, AutoScientist, and hosted Responses APIs. The hosted Responses API supports inference stacks (`stack:<slug>`) as well as direct calls to open models such as Gemma 4, Qwen 3.5/3.8, DeepSeek V4 Flash, GLM 5.2 and 5.3 Flash, and SEA-LION, billed in credits per million tokens.
+- **Python SDK and Responses API.** The `adaption` package on PyPI (Apache-2.0, Python 3.9+, sync `Adaption` and async `AsyncAdaption`) wraps the datasets, AutoScientist, and hosted Responses APIs. The hosted Responses API supports inference stacks (`stack:<slug>`) as well as direct calls to open models such as Gemma 4, Qwen 3.5 and 4, DeepSeek V4.1 Flash, GLM 5.2 and 5.3 Flash, and SEA-LION, billed in credits per million tokens.
 
 ## In an AI-assisted workflow
 
@@ -59,7 +60,7 @@ estimate = client.datasets.invent(
     ),
     domains=["medical"],
     subdomains=["medical.symptoms_diagnosis"],
-    rows=1000,
+    rows=2000,
     estimate=True,
 )
 print(f"Estimated credits: {estimate.estimated_credits}")
@@ -72,7 +73,7 @@ dataset = client.datasets.invent(
     name="Clinical Q&A",
     domains=["medical"],
     subdomains=["medical.symptoms_diagnosis"],
-    rows=1000,
+    rows=2000,
     training_type="instruction_dataset",
     idempotency_key="clinical-qa-2026-12-01",
 )
@@ -92,7 +93,7 @@ For clients that connect to remote MCP servers directly with an API key rather t
 
 ## Pricing
 
-As of December 2026, Adaption does not publish a public dollar price sheet for its platform tiers on its site; billing runs on organization credits, with monthly allocations adding credits on top of your existing balance. Adaption's FAQ states that unused credits do not expire or zero out at the end of a billing period.
+As of December 2026, Adaption does not publish a public dollar price sheet for its platform tiers on its site; billing runs on organization credits, with monthly allocations adding credits on top of your existing balance. The docs name Free, Builder, and Enterprise plans, which cap an Invent a Dataset request at 5,000, 50,000, and 500,000 rows. Adaption's FAQ states that unused credits do not expire or zero out at the end of a billing period.
 
 Before launching paid dataset work, you can request a pre-run credit estimate with `estimate=True` on `datasets.adapt`, `datasets.invent`, `datasets.augment`, `datasets.translate`, `datasets.localize`, and `datasets.extend_trajectories` (actual usage can still vary with data volume and options), or call `datasets.get_preprocessing_credits` before extracting uploaded documents. AutoScientist's `create` endpoint does not have an estimate mode; the docs recommend calling `autoscientist.recommend_hyperparams` (or the `recommend_autoscientist_hyperparameters` MCP tool) first to review the proposed model and configuration. Hosted models in the Responses API publish per-million-token credit rates in the docs.
 

@@ -13,7 +13,7 @@ audience: ["founders", "marketers"]
 tags: ["chatgpt", "openai", "assistant", "knowledge-work"]
 featured: false
 os: ["Web", "macOS", "Windows", "Linux", "iOS", "Android"]
-alternativeTo: ["claude", "gemini", "perplexity"]
+alternativeTo: ["claude", "gemini", "perplexity", "chatllm"]
 related: ["tool:claude", "tool:gemini", "tool:perplexity", "tool:microsoft-copilot", "guide:claude-skills-vs-custom-gpts", "guide:claude-plans-compared-2026", "guide:claude-vs-gpt-vs-gemini-coding"]
 keywords: ["ChatGPT", "ChatGPT plans", "ChatGPT Projects", "ChatGPT Work", "custom GPTs", "Workspace Agents"]
 summary: "ChatGPT is OpenAI's general-purpose assistant. It has three modes: Chat for questions and drafts, Work for multi-step tasks that end in a document, deck, or spreadsheet, and Codex for developers. Projects, memory, and plugins carry context between chats; GPTs retire December 11, 2026. Plans run from Free and Go through Plus, Pro, Business, and Enterprise."

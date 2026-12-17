@@ -13,7 +13,7 @@ topics: ["multimodal-ai", "ai-at-work"]
 audience: ["marketers", "designers", "sales"]
 tags: ["heygen", "ai-avatar", "video-translation", "lip-sync", "voice-cloning", "api", "mcp"]
 featured: false
-alternativeTo: ["synthesia", "veed", "descript"]
+alternativeTo: ["synthesia", "higgsfield", "veed", "descript", "runway"]
 sameAs: ["https://en.wikipedia.org/wiki/HeyGen", "https://github.com/heygen-com", "https://www.linkedin.com/company/heygen", "https://x.com/HeyGen", "https://www.youtube.com/@heygen_official"]
 related: ["tool:synthesia", "tool:veed", "tool:descript", "tool:elevenlabs", "guide:best-ai-avatar-video-generators-2026", "guide:ai-localization-review-workflow", "glossary:ai-avatar", "glossary:voice-cloning", "skill:avatar-video-script-writer"]
 keywords: ["HeyGen", "HeyGen pricing", "HeyGen Avatar 6", "HeyGen API", "HeyGen video translation", "HeyGen LiveAvatar"]

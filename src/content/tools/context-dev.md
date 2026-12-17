@@ -3,7 +3,8 @@ name: "Context.dev"
 title: "Context.dev"
 description: "A web data API for AI agents: scrape any URL into Markdown or structured JSON, with web search, crawl and map on the same API, plus a hosted MCP server."
 date: 2026-11-22
-reviewed: "2026-11-22"
+updated: "2026-12-17"
+reviewed: "2026-12-17"
 url: "https://www.context.dev"
 pricing: "freemium"
 category: "platform"
@@ -59,4 +60,4 @@ The MCP server caps each tool response at 80,000 characters, so ask for highligh
 
 Plans, as of December 2026 from context.dev/pricing: Free is 1,000 credits a month with no credit card, and pay as you go costs $2 per 1,000 credits with no monthly fee. Starter is $30/month for 20,000 credits, Pro $90/month for 100,000, Growth $350/month for 500,000 and Scale $650/month for 1,000,000. A plain scrape costs 1 credit and JSON extraction 5; web search costs 1 credit per 10 results, and highlights add 1 more. Plans are also sized by concurrent requests, from 2 on Free and 20 on pay as you go to 60 on Starter, with more above that.
 
-SDKs cover TypeScript, Python, Ruby, Go and PHP. Context.dev reports SOC 2 Type II compliance as of September 2026, and zero data retention is available on request and switched on per call, though not for batch jobs or monitors. Its docs don't say whether web search runs on its own index. The company is backed by Y Combinator and raised a seed round led by General Catalyst in October 2026. For self-hosting or a larger open-source community, compare it with [Firecrawl](/tools/firecrawl); for search ranked by meaning on its own index, see [Exa](/tools/exa).
+SDKs cover TypeScript, Python, Ruby, Go and PHP. Context.dev reports SOC 2 Type II compliance as of September 2026, and Scale is the self-serve plan that includes zero data retention and SSO; zero retention is set per call and isn't supported for batch jobs or monitors. It runs its own index of tens of millions of research papers, and its docs say some search queries also go to upstream search providers. The company is backed by Y Combinator and raised a seed round led by General Catalyst in October 2026. For self-hosting or a larger open-source community, compare it with [Firecrawl](/tools/firecrawl); for search ranked by meaning on its own index, see [Exa](/tools/exa).
