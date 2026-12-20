@@ -62,3 +62,7 @@ Full CLI docs: [`cli/README.md`](cli/README.md) · npm: [npmjs.com/package/agent
 ## License
 
 The `agentscamp` npm package — the CLI and the bundled agents, skills, and commands — is [MIT](cli/LICENSE).
+
+## Editorial contributions
+
+Read the [Contributor editorial policy](CONTENT_STANDARD.md) before drafting. Run `node scripts/editorial-check.mjs` to check changes for overlap.
