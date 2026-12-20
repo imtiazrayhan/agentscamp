@@ -79,7 +79,7 @@ else pays a flat 599 cents; subtotals are integer cents; a negative or
 non-integer subtotal throws RangeError.
 ```
 
-"Do not edit the test file" closes the cheapest way to turn a suite green. Check it afterwards with `git diff --stat`; the defining test should not appear.
+"Do not edit the test file" closes the cheapest way to turn a suite green. Check it afterwards with `git diff --stat`; the defining test should not appear. Check staged changes too, then [verify which version of the patch the passing tests covered](/guides/testing/verify-ai-coding-agent-test-results).
 
 The agent returns this:
 
