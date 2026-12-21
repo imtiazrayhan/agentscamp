@@ -3,8 +3,8 @@ name: "TinyFish"
 title: "TinyFish"
 description: "Web infrastructure for AI agents on one API key: TinySearch, TinyFetch, TinyAgent browser automation, TinyBrowser CDP sessions, and a hosted MCP server."
 date: 2026-12-16
-updated: "2026-12-17"
-reviewed: "2026-12-17"
+updated: "2026-12-21"
+reviewed: "2026-12-21"
 url: "https://www.tinyfish.ai"
 pricing: "freemium"
 category: "platform"
@@ -31,7 +31,7 @@ faq:
   - q: "What is TinyFish?"
     a: "TinyFish is a hosted web-infrastructure platform for AI agents that puts four core APIs behind one API key and one hosted MCP server: TinySearch (web search), TinyFetch (page extraction to Markdown, HTML, or JSON), TinyAgent (goal-driven browser automation powered by TinyFish's Mako web model), and TinyBrowser (remote stealth Chromium sessions over CDP). The same key also unlocks TinyResearch (cited reports), TinyMonitor (scheduled change alerts), and TinySet (web-populated datasets)."
   - q: "How much does TinyFish cost?"
-    a: "As of December 2026, TinyFish uses pay-as-you-go prepaid Wallet billing with no recurring monthly subscription. On Hobby (free, no card required), TinySearch includes 30 requests/minute and 500 requests/hour (resetting hourly) and TinyFetch includes 150 URLs/minute and 1,000 URLs/day (resetting at 00:00 UTC); both keep working at a $0 balance, and requests past the allowance pause until reset rather than being billed. On Builder, every request is billed at $0.005/query and $0.001/URL, with higher rate limits (switching to Builder pauses the Hobby free allowance until you switch back). TinyAgent costs $0.016/step, TinyBrowser $0.002/browser-minute ($0.12/hour), TinyMonitor $0.005 per completed check (failed checks are free), TinyResearch $2 (Deep) or $3 (Max) per completed run, and TinySet $0.10/complete row. New accounts start with $8 in Wallet funds ($10 minimum top-up)."
+    a: "As of December 2026, TinyFish uses pay-as-you-go prepaid Wallet billing with no recurring monthly subscription. On Hobby (free, no card required), TinySearch includes 30 requests/minute and 500 requests/hour and TinyFetch includes 150 URLs/minute and 1,000 URLs/day (both allowances reset daily at 00:00 UTC); both keep working at a $0 balance, and requests past the allowance pause until reset rather than being billed. On Builder, every request is billed at $0.005/query and $0.001/URL, with higher rate limits (switching to Builder pauses the Hobby free allowance until you switch back), and FastPass ($3 for 60 minutes) adds one hour of Builder limits with 2,000 searches and 2,000 URLs included without leaving Hobby. TinyAgent costs $0.016/step, TinyBrowser $0.002/browser-minute ($0.12/hour), TinyMonitor $0.005 per completed check (failed checks are free), TinyResearch $2 (Deep) or $3 (Max) per completed run, and TinySet $0.10/complete row. New accounts start with $8 in Wallet funds ($10 minimum top-up)."
   - q: "How does TinyFish compare to Browserbase, Firecrawl, and Tavily?"
     a: "Browserbase focuses on managed cloud browsers you drive with Playwright or Stagehand; TinyFish pairs remote CDP browsers (TinyBrowser) with a hosted natural-language web agent (TinyAgent) plus free-capped search (TinySearch) and extraction (TinyFetch) on one key. Against Tavily and Firecrawl, TinyFish adds stateful browser automation (TinyProfile and TinyVault for 1Password/Bitwarden logins) and direct CDP sessions alongside search and fetch, though TinyFish is hosted-only (not self-hostable like Firecrawl's AGPL-3.0 core) and does not publicly state search-index sourcing."
   - q: "How do I connect TinyFish to Claude Code over MCP?"
@@ -94,15 +94,15 @@ As of December 2026 on [tinyfish.ai/pricing](https://www.tinyfish.ai/pricing) an
 
 | Product | Self-serve rate | Default limits / notes |
 | --- | --- | --- |
-| **TinySearch** | Free on Hobby (`$0.00`); `$0.005`/query on Builder | Hobby: 30 req/min, 500 requests/hour (resets every hour); Builder: 150 req/min, every request billed |
-| **TinyFetch** | Free on Hobby (`$0.00`); `$0.001`/URL on Builder | Hobby: 150 URLs/min, 1,000 URLs/day (resets 00:00 UTC); Builder: 250 URLs/min, every request billed |
+| **TinySearch** | Free on Hobby (`$0.00`); `$0.005`/query on Builder | Hobby: 30 req/min, 500 requests/hour (both allowances reset daily at 00:00 UTC); Builder: 150 req/min, every request billed |
+| **TinyFetch** | Free on Hobby (`$0.00`); `$0.001`/URL on Builder | Hobby: 150 URLs/min, 1,000 URLs/day (both allowances reset daily at 00:00 UTC); Builder: 250 URLs/min, every request billed |
 | **TinyAgent** | `$0.016` / step | Includes Mako model inference, proxies, anti-bot handling, and run storage; starts at 2 concurrent runs |
 | **TinyBrowser** | `$0.002` / browser-minute (`$0.12`/hr) | Sticky residential proxy included by default; starts at 5 concurrent sessions |
 | **TinyMonitor** | `$0.005` / completed check | Failed checks are free; up to 50 monitors per account |
 | **TinyResearch** | `$2.00` (Deep) or `$3.00` (Max) / completed run | Up to 5 concurrent runs |
 | **TinySet** | `$0.10` / complete row | Skipped, failed, and cancelled rows are free; up to 3 concurrent runs |
 
-New accounts start with **$8 in Wallet funds** (no credit card required) so you can test TinyAgent and TinyBrowser before adding a card. Wallet top-ups have a **$10 minimum**, Purchased Balance does not expire (Promotional Balance expires after 12 months unless stated otherwise), and on Hobby TinySearch and TinyFetch keep working within their free allowances even at a `$0` balance. For wallet accounts in the rollout, TinyFish also supports agent-initiated top-ups ($10–$500 via Stripe Shared Payment Tokens) over the Machine Payments Protocol (MPP). Enterprise plans add custom rate limits and concurrency, SSO, audit logs, custom deployment, and contract SLAs.
+New accounts start with **$8 in Wallet funds** (no credit card required) so you can test TinyAgent and TinyBrowser before adding a card. For short bursts without switching off Hobby, **FastPass** (`$3` for 60 minutes) grants one hour of Builder limits with 2,000 searches and 2,000 URLs included before automatically reverting. Wallet top-ups have a **$10 minimum**, Purchased Balance does not expire (Promotional Balance expires after 12 months unless stated otherwise), and on Hobby TinySearch and TinyFetch keep working within their free allowances even at a `$0` balance. For wallet accounts in the rollout, TinyFish also supports agent-initiated top-ups ($10–$500 via Stripe Shared Payment Tokens) over the Machine Payments Protocol (MPP). Enterprise plans add custom rate limits and concurrency, SSO, audit logs, custom deployment, and contract SLAs.
 
 ## Good to know
 
