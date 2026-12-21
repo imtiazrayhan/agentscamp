@@ -163,6 +163,8 @@ Interactive Claude Code sessions start in `auto` mode, whereas `claude -p` with 
 
 Credential lookup runs top to bottom: cloud provider switches (`CLAUDE_CODE_USE_BEDROCK`, `_VERTEX`, `_FOUNDRY`) → `ANTHROPIC_AUTH_TOKEN` → `ANTHROPIC_API_KEY` → `apiKeyHelper` (5-minute cache via `CLAUDE_CODE_API_KEY_HELPER_TTL_MS`) → `CLAUDE_CODE_OAUTH_TOKEN` (from `claude setup-token`, ignored under `--bare`) → Anthropic profile/federation → `/login` OAuth. For Bedrock/Vertex/third-party proxies, see [using Claude Code with other models](/guides/configuration/claude-code-with-other-models). Note Anthropic's commercial rule: third-party products cannot proxy `claude.ai` consumer logins/rate limits without explicit approval.
 
+For teams deciding whether to authenticate shared CI pipelines with a subscription token, Workload Identity Federation, or an API key under bare mode, our [Claude subscription vs API in CI guide](/guides/advanced/claude-subscription-vs-api-in-ci) models monthly Sonnet 5.5 costs and stop-condition overshoot.
+
 Three exit-code gotchas catch CI engineers off guard:
 1. **In-run failures write to `stdout`:** Invalid flags hit `stderr` immediately, and `SIGTERM` exits `143` (use `SIGINT` to stop only the current turn), but runtime errors like missing credentials print inside the `stdout` result—always inspect both `$?` and the parsed output.
 2. **Slow subagent commands can let `-p` exit `0` early:** Raise `BASH_DEFAULT_TIMEOUT_MS` when subagents run multi-minute builds or test suites.

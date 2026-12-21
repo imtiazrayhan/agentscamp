@@ -139,6 +139,8 @@ What Anthropic used to call extra usage is now **usage credits**. The help cente
 
 Yes. "If you have an ANTHROPIC_API_KEY environment variable set on your system, Claude Code will use this API key for authentication instead of your Claude subscription," and usage is billed at API rates. There is no cap and no hard stop; the docs tell API-key users to watch `/cost` and the Console or cloud dashboard instead. The wrap-up allowance does not apply and `/usage-credits` is unavailable. To switch back, run `claude logout` and `claude login` with only your plan credentials.
 
+If your team is deciding whether to put a subscription OAuth token into shared CI runners instead of billing an API workspace, read our [Claude subscription vs API in CI guide](/guides/advanced/claude-subscription-vs-api-in-ci) for the documented terms boundaries, modeled monthly PR costs, and budget-cap safeguards.
+
 ## Eight ways to use less
 
 1. **Match the model to the task.** Sonnet for most coding, Opus for architecture and multi-step reasoning, `/model opusplan` for both. [Choosing the right model](/guides/getting-started/choosing-the-right-model) has the longer version.

@@ -132,6 +132,8 @@ A CI agent is code with write access to your repo. The discipline:
 
 When a workflow outgrows YAML — multi-step pipelines, custom tools, your own orchestration — the same engine is available as a library through the [Claude Agent SDK](/tools/claude-agent-sdk) (see our [Claude Agent SDK tutorial](/guides/advanced/claude-agent-sdk-tutorial)). For CI/CD, containers, and platform engineering workflows together, browse the [DevOps hub](/for/devops).
 
+Before choosing between a team subscription token and metered API billing for GitHub Actions, check our [Claude subscription vs API in CI guide](/guides/advanced/claude-subscription-vs-api-in-ci) for the bare-mode authentication rules, modeled per-PR cost math, and stop-condition caps.
+
 ## Continue exploring
 
 - [CI/CD Engineer](/agents/infrastructure-devops/ci-cd-engineer) — Use this agent to design, speed up, and harden CI/CD pipelines on any provider (GitHub Actions, GitLab CI, CircleCI, Buildkite).
