@@ -31,6 +31,23 @@ Keep editorial judgments independent, respect protected placements and use `rel=
 
 **Checks.** Run `npm run validate`, `npm run typecheck`, `npm run lint` and `npm run build`. Follow the existing review and release process.
 
+### Automated developer coverage
+
+Before a new comparison, check the current guide for the same repository task. Prefer verifiable changes to an existing comparison over clone pages. Show dated unit costs, relevant version, retry behavior and the input that reverses the choice. A replay of a local trace establishes only that trace. Never extrapolate to the performance of a hosted model. If actual execution is required, use a permitted automated check or choose a different question.
+
+### Search evidence for automated publishing
+
+Apply this to selection, writing, updates, repairs, recaps, listings and release. An accountable byline identifies who stands behind the work. It never supplies evidence of personal use. No author needs to perform a manual product test for these jobs.
+
+1. **Choose the job before the keyword.** Check whether searchers need a transaction, answer, independent comparison, first-person account, procedure or tool. Look at what actually appears and the nearest existing page. Improve the original URL if it owns the job. Create only for a distinct task. Hold unsupported experiential assignments or choose a question the available evidence answers. Avoid parallel pages for equivalent queries or dates.
+2. **Earn the recommendation.** Identify one new finding or usable artifact, the strongest competing answer and a condition that changes the recommendation. For news, give the primary change, affected version, availability and a concrete consequence. Recaps must add a decision across events. For lists, state selection criteria and what would disqualify a choice. No universal winner from vendor claims alone.
+3. **Represent the method accurately.** The automated edition must never claim that an author, publication or team personally tried, tested or experienced a product. Use a documented constraint, attributed developer report, source reconciliation, worked calculation or approved automated observation to convey practical experience. Change the scope or hold unsupported claims. Never merely change a pronoun to conceal the absence of proof. Paraphrase outside testers in the third person with a direct source.
+4. **Keep evidence attached to the claim.** State the dated source, relevant version or plan, unit and material limitation where a reader could quote the result. Name the automated process for observed results and retain the actual input, method, dated output and failed cases. Identify assumptions in a projection. Label hypothetical examples, fixtures, expected output and simulations beside the example, including tables and figures. They cannot establish real-world performance. Never manufacture screenshots, testimonials, measurements, trial periods, customer histories, or execution logs.
+5. **Give people a reason to visit.** Put a direct answer in accessible text, include an exception, then offer a useful next step, such as an editable example, formula, failure check or migration path. Keep headings, metadata, FAQs, accessible labels, structured data and visible copy consistent. No invented authority, forced Q&A, cosmetic freshness, ranking-oriented link placement or instructions addressed to search models.
+6. **Check the release and the outcome.** Recheck sources, dates, material changes, relevant links, the chosen canonical and mobile presentation. Separate indexing, position, impressions, CTR, answer links, verified citations, referrals and completed tasks. A change coinciding with a rollout cannot establish a penalty. Never expose private analytics in copy. Missing data stays unknown.
+
+Keep the closest competing answer, contribution, evidence basis and limit in the existing private review channel. Retain house requirements for real execution when a format needs it. Use a different format or hold when genuine evidence is unavailable. An editorial rule is never a claim about a ranking weight.
+
 ---
 
 ## The editorial standard

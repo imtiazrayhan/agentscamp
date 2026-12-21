@@ -51,3 +51,31 @@ test('matches structured editorial summaries and WordPress paragraphs without co
   assert.match(inspectEditorial([json],[prior('<p>'+p+'</p>')]).errors[0],/identical/);
   assert.deepEqual(inspectEditorial([json],[prior(paragraph(80,'another'))]).errors,[]);
 });
+
+test('research policy loads and holds unsupported personal experience in every publication surface', () => {
+  assert.match(editorialPolicy(), /Search evidence for automated publishing/);
+  for (const raw of [
+    'I tested the paid plan.',
+    '## We **personally** tried both tools',
+    '---\nsummary: "I’ve spent two weeks testing the tool."\n---\nText.',
+    '| Our benchmarks | 80% faster |',
+    '<Figure caption="Our hands-on experience with this plugin" />',
+    'The app was tested by Imtiaz Rayhan.',
+    'The team independently benchmarked the API.',
+    'We have used the software in production.',
+    'In our tests we found it was faster. We ran a benchmark.',
+    'We <em>tested</em> the plugin.',
+  ]) assert.match(inspectEditorial([first(raw)]).errors.join(' '),/evidence hold/i,raw);
+  const structured = page('server.json',JSON.stringify({summary:'Documented.',skipIf:['I tested it.']}));
+  assert.match(inspectEditorial([structured]).errors[0],/evidence hold/i);
+});
+test('automated findings, attributed reports and illustrations can stand on their own', () => {
+  for (const raw of [
+    'The offline check found 3 missing fields in 10 sample inputs.',
+    'The maintainer tested the preview build. The vendor reports an improvement.',
+    'We have not tested the hosted product. If you tested it, compare the versions.',
+    'Example only. Assuming 30 runs at $2 each, the cost is $60.',
+    'An automated protocol check received an authentication challenge.',
+    'The docs describe a beta. We recommend waiting until the stable release.',
+  ]) assert.deepEqual(inspectEditorial([first(raw)], [prior('I tested the old product.')]).errors,[]);
+});

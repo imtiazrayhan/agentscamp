@@ -8,10 +8,29 @@ import { fileURLToPath } from 'node:url';
 const config = {"up": "..", "standard": "CONTENT_STANDARD.md", "dirs": ["src/content"]};
 const here = fileURLToPath(import.meta.url);
 const home = config && path.resolve(path.dirname(here), config.up);
+// Screening for unattended publications. Review evidence separately, including implied claims.
+export function claimIssues(raw) {
+  const text = raw.normalize('NFKC')
+    .replace(/(?:&#0*39;|&#x0*27;|&apos;|[’‘])/gi, "'")
+    .replace(/[\u200B-\u200D\uFEFF*_~\x60]/g, '')
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+    .replace(/<\/?(?:strong|em|span|b|i|u|mark)\b[^>]*>/gi, '')
+    .replace(/&nbsp;|&#160;|\s+/gi, ' ');
+  const issues = [];
+  // State what an automated check did in its own name. Attribute external work indirectly.
+  if (/\b(?:i|we|imtiaz(?: rayhan)?|(?:our|the) (?:editors?|team|reviewers?|testers?|staff|author)|agentscamp|backlinkcamp|framesfield|sureprompts(?: team)?|axorail)(?:'ve|'d| (?:have|had|has))?(?: (?:also|actually|personally|independently|extensively|recently|directly|manually|thoroughly|first|just|already|each|both|repeatedly)){0,3} (?:test(?:ed|ing)|tried|benchmarked|field[- ]tested|hand[- ]tested|road[- ]tested|experimented with|went hands[- ]on|got hands[- ]on|put .{1,55}? to the test|ran (?:a |our |the )?(?:live |real |own )?(?:test|benchmark)s?|spent (?:a|an|one|two|several|\d+) (?:hours?|days?|weeks?|months?) (?:using|running|testing|with))\b/i.test(text))
+    issues.push('personal test claim');
+  if (/\b(?:(?:my|our) (?:own |real |personal |live |independent )?(?:hands[- ]on|real[- ]world (?:test|trial)s?|benchmarks?|testing (?:showed|revealed|found)|test results?|first[- ]hand experience|experience (?:with|using))|(?:as |from )?(?:my|our) tests? (?:show|found|confirm|reveal)\w*|(?:i|we) (?:saw|observed|experienced) .{0,75}?first[- ]hand|(?:tested|benchmarked|tried) (?:personally )?by (?:us|me|imtiaz(?: rayhan)?|our team)|hands[- ]on (?:review|test|verdict|experience) (?:of|with|by))\b/i.test(text))
+    issues.push('implied hands-on evidence');
+  if (/\b(?:i|we)(?:'ve| have| had)? (?:personally |actually )?(?:used|installed|deployed|ran|bought|subscribed to|signed up for|paid for|relied on) [^.!?\n]{0,80}?(?:in production|on (?:my|our) (?:account|machine|laptop|team|client)|for (?:\d+|one|two|three|several|a|an) (?:hours?|days?|weeks?|months?|years?))\b/i.test(text))
+    issues.push('personal usage history');
+  return issues;
+}
 
 export function editorialPolicy() {
   const policy = fs.readFileSync(path.join(home, config.standard), 'utf8').trim();
   if (!policy.includes('Version 1.2 · Editorial policy') ||
+      !policy.includes('### Search evidence for automated publishing') ||
       !policy.includes('## 7. Anti-programmatic, anti-repetition and editorial uniqueness') ||
       !policy.includes('## 10. Maintain the promise')) {
     throw new Error('Missing or incomplete editorial standard. Hold this run.');
@@ -107,6 +126,9 @@ function similarity(a, b) {
 // Drafts and existing records are separate so changed URLs never match their own earlier copy.
 export function inspectEditorial(drafts, records = []) {
   const errors = [], warnings = [], nearest = [];
+  for (const {file, raw} of drafts) {
+    for (const reason of claimIssues(raw)) errors.push(file + ' · evidence hold: ' + reason + '. Attribute the source or narrow the claim.');
+  }
   const candidates = drafts.map(describe);
   function compare(a,b) {
     if (a.file === b.file || !a.size || !b.size) return;
@@ -149,7 +171,7 @@ export function requireUnique(drafts, records) {
   const report = inspectEditorial(drafts, records);
   for (const match of report.nearest) console.error('[editorial] nearest', match.draft, '→', match.file, match.score.toFixed(3));
   for (const warning of report.warnings) console.error('[editorial] review:', warning);
-  if (report.errors.length) throw new Error('Editorial hold. Resolve overlap before publishing.\n' + report.errors.join('\n'));
+  if (report.errors.length) throw new Error('Editorial hold. Resolve evidence or overlap before publishing.\n' + report.errors.join('\n'));
   console.error('[editorial]',drafts.length,'candidate(s),',report.scanned,'prior items. Text checks only. Section 7 editorial review still applies.');
   return report;
 }
