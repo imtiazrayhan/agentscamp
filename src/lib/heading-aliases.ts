@@ -19,4 +19,34 @@ export const HEADING_ALIASES: Record<string, string[]> = {
   "seomonitor-verified-google-demand-instead-of-synthetic-prompt-guesses": [
     "seomonitor-keyword-derived-questions-weighted-by-google-demand",
   ],
+  "how-to-generate-a-launch-video-with-fal-mcp": [
+    "generate-a-launch-video-with-an-mcp",
+  ],
+  "how-to-generate-a-commercial-with-fal-mcp": [
+    "generate-a-commercial-with-an-mcp",
+  ],
+  "how-to-generate-an-explainer-video-with-fal-mcp": [
+    "generate-an-explainer-video-with-an-mcp",
+  ],
+  "how-to-generate-a-ugc-video-with-fal-mcp": [
+    "generate-a-ugc-video-with-an-mcp",
+  ],
+  "how-to-generate-a-music-video-with-fal-mcp": [
+    "generate-a-music-video-with-an-mcp",
+  ],
+  "how-to-generate-an-animated-video-with-fal-mcp": [
+    "generate-an-animated-video-with-an-mcp",
+  ],
+  "how-to-generate-a-short-film-with-fal-mcp": [
+    "generate-a-short-film-with-an-mcp",
+  ],
+  "fal-serverless-b300-inference-with-reserved-gpu-capacity": [
+    "fal-serverless-b300-with-the-lowest-committed-reservation-floor",
+  ],
+  "master-comparison-nvidia-b300--gb300-cloud-providers-december-2026": [
+    "master-comparison-verified-nvidia-b300--gb300-cloud-providers-december-2026",
+  ],
+  "fal-mcp-ai-video-editing-and-generation-with-1000-models": [
+    "fal-mcp-curated-multi-model-video-generation-and-ai-post-over-oauth",
+  ],
 };
