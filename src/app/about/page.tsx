@@ -322,7 +322,28 @@ export default function AboutPage() {
             <Link href="/agents" className="font-medium text-primary hover:underline">
               agents
             </Link>{" "}
-            into Claude Code.
+            into Claude Code via{" "}
+            <a
+              href="https://www.npmjs.com/package/agentscamp"
+              {...externalLinkProps("https://www.npmjs.com/package/agentscamp", {
+                vouch: true,
+              })}
+              className="font-mono text-xs font-medium text-primary hover:underline"
+            >
+              npx agentscamp
+            </a>{" "}
+            or the public{" "}
+            <a
+              href="https://github.com/imtiazrayhan/agentscamp-library"
+              {...externalLinkProps(
+                "https://github.com/imtiazrayhan/agentscamp-library",
+                { vouch: true },
+              )}
+              className="font-medium text-primary hover:underline"
+            >
+              GitHub library mirror
+            </a>
+            .
           </p>
         </Panel>
 

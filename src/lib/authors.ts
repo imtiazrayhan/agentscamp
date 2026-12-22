@@ -27,6 +27,7 @@ const AUTHORS: Author[] = [
     url: "/about#who-writes-this",
     profiles: [
       { label: "Website", url: "https://imtiazrayhan.com/" },
+      { label: "GitHub", url: "https://github.com/imtiazrayhan" },
       { label: "X", url: "https://x.com/imtiazbuilds" },
       { label: "LinkedIn", url: "https://www.linkedin.com/in/imtiaz-rayhan/" },
       { label: "WordPress.org", url: "https://profiles.wordpress.org/imtiazrayhan/" },

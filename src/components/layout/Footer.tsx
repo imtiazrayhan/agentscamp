@@ -167,6 +167,12 @@ export function Footer() {
               <TextLink href="https://www.npmjs.com/package/agentscamp" vouch>
                 npm: agentscamp
               </TextLink>
+              <TextLink
+                href="https://github.com/imtiazrayhan/agentscamp-library"
+                vouch
+              >
+                GitHub library
+              </TextLink>
             </ul>
           </div>
 

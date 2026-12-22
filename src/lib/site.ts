@@ -12,11 +12,13 @@ export const site = {
   xHandle: "@agentscamp",
   /**
    * Authoritative profiles for schema.org `sameAs` (entity reconciliation / E-E-A-T).
-   * The GitHub repo is deliberately not surfaced; X and the npm CLI package are.
+   * The site source repo stays unpromoted; X, the npm CLI package, and the public
+   * catalog mirror repo (`agentscamp-library`) are surfaced.
    */
   sameAs: [
     "https://x.com/agentscamp",
     "https://www.npmjs.com/package/agentscamp",
+    "https://github.com/imtiazrayhan/agentscamp-library",
   ] as string[],
 } as const;
 
