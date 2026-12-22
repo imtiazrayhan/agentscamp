@@ -161,6 +161,8 @@ As of November 2026, here is how the paid wrappers actually stack up against bri
 - **Kilo Pass** (Starter $19/mo, Pro $49/mo, Expert $199/mo as of November 2026) offers up to 50% bonus credits on top of subscription spend—which only beats direct BYOK if your usage consistently clears the monthly tier instead of stranding unused credits. Kilo Teams is $15/user/month for centralized billing and analytics; Cloud Agents bill per second at $0.60–$1.20/hr ($0.33/hr for Cloud Code Review).
 - **Cline's hosted provider** bills inference at cost, and **ClinePass ($9.99/month as of November 2026)** advertises 2×–5× usage specifically on popular **open coding models** versus standard API rates. If you code primarily on Frontier Claude or GPT models, ClinePass does not replace your API bill—BYOK or Cline's at-cost routing is cleaner.
 
+For turn-by-turn token math that separates cache reads, 1.25x cache-write penalties on TTL misses, pinned-breakpoint bugs, and retry amplification, see our [coding-agent cost budgeting guide](/guides/advanced/coding-agent-cost-budget-retries-caching).
+
 ## Migrating off Roo Code without getting locked in again
 
 Roo Code's shutdown is a useful reminder not to bury your repo's engineering rules inside a single extension's proprietary config format. Before uninstalling Roo, export your custom modes, `.roorules` / `.roo/rules/`, `.roo/mcp.json`, `.rooignore`, and provider keys.

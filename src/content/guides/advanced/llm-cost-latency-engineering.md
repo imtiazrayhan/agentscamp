@@ -87,6 +87,8 @@ Every cut — a smaller model, a shorter prompt, an aggressive cache TTL — is 
 
 Measure and attribute → cache the repeats → right-size per task → trim tokens → fix perceived latency → set and enforce budgets → re-verify quality. The [llm-cost-optimizer](/agents/data-ai/llm-cost-optimizer) agent runs this loop end-to-end. For multi-turn agent loops where prefix invalidation, TTL races, and naive context compaction silently destroy cache hit rates, see [Prompt Caching and KV-Cache Engineering in Multi-Turn Agent Loops](/guides/advanced/prompt-caching-kv-cache-agent-loops), and for self-hosted clusters battling TTFT vs. ITL interference at multi-node scale, see [Disaggregated Prefill-Decode Inference, KV-Cache Transfer (NIXL/LMCache), and Prefix-Aware Routing](/guides/mlops/disaggregated-prefill-decode-kv-cache-routing). The single biggest structural decision is *where* these levers live: doing them per-app is fine at small scale, but a **gateway** centralizes caching, routing, and budgets across all your traffic — compare the options in [LLM Gateways Compared](/guides/advanced/llm-gateways-compared), and see [Calling Any Model](/guides/concepts/calling-any-model-gateways) for the unified-access layer underneath.
 
+When budgeting multi-turn coding agents specifically, see our [coding-agent cost budgeting guide](/guides/advanced/coding-agent-cost-budget-retries-caching) for the turn-by-turn cache-write penalty, pinned-breakpoint, and retry-amplification math.
+
 ## Continue exploring
 
 - [Production Model Routing: Cut Cost Without Hiding Regressions](/guides/concepts/production-model-routing) — Design an LLM model router with capability gates, difficulty signals, cascades, fallbacks, per-route evals, shadow traffic, budgets, and safe rollout.

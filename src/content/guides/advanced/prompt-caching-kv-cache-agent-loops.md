@@ -259,6 +259,8 @@ def canonical_prefix_hash(
 
 Pair these prefix invariants with end-to-end budget tracking in our [LLM cost and latency engineering guide](/guides/advanced/llm-cost-latency-engineering) so cache hit rate, TTFT, and p95 cost stay visible on every release.
 
+To turn those cache rules into a reproducible per-task dollar budget across 5-minute TTL misses, pinned tool-loop breakpoints, 1-hour break-even points, and retries, use our [coding-agent cost budget model](/guides/advanced/coding-agent-cost-budget-retries-caching).
+
 ## Continue exploring
 
 - [LLM Cost and Latency Engineering: Caching, Right-Sizing, and p95 Budgets](/guides/advanced/llm-cost-latency-engineering) — Broader spend and tail-latency budgeting across routing, batching, and model sizing.
