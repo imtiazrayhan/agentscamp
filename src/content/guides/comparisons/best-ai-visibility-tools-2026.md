@@ -5,7 +5,7 @@ seoTitle: "Best AI Visibility Tools in 2026 (GEO and AEO Tracking)"
 seoDescription: "12 AI visibility tools in 2026 compared on real crawler telemetry vs prompt tracking, engines, citation data, methodology transparency, and MCP servers."
 author: "Imtiaz Rayhan"
 date: 2026-10-16
-updated: 2026-12-17
+updated: 2026-12-23
 reviewed: 2026-12-17
 color: "green"
 depth: standard
@@ -18,7 +18,7 @@ summary: "Every AI visibility tracker probes answer engines and reports mentions
 keyTakeaways:
   - "First-party telemetry shows why prompt trackers must be paired with server logs: across 68,636 AI bot hits on AgentsCamp (Nov 29–Dec 15, 2026), only 6.6% were live answer fetches, and ChatGPT + Gemini + Perplexity drove 95.2% of actual human AI-referral visits."
   - "Only three vendors publish an explicit methodology page: Ahrefs Brand Radar, Semrush, and SEOmonitor (Ahrefs and SEOmonitor weight by verified Google search volume instead of claiming measured prompt volume)."
-  - "Don't overpay for 11-engine plans unless your audience genuinely uses secondary models—check plan gating carefully, because Claude is Enterprise-only on Peec AI, Scrunch, and Semrush, Pro-only on SEOmonitor, and an add-on on Otterly."
+  - "Don't overpay for 11-engine plans unless your audience genuinely uses secondary models—check plan gating carefully, because Claude is Enterprise-only on Peec AI, Scrunch, and Semrush, Pro-only on SEOmonitor, and weighted at 3× credits per check on Otterly."
   - "Server-log bot analytics separates real fetcher demand from synthetic prompt scores: Profound, Peec AI, Otterly, Ahrefs, and Scrunch read server/CDN logs, while Semrush, AthenaHQ, and OptimizeCamp only check robots.txt access."
   - "Eleven of the twelve ship an MCP server (Clearscope documents neither MCP nor API), letting teams run weekly citation reviews inside Claude Code or ChatGPT instead of clicking dashboards."
   - "Two major 2026 acquisitions reshaped the market: Adobe closed its Semrush acquisition on April 28, 2026, and Sitecore acquired Scrunch on June 3, 2026."
@@ -54,6 +54,9 @@ sources:
     publisher: "Peec AI"
   - title: "Which AI searches does OtterlyAI support?"
     url: "https://help.otterly.ai/which-ai-searches-does-otterlyai-support"
+    publisher: "OtterlyAI"
+  - title: "OtterlyAI pricing"
+    url: "https://otterly.ai/pricing"
     publisher: "OtterlyAI"
   - title: "Where does the data in Semrush's AI Visibility Toolkit come from?"
     url: "https://www.semrush.com/knowledge-base/en/articles/18184324-where-does-the-data-in-semrush-s-ai-visibility-toolkit-come-from"
@@ -115,6 +118,9 @@ sources:
   - title: "What methods does Scrunch use to collect data from AI platforms?"
     url: "https://scrunchai.com/faqs/what-methods-does-scrunch-use-to-collect-data-from-ai-platforms"
     publisher: "Scrunch"
+  - title: "Scrunch pricing"
+    url: "https://scrunch.com/pricing/"
+    publisher: "Scrunch"
   - title: "AthenaHQ pricing"
     url: "https://athenahq.ai/pricing"
     publisher: "AthenaHQ"
@@ -141,7 +147,7 @@ In short: [Profound](/tools/profound) is the enterprise pick and [Peec AI](/tool
 | --- | --- | --- | --- | --- | --- |
 | [Profound](/tools/profound) | Up to 9 on Enterprise (incl. Perplexity, Claude, Copilot, DeepSeek, Exa); 3 on trial | Proprietary model (no public methodology page) | Yes | Yes (CDN/host logs) | REST API + hosted MCP (Enterprise) |
 | [Peec AI](/tools/peec-ai) | 3 of 8 on entry tiers; up to 26 models on Enterprise | Relative 1–5 demand score | Yes | Yes (Crawl Insights) | MCP; API from Pro |
-| Otterly.ai | 4 standard; AI Mode, Gemini, Claude as add-ons | Estimated Intent Score (undisclosed) | Yes | Yes (added Aug 2026) | REST API + MCP |
+| Otterly.ai | Up to 12 engines on all plans via credits (Claude/DeepSeek 3×, Grok 8×, Meta Muse 16×) | Estimated Intent Score (undisclosed) | Yes | Yes (added Aug 2026) | REST API + MCP |
 | Semrush | 5 (ChatGPT, AI Overviews, AI Mode, Gemini, Perplexity); 9 on Enterprise (adds Claude, Copilot, Grok, DeepSeek) | Topic-level clickstream + ML; **published** | Yes | No (blocked-crawler audit only) | MCP (read-only, from Starter); API on Advanced & Enterprise |
 | Ahrefs Brand Radar | 6 incl. Copilot; Claude on Custom Prompts | Google search-volume weighting; **published** | Yes | Yes (Bot Analytics) | API + remote MCP |
 | SE Visible by SE Ranking | 5 on all plans (incl. AI Mode, Copilot); Claude on Agency/Enterprise | Topic volume estimate (method not published) | Yes, enriched with SEO/backlink data | No | API + MCP on all plans |
@@ -149,7 +155,7 @@ In short: [Profound](/tools/profound) is the enterprise pick and [Peec AI](/tool
 | [OptimizeCamp](/tools/optimizecamp) *(DotCamp)* | 4 on all plans: ChatGPT, AI Overviews, Perplexity, Claude | Not offered | Yes, split by own/competitor/third-party | No (free robots.txt checker) | REST API + MCP (Pro/Agency) |
 | [Surfer](/tools/surfer) AI Tracker | ChatGPT, Perplexity, AI Mode, AI Overviews, Gemini | Not offered | Yes | Closed beta (as of Oct 2026) | MCP; API on Enterprise |
 | [Clearscope](/tools/clearscope) Query Tracking | ChatGPT, Gemini, Claude | Not offered | Partial (mention rate only) | No | Neither documented |
-| Scrunch | 4 on Core; 9 on Enterprise (Grok drops citations) | Scaled US consumer panel (beta as of Oct 2026) | Yes | Yes (Agent Traffic) | MCP; API on Enterprise |
+| Scrunch | 8 on Core; 9 on Enterprise (adds Claude as add-on; Grok drops citations) | Scaled US consumer panel (beta as of Oct 2026) | Yes | Yes (Agent Traffic) | MCP; API on Enterprise |
 | AthenaHQ | 11 incl. Grok, DeepSeek, Meta AI, Mistral | Proprietary estimate (undisclosed validation) | Yes | No (robots.txt / llms.txt checks) | MCP; API add-on on Starter |
 
 ## Dedicated trackers and enterprise platforms
@@ -168,15 +174,15 @@ Berlin-based [Peec AI](https://docs.peec.ai/intro-to-peec-ai) nails the self-ser
 
 ### Otterly.ai: mid-market stored answers plus bot logs
 
-[Otterly](https://help.otterly.ai/which-ai-searches-does-otterlyai-support) covers four core engines out of the box (AI Overviews, ChatGPT, Perplexity, Copilot) with AI Mode, Gemini, and Claude available as add-ons—note one methodology nuance Otterly documents openly: Claude runs via API using Haiku with web search, which can cite different pages than consumer claude.ai. Every daily or weekly run stores the full generated answer and maps every cited URL against competitors. Shipping a public API (May 2026), MCP server (June 2026), and server-log Agent Analytics (August 2026) closed its early feature gaps.
+[Otterly](https://otterly.ai/pricing) lets every plan track all supported engines (12 total, including ChatGPT, Perplexity, Google AI Overviews, Google AI Mode, Bing AI Mode, Gemini, and Claude) from a shared monthly credit pool rather than gating extra engines behind separate add-ons—heavier engines simply consume more credits per check (Claude and DeepSeek count as 3 credits, Grok as 8, and Meta Muse as 16; see [supported engines](https://help.otterly.ai/which-ai-searches-does-otterlyai-support)). Note one methodology nuance Otterly documents openly: Claude runs via API using Haiku with web search, which can cite different pages than consumer claude.ai. Every daily or weekly run stores the full generated answer and maps every cited URL against competitors. Shipping a public API (May 2026), MCP server (June 2026), and server-log Agent Analytics (August 2026) closed its early feature gaps.
 
-**Pick it** when you want archived full responses, server-log bot data, API/MCP access, and modular engine add-ons without enterprise procurement. **Skip it** if you expect exact search-volume backing—its Estimated Intent Score is an explicit proxy with an undisclosed formula.
+**Pick it** when you want archived full responses, server-log bot data, API/MCP access, and flexible credit-based engine coverage without enterprise procurement. **Skip it** if you expect exact search-volume backing—its Estimated Intent Score is an explicit proxy with an undisclosed formula.
 
 ### Scrunch: persona and geography segmentation under Sitecore
 
-Acquired by Sitecore on June 3, 2026 ([announcement](https://www.sitecore.com/company/newsroom/press-releases/2026/06/sitecore-acquires-scrunch-to-help-brands-influence-discovery--and-buying-decisions)), Scrunch stands out on **persona- and region-specific prompt generation** across four engines on Core and nine on Enterprise (note that Grok no longer supplies citation URLs). Per its [collection FAQ](https://scrunchai.com/faqs/what-methods-does-scrunch-use-to-collect-data-from-ai-platforms), Scrunch mixes browser automation and official APIs, running daily for the first 14 days before dropping to a default **72-hour refresh cadence**—a quiet downgrade to check if you need daily launch monitoring. It also ships Agent Traffic bot analytics, MCP, an Enterprise Query API, and a beta US-panel volume estimator.
+Acquired by Sitecore on June 3, 2026 ([announcement](https://www.sitecore.com/company/newsroom/press-releases/2026/06/sitecore-acquires-scrunch-to-help-brands-influence-discovery--and-buying-decisions)), Scrunch stands out on **persona- and region-specific prompt generation** across **eight LLMs on Core** (ChatGPT, Perplexity, Gemini, Google AI Overviews, Google AI Mode, Bing AI Mode, Grok, and Meta AI) and **nine on Enterprise**, which adds Claude as an add-on ([pricing](https://scrunch.com/pricing/); note that Grok no longer supplies citation URLs). Per its [collection FAQ](https://scrunchai.com/faqs/what-methods-does-scrunch-use-to-collect-data-from-ai-platforms), Scrunch mixes browser automation and official APIs, and its pricing table now lists daily collection on Core (and daily or every 3 days on Enterprise). It also ships Agent Traffic bot analytics, MCP, an Enterprise Query API, and a beta US-panel volume estimator.
 
-**Pick it** if you run multi-region or multi-persona enterprise campaigns (especially inside a Sitecore stack) and need segmented monitoring. **Skip it** if you need true daily tracking past week two or lean self-serve tooling.
+**Pick it** if you run multi-region or multi-persona enterprise campaigns (especially inside a Sitecore stack) and need segmented monitoring across 8–9 engines. **Skip it** if you need self-serve Claude tracking on Core or lean entry-level pricing.
 
 ### AthenaHQ: widest engine list and a real free tier
 
@@ -248,7 +254,7 @@ Even good trackers produce conflicting screenshots for three structural reasons 
 ## Practical shortlist by team
 
 - **Enterprise brand with security review & multi-brand scale:** Shortlist **Profound** (compliance + 9 engines + ChatGPT Shopping + logs), **Scrunch** (persona/geo segmentation + logs), and **Semrush Enterprise** (9 engines + unlimited prompt tracking + traditional SEO, custom pricing).
-- **Mid-market team or agency wanting self-serve daily tracking + bot logs:** **Peec AI** (unlimited seats, clean EU setup) or **Otterly.ai** (stored full responses + modular add-ons).
+- **Mid-market team or agency wanting self-serve daily tracking + bot logs:** **Peec AI** (unlimited seats, clean EU setup) or **Otterly.ai** (stored full responses + credit-based multi-engine coverage).
 - **SEO agency or in-house team anchored to its Google keywords:** **SEOmonitor**, which ties AI tracking directly to your tracked keywords and verified search volume, with unlimited seats and a documented collection method.
 - **Team or agency whose next step is outreach or new content:** **SE Visible by SE Ranking**, since each cited source comes with its traffic, Domain Trust, and backlink data, on five engines with unlimited seats and daily tracking on every plan.
 - **Team combining traditional SEO and AI visibility in one platform:** Evaluate **Semrush** (unified SEO + AI Search workflows, scaling to Enterprise for 9 engines) or **Ahrefs Brand Radar** (published methodology + CDN Bot Analytics)—add a specialist if you hit a concrete engine, cadence, or log-analytics gap.
