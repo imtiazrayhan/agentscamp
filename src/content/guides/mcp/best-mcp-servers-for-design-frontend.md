@@ -5,7 +5,8 @@ seoTitle: "Best MCP Servers for Design, Frontend & Product Teams (2026)"
 seoDescription: "Best design & frontend MCP servers in 2026: Figma MCP, Google Stitch, Relume, AltText.ai, Notion, Linear, Atlassian, Slack, plus DevTools & Playwright checks."
 author: "Imtiaz Rayhan"
 date: "2026-12-14"
-reviewed: "2026-12-14"
+updated: "2026-12-23"
+reviewed: "2026-12-23"
 color: "green"
 depth: standard
 topics: ["mcp", "ai-at-work", "multimodal-ai"]
@@ -44,6 +45,12 @@ sources:
   - title: "AltText.ai"
     url: "https://alttext.ai/"
     publisher: "AltText.ai"
+  - title: "Connect Your AI Agent to WordPress"
+    url: "https://frontman.sh/docs/wordpress/connect-agent/"
+    publisher: "Frontman"
+  - title: "Frontman Pricing"
+    url: "https://frontman.sh/pricing/"
+    publisher: "Frontman"
   - title: "Notion MCP Documentation"
     url: "https://developers.notion.com/docs/mcp"
     publisher: "Notion"
@@ -73,6 +80,7 @@ Plan prices and feature statuses below are verified as of December 2026.
 | [Google Stitch](/tools/stitch) | AI UI canvas & `DESIGN.md` design-system bridge | Google Labs freemium | Official MCP server + SDK | Multi-screen UI prototypes, voice critiques, Figma/frontend exports & agent-readable `DESIGN.md` | Labs product with shifting limits; does not import production React kits |
 | [Relume](/tools/relume) | Deterministic responsive component library (1,000+ blocks) | Active freemium | Official Relume MCP library | Brief → sitemap → wireframes → Tailwind/shadcn/Webflow/Figma blocks maintained by designers | Free tier + Pro from $14/mo; browser-only copy unsupported in Safari |
 | [AltText.ai](/tools/alttext-ai) | Automated accessible image alt text (130+ languages) | Active paid | Hosted HTTP + OAuth (`mcp.alttext.ai/mcp`) | 10 MCP tools to generate, translate, search, and update CMS/frontend image alt attributes | 25 free credits; Bronze $5/mo (100 credits); 16 MB max image, 4 req/s |
+| [Frontman WordPress MCP](https://frontman.sh/docs/wordpress/connect-agent/) | Live WordPress page, Gutenberg/Elementor & WooCommerce edits | Active commercial (source-available self-host) | Hosted HTTP + OAuth via WorkOS (`api.frontman.sh/mcp`) | Edits posts, pages, Gutenberg blocks, Elementor sections, WooCommerce & SEO metadata via WordPress plugin | Frontman Pro €15/seat/mo (€150/yr; 7-day trial, free editor uses exclude MCP); broad live-site write access — use staging & backups |
 | [Notion MCP](/tools/notion-mcp) | PRDs, design docs, wiki search & database SQL | Official GA, proprietary | Hosted HTTP + OAuth (`mcp.notion.com/mcp`) | Token-efficient Markdown read/write, DB SQL, `notion-create-suggested-edit`, version rollback | Works on every member plan (no guests); SQL/connected search need Business+ |
 | [Linear MCP](/tools/linear-mcp) | Product specs, cycles & UI bug tickets | Official GA, proprietary | Hosted HTTP + OAuth (`mcp.linear.app/mcp` or `/readonly`) | Team-scoped sign-in, strict `/readonly` mode for safe spec reading | Free with Linear; main URL is read-write by default |
 | [Atlassian MCP Server](/tools/atlassian-mcp) | Confluence PRDs, Jira epics & Loom demos | Official v2 GA, proprietary | Hosted HTTP + OAuth 2.1 (`mcp.atlassian.com/v2/mcp`) | On-demand discovery across 220+ tools covering Confluence, Jira, Bitbucket & Loom | Uses Atlassian Cloud + Rovo credits |
@@ -84,6 +92,7 @@ Plan prices and feature statuses below are verified as of December 2026.
 - **Going from rough product brief to responsive Tailwind/shadcn wireframes fast:** [Relume](/tools/relume) or [Google Stitch](/tools/stitch) (`DESIGN.md` export).
 - **Turning PRDs and customer feedback directly into frontend tickets & code:** [Notion MCP](/tools/notion-mcp) (or [Atlassian MCP Server](/tools/atlassian-mcp)) + [Linear MCP](/tools/linear-mcp) (`/readonly`) + [Slack MCP Server](/tools/slack-mcp).
 - **Shipping WCAG-ready alt text across marketing pages, blogs, or ecommerce catalogs:** [AltText.ai](/tools/alttext-ai).
+- **Updating existing WordPress pages, Gutenberg/Elementor blocks, or WooCommerce content from an external assistant:** [Frontman WordPress MCP](https://frontman.sh/docs/wordpress/connect-agent/).
 
 ---
 
@@ -100,11 +109,12 @@ claude mcp add --transport http figma https://mcp.figma.com/mcp
 
 **Trade-offs and caveats:** Always call `get_metadata` before `get_design_context` on large multi-screen frames so you only pull the target component into context. Figma enforces a client allowlist (unlisted MCP clients are blocked), caps Starter/View/Collab seats at 20 calls/month (up to 600/day on Enterprise), requires a paid Dev or Full seat for the local Desktop server (`http://127.0.0.1:3845/mcp`), and requires a Full seat to write outside Drafts (write-to-canvas is free in beta as of December 2026 and will shift to usage-based billing). Compare peers on [Figma MCP alternatives](/tools/figma-mcp/alternatives).
 
-### Google Stitch, Relume, and AltText.ai: early prototyping, blocks, and accessibility
+### Google Stitch, Relume, AltText.ai, and Frontman WordPress MCP: prototyping, blocks, accessibility, and WordPress edits
 
 - **[Google Stitch](/tools/stitch)**: Real-time Gemini-powered UI canvas with an official MCP server, multi-screen prototypes, voice critiques, Figma/frontend exports, and agent-readable `DESIGN.md` system files. *Caveats:* Google Labs product with shifting usage tiers; cannot import your production React component library directly.
 - **[Relume](/tools/relume)**: Connects 1,000+ designer-maintained responsive components directly into AI editors via Relume MCP alongside Tailwind/shadcn/ui, Figma, and Webflow exports — giving you deterministic layouts instead of raw LLM UI drift. *Caveat:* browser-only copy workflow does not support Safari (use Chrome, Firefox, or Edge).
 - **[AltText.ai](/tools/alttext-ai)** (`claude mcp add --transport http alttext-ai https://mcp.alttext.ai/mcp`): Ten OAuth-authenticated MCP tools for generating, translating (130+ languages), searching, and updating image alt text directly during frontend or CMS builds. *Caveats:* 16 MB max image size, 4 creations/sec rate limit, and English-only keywords/Final Pass prompts.
+- **[Frontman WordPress MCP](https://frontman.sh/docs/wordpress/connect-agent/)** (`https://api.frontman.sh/mcp`, Streamable HTTP + WorkOS OAuth): Connects external MCP assistants (such as ChatGPT, Claude, or custom OAuth clients) to an existing HTTPS WordPress 6.0+ site via the Frontman WordPress plugin to edit posts, pages, Gutenberg blocks, Elementor sections, WooCommerce products, and SEO titles/descriptions using your assistant's own model (no separate AI provider key required). *Caveats:* Requires a WordPress administrator account plus an active [Frontman Pro](https://frontman.sh/pricing/) subscription (€15/seat/month or €150/seat/year) or eligible 7-day trial — free editor uses and canceled trials do not grant MCP access — and enables broad site-wide write/delete tools where published pages change immediately, so test against staging with backups first.
 
 ---
 
