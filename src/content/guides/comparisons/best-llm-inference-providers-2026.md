@@ -4,7 +4,7 @@ description: "Groq, fal, Cerebras, Together AI, Fireworks, Applied Compute, Base
 seoTitle: "Best LLM Inference Providers (2026): Groq Alternatives Compared"
 author: "Imtiaz Rayhan"
 date: "2026-09-11"
-updated: "2026-12-17"
+updated: "2026-12-23"
 reviewed: "2026-12-15"
 depth: "standard"
 color: "green"
@@ -113,14 +113,26 @@ sources:
   - title: "Palo Alto Networks to Acquire Applied Compute"
     url: "https://www.paloaltonetworks.com/company/press/2026/palo-alto-networks-to-acquire-applied-compute--bringing-secure-open-weight-ai-to-the-enterprise"
     publisher: "Palo Alto Networks"
+  - title: "Telnyx Inference"
+    url: "https://telnyx.com/products/inference"
+    publisher: "Telnyx"
+  - title: "Telnyx Inference models"
+    url: "https://developers.telnyx.com/docs/inference/models"
+    publisher: "Telnyx"
+  - title: "Telnyx Inference API pricing"
+    url: "https://telnyx.com/pricing/inference-api"
+    publisher: "Telnyx"
+  - title: "Telnyx Inference regions and availability"
+    url: "https://developers.telnyx.com/docs/inference/models/regions"
+    publisher: "Telnyx"
 related: ["tool:groq", "tool:fal", "tool:cerebras", "tool:together-ai", "tool:fireworks-ai", "tool:applied-compute", "tool:baseten", "tool:modal", "tool:replicate", "tool:openrouter", "guide:llm-api-pricing-2026", "guide:self-host-vs-api-llm", "guide:llm-gateways-compared"]
 ---
 
 Picking an LLM inference host off a tokens-per-second leaderboard is an easy way to paint yourself into a corner. Custom silicon hits jaw-dropping decode speeds—generating a 1,500-token code diff drops from **~18.8 seconds** on an 80 tok/s GPU endpoint down to **3.0 seconds on Groq** (`gpt-oss-120b` at 500 tok/s) and **0.5 seconds on Cerebras** (3,000 tok/s)—until you discover your required model isn't on its two-model menu, or `tools` + `response_format` throws a 400 error.
 
-Split the market into four actual jobs instead: **ultra-low-latency custom silicon** ([Groq](/tools/groq), [Cerebras](/tools/cerebras)), **managed open-weight clouds with post-training** ([Together AI](/tools/together-ai), [Fireworks AI](/tools/fireworks-ai), [Applied Compute](/tools/applied-compute)), **bring-your-own-container GPU clouds** ([fal](/tools/fal), [Baseten](/tools/baseten), [Modal](/tools/modal)), and **long-tail media hosting** ([Replicate](/tools/replicate), owned by Cloudflare). Within those groups, pick fal when you need media APIs and autoscaling or dedicated GPUs from one vendor, and Applied Compute when you want custom AI model training (RL post-training) paired with dedicated Blackwell serving and workload-trained routers. For exact per-million-token rates across hosts, cross-reference [LLM API pricing in 2026](/guides/advanced/llm-api-pricing-2026).
+Split the market into four actual jobs instead: **ultra-low-latency custom silicon** ([Groq](/tools/groq), [Cerebras](/tools/cerebras)), **managed open-weight clouds** ([Together AI](/tools/together-ai), [Fireworks AI](/tools/fireworks-ai), and [Applied Compute](/tools/applied-compute) with post-training, plus [Telnyx Inference](https://telnyx.com/products/inference) for per-token region-pinned serving), **bring-your-own-container GPU clouds** ([fal](/tools/fal), [Baseten](/tools/baseten), [Modal](/tools/modal)), and **long-tail media hosting** ([Replicate](/tools/replicate), owned by Cloudflare). Within those groups, pick fal when you need media APIs and autoscaling or dedicated GPUs from one vendor, and Applied Compute when you want custom AI model training (RL post-training) paired with dedicated Blackwell serving and workload-trained routers. For exact per-million-token rates across hosts, cross-reference [LLM API pricing in 2026](/guides/advanced/llm-api-pricing-2026).
 
-## Nine providers compared
+## Ten providers compared
 
 | Provider | Hardware | Billing model | API compatibility | Post-training / fine-tuning | Real strength |
 | --- | --- | --- | --- | --- | --- |
@@ -130,11 +142,12 @@ Split the market into four actual jobs instead: **ultra-low-latency custom silic
 | [Together AI](/tools/together-ai) | NVIDIA GPUs (up to B300 / GB300) | Serverless, batch, PTUs, dedicated, clusters | Full OpenAI | LoRA, full SFT, DPO *(downloadable)* | Broadest self-serve buying options |
 | [Fireworks AI](/tools/fireworks-ai) | NVIDIA GPUs | Serverless, batch (50%), GPU-second dedicated | OpenAI **+ Anthropic `/v1/messages`** | SFT, DPO, reinforcement fine-tuning (RFT) | Customized open models at scale |
 | [Applied Compute](/tools/applied-compute) | Dedicated NVIDIA Blackwell; VPC/BYOC | Enterprise contract / GPU-hours / tokens | OpenAI **+ Anthropic** (on AC2 Routers) | GRPO, SFT, OPSD, VLM, BYOH | Custom AI model training + dedicated serving you own |
+| [Telnyx Inference](https://telnyx.com/products/inference) | Telnyx-owned GPUs, including NVIDIA B300 | Per token; Flex, Default and Priority tiers | OpenAI **+ Anthropic `/v1/messages`** | Jobs no longer served, per its API docs | Per-token open models with strict region pinning |
 | [Baseten](/tools/baseten) | NVIDIA T4–B200 | Per-token Model APIs; per-min dedicated GPUs | OpenAI **+ Anthropic** (Model APIs) | Managed Training | SOC 2/HIPAA managed custom endpoints |
 | [Modal](/tools/modal) | NVIDIA T4–B300 + CPUs | Per-second compute; free monthly Starter credits | BYO server (`vLLM`/`SGLang`) | You run it in Python | Programmable GPUs, batch jobs, sandboxes |
 | [Replicate](/tools/replicate) *(Cloudflare)* | GPUs (moving onto Cloudflare infra) | Per second of hardware | Custom API (OpenAI compat unverified) | Fine-tunes via Cog | 50,000+ long-tail open media models |
 
-## The nine providers, one at a time
+## The ten providers, one at a time
 
 ### Groq: fast GPT-OSS and Whisper, watch the Llama tier move
 
@@ -191,6 +204,16 @@ On the business side, Applied Compute reported a $100M annualized run rate on No
 
 **Pick it** if you're an AI-native company or enterprise AI team that wants to train, run, and own models that beat frontier models on your specific task, with RL post-training, dedicated Blackwell serving, VPC/BYOC control, and SOC 2 / ISO 42001 certifications. **Skip it** if you want instant self-serve tokens (access goes through an Applied Compute contact, so use Together or Fireworks) or need multi-year independent-vendor certainty while the Palo Alto Networks acquisition closes.
 
+### Telnyx Inference: open models on GPUs Telnyx owns
+
+[Telnyx Inference](https://telnyx.com/products/inference) serves a short list of open-weight models from its own GPUs, billed per token with no minimum. As of December 2026 that includes GLM-5.3, Kimi K3, MiniMax-M3, DeepSeek V4.1 Flash, Qwen 3.8 27B and Gemma 4 ([full list](https://developers.telnyx.com/docs/inference/models)). It accepts both OpenAI and Anthropic-style requests, so many apps only need a new base URL, key and model name. With the Anthropic SDK, you also have to send your Telnyx key as a Bearer header.
+
+- **You choose speed or cost per request.** Set `service_tier` to Flex, Default or Priority. Only some models offer Flex or Priority, and the [price gap](https://telnyx.com/pricing/inference-api) can be large: in December 2026, Priority costs twice the Default rate for Kimi K2.6 and ten times for GLM-5.3-Flash.
+- **You can pin a request to one region.** Telnyx runs models in the US, Europe, Australia and the UAE. By default it aims for the nearest region but doesn't guarantee it. Add `region` and `mode: "strict"`, call that region's own address, and the model either [runs there or the request fails](https://developers.telnyx.com/docs/inference/models/regions). This covers the model run, not logging or billing, and not every model is in every region.
+- **Storage depends on the endpoint.** Chat Completions doesn't store prompts or replies. The Responses endpoint stores conversations.
+
+**Pick it** if you want pay-per-token open models with strict region control, or you already use Telnyx for calls or messaging. **Skip it** if you need a broad catalogue (the list is about a dozen chat models) or fine-tuning, which Telnyx's API docs say is no longer served.
+
 ### Baseten & Modal: managed endpoints vs programmable Python GPUs
 
 - **[Baseten](/tools/baseten)** splits cleanly between **Model APIs** (per-token OpenAI + Anthropic-compatible endpoints at `https://inference.baseten.co/v1`) and **Dedicated Inference** (per-minute T4–B200 autoscaling down to zero via open-source MIT `Truss`), backed by SOC 2 Type II and HIPAA compliance.
@@ -214,6 +237,7 @@ Acquired by [Cloudflare](https://replicate.com/blog/replicate-cloudflare) on Dec
 | Together AI | `https://api.together.ai/v1` | Chat, vision, images, TTS, embeddings |
 | Fireworks AI | See its docs | Anthropic SDK base: `https://api.fireworks.ai/inference` |
 | Applied Compute | `https://inference.appliedcompute.com/v1` | `<project>/<name>` serving names; AC2 Routers (private beta) use `https://router.appliedcompute.com/v1`, or `https://router.appliedcompute.com/anthropic/rtr_<router-id>` for Anthropic Messages |
+| Telnyx Inference | `https://api.telnyx.com/v2/ai/openai` | Anthropic SDK base: `https://api.telnyx.com/v2/ai/anthropic`, with your key as a Bearer header |
 | Baseten Model APIs | `https://inference.baseten.co/v1` | Also Anthropic-compatible |
 | Modal | Your own deployment | For example, a vLLM server |
 | Replicate | Custom API | OpenAI compatibility unverified |
@@ -224,6 +248,7 @@ Test the parameters your code actually sends, especially tool calling with struc
 
 - **Latency is the product:** Cerebras if your model is on its list, otherwise Groq.
 - **You want open models with fine-tuning or post-training:** Together AI for flexible capacity, Fireworks AI for self-serve reinforcement fine-tuning and Anthropic-compatible clients, or Applied Compute to train, run, and own custom open-weight models with RL post-training (GRPO, OPSD, BYOH), dedicated Blackwell serving, and VPC/BYOC deployment.
+- **You want per-token open models that must run in one region:** Telnyx Inference with strict region mode.
 - **You have your own model or a vLLM/SGLang container:** fal Serverless for scale-to-zero Docker servers on H100–B200 (or fal Compute for dedicated H100s with SSH), Baseten for a managed endpoint, Modal for Python-first control.
 - **You generate images, video, or audio:** fal for production, Replicate for breadth.
 

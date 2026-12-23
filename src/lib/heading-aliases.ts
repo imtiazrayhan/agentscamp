@@ -49,4 +49,9 @@ export const HEADING_ALIASES: Record<string, string[]> = {
   "fal-mcp-ai-video-editing-and-generation-with-1000-models": [
     "fal-mcp-curated-multi-model-video-generation-and-ai-post-over-oauth",
   ],
+  "ten-providers-compared": ["nine-providers-compared"],
+  "the-ten-providers-one-at-a-time": ["the-nine-providers-one-at-a-time"],
+  "the-eight-options-at-a-glance-december-2026": [
+    "the-seven-options-at-a-glance-december-2026",
+  ],
 };

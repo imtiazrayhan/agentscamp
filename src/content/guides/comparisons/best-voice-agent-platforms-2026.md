@@ -5,7 +5,7 @@ description: "Vapi, Retell AI, Bland AI, LiveKit Agents, Pipecat, ElevenLabs Age
 seoDescription: "Compare Vapi, Retell AI, Bland AI, LiveKit Agents, Pipecat, ElevenLabs, and OpenAI Realtime on telephony, custom LLMs, QA testing, and open-source ownership."
 author: "Imtiaz Rayhan"
 date: "2026-10-11"
-updated: "2026-12-15"
+updated: "2026-12-23"
 reviewed: "2026-12-15"
 color: "green"
 depth: "standard"
@@ -29,7 +29,7 @@ faq:
   - q: "Which voice agent platforms are open source?"
     a: "LiveKit Agents (Apache-2.0, ~15.6k stars as of December 2026) and Pipecat (BSD-2-Clause, ~17.8k stars) are full open-source frameworks you can self-host or run on LiveKit Cloud / Pipecat Cloud. Vapi, Retell AI, Bland AI, and ElevenLabs Agents are proprietary hosted platforms (some with open SDKs), and OpenAI Realtime is a hosted model API."
   - q: "Can I use Claude in a voice agent?"
-    a: "Yes everywhere except Bland's default self-serve stack and OpenAI Realtime. Retell lists Claude Sonnet models directly in its dropdown (keeping full QA tooling), Vapi supports Anthropic directly or via any OpenAI-compatible proxy, ElevenLabs Agents is LLM-agnostic, and LiveKit Agents and Pipecat wire Anthropic through plugins."
+    a: "Yes everywhere except Bland's default self-serve stack and OpenAI Realtime. Retell lists Claude Sonnet models directly in its dropdown (keeping full QA tooling), Vapi supports Anthropic directly or via any OpenAI-compatible proxy, ElevenLabs Agents is LLM-agnostic, Telnyx Voice AI Agents supports Claude alongside GPT, Gemini, and OpenAI-compatible endpoints when in-region processing is off, and LiveKit Agents and Pipecat wire Anthropic through plugins."
   - q: "Do I need a platform, or can I build on the OpenAI Realtime API directly?"
     a: "You can build straight on OpenAI Realtime (WebRTC in browsers, WebSocket on servers, SIP via a trunking provider like Twilio, plus MCP/function calling). What you give up is the operational wrapper—campaigns, call QA, simulation suites, live barge-in monitoring, and visual call-flow editors—which is why several platforms expose gpt-realtime-2.1 inside their own dashboards."
 sources:
@@ -63,14 +63,29 @@ sources:
   - title: "OpenAI Realtime API guide"
     url: "https://developers.openai.com/api/docs/guides/realtime"
     publisher: "OpenAI"
+  - title: "Telnyx Voice AI Agents"
+    url: "https://telnyx.com/products/voice-ai-agents"
+    publisher: "Telnyx"
+  - title: "Telnyx: Build a no-code voice assistant"
+    url: "https://developers.telnyx.com/docs/inference/ai-assistants/no-code-voice-assistant"
+    publisher: "Telnyx"
+  - title: "Telnyx: Importing AI assistants"
+    url: "https://developers.telnyx.com/docs/inference/ai-assistants/importing"
+    publisher: "Telnyx"
+  - title: "Telnyx Voice AI Agents pricing"
+    url: "https://telnyx.com/pricing/voice-ai-agents"
+    publisher: "Telnyx"
+  - title: "Telnyx Inference data residency"
+    url: "https://developers.telnyx.com/docs/inference/data-residency"
+    publisher: "Telnyx"
 related: ["tool:vapi", "tool:retell-ai", "tool:bland-ai", "tool:livekit", "tool:pipecat", "tool:elevenlabs", "tool:cartesia", "guide:build-a-voice-agent", "guide:realtime-voice-apis", "guide:best-tts-apis-2026", "guide:best-stt-apis-2026"]
 ---
 
 Voice agent demos almost always sound good on a quiet office mic with a 30-second script. Production calls fail on four unglamorous problems instead: barge-in and awkward 2-second turn-taking pauses over cellular audio, background TV noise tripping voice-activity detection, mid-call webhook timeouts that leave callers talking to dead air, and bills that come in 2x–3x higher than the vendor's headline per-minute rate once STT, multi-turn LLM replay, TTS, and SIP trunking stack up.
 
-Choosing the right stack in December 2026 comes down to **who owns the agent after day one** and **whether you need to own the pipeline**. On the buy side, pick [Vapi](/tools/vapi) when software engineers manage agents in git, [Retell AI](/tools/retell-ai) when an operations team runs campaigns and QA, [Bland AI](/tools/bland-ai) when a regulated enterprise demands one vendor accountable for its own STT/LLM/TTS stack, and [ElevenLabs](/tools/elevenlabs) Agents (ElevenAgents) when voice quality and 90+ languages are the core requirement. On the build side, choose open-source [LiveKit](/tools/livekit) Agents or [Pipecat](/tools/pipecat) when voice unit economics or custom turn-taking is your product. The OpenAI Realtime API sits underneath as a speech-to-speech model API, not a full operations platform. Because per-minute pricing and pass-through rates shift frequently, this comparison avoids static price tables—each linked tool page maintains dated rates.
+Choosing the right stack in December 2026 comes down to **who owns the agent after day one** and **whether you need to own the pipeline**. On the buy side, pick [Vapi](/tools/vapi) when software engineers manage agents in git, [Retell AI](/tools/retell-ai) when an operations team runs campaigns and QA, [Bland AI](/tools/bland-ai) when a regulated enterprise demands one vendor accountable for its own STT/LLM/TTS stack, [ElevenLabs](/tools/elevenlabs) Agents (ElevenAgents) when voice quality and 90+ languages are the core requirement, and [Telnyx Voice AI Agents](https://telnyx.com/products/voice-ai-agents) when you want one licensed carrier supplying the phone numbers, calls, speech, and hosted agent on one bill. On the build side, choose open-source [LiveKit](/tools/livekit) Agents or [Pipecat](/tools/pipecat) when voice unit economics or custom turn-taking is your product. The OpenAI Realtime API sits underneath as a speech-to-speech model API, not a full operations platform. Because per-minute pricing and pass-through rates shift frequently, this comparison avoids static price tables—each linked tool page maintains dated rates.
 
-## The seven options at a glance (December 2026)
+## The eight options at a glance (December 2026)
 
 | Platform | Posture | Models & Claude support | Telephony | Open source & pulse | Biggest operational catch |
 | --- | --- | --- | --- | --- | --- |
@@ -80,12 +95,13 @@ Choosing the right stack in December 2026 comes down to **who owns the agent aft
 | [LiveKit](/tools/livekit) Agents | Build (media + framework) | Any provider via plugins or LiveKit Inference | Native SIP / full telephony support | Apache-2.0 (`v1.9.3`, `~15.6k` stars) | You own deployment, QA harness, and on-call ops |
 | [Pipecat](/tools/pipecat) | Build (Python pipeline) | Any provider via plugins; Claude Code scaffolding skills | Transport-agnostic (pair with Daily/Twilio/LiveKit) | BSD-2-Clause (`v1.18.0`, `~17.8k` stars) | You assemble telephony, monitoring, and regression testing |
 | ElevenLabs Agents | Buy (voice-first) | In-house voices (16k+ library); LLM-agnostic | Twilio, Genesys, SIP trunk + WhatsApp/SMS | Proprietary | Best economics only when ElevenLabs voices are mandatory |
+| [Telnyx Voice AI Agents](https://telnyx.com/products/voice-ai-agents) | Buy (carrier-owned) | Open models on Telnyx GPUs, Claude, GPT, Gemini, or any OpenAI-compatible LLM | Telnyx's own network and numbers | Proprietary | Voice time rounds up to a full minute per call; region isn't fixed unless you opt in |
 | OpenAI Realtime API | Model API (S2S) | OpenAI speech-to-speech only (`gpt-realtime-2.1`) | Direct SIP via trunking provider (e.g., Twilio) | Proprietary | Zero ops layer—no campaigns, QA, flow builder, or live takeover |
 
 ## Two hidden realities before you commit
 
 ### 1. Never evaluate a voice platform on its headline per-minute fee
-Every hosted voice platform advertises an attractive base orchestration rate, then layers **four separate meters** on every production call:
+Most hosted voice platforms advertise an attractive base orchestration rate, then layer **four separate meters** on every production call:
 1. **Platform orchestration minute** (turn-taking, recording, hosting).
 2. **STT + TTS minutes/characters** (premium voices and multilingual transcription often cost more than the orchestrator).
 3. **LLM tokens across long calls** (every turn replays system instructions, tool schemas, and the growing transcript—so a 12-minute support call with 30 turns costs far more per minute in LLM tokens than a 90-second booking call).
@@ -124,6 +140,20 @@ Rebranded from Conversational AI to ElevenLabs Agents and now presented as [Elev
 
 **Pick it** when natural multilingual voice quality or brand voice cloning is the feature customers notice first—or you already pay for ElevenLabs TTS. **Skip it** if you need heavy outbound call-center campaign tooling or want to optimize purely for lowest per-minute cost on English calls.
 
+### Telnyx Voice AI Agents: the agent and the phone line from one company
+
+[Telnyx Voice AI Agents](https://telnyx.com/products/voice-ai-agents) comes from a licensed phone carrier, so the numbers, calls, speech and hosted models can all come from one vendor on one bill. You can [build an assistant without code](https://developers.telnyx.com/docs/inference/ai-assistants/no-code-voice-assistant) in its portal or use the API. It covers multi-step call workflows, scheduled outbound calls with retries, pass/fail tests, and splitting live traffic between versions. Assistants can call MCP tools during a call, and you can [import agents from Vapi, Retell or ElevenLabs](https://developers.telnyx.com/docs/inference/ai-assistants/importing), though you have to re-enter your secrets.
+
+The default model is GLM-5.3-Flash on Telnyx's own GPUs. You can also use Claude, GPT or Gemini, or any OpenAI-compatible endpoint. Telnyx says it signs its own US and Canadian calls at the highest caller ID trust level (A-level STIR/SHAKEN) and quotes under 500 ms end-to-end conversational turn. Those are company claims, and we haven't tested them.
+
+Check three things before launch:
+
+- **Cost:** one [per-minute rate](https://telnyx.com/pricing/voice-ai-agents) covers running the agent, speech-to-text and text-to-speech. Model tokens and the phone call are extra. Voice time rounds up to a full minute on every call, and models on Telnyx's GPUs are billed at its Priority rates.
+- **Region:** processing isn't guaranteed to stay in one region unless you [turn that on](https://developers.telnyx.com/docs/inference/data-residency) for the assistant. With it on, you can't use Claude, GPT or Gemini through Telnyx (a customer-provided external LLM endpoint is still allowed, though Telnyx cannot verify where that endpoint runs).
+- **Privacy:** call recording is on by default, and HIPAA support is subject to an applicable BAA and required configuration.
+
+**Pick it** when you want one vendor responsible for the phone line and the agent, or your numbers are already on Telnyx. **Skip it** if you want to host the platform yourself, or most of your calls last only a few seconds.
+
 ## Build-side open-source frameworks and raw model APIs
 
 ### LiveKit Agents: open-source media server + telephony + worker orchestration
@@ -149,6 +179,7 @@ What it deliberately leaves out is every operations feature above: no visual flo
 - **Operations team owns call flows, campaigns, and QA:** Retell AI (stay on Retell's native model dropdown so simulations and batch QA keep working).
 - **Regulated enterprise demanding one vertical vendor + dedicated infra:** Bland AI.
 - **Multilingual voice realism across 90+ languages and channels:** ElevenLabs Agents.
+- **Phone numbers, calls and the agent from one vendor:** Telnyx Voice AI Agents.
 - **High-volume voice product where you want to own unit economics and SIP/WebRTC:** LiveKit Agents (`v1.9.3`) for full media-server + telephony, or Pipecat (`v1.18.0`) for transport-agnostic Python pipelines.
 - **Minimum moving parts on OpenAI speech-to-speech inside your own app:** OpenAI Realtime API directly.
 
