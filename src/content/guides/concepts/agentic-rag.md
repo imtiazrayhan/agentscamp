@@ -43,6 +43,8 @@ Under the hood this is ordinary [tool-calling agent machinery](/guides/concepts/
 
 The pattern earns its cost where single-shot structurally fails: **multi-part questions**, **messy or multi-source corpora**, **vocabulary mismatch between askers and documents**, and **high-stakes answers** where "search again" beats "guess." It's overkill for FAQ-shaped lookups — which is why production systems route: a difficulty classifier (or simple heuristics) sends easy queries down the cheap one-shot path and escalates the rest to the loop. Typical agentic queries cost 3–10× a pipeline query in latency and tokens; spent on the right 20% of traffic, that's a bargain.
 
+When your retrieval loop calls live web search APIs, query reformulations and un-trimmed page scrapes amplify that multiplier quickly; model those search credits, free allowances, and downstream input tokens together in our [web search API cost budgeting guide](/guides/advanced/web-search-api-cost-budgeting).
+
 > [!WARNING]
 > Agentic RAG inherits agent failure modes RAG never had: retrieval loops, premature confident stops, tool-choice errors. Cap iterations, trace every search (query → results → agent's judgment), and eval **end-to-end answer quality** on a set that includes the hard multi-hop cases — retrieval metrics alone no longer describe the system. The discipline is the same as any [LLM eval suite](/guides/evaluation/write-llm-evals).
 
