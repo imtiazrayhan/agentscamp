@@ -2,8 +2,8 @@
  * Post-build gate for the external-link `rel` policy.
  *
  * Source-level linting can't prove what shipped, so this checks the RENDERED
- * static HTML in .next/server/app against sets derived from the real loaders
- * (no hardcoded URL lists, no drift).
+ * static HTML of the build (see HTML_ROOTS) against sets derived from the real
+ * loaders (no hardcoded URL lists, no drift).
  *
  * Policy (owner decision 2026-09-10):
  *   nofollow  - tool directory url/repo, owner-network cross-promo, share intents
@@ -26,7 +26,18 @@ import { loadAllByType } from "../src/lib/content/loaders";
 import { site, network } from "../src/lib/site";
 import { isSponsoredHref } from "../src/lib/utils";
 
-const HTML_ROOT = ".next/server/app";
+/**
+ * Where `next build` leaves the rendered pages. Both name a file by its page path.
+ *   .next/server/app        plain build (local, CI): <page>.html
+ *   .next/output/functions  Vercel's build adapter (it ran for Next 16.5.3, not 16.2.7):
+ *                           <page>.prerender-fallback.html, and no HTML in server/app.
+ *                           The 404 page is not here; it shares its chrome with every page.
+ * The first root that holds any page is the one that gets checked.
+ */
+const HTML_ROOTS = [
+  { dir: ".next/server/app", suffix: ".html" },
+  { dir: ".next/output/functions", suffix: ".prerender-fallback.html" },
+];
 const INTERNAL_HOST = new URL(site.url).hostname;
 
 /** Absolute self-links (https://agentscamp.com/llms.txt) are internal, not off-site. */
@@ -65,25 +76,33 @@ interface Anchor {
 }
 
 const htmlFiles: string[] = [];
-const walk = (dir: string) => {
+const walk = (dir: string, suffix: string) => {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
     const full = path.join(dir, entry.name);
-    if (entry.isDirectory()) walk(full);
-    else if (entry.name.endsWith(".html")) htmlFiles.push(full);
+    if (entry.isDirectory()) walk(full, suffix);
+    else if (entry.name.endsWith(suffix)) htmlFiles.push(full);
   }
 };
 
-if (!fs.existsSync(HTML_ROOT)) {
-  console.error(`FAIL: ${HTML_ROOT} not found - run \`next build\` first.`);
+if (!fs.existsSync(".next")) {
+  console.error("FAIL: .next not found - run `next build` first.");
   process.exit(1);
 }
-walk(HTML_ROOT);
+let htmlRoot = HTML_ROOTS[0];
+for (const root of HTML_ROOTS) {
+  if (fs.existsSync(root.dir)) walk(root.dir, root.suffix);
+  if (htmlFiles.length > 0) {
+    htmlRoot = root;
+    break;
+  }
+}
 if (htmlFiles.length === 0) {
-  console.error(`FAIL: no .html files under ${HTML_ROOT}. Refusing to pass vacuously.`);
+  const looked = HTML_ROOTS.map((r) => r.dir).join(" or ");
+  console.error(`FAIL: no rendered pages under ${looked}. Refusing to pass vacuously.`);
   process.exit(1);
 }
 
-/** page path (relative to HTML_ROOT, no .html) -> its off-site anchors */
+/** page path (relative to the HTML root, no suffix) -> its off-site anchors */
 const byPage = new Map<string, Anchor[]>();
 let externalAnchors = 0;
 let nofollowed = 0;
@@ -94,7 +113,7 @@ const problems: string[] = [];
 
 for (const file of htmlFiles) {
   const html = fs.readFileSync(file, "utf8");
-  const page = path.relative(HTML_ROOT, file).replace(/\.html$/, "");
+  const page = path.relative(htmlRoot.dir, file).slice(0, -htmlRoot.suffix.length);
   const anchors: Anchor[] = [];
   let m: RegExpExecArray | null;
   ANCHOR_RE.lastIndex = 0;
@@ -239,7 +258,8 @@ for (const g of [...byType.guide, ...(byType.news ?? [])]) {
 
 // ---- Report ---------------------------------------------------------------
 console.log(
-  `external-link policy: ${htmlFiles.length} pages, ${externalAnchors} off-site anchors ` +
+  `external-link policy: ${htmlFiles.length} pages in ${htmlRoot.dir}, ` +
+    `${externalAnchors} off-site anchors ` +
     `(${nofollowed} nofollow, ${sponsored} sponsored, ${dofollow} dofollow); ` +
     `checked ${toolsChecked} tool pages, ${sourcesChecked} citations`,
 );
