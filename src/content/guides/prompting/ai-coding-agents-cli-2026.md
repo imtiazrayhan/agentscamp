@@ -6,7 +6,7 @@ seoDescription: "Compare OpenCode 2, Codex CLI, Cline, Kilo Code, Goose, Aider, 
 author: "Imtiaz Rayhan"
 date: 2026-06-03
 freshness: "tier1"
-updated: 2026-12-15
+updated: 2026-12-24
 reviewed: 2026-12-15
 color: "green"
 topics: ["coding-languages", "workflow-prompting"]
@@ -52,6 +52,12 @@ sources:
   - title: "Continue repository"
     url: "https://github.com/continuedev/continue"
     publisher: "Continue"
+  - title: "Replit Acquires Cline to Accelerate Enterprise AI Software Development"
+    url: "https://replit.com/news/replit-acquires-cline"
+    publisher: "Replit"
+  - title: "Cline is joining Replit"
+    url: "https://docs.cline.bot/joining-replit"
+    publisher: "Cline"
 related: ["tool:opencode", "tool:cline", "tool:kilo-code", "tool:aider", "tool:codex-cli", "tool:roo-code", "tool:continue", "tool:gemini-cli", "tool:antigravity", "tool:goose", "tool:cursor", "tool:windsurf", "tool:claude-code", "guide:codex-cli-vs-opencode-vs-gemini-cli", "guide:best-claude-code-alternatives-2026"]
 ---
 
@@ -65,7 +71,7 @@ The catch is that open-source terminal agents are no longer interchangeable wrap
 | --- | --- | --- | --- | --- | --- |
 | [OpenCode](/tools/opencode) (V2) | Terminal, desktop, mobile | MIT (~233.3k stars, `v2.5.1`) | 200+ providers, free starter models, local | **None built-in** | Model freedom & fastest momentum |
 | [Codex CLI](/tools/codex-cli) | Terminal, IDE, desktop, cloud | Apache-2.0 (~138.7k stars, `rust-v0.177.4`) | GPT-6.3 Astra default, Bedrock/Vertex, `--oss` local | Seatbelt / bubblewrap+seccomp / MXC | Kernel-sandboxed edits & OpenAI stack |
-| [Cline](/tools/cline) | VS Code, JetBrains, CLI, desktop | Apache-2.0 (~72.2k stars, `v4.1.28`; JetBrains closed) | Any provider, ClinePass, local | Step-by-step approvals | Human-in-the-loop VS Code agent |
+| [Cline](/tools/cline) | VS Code, JetBrains, CLI, desktop | Apache-2.0 (~72.2k stars, `v4.1.28`; JetBrains closed) | Any provider (your own key), local | Step-by-step approvals | Human-in-the-loop VS Code agent |
 | [Kilo Code](/tools/kilo-code) | VS Code, JetBrains, CLI | MIT (~28.3k stars, `v7.9.0`) | 500+ via gateway, BYOK, local | Git worktree isolation | Parallel multi-mode agents in VS Code |
 | [Goose](/tools/goose) | CLI, desktop, API | Apache-2.0 / AAIF (~57.7k stars, `v1.63.0`) | 15+ providers, ACP subscriptions, local | Configurable | Local general-purpose coding & ops |
 | [Aider](/tools/aider) | Terminal | Apache-2.0 (~50.5k stars, `0.86.2` Feb 2026) | Almost any LLM, local | None (git auto-commit) | Commit-per-edit workflows (paused) |
@@ -100,7 +106,7 @@ The security trade-off is real, though. An unsandboxed terminal agent running wi
 
 ### In your editor (VS Code and JetBrains extensions)
 
-- **[Cline](/tools/cline)** — Apache-2.0 (`~72.2k` stars, `v4.1.28` as of December 2026; JetBrains plugin closed source), spanning VS Code, JetBrains, CLI, desktop, and SDK. Cline's strength is **transparent human-in-the-loop approvals** on every file diff and shell command, paired with BYOK, at-cost routing, optional ClinePass, Ollama/LM Studio, and MCP. **Pick it** if you want to inspect every step inside VS Code without switching editors. **Skip it** if you want fast inline tab-autocomplete or hands-off parallel worktrees—see [Cline alternatives](/tools/cline/alternatives).
+- **[Cline](/tools/cline)** — Apache-2.0 (`~72.2k` stars, `v4.1.28` as of December 2026; JetBrains plugin closed source), spanning VS Code, JetBrains, CLI, desktop, and SDK. Cline's strength is **transparent human-in-the-loop approvals** on every file diff and shell command, paired with BYOK, Ollama/LM Studio, and MCP. **Pick it** if you want to inspect every step inside VS Code without switching editors. **Skip it** if you want fast inline tab-autocomplete or hands-off parallel worktrees—see [Cline alternatives](/tools/cline/alternatives). [Replit acquired Cline](https://replit.com/news/replit-acquires-cline) on December 16, 2026. The extension, CLI, desktop app and SDK stay Apache-2.0, but [new Cline accounts and ClinePass sign-ups are closed](https://docs.cline.bot/joining-replit), and existing hosted credits and ClinePass stop working on January 15, 2027. Use your own provider key or a local model. See [Cline vs Kilo Code vs Roo Code](/guides/comparisons/cline-vs-kilo-code-vs-roo-code) for the migration steps.
 - **[Kilo Code](/tools/kilo-code)** — MIT (`~28.3k` stars, `v7.9.0` as of December 2026), rebuilt on the OpenCode server in April 2026 across VS Code, JetBrains, and CLI (`kilo run --auto`). It separates Code, Plan, Ask, and Debug modes, adds parallel git worktree isolation and inline autocomplete, and connects to BYOK, local runtimes, or its 500+ model gateway (remember direct BYOK avoids gateway fee overhead). **Pick it** if you want VS Code autonomy plus autocomplete and parallel branches. **Skip it** if you want a minimal single-mode extension with fewer moving parts.
 - **[Roo Code](/tools/roo-code)** — **Sunset (May 2026).** Maintainers archived the [Roo Code repository](https://github.com/RooCodeInc/Roo-Code) on May 15, 2026 (`v3.54.0` final) and point users to Cline and ZooCode, while Kilo Code ships a file-by-file Roo migration guide. **Skip it** for any new install.
 - **[Continue](/tools/continue)** — **Frozen (June 2026).** The team joined Cursor and set the [Continue repository](https://github.com/continuedev/continue) read-only after `v2.0.0` (June 19, 2026). **Skip it** for new teams; only keep running it if you already maintain an air-gapped local autocomplete setup.
