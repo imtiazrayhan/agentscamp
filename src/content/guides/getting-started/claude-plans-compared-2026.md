@@ -5,7 +5,7 @@ seoTitle: "Claude Free vs Pro vs Max vs Ultra vs Team (2026): Plans Compared"
 seoDescription: "Claude plans compared (Dec 2026): Free, Pro, Max, Ultra, Team & Enterprise prices, bundled API credit math, Claude Code & Cowork limits, plus a plan picker."
 author: "Imtiaz Rayhan"
 date: "2026-09-10"
-updated: "2026-12-15"
+updated: "2026-12-24"
 reviewed: "2026-12-15"
 freshness: "tier1"
 color: "green"
@@ -22,10 +22,10 @@ keyTakeaways:
   - "For daily Claude Code users, the real jump from Max ($100) to Ultra ($200, formerly Max 20x) is removing standard 5-hour throttling for verified accounts, not just the 10x weekly multiplier."
   - "Before upgrading Pro to Max, check for context leaks: bloated MCP servers, un-cleared 40-turn threads, and Cowork tasks share one pool and burn Pro limits 3x–5x faster than clean sessions."
   - "Small teams save real money by mixing Team seats ($25/$20 annual Standard for chat/docs + $125/$100 annual Premium for daily engineers) instead of putting everyone on Premium—and heavy coding teams can pay more on Enterprise ($20/seat + raw API rates) than on Team Premium."
-  - "Models by tier (Dec 2026): Free runs Sonnet 5.5 and Haiku 5.5; paid plans add Opus 5.5, with Fable 5.2 via usage credits on Pro, capped at 50% of weekly limits on Max/Ultra/Team Premium, and full access on Enterprise."
+  - "Models by tier (Dec 2026): Free runs Sonnet 5.6 and Haiku 5.5; paid plans add Opus, with Fable 5.2 via usage credits on Pro, capped at 50% of weekly limits on Max/Ultra/Team Premium, and full access on Enterprise."
 faq:
   - q: "How much does Claude Pro cost in 2026?"
-    a: "As of December 2026, Claude Pro is $20 per month billed monthly, or $17 per month billed annually as a single $200 up-front payment ($40/year savings). It includes everything in Free plus ~5x Free usage, Claude Code, unified Claude Cowork tasks, Opus 5.5 access, unlimited Projects, Research, Claude in Chrome, and the Claude for Microsoft 365 add-ins."
+    a: "As of December 2026, Claude Pro is $20 per month billed monthly, or $17 per month billed annually as a single $200 up-front payment ($40/year savings). It includes everything in Free plus ~5x Free usage, Claude Code, unified Claude Cowork tasks, Opus access, unlimited Projects, Research, Claude in Chrome, and the Claude for Microsoft 365 add-ins."
   - q: "What is the difference between Claude Max and Claude Ultra (formerly Max 20x)?"
     a: "Usage caps, 5-hour throttling, and bundled API credits. Both are monthly-only as of December 2026: Max ($100/month) gives ~5x Pro usage across 5-hour and weekly windows plus $100/month in API credits. Ultra ($200/month, formerly Max 20x) gives ~10x Pro weekly usage, removes standard 5-hour throttling for verified accounts, and bundles $200/month in API credits."
   - q: "Does the Free plan include Claude Code or Cowork?"
@@ -65,6 +65,9 @@ sources:
   - title: "Claude Platform release notes"
     url: "https://platform.claude.com/docs/en/release-notes/overview"
     publisher: "Anthropic"
+  - title: "Introducing Claude Opus 5.6 and Claude Sonnet 5.6"
+    url: "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+    publisher: "Anthropic"
 ---
 
 Most people pick the wrong Claude tier because they shop by feature checkboxes instead of usage math. As of December 2026, every paid plan—from **$20/month Pro** all the way to **Enterprise**—unlocks the exact same core product lineup: [Claude Code](/tools/claude-code), unified [Claude Cowork](/tools/claude-cowork) agent tasks (merged into regular Claude chat on September 16, 2026), [Claude in Chrome](/tools/claude-for-chrome), and the Microsoft 365 add-ins.
@@ -72,6 +75,8 @@ Most people pick the wrong Claude tier because they shop by feature checkboxes i
 What you are actually buying as you step up to **Max ($100/month)**, **Ultra ($200/month, formerly Max 20x)**, **Team ($25 or $125/seat)**, or **Enterprise ($20/seat + API rates)** is usage headroom, bundled API credits, relaxed five-hour throttling, and org-level controls. Use the **interactive Claude plan picker** above to jump to a starting recommendation, then check the real break-even math below before paying for headroom you may not need—or locking into a tier that gets more expensive than you expect.
 
 **Last verified: December 14, 2026.** Every plan price and entitlement below was checked directly against [claude.com/pricing](https://claude.com/pricing) and Anthropic's support and platform release notes on December 14, 2026. Prices exclude tax and remain subject to change at Anthropic's discretion. This is the single canonical page on AgentsCamp that states consumer plan prices; other guides link here rather than duplicating stale figures. For raw per-token API rates, see [LLM API pricing in 2026](/guides/advanced/llm-api-pricing-2026).
+
+**Model update, December 21, 2026:** Anthropic [released Claude Opus 5.6 and Sonnet 5.6](/news/2026-12-22-anthropic-claude-opus-5-6-sonnet-5-6). Sonnet 5.6 is now the default model for Free accounts, and both models are available in Claude Code. Plan prices on this page were last checked on December 14.
 
 ## The plans at a glance
 
@@ -102,7 +107,7 @@ Every row below answers a concrete "which tier unlocks X?" question as of Decemb
 | [Skills](/guides/skills/claude-skills-on-claude-ai-and-api) *(including custom ZIP uploads)* | Yes | Yes | Yes | Yes | Yes, plus org-wide deployment |
 | [Projects](/guides/comparisons/chatgpt-projects-vs-claude-projects) | Up to 5 | Unlimited | Unlimited | Unlimited + sharing | Unlimited + sharing |
 | [Connectors](/glossary/ai-connectors) *(Slack, Google Workspace, [remote MCP](/glossary/model-context-protocol))* | Yes | Yes | Yes | Yes + admin controls | Yes + admin controls |
-| Models | Sonnet 5.5, Haiku 5.5 | Adds Opus 5.5; Fable 5.2 via usage credits | Adds Opus 5.5 & Fable 5.2 (50% weekly cap) | Opus 5.5, Sonnet 5.5, Haiku 5.5; Fable 5.2 on Premium (50% cap) | Adds full Fable 5.2 |
+| Models | Sonnet 5.6, Haiku 5.5 | Adds Opus; Fable 5.2 via usage credits | Adds Opus & Fable 5.2 (50% weekly cap) | Opus, Sonnet, Haiku 5.5; Fable 5.2 on Premium (50% cap) | Adds full Fable 5.2 |
 | Context window | Standard (up to 1M on supported models) | Standard | Standard | Standard | Expanded enterprise defaults |
 | [Memory](/glossary/agent-memory) | Yes (on by default) | Yes (on by default) | Yes (on by default) | Yes (off by default for org) | Yes (off by default) |
 | Research & peak priority | No | Yes | Yes | Yes | Yes |
@@ -132,7 +137,7 @@ If you are on Pro ($20/month) and suddenly hitting five-hour limits inside 90 mi
 
 - **Trim startup MCP bloat.** Every connected MCP server injects its tool schemas into every turn before you type a word; our [MCP server token overhead benchmark](/guides/mcp/mcp-server-token-overhead-benchmark) measured single servers adding 4,000–7,000+ tokens on every request. Disable servers you aren't actively using.
 - **Reset threads between tasks.** Carrying a 40-turn debugging history into an unrelated edit replays tens of thousands of tokens on every turn. Use `/clear` in Claude Code aggressively.
-- **Stop defaulting to Opus 5.5 or Fable 5.2 for routine edits.** Keep Sonnet 5.5 for straightforward implementation and save Opus 5.5—and Fable 5.2, which is capped at 50% of weekly limits on Max/Ultra/Team Premium anyway—for gnarly architecture and debugging calls. See [Choosing the right Claude model](/guides/getting-started/choosing-the-right-model) and [Claude Code usage limits explained](/guides/getting-started/claude-code-usage-limits).
+- **Stop defaulting to Opus or Fable 5.2 for routine edits.** Keep Sonnet for straightforward implementation and save Opus—and Fable 5.2, which is capped at 50% of weekly limits on Max/Ultra/Team Premium anyway—for gnarly architecture and debugging calls. See [Choosing the right Claude model](/guides/getting-started/choosing-the-right-model) and [Claude Code usage limits explained](/guides/getting-started/claude-code-usage-limits).
 
 If you clean those three up and still hit Pro's limit twice in a normal workweek, Max is earned.
 

@@ -752,7 +752,7 @@ export function ClaudePlanPicker({
         price: "$0",
         savings:
           "Includes Skills (custom ZIP), Connectors, Memory, up to 5 Projects, and Claude Design/Docs/Slides",
-        why: "Start on Free if you only need occasional chat, Skills, or Claude Design — upgrade to Pro when you hit session caps or need Opus 5.5 and Claude Code.",
+        why: "Start on Free if you only need occasional chat, Skills, or Claude Design — upgrade to Pro when you hit session caps or need Opus and Claude Code.",
       };
     }
     if (intensity === "allday") {
@@ -777,7 +777,7 @@ export function ClaudePlanPicker({
       savings: annual
         ? "Saves $40/yr compared to $20/mo monthly"
         : "Annual billing ($200/yr) saves $40/yr",
-      why: "Unlocks Claude Code, Cowork, Opus 5.5, Excel/M365 add-ins, Chrome, Research, and ~5x Free per 5-hour window. Upgrade to Max if you hit rate limits twice a week.",
+      why: "Unlocks Claude Code, Cowork, Opus, Excel/M365 add-ins, Chrome, Research, and ~5x Free per 5-hour window. Upgrade to Max if you hit rate limits twice a week.",
     };
   }, [scope, needsCodeOrCowork, intensity, annual]);
 
@@ -835,7 +835,7 @@ export function ClaudePlanPicker({
         {scope === "solo" && (
           <div>
             <p className="mb-1.5 font-medium text-muted-foreground">
-              2. Need Claude Code, Cowork, Excel/M365, or Opus 5.5?
+              2. Need Claude Code, Cowork, Excel/M365, or Opus?
             </p>
             <div className="flex flex-wrap gap-1.5">
               <button
