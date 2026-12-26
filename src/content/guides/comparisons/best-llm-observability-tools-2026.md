@@ -232,7 +232,7 @@ OTEL_EXPORTER_OTLP_ENDPOINT="https://cloud.langfuse.com/api/public/otel"
 OTEL_EXPORTER_OTLP_HEADERS="Authorization=Basic ${AUTH_STRING},x-langfuse-ingestion-version=4"
 ```
 
-Modern TypeScript frameworks (like Mastra and AI SDK 7, covered in [Mastra vs LangChain](/guides/comparisons/mastra-vs-langchain)) emit GenAI semantic conventions out of the box. For setting up context propagation and trace-wide sampling cleanly, use our [distributed tracing instrumenter](/skills/observability/distributed-tracing-instrumenter) skill.
+Modern TypeScript frameworks (like Mastra and AI SDK 7, covered in [Mastra vs LangChain](/guides/comparisons/mastra-vs-langchain)) emit GenAI semantic conventions out of the box. For exact `invoke_agent`/`execute_tool` attribute schemas, Collector tail-sampling YAML, and modeled span-vs-GB monthly bills across Langfuse, Datadog, and Braintrust, read [OpenTelemetry GenAI Tracing for AI Agents](/guides/mlops/opentelemetry-genai-agent-tracing-cost-sampling). For setting up context propagation and trace-wide sampling cleanly, use our [distributed tracing instrumenter](/skills/observability/distributed-tracing-instrumenter) skill.
 
 ## Fast decision checklist
 

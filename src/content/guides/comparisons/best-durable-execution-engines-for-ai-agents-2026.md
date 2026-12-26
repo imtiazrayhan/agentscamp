@@ -208,4 +208,4 @@ Three practical limits separate AgentRun from general-purpose workflow engines. 
 - **MIT-licensed Postgres task queue with strict per-tenant rate limiting and Cloud/self-hosted parity:** Hatchet.
 - **Turnkey Apache-2.0 durable control plane around coding/knowledge-work agent harnesses (`pi`, Claude Code, Codex, OpenCode) with sandboxes, approvals, and spend caps:** AgentRun.
 
-Pair whichever runtime you choose with clear approval-gate policies in [human-in-the-loop AI workflows](/guides/workflow/human-in-the-loop-ai-workflows) and safe code isolation in [sandboxing AI-generated code](/guides/advanced/sandboxing-ai-generated-code).
+Pair whichever runtime you choose with the concrete engineering mechanics—replay determinism, deterministic step idempotency keys, S3/R2 claim-check payloads, and HITL queue-starvation math—in [Architecting Durable AI Agents](/guides/advanced/durable-agent-execution-idempotency-replay-hitl), clear approval-gate policies in [human-in-the-loop AI workflows](/guides/workflow/human-in-the-loop-ai-workflows), and safe code isolation in [sandboxing AI-generated code](/guides/advanced/sandboxing-ai-generated-code).
