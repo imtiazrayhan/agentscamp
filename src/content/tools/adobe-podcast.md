@@ -2,6 +2,8 @@
 name: Adobe Podcast
 title: Adobe Podcast
 description: "Adobe Podcast is a browser audio tool: Enhance Speech removes noise and echo from voice recordings, and Studio records, transcribes and edits audio as text."
+seoTitle: "Adobe Podcast Enhance Speech: Free Limits and Pricing"
+seoDescription: "Is Enhance Speech free? Yes, with limits. See what Adobe Podcast's free tier covers, what the paid plan adds, and how to check the result."
 date: "2026-09-17"
 updated: "2026-11-27"
 reviewed: "2026-11-27"
