@@ -24,13 +24,13 @@ function sortItems(items: CardItem[], sort: SortKey): CardItem[] {
   const out = [...items];
   switch (sort) {
     case "title":
-      return out.sort((a, b) => a.title.localeCompare(b.title));
+      return out.sort((a, b) => a.title.localeCompare(b.title, "en-US"));
     case "reading-time":
       return out.sort(
         (a, b) =>
           (("readingTime" in a && a.readingTime) || 0) -
             (("readingTime" in b && b.readingTime) || 0) ||
-          a.title.localeCompare(b.title),
+          a.title.localeCompare(b.title, "en-US"),
       );
     case "newest":
     default:
@@ -38,7 +38,8 @@ function sortItems(items: CardItem[], sort: SortKey): CardItem[] {
         (a, b) =>
           (b.updated ?? b.date ?? "").localeCompare(
             a.updated ?? a.date ?? "",
-          ) || a.title.localeCompare(b.title),
+            "en-US",
+          ) || a.title.localeCompare(b.title, "en-US"),
       );
   }
 }
