@@ -4,7 +4,7 @@ description: "Groq, fal, Cerebras, Together AI, Fireworks, Applied Compute, Base
 seoTitle: "Best LLM Inference Providers (2026): Groq Alternatives Compared"
 author: "Imtiaz Rayhan"
 date: "2026-09-11"
-updated: "2026-12-23"
+updated: "2026-12-29"
 reviewed: "2026-12-15"
 depth: "standard"
 color: "green"
@@ -125,14 +125,29 @@ sources:
   - title: "Telnyx Inference regions and availability"
     url: "https://developers.telnyx.com/docs/inference/models/regions"
     publisher: "Telnyx"
+  - title: "Wafer"
+    url: "https://www.wafer.ai"
+    publisher: "Wafer"
+  - title: "Wafer live model catalog"
+    url: "https://pass.wafer.ai/v1/models"
+    publisher: "Wafer"
+  - title: "Wafer published pricing JSON"
+    url: "https://www.wafer.ai/pricing.json"
+    publisher: "Wafer"
+  - title: "Wafer Serverless Zero Data Retention"
+    url: "https://docs.wafer.ai/serverless/zero-data-retention.md"
+    publisher: "Wafer"
+  - title: "Wafer Reserved Throughput"
+    url: "https://docs.wafer.ai/serverless/reserved-throughput.md"
+    publisher: "Wafer"
 related: ["tool:groq", "tool:fal", "tool:cerebras", "tool:together-ai", "tool:fireworks-ai", "tool:applied-compute", "tool:baseten", "tool:modal", "tool:replicate", "tool:openrouter", "guide:llm-api-pricing-2026", "guide:self-host-vs-api-llm", "guide:llm-gateways-compared"]
 ---
 
 Picking an LLM inference host off a tokens-per-second leaderboard is an easy way to paint yourself into a corner. Custom silicon hits jaw-dropping decode speeds—generating a 1,500-token code diff drops from **~18.8 seconds** on an 80 tok/s GPU endpoint down to **3.0 seconds on Groq** (`gpt-oss-120b` at 500 tok/s) and **0.5 seconds on Cerebras** (3,000 tok/s)—until you discover your required model isn't on its two-model menu, or `tools` + `response_format` throws a 400 error.
 
-Split the market into four actual jobs instead: **ultra-low-latency custom silicon** ([Groq](/tools/groq), [Cerebras](/tools/cerebras)), **managed open-weight clouds** ([Together AI](/tools/together-ai), [Fireworks AI](/tools/fireworks-ai), and [Applied Compute](/tools/applied-compute) with post-training, plus [Telnyx Inference](https://telnyx.com/products/inference) for per-token region-pinned serving), **bring-your-own-container GPU clouds** ([fal](/tools/fal), [Baseten](/tools/baseten), [Modal](/tools/modal)), and **long-tail media hosting** ([Replicate](/tools/replicate), owned by Cloudflare). Within those groups, pick fal when you need media APIs and autoscaling or dedicated GPUs from one vendor, and Applied Compute when you want custom AI model training (RL post-training) paired with dedicated Blackwell serving and workload-trained routers. For exact per-million-token rates across hosts, cross-reference [LLM API pricing in 2026](/guides/advanced/llm-api-pricing-2026).
+Split the market into four actual jobs instead: **ultra-low-latency custom silicon** ([Groq](/tools/groq), [Cerebras](/tools/cerebras)), **managed open-weight clouds** ([Together AI](/tools/together-ai), [Fireworks AI](/tools/fireworks-ai), and [Applied Compute](/tools/applied-compute) with post-training, plus [Telnyx Inference](https://telnyx.com/products/inference) for per-token region-pinned serving and [Wafer](https://www.wafer.ai) for default-ZDR open-weight agent workloads), **bring-your-own-container GPU clouds** ([fal](/tools/fal), [Baseten](/tools/baseten), [Modal](/tools/modal)), and **long-tail media hosting** ([Replicate](/tools/replicate), owned by Cloudflare). Within those groups, pick fal when you need media APIs and autoscaling or dedicated GPUs from one vendor, and Applied Compute when you want custom AI model training (RL post-training) paired with dedicated Blackwell serving and workload-trained routers. For exact per-million-token rates across hosts, cross-reference [LLM API pricing in 2026](/guides/advanced/llm-api-pricing-2026).
 
-## Ten providers compared
+## Eleven providers compared
 
 | Provider | Hardware | Billing model | API compatibility | Post-training / fine-tuning | Real strength |
 | --- | --- | --- | --- | --- | --- |
@@ -143,11 +158,12 @@ Split the market into four actual jobs instead: **ultra-low-latency custom silic
 | [Fireworks AI](/tools/fireworks-ai) | NVIDIA GPUs | Serverless, batch (50%), GPU-second dedicated | OpenAI **+ Anthropic `/v1/messages`** | SFT, DPO, reinforcement fine-tuning (RFT) | Customized open models at scale |
 | [Applied Compute](/tools/applied-compute) | Dedicated NVIDIA Blackwell; VPC/BYOC | Enterprise contract / GPU-hours / tokens | OpenAI **+ Anthropic** (on AC2 Routers) | GRPO, SFT, OPSD, VLM, BYOH | Custom AI model training + dedicated serving you own |
 | [Telnyx Inference](https://telnyx.com/products/inference) | Telnyx-owned GPUs, including NVIDIA B300 | Per token; Flex, Default and Priority tiers | OpenAI **+ Anthropic `/v1/messages`** | Jobs no longer served, per its API docs | Per-token open models with strict region pinning |
+| [Wafer](https://www.wafer.ai) | Managed GPUs (Wafer-run deployments) | Per token (prepaid credits); Reserved Throughput (committed TPM); Dedicated replicas | OpenAI Chat + stateless Responses **+ Anthropic `/v1/messages`** | None (inference-only) | Open-weight agent workloads with default ZDR & committed TPM |
 | [Baseten](/tools/baseten) | NVIDIA T4–B200 | Per-token Model APIs; per-min dedicated GPUs | OpenAI **+ Anthropic** (Model APIs) | Managed Training | SOC 2/HIPAA managed custom endpoints |
 | [Modal](/tools/modal) | NVIDIA T4–B300 + CPUs | Per-second compute; free monthly Starter credits | BYO server (`vLLM`/`SGLang`) | You run it in Python | Programmable GPUs, batch jobs, sandboxes |
 | [Replicate](/tools/replicate) *(Cloudflare)* | GPUs (moving onto Cloudflare infra) | Per second of hardware | Custom API (OpenAI compat unverified) | Fine-tunes via Cog | 50,000+ long-tail open media models |
 
-## The ten providers, one at a time
+## The eleven providers, one at a time
 
 ### Groq: fast GPT-OSS and Whisper, watch the Llama tier move
 
@@ -214,6 +230,17 @@ On the business side, Applied Compute reported a $100M annualized run rate on No
 
 **Pick it** if you want pay-per-token open models with strict region control, or you already use Telnyx for calls or messaging. **Skip it** if you need a broad catalogue (the list is about a dozen chat models) or fine-tuning, which Telnyx's API docs say is no longer served.
 
+### Wafer: open-weight agent inference with default ZDR and Reserved Throughput
+
+[Wafer](https://www.wafer.ai) focuses on serverless and dedicated inference for open-weight models suited to agent loops. As of December 2026, its public catalog at `GET https://pass.wafer.ai/v1/models` (no API key required; list prices published in JSON at `https://www.wafer.ai/pricing.json`) spans 15 model IDs across GLM-5.2/5.3/5.4, Kimi-K3 / Kimi-K3.1-Pro, DeepSeek-V4-Pro / DeepSeek-V4.1-Flash, Qwen3.8-27B / Qwen4-35B-A3B, and Ergo.
+
+- **Three protocols on one host:** OpenAI Chat Completions is the primary API (`https://pass.wafer.ai/v1`), alongside a stateless OpenAI Responses endpoint (`/v1/responses`, which does not store conversations server-side) and an Anthropic Messages endpoint (base URL `https://pass.wafer.ai`, accepting `x-api-key` or `Bearer` for Anthropic SDKs and Claude Code using Wafer model IDs). Note that some models reason by default — set `reasoning_effort: "none"` when you do not want reasoning tokens, since reasoning counts toward `max_tokens` and bills as output.
+- **Default Zero Data Retention and compliance:** Every Wafer Serverless request runs with [Zero Data Retention](https://docs.wafer.ai/serverless/zero-data-retention.md) on by default (no header needed), never falls back to third-party providers, and keeps prompt-prefix KV caches strictly in GPU/server memory rather than disk. Sending to `https://us.pass.wafer.ai` restricts serving to US infrastructure. Wafer holds a SOC 2 Type 2 report and signs BAAs for PHI workloads over provisioned direct BAA endpoints (not every serverless model is BAA-eligible).
+- **Capacity ladder without managing GPUs:** Serverless bills per token against prepaid credits (returning `402 insufficient_credits` if balance cannot cover a request's maximum possible cost; opt-in dynamic market pricing is also available on select models). Wafer does not publish fixed RPM/TPM caps — busy models shed excess traffic with `429 server_overloaded` and `Retry-After` instead of queueing. For steady workloads, [Reserved Throughput](https://docs.wafer.ai/serverless/reserved-throughput.md) commits per-model `uncached_input_tpm` (cache reads do not count against it) and `output_tpm` on the same serverless API and per-token billing; Dedicated endpoints add autoscaling min/max replica controls under contract.
+- **Agent-readable setup surface:** Wafer exposes a keyless docs MCP server (`https://docs.wafer.ai/mcp`), an agent skill (`https://docs.wafer.ai/skill.md`), and `llms.txt` alongside the public model catalog and pricing JSON so coding agents can wire integrations without guessing endpoints or model IDs.
+
+**Pick it** if you run open-weight agent workloads (GLM, Kimi, DeepSeek, Qwen) where prompt caching, default ZDR, dual OpenAI/Anthropic compatibility, and committed TPM without sizing GPUs matter. **Skip it** if you need self-serve fine-tuning or RL post-training, generative image/video models, or fixed published RPM/TPM tiers without reserving throughput.
+
 ### Baseten & Modal: managed endpoints vs programmable Python GPUs
 
 - **[Baseten](/tools/baseten)** splits cleanly between **Model APIs** (per-token OpenAI + Anthropic-compatible endpoints at `https://inference.baseten.co/v1`) and **Dedicated Inference** (per-minute T4–B200 autoscaling down to zero via open-source MIT `Truss`), backed by SOC 2 Type II and HIPAA compliance.
@@ -238,6 +265,7 @@ Acquired by [Cloudflare](https://replicate.com/blog/replicate-cloudflare) on Dec
 | Fireworks AI | See its docs | Anthropic SDK base: `https://api.fireworks.ai/inference` |
 | Applied Compute | `https://inference.appliedcompute.com/v1` | `<project>/<name>` serving names; AC2 Routers (private beta) use `https://router.appliedcompute.com/v1`, or `https://router.appliedcompute.com/anthropic/rtr_<router-id>` for Anthropic Messages |
 | Telnyx Inference | `https://api.telnyx.com/v2/ai/openai` | Anthropic SDK base: `https://api.telnyx.com/v2/ai/anthropic`, with your key as a Bearer header |
+| Wafer | `https://pass.wafer.ai/v1` | US-only: `https://us.pass.wafer.ai`; Anthropic SDK base: `https://pass.wafer.ai` (`x-api-key` or `Bearer`); stateless `/v1/responses`; public `/v1/models` |
 | Baseten Model APIs | `https://inference.baseten.co/v1` | Also Anthropic-compatible |
 | Modal | Your own deployment | For example, a vLLM server |
 | Replicate | Custom API | OpenAI compatibility unverified |
@@ -249,6 +277,7 @@ Test the parameters your code actually sends, especially tool calling with struc
 - **Latency is the product:** Cerebras if your model is on its list, otherwise Groq.
 - **You want open models with fine-tuning or post-training:** Together AI for flexible capacity, Fireworks AI for self-serve reinforcement fine-tuning and Anthropic-compatible clients, or Applied Compute to train, run, and own custom open-weight models with RL post-training (GRPO, OPSD, BYOH), dedicated Blackwell serving, and VPC/BYOC deployment.
 - **You want per-token open models that must run in one region:** Telnyx Inference with strict region mode.
+- **You want open-weight agent inference with default ZDR, dual OpenAI/Anthropic APIs, and committed TPM:** Wafer (serverless per token, Reserved Throughput, or Dedicated replicas).
 - **You have your own model or a vLLM/SGLang container:** fal Serverless for scale-to-zero Docker servers on H100–B200 (or fal Compute for dedicated H100s with SSH), Baseten for a managed endpoint, Modal for Python-first control.
 - **You generate images, video, or audio:** fal for production, Replicate for breadth.
 
