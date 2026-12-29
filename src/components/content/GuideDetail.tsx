@@ -13,6 +13,7 @@ import { FiledUnder } from "./FiledUnder";
 import { AuthorBox } from "./AuthorBox";
 import { ExecutiveBrief, StepsAtAGlance } from "./ArticleBoxes";
 import { GuideInstallStrip } from "./GuideInstallStrip";
+import { ClaudePlanPicker } from "@/components/calculators/ClaudePlanPicker";
 import { GuideWidget } from "./GuideWidget";
 import { hasSummaryTableCta, SummaryTableCta } from "./SummaryTableCta";
 import { DigestSignup } from "@/components/sections/DigestSignup";
@@ -100,6 +101,20 @@ export function GuideDetail({
   const hasIndexableCategory =
     Boolean(item.category) && !categoryCollection("guide", item.category)?.noindex;
 
+  const body = item.body && (
+    <Markdown
+      source={item.body}
+      afterFirstTable={
+        hasSummaryTableCta(item.slug) ? (
+          <SummaryTableCta
+            slug={item.slug}
+            sponsorContext={sponsorContext}
+          />
+        ) : undefined
+      }
+    />
+  );
+
   return (
     <article>
       <script
@@ -168,20 +183,13 @@ export function GuideDetail({
           {installables.length > 0 && (
             <GuideInstallStrip items={installables} />
           )}
-          <GuideWidget slug={item.slug} />
-
-          {item.body && (
-            <Markdown
-              source={item.body}
-              afterFirstTable={
-                hasSummaryTableCta(item.slug) ? (
-                  <SummaryTableCta
-                    slug={item.slug}
-                    sponsorContext={sponsorContext}
-                  />
-                ) : undefined
-              }
-            />
+          {item.slug === "claude-plans-compared-2026" ? (
+            <ClaudePlanPicker>{body}</ClaudePlanPicker>
+          ) : (
+            <>
+              <GuideWidget slug={item.slug} />
+              {body}
+            </>
           )}
 
           <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-border pt-6">

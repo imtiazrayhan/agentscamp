@@ -1849,3 +1849,9 @@ Code (beta) + M365 add-ins; mobile support UNVERIFIED (avoided the claim).
 ## Next session
 - Watch Search Console for the cluster; consider a follow-up "claude skills not working" troubleshooting
   page if impressions warrant (testing-and-debugging-skills partially covers it).
+
+## December 29, 2026 • Claude Plan Picker
+
+- Updated the existing picker and guide. Both standalone links retain the reader's billing, workload, spending and seat choices. Figures travel in URL fragments.
+- Checked pricing and API credit eligibility on December 29. The guide keeps December 25 as its last full review date.
+- Verified the guide's examples and 528 monthly totals, all seven calculator tests, both guide links, legacy URLs, keyboard input and responsive layouts. Validation, editorial checks, type checking, lint and the local production build passed.
