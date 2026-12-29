@@ -814,44 +814,71 @@ export const ALTERNATIVES_EDITORIAL: Record<string, AlternativesEditorial> = {
   },
 
   "codex-cli": {
+    description:
+      "7 Codex CLI and Codex app alternatives: Claude Code, OpenCode, Goose, Qwen Code, Aider, Crush, and Gemini CLI — desktop apps, models, and sandboxing.",
     whySwitch:
-      "Codex CLI pairs OpenAI's models with strong local OS sandboxing and two-layer approvals, but it is built around OpenAI's ecosystem. Developers switch when they want Anthropic's Claude models, multi-provider freedom across 200+ models, Git-native auto-commits, or a full AI IDE.",
+      "Codex spans both the Apache-2.0 Rust terminal CLI and the codex app desktop experience inside ChatGPT Desktop, pairing OpenAI's models with OS-level sandboxing (network off by default) and two-layer command approvals. Developers look elsewhere for four main reasons: avoiding OpenAI's ecosystem and paid ChatGPT CLI requirement, running Claude or 200+ cloud and local models in one harness, swapping codex app for another desktop-plus-CLI agent (OpenCode, Goose, Claude Code, and Qwen Code all ship native desktop apps alongside their CLIs), or preferring lightweight terminal-only workflows like Git-commit-per-edit pair programming.",
     picks: [
       {
         slug: "claude-code",
-        bestFor: "Anthropic models, hooks, skills, and subagents",
-        note: "The strongest direct rival if you prefer Claude models and programmable lifecycle hooks, slash commands, and subagents.",
+        bestFor: "Claude models across CLI, IDE, desktop app, and web",
+        note: "Closest full-stack commercial rival to Codex CLI and codex app if you prefer Anthropic's models plus hooks, skills, and subagents (paid plan or API required).",
       },
       {
         slug: "opencode",
-        bestFor: "Open-source multi-provider freedom (200+ models)",
-        note: "MIT-licensed TUI, desktop, and mobile agent when you refuse to lock your CLI to a single model vendor.",
+        bestFor: "Open-source CLI and desktop app with 200+ models and free start",
+        note: "MIT-licensed TUI, desktop app (beta as of November 2026), and mobile companion with bundled free starter models, local Ollama, and Copilot or ChatGPT sign-in.",
       },
       {
-        slug: "gemini-cli",
-        bestFor: "Open-source CLI with 1M-token Gemini context",
-        note: "Strong Apache-2.0 alternative for sprawling repos that benefit from very large context windows.",
+        slug: "goose",
+        bestFor: "Apache-2.0 desktop app and Rust CLI for MCP workflows",
+        note: "Linux Foundation (AAIF) local agent spanning 15+ providers including Ollama and 70+ MCP extensions when you want desktop-plus-CLI parity beyond coding.",
+      },
+      {
+        slug: "qwen-code",
+        bestFor: "Multi-protocol CLI, desktop app, and IDE plugins (Apache-2.0)",
+        note: "Speaks OpenAI, Anthropic, Gemini, and Qwen APIs plus Ollama/vLLM, adding a desktop app, editor plugins, and Agent Arena head-to-heads (BYO key or Alibaba Cloud plan).",
       },
       {
         slug: "aider",
-        bestFor: "Deterministic Git-commit workflows with any LLM",
-        note: "Auto-commits every change cleanly and works reliably with cloud APIs or local Ollama/vLLM endpoints.",
+        bestFor: "Git-commit-per-edit terminal pair programming",
+        note: "Apache-2.0 Python CLI that auto-commits every change across cloud or local models; note that tagged PyPI releases paused after 0.86.2 in February 2026.",
       },
     ],
     notes: {
       "claude-code":
-        "Choose Claude Code if you get better results from Claude on complex multi-file refactors or want mature skills/hooks/MCP ergonomics.",
+        "Closest first-party swap for both Codex CLI and codex app if you prefer Claude models: ships a terminal CLI, desktop app, IDE extensions, and web sessions with mature hooks, skills, and subagents, though it is closed source and requires a paid Claude plan or API billing.",
       opencode:
-        "Switch to OpenCode to mix OpenAI, Anthropic, Gemini, and local models inside one MIT-licensed CLI.",
-      "gemini-cli":
-        "Best swap when you want open-source terminal execution paired with Gemini's 1M context window.",
+        "Best open-source (MIT) swap when you want both a terminal TUI and a desktop app (beta as of November 2026) without vendor lock-in: covers 200+ providers, bundled free starter models, local Ollama, and ChatGPT or Copilot sign-in, trading away Codex CLI's OS sandbox and V1's built-in LSP.",
       aider:
-        "Cleaner Git history and easier scripting when you prefer explicit file context over autonomous shell loops.",
+        "Better fit than Codex CLI when you want explicit file selection and automatic Git commits per edit across cloud or local models (no OS sandbox). Check release status before adopting: tagged PyPI releases paused after 0.86.2 in February 2026, so newer model presets require installing from main or passing full provider/model names.",
+      "gemini-cli":
+        "Apache-2.0 terminal option with a 1M-token Gemini 3/2.5 window, Google Search grounding, and opt-in shadow-Git /restore checkpoints. Free consumer and Google AI Pro/Ultra access ended June 18, 2026 — it now requires a paid Gemini API key, Vertex AI, or Gemini Code Assist Standard/Enterprise (and is not tuned for Gemini 4).",
       crush:
-        "Strong option if you want to swap between OpenAI and local models mid-conversation with LSP diagnostics attached.",
+        "Terminal-only TUI (source-available FSL-1.1-MIT) worth picking over Codex CLI if you want mid-session provider swaps, auto-discovered local models, native LSP diagnostics, and broad OS reach (including Android and BSDs) rather than a desktop app.",
       goose:
-        "MCP-native open-source local agent (Agentic AI Foundation) when you want provider-neutral automation beyond coding.",
+        "Apache-2.0 Rust CLI and native desktop app under the Linux Foundation (AAIF) — a strong codex app alternative when you want local-first execution across 15+ cloud or Ollama providers and 70+ MCP extensions for tasks beyond pure coding.",
+      "qwen-code":
+        "Apache-2.0 agent with both a terminal CLI and a desktop app (plus VS Code, Zed, and JetBrains plugins), speaking OpenAI, Anthropic, Gemini, Qwen, and local Ollama/vLLM endpoints alongside Agent Arena head-to-heads. Note that the free Qwen OAuth tier ended April 15, 2026, so bring an API key, Alibaba Cloud plan, or local model.",
     },
+    faq: [
+      {
+        q: "What is the best alternative to the Codex desktop app (codex app)?",
+        a: "Four curated substitutes ship native desktop apps alongside their CLIs: OpenCode (MIT, desktop app labeled beta as of November 2026, 200+ model providers), Goose (Apache-2.0 Rust CLI and desktop app under the Linux Foundation AAIF with 70+ MCP extensions), Qwen Code (Apache-2.0 CLI, desktop app, and IDE plugins across four API protocols), and Claude Code (closed-source CLI, desktop app, IDE, and web for paid Claude plans). Pick OpenCode or Goose for open-source model freedom, or Claude Code if you want Anthropic's first-party desktop-and-terminal stack.",
+      },
+      {
+        q: "Which Codex CLI alternative is genuinely free without a paid ChatGPT plan?",
+        a: "OpenCode is the only open-source substitute on this list that lets you start coding at zero model cost out of the box: its MIT client includes bundled free starter models with no account, works with local Ollama models, and can also reuse an existing GitHub Copilot subscription. By contrast, Codex CLI requires a paid ChatGPT plan or an OpenAI API key (ChatGPT Free and Go cover GPT-6 Luna in the desktop app only as of November 2026), Qwen Code ended its free Qwen OAuth quota on April 15, 2026, and Gemini CLI ended free consumer access on June 18, 2026.",
+      },
+      {
+        q: "Which Codex CLI alternatives run local models with Ollama or LM Studio?",
+        a: "Codex CLI itself can point at Ollama or LM Studio via its --oss flag, but five of its alternatives are built provider-agnostic from the ground up: OpenCode, Goose, Qwen Code (Ollama and vLLM), Aider (Ollama, LM Studio, or any OpenAI-compatible endpoint), and Crush (auto-discovering Ollama, LM Studio, llama.cpp, omlx, and LiteLLM). Skip Claude Code and Gemini CLI if local weights are a hard requirement — both are tied to their vendor's hosted models.",
+      },
+      {
+        q: "What do you give up in sandboxing when switching away from Codex CLI?",
+        a: "Codex CLI isolates shell commands at the OS level — Seatbelt on macOS, bubblewrap on Linux and WSL2, and MXC on Windows — with outbound network disabled by default and writes confined to trusted workspaces. Most alternatives trade that kernel sandbox for permission prompts, read-only plan modes, or rollback tools: OpenCode, Goose, and Aider execute commands directly under your user account (Gemini CLI adds opt-in shadow-Git /restore checkpoints, and Qwen Code documents a built-in sandbox mode), so isolate untrusted repos in a container or VM before running an unsandboxed agent.",
+      },
+    ],
   },
 
   "lm-studio": {
