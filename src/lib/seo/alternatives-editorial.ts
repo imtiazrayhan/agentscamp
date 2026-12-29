@@ -415,44 +415,71 @@ export const ALTERNATIVES_EDITORIAL: Record<string, AlternativesEditorial> = {
   },
 
   opencode: {
+    description:
+      "7 OpenCode alternatives: free open-source local agents (Goose, Aider, Qwen Code, Codex CLI), Crush for LSP, and first-party Claude Code & Gemini CLI.",
     whySwitch:
-      "OpenCode stands out for supporting 200+ model providers under an MIT license across TUI, desktop, and mobile, but some teams prefer Anthropic's or OpenAI's first-party harness tuning, Git-native auto-commits, built-in sandboxing, or an AI-native terminal.",
+      "OpenCode 2 combines MIT licensing with 200+ model providers, bundled free starter models, and auto-detected local Ollama across TUI, desktop, and mobile — but two concrete V2 trade-offs drive developers to compare substitutes. OpenCode 2 dropped V1's built-in language-server (LSP) tools and diagnostics (telling teams to run project lint or typecheck commands instead), and its commands execute under your user account with no built-in OS sandbox. Teams also look elsewhere when they want Anthropic's or OpenAI's first-party harness tuning, commit-per-edit Git workflows, or an Apache-2.0 desktop-and-CLI agent built around broad MCP extensions.",
     picks: [
       {
-        slug: "claude-code",
-        bestFor: "Deepest Anthropic model tuning, hooks, and subagents",
-        note: "First-party harness for Claude models with mature permissions, checkpoints, skills, and multi-agent workflows.",
-      },
-      {
-        slug: "codex-cli",
-        bestFor: "OpenAI models with built-in OS sandboxing",
-        note: "Pairs OpenAI's coding models with two-layer command approval and local execution sandboxing.",
-      },
-      {
-        slug: "aider",
-        bestFor: "Scriptable Git-first pair programming",
-        note: "Mature Apache-2.0 CLI that maps repos with tree-sitter and creates clean, atomic Git commits per edit.",
+        slug: "goose",
+        bestFor: "Free Apache-2.0 desktop, CLI, and API agent with local models",
+        note: "Linux Foundation (AAIF) local agent spanning 15+ providers (including Ollama) and 70+ MCP extensions for coding and non-code automation.",
       },
       {
         slug: "crush",
-        bestFor: "Mid-session model switching with LSP context",
-        note: "Charm's polished TUI lets you swap cloud and local models mid-thread while keeping LSP diagnostics attached.",
+        bestFor: "Restoring built-in LSP context and mid-session model swaps",
+        note: "Charm's terminal TUI keeps built-in LSP context attached and auto-discovers local models (free to use; source-available FSL-1.1-MIT).",
+      },
+      {
+        slug: "codex-cli",
+        bestFor: "On-by-default OS command sandboxing (Apache-2.0)",
+        note: "OpenAI's Apache-2.0 Rust CLI isolates commands with Seatbelt, bubblewrap, or MXC and network off by default (paid ChatGPT plan or API key for hosted OpenAI models; local weights via --oss).",
+      },
+      {
+        slug: "claude-code",
+        bestFor: "First-party Anthropic harness tuning, hooks, and subagents",
+        note: "Closed-source CLI, IDE, desktop, and web stack tuned specifically for Claude models with mature permissions, skills, and an opt-in /sandbox mode (paid plan or API required).",
+      },
+      {
+        slug: "aider",
+        bestFor: "Deterministic Git-commit-per-edit pair programming",
+        note: "Apache-2.0 terminal tool with repository maps and /undo commit rollback across cloud or local models (tagged PyPI releases paused after February 2026).",
       },
     ],
     notes: {
       "claude-code":
-        "Switch when you standardize on Claude models and want Anthropic's first-party hooks, skills, and subagent orchestration rather than multi-provider flexibility.",
+        "Switch when your team already pays for Claude plans or Anthropic API/cloud billing and values first-party hooks, skills, subagents, opt-in /sandbox isolation, and IDE/web surfaces over MIT licensing — note there is no free tier and no local-model mode.",
       "codex-cli":
-        "Better default if you run OpenAI models and want opinionated sandboxed shell execution out of the box.",
+        "Strongest upgrade if OpenCode 2's lack of OS sandboxing is your blocker: OpenAI's Apache-2.0 Rust CLI wraps commands in Seatbelt (macOS), bubblewrap (Linux/WSL2), or MXC (Windows) with network off by default and two-layer approvals. The harness is free and runs local Ollama or LM Studio weights via --oss; hosted OpenAI model access requires a paid ChatGPT plan or OPENAI_API_KEY (Free/Go cover desktop GPT-6 Luna only).",
       "gemini-cli":
-        "Strong choice when large 1M-token context windows and Apache-2.0 open-source licensing with Gemini models matter most.",
+        "Apache-2.0 terminal agent for Google Cloud shops that want Gemini 3/2.5's 1M-token context, Google Search grounding, and opt-in shadow-Git /restore checkpoints. Do not pick it expecting a free tier: while the codebase is open source, consumer and Google AI Pro/Ultra access ended June 18, 2026, leaving paid Gemini API keys, Vertex AI, and Gemini Code Assist Standard/Enterprise (and Google notes it is not tuned for Gemini 4).",
       aider:
-        "Prefer Aider for deterministic, Git-commit-per-change editing loops and CI/headless scripting without a heavy TUI.",
+        "Free Apache-2.0 terminal pair programmer that maps your repo, auto-commits every edit for clean /undo rollback, and runs any API key or local Ollama/LM Studio model (no OS sandbox). Factor in its paused 2026 release cadence: the last PyPI release was 0.86.2 in February 2026, so newer model presets require installing from main or passing explicit provider/model IDs.",
       crush:
-        "Closest TUI feel to OpenCode, adding native LSP integration and instant mid-session provider swaps (source-available FSL-1.1-MIT).",
+        "Closest terminal TUI to OpenCode (continuing the archived opencode-ai/opencode lineage, not Anomaly's anomalyco/opencode) and the direct swap if you miss built-in LSP context. Free with BYOK or auto-discovered local models (Ollama, LM Studio, llama.cpp), adds mid-session provider switching, .claude/skills reading, and Android/BSD binaries — trade-off is source-available FSL-1.1-MIT licensing until each release converts to MIT after two years.",
       "qwen-code":
-        "Apache-2.0 alternative supporting Qwen, OpenAI, Anthropic, Gemini, and local models across terminal, IDE, and desktop.",
+        "Apache-2.0 agent covering CLI, desktop, VS Code/Zed/JetBrains plugins, and chat channels across four API protocols (OpenAI, Anthropic, Gemini, Qwen) plus Ollama/vLLM, with LSP, sandbox mode, and Agent Arena. Its free Qwen OAuth quota ended April 15, 2026, so bring an API key, an Alibaba Cloud plan, or local weights.",
+      goose:
+        "Free Apache-2.0 local agent stewarded by the Linux Foundation's Agentic AI Foundation (originally Block), shipping a native desktop app, Rust CLI, and API across 15+ providers (including Ollama, Bedrock, Azure, and OpenRouter) and 70+ MCP extensions. Strong open-source alternative when you want one harness for both coding and non-code automation under vendor-neutral governance, though it is broader than a code-only TUI — keep MCP extension scopes tight and work on a version-controlled branch.",
     },
+    faq: [
+      {
+        q: "Which OpenCode alternatives are actually free and open source with local models?",
+        a: "Four Apache-2.0 (OSI open-source) substitutes run at zero harness cost with local models or your own API keys: Goose (desktop, Rust CLI, and API across 15+ providers including Ollama), Aider (terminal CLI for Ollama/LM Studio, though tagged PyPI releases paused after 0.86.2 in February 2026), Qwen Code (CLI/desktop/IDE for Ollama and vLLM; its free Qwen OAuth quota ended April 15, 2026), and Codex CLI (Rust CLI supporting local Ollama or LM Studio via --oss; its paid ChatGPT plan or OPENAI_API_KEY requirement applies to hosted OpenAI model access). Crush is also a free harness for BYOK and auto-discovered local models (plus optional Hyper free credits as of September 2026), but uses source-available FSL-1.1-MIT licensing until each release converts to MIT after two years. Gemini CLI is Apache-2.0 open source as well, but it is Gemini-only (no local-model mode) and requires paid hosted access (Gemini API key, Vertex AI, or Gemini Code Assist Standard/Enterprise) after consumer free access ended June 18, 2026. Claude Code is closed-source, paid-only, and tied to hosted Claude models.",
+      },
+      {
+        q: "Which OpenCode alternative restores built-in LSP support after OpenCode 2 removed it?",
+        a: "OpenCode 2 keeps lsp config keys for compatibility but no longer runs language servers, exposes LSP tools, or generates LSP diagnostics, directing developers to project lint and typecheck commands instead. Among its curated alternatives, Crush (Charm's TUI continuing the archived opencode-ai/opencode codebase) keeps built-in LSP context attached alongside mid-session model switching under FSL-1.1-MIT, and Qwen Code (Apache-2.0) also documents LSP support. If you prefer staying on OpenCode 2, pairing it with an external LSP MCP server such as Serena adds symbol-level navigation and refactoring.",
+      },
+      {
+        q: "Which OpenCode alternative adds built-in OS-level command sandboxing?",
+        a: "Codex CLI is the primary swap for on-by-default kernel-level isolation. While OpenCode 2 and Aider execute shell commands under your user account without an OS sandbox, Codex CLI enforces OS sandboxing by default — Seatbelt on macOS, bubblewrap on Linux and WSL2, and MXC on Windows — blocking outbound network access and limiting writes to trusted workspaces alongside explicit approval policies (on-request, never, or --approve-for-me). Claude Code relies on permission rules and hooks by default but provides an opt-in OS sandbox via /sandbox (Seatbelt on macOS, bubblewrap on Linux and WSL2) that still respects permission rules unless auto-allow is enabled. Qwen Code also documents a built-in sandbox mode.",
+      },
+      {
+        q: "How do Goose, Aider, and Qwen Code compare as multi-provider Apache-2.0 OpenCode replacements?",
+        a: "All three are Apache-2.0 harnesses built around multi-provider APIs and local models (whereas Apache-2.0 Codex CLI is OpenAI-first with --oss as a local option), and they fit distinct workflows. Pick Goose for neutral Linux Foundation (AAIF) governance, a native desktop app alongside a Rust CLI and API, and 70+ MCP extensions covering coding and general automation. Pick Qwen Code for the broadest editor and surface reach (CLI, desktop, VS Code, Zed, JetBrains, chat channels) plus multi-protocol OpenAI/Anthropic/Gemini/Qwen APIs and Agent Arena. Pick Aider if you prefer a minimal, deterministic Git-commit-per-edit terminal loop and do not mind its paused 2026 tagged release cadence.",
+      },
+    ],
   },
 
   unsloth: {
