@@ -50,13 +50,13 @@ export const CALCULATORS: CalculatorMeta[] = [
   {
     slug: "claude-plan-picker",
     href: "/calculators/claude-plan-picker",
-    title: "Claude Plan & Pricing Recommender",
+    title: "Claude Plan & Cost Calculator",
     shortTitle: "Claude Plan Picker",
     description:
-      "Find the right Anthropic Claude plan (Free, Pro, Max, Ultra, Team Standard/Premium, or Enterprise) from your team size, Claude Code needs, and usage intensity.",
+      "Compare monthly Claude costs for Free, Pro, Max, Ultra, Team and Enterprise. Enter API spend and seat counts to see usable credits and savings.",
     guideHref: "/guides/getting-started/claude-plans-compared-2026",
     guideTitle: "Claude Plans Compared",
-    updated: "2026-12-14",
+    updated: "2026-12-29",
     badge: "Solo, Team & Enterprise",
   },
   {

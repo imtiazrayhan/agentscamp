@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { CalculatorShell } from "@/components/calculators/CalculatorShell";
-import { ClaudePlanPicker } from "@/components/content/GuideWidget";
+import { ClaudePlanPicker } from "@/components/calculators/ClaudePlanPicker";
 import { CALCULATORS } from "@/lib/calculators/data";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import type { FaqEntry } from "@/lib/content/types";
@@ -8,24 +8,27 @@ import type { FaqEntry } from "@/lib/content/types";
 const meta = CALCULATORS.find((c) => c.slug === "claude-plan-picker")!;
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Claude Plan & Pricing Picker",
-  description:
-    "Pick the right Claude subscription (Free, Pro, Max, Ultra, Team Standard/Premium, or Enterprise) from team size, Claude Code usage, and billing cycle.",
+  title: meta.title,
+  description: meta.description,
   path: meta.href,
 });
 
 const FAQ: FaqEntry[] = [
   {
-    q: "When should a solo developer move from Claude Pro to Max or Ultra?",
-    a: "Stay on Pro ($17/mo annual or $20/mo monthly) if you only occasionally hit 5-hour caps. Move to Max ($100/mo) once daily Claude Code or Cowork sessions regularly trigger rate limits, and Ultra ($200/mo) if you run parallel all-day agent sessions.",
+    q: "When does Max cost less than Claude Pro?",
+    a: "With claimed credits and equal extra charges, monthly Pro and Max tie at $80 of eligible API spend. Max wins from $80.01, or $83.34 against the $200 annual Pro plan. At $200 of eligible spend, Max and Ultra tie. A charge that does not qualify adds the same amount to every plan.",
   },
   {
-    q: "Can a Claude Team workspace mix Standard and Premium seats?",
-    a: "Yes. Teams of 2–150 people can assign Standard seats ($20/seat/mo annual) to occasional users and Premium seats ($100/seat/mo annual) only to daily Claude Code power users.",
+    q: "Which API charges should I enter?",
+    a: "Use the amount before credits in the linked Console organization. Include direct API traffic and self-run claude -p or Agent SDK requests authenticated with that organization’s API key. Put separately billed Claude Code GitHub Action runs, interactive Code and third-party cloud purchases under excluded charges. Leave out work covered by your subscription.",
   },
   {
-    q: "Does this picker reflect annual vs. monthly billing differences?",
-    a: "Yes. Annual billing discounts apply to Pro and Team seats, while Max and Ultra are billed monthly only and Enterprise is billed annually with a 20-seat self-serve minimum.",
+    q: "How do I compare Team and Enterprise?",
+    a: "Enter the number of Standard and Premium seats. Team supports 2–150 seats and shares up to $500 in monthly API credits. For self-serve Enterprise, edit the sample usage rates to reflect what those same people would spend on Claude apps at API rates. Enterprise charges for at least 20 seats plus usage. Choose Enterprise if you need its controls even when Team costs less.",
+  },
+  {
+    q: "How does the picker suggest a plan?",
+    a: "It compares monthly totals for plans that fit your choices. Occasional chat can start on Free, everyday work or Claude Code on Pro, heavy coding on Max and parallel all-day use on Ultra. These are starting points. Actual limits depend on your workload. Annual fees are divided by 12 and the estimate assumes a full month with the same spending on each plan.",
   },
 ];
 
@@ -33,11 +36,11 @@ export default function ClaudePlanPickerPage() {
   return (
     <CalculatorShell
       meta={meta}
-      heading="Claude Plan & Pricing Picker"
-      lead="Answer up to three quick questions about team size, Claude Code usage, and daily intensity to see the lowest-cost Anthropic plan that fits without constant rate limits."
+      heading="Claude Plan & Cost Calculator"
+      lead="Compare Claude plans using your API bill, workload and seat mix. See which credits you can use and what you’d pay each month."
       faq={FAQ}
     >
-      <ClaudePlanPicker syncUrl standalone />
+      <ClaudePlanPicker standalone />
     </CalculatorShell>
   );
 }

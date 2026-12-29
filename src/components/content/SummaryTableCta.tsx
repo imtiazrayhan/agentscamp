@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ClaudeEstimateLink } from "@/components/calculators/ClaudePlanPicker";
 import { ArrowRight, ArrowUpRight, Calculator } from "lucide-react";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { DigestSignup } from "@/components/sections/DigestSignup";
@@ -76,7 +77,7 @@ const TABLE_CTA_BY_SLUG: Record<string, CalcCtaConfig> = {
   },
   "claude-design-vs-figma-make": {
     eyebrow: "Free calculators",
-    copy: "Match your team's seat mix and usage tier in four clicks.",
+    copy: "Compare monthly costs for your mix of Standard and Premium seats.",
     primary: { label: "Claude plan picker", href: "/calculators/claude-plan-picker" },
     secondary: { label: "All calculators", href: "/calculators" },
   },
@@ -88,7 +89,7 @@ const TABLE_CTA_BY_SLUG: Record<string, CalcCtaConfig> = {
   },
   "claude-plans-compared-2026": {
     eyebrow: "Free calculators",
-    copy: "Share a URL-synced plan pick or compare against direct API cost.",
+    copy: "Open the picker with your figures or estimate costs from token counts.",
     primary: { label: "Standalone plan picker", href: "/calculators/claude-plan-picker" },
     secondary: { label: "Compare API cost", href: "/calculators/llm-api-cost" },
   },
@@ -125,6 +126,7 @@ export function SummaryTableCta({
       : (campaign.label ?? "From our network");
   const showAdvertiseLink = campaign.href !== "/sponsor";
   const external = isExternalHref(campaign.href);
+  const PrimaryLink = slug === "claude-plans-compared-2026" ? ClaudeEstimateLink : Link;
 
   return (
     <aside
@@ -144,13 +146,13 @@ export function SummaryTableCta({
             {config.copy}
           </p>
           <div className="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
-            <Link
+            <PrimaryLink
               href={config.primary.href}
               className="inline-flex items-center gap-1 font-medium text-primary underline-offset-2 hover:underline"
             >
               {config.primary.label}
               <ArrowRight className="size-3 shrink-0" aria-hidden />
-            </Link>
+            </PrimaryLink>
             {config.secondary && (
               <Link
                 href={config.secondary.href}
