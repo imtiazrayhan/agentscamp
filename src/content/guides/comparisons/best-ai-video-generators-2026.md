@@ -5,7 +5,7 @@ seoTitle: "Best AI Video Generators in 2026: Compared by Job"
 seoDescription: "Dec 2026 AI video generators compared: Higgsfield (multi-model studio), Kling 4.5 (45 s), FLUX 3.1 Video (8 refs, 4K), Runway, Veo 3.1, Luma, Pika & Wan."
 author: "Imtiaz Rayhan"
 date: 2026-10-18
-updated: 2026-12-17
+updated: 2026-12-28
 reviewed: 2026-12-15
 freshness: "tier1"
 color: "green"
@@ -82,6 +82,9 @@ sources:
   - title: "Welcome to the new Pika"
     url: "https://pika.art/blog/welcome-to-the-new-pika"
     publisher: "Pika"
+  - title: "Pika MCP for ChatGPT, Claude and Codex"
+    url: "https://pika.art/mcp"
+    publisher: "Pika"
   - title: "ChatCut Models"
     url: "https://chatcut.io/models"
     publisher: "ChatCut"
@@ -115,7 +118,7 @@ Also separate **multi-model studios** ([Higgsfield](https://higgsfield.ai/), [Ru
 | **Google Gemini Omni Flash** | `gemini-omni-1.1-flash` (Aug 27, 2026) | Extend to 40 s; 4K upscaled | Yes | Yes (subject refs + multi-turn edit) | Gemini API | Same terms; SynthID on all API videos |
 | [Luma](/tools/luma) | Luma Agents + Ray3.2 & hosted Veo/Kling/Seedance | 5–10 s; Modify Video 20 s; 1080p; **16-bit EXR** | No on Ray3.2 *(hosted audio models available)* | Yes (up to 16 keyframes) | API + Luma MCP (Nov 2026) | Customer retains full output ownership |
 | **Hailuo / MiniMax H3** | MiniMax H3 & H3 Max *(open weights Aug 3, 2026)* | 5–15 s; up to 2K | Yes (32 kHz stereo, 11 languages) | Up to 9 images, 3 videos, 3 audio | API + open weights | Open-weight licence **excludes US, EU, UK, Korea** + requires attribution |
-| **Pika** | New Pika + Pika 2.5 + 100+ hosted models | 30 s multi-shot | Yes (app level) | Up to 50 characters/props/styles | API Club (100+ models) | Commercial use gated to eligible paid plans |
+| **Pika** | New Pika + Pika 2.5 + 100+ hosted models | 30 s multi-shot | Yes (app level) | Up to 50 characters/props/styles | API Club (100+ models), OAuth MCP, ChatGPT plugin | Commercial use gated to eligible paid plans |
 | [ChatCut](https://chatcut.io) | Timeline hosting Seedance 2.5, Kling 4.5 Preview & 4.0, MiniMax H3, Gemini Omni | 45 s (Kling 4.5 Preview, HappyWan); native 4K (Seedance 2.5 / Kling 4.0) | Per model | Up to 30 img / 10 vid / 10 audio (Seedance) | MCP server (no public REST API) | Commercial allowed; you own exports; no training on user media |
 | **Wan (Alibaba)** | Open: Wan2.2 / Wan-Animate-2; API: Wan3.0 | Open 5 s @ 720p; Wan3.0 30 s @ 1080p | Open: no; Wan3.0: yes | Yes | Self-host (`Wan2.2`) or Model Studio (`Wan3.0`) | Open weights: **Apache-2.0** (no output rights claimed) |
 
@@ -155,7 +158,7 @@ For agent-driven editing, ChatCut Desktop registers a local MCP server with [Cla
 
 ### Pika: guided creative apps over 100+ models
 
-Pika relaunched in September 2026 around guided creative apps over 100+ hosted models, with multi-shot 30-second Video Studio (up to 50 character/prop/style references) and an API Club reseller endpoint. Commercial rights stay gated behind eligible paid tiers.
+Pika relaunched in September 2026 around guided creative apps over 100+ hosted models, with multi-shot 30-second Video Studio (up to 50 character/prop/style references) and an API Club reseller endpoint. Alongside API Club, Pika offers a hosted OAuth MCP server (`https://mcp.pika.art/mcp`, [setup guide](https://pika.art/mcp)) for Claude and Codex—no API key required, using your Pika credit balance with a price preview before generating—and an official ChatGPT plugin. Commercial rights stay gated behind eligible paid tiers.
 
 **Pick it** for non-specialist marketers who prefer guided ad templates over manual camera settings. **Skip it** for custom backend pipelines with strict enterprise IP contracts.
 
