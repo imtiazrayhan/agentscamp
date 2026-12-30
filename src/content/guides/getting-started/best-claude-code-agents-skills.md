@@ -85,7 +85,7 @@ The library's real value isn't static templates — it's working examples of [th
 
 ## Continue exploring
 
-- [The Best Claude Skills to Install in 2026](/guides/skills/best-claude-skills-2026) — A skills-only tour of the AgentsCamp library — the Claude Code skills that earn a permanent slot, organized by the job they do.
+- [The Best Claude Skills to Install in 2027](/guides/skills/best-claude-skills-2026) — A skills-only tour of the AgentsCamp library — the Claude Code skills that earn a permanent slot, organized by the job they do.
 - [How to Install Claude Skills](/guides/skills/how-to-install-claude-skills) — Every way to install Claude skills: manual copy, the agentscamp CLI, GitHub repos, plugins, team distribution, and uploading to claude.ai.
 - [system-architect](/agents/core-development/system-architect) — Use this agent for high-level system design — service boundaries, data flow, scaling, trade-offs.
 - [CLI Tooling Engineer](/agents/developer-tools/cli-tooling-engineer) — Design or build a command-line tool with clean subcommands, flags, `--help` UX, exit codes, machine-readable `--json` output, and config precedence.

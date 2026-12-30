@@ -353,6 +353,6 @@ Follow [Anthropic's May 2026 browser-use benchmarks](https://claude.com/resource
 ## Continue exploring
 
 - [How Computer-Use Agents Work: Vision, Actions, and Safety Loops](/guides/concepts/how-computer-use-agents-work) — Foundational mechanics of perception, action spaces, and desktop control loops.
-- [Browser Agents Compared (2026): Playwright MCP vs Stagehand vs Browser-Use vs Skyvern](/guides/comparisons/browser-agents-compared-2026) — Choosing the right browser automation library for your stack.
+- [Browser Agents Compared (2027): Playwright MCP vs Stagehand vs Browser-Use vs Skyvern](/guides/comparisons/browser-agents-compared-2026) — Choosing the right browser automation library for your stack.
 - [CaMeL and Dual-LLM Architectures: Structural Prompt-Injection Defense for Tool-Using Agents](/guides/ai-safety/camel-dual-llm-prompt-injection-defense) — Enforcing control-flow and capability isolation against indirect prompt injection.
 - [Sandboxing AI-Generated Code: Containers, MicroVMs, and Egress Controls](/guides/advanced/sandboxing-ai-generated-code) — Hardening ephemeral containers and microVMs for untrusted execution.

@@ -83,7 +83,7 @@ Pick Browserbase when your agent genuinely needs to **operate** live web apps �
 
 - **Skip it for read-only retrieval:** if your agent only searches and reads public pages, dedicated [web-data APIs](/guides/concepts/web-data-for-ai-agents) (`Exa`, `Firecrawl`, `Tavily`, `Jina Reader`) are faster and cheaper than running full browsers.
 - **Use local Chromium or [Playwright MCP](/tools/playwright-mcp)** for low-volume developer workflows and CI tests on your own machine where stealth proxies and session replay are unnecessary.
-- **Compare full browser-agent stacks** — including [Browser Use](/tools/browser-use) and [Stagehand](/tools/stagehand) — in [Browser Agents Compared (2026)](/guides/comparisons/browser-agents-compared-2026).
+- **Compare full browser-agent stacks** — including [Browser Use](/tools/browser-use) and [Stagehand](/tools/stagehand) — in [Browser Agents Compared (2027)](/guides/comparisons/browser-agents-compared-2026).
 
 ## Good to know
 

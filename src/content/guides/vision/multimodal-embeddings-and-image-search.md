@@ -90,14 +90,14 @@ query = vo.multimodal_embed(
 
 If you need to self-host, fine-tune, or avoid per-call costs, reach for the open families — **SigLIP 2**, **Jina CLIP v2**, or **Nomic Embed Vision**. They're CLIP-lineage, run on your own GPUs, and are fine-tunable on a domain corpus. Check the licence before you ship: SigLIP 2 and Nomic Embed Vision v1.5 are Apache-2.0, while the Jina CLIP v2 weights are CC BY-NC 4.0, so commercial use needs Jina's API or a separate licence.
 
-The durable selection advice is the same as for text models: dimensionality, language coverage, max image resolution, and cost-per-item matter, but **none of it substitutes for benchmarking on your own data**. See [choosing an embedding model in 2026](/guides/concepts/choosing-embeddings-2026) for the framework — it applies to multimodal too.
+The durable selection advice is the same as for text models: dimensionality, language coverage, max image resolution, and cost-per-item matter, but **none of it substitutes for benchmarking on your own data**. See [choosing an embedding model in 2027](/guides/concepts/choosing-embeddings-2026) for the framework — it applies to multimodal too.
 
 ## Building the search: embed, store, query
 
 The pipeline is deliberately boring, which is good.
 
 1. **Embed at ingest.** Run every image through the model once and store the vector alongside an ID and metadata (source URL, dimensions, tags, timestamp). With an API model, batch the calls; with an open model, run it on a GPU.
-2. **Store the vectors in a vector DB.** One vector per image is the default. The index doesn't know or care that these came from pixels — it just does approximate nearest-neighbor (ANN) search. Use a managed store like [Pinecone](/tools/pinecone) or pgvector on Postgres; the [best vector database in 2026](/guides/database/best-vector-database-2026) guide compares the trade-offs.
+2. **Store the vectors in a vector DB.** One vector per image is the default. The index doesn't know or care that these came from pixels — it just does approximate nearest-neighbor (ANN) search. Use a managed store like [Pinecone](/tools/pinecone) or pgvector on Postgres; the [best vector database in 2027](/guides/database/best-vector-database-2026) guide compares the trade-offs.
 3. **Query with the *same* model.** This is non-negotiable. A text query embedded by a different model than the one that embedded your images lives in a different space, and similarity scores become meaningless. One model, both sides.
 4. **Return nearest neighbors,** then optionally filter on metadata (date, category, license) and paginate.
 

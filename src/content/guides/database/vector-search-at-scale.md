@@ -54,7 +54,7 @@ keywords:
 
 **Vector search at scale is a three-way trade-off between recall, latency, and memory — you can tune any two, and the third moves.** At a few hundred thousand vectors almost any approach works. At tens of millions to billions, the choices you make about the approximate nearest neighbour (ANN) index, quantization, and sharding decide whether queries return in 10ms or 10s, and whether a replica costs tens of dollars per month or thousands.
 
-This guide is about the engineering past the toy demo: how to keep recall high while keeping latency and the RAM bill bounded. For picking the [vector database](/glossary/vector-database) engine itself, see [Best Vector Database 2026](/guides/database/best-vector-database-2026).
+This guide is about the engineering past the toy demo: how to keep recall high while keeping latency and the RAM bill bounded. For picking the [vector database](/glossary/vector-database) engine itself, see [Best Vector Database 2027](/guides/database/best-vector-database-2026).
 
 ## The recall–latency–memory triangle
 
@@ -100,7 +100,7 @@ The pattern that makes aggressive quantization safe is **two-stage rescoring**: 
 
 ## Dimensions and the embedding model's cost lever
 
-Memory and per-query distance math scale **linearly with dimension**. A 768-dim model is roughly half the footprint and compute of a 1536-dim one. Before reaching for bigger machines, ask whether you need every dimension — many 2026 [embedding](/glossary/embedding) models support Matryoshka truncation, letting you shorten dimensions and re-measure recall. Choosing the model is itself a cost decision; see [Choosing Embeddings 2026](/guides/concepts/choosing-embeddings-2026).
+Memory and per-query distance math scale **linearly with dimension**. A 768-dim model is roughly half the footprint and compute of a 1536-dim one. Before reaching for bigger machines, ask whether you need every dimension — many 2026 [embedding](/glossary/embedding) models support Matryoshka truncation, letting you shorten dimensions and re-measure recall. Choosing the model is itself a cost decision; see [Choosing Embeddings 2027](/guides/concepts/choosing-embeddings-2026).
 
 ## Filtered search: where pipelines quietly break
 

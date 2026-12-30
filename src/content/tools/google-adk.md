@@ -85,7 +85,7 @@ adk web               # local development UI
 adk deploy cloud_run --with_ui my_agent
 ```
 
-Keep agent definitions in your repo so they are reviewable and testable, then deploy the same code to a managed runtime. See [Agent Frameworks in 2026](/guides/concepts/agent-frameworks-2026) for where ADK fits among the alternatives.
+Keep agent definitions in your repo so they are reviewable and testable, then deploy the same code to a managed runtime. See [Agent Frameworks in 2027](/guides/concepts/agent-frameworks-2026) for where ADK fits among the alternatives.
 
 > [!TIP]
 > To benchmark another model, swap the `model` argument and leave the agent alone: `LiteLlm(model="openai/gpt-4o")` from `google.adk.models.lite_llm` for LiteLLM-supported providers, or `AnthropicLlm(model="claude-sonnet-4-6")` from `google.adk.models.anthropic_llm` for the Anthropic API.

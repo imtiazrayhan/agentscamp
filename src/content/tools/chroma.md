@@ -73,7 +73,7 @@ res = docs.query(
 To move the same code to a server, start one with `chroma run --path ./chroma` and swap the client for `chromadb.HttpClient()`. For Chroma Cloud, set `CHROMA_API_KEY`, `CHROMA_TENANT` and `CHROMA_DATABASE` and call `chromadb.CloudClient()` with no arguments.
 
 > [!TIP]
-> The default embedding model is convenient for prototyping. For production retrieval, pick a retrieval-tuned model on purpose (see [Choosing Embeddings in 2026](/guides/concepts/choosing-embeddings-2026)). Switching models later means re-embedding and re-adding every document.
+> The default embedding model is convenient for prototyping. For production retrieval, pick a retrieval-tuned model on purpose (see [Choosing Embeddings in 2027](/guides/concepts/choosing-embeddings-2026)). Switching models later means re-embedding and re-adding every document.
 
 ## Pricing
 
@@ -95,4 +95,4 @@ Usage rates, as of November 2026, are $2.50 per GiB written, $0.33 per GiB store
 
 **Local and Cloud are not feature-identical.** If your retrieval design depends on hybrid search with sparse vectors, plan for Chroma Cloud or handle the keyword side yourself.
 
-Among alternatives, [LanceDB](/tools/lancedb) is also embedded but keeps its indexes on disk or object storage, so it is the usual next step when a dataset outgrows RAM. [Qdrant](/tools/qdrant) is a dedicated server with built-in hybrid search and quantization, for when you want an always-on service you operate. [pgvector](/tools/pgvector) fits when your data already lives in Postgres and you want vectors next to it. [Best Vector Database in 2026](/guides/database/best-vector-database-2026) compares where each fits.
+Among alternatives, [LanceDB](/tools/lancedb) is also embedded but keeps its indexes on disk or object storage, so it is the usual next step when a dataset outgrows RAM. [Qdrant](/tools/qdrant) is a dedicated server with built-in hybrid search and quantization, for when you want an always-on service you operate. [pgvector](/tools/pgvector) fits when your data already lives in Postgres and you want vectors next to it. [Best Vector Database in 2027](/guides/database/best-vector-database-2026) compares where each fits.

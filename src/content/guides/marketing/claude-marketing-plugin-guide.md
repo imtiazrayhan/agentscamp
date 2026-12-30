@@ -128,4 +128,4 @@ The plugin assumes you already have a brand guide and finished assets. The marke
 - **[content-repurposer](/skills/marketing/content-repurposer)** turns a finished piece into channel-specific cuts. Anthropic's `draft-content` starts from a brief, not an existing asset, so the two chain: draft with theirs, repurpose with ours.
 - **[seo-content-brief-writer](/skills/marketing/seo-content-brief-writer)** produces the per-article brief that `seo-audit` does not: the audit finds gaps, the brief tells a writer what to do about one. The end-to-end flow is in [An SEO content workflow in Claude Code](/guides/marketing/seo-content-workflow-with-claude-code).
 
-Whatever Claude drafts still has to clear Google's quality bar; [Does AI-written content rank in 2026?](/guides/marketing/ai-content-and-search-2026) covers what Google actually says.
+Whatever Claude drafts still has to clear Google's quality bar; [Does AI-written content rank in 2027?](/guides/marketing/ai-content-and-search-2026) covers what Google actually says.

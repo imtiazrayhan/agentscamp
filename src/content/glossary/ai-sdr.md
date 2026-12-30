@@ -23,4 +23,4 @@ The autonomy behind the name varies enormously between vendors, and the marketin
 
 The useful evaluation question is not "is it agentic" but "which decisions does it make without a human, and what happens when it gets one wrong". Ask which step is autonomous, what the review gate is, and whether the claims in a generated email are grounded in something you can check.
 
-Where each product actually sits is in [the best AI sales tools in 2026](/guides/comparisons/best-ai-sales-tools-2026), and the workflow that wraps around them is in [Claude for sales teams](/guides/sales/claude-for-sales-teams).
+Where each product actually sits is in [the best AI sales tools in 2027](/guides/comparisons/best-ai-sales-tools-2026), and the workflow that wraps around them is in [Claude for sales teams](/guides/sales/claude-for-sales-teams).

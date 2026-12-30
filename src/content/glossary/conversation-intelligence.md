@@ -24,4 +24,4 @@ The distinction that matters in practice is between the transcript and everythin
 
 For a Claude user, the access surface is usually narrower than the product. Fireflies is listed in Anthropic's Connectors Directory with three tools covering the user and transcript reads, while its own documentation describes more, so check which surface you are actually getting before designing a workflow around it.
 
-Where these tools sit against the rest of the stack is in [the best AI sales tools in 2026](/guides/comparisons/best-ai-sales-tools-2026), and the workflow around them is in [Claude for sales teams](/guides/sales/claude-for-sales-teams).
+Where these tools sit against the rest of the stack is in [the best AI sales tools in 2027](/guides/comparisons/best-ai-sales-tools-2026), and the workflow around them is in [Claude for sales teams](/guides/sales/claude-for-sales-teams).

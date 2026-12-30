@@ -41,7 +41,7 @@ It is aimed at JavaScript/TypeScript engineers building production agents and AI
 
 ## In an AI-assisted workflow
 
-Scaffold a project, define an agent, and call it from your TypeScript app. See where it sits among peers in [Agent Frameworks in 2026](/guides/concepts/agent-frameworks-2026).
+Scaffold a project, define an agent, and call it from your TypeScript app. See where it sits among peers in [Agent Frameworks in 2027](/guides/concepts/agent-frameworks-2026).
 
 ```bash
 npm create mastra@latest

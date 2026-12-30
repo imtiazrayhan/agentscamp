@@ -58,7 +58,7 @@ related: ["guide:best-mcp-servers-2026", "guide:browser-agents-compared-2026", "
 
 Giving [Claude Code](/tools/claude-code) or [Cursor](/tools/cursor) eyes and hands in a browser over [Model Context Protocol (MCP)](/glossary/model-context-protocol) unlocks three completely different jobs: **automated E2E verification** on your own app, **deep DevTools runtime debugging** (console errors, network payloads, Core Web Vitals, memory leaks), and **external web extraction or vision RPA** on sites you do not control.
 
-No single server wins all three. Using a full local browser to scrape external documentation wastes turns and context tokens, while a Markdown scraper cannot click through your local checkout flow or inspect a failing React hydration trace. *(Building a standalone browser-agent app in code instead of plugging into a coding agent? See [Browser Agents Compared in 2026](/guides/comparisons/browser-agents-compared-2026).)*
+No single server wins all three. Using a full local browser to scrape external documentation wastes turns and context tokens, while a Markdown scraper cannot click through your local checkout flow or inspect a failing React hydration trace. *(Building a standalone browser-agent app in code instead of plugging into a coding agent? See [Browser Agents Compared in 2027](/guides/comparisons/browser-agents-compared-2026).)*
 
 ## Quick comparison
 
@@ -166,6 +166,6 @@ Three rules keep browser MCP setups fast and safe:
 
 ## Continue exploring
 
-- [Browser Agents Compared in 2026](/guides/comparisons/browser-agents-compared-2026) — When to build on Stagehand, Browser Use, Skyvern, or Browserbase in code.
+- [Browser Agents Compared in 2027](/guides/comparisons/browser-agents-compared-2026) — When to build on Stagehand, Browser Use, Skyvern, or Browserbase in code.
 - [Best Web Search APIs for AI Agents in 2027](/guides/comparisons/best-web-search-apis-for-ai-agents-2026) — Exa, Tavily, Brave, Firecrawl, Parallel, and Jina compared on latency, index ownership, and pricing.
 - [Best MCP Servers for Design, Frontend & Product](/guides/mcp/best-mcp-servers-for-design-frontend) — Pair browser verification with Figma MCP, Stitch, and Relume.

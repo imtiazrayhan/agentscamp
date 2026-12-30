@@ -79,4 +79,4 @@ Use `https://mcp.atlassian.com/v2/mcp` for new setups. The v1 endpoints (`https:
 
 **Governance.** It is a write-capable server with your organization's data behind it, so the habits in [Connecting and Governing MCP Servers](/guides/mcp/govern-mcp-servers) apply: least privilege, audit, and a review before anyone adds it to a shared project.
 
-If your team tracks work elsewhere, [Linear MCP](/tools/linear-mcp) is the hosted equivalent for Linear, [Notion MCP](/tools/notion-mcp) covers wiki-first teams, and the [GitHub MCP Server](/tools/github-mcp-server) handles repositories, issues and pull requests. See the [Atlassian MCP Server alternatives](/tools/atlassian-mcp/alternatives) or the [best MCP servers of 2026](/guides/mcp/best-mcp-servers-2026).
+If your team tracks work elsewhere, [Linear MCP](/tools/linear-mcp) is the hosted equivalent for Linear, [Notion MCP](/tools/notion-mcp) covers wiki-first teams, and the [GitHub MCP Server](/tools/github-mcp-server) handles repositories, issues and pull requests. See the [Atlassian MCP Server alternatives](/tools/atlassian-mcp/alternatives) or the [best MCP servers of 2027](/guides/mcp/best-mcp-servers-2026).

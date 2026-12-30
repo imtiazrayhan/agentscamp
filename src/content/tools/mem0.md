@@ -81,7 +81,7 @@ Self-hosting has no license fee, but every `add` costs an extraction call to you
 
 ## Good to know
 
-**The defaults are for demos.** A bare `Memory()` writes Qdrant data to `/tmp/qdrant` and history to `~/.mem0/history.db`, and calls OpenAI. Configure a real vector store before production; [Best Vector Database in 2026](/guides/database/best-vector-database-2026) helps you choose one.
+**The defaults are for demos.** A bare `Memory()` writes Qdrant data to `/tmp/qdrant` and history to `~/.mem0/history.db`, and calls OpenAI. Configure a real vector store before production; [Best Vector Database in 2027](/guides/database/best-vector-database-2026) helps you choose one.
 
 **Extraction is lossy and model-dependent.** What gets remembered depends on the extraction model's judgment. Test with your own conversations, and keep raw transcripts elsewhere if you need an audit trail.
 

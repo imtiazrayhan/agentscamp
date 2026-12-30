@@ -25,4 +25,4 @@ Across products the common jobs are the same: aggregate servers behind one endpo
 
 A gateway is not a registry. The official MCP Registry is a metadata catalog "intended to be consumed primarily by downstream aggregators," and it is in preview as of November 2026. An MCP gateway is also distinct from an [AI gateway](/glossary/ai-gateway), which governs app-to-model calls rather than agent-to-tool calls, though some vendors sell both.
 
-The options, from self-hosted open source to managed cloud services, are compared in [Best MCP Gateways in 2026](/guides/comparisons/best-mcp-gateways-2026).
+The options, from self-hosted open source to managed cloud services, are compared in [Best MCP Gateways in 2027](/guides/comparisons/best-mcp-gateways-2026).

@@ -53,7 +53,7 @@ docker run -p 6333:6333 -p 6334:6334 \
     qdrant/qdrant
 ```
 
-Then create a collection, upsert points with payloads, and run a filtered query. This follows Qdrant's quickstart; replace the four-number vectors with your embedding model's output (see [Choosing Embeddings in 2026](/guides/concepts/choosing-embeddings-2026)):
+Then create a collection, upsert points with payloads, and run a filtered query. This follows Qdrant's quickstart; replace the four-number vectors with your embedding model's output (see [Choosing Embeddings in 2027](/guides/concepts/choosing-embeddings-2026)):
 
 ```python
 # pip install qdrant-client

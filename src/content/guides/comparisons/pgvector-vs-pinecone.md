@@ -207,4 +207,4 @@ Pinecone now ships [pg_pinecone](https://docs.pinecone.io/guides/pg-pinecone/ove
 4. **Price the second system honestly.** Pinecone's bill is one line. The sync pipeline, the consistency bugs, and the second set of dashboards are the rest.
 5. **Keep ingestion vendor-neutral.** Store chunks and metadata in your primary database either way. Then moving is an export and re-upsert, not a rewrite.
 
-For the wider field, including Qdrant, Weaviate, Milvus, and the embedded engines, see [Best Vector Database in 2026](/guides/database/best-vector-database-2026).
+For the wider field, including Qdrant, Weaviate, Milvus, and the embedded engines, see [Best Vector Database in 2027](/guides/database/best-vector-database-2026).

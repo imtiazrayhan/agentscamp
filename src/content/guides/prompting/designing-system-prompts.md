@@ -110,7 +110,7 @@ State what *to do*, not just what to avoid. A list of prohibitions leaves the mo
 
 ## Specify output format and uncertainty behavior
 
-If the output feeds a script, CI, or the next prompt in a chain, demand a [structured output](/glossary/structured-output) and show the exact shape. Prefer your provider's native schema/JSON-mode enforcement over hoping the prose instruction holds — see [Structured output in 2026](/guides/concepts/structured-output-2026) for the trade-offs.
+If the output feeds a script, CI, or the next prompt in a chain, demand a [structured output](/glossary/structured-output) and show the exact shape. Prefer your provider's native schema/JSON-mode enforcement over hoping the prose instruction holds — see [Structured output in 2027](/guides/concepts/structured-output-2026) for the trade-offs.
 
 Equally important and usually missing: tell the model what to do when it doesn't know. Give it an explicit out. Without one, the model fills the gap — that's how you get confident [hallucination](/glossary/hallucination). Spell out the branches:
 
@@ -149,7 +149,7 @@ Prompts are code that happens to be English. Store them in the repo, not pasted 
 - **How to plan** — for multi-step work, instruct the model to outline a plan before acting and to re-verify after each tool call (gather ground truth, act, confirm) rather than assuming success.
 - **Memory** — what to persist across steps and what to discard. The [agent-memory-designer](/skills/workflow/agent-memory-designer) skill is built for designing that layer.
 
-For more on the wording-level techniques themselves, see [prompt patterns](/guides/prompting/prompt-patterns) and [prompting techniques for 2026](/guides/prompting/prompting-techniques-2026).
+For more on the wording-level techniques themselves, see [prompt patterns](/guides/prompting/prompt-patterns) and [prompting techniques for 2027](/guides/prompting/prompting-techniques-2026).
 
 ## Build a system prompt step by step
 

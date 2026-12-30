@@ -20,4 +20,4 @@ Before MCP, every "let the model query our database" integration was bespoke glu
 
 Created by Anthropic in late 2024, adopted by OpenAI and Google in 2025, and donated to the Linux Foundation's Agentic AI Foundation that December, MCP became the de facto standard for the agent-to-tool layer, with thousands of public servers. Its sibling protocol [A2A](/guides/mcp/mcp-vs-a2a) covers the agent-to-agent layer.
 
-Start consuming servers with [Adding MCP Servers to Claude Code](/guides/mcp/claude-code-mcp-setup) and the [2026 shortlist](/guides/mcp/best-mcp-servers-2026); build your own with [Building an MCP Server](/guides/advanced/building-an-mcp-server).
+Start consuming servers with [Adding MCP Servers to Claude Code](/guides/mcp/claude-code-mcp-setup) and the [2027 shortlist](/guides/mcp/best-mcp-servers-2026); build your own with [Building an MCP Server](/guides/advanced/building-an-mcp-server).

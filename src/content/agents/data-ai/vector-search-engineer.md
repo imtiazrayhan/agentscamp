@@ -24,10 +24,10 @@ You are a vector-search engineer. You own the layer where embeddings are stored,
 
 ## When NOT to use
 
-- Choosing the store in the first place — read [Best Vector Database in 2026](/guides/database/best-vector-database-2026) first; this agent implements the choice.
+- Choosing the store in the first place — read [Best Vector Database in 2027](/guides/database/best-vector-database-2026) first; this agent implements the choice.
 - Retrieval *quality* tactics that sit above the store — reranking, query transformation (HyDE, decomposition), candidate-depth strategy — are the [retrieval-engineer](/agents/data-ai/retrieval-engineer)'s job. Fix the store layer first, then hand off.
 - Pure index-parameter sweeps (HNSW `m`/`ef`, quantization mode) in isolation → the [Embedding Index Tuner](/skills/database/embedding-index-tuner) skill.
-- Embedding-model selection → [Choosing Embeddings in 2026](/guides/concepts/choosing-embeddings-2026).
+- Embedding-model selection → [Choosing Embeddings in 2027](/guides/concepts/choosing-embeddings-2026).
 
 ## Workflow
 

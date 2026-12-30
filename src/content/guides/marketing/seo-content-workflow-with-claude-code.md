@@ -66,7 +66,7 @@ sources:
 
 The SEO content workflow that holds up in Claude Code treats an article the way a developer treats a feature: a repository, a rules file, research you can read back, a brief that is approved before drafting, a draft, a review pass, and a deterministic check before shipping. Every step writes a file. This guide sets that up in eight steps with one `CLAUDE.md`, two MCP servers, one skill, one agent, and one script.
 
-It is a mechanics guide, not a strategy guide. Which keywords to chase is your call; what Google says about AI-assisted content is in [Does AI-written content rank in 2026?](/guides/marketing/ai-content-and-search-2026), and the wider set of marketing workflows is in the pillar, [Claude Code for marketers](/guides/marketing/claude-code-for-marketers).
+It is a mechanics guide, not a strategy guide. Which keywords to chase is your call; what Google says about AI-assisted content is in [Does AI-written content rank in 2027?](/guides/marketing/ai-content-and-search-2026), and the wider set of marketing workflows is in the pillar, [Claude Code for marketers](/guides/marketing/claude-code-for-marketers).
 
 ## Step 1: A content repo with a CLAUDE.md
 

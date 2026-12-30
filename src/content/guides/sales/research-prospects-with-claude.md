@@ -132,6 +132,6 @@ For internal reports and document sets, the [document research workflow](/guides
 
 ## Where this fits
 
-This is one workflow out of several a sales team runs on Claude; the map of the rest — call prep, pipeline review, battlecards, and which surface to run them in — is in [Claude for sales teams](/guides/sales/claude-for-sales-teams). If you are still choosing the enrichment platform, the comparison is in [the best AI sales tools of 2026](/guides/comparisons/best-ai-sales-tools-2026).
+This is one workflow out of several a sales team runs on Claude; the map of the rest — call prep, pipeline review, battlecards, and which surface to run them in — is in [Claude for sales teams](/guides/sales/claude-for-sales-teams). If you are still choosing the enrichment platform, the comparison is in [the best AI sales tools of 2027](/guides/comparisons/best-ai-sales-tools-2026).
 
 The workflow is boring on purpose. Research bare, research enriched, draft, verify. Only the last step is unusual, and only because most teams skip it.

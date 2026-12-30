@@ -237,4 +237,4 @@ Most agent frameworks ([the comparison](/guides/concepts/agent-frameworks-2026))
 ## Continue exploring
 
 - [Idempotency Keys: Design APIs That Are Safe to Retry](/guides/api/idempotency-keys-api-design) — Design idempotent API mutations with client keys, atomic claims, response replay, payload fingerprints, in-flight handling, TTLs, and downstream safety.
-- [The AI Engineer Roadmap for 2026](/guides/getting-started/ai-engineer-roadmap-2026) — A staged path from API calls to production agents — the skills that matter in 2026, what to skip, and the guides and tools for each stage, in order.
+- [The AI Engineer Roadmap for 2027](/guides/getting-started/ai-engineer-roadmap-2026) — A staged path from API calls to production agents — the skills that matter in 2026, what to skip, and the guides and tools for each stage, in order.

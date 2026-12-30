@@ -32,7 +32,7 @@ When retrieval is poor, teams reach for a bigger model or a reranker before chec
 6. **Report and recommend.** Summarize findings as `severity | issue | affected count | fix`, ordered by impact on retrieval.
 
 > [!NOTE]
-> Embeddings from different models are not comparable. Never mix vectors from two models in one index, and re-embed the whole corpus when you switch — see [Choosing Embeddings in 2026](/guides/concepts/choosing-embeddings-2026).
+> Embeddings from different models are not comparable. Never mix vectors from two models in one index, and re-embed the whole corpus when you switch — see [Choosing Embeddings in 2027](/guides/concepts/choosing-embeddings-2026).
 
 > [!WARNING]
 > A normalization or distance-metric mismatch can make retrieval look "sort of working" while quietly tanking recall. Check it first — it is the single most common embedding bug.

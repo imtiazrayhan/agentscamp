@@ -168,7 +168,7 @@ Many frontend teams legitimately need both: **Playwright MCP** to reproduce and 
 If your goal is reading external documentation, pricing tables, or articles into Markdown rather than testing your own UI, driving either local browser burns turns and breaks on anti-bot checks. Use [Firecrawl](/tools/firecrawl) or [Jina Reader](/tools/jina-reader) instead (compared in [Best MCP Servers for Browser Automation, Scraping & E2E Testing](/guides/mcp/best-mcp-servers-for-browser-automation)).
 
 ### Stagehand, Browser Use, or Browserbase for production browser apps
-Playwright MCP and Chrome DevTools MCP are built to plug into a coding agent. If you are writing a standalone production browser-automation service in code, compare [Stagehand](/tools/stagehand), [Browser Use](/tools/browser-use), [Skyvern](/tools/skyvern), and [Browserbase](/tools/browserbase) in [Browser Agents Compared in 2026](/guides/comparisons/browser-agents-compared-2026).
+Playwright MCP and Chrome DevTools MCP are built to plug into a coding agent. If you are writing a standalone production browser-automation service in code, compare [Stagehand](/tools/stagehand), [Browser Use](/tools/browser-use), [Skyvern](/tools/skyvern), and [Browserbase](/tools/browserbase) in [Browser Agents Compared in 2027](/guides/comparisons/browser-agents-compared-2026).
 
 ## How to choose
 

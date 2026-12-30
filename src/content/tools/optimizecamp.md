@@ -58,7 +58,7 @@ answers cite and say whether we appear on each. Then take our highest-scored
 content gap and draft an outline that would close it. Do not invent numbers.
 ```
 
-The outline goes to whoever writes, and the sources list goes to whoever does outreach. The [SEO content workflow with Claude Code](/guides/marketing/seo-content-workflow-with-claude-code) guide wraps this pattern into a reusable command, and [AI content and search in 2026](/guides/marketing/ai-content-and-search-2026) covers what the outline should ask for.
+The outline goes to whoever writes, and the sources list goes to whoever does outreach. The [SEO content workflow with Claude Code](/guides/marketing/seo-content-workflow-with-claude-code) guide wraps this pattern into a reusable command, and [AI content and search in 2027](/guides/marketing/ai-content-and-search-2026) covers what the outline should ask for.
 
 > [!TIP]
 > Connect an assistant through OAuth for read-only access. Use an API key with the runs permission only where you want the agent to trigger a tracking run, because each on-demand run spends credits.

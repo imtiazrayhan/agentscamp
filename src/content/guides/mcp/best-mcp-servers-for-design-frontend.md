@@ -173,5 +173,5 @@ Three guardrails keep design & product MCP workflows clean:
 ## Continue exploring
 
 - [Figma to Code with Claude Code](/guides/design/figma-to-code-with-claude) — Step-by-step setup for Figma MCP, Code Connect, and design-system rules.
-- [Best AI Tools for Designers in 2026](/guides/comparisons/best-ai-tools-for-designers-2026) — Compare Claude Design, Figma Make, Stitch, Relume, and image/video tools.
+- [Best AI Tools for Designers in 2027](/guides/comparisons/best-ai-tools-for-designers-2026) — Compare Claude Design, Figma Make, Stitch, Relume, and image/video tools.
 - [Best MCP Servers for Coding](/guides/mcp/best-mcp-servers-for-coding) and [Best MCP Servers for Browser Automation](/guides/mcp/best-mcp-servers-for-browser-automation) — Complete the frontend developer loop.

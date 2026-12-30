@@ -114,6 +114,6 @@ An MCP server is code that runs with the credentials you hand it, feeding text s
 - **Don't hoard servers** — every connected server's tool definitions ride along in context (see our [MCP Server Token Overhead Benchmark](/guides/mcp/mcp-server-token-overhead-benchmark) for exact token counts across 16 live servers). Keep the per-project set tight, and disable ones you're not using (the `enableAllProjectMcpServers` setting auto-approves a repo's full set — convenient, but understand what you're signing).
 
 > [!TIP]
-> Not sure which servers are worth connecting? Start with the [best MCP servers in 2026](/guides/mcp/best-mcp-servers-2026) — the short list that covers docs, GitHub, browsers, and databases for most developers.
+> Not sure which servers are worth connecting? Start with the [best MCP servers in 2027](/guides/mcp/best-mcp-servers-2026) — the short list that covers docs, GitHub, browsers, and databases for most developers.
 
 Building your own server instead of consuming one? Start with [Building an MCP Server](/guides/advanced/building-an-mcp-server), then [deploy it remotely](/guides/mcp/deploy-remote-mcp-server) when the team needs it — and once you're running more than a handful, [governance](/guides/mcp/govern-mcp-servers) becomes the next problem.

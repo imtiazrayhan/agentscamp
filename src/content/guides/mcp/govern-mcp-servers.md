@@ -51,7 +51,7 @@ The governance win is **provenance and pinning**: know who published a server, a
 
 ## Gateways: a single control point
 
-A **gateway** ([MCP gateway](/glossary/mcp-gateway)) sits between your clients and your MCP servers and presents many servers through one governed entry point; the [best MCP gateways of 2026](/guides/comparisons/best-mcp-gateways-2026) compares the options, from the local Docker MCP Toolkit to hosted ones like [Composio](/tools/composio). Instead of configuring auth, limits, and allow-lists in every client, you enforce them **once** at the gateway:
+A **gateway** ([MCP gateway](/glossary/mcp-gateway)) sits between your clients and your MCP servers and presents many servers through one governed entry point; the [best MCP gateways of 2027](/guides/comparisons/best-mcp-gateways-2026) compares the options, from the local Docker MCP Toolkit to hosted ones like [Composio](/tools/composio). Instead of configuring auth, limits, and allow-lists in every client, you enforce them **once** at the gateway:
 
 - **Central authentication** — clients authenticate to the gateway; the gateway holds the credentials to the upstream servers.
 - **Allow-listing** — which servers and which tools are reachable at all, decided centrally.

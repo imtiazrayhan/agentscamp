@@ -54,7 +54,7 @@ Cite the tab for each row. Do not fill any forms or sign in to anything;
 stop and show me the table.
 ```
 
-That keeps the task scoped to content you chose and leaves nothing for a hostile page to do with your sessions. The developer-side equivalents, frameworks such as [Browser Use](/tools/browser-use), are compared in [browser agents in 2026](/guides/comparisons/browser-agents-compared-2026); Comet is the consumer version of the same loop.
+That keeps the task scoped to content you chose and leaves nothing for a hostile page to do with your sessions. The developer-side equivalents, frameworks such as [Browser Use](/tools/browser-use), are compared in [browser agents in 2027](/guides/comparisons/browser-agents-compared-2026); Comet is the consumer version of the same loop.
 
 > [!WARNING]
 > Independent researchers have broken Comet's agent more than once. Brave reported on August 20, 2025 that hidden instructions in a Reddit comment made Comet read the user's Perplexity email and a Gmail one-time code, and on October 21, 2025 that "malicious instructions embedded as nearly-invisible text within the image are processed as commands". Trail of Bits wrote on February 20, 2026 that its pre-launch audit found four prompt injection techniques that could extract users' private information from Gmail. Perplexity's response, in its October 2025 post on mitigating prompt injection, describes a four-layer defence including machine learning classifiers trained to detect malicious instructions. Treat [prompt injection](/glossary/prompt-injection) as live risk and keep the assistant away from banking, email and anything with a password.

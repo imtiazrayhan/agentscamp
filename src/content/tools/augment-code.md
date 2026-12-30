@@ -46,7 +46,7 @@ It is aimed at engineers working on big, established repos where generic complet
 
 ## In an AI-assisted workflow
 
-Augment fits alongside your existing setup: install the IDE extension or the CLI, let it index the repo once, then ask it to explain, change, or complete code with full-codebase context. For more on how it sits next to other assistants, see [Cursor vs. Claude Code vs. Copilot vs. Windsurf (2026)](/guides/prompting/cursor-vs-claude-code-vs-copilot-vs-windsurf-2026).
+Augment fits alongside your existing setup: install the IDE extension or the CLI, let it index the repo once, then ask it to explain, change, or complete code with full-codebase context. For more on how it sits next to other assistants, see [Cursor vs. Claude Code vs. Copilot vs. Windsurf (2027)](/guides/prompting/cursor-vs-claude-code-vs-copilot-vs-windsurf-2026).
 
 ```bash
 # Install the Auggie CLI and run it in a repo (verify current command on the docs)

@@ -1,50 +1,70 @@
 ---
-title: "Best Speech-to-Text APIs in 2026"
-description: "The STT field, honestly ranked — Deepgram and AssemblyAI's hosted duel, Whisper as the open baseline, Cartesia Ink for latency — and how to pick by workload."
+title: "Best Speech-to-Text APIs in 2027"
+seoTitle: "Best Speech-to-Text APIs in 2027: Deepgram, AssemblyAI & Voxtral"
+description: "The 2027 STT field ranked by workload — Deepgram Nova-3/Flux, AssemblyAI, Mistral Voxtral 3.1, Gemini Transcribe 1, Cartesia Ink, and open-weight picks."
 author: "Imtiaz Rayhan"
 date: 2026-06-11
-updated: 2026-11-27
-reviewed: 2026-11-27
+updated: 2026-12-30
+reviewed: 2026-12-30
 color: "green"
 topics: ["multimodal-ai", "mlops-ai-infra"]
 audience: ["ai-engineers"]
 tags: ["stt", "speech-to-text", "voice", "best-of", "comparison"]
 featured: false
-summary: "Four answers cover STT in 2026: Deepgram (streaming-first enterprise workhorse), AssemblyAI (promptable AssemblyAI-STT-3.7 plus the understanding stack — summaries, sentiment, PII), Whisper (the open-weights baseline for self-hosting via faster-whisper/whisper.cpp), and Cartesia Ink (the latency newcomer with model-native turn detection). Pick by workload."
+summary: "Six picks cover STT in 2027: Deepgram (Nova-3 & Flux streaming), AssemblyAI (promptable STT-3.7 + understanding), Mistral Voxtral 3.1 and Google Gemini Transcribe 1 (low-cost multilingual/streaming), Cartesia Ink 2 (native turn detection), and open weights (Whisper + Apache-2.0 Cohere Transcribe 2) — plus full-duplex gpt-live-1.2 when skipping standalone STT."
 keyTakeaways:
-  - "STT split into workloads: realtime streaming (agents, captions), batch + understanding (calls, meetings, compliance), and self-hosted (privacy, unit cost) — each has a different winner."
-  - "Deepgram and AssemblyAI are the hosted duel: Deepgram's identity is streaming speed at enterprise scale; AssemblyAI's is the intelligence layer — promptable transcription plus summaries, sentiment, speaker ID, and redaction."
-  - "Whisper stays the open baseline: MIT weights, huge ecosystem, but no new generation since turbo — hosted models now beat it on accuracy and features when audio can leave your perimeter."
-  - "Cartesia Ink is the one to watch for agents: turn detection native to the model removes a whole pipeline component."
-  - "Benchmark WER on YOUR audio — accents, jargon, phone-line quality — and watch billing models: one vendor meters streaming by session time, not audio time."
+  - "STT entering 2027 splits into four dedicated workloads — realtime streaming, batch + understanding, low-cost multilingual APIs, and self-hosted open weights — plus full-duplex speech models that bypass standalone STT altogether."
+  - "Deepgram (Nova-3 for general transcription + Flux STT with model-native turn detection) and AssemblyAI (STT-3.7 + speech understanding) remain the proven enterprise specialists."
+  - "Late-2026 entrants reset price-to-accuracy: Mistral Voxtral 3.1 (public preview, $0.0035–$0.004/min batch, $0.008/min realtime, EU/US endpoints) and Google Gemini Transcribe 1 / Live 1 (~$0.0032/min 8-hour batch, ~$0.0064/min 88-language PCM streaming)."
+  - "The open-weight floor moved past Whisper: Whisper remains the universal MIT baseline, while Apache-2.0 Cohere Transcribe 2 (2B and 450M Nano across 14 languages, Dec 2026) took the Open ASR Leaderboard lead."
+  - "Full-duplex models like OpenAI gpt-live-1.2 ($0.05/min audio, $0.07/min with video, powering ChatGPT, Codex, and Dots personal agents) skip cascaded STT for live conversation — keep dedicated STT when you need verbatim transcripts, audit logs, or PII redaction."
+  - "Benchmark WER and p95 endpointing on YOUR audio and check billing mechanics: AssemblyAI meters streaming by open session time; Deepgram meters per audio second."
 faq:
-  - q: "What's the most accurate speech-to-text API?"
-    a: "On clean English benchmarks the hosted leaders cluster tightly; on YOUR audio they diverge — domain terms, accents, and noise decide it. AssemblyAI-STT-3.7, which replaced the Universal-3 line in November 2026, takes a prompt describing the audio plus a keyterms list, and that helps most on domain terms; Deepgram counters with streaming performance. Run both on fifty representative clips before believing anyone's chart."
-  - q: "Is Whisper good enough to skip the APIs?"
-    a: "For privacy-bound, cost-sensitive, or offline workloads — yes, via faster-whisper or whisper.cpp, with VAD to manage its silence-hallucination habit. You give up streaming-grade latency, diarization, and the understanding layers, and accept a model frozen at the turbo generation. It's the right floor, not the frontier."
-  - q: "Which STT should a voice agent use?"
-    a: "A streaming model with great time-to-first-token and solid endpointing: Deepgram and AssemblyAI's streaming tiers are the proven picks, with Cartesia Ink the latency-first newcomer whose native turn detection simplifies the pipeline. If you'd rather not assemble at all, the bundles (AssemblyAI's Voice Agent API, LiveKit Inference, Vapi) make STT a dropdown."
-related: ["tool:deepgram", "tool:assemblyai", "tool:whisper", "tool:cartesia", "guide:best-tts-apis-2026", "guide:realtime-voice-apis", "guide:build-a-voice-agent"]
+  - q: "What's the most accurate speech-to-text API in 2027?"
+    a: "On clean English benchmarks the hosted leaders cluster tightly (for example, Google reported 2.2% non-streaming WER for Gemini Transcribe 1 on Artificial Analysis in December 2026), but on YOUR audio accents, phone-line noise, and jargon decide it. AssemblyAI-STT-3.7 and Gemini Transcribe 1 both accept 1,000-term vocabulary biasing; Deepgram Nova-3/Flux counters with streaming reliability and medical/pharma variants; Mistral Voxtral Small Transcribe 3.1 adds 54+ languages with Cantonese at $0.004/min. Test fifty real clips before picking."
+  - q: "Is Whisper still good enough to skip hosted STT APIs?"
+    a: "For privacy-bound, offline, or high-volume batch workloads, self-hosting is stronger than ever — and Whisper is no longer the only open option. Whisper (MIT, ~99 languages) stays the widest language baseline via faster-whisper or whisper.cpp (with VAD to prevent silence hallucinations), while Apache-2.0 Cohere Transcribe 2 (December 2026, 2B and 450M Nano across 14 languages, supported in llama.cpp v1.2.0) leads open-weight accuracy where its languages fit."
+  - q: "Which STT should a voice agent use — or should I use gpt-live-1.2 instead?"
+    a: "If you run a cascaded STT → LLM → TTS stack (best for verbatim audit logs, strict tool orchestration, PII redaction, or custom LLMs), choose a streaming model with low latency and native turn detection: Deepgram Flux STT, AssemblyAI-STT-3.7-Realtime-Agent, Cartesia Ink 2, Google Gemini Transcribe Live 1, or Mistral Voxtral Mini Transcribe Realtime 3.1. If natural full-duplex interruption and live visual context matter more than verbatim transcripts, OpenAI's gpt-live-1.2 ($0.05/min audio, $0.07/min with video as of December 2026) or Google's Gemini Live Duplex 1 skip standalone STT entirely."
+sources:
+  - title: "Accurate, robust transcription for real-world audio (Gemini Transcribe 1)"
+    url: "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/"
+    publisher: "Google"
+  - title: "Cohere Transcribe 2: Open-Weight Speech Recognition"
+    url: "https://cohere.com/blog/transcribe-2"
+    publisher: "Cohere"
+  - title: "Introducing GPT-Live-1.2 with full-duplex video"
+    url: "https://openai.com/index/introducing-gpt-live-1-2"
+    publisher: "OpenAI"
+related: ["tool:deepgram", "tool:assemblyai", "tool:whisper", "tool:cartesia", "guide:best-tts-apis-2026", "guide:realtime-voice-apis", "guide:build-a-voice-agent", "news:2026-12-11-google-gemini-transcribe-1", "news:2026-12-19-openai-gpt-live-1-2-full-duplex-video"]
 ---
 
-[Speech-to-text](/glossary/speech-to-text) stopped being one product: **realtime streaming** (agents, captions), **batch with understanding** (every call center's analytics), and **self-hosted** (privacy and unit economics) reward different engines. The 2026 field maps cleanly onto those workloads.
+[Speech-to-text](/glossary/speech-to-text) stopped being one product: **realtime streaming** (agents, captions), **batch with understanding** (call-center analytics and compliance), **low-cost multilingual APIs**, and **self-hosted open weights** reward different engines. Entering 2027 (verified as of December 2026), there is also a structural fork: full-duplex speech models now bypass standalone STT altogether for interactive voice agents.
 
-## The short list
+## The short list (2027 — verified December 2026)
 
-| Engine | Pick it for | Shape |
+| Engine | Pick it for | Pricing & shape (as of Dec 2026) |
 | --- | --- | --- |
-| [Deepgram](/tools/deepgram) | Realtime streaming at scale | Hosted, streaming-first |
-| [AssemblyAI](/tools/assemblyai) | Accuracy + the understanding stack | Hosted, promptable |
-| [Whisper](/tools/whisper) | Self-hosting, privacy, batch cost | Open weights (MIT) |
-| [Cartesia](/tools/cartesia) (Ink) | Agent latency, native turn detection | Hosted, realtime specialist |
+| [Deepgram](/tools/deepgram) (`Nova-3` / `Flux STT`) | Realtime streaming at scale, telephony & medical/pharma | Hosted (Enterprise self-host); Nova-3 streaming `$0.0048/min` promo, Flux English `$0.0065/min` promo |
+| [AssemblyAI](/tools/assemblyai) (`STT-3.7`) | Promptable accuracy + full speech-understanding stack | Hosted; `$0.21/hr` batch, `$0.30/hr` Realtime, `$0.45/hr` Realtime-Agent (session-billed) |
+| **Mistral Voxtral 3.1** (public preview) | Low-cost multilingual batch/streaming & EU/US endpoints | Hosted; `$0.0035/min` Mini batch, `$0.004/min` Small batch (54+ langs), `$0.008/min` Realtime |
+| **Google Gemini Transcribe 1 / Live 1** | 8-hour batch & 88-language telephony streaming + 1,000-term biasing | Hosted (Gemini API); `~$0.0032/min` (`$0.19/hr`) batch, `~$0.0064/min` (`$0.38/hr`) live |
+| [Cartesia](/tools/cartesia) (`Ink 2`) | Agent latency, model-native turn detection | Hosted; 3 credits/sec (`~$0.39/hr` on Scale); 5 stable langs + 44-lang `ink-preview` |
+| [Whisper](/tools/whisper) & **Cohere Transcribe 2** | Self-hosting, privacy, zero per-minute API fee | Open weights: MIT Whisper (~99 langs) + Apache-2.0 Cohere Transcribe 2 (2B/450M Nano, 14 langs) |
 
 ## The picks, by workload
 
-**Realtime agents → [Deepgram](/tools/deepgram) or Ink.** Deepgram built its identity on streaming: low latency, robust endpointing, enterprise scale, with Flux TTS alongside for one-vendor stacks; its Flux STT model now does turn detection in the model as well. [Cartesia Ink](/tools/cartesia) is the 2026 challenger — streaming STT with **turn detection emitted by the model itself** (no external VAD), which deletes one of the [voice pipeline's](/guides/voice/build-a-voice-agent) trickiest components; the stable Ink 2 model covers English, French, Hindi, Japanese and Spanish.
+**Realtime cascaded agents → [Deepgram](/tools/deepgram), [Cartesia Ink 2](/tools/cartesia), or Gemini Transcribe Live 1.** Deepgram built its identity on streaming: **Nova-3** handles general batch and live transcription on `/v1/listen` (including multilingual code-switching plus `nova-3-medical` and `nova-3-pharma`), while **Flux STT** on `/v2/listen` emits `EndOfTurn` and `EagerEndOfTurn` events directly from the model (10 languages on `flux-general-multi`, billed per audio second). [Cartesia Ink 2](/tools/cartesia) similarly eliminates external VAD with model-native turn events across English, French, Hindi, Japanese, and Spanish (with 44 languages in `ink-preview`). For wide telephony language coverage on a budget, **[Google Gemini Transcribe Live 1](/news/2026-12-11-google-gemini-transcribe-1)** (December 10, 2026) streams 8 kHz and 16 kHz PCM across 88 languages at `~$0.0064/min` with 1,000-term biasing, while **Mistral Voxtral Mini Transcribe Realtime 3.1** (public preview as of December 2026) targets sub-500 ms streaming at `$0.008/min` with both EU and US regional endpoints.
 
-**Batch + understanding → [AssemblyAI](/tools/assemblyai).** *Promptability* — steering transcription with context and keyterms — is the accuracy story of 2026 and carries over to AssemblyAI-STT-3.7, the model that replaced Universal-3 Pro on November 17, 2026, and the platform around it (summarization, sentiment, speaker ID, translation, PII redaction in 50+ languages) turns audio archives into queryable, compliant data. When transcription is the input to analysis, this stack is the shortcut.
+**Batch + understanding → [AssemblyAI](/tools/assemblyai), Gemini Transcribe 1, or Mistral Voxtral 3.1.** *Promptability* — steering transcription with plain-language context and keyterms — drives accuracy on domain audio. **AssemblyAI-STT-3.7** (which replaced Universal-3 Pro on November 17, 2026; note streaming Universal-3.5 Pro and Universal-Streaming retire **February 1, 2027**) pairs 1,000-term prompting with turnkey summarization, sentiment, speaker ID, translation, and PII redaction across 50+ languages. When you need raw long-form accuracy at lower unit cost without AssemblyAI's analytics suite, **Gemini Transcribe 1** processes up to 8 hours per request across 93 languages at `~$0.0032/min` (though experimental diarization caps at 15-minute clips), and **Mistral Voxtral Small/Mini Transcribe 3.1** offers 54+ languages (adding Cantonese in Small 3.1), timestamps, diarization, and context biasing at `$0.0035–$0.004/min`.
 
-**Self-hosted → [Whisper](/tools/whisper).** MIT weights, ~99 languages, and an ecosystem (faster-whisper, whisper.cpp) that runs it from datacenter to laptop. The honest 2026 status: no new generation since turbo, so hosted models lead on accuracy and features — but nothing touches it when audio can't leave your infrastructure or volume makes per-hour pricing sting.
+**Self-hosted open weights → [Whisper](/tools/whisper) and Cohere Transcribe 2.** Whisper remains the universal MIT baseline (~99 languages across `faster-whisper` and `whisper.cpp`), though it has had no new generation since turbo. In December 2026, open-weight accuracy jumped forward: **Cohere Transcribe 2** (2B) and **Transcribe 2 Nano** (450M, Apache-2.0) took the Open ASR Leaderboard lead across 14 languages (with native `llama.cpp v1.2.0` support), while Tether AI Research's `QVAC TranscribePsy2` (0.6B) added a compact 25-language European option in GGUF/TensorRT. Use Whisper for long-tail languages; benchmark Cohere Transcribe 2 first when your languages are covered.
+
+## When to skip standalone STT: full-duplex speech models
+
+Entering 2027, many interactive voice apps no longer run a separate STT → LLM → TTS chain. On December 18, 2026, OpenAI launched **[GPT-Live-1.2](/news/2026-12-19-openai-gpt-live-1-2-full-duplex-video)** (`gpt-live-1.2`) with native full-duplex audio and live video over WebRTC (`$0.05/min` active audio, `$0.07/min` with video, `$0.02/min` standby, plus backend model/tool charges as of December 2026) and a `speech_eagerness` turn-taking knob. Beyond the developer API, `gpt-live-1.2` is the default voice engine across ChatGPT, Codex, and voice calls with **Dots** (OpenAI's proactive, always-on "Your Dot" personal agents). Google ships a parallel option in **Gemini Live Duplex 1** (`$0.09/min` audio, `$0.105/min` with 1 FPS video).
+
+**The architectural rule:** choose full-duplex (`gpt-live-1.2` or `Gemini Live Duplex 1`) when natural interruption, emotional prosody, or live screen/camera context is the product. Stay on dedicated cascaded STT (Deepgram, AssemblyAI, Gemini Transcribe, Voxtral 3.1, or Ink 2) whenever you need deterministic verbatim transcripts, compliance redaction, 1,000-term vocabulary biasing, low per-minute telephony cost, or freedom to swap LLMs and TTS independently.
 
 ## Streaming vs batch: different architectures, different failure modes
 
@@ -57,20 +77,20 @@ Picking the right API starts with separating **streaming** from **batch** pipeli
 
 Most teams blame the base model when the real accuracy gains sit in audio prep and configuration:
 
-- **Domain vocabulary and keyterm prompting:** product names, medical/legal jargon, and customer names cause a disproportionate share of painful errors. Promptable models (such as AssemblyAI-STT-3.7) and keyterm boosting features often cut domain-specific errors far more than switching base providers.
-- **Telephony vs wideband audio:** 8kHz narrowband phone calls with background noise behave completely differently from clean 48kHz podcast mics. Always pass the native encoding without redundant lossy re-compression, and verify whether your provider offers a dedicated telephony acoustic model.
+- **Domain vocabulary and keyterm prompting:** product names, medical/legal jargon, and customer names cause a disproportionate share of painful errors. Promptable models (AssemblyAI-STT-3.7, Gemini Transcribe 1's 1,000-term biasing, Mistral Voxtral 3.1 context biasing, and Deepgram keyterm prompting) often cut domain-specific errors far more than switching base providers.
+- **Telephony vs wideband audio:** 8kHz narrowband phone calls with background noise behave completely differently from clean 48kHz podcast mics. Always pass the native encoding without redundant lossy re-compression, and verify whether your provider handles 8 kHz PCM natively.
 - **Speaker diarization on overlapping speech:** cross-talk in sales calls and support recordings is where diarization breaks down. If you have dual-channel (stereo) call recordings — agent on channel 0, customer on channel 1 — use **multichannel transcription** instead of mono diarization; it eliminates speaker-attribution errors completely.
 
-## Self-hosting Whisper: the real trade-offs
+## Self-hosting open STT: the real trade-offs
 
-Running `faster-whisper` or `whisper.cpp` looks cheap on paper, so account for the operational checklist upfront:
+Running `faster-whisper`, `whisper.cpp`, or Cohere Transcribe 2 locally looks cheap on paper, so account for the operational checklist upfront:
 
-- **Voice Activity Detection (VAD) is mandatory:** raw Whisper famously hallucinates repeated phrases ("Thank you for watching", subtitles) during silent stretches. Always run Silero VAD or WebRTC VAD ahead of inference.
+- **Voice Activity Detection (VAD) is mandatory for Whisper:** raw Whisper famously hallucinates repeated phrases ("Thank you for watching", subtitles) during silent stretches. Always run Silero VAD or WebRTC VAD ahead of inference.
 - **GPU utilization vs latency:** batching long recordings maximizes GPU utilization for archive jobs, whereas realtime streaming requires dedicated capacity that sits idle during off-peak hours.
-- **Diarization is a separate pipeline:** Whisper does not identify speakers natively; you will need a companion model (such as pyannote) and alignment logic if you need speaker labels.
+- **Diarization is a separate pipeline:** self-hosted Whisper does not identify speakers natively; you will need a companion model (such as pyannote) and alignment logic if you need speaker labels.
 
 ## How to actually choose
 
 Choosing a transcription engine is the beginning of a caption workflow. After generating a track, [review AI captions against the recording](/guides/voice/review-ai-captions-before-publishing) to check words, speaker changes, meaningful sounds and timing in the final media cut; a parser alone cannot settle those questions.
 
-Three checks beat any leaderboard. **WER on your audio**: fifty representative clips — your accents, your jargon, your phone-line quality — through each candidate; the published-benchmark winner loses on somebody's domain every week. **Latency where it counts**: for agents, measure streaming time-to-first-token and endpointing behavior from your region, p95 not median. **The billing fine print**: AssemblyAI streams bill by *session* time (idle sockets cost), Whisper bills in GPU-hours and engineering, add-ons stack per hour everywhere. The output half of the conversation is [Best TTS APIs](/guides/voice/best-tts-apis-2026); the architecture that consumes both is [Realtime Voice Agents](/guides/voice/realtime-voice-apis).
+Three checks beat any leaderboard. **WER on your audio**: run fifty representative clips — your accents, your jargon, your phone-line quality — through each candidate; the published-benchmark winner loses on somebody's domain every week. **Latency where it counts**: for agents, measure streaming time-to-first-token and endpointing behavior from your region, p95 not median. **The billing fine print**: AssemblyAI streams bill by *session* time (idle sockets cost), Deepgram promotional rates can revert, full-duplex models bill standby minutes and backend tokens on top, and self-hosting bills in GPU-hours and engineering. The output half of the conversation is [Best TTS APIs](/guides/voice/best-tts-apis-2026); the architecture that consumes both is [Realtime Voice Agents](/guides/voice/realtime-voice-apis).

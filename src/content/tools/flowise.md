@@ -67,10 +67,10 @@ Because Flowise no longer receives upstream security patches or new model-provid
 
 - **Active visual LLM app platform → [Dify](/tools/dify):** covers prompt management, visual workflows, built-in RAG ingestion, and basic LLMOps in one actively maintained platform (note Dify's modified Apache-2.0 multi-tenant restriction if you plan to resell it as a SaaS).
 - **Workflow automation with AI steps → [n8n](/tools/n8n):** strongest fit when the real job is connecting SaaS webhooks, CRMs, Slack, and scheduled automations with LLM nodes along the way. See [n8n vs. Dify](/guides/comparisons/n8n-vs-dify) for the visual-builder trade-off.
-- **Code-first agent orchestration → [LangGraph](/tools/langgraph) or native SDKs:** best choice for engineering teams that want Git diff review, unit tests, deterministic state machines, and zero dependency on a visual node editor. Compare the code-first field in [Agent Frameworks (2026)](/guides/concepts/agent-frameworks-2026).
+- **Code-first agent orchestration → [LangGraph](/tools/langgraph) or native SDKs:** best choice for engineering teams that want Git diff review, unit tests, deterministic state machines, and zero dependency on a visual node editor. Compare the code-first field in [Agent Frameworks (2027)](/guides/concepts/agent-frameworks-2026).
 
 ## Good to know
 
 License details still matter if you run an existing fork. Flowise's Community Edition is **Apache-2.0** — permissive for self-hosting, internal forks, and commercial use. A separate Enterprise Edition inside the repository's `/enterprise` directory is commercially licensed and stays inactive without a license key. For managed hosting, [flowiseai.com](https://flowiseai.com) listed Flowise Cloud tiers as of September 2026 at Free ($0/month), Starter ($35/month), and Pro ($65/month for 5 users, then $15/user/month).
 
-For the broader landscape of maintained visual and code-first builders, see [Best AI App Builders (2026)](/guides/comparisons/best-ai-app-builders-2026) and [Building Multi-Step Workflows](/guides/advanced/building-multi-step-workflows).
+For the broader landscape of maintained visual and code-first builders, see [Best AI App Builders (2027)](/guides/comparisons/best-ai-app-builders-2026) and [Building Multi-Step Workflows](/guides/advanced/building-multi-step-workflows).

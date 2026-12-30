@@ -95,6 +95,6 @@ And hold the meta-lesson loosely tied to any vendor: the model is one component.
 
 - [LLM API Pricing Compared (2027)](/guides/advanced/llm-api-pricing-2026) — Current per-token rates, prompt caching multipliers, batch discounts, and interactive monthly cost estimator.
 - [LLM Context Windows Compared (2026)](/guides/advanced/llm-context-windows-compared) — Context limits, max output caps, and long-prompt pricing thresholds across Claude, GPT-6, Gemini 4, DeepSeek, and Grok.
-- [Cursor vs Claude Code vs GitHub Copilot vs Windsurf in 2026](/guides/prompting/cursor-vs-claude-code-vs-copilot-vs-windsurf-2026) — Form factor, agentic depth, model choice, and pricing across the four mainstream coding tools.
+- [Cursor vs Claude Code vs GitHub Copilot vs Windsurf in 2027](/guides/prompting/cursor-vs-claude-code-vs-copilot-vs-windsurf-2026) — Form factor, agentic depth, model choice, and pricing across the four mainstream coding tools.
 - [SWE-bench](/glossary/swe-bench) — Benchmark scoring models on resolving real GitHub issues; SWE-bench Verified is its human-validated 500-task subset.
 - [Terminal-Bench](/glossary/terminal-bench) — Containerized terminal task benchmark scoring coding agents by resolution rate (now reported on v4.1 across late-2026 releases).

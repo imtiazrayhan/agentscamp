@@ -150,4 +150,4 @@ Ground prompt changes in primary platform documentation and repeatable test harn
 
 - [Designing System Prompts for LLM Apps and Agents](/guides/prompting/designing-system-prompts) — What belongs in a system prompt, how to order it, and how to version and test it.
 - [Prompt Patterns for Coding Agents](/guides/prompting/prompt-patterns) — Reusable prompt structures for working with Claude Code and other coding agents.
-- [The Best Claude Skills to Install in 2026](/guides/skills/best-claude-skills-2026) — A skills-only tour of the AgentsCamp library, organized by the job each skill does.
+- [The Best Claude Skills to Install in 2027](/guides/skills/best-claude-skills-2026) — A skills-only tour of the AgentsCamp library, organized by the job each skill does.

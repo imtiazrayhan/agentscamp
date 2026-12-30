@@ -118,7 +118,7 @@ claude mcp add --scope project --transport http supabase \
 
 ## Branching and agent-safe database servers
 
-For deeper architectural trade-offs across copy-on-write storage, TTLs, and data merges, see [Best Branching Databases for AI Agents in 2026](/guides/comparisons/best-branching-databases-for-ai-agents-2026).
+For deeper architectural trade-offs across copy-on-write storage, TTLs, and data merges, see [Best Branching Databases for AI Agents in 2027](/guides/comparisons/best-branching-databases-for-ai-agents-2026).
 
 ### Neon MCP: best for branch-first Postgres migration agents
 
@@ -173,6 +173,6 @@ Three non-negotiable guardrails for database MCPs:
 
 ## Continue exploring
 
-- [Best Branching Databases for AI Agents in 2026](/guides/comparisons/best-branching-databases-for-ai-agents-2026) — Deep dive into Neon, Dolt/Doltgres, Turso, PlanetScale, Supabase, Lakebase, and TigerData.
+- [Best Branching Databases for AI Agents in 2027](/guides/comparisons/best-branching-databases-for-ai-agents-2026) — Deep dive into Neon, Dolt/Doltgres, Turso, PlanetScale, Supabase, Lakebase, and TigerData.
 - [Text-to-SQL with Claude](/guides/analytics/text-to-sql-with-claude) — Analyst setup for safe read-only SQL questioning.
 - [Best MCP Servers for Coding](/guides/mcp/best-mcp-servers-for-coding) and [Best MCP Servers for DevOps & Observability](/guides/mcp/best-mcp-servers-for-devops) — Pair your database server with repos, traces, and CI.

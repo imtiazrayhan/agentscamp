@@ -203,6 +203,6 @@ Three rules keep a coding MCP stack fast and safe:
 
 ## Continue exploring
 
-- [The Best MCP Servers in 2026](/guides/mcp/best-mcp-servers-2026) — Cross-stack shortlist across coding, browsers, databases, DevOps, and design.
+- [The Best MCP Servers in 2027](/guides/mcp/best-mcp-servers-2026) — Cross-stack shortlist across coding, browsers, databases, DevOps, and design.
 - [Best MCP Servers for Databases](/guides/mcp/best-mcp-servers-for-databases) and [Best MCP Servers for DevOps & Observability](/guides/mcp/best-mcp-servers-for-devops) — The next two layers of the engineering stack.
 - [MCP Server Token Overhead Benchmark](/guides/mcp/mcp-server-token-overhead-benchmark) — Live `o200k` token measurements across 16 MCP servers.

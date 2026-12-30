@@ -54,4 +54,4 @@ Unify overlaps [Clay](/tools/clay) heavily, and the honest differentiator is the
 
 Against [Apollo](/tools/apollo) the split is data versus signal — Apollo sells you the database and the sequencer, Unify sells you the reason to sequence. Against [ZoomInfo](/tools/zoominfo), Unify is not trying to be the dataset at all; it consumes signals and expects [lead enrichment](/glossary/lead-enrichment) to happen alongside it.
 
-Unify is the closest thing in this set to a configurable [AI SDR](/glossary/ai-sdr) that a non-engineer can actually operate. The [best AI sales tools of 2026](/guides/comparisons/best-ai-sales-tools-2026) roundup places it against the rest.
+Unify is the closest thing in this set to a configurable [AI SDR](/glossary/ai-sdr) that a non-engineer can actually operate. The [best AI sales tools of 2027](/guides/comparisons/best-ai-sales-tools-2026) roundup places it against the rest.

@@ -24,4 +24,4 @@ The distinction worth holding on to is between the capture layer and the analysi
 
 For a Claude user there is a practical wrinkle: read access to this data through MCP tends to be deliberately narrow. Gong's own MCP server, for instance, exposes three read-only tools, which is enough to ask about an account or a deal and not much more.
 
-The full field is in [the best AI sales tools in 2026](/guides/comparisons/best-ai-sales-tools-2026), and the workflow around it is in [Claude for sales teams](/guides/sales/claude-for-sales-teams).
+The full field is in [the best AI sales tools in 2027](/guides/comparisons/best-ai-sales-tools-2026), and the workflow around it is in [Claude for sales teams](/guides/sales/claude-for-sales-teams).

@@ -51,7 +51,7 @@ summary: "Give this skill a site or docs repository and it builds llms.txt from 
 9. **Refresh mode.** When the file already exists, parse its links, diff them against the inventory, and rebuild only the lists. Keep the hand-written header prose. Report what was added, removed, and moved.
 
 > [!NOTE]
-> llmstxt.org is a proposal. Whether any particular assistant or crawler reads the file is up to that vendor, so treat it as a low-cost courtesy for readers that do, not as a ranking lever. [AI content and search in 2026](/guides/marketing/ai-content-and-search-2026) covers where it fits.
+> llmstxt.org is a proposal. Whether any particular assistant or crawler reads the file is up to that vendor, so treat it as a low-cost courtesy for readers that do, not as a ranking lever. [AI content and search in 2027](/guides/marketing/ai-content-and-search-2026) covers where it fits.
 
 > [!WARNING]
 > List only pages you want quoted, and describe each one truthfully. A description that promises more than the page delivers is a hallucination you wrote yourself, and a model that trusts the file will repeat it.

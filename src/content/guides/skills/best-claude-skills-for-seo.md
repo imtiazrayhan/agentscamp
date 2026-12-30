@@ -151,7 +151,7 @@ Verify every audit finding directly against search-engine documentation and vali
 ## Continue exploring
 
 - [SEO content workflow with Claude Code](/guides/marketing/seo-content-workflow-with-claude-code) — The research, brief, draft, edit, and on-page loop these skills slot into, one article at a time.
-- [AI content and search in 2026](/guides/marketing/ai-content-and-search-2026) — What is and is not known about how AI answer features choose sources, and what that means for a brief.
+- [AI content and search in 2027](/guides/marketing/ai-content-and-search-2026) — What is and is not known about how AI answer features choose sources, and what that means for a brief.
 - [Claude skills for marketers](/guides/marketing/claude-skills-for-marketers) — The five marketer skills on claude.ai, Claude Code, and Cowork, with the commands and agent that join them in a repository.
-- [The best Claude skills to install in 2026](/guides/skills/best-claude-skills-2026) — The skills-only tour of the library, organized by the job each skill does.
+- [The best Claude skills to install in 2027](/guides/skills/best-claude-skills-2026) — The skills-only tour of the library, organized by the job each skill does.
 - [How to install Claude skills](/guides/skills/how-to-install-claude-skills) — Every install path: manual copy, the agentscamp CLI, GitHub repos, plugins, and team distribution.

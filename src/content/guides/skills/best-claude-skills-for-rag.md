@@ -154,6 +154,6 @@ These skills orchestrate established open-source libraries and evaluation tools:
 
 ## Continue exploring
 
-- [The Best Claude Skills to Install in 2026](/guides/skills/best-claude-skills-2026) — A skills-only tour of the AgentsCamp library, organized by the job each skill does.
+- [The Best Claude Skills to Install in 2027](/guides/skills/best-claude-skills-2026) — A skills-only tour of the AgentsCamp library, organized by the job each skill does.
 - [How to Install Claude Skills](/guides/skills/how-to-install-claude-skills) — Every install path: manual copy, the agentscamp CLI, GitHub repos, plugins, and team distribution.
 - [How RAG Actually Works](/guides/concepts/how-rag-works) — A practical walkthrough of each pipeline stage, where it fails, and how the pieces fit.

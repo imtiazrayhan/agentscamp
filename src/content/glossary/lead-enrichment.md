@@ -24,4 +24,4 @@ The single-database shape still exists and still works. [Apollo](/tools/apollo) 
 
 Two things to watch. Enrichment is metered, usually in credits, so cost tracks volume rather than headcount and the advertised entry tier is often a floor. And enrichment quality is a [grounding](/glossary/grounding) problem: a field that was looked up has a source, a field that was inferred has a guess. Verify before a rep repeats it.
 
-The full tooling picture is in [the best AI sales tools in 2026](/guides/comparisons/best-ai-sales-tools-2026), and the workflow around it is in [Claude for sales teams](/guides/sales/claude-for-sales-teams).
+The full tooling picture is in [the best AI sales tools in 2027](/guides/comparisons/best-ai-sales-tools-2026), and the workflow around it is in [Claude for sales teams](/guides/sales/claude-for-sales-teams).

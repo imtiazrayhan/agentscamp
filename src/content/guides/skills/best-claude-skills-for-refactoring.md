@@ -865,7 +865,7 @@ Before merging any refactoring branch produced with Claude Code, verify five con
 
 ## Continue exploring
 
-- [The Best Claude Skills to Install in 2026](/guides/skills/best-claude-skills-2026) — Full skills-only tour of the AgentsCamp catalog organized by daily engineering workflow.
+- [The Best Claude Skills to Install in 2027](/guides/skills/best-claude-skills-2026) — Full skills-only tour of the AgentsCamp catalog organized by daily engineering workflow.
 - [How to Install Claude Skills](/guides/skills/how-to-install-claude-skills) — Every install path: manual copy, the `agentscamp` CLI, GitHub repos, plugins, and team distribution.
 - [Skills vs Agents vs Commands](/guides/skills/skills-vs-agents-vs-commands) — How subagents, skills, and slash commands differ across trigger and context boundaries.
 - [9 Best Claude Skills for Code Review](/guides/skills/best-claude-skills-for-code-review) — Read-only diff reviewers to run after a refactoring PR opens.

@@ -57,7 +57,7 @@ const results = await ns.query({
 });
 ```
 
-Compare it against other engines in [Best Vector Database (2026)](/guides/database/best-vector-database-2026).
+Compare it against other engines in [Best Vector Database (2027)](/guides/database/best-vector-database-2026).
 
 > [!TIP]
 > turbopuffer shines when you have many namespaces or tenants and care about cost-per-GB more than absolute lowest latency. Keep in mind that cold reads from object storage carry a latency penalty (a cold namespace pays an object-storage round-trip before the NVMe/RAM cache warms up), so size your latency budget around warm-vs-cold access patterns and verify current numbers on the official site.

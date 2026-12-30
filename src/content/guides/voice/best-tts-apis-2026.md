@@ -1,49 +1,66 @@
 ---
-title: "Best Text-to-Speech APIs in 2026"
-description: "The TTS APIs worth building on — ElevenLabs for quality and breadth, Cartesia Sonic for realtime latency — and how to choose for agents vs produced audio."
+title: "Best Text-to-Speech APIs in 2027"
+seoTitle: "Best Text-to-Speech APIs in 2027: ElevenLabs, Cartesia & Open TTS"
+description: "The 2027 TTS landscape — ElevenLabs v4/Realtime/Lipsync, Cartesia Sonic 3.6, Deepgram Flux, Kokoro & Qwen3-TTS, plus OpenAI's Jan 6, 2027 legacy TTS shutdown."
 author: "Imtiaz Rayhan"
 date: 2026-06-11
-updated: 2026-11-27
-reviewed: 2026-11-27
+updated: 2026-12-30
+reviewed: 2026-12-30
 color: "green"
 topics: ["multimodal-ai", "mlops-ai-infra"]
+audience: ["ai-engineers", "marketers"]
 tags: ["tts", "voice", "best-of", "comparison"]
 featured: false
-summary: "Two leaders cover most 2026 TTS decisions: ElevenLabs for voice quality, variety, and cloning across 90+ languages on its Eleven v4 models — the produced-audio default — and Cartesia Sonic for conversation-grade streaming latency (vendor-claimed sub-100ms model time), the realtime-agent specialist. Decide by use: latency rules conversations; expressiveness rules content."
+summary: "TTS in 2027 splits three ways: ElevenLabs (v4, Eleven Realtime, Lipsync) for produced audio and dubbing; Cartesia Sonic 3.6 for sub-100ms streaming agent latency; and Kokoro (82M) or Apache-2.0 Qwen3-TTS for self-hosted local synthesis. Teams on OpenAI's legacy tts-1, tts-1-hd, or gpt-4o-mini-tts face an urgent January 6, 2027 shutdown."
 keyTakeaways:
-  - "Name the job first: produced audio (narration, content, dubbing) optimizes expressiveness; live agents optimize time-to-first-audio — different winners."
-  - "ElevenLabs is the quality/breadth benchmark — voices, cloning, 90+ languages on Eleven v4, and a wide audio product surface."
-  - "Cartesia Sonic is the latency play: state-space models built streaming-first, with Sonic 3.6 adding expressiveness and 44 languages without sacrificing the speed thesis."
-  - "Stack gravity matters: Deepgram (Flux TTS) and the platform bundles (LiveKit Inference, Vapi, AssemblyAI's agent API) trade peak quality for one-vendor pipelines."
-  - "Prices and voices churn — run a bake-off on YOUR scripts (latency percentiles + blind listening) before committing; switching TTS is cheap, so revisit yearly."
+  - "Name the job first: produced audio and video dubbing optimize expressiveness; live agents optimize time-to-first-audio; self-hosted local TTS optimizes privacy and zero API fees."
+  - "Urgent migration: OpenAI shuts down tts-1, tts-1-hd, and gpt-4o-mini-tts on January 6, 2027, pointing callers to gpt-realtime-2.1-mini over the Realtime API (WebSocket/WebRTC/SIP) instead of REST /v1/audio/speech."
+  - "ElevenLabs leads produced audio and localization — Eleven v4 / v4 Turbo (90+ languages, $0.08/$0.04 per 1K chars as of December 2026), expanded in December 2026 with Eleven Realtime (~100 ms agent stack) and Eleven Lipsync (eleven_lipsync_v1)."
+  - "Cartesia Sonic 3.6 (sonic-3.6, 44 languages, ~90 ms vendor-claimed model TTFA) remains the streaming-agent specialist — note Cartesia retires Line SDK hosting on January 1, 2027 in favor of Managed Agents."
+  - "Open-weight local TTS is production-ready: Kokoro (~82M params) runs fast on CPUs with crisp technical pronunciation, while Apache-2.0 Qwen3-TTS (0.6B/1.7B) adds streaming, multilingual voice cloning, and free-form voice design."
+  - "Integrated plays (Deepgram Flux TTS, AssemblyAI-TTS-1 at $15/1M chars, Mistral Voxtral Mini TTS 3.1 at $13/1M chars) simplify single-vendor stacks; keep TTS behind a thin adapter so switching stays cheap."
 faq:
-  - q: "What's the best TTS API overall in 2026?"
-    a: "For produced audio, ElevenLabs remains the default answer — voice quality, variety, cloning, and language coverage. For realtime voice agents, Cartesia's Sonic is the specialist: streaming-first with the lowest credible latency claims in the category. 'Overall' depends entirely on which of those two jobs you're doing."
+  - q: "What's the best TTS API overall in 2027?"
+    a: "For produced audio, dubbing, and video localization, ElevenLabs remains the default — voice quality, cloning, 90+ languages on Eleven v4, plus Eleven Lipsync (Dec 2026). For realtime voice agents, Cartesia Sonic 3.6 is the latency specialist (~90 ms vendor-claimed TTFA across 44 languages). For self-hosted or zero-API-fee workloads, Kokoro (82M, CPU-friendly) and Apache-2.0 Qwen3-TTS (0.6B/1.7B, cloning and streaming) lead open weights."
+  - q: "Is OpenAI shutting down tts-1 and tts-1-hd?"
+    a: "Yes. OpenAI scheduled the shutdown of tts-1, tts-1-hd, and gpt-4o-mini-tts (and its dated snapshots) for January 6, 2027. Its designated replacement, gpt-realtime-2.1-mini, runs on the Realtime API (WebSockets, WebRTC, or SIP) rather than the simple REST /v1/audio/speech endpoint — so teams generating batch audio files must either refactor to Realtime streaming or migrate to a dedicated REST/streaming TTS API such as ElevenLabs, Cartesia, Deepgram, AssemblyAI, Mistral Voxtral TTS 3.1, or local Kokoro/Qwen3-TTS."
   - q: "How much does TTS latency actually matter?"
     a: "For agents, it IS the product: humans notice pauses past a few hundred milliseconds, and TTS time-to-first-audio stacks on top of STT and LLM time in every turn. A voice that's 10% more expressive but 200ms slower makes a worse agent. For narration and content, latency is irrelevant — flip the priorities."
   - q: "Should I just use my voice platform's bundled TTS?"
-    a: "Often yes to start: LiveKit Inference, Vapi, and similar platforms make providers swappable, and the bundle simplifies billing and latency budgets. Keep the abstraction thin so you can A/B the specialists — voice quality is a taste decision your users feel, and it's worth one bake-off."
+    a: "Often yes to start: LiveKit Inference, Vapi, Deepgram, and AssemblyAI make providers swappable and simplify billing and latency budgets. Keep the abstraction thin so you can A/B the specialists — voice quality is a taste decision your users feel, and it's worth one bake-off."
 related: ["tool:elevenlabs", "tool:cartesia", "tool:deepgram", "guide:best-stt-apis-2026", "guide:realtime-voice-apis", "guide:build-a-voice-agent"]
-audience: ["ai-engineers", "marketers"]
 ---
 
-[TTS](/glossary/text-to-speech) quietly became two markets. **Produced audio** — narration, content, dubbing — where expressiveness and voice variety win. **Live conversation** — voice agents — where the only metric users feel is *how fast the voice starts*. The 2026 shortlist sorts cleanly along that line.
+[TTS](/glossary/text-to-speech) split into three clear lanes entering 2027 (verified as of December 2026): **produced audio and video dubbing** (where expressiveness, cloning, and lip sync win), **live conversation** (where time-to-first-audio decides whether an agent feels human), and **self-hosted open weights** (where CPU/local speed and zero per-character fees beat cloud APIs). One imminent calendar event also makes choosing a replacement urgent for thousands of apps: OpenAI's **January 6, 2027** shutdown of its legacy REST TTS models.
 
-## The short list
+> [!WARNING]
+> **Imminent January 2027 sunsets:** OpenAI shuts down **`tts-1`**, **`tts-1-hd`**, and **`gpt-4o-mini-tts`** on **January 6, 2027**. OpenAI's replacement (`gpt-realtime-2.1-mini`) runs over the **Realtime API** (WebSockets, WebRTC, or SIP) rather than the `/v1/audio/speech` REST endpoint — meaning batch audio generators cannot just swap a model string. Separately, Cartesia ends hosting for code-first **Line SDK** agents on **January 1, 2027** (migrating to Managed Agents), and ElevenLabs removes `eleven_text_to_sound_v2` on **March 1, 2027**.
 
-| API | Pick it for | Shape |
+## The short list (2027 — verified December 2026)
+
+| API / Model | Pick it for | Pricing & shape (as of Dec 2026) |
 | --- | --- | --- |
-| [ElevenLabs](/tools/elevenlabs) | Quality, variety, cloning, 90+ languages | The produced-audio default |
-| [Cartesia](/tools/cartesia) (Sonic) | Realtime agents; lowest-latency streaming | The conversation specialist |
-| [Deepgram](/tools/deepgram) (Flux TTS) | One-vendor agent stacks with their STT | The integrated play |
+| [ElevenLabs](/tools/elevenlabs) (`v4`, `v4 Turbo`, `Eleven Realtime`, `Lipsync`) | Quality, variety, cloning, 90+ langs, video lip sync | Hosted; `$0.08/1K` chars (`v4`), `$0.04/1K` (`v4 Turbo` / `Flash v2.5`) |
+| [Cartesia](/tools/cartesia) (`Sonic 3.6`) | Realtime agents; lowest-latency streaming (44 langs) | Hosted; ~1 credit/char (`$5/mo` Pro for commercial use; `$299/mo` Scale = 8M credits) |
+| [Deepgram](/tools/deepgram) (`Flux TTS` / `Aura-2`) | One-vendor agent stacks with Deepgram STT | Hosted; `$0.045/1K` chars (`Flux TTS`), `$0.030/1K` (`Aura-2`) |
+| **AssemblyAI-TTS-1 & Mistral Voxtral Mini TTS 3.1** | Low-cost REST/streaming drop-ins after OpenAI `tts-1` | Hosted; `$15/1M` chars (`AssemblyAI-TTS-1`, 6 langs), `$13/1M` chars (`Voxtral Mini TTS 3.1`) |
+| **Kokoro & Qwen3-TTS** | Self-hosted, offline, privacy, zero per-char API fees | Open weights: Kokoro (~82M, CPU-fast); Qwen3-TTS (Apache-2.0, 0.6B/1.7B, cloning & streaming) |
 
-## The two leaders
+## The two proprietary leaders
 
-**[ElevenLabs](/tools/elevenlabs)** is the benchmark everyone else gets compared to: the largest voice catalog, instant and professional cloning, expressive delivery, and language breadth (90+ on the current Eleven v4 and v4 Turbo models), wrapped in a product surface that grew past TTS into a full audio platform. If the artifact is *audio people sit with* — audiobooks, videos, dubbing — this is the default, and its streaming modes are credible for agents too.
+**[ElevenLabs](/tools/elevenlabs)** remains the quality and breadth benchmark: the largest voice catalog, instant and professional cloning, audio tags, and 90+ languages on **Eleven v4** (`$0.08` per 1,000 characters) and **v4 Turbo** (`$0.04` per 1,000 characters, ~100 ms median model latency, alongside budget **Flash v2.5** across 32 languages). In December 2026, ElevenLabs expanded both ends of its stack: **Eleven Realtime** unified ultra-low-latency (~100 ms) STT, LLM, and TTS agent configurations for conversational apps, while **Eleven Lipsync (`eleven_lipsync_v1`)** launched as its first in-house audio-to-video lip-sync model — re-animating speakers' mouths in pre-recorded footage to match replacement or dubbed audio (integrated with Dubbing v2.5). If the artifact is *audio or video people sit with*, this is the default.
 
-**[Cartesia](/tools/cartesia)** attacks from the latency end: Sonic's state-space architecture was built streaming-first, with vendor-claimed sub-100ms model latency and ~190ms end-to-end — numbers that translate directly into conversational naturalness. Sonic 3.6, the current model, speaks 44 languages and varies pacing and intonation from the transcript alone, narrowing the expressiveness gap while keeping the speed thesis. For [voice agents](/guides/voice/build-a-voice-agent), it's the specialist pick.
+**[Cartesia](/tools/cartesia)** attacks from the latency end: Sonic's state-space architecture was built streaming-first, with vendor-claimed ~90 ms time-to-first-byte model latency (~190 ms end-to-end) that translates directly into conversational naturalness. **Sonic 3.6** (`sonic-3.6`, pin a dated snapshot such as `sonic-3.6-2026-08-27` for stable evals) speaks 44 languages, varies pacing and intonation directly from the transcript, and handles confirmation codes and heteronyms cleanly without heavy preprocessing. Note that the free tier is non-commercial (commercial use starts at the `$5/mo` Pro plan as of December 2026) and Cartesia ends Line SDK hosting on January 1, 2027 in favor of Managed Agents. For [voice agents](/guides/voice/build-a-voice-agent), Sonic 3.6 remains the specialist pick.
 
-**The integrated options** matter when pipeline simplicity beats peak quality: Deepgram's Flux TTS (the older Aura-2 remains available) rides shotgun with its STT for one-vendor agent stacks, and the platform layers — [LiveKit Inference](/tools/livekit), [Vapi](/tools/vapi), [AssemblyAI's Voice Agent API](/tools/assemblyai) — make TTS a config field rather than an integration.
+**Integrated and budget hosted alternatives** matter when pipeline simplicity or replacing OpenAI's `/v1/audio/speech` at low unit cost beats maximum expressiveness: Deepgram's **Flux TTS** (`$0.045/1K` chars, with barge-in `Interrupt` text tracking) and **Aura-2** (`$0.030/1K` chars) pair directly with Deepgram STT; **AssemblyAI-TTS-1** (`$15` per 1M chars, ~90 ms claimed TTFA across six languages with cloning and word timestamps) and **Mistral Voxtral Mini TTS 3.1** (`$13` per 1M chars, multilingual synthesis and cloning) undercut flagship rates sharply; and platform layers — [LiveKit Inference](/tools/livekit), [Vapi](/tools/vapi), and [AssemblyAI's Voice Agent API](/tools/assemblyai) — turn TTS into a single config field.
+
+## Open-weight and local TTS: Kokoro and Qwen3-TTS
+
+Self-hosted TTS crossed from hobby demos to practical production options in 2026, making local synthesis a real escape hatch from cloud APIs and deprecations:
+
+- **Kokoro (~82M parameters):** Compact enough to run fast on standard CPUs and laptops with no GPU required, praised for clean, reliable pronunciation of technical terms and documentation. Its trade-off is narrower emotional range — dramatic or theatrical scripts can sound noticeably flatter than Eleven v4 or Sonic 3.6.
+- **Qwen3-TTS (Apache-2.0, 0.6B and 1.7B):** Alibaba's open-weight family supports streaming output, multilingual synthesis, voice cloning, and free-form voice design. It gives you far richer expressive control than tiny CPU models, though local runs with extreme emotion prompts can occasionally drift in phrasing compared to cloud defaults — test long passages before shipping.
+- **Ultra-light edge models:** For embedded or mobile devices where even 82M parameters is heavy, December 2026 releases like Gradium's **11.5 MB Phonon TTS** (15 languages) push intelligible synthesis onto tiny footprints.
 
 ## Latency budgets for live voice agents
 
@@ -67,7 +84,7 @@ Produced audio and customer-facing agents fail in predictable places that polish
 
 ## Architecture and switching without lock-in
 
-Treat TTS as a **thin, swappable adapter** behind a small interface (`synthesizeStream(textStream, voiceId) -> audioFrames`). Store voice IDs in configuration rather than hardcoding them in prompts or business logic, and log per-turn `ttfa_ms`, total synthesis time, and audio format alongside your LLM traces. When a provider ships a faster model or changes pricing, a thin wrapper lets you shadow-test or route a percentage of traffic without rewriting your agent loop.
+OpenAI's January 6, 2027 retirement of `tts-1`, `tts-1-hd`, and `gpt-4o-mini-tts` is the clearest reminder to treat TTS as a **thin, swappable adapter** behind a small interface (`synthesizeStream(textStream, voiceId) -> audioFrames`). Store voice IDs in configuration rather than hardcoding them in prompts or business logic, and log per-turn `ttfa_ms`, total synthesis time, and audio format alongside your LLM traces. When a provider deprecates a REST endpoint, ships a faster model, or changes pricing, a thin wrapper lets you shadow-test or migrate traffic without rewriting your application loop.
 
 ## How to actually choose
 

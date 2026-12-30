@@ -60,4 +60,4 @@ Description A: What email warmup is, why new domains need it, and a week-by-week
 Competitor lengths: 900 to 2,400, median 1,500. Target 1,500 to 1,900: six H2s plus the GAP schedule table.
 ```
 
-The wider workflow is in [Claude skills for marketers](/guides/marketing/claude-skills-for-marketers), and [AI content and search in 2026](/guides/marketing/ai-content-and-search-2026) covers how AI-generated results change what a brief aims for.
+The wider workflow is in [Claude skills for marketers](/guides/marketing/claude-skills-for-marketers), and [AI content and search in 2027](/guides/marketing/ai-content-and-search-2026) covers how AI-generated results change what a brief aims for.

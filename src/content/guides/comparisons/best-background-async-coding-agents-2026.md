@@ -1,34 +1,35 @@
 ---
-title: "Best Background & Async Coding Agents in 2026: Devin vs Claude Code vs Codex vs Cursor"
-seoTitle: "Best Background & Async Coding Agents (2026)"
-description: "Devin, Claude Code Cloud, Codex Cloud, Cursor (Grok Build), Copilot, Factory, OpenHands, Amp Orbs, and sunsetting Jules compared on VMs, secrets, and PRs."
+title: "Best Background & Async Coding Agents in 2027: Devin vs Claude Code vs Codex vs Cursor"
+seoTitle: "Best Background & Async Coding Agents (2027)"
+description: "Devin, Claude Code Cloud, Codex Cloud, Cursor (Grok Build), Copilot, Factory, OpenHands, and Amp Orbs compared for 2027—plus Jules's Dec 31 shutdown."
 author: "Imtiaz Rayhan"
 date: "2026-12-04"
-updated: "2026-12-15"
-reviewed: "2026-12-15"
+updated: "2026-12-30"
+reviewed: "2026-12-30"
 color: "green"
 depth: standard
 topics: ["ai-agents-systems", "workflow-prompting", "coding-languages"]
 audience: ["developers", "devops"]
 tags: ["comparison", "best-of", "coding-agents", "cloud-agents", "async-agents"]
-keywords: ["background coding agents 2026", "async coding agents", "cloud coding agents", "devin alternatives", "cursor cloud agents vs devin", "claude code cloud vs codex cloud"]
-summary: "Background coding agents turn issues, Slack threads, and Linear tickets into tested PRs inside cloud VMs. Repo snapshots, secret proxies, egress defaults, and PR review rules decide merge rates far more than model choice—while Google Jules shuts down permanently on December 31, 2026."
+keywords: ["background coding agents 2027", "background coding agents 2026", "async coding agents", "cloud coding agents", "devin alternatives", "cursor cloud agents vs devin", "claude code cloud vs codex cloud"]
+summary: "Updated Dec 30, 2026 for 2027: background coding agents turn issues and tickets into tested PRs inside cloud VMs. Late-December 2026 brought Claude Code v2.1.354 (Opus/Sonnet 5.6, Agent Proxy beta), Codex 24h persistent reasoning and AWS Bedrock Managed Agents preview, and Google Jules's permanent December 31, 2026 shutdown."
 keyTakeaways:
   - "Repo readiness beats model IQ: cached environment snapshots, a tight AGENTS.md (Devin truncates auto-injection at 16 KiB, Codex defaults to 32 KiB), and fast scriptable tests decide whether async PRs merge cleanly."
-  - "Secret isolation and default internet access split the field: Claude Code and Codex Cloud inject HTTP secrets outside the VM through an egress proxy, Amp stores secrets inside ~/.env, and Cursor Cloud Agents boot with outbound internet ON by default."
-  - "Outbound-only self-hosted workers became standard in 2026: Devin Outposts, Cursor Self-Hosted Machines, Amp Self-Hosted Orbs, OpenHands Agent Canvas, GitHub Actions ARC, Claude Code Self-Hosted (public beta), and Factory OpenCompute (private preview) all avoid inbound firewall ports; only Codex Cloud lacks a self-hosted worker."
-  - "Google Jules is no longer adoptable: Google moved Jules to read-only mode on November 11, 2026 and shuts it down completely on December 31, 2026."
+  - "Late-December 2026 upgraded the two leading subscriptions: Claude Code v2.1.354 (Dec 21) added 1M-context Opus/Sonnet 5.6 alongside the Dec 18 self-hosted Agent Proxy beta, while Codex adopted GPT-6.3 Astra with beta 24-hour persistent reasoning (Dec 11) and an AWS Bedrock Managed Agents preview (Dec 28)."
+  - "Secret isolation and default internet access split the field: Claude Code (including its new self-hosted Agent Proxy beta) and Codex Cloud inject HTTP secrets outside the VM, Amp stores secrets inside ~/.env, and Cursor Cloud Agents boot with outbound internet ON by default."
+  - "Outbound-only self-hosted workers became standard entering 2027: Devin Outposts, Cursor Self-Hosted Machines, Amp Self-Hosted Orbs, OpenHands Agent Canvas, GitHub Actions ARC, Claude Code Self-Hosted (public beta), Factory OpenCompute (private preview), and AWS Bedrock's self_hosted Codex exec-server preview all avoid inbound firewall ports; Codex Cloud itself still lacks a self-hosted worker."
+  - "Google Jules shuts down permanently on December 31, 2026—one day after this review—after entering read-only mode on November 11, 2026."
   - "Firing parallel background tasks shifts the bottleneck from writing code to reviewing diffs—and exposes a GitHub bot-authorship loophole where a requester can self-approve their own delegated PR unless branch protection requires two approvals."
   - "Amp is a full cloud-VM async agent via Debian Orbs (auto-pausing at zero idle compute, Self-Hosted Orbs, Linear/Slack triggers, and OIDC identity), not a local-only CLI."
 faq:
-  - q: "Which background coding agent is best if I want to keep code inside my own VPC or Kubernetes cluster?"
-    a: "For MIT open-source ownership with zero vendor lock-in, pick OpenHands (per-conversation Docker or Kubernetes Helm). Among managed platforms with outbound-only self-hosted workers, Devin Outposts, Cursor (Grok Build) Self-Hosted Machines, Amp Self-Hosted Orbs, and GitHub Actions ARC runners are GA as of December 2026; Claude Code Self-Hosted Environments are in public beta and Factory OpenCompute is in private preview."
+  - q: "Which background coding agent is best if I want to keep code inside my own VPC or Kubernetes cluster in 2027?"
+    a: "For MIT open-source ownership with zero vendor lock-in, pick OpenHands (per-conversation Docker or Kubernetes Helm). Among managed platforms with outbound-only self-hosted workers, Devin Outposts, Cursor (Grok Build) Self-Hosted Machines, Amp Self-Hosted Orbs, and GitHub Actions ARC runners are GA as of December 30, 2026; Claude Code Self-Hosted Environments (plus the December 18 Agent Proxy beta) are in public beta, Factory OpenCompute is in private preview, and AWS Bedrock Managed Agents for OpenAI previews outbound-TLS self_hosted codex exec-server (though currently lacking per-user isolation and EU regions)."
   - q: "Is Google Jules still available for asynchronous coding tasks?"
-    a: "No. Google placed Jules into read-only mode on November 11, 2026 and shuts the service down completely on December 31, 2026. Existing users should export settings, setup scripts, and session patches with the @google/jules CLI before December 31."
+    a: "No. Google placed Jules into read-only mode on November 11, 2026 and shuts the service down permanently on December 31, 2026. Existing users have until December 31 to export settings, setup scripts, and session patches with the @google/jules CLI."
   - q: "Does Amp support asynchronous cloud VM execution?"
     a: "Yes. Amp executes remote threads inside Orbs—isolated Debian 12/13 cloud sandboxes that auto-pause at zero compute cost after 5 minutes idle, triggered via CLI (amp -ox), Linear, Slack, GitHub, GitLab, Automations, or plugin webhooks, alongside Self-Hosted Orbs on Kubernetes."
   - q: "How do Claude Code in the Cloud and Codex Cloud handle API keys and private networks?"
-    a: "Both keep API credentials outside the VM via proxy-substituted Network Secrets so raw tokens never appear in sandbox environment variables or disk files. Neither supports API-key billing for cloud sessions (both require paid subscriptions). For private networks, Claude Code offers Self-Hosted Environments (public beta as of December 2026), while Codex Cloud uses Tailscale VPN and AWS/GCP/Azure OIDC from OpenAI VMs."
+    a: "Both keep API credentials outside the VM via proxy-substituted Network Secrets so raw tokens never appear in sandbox environment variables or disk files. Neither supports API-key billing for standard cloud sessions (both require paid subscriptions). For private networks, Claude Code offers Self-Hosted Environments plus its December 18, 2026 self-hosted Agent Proxy beta, while Codex Cloud uses Tailscale VPN and AWS/GCP/Azure OIDC from OpenAI VMs (with AWS Bedrock Managed Agents separately previewing IAM-signed Codex runs as of December 28, 2026)."
   - q: "Why do background coding agents fail even with frontier models?"
     a: "Most async failures are environment and verification failures: uncached dependency installs that time out, missing private registry tokens, oversized AGENTS.md files whose bottom test commands get truncated, or repos without fast automated tests. Fixing setup snapshots and CI speed raises merge rates far more than swapping models."
 sources:
@@ -44,9 +45,21 @@ sources:
   - title: "Claude Code Cloud Environments and Routines"
     url: "https://code.claude.com/docs/en/cloud-environments"
     publisher: "Anthropic"
+  - title: "Self-hosted Agent Proxy for Claude Code"
+    url: "https://code.claude.com/docs/en/self-hosted-agent-proxy"
+    publisher: "Anthropic"
+  - title: "Claude Code v2.1.354 Release Notes"
+    url: "https://github.com/anthropics/claude-code/releases/tag/v2.1.354"
+    publisher: "Anthropic"
   - title: "Codex Cloud Environments"
     url: "https://learn.chatgpt.com/docs/environments/cloud-environments"
     publisher: "OpenAI"
+  - title: "Introducing GPT-6.3 Astra"
+    url: "https://openai.com/index/introducing-gpt-6-3-astra/"
+    publisher: "OpenAI"
+  - title: "Amazon Bedrock Managed Agents for OpenAI (preview)"
+    url: "https://docs.aws.amazon.com/bedrock/latest/userguide/bedrock-managed-agents-openai.html"
+    publisher: "AWS"
   - title: "Cursor / Grok Build Cloud Agents"
     url: "https://docs.grok.com/build/agents-window/cloud-agent"
     publisher: "SpaceX / Cursor"
@@ -65,26 +78,26 @@ sources:
   - title: "Google Jules Changelog (Turndown Notice)"
     url: "https://jules.google/docs/changelog/"
     publisher: "Google Labs"
-related: ["tool:devin", "tool:jules", "tool:factory", "tool:openhands", "tool:amp", "tool:claude-code", "tool:codex-cli", "tool:cursor", "tool:github-copilot", "guide:best-claude-code-alternatives-2026", "guide:ai-coding-agents-cli-2026"]
+related: ["tool:devin", "tool:jules", "tool:factory", "tool:openhands", "tool:amp", "tool:claude-code", "tool:codex-cli", "tool:cursor", "tool:github-copilot", "guide:best-claude-code-alternatives-2026", "guide:ai-coding-agents-cli-2026", "news:2026-12-20-anthropic-claude-code-self-hosted-agent-proxy", "news:2026-12-22-anthropic-claude-opus-5-6-sonnet-5-6", "news:2026-12-13-openai-gpt-6-3-astra", "news:2026-12-29-aws-bedrock-managed-agents-openai-preview"]
 ---
 
-Interactive terminal and IDE coding agents still keep an engineer babysitting every file diff. Background—or asynchronous—coding agents invert that loop: you assign a GitHub issue, delegate a Linear ticket, tag a bot in Slack, or fire a webhook, and the platform boots an isolated cloud VM from a cached snapshot, edits code, runs your test suite, and opens a pull request while you work on something else.
+**Updated Dec 30, 2026 for 2027:** Interactive terminal and IDE coding agents still keep an engineer babysitting every file diff. Background—or asynchronous—coding agents invert that loop: you assign a GitHub issue, delegate a Linear ticket, tag a bot in Slack, or fire a webhook, and the platform boots an isolated cloud VM from a cached snapshot, edits code, runs your test suite, and opens a pull request while you work on something else.
 
-By December 2026, almost every major coding-agent vendor ships a cloud-VM async surface—including [Amp](/tools/amp) via Debian Orbs and [GitHub Copilot](/tools/github-copilot) via its October 2026 Copilot in the cloud rollout—while Google's [Jules](/tools/jules) is days from its December 31, 2026 permanent shutdown. Rather than repeating vendor demos or volatile price tables (each linked tool profile tracks dated plans), this comparison focuses on the six engineering realities that decide whether background PRs ship or clog your queue: runtime isolation, secret hygiene, self-hosted workers, repo snapshots, review governance, and billing meters.
+Entering 2027, almost every major coding-agent vendor ships a cloud-VM async surface—including [Amp](/tools/amp) via Debian Orbs and [GitHub Copilot](/tools/github-copilot) via its October 2026 Copilot in the cloud rollout—while late-December 2026 shipped major runtime upgrades ([Claude Code v2.1.354](/news/2026-12-22-anthropic-claude-opus-5-6-sonnet-5-6) with 1M-context Opus/Sonnet 5.6 and the [self-hosted Agent Proxy beta](/news/2026-12-20-anthropic-claude-code-self-hosted-agent-proxy), [GPT-6.3 Astra](/news/2026-12-13-openai-gpt-6-3-astra) 24-hour persistent reasoning, and [AWS Bedrock Managed Agents for OpenAI](/news/2026-12-29-aws-bedrock-managed-agents-openai-preview)) and Google's [Jules](/tools/jules) reaches its permanent **December 31, 2026** shutdown. Rather than repeating vendor demos or volatile price tables (each linked tool profile tracks dated plans), this comparison focuses on the six engineering realities that decide whether background PRs ship or clog your queue: runtime isolation, secret hygiene, self-hosted workers, repo snapshots, review governance, and billing meters.
 
-## The nine platforms at a glance (December 2026)
+## The nine platforms at a glance for 2027 (checked Dec 30, 2026)
 
-| Tool | Status (Dec 2026) | Cloud runtime | Self-hosted workers? | Snapshot & repo config | Billing meter |
+| Tool | Status (Dec 30, 2026) | Cloud runtime | Self-hosted workers? | Snapshot & repo config | Billing meter |
 | --- | --- | --- | --- | --- | --- |
 | [Devin](/tools/devin) | Active (GA) | Ubuntu, Windows, macOS, T4 GPU VMs | Yes: Devin Outposts (outbound HTTPS, K8s) | YAML Blueprints; `AGENTS.md` (16 KiB cap) | Enterprise ACUs; self-serve quotas + rollover |
-| [Claude Code](/tools/claude-code) | Active (GA; Self-Hosted beta) | Anthropic Ubuntu 24.04 VMs (4 vCPU / 16 GB / 30 GB) | Public beta (Team/Enterprise outbound HTTPS) | `CLAUDE.md`/`AGENTS.md`, `SessionStart` hooks, cached setup (≤5m) | Shared Claude plan + usage credits (no VM fee) |
-| [Codex Cloud](/tools/codex-cli) | Active (GA; migrating off Legacy) | Plus 2 vCPU/8 GiB; Pro+ 4 vCPU/16 GiB/32 GiB | **No** (uses Tailscale VPN & OIDC from OpenAI VMs) | Agent-led Published Environments; `AGENTS.md` (32 KiB cap) | Paid ChatGPT plan + credits (no API-key cloud) |
+| [Claude Code](/tools/claude-code) | Active (GA; `v2.1.354`; Agent Proxy beta) | Anthropic Ubuntu 24.04 VMs (4 vCPU / 16 GB / 30 GB) | Public beta + Dec 18 self-hosted Agent Proxy (Team/Ent) | `CLAUDE.md`/`AGENTS.md`, `SessionStart` hooks, cached setup (≤5m) | Shared Claude plan + usage credits (no VM fee) |
+| [Codex Cloud](/tools/codex-cli) | Active (GA; 24h persistent beta; BMA preview) | Plus 2 vCPU/8 GiB; Pro+ 4 vCPU/16 GiB/32 GiB | **No** on Codex Cloud (Tailscale/OIDC; AWS BMA previews `self_hosted`) | Agent-led Published Environments; `AGENTS.md` (32 KiB cap) | Paid ChatGPT plan + credits (no API-key cloud) |
 | [Cursor](/tools/cursor) (Grok Build) | Active (GA; `docs.grok.com/build`) | Per-agent Firecracker microVMs (Ubuntu) | Yes: Self-Hosted Machines (`My Machines` & `Pools`) | `.cursor/environment.json` + Builds (30d TTL) | X Sub weekly pool (1st-party) + prepaid credits (3rd-party) |
 | [GitHub Copilot](/tools/github-copilot) | Active (GA; Cloud Oct 2026) | Cloud Sandbox (default, multi-repo) OR Actions runner (59m) | Yes: Actions ARC runners & Remote environments | `copilot-setup-steps.yml` (Actions only); dotfiles (Sandbox) | Dual meters: GitHub AI Credits + Actions compute |
 | [Factory](/tools/factory) | Active (GA; OpenCompute preview) | Droid Computers (auto-pausing) & Dynamic/Pool VMs | Remote Control; OpenCompute VPC (preview); Airgapped | Ready Environments; `AGENTS.md` + `DESIGN.md` + `SKILL.md` | Rolling 5h/7d/30d Credits + compute + Droid Core |
 | [OpenHands](/tools/openhands) | Active (GA; MIT open source) | OpenHands Cloud, Modal, DO, or Docker/K8s | First-class MIT: Agent Canvas + Docker / K8s Helm | `.openhands/setup.sh`, `hooks.json` (Stop gates), `AGENTS.md` | MIT OSS + BYOK LLM bill (or Cloud/Teams tiers) |
 | [Amp](/tools/amp) | Active (GA) | Debian 12/13 Orbs (1–16 vCPU, 60 GB) + macOS Satellites | Yes: Self-Hosted Orbs (K8s Helm) + local Runners | `.agents/setup` (≤72h), `.agents/resume`, `AGENTS.md` | Unbundled: zero-markup API/BYOK + active Orb mins |
-| [Jules](/tools/jules) | **Sunsetting** (closes Dec 31, 2026) | Google Ubuntu cloud VMs (20 GB) | No | `AGENTS.md` + web snapshots | Read-only since Nov 11 — no new sessions |
+| [Jules](/tools/jules) | **Shutting down Dec 31, 2026** | Google Ubuntu cloud VMs (20 GB) | No | `AGENTS.md` + web snapshots | Read-only since Nov 11 — permanent shutdown Dec 31 |
 
 ## Secret handling and default network posture
 
@@ -123,23 +136,23 @@ Watch four operational edges: Jira and Teams require Enterprise, `AGENTS.md` tru
 
 ### Claude Code in the Cloud: proxy-isolated secrets on your Claude plan
 
-[Claude Code on the Web](https://code.claude.com/docs/en/claude-code-on-the-web) runs async jobs on Anthropic-managed Ubuntu 24.04 x86_64 VMs (4 vCPU, 16 GB RAM, 30 GB disk) with **zero separate VM fee**—sessions draw straight from your Claude Pro, Max, Ultra, Team, or Enterprise allowance plus optional usage credits. Trigger jobs from web, mobile, desktop, or CLI (`claude --cloud`, pulling runs back locally with `--teleport`), schedule recurring or webhook runs with **Cloud Scheduled Tasks** (research preview as of December 2026), respond in Slack via **Claude Tag**, and layer **Claude Ship** (Code Review GA; PR Steward and Approvals public beta) onto PRs. **Self-Hosted Environments** (public beta for Team/Enterprise) run on customer-operated outbound-HTTPS runners.
+[Claude Code on the Web](https://code.claude.com/docs/en/claude-code-on-the-web) runs async jobs on Anthropic-managed Ubuntu 24.04 x86_64 VMs (4 vCPU, 16 GB RAM, 30 GB disk) with **zero separate VM fee**—sessions draw straight from your Claude Pro, Max, Ultra, Team, or Enterprise allowance plus optional usage credits. Trigger jobs from web, mobile, desktop, or CLI (`claude --cloud`, pulling runs back locally with `--teleport`), schedule recurring or webhook runs with **Cloud Scheduled Tasks** (research preview as of December 2026), respond in Slack via **Claude Tag**, and layer **Claude Ship** (Code Review GA; PR Steward and Approvals public beta) onto PRs. **Claude Code `v2.1.354`** (December 21, 2026) brought 1M-context [Claude Opus 5.6 and Sonnet 5.6](/news/2026-12-22-anthropic-claude-opus-5-6-sonnet-5-6) with always-on thinking (defaulting to `medium` effort; note Opus 5.6 carries 30-day abuse-monitoring retention unless ZDR-approved).
 
-Anthropic's [cloud security model](https://code.claude.com/docs/en/cloud-environments) is the cleanest in the category for secret hygiene: GitHub credentials stay inside a server-side proxy, **Network Secrets** are injected outside the VM only on allowlisted hosts, and default egress stays locked to a package-manager allowlist.
+Anthropic's [cloud security model](https://code.claude.com/docs/en/cloud-environments) is the cleanest in the category for secret hygiene: GitHub credentials stay inside a server-side proxy, **Network Secrets** are injected outside the VM only on allowlisted hosts, and default egress stays locked to a package-manager allowlist. On December 18, 2026, Anthropic extended that architecture to **Self-Hosted Environments** (public beta for Team/Enterprise) with the [self-hosted Agent Proxy beta](/news/2026-12-20-anthropic-claude-code-self-hosted-agent-proxy) (`claude self-hosted-agent-proxy`, shipped in `v2.1.353`): a dedicated Linux VM or Kubernetes pod injects local YAML (`secret:<id>`), AWS/GCP identity, or Claude Tag credentials into internal API calls without placing secrets in runners—though request checks still transmit host, path, query strings, and non-`Authorization` headers to Anthropic unless redacted, forwarded traffic ignores `HTTPS_PROXY`, and every runner must upgrade before issuing a proxy key.
 
 Four hard boundaries rule it out for some teams: cloud sessions require a `claude.ai` login (no Console API key, Bedrock, or Vertex billing); **ZDR, HIPAA, and CMEK orgs cannot use Anthropic's cloud or self-hosted cloud runs**; cloud PR push is GitHub-only (GitLab and Bitbucket only upload local bundles); and the GitHub proxy blocks GraphQL calls, breaking `gh pr` and `gh issue` unless routed via REST `gh api` or built-in tools.
 
-**Pick it** if you are a GitHub team already paying for Claude and want proxy-held secret isolation without a separate VM bill. **Skip it** if you require ZDR/HIPAA compliance, API-key billing, or native GitLab push.
+**Pick it** if you are a GitHub team already paying for Claude and want proxy-held secret isolation (now including self-hosted internal-API proxying in beta) without a separate VM bill. **Skip it** if you require ZDR/HIPAA compliance, API-key billing, or native GitLab push.
 
-### Codex Cloud: published environments, Tailscale VPN, and OIDC
+### Codex Cloud: published environments, 24h persistent reasoning, and Tailscale/OIDC
 
-[Codex Cloud](https://learn.chatgpt.com/docs/environments/cloud-environments) (docs at `learn.chatgpt.com/docs/` as OpenAI sunsets Codex Cloud Legacy) executes in OpenAI VMs—2 vCPU / 8 GiB RAM / 8 GiB disk on Plus, and 4 vCPU / 16 GiB RAM / 32 GiB disk on Pro, Business, and Enterprise—keeping filesystem state recoverable for seven days. Instead of hand-writing Dockerfiles, Codex configures the repo interactively and publishes a cached environment with background dependency refreshes. It connects to GitHub.com and GitLab.com, Slack (`@ChatGPT`), Linear (`@Codex`), Gmail/Slack/GitHub event triggers, and `@codex review` / `@codex security review`.
+[Codex Cloud](https://learn.chatgpt.com/docs/environments/cloud-environments) (docs at `learn.chatgpt.com/docs/` as OpenAI sunsets Codex Cloud Legacy) executes in OpenAI VMs—2 vCPU / 8 GiB RAM / 8 GiB disk on Plus, and 4 vCPU / 16 GiB RAM / 32 GiB disk on Pro, Business, and Enterprise—keeping filesystem state recoverable for seven days. Instead of hand-writing Dockerfiles, Codex configures the repo interactively and publishes a cached environment with background dependency refreshes. It connects to GitHub.com and GitLab.com, Slack (`@ChatGPT`), Linear (`@Codex`), Gmail/Slack/GitHub event triggers, and `@codex review` / `@codex security review`. On December 11, 2026, OpenAI moved Codex (`v0.177.3+`) onto [GPT-6.3 Astra](/news/2026-12-13-openai-gpt-6-3-astra) and introduced a **24-hour Persistent reasoning mode (beta)** (`reasoning.experimental.persistent.deadline: "24h"` with the hosted clock tool), letting long-horizon background tasks iterate autonomously for up to a full day.
 
-Its sharpest enterprise feature is reaching private infrastructure **without maintaining worker fleets**: proxy-substituted **HTTP Network Secrets** pair with native **Tailscale VPN** (subnet routes and private DNS) and short-lived **OIDC federation** into AWS, GCP, and Azure.
+Its sharpest enterprise feature is reaching private infrastructure **without maintaining worker fleets**: proxy-substituted **HTTP Network Secrets** pair with native **Tailscale VPN** (subnet routes and private DNS) and short-lived **OIDC federation** into AWS, GCP, and Azure. For AWS-native teams that *do* require IAM authentication and VPC-side execution, AWS separately launched [Amazon Bedrock Managed Agents for OpenAI (BMA)](/news/2026-12-29-aws-bedrock-managed-agents-openai-preview) in preview on December 28, 2026—running the Codex harness over SigV4 IAM against AgentCore Runtime or an outbound-TLS `self_hosted` `codex exec-server`—but its preview carries sharp limits: four Regions (`us-east-1`, `us-east-2`, `us-west-2`, `ap-south-1`; no EU), **no per-user session isolation**, non-durable failed turns unless streamed via SSE, and 16 omitted Agents API features.
 
-The limits are rigid: **no self-hosted cloud worker**, **no GitHub Enterprise Server (GHES)**, and **no API-key billing** (paid ChatGPT Plus+ required; Free and Go are desktop-only). Plus VMs also hit an 8 GiB disk ceiling quickly on monorepos, and GitHub Code Review and Linear integrations still tie into Legacy environments during OpenAI's late-2026 transition.
+On Codex Cloud itself, the limits remain rigid: **no self-hosted cloud worker**, **no GitHub Enterprise Server (GHES)**, and **no API-key billing** (paid ChatGPT Plus+ required; Free and Go are desktop-only). Plus VMs also hit an 8 GiB disk ceiling quickly on monorepos, and GitHub Code Review and Linear integrations still tie into Legacy environments during OpenAI's late-2026 transition.
 
-**Pick it** if your team already standardizes on ChatGPT Business/Pro on GitHub.com or GitLab.com and wants Tailscale/OIDC reach without managing Kubernetes runners. **Skip it** if your security policy requires code never to leave your VPC or if you run GHES.
+**Pick it** if your team already standardizes on ChatGPT Business/Pro on GitHub.com or GitLab.com and wants 24-hour persistent mode plus Tailscale/OIDC reach without managing Kubernetes runners (or evaluate AWS BMA preview strictly for single-tenant AWS workflows). **Skip it** if your security policy requires code never to leave your VPC on a GA multi-user platform or if you run GHES.
 
 ### Cursor (Grok Build) Cloud Agents: Firecracker microVMs and visual PR demos
 
@@ -160,7 +173,7 @@ The architecture catch you must check before deploying is its **three-runtime sp
 2. **GitHub Actions Runner:** Single-repo only, **hard 59-minute cap**, and 28-day chat retention—but supports `copilot-setup-steps.yml`, larger/Windows runners, Azure private networking, and self-hosted ARC fleets.
 3. **Remote Custom Environment:** User-managed Linux hosts or Codespaces.
 
-Its built-in **Agent Firewall** stays on by default for Bash and built-in Playwright (posting blocked hosts right in the PR), but skips custom MCP servers and setup steps and turns off on self-hosted or Windows runners. Billing hits **two meters** (GitHub AI Credits + Actions compute allowance), and it is strictly GitHub-only with no macOS runners and no Automations on public repos.
+Its built-in **Agent Firewall** stays on by default for Bash and built-in Playwright (posting blocked hosts right in the PR), but skips custom MCP servers and setup steps and turns off on self-hosted or Windows runners. December 2026 added **GPT-6.3 Astra** (December 11) and **Claude Opus/Sonnet 5.6** (December 21—Opus 5.6 stays off by default for non-ZDR orgs), while on **December 30, 2026** GitHub shifted unconfigured automatic Copilot code review billing on Business/Enterprise from member entitlements to the repo-owning organization. Billing hits **two meters** (GitHub AI Credits + Actions compute allowance), and it is strictly GitHub-only with no macOS runners and no Automations on public repos.
 
 **Pick it** if your enterprise already standardizes on GitHub, wants zero additional vendor procurement, and fits cleanly inside either Cloud Sandbox or 59-minute Actions runs. **Skip it** if you run GitLab/Bitbucket, need macOS builds, or run long multi-hour migration jobs.
 
@@ -188,17 +201,17 @@ Respect its documented security lines: installing Agent Canvas locally via npm r
 
 Older summaries still mislabel Amp as a local CLI; [Amp Orbs](https://ampcode.com/docs/orbs) makes it a full cloud-VM async platform. Every remote thread boots a Debian 12/13 sandbox (1–16 vCPU across six sizes, 60 GB disk, Docker, Chrome for Testing, live Portals), hot-swappable mid-thread or runnable on **Self-Hosted Orbs** (Kubernetes Helm), **macOS Satellites** (Xcode/iOS), **Boxes**, or local **Runners**. Fire jobs from CLI (`amp -ox`), Linear routing, Slack (**Puck**), GitHub/GitLab apps, natural-language **Automations** ("Snooze Until I'm Needed"), or plugin webhooks.
 
-Two design choices make Amp feel built by practicing infrastructure engineers: splitting `.agents/setup` (snapshot cached ≤72h) from `.agents/resume` (runs on every wake) and shipping native **OIDC workload identity** (`amp orb id-token`) for keyless AWS/GCP/Azure/MCP auth. Billing stays cleanly unbundled: active Orb minutes drop to **zero when paused** (auto-pause after 5 minutes idle), while non-Enterprise plans offer zero-markup API pricing, zero Amp token fees on BYOK or linked Claude/ChatGPT subscriptions, and free unlimited Self-Hosted Orbs.
+Two design choices make Amp feel built by practicing infrastructure engineers: splitting `.agents/setup` (snapshot cached ≤72h) from `.agents/resume` (runs on every wake) and shipping native **OIDC workload identity** (`amp orb id-token`) for keyless AWS/GCP/Azure/MCP auth. Billing stays cleanly unbundled: active Orb minutes drop to **zero when paused** (auto-pause after 5 minutes idle), while non-Enterprise plans offer zero-markup API pricing, zero Amp token fees on BYOK or linked Claude/ChatGPT subscriptions (plus Google's 30-day [Google AI Ultra third-party coding agents pilot](/news/2026-12-11-google-ai-ultra-coding-agents-pilot) running through January 9, 2027—note Unpaid Services data terms make that pilot unsuitable for proprietary repos), and free unlimited Self-Hosted Orbs.
 
 Watch four sharp caveats: **Enterprise workspaces pay standard orb compute rates even for self-hosted orbs** and cannot link personal ChatGPT/Claude subscriptions; Amp-hosted orbs have no built-in per-orb domain egress firewall; static secrets sit inside `~/.env` (`0600`) inside the orb rather than an external proxy (use OIDC wherever possible); and inactive project orbs delete after seven days (backing up Git changes up to 50 MB / 16 MB per file and flattening unpushed commits).
 
 **Pick it** for individual developers and non-Enterprise teams wanting unbundled BYOK economics, crisp `.agents/setup` + `.agents/resume` lifecycle control, Linear routing, and free self-hosted K8s orbs. **Skip it** on Enterprise if paying cloud compute rates for your own Kubernetes nodes breaks the math, or if your compliance team demands proxy-held secrets outside the VM.
 
-### Google Jules: sunsetting December 31, 2026 (do not adopt)
+### Google Jules: shutting down December 31, 2026 (do not adopt)
 
-Under Google Labs' October 29, 2026 [Jules Turndown notice](https://jules.google/docs/changelog/), **Jules entered read-only mode on November 11, 2026 and shuts down permanently on December 31, 2026**. Google is folding its async workflows into Google Antigravity and provides `@google/jules` (`jules login`) to export setup scripts, memories, schedules, and session patches before year-end.
+Under Google Labs' October 29, 2026 [Jules Turndown notice](https://jules.google/docs/changelog/), **Jules entered read-only mode on November 11, 2026 and shuts down permanently on December 31, 2026**—one day after this review. Google is folding its async workflows into Google Antigravity and provides `@google/jules` (`jules login`) to export setup scripts, memories, schedules, and session patches before the December 31 cutoff.
 
-Jules helped normalize cached `AGENTS.md` snapshots and GitHub-label issue dispatch, but stayed trapped as a consumer `@gmail.com`-only, GitHub-only beta without enterprise networking. **Skip it** and finish exporting any remaining session patches before December 31.
+Jules helped normalize cached `AGENTS.md` snapshots and GitHub-label issue dispatch, but stayed trapped as a consumer `@gmail.com`-only, GitHub-only beta without enterprise networking. **Skip it** and finish exporting any remaining session patches immediately before December 31.
 
 ## Fast selection matrix
 

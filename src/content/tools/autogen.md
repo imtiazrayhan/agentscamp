@@ -100,6 +100,6 @@ asyncio.run(main())
 
 **If you are on the old 0.2 API**, AG2 Classic is the closest maintained home for `ConversableAgent`, `UserProxyAgent` and `GroupChat`. AG2's README says to stay on Classic if those names appear in your code, because AG2 v1.0 is not a drop-in upgrade: the agent model, orchestration and imports all changed, and multi-agent work moved to a hub-and-channels model it calls Network. AG2 has about 5,100 GitHub stars as of November 2026, a much smaller community than the original.
 
-**If you are choosing a framework now**, the conversational pattern is no longer unique to AutoGen. [LangGraph](/tools/langgraph) gives you an explicit state graph with checkpoints, [CrewAI](/tools/crewai) organizes agents by role and task, and the [OpenAI Agents SDK](/tools/openai-agents-sdk) covers handoffs between agents with less machinery. [Agent Frameworks in 2026](/guides/concepts/agent-frameworks-2026) compares them.
+**If you are choosing a framework now**, the conversational pattern is no longer unique to AutoGen. [LangGraph](/tools/langgraph) gives you an explicit state graph with checkpoints, [CrewAI](/tools/crewai) organizes agents by role and task, and the [OpenAI Agents SDK](/tools/openai-agents-sdk) covers handoffs between agents with less machinery. [Agent Frameworks in 2027](/guides/concepts/agent-frameworks-2026) compares them.
 
 AutoGen's code is MIT-licensed and AG2 is Apache-2.0. Both are free; you bring your own model provider.

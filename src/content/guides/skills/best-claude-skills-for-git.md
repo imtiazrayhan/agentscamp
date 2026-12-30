@@ -149,6 +149,6 @@ These workflows wrap standard Git commands and release conventions rather than i
 
 ## Continue exploring
 
-- [The Best Claude Skills to Install in 2026](/guides/skills/best-claude-skills-2026) — A skills-only tour of the AgentsCamp library, organized by the job each skill does.
+- [The Best Claude Skills to Install in 2027](/guides/skills/best-claude-skills-2026) — A skills-only tour of the AgentsCamp library, organized by the job each skill does.
 - [How to Install Claude Skills](/guides/skills/how-to-install-claude-skills) — Every install path: manual copy, the agentscamp CLI, GitHub repos, plugins, and team distribution.
 - [Parallel Claude Code Sessions with Git Worktrees](/guides/advanced/parallel-claude-code-worktrees) — Run several Claude Code sessions at once without edits colliding.

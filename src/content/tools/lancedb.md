@@ -73,7 +73,7 @@ table.optimize()                                # compact files, fold new rows i
 Search works with no index at all: LanceDB scans every vector and returns exact nearest neighbours, which is fine for small tables and gives 100% recall. The docs give no fixed row count for when to add an index; they say to measure, because the break-even depends on dimensions, hardware and your latency target.
 
 > [!TIP]
-> The object-storage backend suits large, mostly cold datasets: you pay for storage, not a running cluster. For high-QPS, low-latency serving you may still prefer an always-on server like [Qdrant](/tools/qdrant); compare the trade-offs in [Best Vector Database in 2026](/guides/database/best-vector-database-2026).
+> The object-storage backend suits large, mostly cold datasets: you pay for storage, not a running cluster. For high-QPS, low-latency serving you may still prefer an always-on server like [Qdrant](/tools/qdrant); compare the trade-offs in [Best Vector Database in 2027](/guides/database/best-vector-database-2026).
 
 ## Good to know
 

@@ -1,98 +1,119 @@
 ---
-title: "Vision-Language Models Compared (2026)"
-description: "Which vision-language model to reach for, by job: Claude, GPT, Gemini, and open models like Qwen3-VL compared on OCR, charts, grounding, video, and cost."
+title: "Vision-Language Models Compared (2027)"
+seoTitle: "Vision-Language Models Compared (2027): Claude, GPT, Gemini & Open"
+description: "Which vision-language model to pick in 2027: Claude 5.6, GPT-6.3 Astra, Gemini Helium, and open models like Muse Glimmer 1.5 and Qwen3-VL compared by job."
 author: "Imtiaz Rayhan"
 date: 2026-06-20
-updated: 2026-11-27
-reviewed: 2026-11-27
+updated: 2026-12-30
+reviewed: 2026-12-30
 color: "pink"
 topics: ["multimodal-ai"]
 tags: ["vision-language-model", "multimodal", "gemini", "claude-vision", "qwen3-vl", "model-comparison"]
 featured: false
-summary: "No single VLM wins everything. Reach for Gemini when you need native bounding boxes, video, or huge multi-image batches; Claude for high-resolution documents and careful chart reasoning; GPT for fine-detail image reading; and an open model like Qwen3-VL when self-hosting, privacy or cost decide it. Pick by the job, not the brand."
+summary: "No single VLM wins everything in 2027. Reach for Gemini Helium/4 for native bounding boxes, long video, and big multi-image batches; Claude 5.6 for dense high-res documents and chart reasoning; GPT-6.3 Astra for fine-detail OCR and agentic video_read; and Apache-2.0 open weights like Muse Glimmer 1.5 or Qwen3-VL when privacy or cost decide it."
 keyTakeaways:
-  - "There is no single best VLM — the right choice flips per axis. Match the model to the job (OCR, charts, grounding, video, multi-image, cost) rather than picking one and forcing it everywhere."
-  - "Gemini is the default for native visual grounding (bounding boxes / pointing), long video, and large multi-image batches; its 0-1000 normalized box format is a first-class API feature."
-  - "Claude vision is the pick for dense, high-resolution documents and careful chart/diagram reasoning where you want a cautious, well-structured read."
-  - "GPT models take text and images (not video files) and expose a detail setting, including an original level meant for OCR and small objects. For one request that mixes images, audio and video, use Gemini."
-  - "Open models (Qwen3-VL, Llama 4 vision, Pixtral, InternVL) are self-hostable and now competitive on documents and grounding — choose them for privacy, offline use, cost at volume, or fine-tuning."
-  - "Whatever you pick, verify faithfulness: VLMs can confidently mis-read an exact value (a total, an ID). Constrain output to a schema and check critical fields against the source."
+  - "There is no single best VLM in 2027 — match the model to the job (OCR, charts, grounding, video, multi-image, local cost) rather than forcing one model everywhere."
+  - "Gemini Helium ($1.50/$7.50, 1M context, shipped Dec 18, 2026) and Gemini 4 remain the defaults for native 0-1000 bounding boxes, long video (1 FPS / up to ~3h low-res), and huge multi-image/document batches."
+  - "Claude Opus 5.6 ($4/$20) and Sonnet 5.6 ($2/$10, shipped Dec 21, 2026) strengthened vision and spatial reasoning on top of 2,576 px long-edge document support — strong for dense scans and careful chart reads, though still image-only (no native video files)."
+  - "OpenAI's GPT-6.3 Astra (shipped Dec 11, 2026, 1.05M context, $8/$40 up to 272K input) closed OpenAI's video gap with the agentic video_read tool alongside native input_audio and detail: original OCR mode."
+  - "Meta's Apache-2.0 Muse Glimmer 1.5 (29.6B dense, 1M+ context, native video, QAD 4-bit weights, shipped Dec 18, 2026) joins Qwen3-VL/Qwen3.8 and MIT DeepSeek-V4.1-Flash-1214 as self-hostable multimodal workhorses."
+  - "Whatever you pick, verify faithfulness: VLMs can confidently mis-read a total or ID (GPT-6.3 Astra's AA-Omniscience hallucination rate rose to 64% in Dec 2026 tests). Constrain output to a schema and check critical fields."
 faq:
-  - q: "Which vision-language model is best in 2026?"
-    a: "There isn't one. The leaders — Anthropic's Claude vision, OpenAI's GPT vision, Google's Gemini, and open models like Qwen3-VL and Llama 4 vision — each win on different axes. Gemini leads on native bounding-box grounding, long video, and large multi-image batches. Claude is strong on dense high-resolution documents and careful chart reasoning. GPT is a strong general reader of images and documents with a per-image detail control, though its flagship API model takes no video input. Open models win when you need to self-host for privacy, cost, offline use, or fine-tuning. Choose by the specific job, and confirm with a quick eval on your own data — VLM quality is task-specific."
+  - q: "Which vision-language model is best in 2027?"
+    a: "There isn't one. As of December 2026, Gemini Helium ($1.50/$7.50, 1M context) leads on native bounding-box grounding, all-in-one long video, and large multi-image/PDF batches. Claude Opus 5.6 and Sonnet 5.6 excel on dense high-resolution documents, spatial reasoning, and careful chart analysis. OpenAI's GPT-6.3 Astra adds agentic video_read and native input_audio alongside detail: original image reading. For privacy, local deployment, or volume economics, Apache-2.0 Meta Muse Glimmer 1.5 (29.6B dense, 1M+ context, native video) and Qwen3-VL/Qwen3.8 lead open weights."
   - q: "Which VLM is best for OCR and document understanding?"
-    a: "For dense scans, forms, and chart-heavy reports, Claude vision and GPT vision are both strong frontier choices, and Claude's high-resolution support helps with fine text. Gemini is competitive and adds native grounding if you also need coordinates. For privacy, offline use, or high volume, open models like Qwen3-VL are now good enough for many document tasks and can be self-hosted. Whichever you use, do not trust a transcribed total or ID blindly — constrain output to a schema and verify critical fields. See our guide on VLMs for OCR and documents."
+    a: "For dense scans, forms, and chart-heavy reports, Claude 5.6 (supporting up to 2,576 px on the long edge) and GPT-6.3 Astra (detail: original) are top frontier choices. Gemini Helium is competitive at $1.50/$7.50 per 1M tokens, accepts PDF/Office/OpenDocument directly, and adds native grounding if you also need coordinates. For privacy, offline use, or high volume, self-hosted Qwen3-VL/Qwen3.8 or Muse Glimmer 1.5 (explicitly pulling a -text-vision variant) clear many production bars. Always constrain output to a schema and verify totals and IDs."
   - q: "Which model gives bounding boxes or visual grounding?"
-    a: "Gemini is the standout: it's explicitly trained for object detection and returns bounding boxes in a normalized 0-1000 coordinate format as a first-class API feature, plus segmentation masks. Claude returns absolute pixel coordinates but documents them as approximate. Among open models, Qwen3-VL has strong 2D (and emerging 3D) grounding and referring-expression segmentation, and Llama 4 vision improved grounding over earlier open weights. If grounding is your core requirement, start with Gemini for a managed API or Qwen3-VL to self-host."
+    a: "Gemini is the standout: it's explicitly trained for object detection and returns bounding boxes in a normalized 0-1000 coordinate format as a first-class API feature, plus segmentation masks and Python crop/zoom via code execution. Claude returns absolute pixel coordinates but documents them as approximate. Among open models, Qwen3-VL has strong 2D (and emerging 3D) grounding and referring-expression segmentation. Start with Gemini for a managed API or Qwen3-VL to self-host."
   - q: "Should I use an open VLM or a proprietary one?"
-    a: "Test both on your actual images. Open-weights models like Qwen3-VL (Apache-2.0), Llama 4 vision, Pixtral, and InternVL are self-hostable and now competitive on documents and grounding — choose them for privacy, cost control at volume, offline operation, or fine-tuning. Proprietary frontier VLMs (Claude, GPT, Gemini) often lead on the hardest reasoning and are faster to ship with zero infrastructure. The decision is the same as any self-host-vs-API call: a hard privacy or cost constraint, or an open model that clears your eval bar, points to self-hosting."
+    a: "Test both on your actual images. Open-weights models now include Apache-2.0 Meta Muse Glimmer 1.5 (29.6B dense, 1M+ context, native video, 4-bit checkpoints), Apache-2.0 Qwen3-VL / Qwen3.8, MIT DeepSeek-V4.1-Flash-1214 (552B MoE), Pixtral 12B, and InternVL3.5 — choose them for privacy, cost control at volume, offline operation, or fine-tuning. Proprietary frontier VLMs (Claude 5.6, GPT-6.3 Astra, Gemini Helium) still lead on the hardest visual reasoning and ship with zero GPU ops."
   - q: "Which VLM handles video best?"
-    a: "Google's Gemini line is the most video-native of the proprietary options: it accepts video files directly, samples 1 frame per second by default, and fits up to about 3 hours of low-resolution video in a 1M-token context. Claude and OpenAI's flagship GPT model take images, not video files, so you send sampled frames. Among open models, Qwen3-VL explicitly targets video and longer temporal reasoning. For any of them, video understanding works by sampling frames plus temporal context, so cost and latency scale with how many frames you feed — design the sampling rate deliberately rather than dumping every frame."
-related: ["tool:qwen3-vl", "guide:vlm-ocr-documents", "guide:multimodal-rag-images-pdfs", "guide:choosing-the-right-model", "skill:multimodal-document-extractor", "guide:add-image-understanding-to-your-app"]
+    a: "Google's Gemini line (including Gemini Helium) remains the most straightforward all-in-one video API: it accepts direct video files and public YouTube URLs (preview as of December 2026), samples 1 FPS by default, and fits up to ~3 hours of low-res video in 1M tokens. OpenAI closed its video gap on December 11, 2026 when GPT-6.3 Astra introduced the agentic video_read tool (compressing frames jointly and zooming into segments at higher frame rates), alongside full-duplex video in gpt-live-1.2. Claude 5.6 still takes sampled image frames rather than video files. On the open side, Apache-2.0 Muse Glimmer 1.5 and Qwen3-VL support native video."
+sources:
+  - title: "Introducing GPT-6.3 Astra"
+    url: "https://openai.com/index/introducing-gpt-6-3-astra/"
+    publisher: "OpenAI"
+  - title: "Introducing Gemini Helium"
+    url: "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/"
+    publisher: "Google"
+  - title: "Introducing Claude Opus 5.6 and Claude Sonnet 5.6"
+    url: "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+    publisher: "Anthropic"
+  - title: "Muse Glimmer 1.5: Pushing the Frontier of Local Agentic Models"
+    url: "https://research.meta.ai/blog/muse-glimmer-1-5"
+    publisher: "Meta"
+related: ["tool:qwen3-vl", "guide:vlm-ocr-documents", "guide:multimodal-rag-images-pdfs", "guide:choosing-the-right-model", "skill:multimodal-document-extractor", "guide:add-image-understanding-to-your-app", "news:2026-12-13-openai-gpt-6-3-astra", "news:2026-12-18-google-gemini-helium", "news:2026-12-20-meta-muse-glimmer-1-5", "news:2026-12-22-anthropic-claude-opus-5-6-sonnet-5-6"]
 audience: ["ai-engineers", "designers"]
 ---
 
-"Which VLM should I use?" has no single answer in 2026, and anyone who gives you one is selling something. The honest answer is **it flips per job**. The frontier models — Anthropic's Claude vision, OpenAI's GPT vision, Google's Gemini — are all excellent generalists, and the best open models (Qwen3-VL, Llama 4 vision, Pixtral, InternVL) have closed most of the gap. So the decision isn't "who's smartest"; it's "who wins on the axis I actually care about." This guide compares them on the axes that decide real choices, with a clear *use X when* verdict for each.
+"Which VLM should I use?" has no single answer in 2027, and anyone who gives you one is selling something. The honest answer is **it flips per job** — and December 2026 reshaped three major axes at once: OpenAI added agentic video reading (`video_read`) to GPT-6.3 Astra, Google shipped stable Gemini Helium at flat `$1.50/$7.50` pricing with lower output-token spend, Anthropic upgraded vision and spatial reasoning in Claude 5.6, and Meta dropped Apache-2.0 Muse Glimmer 1.5 for 30B local multimodal work. This guide compares the field (verified as of December 2026) on the axes that decide real production choices.
 
-A note before the verdicts: model lineups move fast. Treat the named versions below as a snapshot, anchor your choice to the **capability axis**, and run a quick eval on your own data before committing — VLM quality is stubbornly task-specific.
+A note before the verdicts: model lineups move fast. Anchor your choice to the **capability axis**, verify current API prices before locking budgets, and run a quick eval on your own data — VLM quality is stubbornly task-specific.
 
 ## Document & OCR understanding
 
-This is the most common production job: pull structure and text out of invoices, forms, scans, and statements. All four families are good here. Claude vision is a strong pick for **dense, high-resolution documents** — Claude 4.7 and later process images up to 2,576 px on the long edge (other Claude models cap at 1,568 px), which helps with fine print and crowded layouts, and it tends to produce careful, well-structured reads. GPT models are excellent generalists, and OpenAI recommends `"detail": "original"` (where the model supports it) for OCR, small objects and other fine-detail work. Gemini is right there too and adds grounding if you need coordinates; Google notes that PDF quality usually saturates at `medium` media resolution, which keeps page costs down.
+This is the most common production job: pull structure and text out of invoices, forms, scans, and statements. All four families are strong here, with sharp cost and resolution trade-offs:
 
-For privacy, offline use, or high volume, open models have arrived: [Qwen3-VL](/tools/qwen3-vl) and peers are good enough for many document tasks and you can self-host them. Qwen3-VL dates from September 2025; Alibaba's later Qwen3.5 (February 2026) and Qwen3.8 (August 2026) releases are vision-language models in their own right under the same Apache-2.0 licence, so put one in your eval alongside it. Whatever you pick, the failure mode is the same — a VLM can confidently mis-read a *total* or an *account number*. Constrain output to a schema and verify the fields that matter. Our deep dive on [VLMs for OCR and documents](/guides/vision/vlm-ocr-documents) covers the guardrails.
+- **[Claude 5.6](/news/2026-12-22-anthropic-claude-opus-5-6-sonnet-5-6) (Opus 5.6 at `$4/$20`, Sonnet 5.6 at `$2/$10` per 1M tokens as of December 2026):** Anthropic highlighted vision and spatial reasoning gains in its December 21, 2026 release, building on high-resolution support up to 2,576 px on the long edge (older Claude tiers cap at 1,568 px). Strong for dense print, crowded tables, and cautious, well-structured reads — though note thinking is locked always on in 5.6, which affects per-page token volume.
+- **[GPT-6.3 Astra](/news/2026-12-13-openai-gpt-6-3-astra) (`$8/$40` up to 272K input tokens; `$16/$60` above, 1.05M context):** Pairs `"detail": "original"` for fine print and small objects with 25% faster serving than GPT-6.2 Astra. Independent December 2026 testing by Artificial Analysis noted its `AA-Omniscience` hallucination rate rose to 64% because it abstains less often — so strict schema validation and cross-checks matter even more.
+- **[Gemini Helium](/news/2026-12-18-google-gemini-helium) (`gemini-helium`, `$1.50/$7.50`, 1M context, shipped December 18, 2026):** Accepts PDF, Office, and OpenDocument files alongside images, audio, and video, and Google reports over 40% fewer output tokens than Gemini 4 Hydrogen at default thinking. PDF quality usually saturates at `medium` media resolution, keeping batch document costs low, and Helium returns native coordinates if you need grounding.
+- **Open models:** [Qwen3-VL](/tools/qwen3-vl) (September 2025) plus Alibaba's newer Apache-2.0 **Qwen3.5** (February 2026) and **Qwen3.8** (August 2026) remain strong self-hosted document choices, now joined by Meta's Apache-2.0 **[Muse Glimmer 1.5](/news/2026-12-20-meta-muse-glimmer-1-5)** (29.6B dense with a 1.8B ViT-G/14 vision encoder, released December 18, 2026 — note its `muse-inference` default pull is text-only until you select a `-text-vision` variant).
 
-**Use Claude when** documents are dense and high-resolution and you want a cautious read. **Use an open model when** privacy, cost at volume, or offline operation is the constraint.
+Whatever you pick, the failure mode is identical — a VLM can confidently mis-read a *total* or an *account number*. Constrain output to a schema and verify the fields that matter. Our deep dive on [VLMs for OCR and documents](/guides/vision/vlm-ocr-documents) covers the guardrails.
+
+**Use Claude 5.6 when** documents are dense and high-resolution and you want a careful read. **Use Gemini Helium when** you want low per-page API cost across mixed Office/PDF batches. **Use an open model when** privacy, volume economics, or offline operation decides it.
 
 ## Chart & diagram reasoning
 
-Reading a chart is different from reading text — the model has to map visual encodings (bars, lines, axes, legends) back to numbers and then *reason* about them. Frontier models lead here, and this is where Claude and GPT both shine: they're strong at interpreting graphs, technical diagrams, and chart-heavy reports and answering questions that require comparing or trending values, not just transcribing them. Gemini is competitive and, with code execution enabled, can crop and zoom into a tricky figure before answering (more below).
+Reading a chart is different from reading text — the model has to map visual encodings (bars, lines, axes, legends) back to numbers and then *reason* about them. Frontier models lead here: **Claude Opus/Sonnet 5.6** (with upgraded spatial reasoning) and **GPT-6.3 Astra** shine at interpreting graphs, technical schematics, and chart-heavy reports where comparing trends matters more than raw speed. **Gemini Helium** is highly competitive and, with code execution enabled alongside thinking, can write Python to crop and zoom into a dense figure before answering.
 
-**Use Claude or GPT when** the task is "understand and reason about this chart/diagram," especially when correctness matters more than raw speed.
+**Use Claude 5.6 or GPT-6.3 Astra when** the task is "understand and reason about this chart or engineering diagram." **Use Gemini Helium when** you want tool-assisted zoom/crop at lower per-token cost.
 
 ## Visual grounding & bounding boxes
 
-If you need the model to tell you *where* something is — bounding boxes, points, segmentation masks — this axis has a clear winner. **Gemini** is explicitly trained for object detection and returns boxes in a normalized **0-1000 coordinate format** as a first-class API feature, with segmentation masks (from Gemini 2.5 on) alongside it. Turn on the code execution tool together with thinking, supported on Gemini 3 Flash and later, and the model goes further: it writes and runs Python to zoom, crop, and annotate the image instead of guessing from one frozen view.
+If you need the model to tell you *where* something is — bounding boxes, points, segmentation masks — this axis still has a clear winner. **Gemini** (`gemini-helium` and Gemini 4) is explicitly trained for object detection and returns boxes in a normalized **0-1000 coordinate format** as a first-class API feature, with segmentation masks alongside it. Turn on the code execution tool with thinking and the model crops, zooms, and annotates iteratively instead of guessing from one static view.
 
-Claude can return boxes and points too, as absolute pixel coordinates relative to the image after its own resizing, but Anthropic documents those outputs as approximate. Use it for "roughly where", not for measurement.
-
-Among open models, [Qwen3-VL](/tools/qwen3-vl) has notably strong 2D grounding (with emerging 3D) and referring-expression segmentation, and Llama 4 vision improved grounding over earlier open weights.
+Claude returns boxes and points as absolute pixel coordinates relative to the resized image, but Anthropic documents them as approximate — use it for "roughly where," not precision measurement. Among open models, [Qwen3-VL](/tools/qwen3-vl) delivers strong 2D (and emerging 3D) grounding and referring-expression segmentation. For ultra-fast binary visual filtering or moderation rather than coordinates, late-2026 **multimodal decision models** such as Cloudflare Clef 2 (Apache-2.0, up to 32 images) and Gemini Decision 2 (256K multimodal context) score visual rules in a single forward pass.
 
 **Use Gemini when** you need managed, native grounding. **Use Qwen3-VL when** you need grounding you can self-host or fine-tune.
 
 ## Video understanding
 
-Video is the same idea as images, scaled over time — sample frames, add temporal context, reason across them. **Gemini** is the most video-native of the proprietary options: the API accepts video files (and public YouTube URLs, in preview as of November 2026), samples 1 frame per second by default, and a 1M-token context holds up to about 3 hours of video at low media resolution or 1 hour at high. Recent Gemini models also offer an agentic mode for long videos that reads the transcript first and loads only the relevant visual segments. Claude and OpenAI's flagship GPT model accept images but not video files, so with them you extract frames yourself. On the open side, Qwen3-VL explicitly targets video and longer temporal reasoning.
+Video is where December 2026 changed the lineup most:
 
-The practical constraint is universal: more frames means more tokens, cost, and latency. Design the sampling rate to capture what matters rather than feeding every frame.
+- **Gemini (`gemini-helium` and Gemini 4):** Still the most seamless all-in-one video API — accepts video files directly (and public YouTube URLs, in preview as of December 2026), samples 1 frame per second by default, fits ~3 hours of low-res video (or ~1 hour high-res) in its 1M-token window, and offers an agentic transcript-first mode for long footage.
+- **OpenAI GPT-6.3 Astra (`video_read`):** On December 11, 2026, OpenAI closed its longstanding video gap with the agentic **`video_read`** tool (exclusive to `gpt-6.3-astra`), which compresses frames jointly to cut token cost and lets the model selectively re-inspect segments at higher frame rates from OpenAI's Files API or stateless developer storage — alongside native `input_audio` in the Responses API. (For live, interactive full-duplex video streams over WebRTC rather than offline video analysis, OpenAI also shipped `gpt-live-1.2` on December 18, 2026, and Google shipped `Gemini Live Duplex 1`.)
+- **Claude (including Opus 5.6 and Sonnet 5.6):** Still accepts images rather than raw video files, so you extract and send sampled frames yourself.
+- **Open weights:** Meta's Apache-2.0 **Muse Glimmer 1.5** (29.6B dense, 1M+ context, native video — scoring 66.0 on VideoMME v2 in Meta's tests) now sits alongside **Qwen3-VL** and Moonshot's 1M-context **Kimi K3.2 Flash** (native video, `$0.30/$1.20` hosted via Vercel AI Gateway) for video and temporal reasoning.
 
-**Use Gemini when** you need long-video understanding with minimal plumbing. **Use Qwen3-VL when** you need self-hosted video on your own infra.
+The practical constraint stays universal: more frames mean more tokens, cost, and latency. Design sampling rates or agentic zoom passes deliberately rather than dumping every frame.
+
+**Use Gemini Helium when** you want turnkey long-video analysis in one 1M-token call. **Use GPT-6.3 Astra when** you want selective high-frame-rate segment inspection via `video_read`. **Use Muse Glimmer 1.5 or Qwen3-VL when** you need self-hosted video on your own GPUs.
 
 ## Multi-image & long context
 
-Some jobs hand the model *many* images at once — a product catalog, every page of a report, a set of frames. Here the deciding factor is context window and per-image cost. **Gemini** is the comfortable default for large multi-image batches thanks to its very large context window. Open models like Qwen3-VL also natively support very long contexts, which matters when you self-host and want to batch pages. This is the natural pairing with retrieval over visual corpora — see [multimodal RAG over images and PDFs](/guides/vision/multimodal-rag-images-pdfs).
+When one request must reason over dozens of pages, catalog shots, or frames, context window and long-context pricing decide it. **Gemini Helium** (`$1.50/$7.50` flat across 1M tokens) is the cost-efficient managed default. **GPT-6.3 Astra** reaches 1.05M tokens, but note its pricing doubles above 272K input tokens (`$16/$60` on the full request). **Claude 5.6** hits 1M context in Claude Code. On local hardware, **Meta Muse Glimmer 1.5** fits 1M+ context on a 32 GB+ GPU or unified-memory Mac (~21.8–22.1 GiB for 4-bit weights + 1M KV cache before ~2.5–3.5 GiB runtime buffers; 24 GB cards cap at 512K unless the 1.8B vision encoder is offloaded to CPU), joining **Qwen3-VL** for visual corpora — see [multimodal RAG over images and PDFs](/guides/vision/multimodal-rag-images-pdfs).
 
-**Use Gemini (or a long-context open model) when** a single request must reason over dozens of images or pages.
+**Use Gemini Helium (or a long-context open model like Muse Glimmer 1.5 or Qwen3-VL) when** a single request must inspect dozens of images or PDF pages.
 
 ## Latency, cost & open-vs-closed
 
-Cost and latency rarely pick the model on quality alone — they pick it on *deployment*. Proprietary APIs (Claude, GPT, Gemini) give you frontier quality with zero infrastructure and usually tiered model sizes (a small/flash variant for cheap high-volume work, a large variant for the hard cases). That tiering is often the real cost lever: route easy pages to the cheap model.
+Proprietary APIs give you zero-ops frontier reasoning with tiered pricing — as of December 2026, list prices span `$1.50/$7.50` (`gemini-helium`), `$2/$10` (`claude-sonnet-5-6`), `$4/$20` (`claude-opus-5-6`), and `$8/$40` (`gpt-6.3-astra` up to 272K input), with batch/flex tiers cutting managed rates in half. Routing routine pages to a cheaper tier (or a single-pass decision model) remains the fastest cost lever.
 
-Open models change the economics entirely. **Qwen3-VL (Apache-2.0), Llama 4 vision, Pixtral, and InternVL** are downloadable and run on vLLM, Ollama, or llama.cpp — so cost becomes your GPU bill, not a per-call fee, and data never leaves your environment. Read the licence per model, not per family: Qwen3-VL, Pixtral 12B and InternVL3.5 are Apache-2.0, while Llama 4 ships under Meta's own community licence with its own terms. That's the winning move for privacy-sensitive data, high steady volume, offline/edge deployment, or fine-tuning on your domain.
+Open-weight VLMs change the economics when steady volume, privacy, offline deployment, or fine-tuning dominate. **Meta Muse Glimmer 1.5** (Apache-2.0, with QAD 4-bit NVFP4/INT4 weights and 2.8B DFlash-2 drafters), **Qwen3-VL / Qwen3.8** (Apache-2.0), **Pixtral 12B** (Apache-2.0), **InternVL3.5** (Apache-2.0), and **DeepSeek-V4.1-Flash-1214** (MIT, 552B multimodal MoE) avoid custom commercial caps — whereas Meta's older Llama 4 vision line (its final Llama-branded weights before shifting to Muse) and cluster-scale `Muse Spark Open 816B-A42B` carry custom licences. Always verify the exact checkpoint licence and serving runtime before provisioning GPUs.
 
-**Use a proprietary API when** you want frontier quality fast with no ops. **Use an open model when** privacy, volume economics, offline operation, or fine-tuning is the deciding constraint.
+**Use a proprietary API when** you want frontier quality fast with zero GPU ops. **Use an open model when** privacy, steady volume economics, offline operation, or fine-tuning is the deciding constraint.
 
-## The short version
+## The short version (2027)
 
 | Job | Reach for |
 | --- | --- |
-| Dense, high-res documents | Claude vision (or an open model to self-host) |
-| Chart & diagram reasoning | Claude or GPT |
-| Bounding boxes / grounding | Gemini (managed) or Qwen3-VL (self-host) |
-| Long video | Gemini or Qwen3-VL |
-| Big multi-image batches | Gemini or a long-context open model |
-| Privacy / cost / offline / fine-tune | Open models (Qwen3-VL, Llama 4, Pixtral) |
-| Images, audio and video in one request | Gemini |
-| Fine-detail image reading with a per-image detail control | GPT (`detail: original`) |
+| Dense, high-res documents | Claude 5.6 (or Qwen3-VL / Muse Glimmer 1.5 to self-host) |
+| Chart, diagram & spatial reasoning | Claude 5.6 or GPT-6.3 Astra (Gemini Helium for code-assisted zoom) |
+| Bounding boxes / grounding | Gemini Helium / Gemini 4 (managed) or Qwen3-VL (self-host) |
+| Long video & mixed audio/video | Gemini Helium (all-in-one), GPT-6.3 Astra (`video_read` + `input_audio`), or Muse Glimmer 1.5 / Qwen3-VL (open) |
+| Big multi-image / PDF batches | Gemini Helium (flat 1M pricing) or Muse Glimmer 1.5 / Qwen3-VL |
+| Local / privacy / cost / fine-tune | Open weights: Muse Glimmer 1.5 (30B, Apache-2.0), Qwen3-VL / Qwen3.8, DeepSeek-V4.1-Flash-1214 |
+| Fine-detail OCR with per-image detail control | GPT-6.3 Astra (`detail: original`) |
 
 Still unsure between a few finalists? Run a tiny eval on your own images and let the numbers decide — that's the spirit of [choosing the right model](/guides/getting-started/choosing-the-right-model). And whichever you land on, wrap it with schema-constrained output and field-level verification before you trust it in production.

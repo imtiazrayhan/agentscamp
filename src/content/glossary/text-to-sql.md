@@ -22,4 +22,4 @@ The hard part is not the SQL. It is context. A model that has never seen your wa
 
 Because the intermediate artifact is a query, text-to-SQL is one of the few AI features where verification is straightforward: read the SQL, check the joins and the filters, then run it. That is also the discipline the whole category depends on, and the reason the generated query should never be hidden from the person asking.
 
-The Claude-specific walkthrough is [text-to-SQL with Claude](/guides/analytics/text-to-sql-with-claude), the tool-by-tool comparison is [the best text-to-SQL tools in 2026](/guides/comparisons/best-text-to-sql-tools-2026), and the wider workflow it fits into is [Claude for data analysis](/guides/analytics/claude-for-data-analysis).
+The Claude-specific walkthrough is [text-to-SQL with Claude](/guides/analytics/text-to-sql-with-claude), the tool-by-tool comparison is [the best text-to-SQL tools in 2027](/guides/comparisons/best-text-to-sql-tools-2026), and the wider workflow it fits into is [Claude for data analysis](/guides/analytics/claude-for-data-analysis).

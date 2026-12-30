@@ -323,5 +323,5 @@ class SagaCoordinator:
 
 - [Production Tool Calling: Schemas, Retries, Parallel Execution, and Error Recovery](/guides/concepts/production-tool-calling) — Deep dive into schema validation, parallel tool execution, and retry mechanics.
 - [Building Multi-Step AI Workflows: Chains, Routers, and Evaluators](/guides/advanced/building-multi-step-workflows) — Compositional workflow building blocks and step-level observability.
-- [Structured Output in 2026: Constrained Decoding, JSON Schema, and Extraction](/guides/concepts/structured-output-2026) — Cross-provider grammar constraints and typed extraction patterns.
+- [Structured Output in 2027: Constrained Decoding, JSON Schema, and Extraction](/guides/concepts/structured-output-2026) — Cross-provider grammar constraints and typed extraction patterns.
 - [Idempotency Keys in API Design: Preventing Duplicate Charges and Writes](/guides/api/idempotency-keys-api-design) — Implementing atomic idempotency stores, payload hashing, and retention policies.

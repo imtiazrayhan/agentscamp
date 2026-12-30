@@ -176,9 +176,9 @@ If the input is a picture rather than a brief, that is a different workflow with
 
 ## The rest of a designer's AI stack
 
-Claude Design does not cover everything, and the gaps have obvious occupants. For sites and marketing pages generated as sites, [Framer AI](/tools/framer-ai), [Relume](/tools/relume), and [Stitch](/tools/stitch) each take a different slice of the same job, and [Best AI Tools for Designers (2026)](/guides/comparisons/best-ai-tools-for-designers-2026) puts them next to each other with what each is actually good for.
+Claude Design does not cover everything, and the gaps have obvious occupants. For sites and marketing pages generated as sites, [Framer AI](/tools/framer-ai), [Relume](/tools/relume), and [Stitch](/tools/stitch) each take a different slice of the same job, and [Best AI Tools for Designers (2027)](/guides/comparisons/best-ai-tools-for-designers-2026) puts them next to each other with what each is actually good for.
 
-Image generation is a separate category with separate winners: [Midjourney](/tools/midjourney) for aesthetics, [Recraft](/tools/recraft) for vector and brand-consistent output, [Ideogram](/tools/ideogram) for text rendered inside an image. The ranked comparison is [Best AI Image Generators (2026)](/guides/comparisons/best-ai-image-generators-2026), and the two terms worth knowing before you read it are [text-to-image](/glossary/text-to-image) and [diffusion model](/glossary/diffusion-model), which is the architecture nearly all of them use.
+Image generation is a separate category with separate winners: [Midjourney](/tools/midjourney) for aesthetics, [Recraft](/tools/recraft) for vector and brand-consistent output, [Ideogram](/tools/ideogram) for text rendered inside an image. The ranked comparison is [Best AI Image Generators (2027)](/guides/comparisons/best-ai-image-generators-2026), and the two terms worth knowing before you read it are [text-to-image](/glossary/text-to-image) and [diffusion model](/glossary/diffusion-model), which is the architecture nearly all of them use.
 
 ## Skills, commands, and an agent for the repeatable parts
 

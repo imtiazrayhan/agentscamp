@@ -64,4 +64,4 @@ Ideogram is a hosted web product. There is a free tier with limited weekly gener
 
 Worth quoting, because it is unusually honest for a vendor: Ideogram's own docs say pricing and credit amounts can change and tell you not to rely on static tables in documentation for purchase decisions. Treat any plan comparison, including this one, as a pointer to the live pricing page.
 
-For where a text-first generator sits next to the rest, see [best AI image generators in 2026](/guides/comparisons/best-ai-image-generators-2026), [best AI tools for designers in 2026](/guides/comparisons/best-ai-tools-for-designers-2026), and the [Claude Design guide](/guides/design/claude-design-guide) for assembling generated assets into a real layout.
+For where a text-first generator sits next to the rest, see [best AI image generators in 2027](/guides/comparisons/best-ai-image-generators-2026), [best AI tools for designers in 2027](/guides/comparisons/best-ai-tools-for-designers-2026), and the [Claude Design guide](/guides/design/claude-design-guide) for assembling generated assets into a real layout.

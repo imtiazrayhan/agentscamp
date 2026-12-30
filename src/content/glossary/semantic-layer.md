@@ -23,4 +23,4 @@ Its role changed in 2026. For years a semantic layer was a convenience for dashb
 
 The practical version for a small team is less formal but the same idea: a documented set of core tables, column descriptions that say what a field means, and a folder of verified queries that define your key metrics. That collection is a semantic layer in everything but name, and it is what makes [text-to-SQL](/glossary/text-to-sql) dependable.
 
-The tool-by-tool view is in [the best text-to-SQL tools in 2026](/guides/comparisons/best-text-to-sql-tools-2026), and the workflow around it is [Claude for data analysis](/guides/analytics/claude-for-data-analysis).
+The tool-by-tool view is in [the best text-to-SQL tools in 2027](/guides/comparisons/best-text-to-sql-tools-2026), and the workflow around it is [Claude for data analysis](/guides/analytics/claude-for-data-analysis).

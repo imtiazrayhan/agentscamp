@@ -153,5 +153,5 @@ Anthropic maintains its own document-processing skills (PDF, DOCX, PPTX, XLSX wo
 ## Continue exploring
 
 - [Add Docstrings](/commands/docs/add-docstrings) — Lightweight slash command (`Read, Grep, Glob, Edit`, ~1,175 tokens on invoke) to add or tighten docstrings for a single file or public symbol without rewriting surrounding prose.
-- [The Best Claude Skills to Install in 2026](/guides/skills/best-claude-skills-2026) — Full catalog tour organized by engineering job.
+- [The Best Claude Skills to Install in 2027](/guides/skills/best-claude-skills-2026) — Full catalog tour organized by engineering job.
 - [How to Install Claude Skills](/guides/skills/how-to-install-claude-skills) — Project vs global install scopes, CLI vs manual copy, and team distribution.

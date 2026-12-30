@@ -1,36 +1,37 @@
 ---
-title: "Best AI Agent Sandboxes in 2026: E2B vs Daytona vs Modal vs Vercel vs Sprites"
-seoTitle: "Best AI Agent Sandboxes (2026): E2B, Daytona, Modal & More"
-description: "E2B, Daytona, Modal, Vercel Sandbox, Fly.io Sprites, Blaxel, Cloudflare, Depot Sandboxes, and Microsandbox compared on isolation, pause/resume, billing & GPUs."
+title: "Best AI Agent Sandboxes in 2027: E2B vs Daytona vs Modal vs Vercel vs Sprites"
+seoTitle: "Best AI Agent Sandboxes (2027): E2B, Daytona, Modal & More"
+description: "Nine AI agent sandboxes for 2027 (checked Dec 30, 2026): E2B, Daytona, Modal, Vercel, Sprites 2.0, Blaxel, Cloudflare, Depot & Microsandbox compared."
 author: "Imtiaz Rayhan"
 date: "2026-12-04"
-updated: "2026-12-16"
-reviewed: "2026-12-16"
+updated: "2026-12-30"
+reviewed: "2026-12-30"
 color: "green"
 depth: standard
 topics: ["ai-agents-systems", "devops-infra", "ai-safety-security"]
 audience: ["developers", "ai-engineers", "devops", "security"]
 tags: ["comparison", "best-of", "sandboxes", "ai-agents", "microvms", "security"]
-keywords: ["ai agent sandboxes 2026", "e2b alternatives", "e2b vs daytona vs modal", "code execution sandbox for ai agents", "fly io sprites vs e2b", "cloudflare sandboxes vs vercel sandbox"]
-summary: "AI agent sandboxes isolate untrusted code without turning LLM waits into runaway bills. E2B leads on Apache-2.0 Firecracker maturity, Modal and Daytona on GPUs (Daytona adds macOS/Windows), Vercel Sandbox on Active CPU and Drives, Fly.io Sprites and Blaxel on auto-pause compute, Cloudflare on default-deny egress, Depot Sandboxes on bare-metal microVMs, and Microsandbox on local-first OSS."
+keywords: ["ai agent sandboxes 2027", "ai agent sandboxes 2026", "e2b alternatives", "e2b vs daytona vs modal", "code execution sandbox for ai agents", "fly io sprites 2 vs e2b", "cloudflare sandboxes vs vercel sandbox", "opensandbox"]
+summary: "Updated Dec 30, 2026 for 2027: AI agent sandboxes isolate untrusted code without turning LLM waits into runaway bills. E2B leads on Apache-2.0 Firecracker, Modal and Daytona on GPUs, Vercel on Drives, Fly.io Sprites 2.0 on forkable VMs, Blaxel on standby, Cloudflare on default-deny egress, Depot Sandboxes on bare-metal microVMs, and Microsandbox on local OSS."
 keyTakeaways:
-  - "Do not equate every sandbox with a microVM: E2B, Vercel Sandbox, Fly.io Sprites, Blaxel, Cloudflare Containers, Depot Sandboxes, and Microsandbox isolate with microVMs by default, whereas Modal defaults to gVisor (with opt-in Linux VMs) and Daytona defaults to shared-kernel Linux containers (with opt-in VM classes)."
-  - "Idle 'LLM thinking time' billing splits into four models: auto-pause to zero compute (Fly.io Sprites, Blaxel), hybrid Active CPU plus wall-clock provisioned RAM (Vercel Sandbox, Cloudflare Sandboxes), bursting from a tiny default floor (Modal), and wall-clock billing until explicit pause or stop (E2B, Daytona, Depot Sandboxes, Microsandbox Cloud)."
-  - "Cloudflare Sandboxes 1.0 is the only cloud platform here with default-deny outbound internet (enableInternet: true is opt-in); every other cloud option defaults to open internet (except Daytona Tier 1–2 accounts)."
-  - "Only Modal (NVIDIA T4 through B300 on gVisor) and Daytona (NVIDIA plus AMD MI355X on ephemeral Linux containers) document GPU sandboxes as of December 2026."
-  - "Check open-source maintenance before betting on self-hosting: E2B's runtime (e2b-dev/runtime) and Microsandbox (beta as of December 2026) are actively maintained under Apache-2.0, whereas Daytona archived its AGPL-3.0 open-source repo in 2026 after moving core development private."
-  - "Watch preview boundaries carefully: Blaxel's Carbon snapshots/forking and Proxy domain filtering, Cloudflare's durable_object scheduling policy and Container Snapshots, Modal's Exit Snapshots and Sidecars, E2B's Volumes, and Depot's @depot/sandbox SDK (v0.1.0-beta.8) and detached commands all carry beta or preview caveats as of December 2026."
+  - "Do not equate every sandbox with a microVM: E2B, Vercel Sandbox, Fly.io Sprites 2.0, Blaxel, Cloudflare Containers, Depot Sandboxes, and Microsandbox isolate with microVMs by default, whereas Modal defaults to gVisor (with opt-in Linux VMs) and Daytona defaults to shared-kernel Linux containers (with opt-in VM classes)."
+  - "Idle 'LLM thinking time' billing splits into four models: auto-pause to zero compute (Fly.io Sprites 2.0 up to 16 GB RAM, Blaxel), hybrid Active CPU plus wall-clock provisioned RAM (Vercel Sandbox, Cloudflare Sandboxes), bursting from a tiny default floor (Modal), and wall-clock billing until explicit pause or stop (E2B, Daytona, Depot Sandboxes, Microsandbox Cloud)."
+  - "December 2026 reshaped two platforms: Fly.io launched Sprites 2.0 GA on December 15, 2026 with 10,000-way checkpoint forking, custom container images, systemd, and host-enforced egress, while Cloudflare's legacy Sandbox SDK 0.x reaches its official bug and security fix cutoff on December 31, 2026."
+  - "Cloudflare Sandboxes 1.0 remains the only cloud platform here with default-deny outbound internet (enableInternet: true is opt-in); every other cloud option defaults to open internet (except Daytona Tier 1–2 accounts)."
+  - "Only Modal (NVIDIA T4 through B300 on gVisor) and Daytona (NVIDIA plus AMD MI355X on ephemeral Linux containers) document GPU sandboxes entering 2027."
+  - "Open-source self-hosting now centers on three projects: E2B's runtime (e2b-dev/runtime), Microsandbox (beta as of Dec 2026), and Linux Foundation AAIF's OpenSandbox (contributed by Alibaba in Oct 2026), while Daytona archived its AGPL-3.0 repo in June 2026—and December 2026's CVSS 9.9 OpenShift OLMv0 flaw (CVE-2026-133354) underscored that cluster RBAC bugs can bypass VM isolation."
+  - "Watch preview and regional caveats entering 2027: Sprites 2.0 runs Virginia-only (iad) without SOC 2/EU DPA yet; Blaxel Carbon snapshots and Proxy filtering, Cloudflare Container Snapshots and durable_object scheduling, Modal Exit Snapshots, E2B Volumes, and Depot's @depot/sandbox SDK (v0.1.0-beta.8) all carry beta or preview boundaries."
 faq:
   - q: "Which AI agent sandbox avoids paying for compute while the agent waits on LLM calls?"
-    a: "Fly.io Sprites (two-stage auto-pause after roughly 30 seconds idle) and Blaxel (automatic standby after roughly 5–15 seconds idle) drop compute charges to zero automatically while keeping state ready to resume. Vercel Sandbox and Cloudflare Sandboxes drop CPU billing during waits via Active CPU metering, but still bill provisioned memory (and disk on Cloudflare) wall-clock until stopped. Modal keeps idle cost low if you leave its tiny default reservation (0.125 CPU cores and 128 MiB RAM) and let sandboxes burst."
+    a: "Fly.io Sprites 2.0 (for VMs up to 16 GB RAM, billing only cold storage while sleeping; crossing 16 GB switches to reserved RAM and disables memory suspend) and Blaxel (automatic standby after roughly 5–15 seconds idle) drop compute charges to zero automatically while keeping state ready to resume. Vercel Sandbox and Cloudflare Sandboxes drop CPU billing during waits via Active CPU metering, but still bill provisioned memory (and disk on Cloudflare) wall-clock until stopped. Modal keeps idle cost low if you leave its tiny default reservation (0.125 CPU cores and 128 MiB RAM) and let sandboxes burst."
   - q: "Which agent sandboxes support GPUs or non-Linux operating systems?"
     a: "Only Modal Sandboxes (NVIDIA T4 through B300, requiring gVisor runtime) and Daytona (NVIDIA H100/H200/B200/B300/RTX/L40S and AMD MI355X on ephemeral Linux containers) document GPU sandboxes. For non-Linux guests, only Daytona offers Windows VMs and macOS VMs (on dedicated Apple Silicon Mac minis reserved in 24-hour blocks); the other eight platforms run Linux guests."
-  - q: "Which AI agent sandboxes can I actually self-host under an open-source license?"
-    a: "Two runtimes here are actively maintained open source under Apache-2.0 as of December 2026: E2B's production runtime (e2b-dev/runtime, cloud Terraform or single-node E2B Embed) and Microsandbox (local-first zero-daemon libkrun microVMs, explicitly beta as of December 2026). Daytona archived its AGPL-3.0 open-source repository (v0.190.0) in 2026; Modal, Vercel Sandbox, Fly.io Sprites, Blaxel, Cloudflare Sandboxes, and Depot Sandboxes are proprietary managed platforms with open-source SDKs."
+  - q: "Which AI agent sandboxes can I actually self-host under an open-source license in 2027?"
+    a: "Among the nine platforms compared here, two runtimes are actively maintained open source under Apache-2.0 as of December 30, 2026: E2B's production runtime (e2b-dev/runtime, cloud Terraform or single-node E2B Embed) and Microsandbox (local-first zero-daemon libkrun microVMs, explicitly beta as of December 2026). Separately, OpenSandbox—originally open-sourced by Alibaba in March 2026 and contributed to the Linux Foundation's Agentic AI Foundation (AAIF) on October 22, 2026—offers a vendor-neutral open-source sandbox protocol across Docker, Firecracker, and Kubernetes. Daytona archived its AGPL-3.0 open-source repository (v0.190.0) in June 2026; Modal, Vercel Sandbox, Fly.io Sprites, Blaxel, Cloudflare Sandboxes, and Depot Sandboxes are proprietary managed platforms with open-source SDKs."
   - q: "Which sandbox has the strictest default network security?"
-    a: "Cloudflare Sandboxes 1.0 is the only cloud sandbox here that starts with outbound internet disabled by default (requiring enableInternet: true), pairing programmable Worker outbound handlers for credential injection. E2B, Modal (OutboundPolicy), Vercel Sandbox (Firewall), Fly.io Sprites (DNS policy + Connectors), and Microsandbox (placeholder substitution with block-and-terminate) all offer strong opt-in egress controls and secret brokering."
+    a: "Cloudflare Sandboxes 1.0 is the only cloud sandbox here that starts with outbound internet disabled by default (requiring enableInternet: true), pairing programmable Worker outbound handlers for credential injection. Fly.io Sprites 2.0 (host-enforced host/path/HTTP-method egress rules, Connectors, and scoped WireGuard Fly Connectors), E2B, Modal (OutboundPolicy), Vercel Sandbox (Firewall), and Microsandbox (placeholder substitution with block-and-terminate) all offer strong opt-in egress controls and secret brokering."
   - q: "How does this guide differ from the sandboxing security guide?"
-    a: "Our sandboxing AI-generated code guide focuses on threat models, OS/microVM isolation mechanics, and policy design across four core runtimes. This guide compares nine production platforms head-to-head on pause/resume semantics, idle thinking-time billing, GPU and OS coverage, egress defaults, MCP support, and late-2026 maturity caveats."
+    a: "Our sandboxing AI-generated code guide focuses on threat models, OS/microVM isolation mechanics, and policy design across four core runtimes. This guide compares nine production platforms head-to-head for 2027 on pause/resume semantics, idle thinking-time billing, GPU and OS coverage, egress defaults, MCP support, and verified December 2026 maturity caveats."
 sources:
   - title: "E2B Documentation and Runtime"
     url: "https://docs.e2b.dev/"
@@ -50,6 +51,9 @@ sources:
   - title: "Sprites by Fly.io Documentation"
     url: "https://docs.fly.io/sprites"
     publisher: "Fly.io"
+  - title: "Sprites 2.0 Announcement and Overview"
+    url: "https://docs.fly.io/sprites/sprites-2/overview"
+    publisher: "Fly.io"
   - title: "Blaxel Sandboxes Overview"
     url: "https://docs.blaxel.ai/Sandboxes/Overview"
     publisher: "Blaxel"
@@ -58,6 +62,9 @@ sources:
     publisher: "Cloudflare"
   - title: "Cloudflare Sandbox SDK 1.0 Changelog"
     url: "https://developers.cloudflare.com/changelog/post/2026-09-30-sandbox-sdk-1-0/"
+    publisher: "Cloudflare"
+  - title: "Migrate from Cloudflare Sandbox SDK 0.x"
+    url: "https://developers.cloudflare.com/sandbox/sdk/migrate/"
     publisher: "Cloudflare"
   - title: "Depot Sandboxes Overview"
     url: "https://depot.dev/docs/sandboxes/overview"
@@ -77,14 +84,14 @@ sources:
   - title: "Microsandbox Documentation"
     url: "https://docs.microsandbox.dev/getting-started/introduction"
     publisher: "Microsandbox"
-related: ["tool:e2b", "tool:daytona", "tool:modal", "tool:vercel-sandbox", "guide:sandboxing-ai-generated-code", "guide:best-background-async-coding-agents-2026", "guide:best-durable-execution-engines-for-ai-agents-2026"]
+related: ["tool:e2b", "tool:daytona", "tool:modal", "tool:vercel-sandbox", "guide:sandboxing-ai-generated-code", "guide:best-background-async-coding-agents-2026", "guide:best-durable-execution-engines-for-ai-agents-2026", "news:2026-12-16-fly-io-sprites-2-agent-sandboxes"]
 ---
 
-Executing LLM-generated code on your application server is a security incident waiting to happen—[sandboxing AI-generated code](/guides/advanced/sandboxing-ai-generated-code) explains why containers alone often leave too much host kernel exposed. Once you decide to isolate agent tool runs in dedicated sandboxes, however, the real engineering trade-offs shift quickly: **who pays while the VM sits idle waiting on a 45-second reasoning call**, whether pause/resume preserves live RAM or only disk, whether egress starts open or denied, and whether you need GPUs, macOS, or an open-source runtime you can self-host.
+**Updated Dec 30, 2026 for 2027:** Executing LLM-generated code on your application server is a security incident waiting to happen—[sandboxing AI-generated code](/guides/advanced/sandboxing-ai-generated-code) explains why containers alone often leave too much host kernel exposed, and December 2026's critical CVSS 9.9 Red Hat OpenShift OLMv0 privilege-escalation advisory (`CVE-2026-133354`, affecting operators including OpenShift Sandboxed Containers via global RBAC aggregation) proved that self-managed cluster control planes can break tenant isolation even above hardware VMs. Once you decide to isolate agent tool runs in dedicated sandboxes, the real engineering trade-offs shift quickly: **who pays while the VM sits idle waiting on a 45-second reasoning call**, whether pause/resume preserves live RAM or only disk, whether egress starts open or denied, and whether you need GPUs, macOS, or an open-source runtime you can self-host.
 
-Prices change frequently; the linked tool pages and vendor pricing pages track current rates. This guide compares nine production sandbox platforms on architecture, billing mechanics, egress controls, and December 2026 maturity boundaries.
+Prices change frequently; the linked tool pages and vendor pricing pages track current rates. This guide compares nine production sandbox platforms for 2027 on architecture, billing mechanics, egress controls, and verified late-December 2026 milestones—including [Fly.io Sprites 2.0 GA](/news/2026-12-16-fly-io-sprites-2-agent-sandboxes) (December 15, 2026), Cloudflare's Sandbox SDK 0.x end-of-support cutoff (December 31, 2026), and the rise of Linux Foundation AAIF's open-source **OpenSandbox** standard.
 
-## The summary table
+## The 2027 comparison table (checked Dec 30, 2026)
 
 | Platform | Default isolation | Memory pause / resume | Idle "LLM thinking time" billing | GPUs | Default egress | Self-host / OSS runtime |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -92,9 +99,9 @@ Prices change frequently; the linked tool pages and vendor pricing pages track c
 | [Daytona](/tools/daytona) | Linux container (opt-in Linux/Windows/macOS VMs) | VM classes only (60m auto-pause); containers disk-only stop/archive | Wall-clock reserved vCPU + RAM + disk until auto-stop (15m) or auto-pause | Yes (NVIDIA & AMD MI355X containers) | Restricted Tier 1–2; Open Tier 3–4 (live allowlists) | Archived (`v0.190.0` AGPL-3.0 frozen Jun 2026); Enterprise BYOC |
 | [Modal](/tools/modal) | gVisor (opt-in `runtime="vm"` Linux VM) | Filesystem Snapshots (GA); Exit Snapshots (beta as of Dec 2026); Memory Snapshots (alpha as of Dec 2026) | `max(request, actual)` at 3x non-preemptible rate; bursts from tiny 0.125-core / 128 MiB default | Yes (NVIDIA T4–B300, gVisor only) | Open public IPs (`OutboundPolicy` live rules + HTTPS secret injection) | No (proprietary SaaS; Apache-2.0 SDKs) |
 | [Vercel Sandbox](/tools/vercel-sandbox) | Firecracker microVM | Disk-only (persistent by default via `.vhs` snapshots on stop) | Hybrid: Active CPU (zero idle CPU) + wall-clock Provisioned Memory | No | Open (live Firewall rules + managed npm credential brokering) | No (proprietary SaaS; Apache-2.0 SDK/CLI) |
-| Fly.io Sprites | Firecracker/KVM microVM | Automatic 2-stage pause: warm RAM-frozen (~30s idle) → cold disk-only | Auto-pause to zero compute (~30s idle); bills storage only | No | Open (live DNS domain policy + Connectors credential gateway) | No (proprietary SaaS; MIT SDKs) |
+| Fly.io Sprites 2.0 | Firecracker/KVM microVM (rebuilt orchestrator, GA Dec 15, 2026) | Auto-pause to cold storage (memory suspend disabled >16 GB RAM); 10,000-way disk checkpoint forking | Auto-pause to zero compute (≤16 GB bills touched RAM; >16 GB bills reserved RAM); sleeping pays cold storage only | No | Open (host-enforced host/path/method egress rules + Connectors + scoped WireGuard Fly Connector) | No (proprietary SaaS; MIT SDKs) |
 | Blaxel | Dedicated microVM (VMM unnamed in docs) | Automatic perpetual standby (~5–15s idle, RAM + disk kept); manual Fork (private preview as of Dec 2026) | Auto-standby to zero compute (~5–15s idle); bills snapshot storage only | No | Open (Proxy secret injection & domain filtering public preview as of Dec 2026) | No OSS runtime (Enterprise BYOM; MIT/Apache-2.0 SDKs) |
-| Cloudflare Sandboxes | Linux microVM (Containers) + V8 isolates (Dynamic Workers) | Disk-only via Container Snapshots (public beta as of Dec 2026) or R2 backup | Hybrid: Active CPU + wall-clock Provisioned Memory & Disk (Workers Paid required) | No | **Default-deny** in SDK 1.0 (`enableInternet: true` opt-in + Worker handlers) | No (proprietary edge SaaS; Apache-2.0 SDK) |
+| Cloudflare Sandboxes | Linux microVM (Containers) + V8 isolates (Dynamic Workers) | Disk-only via Container Snapshots (public beta as of Dec 2026) or R2 backup | Hybrid: Active CPU + wall-clock Provisioned Memory & Disk (Workers Paid required) | No | **Default-deny** in SDK 1.0 (`enableInternet: true` opt-in + Worker handlers); 0.x fixes end Dec 31, 2026 | No (proprietary edge SaaS; Apache-2.0 SDK) |
 | Depot Sandboxes | Dedicated Linux microVM on Depot Metal (VMM unnamed; full Linux syscalls + Docker) | Disk-only via `sandbox.snapshot()` (home dir minus caches/toolchains + all of `/workspace`, up to 25 GiB; skips `/tmp`); no restart | Wall-clock per vCPU-second (no 1m minimum; shared 4-product minutes pool measured at 2 vCPU) until stopped or timeout | — | Open unless a Network Policy profile is assigned (Tailscale auto-join when enabled for sandboxes) | No OSS runtime (Business adds custom regions + deploy-in-your-AWS; MIT Node.js SDK) |
 | Microsandbox | `libkrun` microVM (KVM / Apple HVF / Windows WHP preview as of Dec 2026) | Local: full RAM pause/resume + live fork; Cloud: stopped disk snapshots only | Local: zero cloud cost. Cloud: running CPU+RAM+disk (cheaper Shared CPU tier) | No | Open public IPs (private/metadata blocked; placeholder secrets + block-and-terminate) | Yes: local-first Apache-2.0 (`superradcompany/microsandbox`, beta as of Dec 2026) |
 
@@ -147,15 +154,15 @@ Limits: CPU-only, Linux-only, proprietary cloud tied to Vercel project auth (loc
 
 **Verdict:** the smoothest Firecracker experience for teams already on Vercel who want automatic disk persistence, multi-region `arm64`/`amd64` support, and live-updatable egress firewalls.
 
-### Fly.io Sprites: persistent 100 GB microVMs with automatic zero-compute pause
+### Fly.io Sprites 2.0: forkable persistent microVMs with host-enforced security
 
-[Sprites by Fly.io](https://docs.fly.io/sprites) (GA since January 2026; `sprites.dev` redirects to `fly.io/sprites/`) positions itself as persistent "Linux computers for agents" built on Fly Machines' Firecracker/KVM stack. Every Sprite gets fixed **8 vCPUs**, platform-managed autoscaling RAM, and a real **100 GB persistent ext4 root filesystem** (SQLite works natively; a newer S3 Block Device storage backend is in early access as of December 2026). After roughly 30 seconds of inactivity, a Sprite automatically drops to `warm` (RAM frozen, vendor-claimed 100–500 ms wake) and later `cold` (RAM dropped, disk intact, vendor-claimed 1–2 s wake)—**stopping CPU and RAM billing completely in both idle states**, while egress bandwidth is currently unmetered.
+[Sprites by Fly.io](https://docs.fly.io/sprites/sprites-2/overview) went through a ground-up rebuild on December 15, 2026 when [Fly.io launched Sprites 2.0 GA](/news/2026-12-16-fly-io-sprites-2-agent-sandboxes) (following Sprites 1's January 2026 debut). Moving off server-pinned Fly Machines onto a single-writer orchestrator and a custom object-store-backed disk, Sprites 2.0 lifts the old fixed-image ceiling: VMs now scale up to **16 vCPUs and 32 GB RAM** (default 8 CPUs / 8 GB RAM / 100 GB disk), boot custom public or private container images (including `systemd` images such as NixOS and Docker-in-VM), mount durable root disks up to **1 TB** or ephemeral scratch disks up to 100 GB, and support **instant disk checkpoint forking** up to **10,000 live forks** (8 ancestor depth, 100 checkpoints per Sprite).
 
-Sprites pair copy-on-write filesystem Checkpoints (browsable read-only at `/.sprite/checkpoints/`) with an official hosted remote MCP server (`https://sprites.dev/mcp` via Fly.io OAuth), a live-reloading DNS network policy (blocking raw and private IPs), and **Connectors** (a deny-by-default credential gateway keeping GitHub/OpenRouter/Slack/custom tokens out of the VM), plus MIT SDKs in JS/TS, Python, Go, and Elixir.
+Day-to-day ergonomics and zero-trust isolation also stepped up sharply: Sprites 2.0 adds a plain **SSH control plane** (`ssh my-org@sprites.dev`, plus SCP/SFTP/rsync/Git with no CLI install), timezone-aware **cron automations**, per-Sprite monthly spend limits, Fly's hosted MCP server (`mcp.fly.io`), and **host-enforced security** outside the guest VM—filtering egress by host, path, and HTTP method, injecting GitHub/OpenRouter/custom API keys through gateway **Connectors**, granting private Sprite-to-Sprite TCP access, and scoping WireGuard **Fly Connectors** down to a single Fly app or Managed Postgres cluster. Sleeping Sprites drop compute charges to zero and bill cold storage only (with free storage egress).
 
-Limits: proprietary Fly.io service, CPU-only, no permanent free tier (small no-card 7-day trial only), fixed 8 vCPU / 100 GB envelope with no custom base OCI images or `systemd`, and **open TCP connections drop on every pause**—long background work must register as a Service or renew a Tasks API heartbeat (max 1 hour per hold). Pay-as-you-go also caps creation at 10 Sprites per minute.
+Limits entering 2027: Sprites 2.0 currently runs strictly in **Virginia (`iad`)** and is **not yet covered by Fly.io's SOC 2 report or EU data processing terms** (Fly directs regulated teams to stay on Sprites 1 until compliance lands). Watch two technical cliffs as well: crossing **16 GB RAM** flips billing from touched pages to full reserved RAM and disables memory suspend/resume, synchronous exec calls cap at 10 minutes (`timeout_ms`), and upgrading from Sprites 1 requires a manual rebuild using `flyctl v0.5.34+` and permanent `fm2_` org tokens.
 
-**Verdict:** ideal for long-lived, stateful coding or personal agent computers where automatic zero-compute idle pause and a real persistent ext4 disk matter more than custom container images.
+**Verdict:** ideal for long-lived, stateful or heavily forked agent computers where automatic zero-compute idle pause, custom container images with `systemd`, and host-enforced egress/WireGuard isolation matter—provided Virginia-only placement without SOC 2/EU DPA fits your workload.
 
 ### Blaxel: perpetual standby microVMs and built-in per-sandbox MCP
 
@@ -171,7 +178,7 @@ Read Blaxel's December 2026 maturity badges carefully before designing productio
 
 Its standout security property: **Sandbox SDK 1.0 is the only cloud platform here with default-deny outbound internet** (`enableInternet: true` is opt-in), using programmable Worker outbound handlers to filter domains and inject credentials outside the microVM.
 
-Important December 2026 catches: there is **no free tier** (Workers Paid plan required); Active CPU stops during idle waits, but Provisioned Memory and Disk bill wall-clock until the container stops; the **`durable_object` scheduling policy** used by 1.0 sandboxes, **Container Snapshots** (filesystem-only, fixed 30-day TTL, max 20 GB, no list/delete API yet), and **Inbound TCP/gRPC** are in public beta as of December 2026. Default per-instance ceilings stop at 4 vCPU / 12 GiB RAM / 20 GB disk with no swap, `setInactivityTimeout()` (max 6 hours) ignores internal container code and resets on Durable Object restarts, and every in-container process shares root capabilities (never multiplex untrusted users inside one sandbox).
+Important late-2026 catches entering 2027: **legacy Sandbox SDK 0.x reaches its official bug and security fix cutoff on December 31, 2026**—deployed 0.x apps keep running, but [migrating a class to Sandbox SDK 1.0](https://developers.cloudflare.com/sandbox/sdk/migrate/) and the `durable_object` scheduling policy is a **one-way switch** (rolled-back 0.x code cannot start containers for a migrated class). There is **no free tier** (Workers Paid plan required); Active CPU stops during idle waits, but Provisioned Memory and Disk bill wall-clock until the container stops; the **`durable_object` scheduling policy**, **Container Snapshots** (filesystem-only, fixed 30-day TTL, max 20 GB, no list/delete API yet), and **Inbound TCP/gRPC** remain in public beta as of December 2026. Default per-instance ceilings stop at 4 vCPU / 12 GiB RAM / 20 GB disk with no swap, `setInactivityTimeout()` (max 6 hours) ignores internal container code and resets on Durable Object restarts, and every in-container process shares root capabilities (never multiplex untrusted users inside one sandbox).
 
 **Verdict:** the best fit for TypeScript teams already running on Cloudflare Workers and Durable Objects who want default-deny egress, programmable credential proxies, and V8 isolate speed alongside Linux microVMs.
 
@@ -197,7 +204,7 @@ Locally, Microsandbox's feature set is unusually rich: full RAM pause/resume, li
 
 Two big caveats govern adoption today. First, its own README warns clearly that Microsandbox is **still beta software** (`v0.8.x`) as of December 2026 with breaking changes across minor releases. Second, **Managed Cloud lags local parity significantly**: pause/resume, full memory snapshots, live forking, and TLS inspection are local-only (Cloud supports stopped disk snapshots only). Local execution also requires `/dev/kvm` on Linux (absent on most standard cloud VMs) or Apple Silicon on macOS (no Intel Macs), and there is no GPU support.
 
-**Verdict:** the best open-source local-first sandbox for running untrusted coding agents on Apple Silicon Macs or bare-metal KVM servers at zero cloud cost—watch its beta status as of December 2026 and local-vs-cloud feature gap before standardizing production cloud fleets on it.
+**Verdict:** the best open-source local-first sandbox for running untrusted coding agents on Apple Silicon Macs or bare-metal KVM servers at zero cloud cost—watch its beta status as of December 2026 and local-vs-cloud feature gap before standardizing production cloud fleets on it. Teams standardizing on vendor-neutral open-source sandbox APIs across Docker, Firecracker, and Kubernetes should also track **OpenSandbox** (originally open-sourced by Alibaba in March 2026 and contributed to the Linux Foundation's Agentic AI Foundation on October 22, 2026).
 
 ## How to choose
 
@@ -205,10 +212,10 @@ Two big caveats govern adoption today. First, its own README warns clearly that 
 - **NVIDIA GPUs (up to B300), live-updatable `OutboundPolicy`, and elastic idle bursting:** [Modal Sandboxes](/tools/modal).
 - **Windows VMs, Apple Silicon macOS sandboxes, AMD/NVIDIA GPU containers, or Computer Use:** [Daytona](/tools/daytona).
 - **Automatic disk persistence, Drives, and Active CPU inside a Vercel stack:** [Vercel Sandbox](/tools/vercel-sandbox).
-- **Long-lived persistent Linux agent computers that auto-pause to zero compute billing:** Fly.io Sprites.
+- **Forkable persistent Linux agent VMs with `systemd`, custom images, host-enforced egress, and zero-compute idle pause:** [Fly.io Sprites 2.0](/news/2026-12-16-fly-io-sprites-2-agent-sandboxes) (watching Virginia-only `iad` placement and >16 GB RAM reserved billing).
 - **Fast perpetual RAM standby and a built-in streamable HTTP MCP server per sandbox:** Blaxel (avoid relying on its snapshot/proxy features, still in preview as of December 2026, in production yet).
-- **Default-deny outbound internet and programmable Worker proxies inside a Cloudflare stack:** Cloudflare Sandboxes.
+- **Default-deny outbound internet and programmable Worker proxies inside a Cloudflare stack:** Cloudflare Sandboxes 1.0 (plan off 0.x after the December 31, 2026 support cutoff).
 - **Bare-metal x86-64/ARM64 Linux microVMs up to 64 vCPUs with Docker inside, Tailscale, and durable logs in a Node.js/Depot stack:** [Depot Sandboxes](https://depot.dev/docs/sandboxes/overview) (noting disk-only snapshots and `v0.1.0-beta.8` SDK status as of December 2026).
-- **Zero-daemon Apache-2.0 microVMs on your own Mac or KVM server:** Microsandbox (accepting pre-1.0 beta status as of December 2026).
+- **Zero-daemon Apache-2.0 microVMs on your own Mac or KVM server:** Microsandbox (accepting pre-1.0 beta status as of December 2026), or track Linux Foundation AAIF's **OpenSandbox** for a vendor-neutral multi-runtime protocol.
 
 For the underlying security threat model—and why execution sandboxes should pair with crash-proof orchestration—read [sandboxing AI-generated code](/guides/advanced/sandboxing-ai-generated-code) and [the best durable execution engines for AI agents](/guides/comparisons/best-durable-execution-engines-for-ai-agents-2026).

@@ -142,7 +142,7 @@ Walk the stack bottom-up: (1) run the STDIO command or curl the HTTP endpoint di
 
 ## Start with one server, not ten
 
-Pick one server that eliminates a copy-paste loop you hit every day: [Context7](/tools/context7) for live library docs, [Figma MCP](/tools/figma-mcp) for design specs, [Linear MCP](/tools/linear-mcp) or [GitHub MCP Server](/tools/github-mcp-server) for issue context, or [Sentry MCP](/tools/sentry-mcp) for stack traces (compare vetted options in [best MCP servers in 2026](/guides/mcp/best-mcp-servers-2026)). Add a second server only once you can state the exact data, credentials, token cost, and approval rules of the first.
+Pick one server that eliminates a copy-paste loop you hit every day: [Context7](/tools/context7) for live library docs, [Figma MCP](/tools/figma-mcp) for design specs, [Linear MCP](/tools/linear-mcp) or [GitHub MCP Server](/tools/github-mcp-server) for issue context, or [Sentry MCP](/tools/sentry-mcp) for stack traces (compare vetted options in [best MCP servers in 2027](/guides/mcp/best-mcp-servers-2026)). Add a second server only once you can state the exact data, credentials, token cost, and approval rules of the first.
 
 Official reference: [Model Context Protocol in Codex](https://learn.chatgpt.com/docs/extend/mcp).
 
@@ -150,5 +150,5 @@ Official reference: [Model Context Protocol in Codex](https://learn.chatgpt.com/
 
 - [Codex `config.toml` Reference](/guides/configuration/codex-config-toml) — Every project/user layering rule, profile, and MCP setting in one place.
 - [MCP Troubleshooting](/guides/troubleshooting/mcp-troubleshooting) and [Codex Troubleshooting](/guides/troubleshooting/codex-troubleshooting) — Layer-by-layer fixes for STDIO crashes, OAuth loops, and missing tools.
-- [Best MCP Servers in 2026](/guides/mcp/best-mcp-servers-2026) — Vetted servers for docs, repos, issues, design, databases, and observability.
+- [Best MCP Servers in 2027](/guides/mcp/best-mcp-servers-2026) — Vetted servers for docs, repos, issues, design, databases, and observability.
 - [The 2026 AI Agent Protocol Stack](/guides/mcp/agent-protocol-stack-mcp-acp-a2a-ag-ui-a2ui) — How MCP fits alongside MCP Apps, ACP, A2A, AG-UI, and A2UI across editors and agent runtimes.

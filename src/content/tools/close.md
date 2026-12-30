@@ -56,4 +56,4 @@ The uncomfortable part is that the variable spend rides on the feature you bough
 
 Close is the buy when the team is small, the motion is phone-first and nobody is going to configure a platform. If you need a CRM you will extend with your own objects and agent workflows, Attio is the better fit. If sales and marketing share a suite, [HubSpot Breeze](/tools/hubspot-breeze) keeps them in one system.
 
-As a [sales engagement platform](/glossary/sales-engagement-platform) Close is unusual in owning the CRM as well, which means fewer sync failures and one fewer vendor to date-check each renewal. The [best AI sales tools of 2026](/guides/comparisons/best-ai-sales-tools-2026) roundup lines it up against the enterprise execution stack.
+As a [sales engagement platform](/glossary/sales-engagement-platform) Close is unusual in owning the CRM as well, which means fewer sync failures and one fewer vendor to date-check each renewal. The [best AI sales tools of 2027](/guides/comparisons/best-ai-sales-tools-2026) roundup lines it up against the enterprise execution stack.

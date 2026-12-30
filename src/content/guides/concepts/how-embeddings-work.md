@@ -77,7 +77,7 @@ Two consequences matter in practice:
 
 ## Choosing an embedding model
 
-This is the decision that determines your retrieval ceiling. See [choosing embeddings in 2026](/guides/concepts/choosing-embeddings-2026) for current model comparisons; the trade-off axes are:
+This is the decision that determines your retrieval ceiling. See [choosing embeddings in 2027](/guides/concepts/choosing-embeddings-2026) for current model comparisons; the trade-off axes are:
 
 - **Retrieval quality** — the only thing that matters to users. Check benchmarks (MTEB and friends), but ideally measure on *your* data with a small labeled query set.
 - **Dimension** — drives storage and search latency. Lower is cheaper; pick the smallest dimension that holds quality.

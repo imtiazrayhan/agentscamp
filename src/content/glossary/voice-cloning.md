@@ -24,4 +24,4 @@ The main uses are narration and video translation. HeyGen translates videos "wit
 
 Because a convincing clone can impersonate someone, consent is the core safeguard, and vendors spell it out. ElevenLabs allows Professional Voice Clones of your own voice only, checked with voice-captcha technology: "Even with their consent, you cannot clone someone else's voice." For instant clones you confirm you have "the right and consent to clone the voice," and ElevenLabs says all generated audio "can be instantly traced back to the user responsible for the generation." HeyGen permits cloning another person's voice "only with their prior, explicit and informed permission," bans cloning anyone under 18, requires its prior written approval for celebrity, public-figure and political-candidate voices, and prohibits use "for deceptive impersonation, fraud, false endorsement or to defeat voice authentication."
 
-TTS engines that support cloning are compared in [Best Text-to-Speech APIs in 2026](/guides/voice/best-tts-apis-2026).
+TTS engines that support cloning are compared in [Best Text-to-Speech APIs in 2027](/guides/voice/best-tts-apis-2026).

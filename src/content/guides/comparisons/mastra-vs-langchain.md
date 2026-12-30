@@ -213,7 +213,7 @@ npm install @langchain/langgraph @langchain/core
 ```
 
 Then widen the lens:
-- [The 2026 agent framework guide](/guides/concepts/agent-frameworks-2026) covers the wider field.
+- [The 2027 agent framework guide](/guides/concepts/agent-frameworks-2026) covers the wider field.
 - [LangGraph vs CrewAI](/guides/comparisons/langgraph-vs-crewai) and [OpenAI Agents SDK vs LangGraph](/guides/comparisons/openai-agents-sdk-vs-langgraph) cover LangGraph's other rivals.
 - [The RAG frameworks roundup](/guides/comparisons/best-rag-frameworks-2026) covers retrieval, and [LangChain vs LlamaIndex](/guides/comparisons/langchain-vs-llamaindex) covers LangChain's other classic matchup.
 

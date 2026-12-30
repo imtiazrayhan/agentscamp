@@ -22,4 +22,4 @@ The category exists because most analytics requests are small. Someone wants las
 
 The distinction that matters when you evaluate one is whether the answer is reproducible. A tool that shows the query, the definition it used, and the permissions it applied can be handed to a hundred colleagues. A tool that shows only a chart cannot, no matter how good the chart is.
 
-The full field is in [the best AI tools for data analysts in 2026](/guides/comparisons/best-ai-tools-for-data-analysts-2026), the underlying technique is [text-to-SQL](/glossary/text-to-sql), and the analyst-side workflow is [Claude for data analysis](/guides/analytics/claude-for-data-analysis).
+The full field is in [the best AI tools for data analysts in 2027](/guides/comparisons/best-ai-tools-for-data-analysts-2026), the underlying technique is [text-to-SQL](/glossary/text-to-sql), and the analyst-side workflow is [Claude for data analysis](/guides/analytics/claude-for-data-analysis).

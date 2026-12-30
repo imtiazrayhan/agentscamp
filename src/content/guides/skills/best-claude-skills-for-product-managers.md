@@ -149,4 +149,4 @@ Product teams working in Claude desktop, Cowork, or Claude Code can combine thes
 
 - [Claude for Founders: Which Claude Product for Which Job](/guides/founders/claude-for-founders) — When to use claude.ai, Claude Design, Cowork, Claude Code, and the in-tool integrations.
 - [Analyze Customer Feedback with AI: Themes You Can Check](/guides/workflow/analyze-customer-feedback-with-ai) — The codebook, labeling, and counting workflow these skills implement.
-- [The Best Claude Skills to Install in 2026](/guides/skills/best-claude-skills-2026) — A skills-only tour of the AgentsCamp library, organized by the job each skill does.
+- [The Best Claude Skills to Install in 2027](/guides/skills/best-claude-skills-2026) — A skills-only tour of the AgentsCamp library, organized by the job each skill does.

@@ -288,11 +288,11 @@ Even good trackers produce conflicting screenshots for three structural reasons 
 - **Small team or agency wanting 7 engines + read/write OAuth MCP from $49/mo:** **Cituna**, covering ChatGPT, AI Overviews, AI Mode, Gemini, Perplexity, Claude, and Grok with 31 MCP tools on every paid tier.
 - **Zero-budget starting check:** Combine **AthenaHQ Essential** (300 free credits) with free snapshot checkers from Semrush, Ahrefs, SEOmonitor, and OptimizeCamp—and read your own server/CDN logs for `OAI-SearchBot`, `ChatGPT-User`, `Claude-User`, and `PerplexityBot`.
 
-Whichever tool you choose, connect its MCP server (12 of 13 ship one) into your weekly review loop so an agent pulls losing prompts and cited competitor URLs automatically—see our [SEO content workflow with Claude Code](/guides/marketing/seo-content-workflow-with-claude-code) and [AI content and search in 2026](/guides/marketing/ai-content-and-search-2026) for turning citation gaps into edits that actually move rankings.
+Whichever tool you choose, connect its MCP server (12 of 13 ship one) into your weekly review loop so an agent pulls losing prompts and cited competitor URLs automatically—see our [SEO content workflow with Claude Code](/guides/marketing/seo-content-workflow-with-claude-code) and [AI content and search in 2027](/guides/marketing/ai-content-and-search-2026) for turning citation gaps into edits that actually move rankings.
 
 ## Continue exploring
 
 - [Do AI Crawlers Actually Read llms.txt?](/guides/marketing/do-ai-crawlers-read-llms-txt): 68,636 live AI bot hits and a 20-site audit showing what crawlers actually fetch.
 - [OptimizeCamp](/tools/optimizecamp), [Profound](/tools/profound), and [Peec AI](/tools/peec-ai): dedicated tool profiles with current plan structure.
 - [Generative engine optimization](/glossary/generative-engine-optimization), [answer engine optimization](/glossary/answer-engine-optimization), and [AI Overviews](/glossary/ai-overviews): core definitions behind the dashboards.
-- [The best AI tools for marketers in 2026](/guides/comparisons/best-ai-tools-for-marketers-2026): where visibility tracking sits in the wider stack.
+- [The best AI tools for marketers in 2027](/guides/comparisons/best-ai-tools-for-marketers-2026): where visibility tracking sits in the wider stack.

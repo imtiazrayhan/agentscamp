@@ -66,7 +66,7 @@ You split documents into passages — the units you'll embed and retrieve. This 
 
 ### Embedding
 
-Each chunk becomes a **vector** — a list of numbers positioning it in a semantic space where similar meanings sit close together. A retrieval-tuned embedding model is what makes "how do I rotate keys?" land near a passage titled "Credential rotation." Picking the model is a real decision with lock-in (changing it means re-embedding everything) — see [Choosing Embeddings in 2026](/guides/concepts/choosing-embeddings-2026).
+Each chunk becomes a **vector** — a list of numbers positioning it in a semantic space where similar meanings sit close together. A retrieval-tuned embedding model is what makes "how do I rotate keys?" land near a passage titled "Credential rotation." Picking the model is a real decision with lock-in (changing it means re-embedding everything) — see [Choosing Embeddings in 2027](/guides/concepts/choosing-embeddings-2026).
 
 > [!NOTE]
 > Many embedding models are *asymmetric*: embed your corpus with the "document" input type and the question with the "query" input type. Getting this wrong silently hurts retrieval.

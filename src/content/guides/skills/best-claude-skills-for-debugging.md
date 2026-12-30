@@ -161,6 +161,6 @@ Each debugging skill guides Claude over real evidence produced by standard tools
 
 ## Continue exploring
 
-- [The Best Claude Skills to Install in 2026](/guides/skills/best-claude-skills-2026) — A skills-only tour of the AgentsCamp library, organized by the job each skill does.
+- [The Best Claude Skills to Install in 2027](/guides/skills/best-claude-skills-2026) — A skills-only tour of the AgentsCamp library, organized by the job each skill does.
 - [How to Install Claude Skills](/guides/skills/how-to-install-claude-skills) — Every install path: manual copy, the agentscamp CLI, GitHub repos, plugins, and team distribution.
 - [9 Best Claude Skills for Performance Engineering](/guides/skills/best-claude-skills-for-performance) — The same profiling skills applied to tuning rather than incidents.

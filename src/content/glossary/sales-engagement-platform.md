@@ -25,4 +25,4 @@ The 2026 shift is that every one of these repackaged itself around agents while 
 
 Two practical notes. Pricing is increasingly double-metered, a seat plus AI credits, so read both. And connector access can be licence-gated: Outreach, for example, requires an active licensed seat plus a specific add-on package before its MCP server will work for you at all.
 
-The field is compared in [the best AI sales tools in 2026](/guides/comparisons/best-ai-sales-tools-2026), and the workflow around it is in [Claude for sales teams](/guides/sales/claude-for-sales-teams).
+The field is compared in [the best AI sales tools in 2027](/guides/comparisons/best-ai-sales-tools-2026), and the workflow around it is in [Claude for sales teams](/guides/sales/claude-for-sales-teams).

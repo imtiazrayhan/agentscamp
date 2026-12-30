@@ -58,7 +58,7 @@ write a short brief for each. Keep the 1-to-5 demand score next to each
 prompt so we work on the high-demand ones first. Do not invent statistics.
 ```
 
-The briefs land in the content repo and the Crawlability check goes to whoever owns robots.txt. The [SEO content workflow with Claude Code](/guides/marketing/seo-content-workflow-with-claude-code) guide wraps that into a reusable command, and [AI content and search in 2026](/guides/marketing/ai-content-and-search-2026) covers what the briefs should ask for.
+The briefs land in the content repo and the Crawlability check goes to whoever owns robots.txt. The [SEO content workflow with Claude Code](/guides/marketing/seo-content-workflow-with-claude-code) guide wraps that into a reusable command, and [AI content and search in 2027](/guides/marketing/ai-content-and-search-2026) covers what the briefs should ask for.
 
 > [!TIP]
 > Peec's own docs note that "AI responses naturally vary day to day." Read Visibility as a rolling trend, and treat the 1-to-5 demand score as a priority order inside your own prompt list, not as a volume you can compare with search data.
