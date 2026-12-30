@@ -173,4 +173,4 @@ If an open-source client license is not a hard requirement, [Claude Code](/tools
 2. **Pick [Codex CLI](/tools/codex-cli)** if OS-enforced sandboxing, network-off defaults, and ChatGPT/GPT-6 integration matter most.
 3. **Pick [Gemini CLI](/tools/gemini-cli) only** if you have enterprise Google Cloud / paid Gemini API billing and specifically need an Apache-2.0 auditable Google CLI (otherwise use Antigravity CLI or OpenCode).
 
-For the full terminal landscape, see [Open-Source & CLI AI Coding Agents in 2026](/guides/prompting/ai-coding-agents-cli-2026) and [Best Claude Code Alternatives in 2026](/guides/comparisons/best-claude-code-alternatives-2026).
+For the full terminal landscape, see [Open-Source & CLI AI Coding Agents in 2027](/guides/prompting/ai-coding-agents-cli-2026) and [Best Claude Code Alternatives in 2027](/guides/comparisons/best-claude-code-alternatives-2026).

@@ -73,7 +73,7 @@ As of September 2026, Anthropic lists three supported environments: Excel on the
 
 The exclusions are the part people hit. Excel 2016 and 2019 perpetual or volume licenses are not supported. Excel on iPad is not, because the add-in requires SharedRuntime and iPad does not provide it. Excel on Android is not. Older Microsoft 365 builds below the SharedRuntime threshold are not. If you work somewhere that standardized on a perpetual license, this is a blocker rather than a bug.
 
-Plan gating is simple: generally available on Pro, Max, Team, and Enterprise, not on Free. Which tier you want for spreadsheet-heavy weeks is in [Which Claude Plan (and Model) Should a Data Analyst Pay For?](/guides/analytics/which-claude-plan-for-data-analysts), and the prices are on [Claude plans compared (2026)](/guides/getting-started/claude-plans-compared-2026).
+Plan gating is simple: generally available on Pro, Max, Team, and Enterprise, not on Free. Which tier you want for spreadsheet-heavy weeks is in [Which Claude Plan (and Model) Should a Data Analyst Pay For?](/guides/analytics/which-claude-plan-for-data-analysts), and the prices are on [Claude plans compared (2027)](/guides/getting-started/claude-plans-compared-2026).
 
 ## Cell-level citations are the whole point
 

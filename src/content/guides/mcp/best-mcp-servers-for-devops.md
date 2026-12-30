@@ -61,7 +61,7 @@ related: ["guide:best-mcp-servers-2026", "guide:best-mcp-gateways-2026", "guide:
 
 In incident response and platform engineering, the real bottleneck is rarely typing the fix — it is pulling stack traces from Sentry, failing workflow logs from GitHub Actions, edge analytics from Cloudflare, and LLM trace spans from Phoenix or Opik into one coherent picture. [Model Context Protocol (MCP)](/glossary/model-context-protocol) puts those telemetry feeds directly inside [Claude Code](/tools/claude-code), [Cursor](/tools/cursor), or [Codex CLI](/tools/codex-cli) so the agent inspects live failures against your repository before proposing a patch.
 
-DevOps MCPs also demand strict operational discipline: narrow scopes, read-only defaults during triage, container isolation for third-party servers, and zero credentials committed to `.mcp.json`. *(Looking specifically to choose an OTel ingestion platform or a multi-team proxy? See [Best LLM Observability Tools in 2026](/guides/comparisons/best-llm-observability-tools-2026) and [Best MCP Gateways in 2026](/guides/comparisons/best-mcp-gateways-2026).)*
+DevOps MCPs also demand strict operational discipline: narrow scopes, read-only defaults during triage, container isolation for third-party servers, and zero credentials committed to `.mcp.json`. *(Looking specifically to choose an OTel ingestion platform or a multi-team proxy? See [Best LLM Observability Tools in 2027](/guides/comparisons/best-llm-observability-tools-2026) and [Best MCP Gateways in 2026](/guides/comparisons/best-mcp-gateways-2026).)*
 
 ## Quick comparison
 
@@ -181,5 +181,5 @@ Three operational rules prevent an incident-triage agent from creating a bigger 
 ## Continue exploring
 
 - [Best MCP Gateways in 2026](/guides/comparisons/best-mcp-gateways-2026) — Centralize auth, RBAC, and audit logs across engineering teams.
-- [Best LLM Observability Tools in 2026](/guides/comparisons/best-llm-observability-tools-2026) — Deep dive into Langfuse, LangSmith, Arize Phoenix, Opik, Braintrust, and Weave.
+- [Best LLM Observability Tools in 2027](/guides/comparisons/best-llm-observability-tools-2026) — Deep dive into Langfuse, LangSmith, Arize Phoenix, Opik, Braintrust, and Weave.
 - [Best MCP Servers for Databases](/guides/mcp/best-mcp-servers-for-databases) and [Best MCP Servers for Coding](/guides/mcp/best-mcp-servers-for-coding) — Complete the rest of the engineering stack.

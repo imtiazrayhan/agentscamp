@@ -83,4 +83,4 @@ From then on the loop is conversational. Ask the agent for the next task, have i
 
 **API keys.** Parsing, expanding and research all call a model, so expect token costs from whichever provider you configure, unless you route through the Claude Code or Codex CLI providers and their subscriptions.
 
-Against the alternatives, [Spec Kit](/tools/spec-kit) covers the earlier spec and plan stages with slash commands, and [Kiro](/tools/kiro) builds specs into its own IDE and CLI. Taskmaster is the narrow tool for teams that already have a PRD. See the [Taskmaster alternatives](/tools/taskmaster/alternatives) and the [best spec-driven development tools of 2026](/guides/comparisons/best-spec-driven-development-tools-2026).
+Against the alternatives, [Spec Kit](/tools/spec-kit) covers the earlier spec and plan stages with slash commands, and [Kiro](/tools/kiro) builds specs into its own IDE and CLI. Taskmaster is the narrow tool for teams that already have a PRD. See the [Taskmaster alternatives](/tools/taskmaster/alternatives) and the [best spec-driven development tools of 2027](/guides/comparisons/best-spec-driven-development-tools-2026).

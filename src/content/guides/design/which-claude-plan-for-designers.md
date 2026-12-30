@@ -51,7 +51,7 @@ Usage is a single pool. Anthropic's support article on limits is explicit that "
 
 That matters more for designers than for most roles, because canvas work is iterative by nature. Twenty rounds on a prototype is twenty requests, and the same article notes that tool- and connector-heavy work is token-intensive. If your day is Design in the morning and [Claude Code](/tools/claude-code) in the afternoon, both come out of one budget. Paid plans can buy extra usage credits when a deadline collides with a reset.
 
-The tiers are multipliers on that pool rather than different feature sets. Every paid plan opens the same surfaces: chat, Design, [Cowork](/tools/claude-cowork), and Claude Code. The current figures behind each tier are in [Claude plans compared (2026)](/guides/getting-started/claude-plans-compared-2026).
+The tiers are multipliers on that pool rather than different feature sets. Every paid plan opens the same surfaces: chat, Design, [Cowork](/tools/claude-cowork), and Claude Code. The current figures behind each tier are in [Claude plans compared (2027)](/guides/getting-started/claude-plans-compared-2026).
 
 ## By situation
 
@@ -81,4 +81,4 @@ Every paid plan lets you choose the model, and the common mistake is defaulting 
 
 ## The short answer
 
-Start on Pro. Move to Max the week the limit interrupts real work twice. Move to Team when more than one person builds on the same design system and you want it locked. Inside a large organization, confirm with your admin that Design is enabled, since HIPAA-enabled and zero-data-retention organizations do not get it by default. The numbers behind all of it live in [Claude plans compared (2026)](/guides/getting-started/claude-plans-compared-2026), the founder version of this decision is [Which Claude Plan Should a Founder Pay For?](/guides/founders/which-claude-plan-for-founders), and what you actually get for the money is the pillar, [Claude Design: The Complete Guide](/guides/design/claude-design-guide). The rest of the toolkit is at the [designers hub](/for/designers).
+Start on Pro. Move to Max the week the limit interrupts real work twice. Move to Team when more than one person builds on the same design system and you want it locked. Inside a large organization, confirm with your admin that Design is enabled, since HIPAA-enabled and zero-data-retention organizations do not get it by default. The numbers behind all of it live in [Claude plans compared (2027)](/guides/getting-started/claude-plans-compared-2026), the founder version of this decision is [Which Claude Plan Should a Founder Pay For?](/guides/founders/which-claude-plan-for-founders), and what you actually get for the money is the pillar, [Claude Design: The Complete Guide](/guides/design/claude-design-guide). The rest of the toolkit is at the [designers hub](/for/designers).

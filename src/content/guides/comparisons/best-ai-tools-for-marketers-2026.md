@@ -170,7 +170,7 @@ When the recurring job is finding and reusing media, start with [reviewed asset 
 
 **[Clearscope](/tools/clearscope).** Content Reports with a Content Grade up to A++, term recommendations, readability, a word-count range, and the heading outlines of the top-ranking pages. Content Inventory watches published URLs for decay, Query Discovery finds the questions worth answering, and Prompt Tracking reports where your brand appears in ChatGPT and Gemini answers. Google Docs add-on and WordPress plugin; unlimited users and projects on every plan; 14-day free trial, as of September 2026.
 
-**Verdict:** Surfer for a content team that wants the whole toolkit around the editor; Clearscope for a small team that wants simple reports and no per-seat math. [Surfer vs Clearscope](/guides/comparisons/surfer-vs-clearscope) is the full comparison, and [AI content and search in 2026](/guides/marketing/ai-content-and-search-2026) covers the [AI Overviews](/glossary/ai-overviews) and [generative engine optimization](/glossary/generative-engine-optimization) questions both tools are now selling into. For tracking-first tools such as [Profound](/tools/profound) and [Peec AI](/tools/peec-ai), see the [best AI visibility tools in 2026](/guides/comparisons/best-ai-visibility-tools-2026) roundup.
+**Verdict:** Surfer for a content team that wants the whole toolkit around the editor; Clearscope for a small team that wants simple reports and no per-seat math. [Surfer vs Clearscope](/guides/comparisons/surfer-vs-clearscope) is the full comparison, and [AI content and search in 2026](/guides/marketing/ai-content-and-search-2026) covers the [AI Overviews](/glossary/ai-overviews) and [generative engine optimization](/glossary/generative-engine-optimization) questions both tools are now selling into. For tracking-first tools such as [Profound](/tools/profound) and [Peec AI](/tools/peec-ai), see the [best AI visibility tools in 2027](/guides/comparisons/best-ai-visibility-tools-2026) roundup.
 
 ## Research: feeding an agent the web
 
@@ -198,7 +198,7 @@ Perplexity and Gemini Notebook, above, cover research by hand. These two are for
 
 **[ElevenLabs](/tools/elevenlabs).** Text-to-speech, voice cloning, and dubbing on a credit system with a free tier. The voice for the ad, the explainer, and the podcast intro.
 
-**Verdict:** these three chain together: record and cut in Descript, clip in OpusClip, voice or dub in ElevenLabs. When there is no one to film, [HeyGen](/tools/heygen) or [Synthesia](/tools/synthesia) puts an AI presenter on screen; [the best AI avatar video generators in 2026](/guides/comparisons/best-ai-avatar-video-generators-2026) compares them. The [content repurposer](/skills/marketing/content-repurposer) skill writes the scripts and post copy that feed them.
+**Verdict:** these three chain together: record and cut in Descript, clip in OpusClip, voice or dub in ElevenLabs. When there is no one to film, [HeyGen](/tools/heygen) or [Synthesia](/tools/synthesia) puts an AI presenter on screen; [the best AI avatar video generators in 2027](/guides/comparisons/best-ai-avatar-video-generators-2026) compares them. The [content repurposer](/skills/marketing/content-repurposer) skill writes the scripts and post copy that feed them.
 
 ## Automation and CRM: running the program
 

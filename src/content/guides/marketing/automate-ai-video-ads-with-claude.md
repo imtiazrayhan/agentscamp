@@ -363,6 +363,6 @@ Keep five platform and legal rules documented in your team's `CLAUDE.md` so ever
 ## Continue exploring
 
 - [Higgsfield tool page](/tools/higgsfield): full breakdown of plans, credit rules, Cinema Studio 4.0, MCP, CLI, and Developer API billing.
-- [Best AI Video Generators in 2026](/guides/comparisons/best-ai-video-generators-2026) and [Best AI Avatar Video Generators in 2026](/guides/comparisons/best-ai-avatar-video-generators-2026): how Higgsfield compares against Runway, Kling, Veo 3.1, HeyGen, and Synthesia.
+- [Best AI Video Generators in 2027](/guides/comparisons/best-ai-video-generators-2026) and [Best AI Avatar Video Generators in 2027](/guides/comparisons/best-ai-avatar-video-generators-2026): how Higgsfield compares against Runway, Kling, Veo 3.1, HeyGen, and Synthesia.
 - [Claude Code for Marketers](/guides/marketing/claude-code-for-marketers) and [Claude Code MCP Setup](/guides/mcp/claude-code-mcp-setup): broader repo-driven marketing automation and MCP configuration patterns.
 - [Review AI Captions Before Publishing](/guides/voice/review-ai-captions-before-publishing): a repeatable caption QA checklist before launching paid social video sets.

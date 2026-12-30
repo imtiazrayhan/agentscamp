@@ -1,18 +1,18 @@
 ---
-title: "Best Web Search APIs for AI Agents in 2026: Tavily vs Exa vs Brave vs Parallel"
-seoTitle: "Best Web Search APIs for AI Agents (2026): Tavily Alternatives"
-description: "Context.dev, Tavily, Exa, Brave, Parallel, Keenable, Jina, Firecrawl, String & TinyFish compared on MCP token overhead, index ownership, extraction & costs."
+title: "Best Web Search APIs for AI Agents in 2027: Tavily vs Exa vs Brave vs Parallel"
+seoTitle: "Best Web Search APIs for AI Agents (2027): Tavily Alternatives"
+description: "2027 web search APIs (checked Dec 30, 2026): Context.dev, Tavily, Exa, Brave, Parallel, Keenable, Jina, Firecrawl, String & TinyFish on MCP tokens & cost."
 author: "Imtiaz Rayhan"
 date: "2026-09-11"
-updated: "2026-12-21"
-reviewed: "2026-12-21"
+updated: "2026-12-30"
+reviewed: "2026-12-30"
 depth: "cornerstone"
 color: "green"
 topics: ["ai-agents-systems", "rag-retrieval"]
 audience: ["ai-engineers", "developers"]
 tags: ["comparison", "best-of", "web-search", "search-api", "web-data", "mcp"]
-keywords: ["tavily alternatives", "tavily competitors", "tavily open source alternative", "tavily free alternative", "jina reader alternative", "tavily vs parallel", "exa vs tavily", "web search api for ai agents"]
-summary: "Most agents need search and extraction. Context.dev covers both on one key (Markdown or JSON), as do Tavily, the established default, and TinyFish, which adds browser automation. Exa, Brave, Parallel, and Keenable run their own indexes; Keenable adds a fast mode and big free tier. Jina Reader, Firecrawl, and String lead on extraction, with String built for bot-protected pages."
+keywords: ["tavily alternatives", "tavily competitors", "web search api for ai agents 2027", "tavily open source alternative", "tavily free alternative", "jina reader alternative", "tavily vs parallel", "exa vs tavily", "web search api for ai agents"]
+summary: "For 2027 (checked Dec 30, 2026): Context.dev covers search + Markdown/JSON on one key, as do Tavily (now with Snapshot) and TinyFish (adding browser automation). Exa (Snapshot/Browse GA), Brave, Parallel, and Keenable run independent indexes. Jina Reader, Firecrawl (XHR capture), and String lead on extraction."
 keyTakeaways:
   - "Before paying any extractor API for developer docs, try Accept: text/markdown directly—14 of 20 major docs sites now return native Markdown in ~150 ms for free."
   - "If you'd rather buy both jobs from one vendor, Context.dev covers search and scraping to Markdown or JSON that follows your schema on one key and one credit pool, with a hosted MCP server."
@@ -48,6 +48,9 @@ sources:
   - title: "Tavily Search API reference"
     url: "https://docs.tavily.com/documentation/api-reference/endpoint/search"
     publisher: "Tavily"
+  - title: "Tavily Changelog"
+    url: "https://docs.tavily.com/changelog"
+    publisher: "Tavily"
   - title: "Bringing agentic search into the production AI stack"
     url: "https://nebius.com/blog/posts/bringing-agentic-search-into-the-production-ai-stack"
     publisher: "Nebius"
@@ -56,6 +59,9 @@ sources:
     publisher: "Exa"
   - title: "Exa MCP"
     url: "https://exa.ai/docs/reference/exa-mcp"
+    publisher: "Exa"
+  - title: "Exa Changelog"
+    url: "https://exa.ai/changelog"
     publisher: "Exa"
   - title: "Brave Search API"
     url: "https://brave.com/search/api/"
@@ -68,6 +74,9 @@ sources:
     publisher: "Parallel"
   - title: "Firecrawl search"
     url: "https://docs.firecrawl.dev/features/search"
+    publisher: "Firecrawl"
+  - title: "Firecrawl Changelog"
+    url: "https://www.firecrawl.dev/changelog"
     publisher: "Firecrawl"
   - title: "jina-ai/reader README"
     url: "https://github.com/jina-ai/reader/blob/main/README.md"
@@ -157,20 +166,22 @@ Most agent stacks waste money on web data in one of two ways: buying an extracto
 
 Before you wire in any paid vendor, check Layer 0: in our [December 2026 audit of 20 major developer documentation sites](/guides/marketing/do-ai-crawlers-read-llms-txt), **14 of 20** (Stripe, Cloudflare, Vercel, Anthropic, GitHub Docs, Next.js, Linear, and others) returned clean Markdown directly when requested with `Accept: text/markdown`—in ~150 ms, at zero cost. Save paid search and extraction APIs for the open web, discovery queries, PDFs, client-rendered apps, and bot-protected sites.
 
-When you do need a web API, split the job cleanly: **[Context.dev](/tools/context-dev)** does both on one key, searching the web and scraping any URL into Markdown or schema-shaped JSON; **[Tavily](/tools/tavily)** (owned by Nebius since February 2026) is the established one-key default, and **[TinyFish](/tools/tinyfish)** covers search plus extraction on one key and adds browser automation and remote CDP sessions; **[Exa](/tools/exa)**, **[Brave Search API](/tools/brave-search-api)**, **[Parallel](/tools/parallel)**, and **[Keenable](/tools/keenable)** serve results from their own independent web indexes; and **[Jina Reader](/tools/jina-reader)**, **[Firecrawl](/tools/firecrawl)**, and **String** specialize in extraction, crawling, and tough targets.
+When you do need a web API heading into **2027** (updated **December 30, 2026**), split the job cleanly: **[Context.dev](/tools/context-dev)** does both on one key, searching the web and scraping any URL into Markdown or schema-shaped JSON; **[Tavily](/tools/tavily)** (owned by Nebius since February 2026) is the established one-key default, and **[TinyFish](/tools/tinyfish)** covers search plus extraction on one key and adds browser automation and remote CDP sessions; **[Exa](/tools/exa)**, **[Brave Search API](/tools/brave-search-api)**, **[Parallel](/tools/parallel)**, and **[Keenable](/tools/keenable)** serve results from their own independent web indexes; and **[Jina Reader](/tools/jina-reader)**, **[Firecrawl](/tools/firecrawl)**, and **String** specialize in extraction, crawling, and tough targets.
 
-## The ten APIs at a glance
+## The ten APIs at a glance (2027)
 
-| API | Primary strength | Index ownership | Official MCP | Free start (as of December 2026) | 2025–2026 status |
+*Checked December 30, 2026 against vendor changelogs, API references, and pricing pages.*
+
+| API | Primary strength | Index ownership | Official MCP | Free start (checked Dec 30, 2026) | Status heading into 2027 |
 | --- | --- | --- | --- | --- | --- |
 | [Context.dev](/tools/context-dev) | Search + scrape to Markdown or JSON Schema, crawl, batch, monitors, answers | Own research-paper index; upstream providers for some queries | Hosted, keyless basics + OAuth (not OSS) | [1,000 credits/mo](https://www.context.dev/pricing), no card + keyless search and scrape | Renamed from Brand.dev (Mar 2026); seed round (Oct 2026) |
-| [Tavily](/tools/tavily) | All-in-one search, extract, crawl, map, research | Not disclosed | Hosted, MIT | 1,000 credits/mo, no card + keyless mode | Nebius-owned since Feb 2026 |
-| [Exa](/tools/exa) | Semantic search, highlights, answers, Websets | Own | Hosted, MIT | Signup & monthly credits | Independent; Series C (May 2026) |
-| [Brave Search API](/tools/brave-search-api) | Independent web search + token-budgeted LLM Context | Own | Local server, MIT | Monthly credits (card required) | LLM Context launched Feb 2026 |
+| [Tavily](/tools/tavily) | All-in-one search, extract, crawl, map, research + Snapshot | Not disclosed | Hosted, MIT | 1,000 credits/mo, no card + keyless mode | Nebius-owned (Feb 2026); Snapshot & Workspaces (Dec 2026) |
+| [Exa](/tools/exa) | Semantic search, highlights, Snapshot, Agent Browse, Websets | Own | Hosted, MIT | Signup & monthly credits | Series C (May 2026); Snapshot & Agent Browse GA (Dec 2026) |
+| [Brave Search API](/tools/brave-search-api) | Independent web search + token-budgeted LLM Context | Own | Local server, MIT | Monthly credits (card required) | LLM Context (Feb 2026); dated `Api-Version` headers |
 | [Parallel](/tools/parallel) | Objective-based search (4 latency modes) + deep research | Own | Hosted, keyless (config MIT) | Monthly credits (card on file) | Series B (Apr 2026) |
 | [Keenable](/tools/keenable) | Independent search (`pro`/`realtime`) + Markdown/JSON fetch | Own | Hosted, keyless or key (bridge MIT) | 100,000 req/mo, no card + keyless tier | Public API Apr 2026; seed round (Aug 2026) |
 | [Jina Reader](/tools/jina-reader) | Zero-setup URL/PDF-to-Markdown; search + read (`s.jina.ai`) | Third-party engines | Hosted, Apache-2.0 | 20 RPM keyless Reader; 10M free tokens per new key | Elastic-owned since Oct 2025 |
-| [Firecrawl](/tools/firecrawl) | High-volume scrape, crawl, map, `/agent` extraction | Upstream provider + specialty indexes | Hosted, MIT | 1,000 credits/mo, no card + keyless MCP | Independent (AGPL-3.0 core) |
+| [Firecrawl](/tools/firecrawl) | High-volume scrape, XHR network capture, crawl, map, `/agent` | Upstream provider + specialty indexes | Hosted, MIT | 1,000 credits/mo, no card + keyless MCP | AGPL-3.0 core; zero-LLM XHR capture (Dec 2026) |
 | [String](https://usestring.ai/) | Bot-protected & JS-heavy fetch, JSON Schema, CDP, multi-engine search | Third-party (Google, DuckDuckGo, Brave) | Hosted (keyless/OAuth/key); `@usestring/mcp` MIT | $1 (personal/disposable) or $5 (other) no-card credit + daily keyless tier | Independent; NYC-based |
 | [TinyFish](/tools/tinyfish) | Search (TinySearch), fetch (TinyFetch), browser agent (TinyAgent), CDP browser (TinyBrowser), research | Not publicly stated | Hosted OAuth 2.1; local proxy `@tiny-fish/mcp` MIT | TinySearch (30/min, 500/hr) and TinyFetch (1,000 URLs/day) free on Hobby + $8 Wallet credit, no card | Independent; $47M Series A led by ICONIQ (Aug 2025) |
 
@@ -307,7 +318,7 @@ Sources: [Context.dev](https://www.context.dev) · [Pricing](https://www.context
 
 ### Tavily: the default one-key bundle, now under Nebius
 
-[Tavily](https://docs.tavily.com/documentation/api-reference/endpoint/search) became the default agent search tool because one credit pool covers Search, Extract, Crawl, Map, and asynchronous Research. Setting `include_answer` or `include_raw_content` lets a single call cover search plus reading, four depth tiers (`ultra-fast` through `advanced`) trade latency for recall (Tavily cites ~180 ms p50 search), and `X-Tavily-Access-Mode: keyless` lets you prototype Search and Extract without signing up.
+[Tavily](https://docs.tavily.com/documentation/api-reference/endpoint/search) became the default agent search tool because one credit pool covers Search, Extract, Crawl, Map, and asynchronous Research. Setting `include_answer` or `include_raw_content` lets a single call cover search plus reading, four depth tiers (`ultra-fast` through `advanced`) trade latency for recall (Tavily cites ~180 ms p50 search), and `X-Tavily-Access-Mode: keyless` lets you prototype Search and Extract without signing up. Late-December 2026 updates in the [Tavily changelog](https://docs.tavily.com/changelog) added **Tavily Snapshot** (December 22, 2026) for freezing the web at a fixed timestamp when backtesting or evaluating agents, alongside team **Workspaces** with scoped API keys and credit alerts.
 
 The catch is post-acquisition uncertainty: **Nebius closed its acquisition of Tavily on February 19, 2026.** Tavily says endpoints, pricing behavior, and zero data retention are unchanged under the "Tavily by Nebius" brand, but neither company discloses search-index ownership or long-term independent pricing commitments.
 
@@ -315,7 +326,7 @@ The catch is post-acquisition uncertainty: **Nebius closed its acquisition of Ta
 
 ### Exa: best semantic discovery and leanest hosted MCP
 
-[Exa](https://exa.ai/docs/reference/search) (independent; a16z Series C in May 2026) runs its own curated web index tuned for meaning-based retrieval rather than exact keyword overlap. `/search` exposes `lite` (fast, cached), `auto` (default), `deep-lite`, and `deep` (replacing legacy `instant`, `fast`, and `deep-reasoning` as of October 2026), returning full `text`, LLM-picked `highlights`, `summary`, or `outputSchema` structured fields. Websets, Monitors, and Exa Agent handle broader research workflows (replacing the retired Research API from April 2026).
+[Exa](https://exa.ai/docs/reference/search) (independent; a16z Series C in May 2026) runs its own curated web index tuned for meaning-based retrieval rather than exact keyword overlap. `/search` exposes `lite` (fast, cached), `auto` (default), `deep-lite`, and `deep` (replacing legacy `instant`, `fast`, and `deep-reasoning` as of October 2026), returning full `text`, LLM-picked `highlights`, `summary`, or `outputSchema` structured fields. Websets, Monitors, and Exa Agent handle broader research workflows (replacing the retired Research API from April 2026). Two late-December 2026 releases ([Exa changelog](https://exa.ai/changelog)) expanded production coverage: **Exa Snapshot** graduated to GA on December 22 (`snapshotAsOf` over a >1T-version archive back to 2022 for leak-free agent backtesting), and **Agent Browse** reached GA on December 20 (`browse: true` on `POST /agent/runs` to invoke a live cloud browser for JS filters and forms).
 
 In our live MCP probe, Exa also beat every competitor on startup context hygiene—just **2 tools and ~669 tokens** (`web_search_exa`, `web_fetch_exa`), usable casually without a key.
 
@@ -362,7 +373,7 @@ Its search sibling `s.jina.ai` queries third-party engines, requires a key (HTTP
 
 ### Firecrawl: full-site crawling and self-hostable extraction workhorse
 
-[Firecrawl](https://docs.firecrawl.dev/features/search) shines when a single-page read is not enough: `/scrape`, `/crawl`, `/map`, and `/agent` (successor to `/extract` as of September 2026) handle entire documentation trees, sitemap discovery, and structured site-wide ingestion, backed by an AGPL-3.0 open-source core (~179,000 GitHub stars as of September 2026) and a keyless hosted MCP server (3 tools, ~7,501 tokens in our probe). Its `/search` endpoint layers an unnamed upstream web search provider (plus Firecrawl's Research and Developer indexes) in front of its scraper.
+[Firecrawl](https://docs.firecrawl.dev/features/search) shines when a single-page read is not enough: `/scrape`, `/crawl`, `/map`, and `/agent` (successor to `/extract` as of September 2026) handle entire documentation trees, sitemap discovery, and structured site-wide ingestion, backed by an AGPL-3.0 open-source core (~179,000 GitHub stars as of September 2026) and a keyless hosted MCP server (3 tools, ~7,501 tokens in our probe). On **December 21–22, 2026** ([Firecrawl changelog](https://www.firecrawl.dev/changelog)), Firecrawl added **native XHR/fetch network capture and zero-LLM deterministic extraction** across `/v2/scrape`, `/v2/batch/scrape`, and `/v2/crawl`—intercepting backend JSON API payloads during page load and extracting CSS-targeted fields, links, emails, and E.164 phones at the base 1-credit rate with zero LLM tokens. Its `/search` endpoint layers an unnamed upstream web search provider (plus Firecrawl's Research and Developer indexes) in front of its scraper.
 
 **Pick it** when crawling, mapping, or monitoring whole sites at volume is the main workload—or when you need a self-hostable crawler. **Skip it** as your primary general web search index if ranking transparency matters.
 

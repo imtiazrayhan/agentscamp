@@ -76,4 +76,4 @@ Credits meter LLM tokens, virtual machines and third-party APIs, and unused subs
 
 Among the alternatives, [Claude Cowork](/tools/claude-cowork) is now part of Claude and fits work in files and connected apps. [Lindy](/tools/lindy) works from Slack, email and text and waits for your OK on anything with outside impact. [Zapier Agents](/tools/zapier-agents) is moving into AI by Zapier. [Perplexity Comet](/tools/perplexity-comet) is a browser whose assistant works in your own tabs. Manus is the broadest: one product spans a cloud sandbox, your browser and your desktop, and you decide how much it may do in each.
 
-See all [Manus alternatives](/tools/manus/alternatives), or the [best AI agents of 2026](/guides/comparisons/best-ai-agents-2026) for the full field.
+See all [Manus alternatives](/tools/manus/alternatives), or the [best AI agents of 2027](/guides/comparisons/best-ai-agents-2026) for the full field.

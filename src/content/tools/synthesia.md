@@ -74,4 +74,4 @@ A Studio Express-1 avatar is a paid add-on at $1,000 a year for annual-plan user
 
 **Limits to plan around.** Synthesia is web-only, with no official mobile app. Avatar previews and uploading audio in place of a script are Enterprise features. The pricing page and the dubbing docs give different counts of dubbing languages, so confirm your target languages on your plan.
 
-[Synthesia alternatives](/tools/synthesia/alternatives) lists the other options, including [VEED](/tools/veed) and [Descript](/tools/descript) for avatars inside an editor, and [the best AI avatar video generators in 2026](/guides/comparisons/best-ai-avatar-video-generators-2026) compares them by use case.
+[Synthesia alternatives](/tools/synthesia/alternatives) lists the other options, including [VEED](/tools/veed) and [Descript](/tools/descript) for avatars inside an editor, and [the best AI avatar video generators in 2027](/guides/comparisons/best-ai-avatar-video-generators-2026) compares them by use case.

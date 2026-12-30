@@ -65,7 +65,7 @@ rendered = converter("report.pdf")
 text, _, images = text_from_rendered(rendered)
 ```
 
-For RAG, convert first and chunk second: Markdown keeps headings and tables intact, so a chunker can split on structure instead of character counts. `--output_format chunks` returns pre-split blocks, and `--page_range "0,5-10"` limits a run to the pages you need. Compare Marker against hosted and open-source parsers in [Best Document Parsers for RAG in 2026](/guides/comparisons/best-document-parsers-for-rag-2026), and see [Multimodal RAG over PDFs, Scans & Charts](/guides/vision/multimodal-rag-images-pdfs) for where a parser fits in the pipeline.
+For RAG, convert first and chunk second: Markdown keeps headings and tables intact, so a chunker can split on structure instead of character counts. `--output_format chunks` returns pre-split blocks, and `--page_range "0,5-10"` limits a run to the pages you need. Compare Marker against hosted and open-source parsers in [Best Document Parsers for RAG in 2027](/guides/comparisons/best-document-parsers-for-rag-2026), and see [Multimodal RAG over PDFs, Scans & Charts](/guides/vision/multimodal-rag-images-pdfs) for where a parser fits in the pipeline.
 
 ## Pricing
 

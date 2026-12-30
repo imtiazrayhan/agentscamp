@@ -57,7 +57,7 @@ Two facts from Anthropic's support docs shape everything below. First, usage is 
 
 What burns usage fastest is also documented: long conversations (especially ones that trigger automatic context management), tool-heavy work such as web search and connectors, larger models, and higher effort settings. Claude Code sessions over many files are the heaviest thing most founders do. If you hit a wall, the options are to wait for the reset, buy extra usage credits, or move the heavy work to the API.
 
-The plan tiers are multipliers on that pool. Pro is the base. Max "includes five times the Pro plan's usage every five hours and every week." Ultra, which was called Max 20x until Anthropic renamed it, "includes 10 times the Pro plan's usage every week and has no five-hour limit, for verified accounts." On Team, Standard seats get 1.25x Pro and Premium seats 6.25x Pro, with limits per member rather than shared. Those multipliers are the main difference between the tiers as of November 2026, and the dollar figures behind them are in [Claude plans compared (2026)](/guides/getting-started/claude-plans-compared-2026).
+The plan tiers are multipliers on that pool. Pro is the base. Max "includes five times the Pro plan's usage every five hours and every week." Ultra, which was called Max 20x until Anthropic renamed it, "includes 10 times the Pro plan's usage every week and has no five-hour limit, for verified accounts." On Team, Standard seats get 1.25x Pro and Premium seats 6.25x Pro, with limits per member rather than shared. Those multipliers are the main difference between the tiers as of November 2026, and the dollar figures behind them are in [Claude plans compared (2027)](/guides/getting-started/claude-plans-compared-2026).
 
 ## By situation
 
@@ -79,7 +79,7 @@ The plan tiers are multipliers on that pool. Pro is the base. Max "includes five
 
 ### Anything scheduled or automated
 
-**API credits, through the Claude Console.** A nightly data job, a Claude Code routine that triages support tickets, an agent you built to run unattended: these should not compete with your own session limit. Claude Code logs into a Console account with prepaid credits, and you pay per token used rather than against a five-hour window. The per-token rates by model are in [LLM API pricing (2026)](/guides/advanced/llm-api-pricing-2026); the practical rule is that the API is right when the job runs without you, and a subscription is right when you are in the loop.
+**API credits, through the Claude Console.** A nightly data job, a Claude Code routine that triages support tickets, an agent you built to run unattended: these should not compete with your own session limit. Claude Code logs into a Console account with prepaid credits, and you pay per token used rather than against a five-hour window. The per-token rates by model are in [LLM API pricing (2027)](/guides/advanced/llm-api-pricing-2026); the practical rule is that the API is right when the job runs without you, and a subscription is right when you are in the loop.
 
 ## Picking a model
 
@@ -95,4 +95,4 @@ The current names and where each one sits are in [Choosing the right model](/gui
 
 ## The short answer
 
-Start on Pro. Upgrade to Max the week you are building with Claude Code every day and see the session limit twice. Go to Ultra only when Max keeps running out. Switch to Team when a second person needs a seat and you want one bill. Push anything that runs without you onto API credits. Choose the model per task. The numbers behind all of it live in [Claude plans compared (2026)](/guides/getting-started/claude-plans-compared-2026), and the rest of the founder toolkit is at the [founders hub](/for/founders).
+Start on Pro. Upgrade to Max the week you are building with Claude Code every day and see the session limit twice. Go to Ultra only when Max keeps running out. Switch to Team when a second person needs a seat and you want one bill. Push anything that runs without you onto API credits. Choose the model per task. The numbers behind all of it live in [Claude plans compared (2027)](/guides/getting-started/claude-plans-compared-2026), and the rest of the founder toolkit is at the [founders hub](/for/founders).

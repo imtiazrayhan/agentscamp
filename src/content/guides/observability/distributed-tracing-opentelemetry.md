@@ -126,7 +126,7 @@ Start with parent-based head sampling while rolling out instrumentation, and dro
 
 AI applications are distributed systems in disguise: a single user turn might embed a query, hit a vector database, call an LLM, invoke three MCP tools, and synthesize a final answer. Recording those steps with OpenTelemetry GenAI attributes inside the same request trace means you immediately see whether a 9-second agent turn was caused by slow model TTFT, a hanging tool call, or a redundant retry loop.
 
-Pair OTel instrumentation with the production patterns in [LLM Observability in Production](/guides/mlops/llm-observability-production) and compare OTLP-compatible backends in [Best LLM Observability Tools in 2026](/guides/comparisons/best-llm-observability-tools-2026).
+Pair OTel instrumentation with the production patterns in [LLM Observability in Production](/guides/mlops/llm-observability-production) and compare OTLP-compatible backends in [Best LLM Observability Tools in 2027](/guides/comparisons/best-llm-observability-tools-2026).
 
 > [!WARNING]
 > Scrub PII, authorization headers, and raw user prompts in an OTel Collector processor before exporting traces to a third-party vendor. Tracing backends are rarely scoped for secret storage.

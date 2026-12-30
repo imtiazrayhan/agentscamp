@@ -72,4 +72,4 @@ Monthly subscribers' unused credits carry forward one extra month; annual subscr
 
 **Read the realism claim carefully.** HeyGen's "84.4% indistinguishable" figure for Avatar 6 is, per its own table, twice the 42.2% rate at which viewers picked the Avatar 6 clip as real in side-by-side tests (n=270).
 
-[Synthesia](/tools/synthesia) is the closest rival for training teams; [VEED](/tools/veed) and [Descript](/tools/descript) are editors that added avatars. See [HeyGen alternatives](/tools/heygen/alternatives) and [the best AI avatar video generators in 2026](/guides/comparisons/best-ai-avatar-video-generators-2026).
+[Synthesia](/tools/synthesia) is the closest rival for training teams; [VEED](/tools/veed) and [Descript](/tools/descript) are editors that added avatars. See [HeyGen alternatives](/tools/heygen/alternatives) and [the best AI avatar video generators in 2027](/guides/comparisons/best-ai-avatar-video-generators-2026).

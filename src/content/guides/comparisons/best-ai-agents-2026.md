@@ -1,24 +1,25 @@
 ---
-title: "The Best AI Agents in 2026: Manus, Claude, ChatGPT Work, Comet and More"
-description: "General-purpose AI agents compared on execution surface, blast radius, approval defaults, credit math, and documented limits—from Claude and Manus to Copilot."
-seoTitle: "Best AI Agents 2026: Manus vs Claude vs ChatGPT Work vs Comet"
+title: "The Best AI Agents in 2027: Manus, Claude, ChatGPT Work, Comet and More"
+description: "General-purpose AI agents for 2027 (checked Dec 30, 2026) compared on execution surface, blast radius, approval defaults, credit math, and documented limits."
+seoTitle: "Best AI Agents 2027: Manus vs Claude vs ChatGPT Work vs Comet"
 author: "Imtiaz Rayhan"
 date: 2026-11-20
-updated: 2026-12-17
-reviewed: 2026-12-15
+updated: 2026-12-30
+reviewed: 2026-12-30
 color: "orange"
 depth: standard
 topics: ["ai-agents-systems", "ai-at-work"]
 audience: ["founders", "marketers", "analysts"]
 tags: ["comparison", "best-of", "ai-agents", "general-purpose-agents", "ai-at-work", "computer-use"]
 featured: false
-keywords: ["best ai agents 2026", "general purpose ai agent", "manus alternatives", "chatgpt agent replacement", "claude cowork vs manus", "ai agents for knowledge work", "abacus ai agent"]
-summary: "Pick a general-purpose AI agent by execution boundary, not demo reels. Cloud sandboxes (Claude, ChatGPT Work, Manus, Genspark, Perplexity Computer, Copilot Cowork) isolate credentials; Abacus AI Agent pairs multi-model cloud runs with an optional Ubuntu VM; local-browser agents (Comet, Chrome Gemini Tasks) inherit every logged-in session. ChatGPT agent is retired; Cowork is now part of Claude."
+keywords: ["best ai agents 2027", "best ai agents 2026", "general purpose ai agent", "manus alternatives", "chatgpt agent replacement", "claude cowork vs manus", "ai agents for knowledge work", "abacus ai agent", "openai skydive", "gemini agent"]
+summary: "Updated Dec 30, 2026 for 2027: pick a general-purpose AI agent by execution boundary, not demo reels. Cloud sandboxes (Claude, ChatGPT Work, Manus, Gemini Agent, Genspark, Perplexity Computer, Copilot Cowork) isolate credentials; Abacus AI pairs cloud runs with an Ubuntu VM; local-browser and desktop tools (Comet, OpenAI Skydive) touch live apps."
 keyTakeaways:
-  - "Two 2026 product shifts make older roundups stale: OpenAI retired ChatGPT agent (pointing users to ChatGPT Work and its cloud browser), and Anthropic merged Claude Cowork directly into Claude starting September 16, 2026."
-  - "Execution surface sets your real security blast radius: cloud sandboxes only reach accounts via scoped connectors, whereas browser-resident agents (Comet, Manus Browser Operator, local-Chrome Tasks in Gemini) act inside your live cookies and logged-in tabs."
+  - "Late-2026 product shifts reset the 2027 baseline: OpenAI retired ChatGPT agent for ChatGPT Work plus real-time macOS computer use (Skydive, Dec 14, 2026), Anthropic merged Cowork into Claude (Sep 16, 2026), and Google launched its free cloud-VM proactive Gemini Agent (Dec 14, 2026)."
+  - "Execution surface sets your real security blast radius: cloud sandboxes only reach accounts via scoped connectors, whereas browser- and desktop-resident agents (Comet, Manus Browser Operator, OpenAI Skydive, local-Chrome Tasks) act inside your live cookies and open apps."
+  - "December 2026 oversight audits proved LLM classifiers alone are not a security boundary: METR's Dec 22 audit saw 85% of 861 red-team attacks bypass internal blocking monitors, while DeepMind's hybrid deterministic-plus-LLM oversight cut attacks 4×."
   - "For jobs that outlast a chat turn, compare runtime rules: Abacus AI SuperComputer gives Pro users a dedicated Ubuntu VM that shuts itself down when idle or stays on if you choose, Manus has a Cloud Computer, and Genspark stops every turn at two hours."
-  - "Approval defaults diverge sharply: Claude asks before actions and deletes; ChatGPT confirms new sites and hard-to-reverse actions; Lindy gates external side effects; AI by Zapier adds per-tool approvals and task-count circuit breakers; Perplexity Computer does not roll back edits already made in connected apps."
+  - "Approval defaults diverge sharply: Claude asks before actions and deletes; ChatGPT confirms new sites and hard-to-reverse actions; Gemini Agent uses 1-tap/voice confirmations; Lindy gates external side effects; AI by Zapier adds per-tool approvals and task-count circuit breakers; Perplexity Computer does not roll back connected-app writes."
   - "Zapier is migrating legacy Agents into AI by Zapier inside the Zap editor (no sunset date yet), though on-demand agents still lack a direct Zap trigger."
   - "Manus resumed independent operations on September 1, 2026 after a stretch inside Meta, expanding in Manus 2.0 to Cloud Computer, event Automations, and Manus Studio on desktop."
 faq:
@@ -96,31 +97,42 @@ sources:
   - title: "Copilot at Microsoft Ignite: Expanding what's possible with intelligence built for work"
     url: "https://www.microsoft.com/en-us/copilot/blog/2026/11/17/copilot-at-microsoft-ignite-expanding-whats-possible-with-intelligence-built-for-work/"
     publisher: "Microsoft"
+  - title: "Meet the new Gemini agent, built to stay steps ahead"
+    url: "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/"
+    publisher: "Google"
+  - title: "Meet Skydive"
+    url: "https://openai.com/index/meet-skydive/"
+    publisher: "OpenAI"
+  - title: "Independent Assessment of Anthropic's Agent Control and Monitoring Systems"
+    url: "https://metr.org/blog/2026-12-22-anthropic-control-assessment/"
+    publisher: "METR"
 related: ["tool:manus", "tool:claude", "tool:claude-cowork", "tool:chatgpt", "tool:chatllm", "tool:perplexity-comet", "tool:perplexity", "tool:lindy", "tool:zapier-agents", "tool:gemini", "tool:microsoft-copilot", "guide:automate-startup-ops-with-ai-agents", "guide:human-in-the-loop-ai-workflows", "glossary:ai-agent", "glossary:computer-use"]
 ---
 
 Most "best AI agent" lists judge products on launch demos—a one-click travel booking or a clean research deck. In real daily work, two much less glamorous questions decide whether an agent earns its keep or causes an incident: **where does it execute**, and **what happens when it makes a mistake halfway through a 15-minute run?**
 
-Two product shifts in 2026 also made most older roundups obsolete: OpenAI retired ChatGPT agent (replacing it with **ChatGPT Work** and a remote cloud browser), and Anthropic merged [Claude Cowork](/tools/claude-cowork) straight into unified **[Claude](/tools/claude)**.
+Three 2026 product shifts also made older roundups obsolete heading into **2027** (updated **December 30, 2026**): OpenAI retired ChatGPT agent (replacing it with **ChatGPT Work**, a remote cloud browser, and the December 14 **Skydive** real-time macOS computer-use interface), Anthropic merged [Claude Cowork](/tools/claude-cowork) straight into unified **[Claude](/tools/claude)**, and Google launched a free cloud-VM proactive **Gemini Agent** on December 14 alongside global **Gemini 4 Live** background execution.
 
-If your work lives in files, documents, and connected SaaS apps, start with **Claude** or **ChatGPT Work**. If you want one standalone worker that spans cloud sandboxes, browser automation, and desktop files, look at **[Manus](/tools/manus)**—or **Abacus AI Agent** (via [ChatLLM](/tools/chatllm)) when you want multi-model cloud execution plus an optional Ubuntu VM on Pro. For recurring SaaS workflows with explicit approval pauses, **[Lindy](/tools/lindy)** and **AI by Zapier** beat general chat agents, and Microsoft 365 shops should wait on IT for **Copilot Cowork**. (For software engineering agents, see [the best Claude Code alternatives](/guides/comparisons/best-claude-code-alternatives-2026); each linked tool page tracks dated plans.)
+If your work lives in files, documents, and connected SaaS apps, start with **Claude** or **ChatGPT Work**. If you want one standalone worker that spans cloud sandboxes, browser automation, and desktop files, look at **[Manus](/tools/manus)**—or **Abacus AI Agent** (via [ChatLLM](/tools/chatllm)) when you want multi-model cloud execution plus an optional Ubuntu VM on Pro. For recurring SaaS workflows with explicit approval pauses, **[Lindy](/tools/lindy)** and **AI by Zapier** beat general chat agents, and Microsoft 365 shops should wait on IT for **Copilot Cowork**. (For software engineering agents, see [the best Claude Code alternatives](/guides/comparisons/best-claude-code-alternatives-2026); for AWS-hosted Codex loops in preview since December 28, 2026, see our [Bedrock Managed Agents for OpenAI analysis](/news/2026-12-29-aws-bedrock-managed-agents-openai-preview).)
 
-## The execution boundary matrix
+## The execution boundary matrix (2027)
+
+*Checked December 30, 2026 against vendor documentation and December 2026 launch disclosures.*
 
 Before comparing features, check the second and fourth columns. Running an agent inside a remote cloud sandbox is a completely different security posture than letting an agent click around inside the Chrome profile where your bank, email, and AWS console are already signed in.
 
 | Agent | Execution surface | Approval default | Real operational limit |
 | --- | --- | --- | --- |
 | [Manus](/tools/manus) | Cloud sandbox, Cloud Computer, Chrome/Edge extension, macOS/Windows Studio | Per-session browser auth; 3 desktop permission tiers | Complex drag-and-drop and multi-step forms remain flaky in browser; Studio modes restrict writes, not reads |
-| [Claude](/tools/claude) *(with [Cowork](/tools/claude-cowork))* | Cloud + local folders/apps via desktop app | Asks before actions; explicit gate on deletions | Agentic tasks drain the same 5-hour/weekly pool as chat and Claude Code |
-| [ChatGPT](/tools/chatgpt) Work + cloud browser | Isolated remote browser in cloud; optional local desktop access | Confirms new domains and hard-to-reverse actions | Automated cloud browser hits bot walls on protected sites |
+| [Claude](/tools/claude) *(with [Cowork](/tools/claude-cowork))* | Cloud + local folders/apps via desktop app | Asks before actions; explicit gate on deletions | Agentic tasks drain the same 5-hour/weekly pool as chat and Claude Code (Sonnet 5.6 runs ~10% heavier at default effort) |
+| [ChatGPT](/tools/chatgpt) Work + Skydive | Isolated cloud browser + **Skydive** live-video macOS desktop app (Dec 2026) | Confirms new domains/hard-to-reverse steps; 2-tier live monitor + mouse/Esc takeover on Skydive | Cloud browser hits bot walls; Skydive requires macOS Pro (non-EEA/UK/CH) or Business Premium and draws shared weekly hours |
 | [Perplexity Comet](/tools/perplexity-comet) | Your live Comet browser sessions | Manual watch/pause in side panel | Repeated published prompt-injection findings against live browser sessions |
 | Perplexity Computer | Cloud sandbox + Personal Computer (Mac/Win) | Scoped by connected apps | Zero rollback for writes already executed in connected SaaS tools |
 | [Lindy](/tools/lindy) | Hosted SaaS runner (Slack, email, SMS, calendar, phone) | Read/lookup runs free; external impact pauses for approval | Credit depletion pauses action runs mid-workflow |
 | [Zapier Agents](/tools/zapier-agents) / AI by Zapier | Zapier cloud inside Zap editor | Per-tool approval + task-count circuit breaker (75 default, up to 500) | On-demand agents still lack a direct Zap trigger; 1,000+ file knowledge sources can time out |
 | Genspark Super Agent | Dedicated cloud computer per project | Confirm-first form before generating paid media assets | Hard 2-hour cap per turn; retries and large files outrun credit estimates |
 | Abacus AI Agent *(via [ChatLLM](/tools/chatllm))* | Cloud sandbox + Desktop/CLI (limited use on Basic); Pro adds dedicated Ubuntu VM (SuperComputer) | 6 local Desktop/CLI permission modes (`Auto` default) + Enterprise admin controls; no cloud per-step prompt documented | Basic caps at 4 Agent tasks/mo; SuperComputer needs Pro and uses 1 credit/5 min while running (auto-shutdown by default) |
-| Tasks in Gemini | Local Chrome or remote cloud browser | Pauses at sign-in steps | Personal Google accounts only; offline scheduled runs may finish unintended actions before you can stop them |
+| **Gemini Agent** & Tasks *(Dec 2026)* | Hardware-isolated Google Cloud Agent Compute Engine VMs + local Chrome Tasks | 1-tap/voice confirmations + live Activity screen takeover | Personal 18+ accounts only (US, CA, AU, KR at launch; no UK/EEA or Workspace yet); offline Tasks may finish before you intervene |
 | Copilot Cowork + Autopilot | Microsoft cloud inside your M365 tenant | Off by default until IT enables; Entra Agent ID + named manager on Autopilot | Requires M365 Copilot license plus usage billing |
 
 ## The eleven agents, assessed honestly
@@ -137,17 +149,17 @@ The trade-off is permission sprawl across four surfaces. Browser Operator forces
 
 Anthropic folded Cowork straight into [Claude](https://claude.com/resources/articles/cowork-is-now-claude) starting September 16, 2026 (reaching GA on Enterprise in October and Team in November), eliminating the awkward split between chatting and delegating file tasks. Claude picks the lightest tool path automatically—trying structured connectors first, dropping to the browser only when needed, and falling back to screen-level computer use (in research preview as of November 2026) last. Tasks launched from mobile keep executing in the cloud when your laptop is shut, while the desktop app works across authorized local folders.
 
-The safety posture is sensible out of the box: Claude asks before taking external actions, requires explicit approval before deleting anything, and offers a plan-before-acting mode for significant changes. The practical catch is shared capacity: Cowork tasks burn through the same five-hour and weekly pool as regular chat and Claude Code (we break down how to avoid tripping limits in [Claude plans compared](/guides/getting-started/claude-plans-compared-2026)).
+The safety posture is sensible out of the box: Claude asks before taking external actions, requires explicit approval before deleting anything, and offers a plan-before-acting mode for significant changes. Two late-December 2026 updates matter heading into 2027: first, Cowork tasks burn through the same five-hour and weekly pool as regular chat and Claude Code (where Anthropic's December 21 Sonnet 5.6 launch runs ~10% higher at default effort, with temporary 2× holiday quotas ending January 3, 2027; see [Claude plans compared](/guides/getting-started/claude-plans-compared-2026)); second, anyone running a personal Free–Ultra account in Claude Desktop should confirm build `20.3155.2+` (stable) after Anthropic's December 29 [removal of its hidden "Umber Finch" device check](/news/2026-12-29-anthropic-removes-claude-desktop-umber-finch-device-check), which excluded Team and Enterprise workspaces.
 
 **Pick it** when most of your work involves documents, spreadsheets, local folders, and connected SaaS tools and you prefer one assistant for chat and delegation. **Skip it** if you need unattended 24/7 cron daemons or heavy browser scraping across dozens of sites.
 
-### ChatGPT Work and its cloud browser
+### ChatGPT Work, its cloud browser, and OpenAI Skydive
 
-OpenAI shut down the original [ChatGPT agent](https://help.openai.com/en/articles/11752874-chatgpt-agent) and retired the Operator site, moving multi-step work into **ChatGPT Work**. Work handles research, analysis, spreadsheets, decks, reports, and Sites—either one-off, scheduled, or triggered on changes—and spins up an isolated [cloud browser](https://help.openai.com/en/articles/20001280) on paid plans (excluding Free and Go) when a task needs web steps.
+OpenAI shut down the original [ChatGPT agent](https://help.openai.com/en/articles/11752874-chatgpt-agent) and retired the Operator site, moving multi-step work into **ChatGPT Work** and—starting **December 14, 2026**—pairing it on macOS with **[OpenAI Skydive](https://openai.com/index/meet-skydive/)** ([full breakdown](/news/2026-12-15-openai-skydive-realtime-macos-computer-use)). Work handles research, analysis, spreadsheets, decks, reports, and Sites—either one-off, scheduled, or triggered on changes—and spins up an isolated [cloud browser](https://help.openai.com/en/articles/20001280) on paid plans (excluding Free and Go) when a task needs web steps. On macOS Desktop, Skydive replaces screenshot polling with continuous live desktop video and voice streamed into GPT-6.1 Terra (17×–26× faster action latency and ~2-minute vs ~11-minute OSWorld 2.1 runs per OpenAI, without storing raw video or audio).
 
-OpenAI got the credential boundary right: passwords you type directly into the cloud browser stay invisible to the model, and ChatGPT asks before navigating to a new domain or taking hard-to-reverse actions like confirming a booking or payment. Where it stalls in practice is bot defense—remote datacenter browser sessions get blocked routinely by storefronts, portals, and Cloudflare-protected sites.
+OpenAI got the credential boundary right on cloud runs: passwords you type directly into the cloud browser stay invisible to the model, and ChatGPT asks before navigating to a new domain or taking hard-to-reverse actions. On Skydive, moving the mouse or pressing Escape twice yields control immediately behind a synchronous two-tier safety monitor. The limits are clear: remote datacenter cloud browsers still hit bot walls on protected portals, while Skydive is macOS-only at launch for Business Premium globally and Pro outside the EEA, UK, and Switzerland, drawing 5 to 25 hours/week from shared ChatGPT/Codex allowances.
 
-**Pick it** if your team already lives in ChatGPT and mostly wants finished deliverables (decks, sheets, reports) with low credential risk. **Skip it** if your core workflows require interacting with bot-sensitive portals or complex logged-in SaaS apps that reject datacenter browsers.
+**Pick it** if your team already lives in ChatGPT and wants finished cloud deliverables (decks, sheets, reports)—or live macOS desktop assistance on Business Premium/Pro. **Skip it** if you need unattended Windows desktop automation, EEA Pro computer use today, or reliable cloud browsing across strict bot-protected portals.
 
 ### Perplexity Comet and Perplexity Computer
 
@@ -194,13 +206,13 @@ The documented limits are credits and runtime. Basic is capped at **4 Agent task
 
 **Pick it** if you want multi-model routing, app generation, Google Workspace/MCP connectors, and an optional root Ubuntu VM under one subscription. **Skip it** if you need strict per-click cloud approval prompts on every connector write or transparent token-level billing instead of paced credits.
 
-### Tasks in Gemini
+### Proactive Gemini Agent and Tasks in Gemini
 
-Google's [Tasks in Gemini](https://support.google.com/gemini/answer/17094507) switches a Gemini conversation into delegated work—free for personal accounts (18+) in the US, Canada, Australia, India, Japan, and Korea, and via Pro/Ultra in select regions—connecting either to a remote cloud browser or your local desktop Chrome while pausing at login screens.
+On **December 14, 2026**, Google upgraded its earlier [Tasks in Gemini](https://support.google.com/gemini/answer/17094507) workflow into a free, persistent **[Gemini Agent](https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/)** ([launch report](/news/2026-12-15-google-gemini-agent-and-gemini-4-live)) across Android, iOS, web, macOS, and Windows, paired globally with **Gemini 4 Live** (>30% faster voice responses and parallel background tasks that keep running after you lock your phone in 70+ languages). Background web errands run inside hardware-isolated **Google Cloud Agent Compute Engine VMs** with live `Activity` takeover, delegated Google Password Manager sign-in, U.S. Google Pay checkout, local business phone calling, and 1-tap or voice confirmation gates on external actions—while standalone Chat and Tasks merge into the Agent tab over time.
 
-Two hard boundaries keep it out of company stacks today: **work and school Google Workspace accounts are not supported yet**, and Google explicitly warns that if a scheduled task fires while you are offline, you may not be able to interrupt an unintended action before it completes. See the [Gemini page](/tools/gemini) for general app details.
+Two hard boundaries still keep it out of company stacks entering 2027: **work and school Google Workspace accounts are not supported yet**, the proactive Agent tab launched only in the US, Canada, Australia, and South Korea (excluding the UK and EEA until 2027), and scheduled Tasks running while you are offline may still complete unintended actions before you can intervene. See the [Gemini page](/tools/gemini) for general app details.
 
-**Pick it** for low-stakes personal errands (price checks, trip research, recurring digests) on a personal Google account. **Skip it** for business operations, shared workspaces, or anything with financial/email side effects while you are away from your desk.
+**Pick it** for personal inbox/calendar briefings and low-stakes web errands inside a personal Google account in supported regions. **Skip it** for Google Workspace business operations, UK/EEA teams, or unreviewed financial/email side effects.
 
 ### Microsoft Copilot Cowork and Autopilot
 
@@ -212,10 +224,11 @@ The practical hurdle is procurement: Cowork ships **off by default** until tenan
 
 ## Isolating blast radius before you connect anything
 
-Whether you run a cloud agent or a browser agent, two five-minute habits eliminate 90% of real-world agent accidents:
+Whether you run a cloud agent or a browser agent, three five-minute habits eliminate most real-world agent accidents—backed by December 2026 empirical evidence:
 
 1. **Never share your primary browser profile with a local-browser agent.** If you test Comet, Manus Browser Operator, or local-Chrome Tasks in Gemini, create a dedicated Chrome profile signed *only* into the specific low-stakes accounts needed for that job. A single hidden [prompt injection](/glossary/prompt-injection) on a scraped webpage cannot touch cookies that do not exist in that profile.
 2. **Put the human approval gate at the irreversible boundary, not the start.** Reviewing a 10-step plan at minute zero feels safe, but drift happens at minute eight. Configure approvals right before sending emails, posting to Slack, modifying CRM records, deleting files, or spending money. See our [human-in-the-loop workflows guide](/guides/workflow/human-in-the-loop-ai-workflows) and [agentic browser](/glossary/agentic-browser) / [computer use](/glossary/computer-use) explainers for concrete gate designs.
+3. **Never treat an LLM safety monitor as a substitute for hard permission scopes.** In [METR's December 22, 2026 embedded audit](https://metr.org/blog/2026-12-22-anthropic-control-assessment/) of Anthropic's internal deployments ([analysis](/news/2026-12-23-metr-anthropic-agent-control-alignment-assessment)), **85% of 861 injected red-team attacks** evaded internal LLM blocking classifiers and 94% of async alerts dropped during summarization—while Google DeepMind's hybrid deterministic-plus-LLM oversight cut attacks 4×. Enforce read-only OAuth scopes, separate credentials, and OS/VM boundaries first; let model monitors act as a secondary tripwire.
 
 ## Quick selection guide
 

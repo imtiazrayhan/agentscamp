@@ -202,7 +202,7 @@ It is not free of usage limits; a long session over many files burns through the
 
 There is no separate Claude Code price. It comes with a Claude Pro, Max, Ultra, Team, or Enterprise subscription, and Anthropic's support docs are clear that usage "is shared across Claude and Claude Code, meaning all activity in both tools counts against the same usage limits." Those limits work in five-hour sessions with a weekly cap on top; the Max tiers buy more room in each, and the Team plan applies limits per member. If you would rather pay per use, Claude Code also runs on API credits through the Claude Console, which is the right shape for scheduled or automated jobs.
 
-The figures move, so this guide does not repeat them. Current prices and the multipliers between tiers are in [Claude plans compared (2026)](/guides/getting-started/claude-plans-compared-2026), and the founder-specific decision, which plan for which situation, is in [Which Claude plan should a founder pay for?](/guides/founders/which-claude-plan-for-founders).
+The figures move, so this guide does not repeat them. Current prices and the multipliers between tiers are in [Claude plans compared (2027)](/guides/getting-started/claude-plans-compared-2026), and the founder-specific decision, which plan for which situation, is in [Which Claude plan should a founder pay for?](/guides/founders/which-claude-plan-for-founders).
 
 ## Skills and plugins that make it founder-shaped
 

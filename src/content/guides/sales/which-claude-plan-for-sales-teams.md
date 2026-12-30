@@ -41,7 +41,7 @@ faq:
 related: ["guide:claude-for-sales-teams", "guide:claude-plans-compared-2026", "guide:choosing-the-right-model", "guide:claude-cowork-guide", "guide:claude-code-for-revenue-ops", "guide:claude-sales-plugin-guide", "tool:claude", "tool:claude-cowork"]
 ---
 
-This page has no prices on it, on purpose. Figures move often enough that any number written into a role guide is wrong within a quarter, so we keep exactly one page current instead: [Claude plans compared (2026)](/guides/getting-started/claude-plans-compared-2026). What this page does is the part that page cannot — translate what a sales team needs into which Claude surface provides it, so that when you reach the numbers you already know what you are buying.
+This page has no prices on it, on purpose. Figures move often enough that any number written into a role guide is wrong within a quarter, so we keep exactly one page current instead: [Claude plans compared (2027)](/guides/getting-started/claude-plans-compared-2026). What this page does is the part that page cannot — translate what a sales team needs into which Claude surface provides it, so that when you reach the numbers you already know what you are buying.
 
 Work through the four requirements below, note which surfaces you need, then read the figures once.
 
@@ -99,4 +99,4 @@ Current model names, where each one sits, and any plan-gated exceptions are in [
 
 Reps need Cowork, a shared Project, and connectors. Ops needs Claude Code. Unattended work needs API credits. Nobody needs the biggest model all day.
 
-Take that list to [Claude plans compared (2026)](/guides/getting-started/claude-plans-compared-2026) and the tier picks itself. The rest of the stack — which skills reps actually use, which vendors are worth connecting, and how the whole thing fits together — is in [Claude for sales teams](/guides/sales/claude-for-sales-teams), and the surface tour for anyone not yet paying anything is [Claude](/tools/claude) itself.
+Take that list to [Claude plans compared (2027)](/guides/getting-started/claude-plans-compared-2026) and the tier picks itself. The rest of the stack — which skills reps actually use, which vendors are worth connecting, and how the whole thing fits together — is in [Claude for sales teams](/guides/sales/claude-for-sales-teams), and the surface tour for anyone not yet paying anything is [Claude](/tools/claude) itself.

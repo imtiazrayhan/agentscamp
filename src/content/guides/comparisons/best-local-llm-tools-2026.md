@@ -142,7 +142,7 @@ Fit is arithmetic, not vibes. A four-bit quantized model costs roughly 0.5 to 0.
 
 **You are chasing a specific backend, quantization, or brand-new model.** llama.cpp, directly.
 
-**You are choosing which model to pull.** The current open-weight families, the licence each card states, and which runtime fits each one are in [Best Open-Source LLMs in 2026](/guides/comparisons/best-open-source-llms-2026).
+**You are choosing which model to pull.** The current open-weight families, the licence each card states, and which runtime fits each one are in [Best Open-Source LLMs in 2027](/guides/comparisons/best-open-source-llms-2026).
 
 **You have users.** vLLM, on server hardware, with the laptop runtimes demoted to development tooling. [SGLang](/tools/sglang) is the Apache-2.0 sibling to weigh when the traffic is agentic; it adds an Anthropic-compatible endpoint that Claude Code can target directly.
 

@@ -24,4 +24,4 @@ GitHub framed the idea when it released [Spec Kit](/tools/spec-kit) in September
 
 An analysis on Martin Fowler's site separates three levels of commitment. Spec-first writes the spec before the task. Spec-anchored keeps it after the task is done. Spec-as-source makes the spec the main file humans edit.
 
-SDD is the counterpart to [vibe coding](/glossary/vibe-coding): steering moves upstream, where fixing a sentence in a spec is cheaper than fixing a diff. The workflow and when it pays are in [Spec-Driven Development with AI Agents](/guides/workflow/spec-driven-development), and the toolkits are compared in [Best Spec-Driven Development Tools in 2026](/guides/comparisons/best-spec-driven-development-tools-2026).
+SDD is the counterpart to [vibe coding](/glossary/vibe-coding): steering moves upstream, where fixing a sentence in a spec is cheaper than fixing a diff. The workflow and when it pays are in [Spec-Driven Development with AI Agents](/guides/workflow/spec-driven-development), and the toolkits are compared in [Best Spec-Driven Development Tools in 2027](/guides/comparisons/best-spec-driven-development-tools-2026).

@@ -167,5 +167,5 @@ Three rules keep browser MCP setups fast and safe:
 ## Continue exploring
 
 - [Browser Agents Compared in 2026](/guides/comparisons/browser-agents-compared-2026) — When to build on Stagehand, Browser Use, Skyvern, or Browserbase in code.
-- [Best Web Search APIs for AI Agents in 2026](/guides/comparisons/best-web-search-apis-for-ai-agents-2026) — Exa, Tavily, Brave, Firecrawl, Parallel, and Jina compared on latency, index ownership, and pricing.
+- [Best Web Search APIs for AI Agents in 2027](/guides/comparisons/best-web-search-apis-for-ai-agents-2026) — Exa, Tavily, Brave, Firecrawl, Parallel, and Jina compared on latency, index ownership, and pricing.
 - [Best MCP Servers for Design, Frontend & Product](/guides/mcp/best-mcp-servers-for-design-frontend) — Pair browser verification with Figma MCP, Stitch, and Relume.

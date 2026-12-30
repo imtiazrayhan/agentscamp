@@ -279,4 +279,4 @@ If enterprise procurement, VPC data gravity, or compliance keeps you on a Big-4 
 
 For a production model with a predictable baseline, start by [asking fal for a B300 reservation quote](https://fal.ai/learn/serverless/reserve-nvidia-b300), then check it against the break-even hours above. For anything shorter or less certain, begin on Modal, RunPod or Prime Intellect and reserve once you know your busy hours.
 
-If you are still deciding whether to rent dedicated GPUs at all versus calling hosted endpoints, compare unit economics in our [Self-Host vs. API LLM guide](/guides/mlops/self-host-vs-api-llm) and our [Best LLM Inference Providers in 2026](/guides/comparisons/best-llm-inference-providers-2026) roundup.
+If you are still deciding whether to rent dedicated GPUs at all versus calling hosted endpoints, compare unit economics in our [Self-Host vs. API LLM guide](/guides/mlops/self-host-vs-api-llm) and our [Best LLM Inference Providers in 2027](/guides/comparisons/best-llm-inference-providers-2026) roundup.

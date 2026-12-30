@@ -171,7 +171,7 @@ Arena scores are Bradley-Terry strengths with an interval, and a "Preliminary" e
 
 ### Saturation, versions and harnesses
 
-A benchmark saturates when its top stops discriminating: ARC-AGI-1 at 98.5%, Terminal-Bench 3.0's "narrow range," HLE's "noise ceiling." Maintainers answer with a new version (Terminal-Bench 4.0, HLE-Rolling, ARC-AGI-3), and old and new numbers stop being comparable. Harnesses matter as much: Bash Only exists so every model runs in the same agent, ARC-AGI-3's two harnesses differ by 37 points for one model. The Kimi K3 case in [Best Open-Source LLMs in 2026](/guides/comparisons/best-open-source-llms-2026), ProgramBench 77.8 on its own card and 17.5 on two competitors' cards, is the extreme.
+A benchmark saturates when its top stops discriminating: ARC-AGI-1 at 98.5%, Terminal-Bench 3.0's "narrow range," HLE's "noise ceiling." Maintainers answer with a new version (Terminal-Bench 4.0, HLE-Rolling, ARC-AGI-3), and old and new numbers stop being comparable. Harnesses matter as much: Bash Only exists so every model runs in the same agent, ARC-AGI-3's two harnesses differ by 37 points for one model. The Kimi K3 case in [Best Open-Source LLMs in 2027](/guides/comparisons/best-open-source-llms-2026), ProgramBench 77.8 on its own card and 17.5 on two competitors' cards, is the extreme.
 
 ## How to use benchmarks when choosing a model
 
@@ -180,4 +180,4 @@ A benchmark saturates when its top stops discriminating: ARC-AGI-1 at 98.5%, Ter
 3. **Check the date of the board and the entry.** Aider, lastexam.ai and the SWE-bench Bash Only board all carry 2025 or early-2026 rows as of October 2026.
 4. **Prefer a contamination defence**: date windows (LiveCodeBench), held-out and copyleft sets (SWE-bench Pro), private splits (ARC-AGI, HLE), reward-hacking review (Terminal-Bench).
 5. **Read the interval and the estimator, not the rank.** A pass@1 over ten runs, a pass^4 and a single-attempt resolution rate are three different numbers.
-6. **Then run your own evals.** Public benchmarks shortlist; [a labeled eval set on your tasks](/guides/evaluation/write-llm-evals) decides. For coding work, start from the [tier guide](/guides/getting-started/choosing-the-right-model) and the [Claude, GPT and Gemini comparison](/guides/prompting/claude-vs-gpt-vs-gemini-coding). Adoption numbers are in [AI Coding Statistics 2026](/guides/concepts/ai-coding-statistics-2026).
+6. **Then run your own evals.** Public benchmarks shortlist; [a labeled eval set on your tasks](/guides/evaluation/write-llm-evals) decides. For coding work, start from the [tier guide](/guides/getting-started/choosing-the-right-model) and the [Claude, GPT and Gemini comparison](/guides/prompting/claude-vs-gpt-vs-gemini-coding). Adoption numbers are in [AI Coding Statistics 2027](/guides/concepts/ai-coding-statistics-2026).

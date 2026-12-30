@@ -93,7 +93,7 @@ When a corpus leans heavily on dense scans, complex visual layouts, or mixed dia
 - **Pick Docling** when documents must stay inside your VPC or air-gapped environment, when per-page hosted API costs would add up on large corpora, or when you need one local parser spanning PDFs, Office suites, HTML, audio, and scientific formats under a permissive MIT license.
 - **Pick [Marker](/tools/marker)** when you only parse PDFs locally and want a focused PDF-to-Markdown converter.
 - **Pick [Unstructured](/tools/unstructured)** when you want element-typed JSON output with the option to switch between open-source local runs and a managed enterprise platform.
-- **Pick hosted APIs ([LlamaParse](/tools/llamaparse) or [Reducto](/tools/reducto))** when you want zero GPU/PyTorch infrastructure to manage and prefer per-page API billing over operating your own parsing workers. See [Best Document Parsers for RAG (2026)](/guides/comparisons/best-document-parsers-for-rag-2026) for the side-by-side comparison.
+- **Pick hosted APIs ([LlamaParse](/tools/llamaparse) or [Reducto](/tools/reducto))** when you want zero GPU/PyTorch infrastructure to manage and prefer per-page API billing over operating your own parsing workers. See [Best Document Parsers for RAG (2027)](/guides/comparisons/best-document-parsers-for-rag-2026) for the side-by-side comparison.
 
 ## Good to know
 

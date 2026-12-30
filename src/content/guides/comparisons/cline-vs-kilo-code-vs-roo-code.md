@@ -1,19 +1,19 @@
 ---
-title: "Cline vs Kilo Code vs Roo Code (2026): Replit Buyout, Pricing & Which to Use"
-description: "Roo Code shut down May 2026, Replit bought Cline Dec 16 (ClinePass ends Jan 15, 2027), and Anaconda bought Kilo Code. Compare architecture, BYOK, and Pass math."
-seoTitle: "Cline vs Kilo Code vs Roo Code (2026): Replit Deal & Cost Math"
-seoDescription: "Cline vs Kilo Code after Replit's Dec 2026 buyout (ClinePass ends Jan 15, 2027), Anaconda's Kilo deal, Roo's shutdown, and BYOK vs Kilo Pass math."
+title: "Cline vs Kilo Code vs Roo Code (2027): Replit Buyout, Pricing & Which to Use"
+description: "For 2027 (checked Dec 30, 2026): Roo is archived, Replit bought Cline (ClinePass ends Jan 15, 2027), and Anaconda owns Kilo Code. Compare BYOK & Pass math."
+seoTitle: "Cline vs Kilo Code vs Roo Code (2027): Replit Deal & Cost Math"
+seoDescription: "Cline vs Kilo Code for 2027 (checked Dec 30, 2026): ClinePass ends Jan 15, 2027 after Replit's deal, Anaconda's Kilo v7.11, Roo archived & BYOK cost math."
 author: "Imtiaz Rayhan"
 date: "2026-09-11"
-updated: "2026-12-24"
-reviewed: "2026-12-24"
+updated: "2026-12-30"
+reviewed: "2026-12-30"
 depth: "cornerstone"
 color: "green"
 topics: ["coding-languages", "ai-agents-systems"]
 audience: ["developers"]
 tags: ["comparison", "versus", "vscode", "open-source", "coding-agents", "migration"]
-keywords: ["cline vs kilo code vs roo code", "kilo code vs cline", "cline vs kilo code", "cline replit acquisition", "clinepass shutdown", "roo code alternative", "kilo pass pricing"]
-summary: "Roo Code shut down May 15, 2026, leaving Cline (acquired by Replit Dec 16, 2026; ClinePass and hosted credits end Jan 15, 2027) and Kilo Code (acquired by Anaconda July 2026; OpenCode v7 engine, MIT). Choose Cline for a calm Apache-2.0 Plan/Act BYOK loop; choose Kilo Code for in-editor subagents, 0% current Gateway fees, Kilo Pass discounts, or 1:1 Roo migration."
+keywords: ["cline vs kilo code vs roo code", "cline vs kilo code 2027", "kilo code vs cline", "cline vs kilo code", "cline replit acquisition", "clinepass shutdown", "roo code alternative", "kilo pass pricing"]
+summary: "Updated Dec 30, 2026 for 2027: Roo Code shut down May 15, 2026, leaving Cline (acquired by Replit Dec 16, 2026; ClinePass and hosted credits end Jan 15, 2027) and Kilo Code (Anaconda-owned, v7.11.3, MIT). Pick Cline for a calm Apache-2.0 Plan/Act BYOK loop; pick Kilo Code for in-editor subagents, 0% Gateway fees, Kilo Pass, or Roo migration."
 keyTakeaways:
   - "Roo Code shut down on May 15, 2026 (repo archived at v3.54.0) and Continue went read-only after Cursor acquired it in June 2026, leaving Cline and Kilo Code as the two active open-source VS Code coding agents."
   - "Replit acquired Cline on December 16, 2026: the core VS Code extension, CLI, Desktop app, and SDK remain Apache-2.0, but new Cline accounts, ClinePass ($9.99/mo), and hosted credit top-ups closed immediately, existing hosted credits and ClinePass stop working January 15, 2027, and hosted account data is deleted by February 12, 2027."
@@ -92,7 +92,7 @@ sources:
 related: ["tool:cline", "tool:kilo-code", "tool:roo-code", "tool:continue", "tool:github-copilot", "tool:claude-code", "tool:opencode", "guide:ai-coding-agents-cli-2026", "guide:coding-agent-cost-budget-retries-caching", "guide:codex-cli-vs-opencode-vs-gemini-cli"]
 ---
 
-If you are still choosing among three open-source VS Code coding extensions, one is gone and the other two changed owners in 2026. **[Roo Code](/tools/roo-code) shut down on May 15, 2026**, archiving its repository at `v3.54.0`. **[Kilo Code](/tools/kilo-code) was acquired by Anaconda on July 15, 2026** after rebuilding its v7 engine on [OpenCode](/tools/opencode) under MIT. And on **December 16, 2026, Replit acquired [Cline](/tools/cline)**—keeping the core extension, CLI, Desktop app, and SDK open source under Apache-2.0, while closing new Cline accounts and shutting down ClinePass and Cline hosted credits on **January 15, 2027**.
+If you are picking an open-source VS Code coding extension for **2027** (checked **December 30, 2026**), one of the original trio is gone and the other two changed owners during 2026. **[Roo Code](/tools/roo-code) shut down on May 15, 2026**, archiving its repository at `v3.54.0`. **[Kilo Code](/tools/kilo-code) was acquired by Anaconda on July 15, 2026** after rebuilding its v7 engine on [OpenCode](/tools/opencode) under MIT. And on **December 16, 2026, Replit acquired [Cline](/tools/cline)**—keeping the core extension, CLI, Desktop app, and SDK open source under Apache-2.0, while closing new Cline accounts and shutting down ClinePass and Cline hosted credits in just over two weeks on **January 15, 2027** (with hosted account data deleted by February 12, 2027).
 
 That reshapes the engineering call cleanly. **Pick Cline** if you want a calmer, Apache-2.0 Plan/Act approval loop running strictly on your own API keys, OpenRouter, Vercel AI Gateway, or local Ollama/LM Studio models with zero hosted vendor account in the middle. **Pick Kilo Code** if you want parallel subagents and isolated git worktrees directly inside VS Code, inline autocomplete, a 1:1 Roo Code migration path, a hosted 500+ model gateway with Kilo Pass credit discounts, centralized Teams billing and shared BYOK, or Enterprise SSO and organizational policy controls.
 
@@ -112,16 +112,16 @@ Understanding this split prevents two expensive mistakes. First, do not build a 
 
 ## Live repo pulse, release cadence, and adoption
 
-Install counts tell you who arrived early; commit velocity and release structure show how each extension behaves when VS Code updates on a Monday morning. The table below preserves the GitHub API and npm registry snapshot recorded on **December 15, 2026** alongside November 30, 2026 Marketplace figures, paired with late-December release movement verified against official repositories on December 24, 2026.
+Install counts tell you who arrived early; commit velocity and release structure show how each extension behaves when VS Code updates on a Monday morning. The table below updates the GitHub repository metrics via the live GitHub API on **December 30, 2026** alongside the preserved December 15 30-day commit window and November 30, 2026 Marketplace baselines.
 
-*Table 1: Repository activity snapshot (Dec 15, 2026), Marketplace installs (Nov 30, 2026), and late-December 2026 status across Cline, Kilo Code, and archived Roo Code.*
+*Table 1: Repository activity (checked Dec 30, 2026), 30-day commit pulse (Dec 15, 2026), and Marketplace installs (Nov 30, 2026) across Cline, Kilo Code, and archived Roo Code entering 2027.*
 
 | Metric | [Cline](/tools/cline) | [Kilo Code](/tools/kilo-code) | [Roo Code](/tools/roo-code) |
 | --- | --- | --- | --- |
-| Status (Dec 24) | Active (Replit) | Active (Anaconda) | Shut down May 2026 |
-| Dec 2026 releases | `v4.1.28`–`v4.1.30` | `v7.9.0`–`v7.11.3` | `v3.54.0` (final) |
+| Status (Dec 30, 2026) | Active (Replit) | Active (Anaconda) | Shut down May 2026 |
+| Latest release (Dec 30) | `v4.1.30` (Dec 16) | `v7.11.3` (Dec 23); JB `v7.2.1` (Dec 28) | `v3.54.0` (final) |
 | 30d commits (Dec 15) | 44 | 100+ | 0 (archived) |
-| Stars / forks (Dec 15) | 72.2k / 8.1k | 28.3k / 3.5k | 24.2k / 3.4k |
+| Stars / forks (Dec 30) | 72.4k / 8.3k | 28.4k / 3.5k | 24.2k / 3.4k |
 | Open issues (Dec 15) | 1,902 | 1,119 | 1,024 (frozen) |
 | Core license | Apache-2.0* | MIT (clients)** | Apache-2.0 |
 | VS Code installs | ~6.09M | ~1.78M *(incl. old)* | ~2.12M *(frozen)* |
@@ -135,7 +135,7 @@ That 30-day commit contrast (**44 commits on Cline versus 100+ on Kilo Code**, w
 
 Both tools speak the [Model Context Protocol](/glossary/model-context-protocol), so MCP servers you wire up for Postgres, GitHub, Sentry, or docs work across either agent. Where they diverge sharply is how they structure autonomy inside your editor.
 
-*Table 2: Architectural, surface, and billing capabilities verified against Cline and Kilo Code documentation as of December 24, 2026.*
+*Table 2: Architectural, surface, and billing capabilities verified against Cline and Kilo Code documentation as of December 30, 2026 (entering 2027).*
 
 | Dimension | Cline | Kilo Code | Roo Code *(May 2026)* |
 | --- | --- | --- | --- |
@@ -182,7 +182,7 @@ If your Cline setup still points at the Cline provider or ClinePass, do four con
 
 ## Kilo Code under Anaconda: velocity, checkpoints, and enterprise controls
 
-Since [Anaconda acquired Kilo Code](https://www.anaconda.com/blog/anaconda-acquires-kilo-code) in July 2026, Kilo's release stream has tilted noticeably toward enterprise governance alongside IDE speed. Late-December `v7.10.x` and `v7.11.x` releases (through `v7.11.3`) on [`Kilo-Org/kilocode`](https://github.com/Kilo-Org/kilocode) added stricter organizational shell-command validation (checking Bash and PowerShell scripts and aliases against org policy), smoother managed SSO and organization switching (`kilo auth list`, device-code auth fallbacks when headless browsers fail), preserved imported cloud session history when continuing remotely, and local GGUF and Anaconda Desktop local model-server discovery. Note the tier split before budgeting: **Teams** (`$15/user/month` annual, `$18/user/month` monthly) covers centralized billing, shared BYOK, shared custom agents, and analytics, whereas **SSO (SAML/OIDC), SCIM, audit logs, and enterprise provider/model governance require Kilo Enterprise** (listed as Custom on [Kilo's pricing page](https://kilo.ai/pricing), or `$60/user/month` annual / `$72/user/month` monthly via self-serve in [Kilo's organization billing docs](https://kilo.ai/docs/collaborate/teams/billing)).
+Since [Anaconda acquired Kilo Code](https://www.anaconda.com/blog/anaconda-acquires-kilo-code) in July 2026, Kilo's release stream has tilted noticeably toward enterprise governance alongside IDE speed. Late-December `v7.10.x` and `v7.11.x` releases (core `v7.11.3` on December 23 and JetBrains `v7.2.1` on December 28) on [`Kilo-Org/kilocode`](https://github.com/Kilo-Org/kilocode) added stricter organizational shell-command validation (checking Bash and PowerShell scripts and aliases against org policy), smoother managed SSO and UTS-only authentication flows (`kilo auth list`, device-code auth fallbacks when headless browsers fail), v1-to-v2 local takeover safeguards, preserved imported cloud session history when continuing remotely, and local GGUF and Anaconda Desktop local model-server discovery. Note the tier split before budgeting: **Teams** (`$15/user/month` annual, `$18/user/month` monthly) covers centralized billing, shared BYOK, shared custom agents, and analytics, whereas **SSO (SAML/OIDC), SCIM, audit logs, and enterprise provider/model governance require Kilo Enterprise** (listed as Custom on [Kilo's pricing page](https://kilo.ai/pricing), or `$60/user/month` annual / `$72/user/month` monthly via self-serve in [Kilo's organization billing docs](https://kilo.ai/docs/collaborate/teams/billing)).
 
 Two operational failure modes still catch teams adopting Kilo in production repositories:
 
@@ -381,7 +381,7 @@ Roo Code's archived README points to ZooCode as the community fork preserving Ro
 ### Commercial IDE and terminal alternatives
 
 - **[GitHub Copilot](/tools/github-copilot) and VS Code built-in BYOK:** Closed source, so skip it if Apache-2.0 or MIT licensing is a hard requirement. If your work stays inside VS Code and you mainly want API-key or local-model chat without adding a third-party extension, VS Code's June 18, 2026 [Use your own language model key in VS Code](https://code.visualstudio.com/blogs/2026/06/18/byok-vscode) release lets you connect Azure, Anthropic, Google Gemini, OpenAI, OpenRouter, Hugging Face, Ollama, or Foundry Local directly inside VS Code chat and agent workflows without requiring a GitHub account or a paid Copilot tier.
-- **[Claude Code](/tools/claude-code) and open-source terminal agents:** If you already pay for Claude Pro, Max, Ultra, or Team—or want OS-kernel sandboxing in the terminal—evaluate Claude Code, Codex CLI, and OpenCode directly. Compare terminal options in [AI Coding Agents in 2026: The Open-Source & CLI Edition](/guides/prompting/ai-coding-agents-cli-2026) and [Codex CLI vs OpenCode vs Gemini CLI](/guides/comparisons/codex-cli-vs-opencode-vs-gemini-cli).
+- **[Claude Code](/tools/claude-code) and open-source terminal agents:** If you already pay for Claude Pro, Max, Ultra, or Team—or want OS-kernel sandboxing in the terminal—evaluate Claude Code, Codex CLI, and OpenCode directly. Compare terminal options in [AI Coding Agents in 2027: The Open-Source & CLI Edition](/guides/prompting/ai-coding-agents-cli-2026) and [Codex CLI vs OpenCode vs Gemini CLI](/guides/comparisons/codex-cli-vs-opencode-vs-gemini-cli).
 
 ## Conditions that reverse the recommendation
 

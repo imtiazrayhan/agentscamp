@@ -78,4 +78,4 @@ On data, the privacy policy says Abacus.AI does not use "customer-provided conte
 
 You can cancel at any time and the plan stays active for the rest of the month, but "we do not offer refunds based on the model's output or performance."
 
-See all [ChatLLM alternatives](/tools/chatllm/alternatives), or the [best ChatGPT alternatives in 2026](/guides/comparisons/best-chatgpt-alternatives-2026) for the full comparison.
+See all [ChatLLM alternatives](/tools/chatllm/alternatives), or the [best ChatGPT alternatives in 2027](/guides/comparisons/best-chatgpt-alternatives-2026) for the full comparison.

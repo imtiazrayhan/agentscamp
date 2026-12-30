@@ -1,18 +1,18 @@
 ---
-title: "The Best LLM Inference Providers in 2026: Groq, Together, Fireworks, Applied Compute, Baseten and More"
-description: "Groq, fal, Cerebras, Together AI, Fireworks, Applied Compute, Baseten, Modal & Replicate compared on latency math, API quirks, fine-tuning, and GPU control."
-seoTitle: "Best LLM Inference Providers (2026): Groq Alternatives Compared"
+title: "The Best LLM Inference Providers in 2027: Groq, Together, Fireworks, Applied Compute, Baseten and More"
+description: "2027 LLM inference providers (checked Dec 30, 2026): Groq, fal, Cerebras, Together, Fireworks, Applied Compute, Telnyx, Wafer, Baseten, Modal & Replicate."
+seoTitle: "Best LLM Inference Providers (2027): Groq Alternatives Compared"
 author: "Imtiaz Rayhan"
 date: "2026-09-11"
-updated: "2026-12-29"
-reviewed: "2026-12-15"
+updated: "2026-12-30"
+reviewed: "2026-12-30"
 depth: "standard"
 color: "green"
 topics: ["mlops-ai-infra", "llm-app-dev"]
 audience: ["ai-engineers"]
 tags: ["comparison", "best-of", "inference", "llm-api", "open-models", "gpu"]
-keywords: ["groq alternatives", "groq competitors", "together ai alternatives", "fireworks ai alternatives", "baseten alternatives", "replicate alternatives", "fal alternatives", "applied compute", "best llm inference providers"]
-summary: "Match your inference provider to your real bottleneck: Cerebras and Groq collapse multi-step agent turn times from ~19s down to 0.5–3s on small catalogues; Together AI, Fireworks AI, and Applied Compute pair open-model serving with fine-tuning/RL; fal, Baseten, and Modal run your own vLLM/SGLang or media workloads; Replicate (Cloudflare-owned) covers long-tail media."
+keywords: ["groq alternatives", "groq competitors", "best llm inference providers 2027", "together ai alternatives", "fireworks ai alternatives", "baseten alternatives", "replicate alternatives", "fal alternatives", "applied compute", "best llm inference providers"]
+summary: "Checked Dec 30, 2026 for 2027: match inference hosts to your bottleneck. Cerebras and Groq cut agent turn times from ~19s to 0.5–3s on small menus; Together AI, Fireworks, and Applied Compute pair open serving with fine-tuning/RL; fal, Baseten, and Modal run BYO vLLM/SGLang or media; Telnyx & Wafer focus on region pinning/ZDR; Replicate covers long-tail media."
 keyTakeaways:
   - "Choose by workload, not leaderboard: raw speed (Groq, Cerebras), generative media plus autoscaling custom servers (fal), catalogue and fine-tuning (Together AI, Fireworks AI), custom AI model training with dedicated serving (Applied Compute), or your own model endpoints (Baseten, Modal)."
   - "Do the latency math before paying for custom silicon: generating a 1,500-token code diff takes ~18.8s at 80 tok/s, ~3.0s on Groq gpt-oss-120b (500 tok/s), and ~0.5s on Cerebras (3,000 tok/s)—transformative for multi-turn voice/coding loops, irrelevant for async batch jobs."
@@ -140,14 +140,19 @@ sources:
   - title: "Wafer Reserved Throughput"
     url: "https://docs.wafer.ai/serverless/reserved-throughput.md"
     publisher: "Wafer"
+  - title: "Auto Routing is now available on AI Gateway"
+    url: "https://vercel.com/changelog/auto-routing-now-available-on-ai-gateway"
+    publisher: "Vercel"
 related: ["tool:groq", "tool:fal", "tool:cerebras", "tool:together-ai", "tool:fireworks-ai", "tool:applied-compute", "tool:baseten", "tool:modal", "tool:replicate", "tool:openrouter", "guide:llm-api-pricing-2026", "guide:self-host-vs-api-llm", "guide:llm-gateways-compared"]
 ---
 
 Picking an LLM inference host off a tokens-per-second leaderboard is an easy way to paint yourself into a corner. Custom silicon hits jaw-dropping decode speeds—generating a 1,500-token code diff drops from **~18.8 seconds** on an 80 tok/s GPU endpoint down to **3.0 seconds on Groq** (`gpt-oss-120b` at 500 tok/s) and **0.5 seconds on Cerebras** (3,000 tok/s)—until you discover your required model isn't on its two-model menu, or `tools` + `response_format` throws a 400 error.
 
-Split the market into four actual jobs instead: **ultra-low-latency custom silicon** ([Groq](/tools/groq), [Cerebras](/tools/cerebras)), **managed open-weight clouds** ([Together AI](/tools/together-ai), [Fireworks AI](/tools/fireworks-ai), and [Applied Compute](/tools/applied-compute) with post-training, plus [Telnyx Inference](https://telnyx.com/products/inference) for per-token region-pinned serving and [Wafer](https://www.wafer.ai) for default-ZDR open-weight agent workloads), **bring-your-own-container GPU clouds** ([fal](/tools/fal), [Baseten](/tools/baseten), [Modal](/tools/modal)), and **long-tail media hosting** ([Replicate](/tools/replicate), owned by Cloudflare). Within those groups, pick fal when you need media APIs and autoscaling or dedicated GPUs from one vendor, and Applied Compute when you want custom AI model training (RL post-training) paired with dedicated Blackwell serving and workload-trained routers. For exact per-million-token rates across hosts, cross-reference [LLM API pricing in 2026](/guides/advanced/llm-api-pricing-2026).
+Split the market entering **2027** (checked **December 30, 2026**) into four actual jobs instead: **ultra-low-latency custom silicon** ([Groq](/tools/groq), [Cerebras](/tools/cerebras)), **managed open-weight clouds** ([Together AI](/tools/together-ai), [Fireworks AI](/tools/fireworks-ai), and [Applied Compute](/tools/applied-compute) with post-training, plus [Telnyx Inference](https://telnyx.com/products/inference) for per-token region-pinned serving and [Wafer](https://www.wafer.ai) for default-ZDR open-weight agent workloads), **bring-your-own-container GPU clouds** ([fal](/tools/fal), [Baseten](/tools/baseten), [Modal](/tools/modal)), and **long-tail media hosting** ([Replicate](/tools/replicate), owned by Cloudflare). Within those groups, pick fal when you need media APIs and autoscaling or dedicated GPUs from one vendor, and Applied Compute when you want custom AI model training (RL post-training) paired with dedicated Blackwell serving and workload-trained routers. For exact per-million-token rates across hosts, cross-reference [LLM API pricing](/guides/advanced/llm-api-pricing-2026).
 
-## Eleven providers compared
+## Eleven providers compared (2027)
+
+*Checked December 30, 2026 against provider model catalogs, API compatibility docs, and pricing pages.*
 
 | Provider | Hardware | Billing model | API compatibility | Post-training / fine-tuning | Real strength |
 | --- | --- | --- | --- | --- | --- |
@@ -186,21 +191,21 @@ What many LLM engineers still miss is that fal runs two infrastructure tiers for
 
 ### Cerebras: unmatched decode speed on a tiny menu
 
-Publicly traded since May 2026 (Nasdaq: CBRS) and powering OpenAI's Ultrafast tier, [Cerebras](/tools/cerebras) keeps weights inside 44 GB of on-chip SRAM on its WSE-3T wafer—delivering roughly **3,000 tokens/sec on `gpt-oss-120b`** and **1,500 tokens/sec on `qwen-3.8-27b`** on its two-model public [catalogue](https://inference-docs.cerebras.ai/models/overview).
+Publicly traded since May 2026 (Nasdaq: CBRS) and powering OpenAI's Ultrafast tier, [Cerebras](/tools/cerebras) keeps weights inside 44 GB of on-chip SRAM on its WSE-3T wafer—delivering roughly **3,000 tokens/sec on `gpt-oss-120b`** and **1,500 tokens/sec on `qwen-3.8-27b`** on its core public [catalogue](https://inference-docs.cerebras.ai/models/overview) (plus a time-boxed December evaluation window through **January 13, 2027** for Thinking Machines Lab's multimodal `Inkling 2 Small` at ~2,000 tok/s and `$0.19/$1.50` per 1M, alongside disaggregated AMD prefill + CS-3 decode infrastructure).
 
-Two caveats catch engineers fast: the public menu is literally those two models (custom weights require Enterprise), and `https://api.cerebras.ai/v1` enforces `n = 1`, base64-only images, and **rejects `tools` combined with `response_format` on `gpt-oss-120b`**. Trial limits are tight (5 RPM), so test on Developer tier (10× limits) or via OpenRouter / AWS Marketplace.
+Two caveats catch engineers fast: the permanent public menu stays tiny (custom weights require Enterprise), and `https://api.cerebras.ai/v1` enforces `n = 1`, base64-only images, and **rejects `tools` combined with `response_format` on `gpt-oss-120b`**. Trial limits are tight (5 RPM), so test on Developer tier (10× limits) or via OpenRouter / AWS Marketplace.
 
-**Pick it** when sub-second decode speed on `gpt-oss-120b` or `qwen-3.8-27b` makes or breaks interactive UX (real-time voice or multi-step code agents). **Skip it** if you rely on structured-output tool calls on `gpt-oss-120b` or need models outside its two-model menu.
+**Pick it** when sub-second decode speed on `gpt-oss-120b` or `qwen-3.8-27b` makes or breaks interactive UX (real-time voice or multi-step code agents). **Skip it** if you rely on structured-output tool calls on `gpt-oss-120b` or need broad permanent open-weight variety.
 
 ### Together AI: most flexible capacity ladder, no free trial
 
-[Together AI](/tools/together-ai) gives you the cleanest graduation path without changing vendors: start on serverless per-token + Batch API across a broad catalogue (chat, vision, embeddings, rerank, audio, media), step up to Provisioned Throughput Units (PTUs), or move to single-tenant Dedicated Inference and HGX B300 / GB300 NVL72 clusters (compared in [Where to Rent NVIDIA B300 GPUs](/guides/comparisons/where-to-rent-nvidia-b300-gpus)). LoRA and full SFT/DPO fine-tunes stay downloadable, preventing lock-in. The small annoyance: **there is no free trial**—you must fund a minimum prepaid balance before your first request.
+[Together AI](/tools/together-ai) gives you the cleanest graduation path without changing vendors: start on serverless per-token + Batch API across a broad catalogue (chat, vision, embeddings, rerank, audio, media—including December 2026 NVFP4 `-fast` and `-spot` serving modes for `DeepSeek-V4.1-Flash-1214` at `$0.24/$0.96` standard and `$0.48/$1.92` fast, plus a GA Organization billing usage API), step up to Provisioned Throughput Units (PTUs), or move to single-tenant Dedicated Inference and HGX B300 / GB300 NVL72 clusters (compared in [Where to Rent NVIDIA B300 GPUs](/guides/comparisons/where-to-rent-nvidia-b300-gpus)). LoRA and full SFT/DPO fine-tunes stay downloadable, preventing lock-in. The small annoyance: **there is no free trial**—you must fund a minimum prepaid balance before your first request.
 
 **Pick it** when you want one OpenAI-compatible host (`https://api.together.ai/v1`) that scales cleanly from serverless prototyping to reserved GPUs with portable fine-tunes. **Skip it** if you need Anthropic `/v1/messages` compatibility or zero-card experimentation.
 
 ### Fireworks AI: fine-tuned serving + Anthropic SDK compatibility
 
-[Fireworks AI](/tools/fireworks-ai) hosts 100+ models across Standard, Priority, Fast, and 50%-off Batch tiers, plus per-GPU-second dedicated deployments that skip billing for cold-start boot time. Its differentiator is post-training at scale—SFT, DPO, and reinforcement fine-tuning (RFT) served back at base-model prices—and dual protocol support: it speaks both OpenAI and **Anthropic's `/v1/messages` API** (`https://api.fireworks.ai/inference`), letting Anthropic SDK / Claude-shaped apps route straight to open weights.
+[Fireworks AI](/tools/fireworks-ai) hosts 100+ models across Standard, Priority, Ultra-fast preview (added December 2026 for `GLM-5.3-Flash` and `DeepSeek-V4.1-Flash-1214`), 50%-off Batch, and expanded **Spot / Flex** interruptible tiers, plus per-GPU-second dedicated deployments that skip billing for cold-start boot time. Its differentiator is post-training at scale—SFT, DPO, and reinforcement fine-tuning (RFT, now shifted off legacy GLM-5.3 onto GLM-5.3-Flash and DeepSeek-V4.1-Flash) served back at base-model prices—and dual protocol support: it speaks both OpenAI and **Anthropic's `/v1/messages` API** (`https://api.fireworks.ai/inference`), letting Anthropic SDK / Claude-shaped apps route straight to open weights.
 
 Watch one September 1, 2026 pricing trap: **US-only serverless models and region-pinned deployments carry a 50% (1.5×) surcharge**, alongside higher on-demand GPU rates. Check regional compliance cost before committing.
 
@@ -285,8 +290,8 @@ Test the parameters your code actually sends, especially tool calling with struc
 
 Open-model providers change rate limits, precision defaults, and regional premiums faster than frontier labs. Put a thin router or fallback layer in front from day one:
 
-- **Zero-ops routing:** [OpenRouter](/tools/openrouter) (passes provider rates through with a credit-purchase fee) or [Hugging Face](/tools/hugging-face) Inference Providers (`https://router.huggingface.co/v1` with `:fastest` / `:cheapest` suffixes; note free HF accounts no longer include monthly credits as of November 2026).
-- **Self-hosted control:** Compare [LiteLLM vs OpenRouter](/guides/comparisons/litellm-vs-openrouter) and [LLM gateways compared](/guides/advanced/llm-gateways-compared).
+- **Zero-ops routing:** [OpenRouter](/tools/openrouter) (passes provider rates through with a credit-purchase fee), [Hugging Face](/tools/hugging-face) Inference Providers (`https://router.huggingface.co/v1` with `:fastest` / `:cheapest` suffixes; note free HF accounts no longer include monthly credits as of November 2026), or [Vercel AI Gateway Auto Routing (`vercel/auto`)](/news/2026-12-27-vercel-ai-gateway-auto-routing-beta) (public beta December 26, 2026 with cache-preserving session pinning—currently three Google/OpenAI targets, no BYOK or Claude yet).
+- **Self-hosted control:** Compare [LiteLLM vs OpenRouter](/guides/comparisons/litellm-vs-openrouter) and [LLM gateways compared](/guides/advanced/llm-gateways-compared). Teams self-hosting custom containers on fal Serverless, Baseten, or Modal should also note **[vLLM `v0.36.0`](/news/2026-12-25-vllm-0-36-0-rust-messages-fa4-fp8-kv)** (December 25, 2026), which adds Rust `/v1/messages` parity with Claude Code prompt-cache fixes and native Hopper FA4 FP8-KV caching.
 - **Resilience & routing skills:** Wire bounded timeouts and automatic fallback with [provider-fallback-wrapper](/skills/api/provider-fallback-wrapper) and route easy prompts to cheaper tiers via [model-router-designer](/skills/data/model-router-designer).
 
 Before signing a reserved-capacity commitment, benchmark **your own tool-calling and JSON prompts at real concurrency** (measuring TTFT, output tok/s, p95 tail latency, and regional surcharges), check [self-host vs API](/guides/mlops/self-host-vs-api-llm), or let our [LLM inference engineer](/agents/data-ai/llm-inference-engineer) agent size the deployment.

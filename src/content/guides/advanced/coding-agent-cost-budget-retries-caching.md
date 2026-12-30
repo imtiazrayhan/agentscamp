@@ -122,7 +122,7 @@ Because each turn re-sends the previous turn's entire prompt *plus* the previous
 | Caching off | 0.0% | $2.0080 | $80.32 | 3.99× |
 | 5m miss all turns | 0.0% | $2.4620 | $98.48 | 4.89× |
 
-One detail in the warm `5m TTL` row surprises teams used to ignoring cache-write surcharges: on a growing 16-turn session where `92,000` cumulative tokens must be written at `$2.50/MTok` (`$0.2300`), `816,000` tokens are read at `$0.10/MTok` (`$0.0816`), and `19,200` output tokens bill at `$10.00/MTok` (`$0.1920`), **cache writes (`45.7%`) actually outweigh output tokens (`38.1%`)**, while cached reads are only `16.2%` of the bill. That flips the rule of thumb from [LLM API Pricing in 2026](/guides/advanced/llm-api-pricing-2026): on steady-state fixed-prefix workloads output dominates, whereas on short, rapidly expanding coding loops newly appended cache writes sit right beside output as a top line item.
+One detail in the warm `5m TTL` row surprises teams used to ignoring cache-write surcharges: on a growing 16-turn session where `92,000` cumulative tokens must be written at `$2.50/MTok` (`$0.2300`), `816,000` tokens are read at `$0.10/MTok` (`$0.0816`), and `19,200` output tokens bill at `$10.00/MTok` (`$0.1920`), **cache writes (`45.7%`) actually outweigh output tokens (`38.1%`)**, while cached reads are only `16.2%` of the bill. That flips the rule of thumb from [LLM API Pricing in 2027](/guides/advanced/llm-api-pricing-2026): on steady-state fixed-prefix workloads output dominates, whereas on short, rapidly expanding coding loops newly appended cache writes sit right beside output as a top line item.
 
 ## Why a 0% cache hit costs more than turning caching off
 

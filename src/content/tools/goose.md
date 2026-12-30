@@ -71,4 +71,4 @@ Goose is free and open source under Apache-2.0; you pay only for the model token
 > [!NOTE]
 > Stewardship of Goose moved from Block to the Agentic AI Foundation (AAIF) under the Linux Foundation. The canonical repository is [`aaif-goose/goose`](https://github.com/aaif-goose/goose); the older `block/goose` URL redirects there.
 
-Compare Goose against other terminal agents in [AI Coding Agents in 2026](/guides/prompting/ai-coding-agents-cli-2026) and [Best Claude Code Alternatives](/guides/comparisons/best-claude-code-alternatives-2026), or browse [Goose alternatives](/tools/goose/alternatives).
+Compare Goose against other terminal agents in [AI Coding Agents in 2027](/guides/prompting/ai-coding-agents-cli-2026) and [Best Claude Code Alternatives](/guides/comparisons/best-claude-code-alternatives-2026), or browse [Goose alternatives](/tools/goose/alternatives).
