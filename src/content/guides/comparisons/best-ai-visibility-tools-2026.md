@@ -1,11 +1,11 @@
 ---
 title: "Best AI Visibility Tools in 2026 (GEO and AEO Tracking)"
-description: "12 AI visibility trackers—Profound, Peec AI, Otterly, Semrush, Ahrefs, SE Visible, SEOmonitor, OptimizeCamp, Surfer, Clearscope, Scrunch & AthenaHQ—compared."
+description: "13 AI visibility trackers—Profound, Peec AI, Otterly, Semrush, Ahrefs, SE Visible, SEOmonitor, OptimizeCamp, Cituna, Surfer, Clearscope, Scrunch & AthenaHQ."
 seoTitle: "Best AI Visibility Tools in 2026 (GEO and AEO Tracking)"
-seoDescription: "12 AI visibility tools in 2026 compared on real crawler telemetry vs prompt tracking, engines, citation data, methodology transparency, and MCP servers."
+seoDescription: "13 AI visibility tools in 2026 compared on real crawler telemetry vs prompt tracking, engines, citation data, methodology transparency, and MCP servers."
 author: "Imtiaz Rayhan"
 date: 2026-10-16
-updated: 2026-12-23
+updated: 2026-12-30
 reviewed: 2026-12-17
 color: "green"
 depth: standard
@@ -20,7 +20,7 @@ keyTakeaways:
   - "Only three vendors publish an explicit methodology page: Ahrefs Brand Radar, Semrush, and SEOmonitor (Ahrefs and SEOmonitor weight by verified Google search volume instead of claiming measured prompt volume)."
   - "Don't overpay for 11-engine plans unless your audience genuinely uses secondary models—check plan gating carefully, because Claude is Enterprise-only on Peec AI, Scrunch, and Semrush, Pro-only on SEOmonitor, and weighted at 3× credits per check on Otterly."
   - "Server-log bot analytics separates real fetcher demand from synthetic prompt scores: Profound, Peec AI, Otterly, Ahrefs, and Scrunch read server/CDN logs, while Semrush, AthenaHQ, and OptimizeCamp only check robots.txt access."
-  - "Eleven of the twelve ship an MCP server (Clearscope documents neither MCP nor API), letting teams run weekly citation reviews inside Claude Code or ChatGPT instead of clicking dashboards."
+  - "Twelve of the thirteen ship an MCP server (Clearscope documents neither MCP nor API), letting teams run weekly citation reviews inside Claude Code or ChatGPT instead of clicking dashboards."
   - "Two major 2026 acquisitions reshaped the market: Adobe closed its Semrush acquisition on April 28, 2026, and Sitecore acquired Scrunch on June 3, 2026."
 faq:
   - q: "What is an AI visibility tool?"
@@ -28,7 +28,7 @@ faq:
   - q: "Profound or Peec AI?"
     a: "Pick Profound if you are an enterprise brand needing up to nine engines, SKU-level ChatGPT Shopping tracking, SOC 2 Type II, RBAC/SCIM, and a hosted MCP server under a custom contract. Pick Peec AI if you want transparent self-serve tiers, unlimited seats on every plan, daily tracking (3 models on entry tiers, up to 26 on Enterprise), an MCP server, and a German legal entity (Peec AI GmbH). Both ship server-log bot analytics."
   - q: "Which AI visibility tools have a free plan or free trial?"
-    a: "AthenaHQ's Essential tier is free with 300 credits (one credit per AI response). Semrush (AI Search Visibility Checker), Ahrefs, SEOmonitor (AI Visibility Index, currently UK and Romania), and OptimizeCamp also run free no-account checkers—note that Semrush's $0/mo free account does not include AI Visibility features. Trials: 7 days on Profound, Otterly, Scrunch, Surfer AI Search Analytics, and Semrush's Starter and Pro+ SEO + AI Search plans; 14 days on SE Visible and SEOmonitor (no card upfront on SEOmonitor); trial without a free tier on Peec AI and Clearscope; 14-day money-back guarantee on OptimizeCamp."
+    a: "AthenaHQ's Essential tier is free with 300 credits (one credit per AI response). Semrush (AI Search Visibility Checker), Ahrefs, SEOmonitor (AI Visibility Index, currently UK and Romania), and OptimizeCamp also run free no-account checkers—note that Semrush's $0/mo free account does not include AI Visibility features. Trials: 7 days on Profound, Otterly, Scrunch, Surfer AI Search Analytics, Cituna (no card upfront, 5 prompts across all 7 engines), and Semrush's Starter and Pro+ SEO + AI Search plans; 14 days on SE Visible and SEOmonitor (no card upfront on SEOmonitor); trial without a free tier on Peec AI and Clearscope; 14-day money-back guarantee on OptimizeCamp."
   - q: "Are AI prompt-volume numbers reliable?"
     a: "No answer engine publishes real query volumes, so treat every volume number as a relative prioritization proxy rather than market sizing. Ahrefs and SEOmonitor explicitly weight by verified Google search volume rather than inventing prompt demand; Peec AI uses a relative 1–5 score; Semrush blends third-party clickstream data with topic models; Scrunch extrapolates a US consumer panel; and Otterly, Profound, and AthenaHQ sell proprietary estimates with limited or undisclosed validation."
   - q: "Do I need a standalone tracker alongside an all-in-one SEO platform like Semrush or Ahrefs?"
@@ -124,6 +124,15 @@ sources:
   - title: "AthenaHQ pricing"
     url: "https://athenahq.ai/pricing"
     publisher: "AthenaHQ"
+  - title: "Cituna pricing"
+    url: "https://cituna.com/pricing"
+    publisher: "Cituna"
+  - title: "Cituna MCP server reference"
+    url: "https://cituna.com/developers/mcp"
+    publisher: "Cituna"
+  - title: "AI Citation Study 2026: What 7 AI Engines Cite"
+    url: "https://cituna.com/learn/ai-citation-study"
+    publisher: "Cituna"
   - title: "Adobe completes Semrush acquisition"
     url: "https://news.adobe.com/news/2026/04/adobe-completes-semrush-acquisition"
     publisher: "Adobe"
@@ -137,11 +146,11 @@ Buying an AI visibility tracker without first looking at your own server logs is
 
 We see that gap firsthand running AgentsCamp (and building our DotCamp sister product, [OptimizeCamp](/tools/optimizecamp)). Across **68,636 live AI bot requests** to AgentsCamp between November 29 and December 15, 2026 (detailed in our [AI crawler & `llms.txt` study](/guides/marketing/do-ai-crawlers-read-llms-txt)), **73.8%** were background indexers (`OAI-SearchBot`, `PerplexityBot`), **19.6%** were training crawlers, and just **6.6%** (4,552 requests) were live user-triggered answer fetches. On the human side, **ChatGPT (75.5%), Gemini (13.6%), and Perplexity (6.1%) accounted for 95.2% of our actual AI-referral visits**, while Claude, Meta, DeepSeek, and DuckDuckGo combined stayed under 5%.
 
-That telemetry gives you a sharper lens for comparing the twelve [AI visibility](/glossary/ai-visibility) trackers below: prioritize **transparent collection methods** (web UI vs API matters hugely), **cited-URL depth**, **real server-log bot analytics**, and **whether you actually need extra engines behind Enterprise gates**. (Pricing changes rapidly; linked tool pages track current plans.)
+That telemetry gives you a sharper lens for comparing the thirteen [AI visibility](/glossary/ai-visibility) trackers below: prioritize **transparent collection methods** (web UI vs API matters hugely), **cited-URL depth**, **real server-log bot analytics**, and **whether you actually need extra engines behind Enterprise gates**. (Pricing changes rapidly; linked tool pages track current plans.)
 
-In short: [Profound](/tools/profound) is the enterprise pick and [Peec AI](/tools/peec-ai) the self-serve one. Ahrefs Brand Radar has the most candid methodology page, and Semrush folds AI visibility into the suite SEO teams already pay for. **SE Visible by SE Ranking** attaches SEO data to every cited source, and **SEOmonitor** translates each tracked Google keyword into one reusable question weighted by verified search volume. OptimizeCamp pairs four-engine tracking with page audits and drafts, Otterly and Scrunch sit between self-serve and enterprise, AthenaHQ has the widest model list, and [Surfer](/tools/surfer) and [Clearscope](/tools/clearscope) add tracking to content suites.
+In short: [Profound](/tools/profound) is the enterprise pick and [Peec AI](/tools/peec-ai) the self-serve one. Ahrefs Brand Radar has the most candid methodology page, and Semrush folds AI visibility into the suite SEO teams already pay for. **SE Visible by SE Ranking** attaches SEO data to every cited source, and **SEOmonitor** translates each tracked Google keyword into one reusable question weighted by verified search volume. OptimizeCamp pairs four-engine tracking with page audits and drafts, **Cituna** covers seven engines from $49/mo with a 31-tool read/write MCP server, Otterly and Scrunch sit between self-serve and enterprise, AthenaHQ has the widest model list, and [Surfer](/tools/surfer) and [Clearscope](/tools/clearscope) add tracking to content suites.
 
-## All twelve tools side by side
+## All thirteen tools side by side
 
 | Tool | Engines tracked | Prompt-volume method | Citation analysis | Server-log bot analytics | API or MCP |
 | --- | --- | --- | --- | --- | --- |
@@ -153,6 +162,7 @@ In short: [Profound](/tools/profound) is the enterprise pick and [Peec AI](/tool
 | SE Visible by SE Ranking | 5 on all plans (incl. AI Mode, Copilot); Claude on Agency/Enterprise | Topic volume estimate (method not published) | Yes, enriched with SEO/backlink data | No | API + MCP on all plans |
 | SEOmonitor | AI Overviews daily + 4 LLMs (ChatGPT, Gemini/AI Mode, Perplexity, Claude): 1 on Starter (excl. Claude), up to 4 on Pro | None; weights keyword-derived questions by verified Google search volume; **published** | Yes, with citation rank and sentiment | No | Remote OAuth MCP (Starter & Pro); API on Pro |
 | [OptimizeCamp](/tools/optimizecamp) *(DotCamp)* | 4 on all plans: ChatGPT, AI Overviews, Perplexity, Claude | Not offered | Yes, split by own/competitor/third-party | No (free robots.txt checker) | REST API + MCP (Pro/Agency) |
+| Cituna | 7 on all plans: ChatGPT, AI Overviews, AI Mode, Gemini, Perplexity, Claude, Grok (Claude/Grok weekly) | Not offered (published 7-engine citation study) | Yes | AI crawler analytics (all paid plans) | REST API + hosted OAuth MCP (31 tools, all paid plans) |
 | [Surfer](/tools/surfer) AI Tracker | ChatGPT, Perplexity, AI Mode, AI Overviews, Gemini | Not offered | Yes | Closed beta (as of Oct 2026) | MCP; API on Enterprise |
 | [Clearscope](/tools/clearscope) Query Tracking | ChatGPT, Gemini, Claude | Not offered | Partial (mention rate only) | No | Neither documented |
 | Scrunch | 8 on Core; 9 on Enterprise (adds Claude as add-on; Grok drops citations) | Scaled US consumer panel (beta as of Oct 2026) | Yes | Yes (Agent Traffic) | MCP; API on Enterprise |
@@ -236,6 +246,14 @@ OptimizeCamp skips sprawling 26-model dashboards to focus on closing the executi
 
 **Pick it** if you are a founder, small marketing team, or WordPress publisher who wants tracking tied directly to page fixes rather than another read-only dashboard. **Skip it** if you need enterprise multi-region segmentation, server-log analytics, or 8+ engines today.
 
+### Cituna: seven engines on every plan plus a 31-tool read/write MCP server
+
+[Cituna](https://cituna.com) tracks seven engines across every paid plan—ChatGPT, Google AI Overviews, Google AI Mode, Gemini, Perplexity, Claude, and Grok—starting at **$49/mo** on Starter (1 brand, 10 prompts, 30 AI articles/mo) and **$119/mo** on Pro (3 brands, 30 prompts, 90 articles/mo, competitor tracking, backlink and SERP-rank data, and white-label client reports), with Agency tiers at **$149/mo** (up to 25 clients, 60 shared prompts) and **$399/mo** (up to 100 clients, 150 shared prompts). Every new account starts with a 7-day no-card trial (5 prompts across all seven engines). Cituna documents its collection mix openly in its 91-day citation study (68,377 answers and 485,278 citations): ChatGPT and Gemini come from their web apps, AI Overviews and AI Mode from live Google results pages, and Perplexity, Claude, and Grok from official APIs with web search enabled—running daily on five engines and weekly on Claude and Grok for Starter/Pro, and weekly per client across all seven engines on Agency plans.
+
+Its standout feature for engineering-minded teams is its hosted Streamable HTTP MCP server (`https://mcp.cituna.com/mcp`, OAuth 2.1 with PKCE or personal API key, included from Starter): it exposes **31 tools** (22 read-only, 9 write, with 5 sensitive actions flagged to confirm before running and read-only scope enforceable on sign-in), alongside AI crawler analytics, fix recommendations, and CMS publishing connectors. Trade-offs are clear: Starter caps tracked prompts at 10 (30 on Pro), Microsoft Copilot is not covered, Claude and Grok default to weekly runs on most accounts, and Agency tiers check clients weekly rather than daily.
+
+**Pick it** if you want seven-engine coverage (including AI Mode, Gemini, Claude, and Grok) and a documented read/write OAuth MCP server from $49/mo without enterprise gating. **Skip it** if you need Microsoft Copilot tracking, hundreds of daily prompts on an entry budget, or daily client refreshes on an agency plan.
+
 ### Surfer AI Tracker & Clearscope Query Tracking: editor add-ons
 
 - **[Surfer AI Search Analytics](https://docs.surferseo.com/en/articles/12944184-ai-search-analytics)** scrapes real consumer interfaces for ChatGPT, Perplexity, AI Mode, AI Overviews, and Gemini (daily on Pro+, 25 weekly ChatGPT prompts on Standard), averaging repeated runs to damp variance. MCP exited beta in October 2026 (Pro+); API is Enterprise-only; Agent Analytics log reading was still closed beta as of October 2026; Claude is not listed.
@@ -259,9 +277,10 @@ Even good trackers produce conflicting screenshots for three structural reasons 
 - **Team or agency whose next step is outreach or new content:** **SE Visible by SE Ranking**, since each cited source comes with its traffic, Domain Trust, and backlink data, on five engines with unlimited seats and daily tracking on every plan.
 - **Team combining traditional SEO and AI visibility in one platform:** Evaluate **Semrush** (unified SEO + AI Search workflows, scaling to Enterprise for 9 engines) or **Ahrefs Brand Radar** (published methodology + CDN Bot Analytics)—add a specialist if you hit a concrete engine, cadence, or log-analytics gap.
 - **Founder / WordPress team wanting audit-to-draft execution:** **OptimizeCamp** (DotCamp sister product), assuming its four core engines cover your channels.
+- **Small team or agency wanting 7 engines + read/write OAuth MCP from $49/mo:** **Cituna**, covering ChatGPT, AI Overviews, AI Mode, Gemini, Perplexity, Claude, and Grok with 31 MCP tools on every paid tier.
 - **Zero-budget starting check:** Combine **AthenaHQ Essential** (300 free credits) with free snapshot checkers from Semrush, Ahrefs, SEOmonitor, and OptimizeCamp—and read your own server/CDN logs for `OAI-SearchBot`, `ChatGPT-User`, `Claude-User`, and `PerplexityBot`.
 
-Whichever tool you choose, connect its MCP server (11 of 12 ship one) into your weekly review loop so an agent pulls losing prompts and cited competitor URLs automatically—see our [SEO content workflow with Claude Code](/guides/marketing/seo-content-workflow-with-claude-code) and [AI content and search in 2026](/guides/marketing/ai-content-and-search-2026) for turning citation gaps into edits that actually move rankings.
+Whichever tool you choose, connect its MCP server (12 of 13 ship one) into your weekly review loop so an agent pulls losing prompts and cited competitor URLs automatically—see our [SEO content workflow with Claude Code](/guides/marketing/seo-content-workflow-with-claude-code) and [AI content and search in 2026](/guides/marketing/ai-content-and-search-2026) for turning citation gaps into edits that actually move rankings.
 
 ## Continue exploring
 
