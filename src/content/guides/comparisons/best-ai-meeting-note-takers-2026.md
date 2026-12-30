@@ -5,8 +5,8 @@ seoTitle: "Best AI Meeting Note Takers 2026: Krisp vs Granola vs Otter"
 seoDescription: "Best AI meeting note takers in 2026: Krisp, Granola, Otter.ai, Fathom, Fireflies, tl;dv and built-ins in Zoom, Meet and Teams compared on bots and MCP."
 author: "Imtiaz Rayhan"
 date: 2026-10-13
-updated: 2026-12-17
-reviewed: 2026-12-07
+updated: 2026-12-30
+reviewed: 2026-12-30
 color: "green"
 depth: standard
 topics: ["ai-at-work"]
@@ -19,7 +19,7 @@ keyTakeaways:
   - "The first decision is capture: a bot that joins the call as a participant (Otter, Fireflies, Fathom by default, tl;dv, or Krisp's optional Krisp Bot) or device-audio capture with no bot (Krisp by default via virtual audio devices, Granola everywhere, Fathom on Mac, the desktop apps of Otter, Fireflies and tl;dv, and Zoom's My Notes)."
   - "Granola is the only tool here that never uses a bot and never stores audio; the cost is no shared live transcript and a 30-day history limit on its free plan."
   - "Fathom's free plan has unlimited recordings with video; Otter's and Fireflies' free plans are capped by minutes, while Krisp runs on a 7-day free trial rather than a forever-free tier."
-  - "Krisp, Granola, Otter, Fathom and Fireflies all expose MCP servers, so Claude or ChatGPT can query your meetings; Krisp exposes 29 read/write tools, and Fireflies was the first meeting tool in Anthropic's connectors directory in August 2025."
+  - "Krisp, Granola, Otter, Fathom, Fireflies and Wave AI all expose MCP servers, so Claude or ChatGPT can query your meetings; Krisp and Wave AI each expose 29 tools (Wave's works on Free too), and Fireflies was the first meeting tool in Anthropic's connectors directory in August 2025."
   - "The built-ins are good enough for internal meetings if you already pay for the suite: Zoom AI with My Notes, Gemini's Take notes for me in Meet, and Copilot's intelligent recap in Teams. Each tells participants it is on."
   - "Whatever you pick, participants must know; every tool here has a notice mechanism, and the bot-free ones rely on you to use it."
 faq:
@@ -30,7 +30,7 @@ faq:
   - q: "Do I need a separate note taker if I use Zoom, Google Meet or Teams?"
     a: "Not for internal meetings on one platform. Zoom AI's My Notes works across Zoom, Teams and Meet without a bot on eligible paid Zoom plans; Gemini's Take notes for me needs an eligible Workspace edition or Google AI plan and saves a Docs recap to the organizer's Drive; Copilot's intelligent recap needs Teams Premium or a Microsoft 365 Copilot license. A standalone tool earns its keep when you meet across platforms, need CRM sync, or want to query meetings from Claude."
   - q: "Which AI note takers work with Claude?"
-    a: "Krisp, Granola, Otter.ai, Fathom and Fireflies all publish MCP servers. Krisp's hosted server runs at mcp.krisp.ai/mcp over Streamable HTTP with OAuth 2.0 and exposes 29 read/write tools (on paid plans and during the 7-day trial); Granola's is at mcp.granola.ai/mcp and reaches 30 days of notes on its free plan; Fathom's is at api.fathom.ai/mcp and sees only meetings you can already view; Fireflies' is at api.fireflies.ai/mcp with OAuth; Otter lists an MCP server on its Pro plan. Any of them lets Claude work across your meetings instead of one pasted transcript."
+    a: "Krisp, Granola, Otter.ai, Fathom, Fireflies and Wave AI all publish MCP servers. Krisp's hosted server runs at mcp.krisp.ai/mcp over Streamable HTTP with OAuth 2.0 and exposes 29 read/write tools (on paid plans and during the 7-day trial); Wave AI's hosted OAuth server at mcp.wave.co exposes 29 tools (27 core read/write plus 2 opt-in mcp:import tools) and works on its Free tier as well as Pro and Teams; Granola's is at mcp.granola.ai/mcp and reaches 30 days of notes on its free plan; Fathom's is at api.fathom.ai/mcp and sees only meetings you can already view; Fireflies' is at api.fireflies.ai/mcp with OAuth; Otter lists an MCP server on its Pro plan. Any of them lets Claude work across your meetings instead of one pasted transcript."
   - q: "Do participants know they are being recorded?"
     a: "Each tool has a notice mechanism, but they differ. Bot tools are visible as a participant: Otter Notetaker joins by name and posts a chat message with the transcript link, Fathom posts a Recording Notice, and Krisp's optional Krisp Bot joins as a visible participant. For bot-free capture, Krisp provides an opt-in 'Notify others you're using Krisp' setting (its docs note some platforms may block chat or audio prompts), while Granola can post a chat message when transcription begins, watermark your video, and remind you to ask. Zoom shows a visible indicator, Google Meet informs all participants and shows a pencil icon, and admins in Meet and Fathom can require explicit consent or block bot-free capture."
 sources:
@@ -82,6 +82,21 @@ sources:
   - title: "Fireflies MCP Server: how to connect your meeting data to Claude, ChatGPT, and more"
     url: "https://fireflies.ai/blog/fireflies-mcp-server"
     publisher: "Fireflies.ai"
+  - title: "Wave AI homepage"
+    url: "https://wave.co"
+    publisher: "Wave AI"
+  - title: "Wave AI Developers (REST API, MCP, CLI)"
+    url: "https://wave.co/developers"
+    publisher: "Wave AI"
+  - title: "Wave AI MCP tool manifest"
+    url: "https://mcp.wave.co/tools.json"
+    publisher: "Wave AI"
+  - title: "Wave AI Pricing"
+    url: "https://wave.co/pricing"
+    publisher: "Wave AI"
+  - title: "Wave AI Security, SOC 2 & HIPAA"
+    url: "https://wave.co/security"
+    publisher: "Wave AI"
   - title: "tl;dv homepage"
     url: "https://tldv.io/"
     publisher: "tl;dv"
@@ -97,7 +112,7 @@ sources:
   - title: "Recap in Microsoft Teams"
     url: "https://support.microsoft.com/en-us/teams/meetings/recap-in-microsoft-teams"
     publisher: "Microsoft"
-related: ["tool:granola", "tool:otter-ai", "tool:fathom", "tool:fireflies", "guide:ai-meeting-notes-action-items", "guide:best-ai-tools-for-founders-2026", "guide:claude-for-sales-teams", "glossary:conversation-intelligence"]
+related: ["tool:granola", "tool:otter-ai", "tool:fathom", "tool:fireflies", "tool:wave-ai", "guide:ai-meeting-notes-action-items", "guide:best-ai-tools-for-founders-2026", "guide:claude-for-sales-teams", "glossary:conversation-intelligence"]
 ---
 
 **The best AI meeting note taker in 2026 depends on one question: do you want a bot in the call?** If you want bot-free capture by default with the fullest audio and MCP stack, [Krisp](https://krisp.ai/ai-note-taker/) captures through virtual audio devices on macOS and Windows (with an optional bot when you want one), cleans up call audio with on-device noise cancellation and real-time AI accent conversion, and connects to Claude and other clients through a 29-tool read/write MCP server. If you never want a bot or stored audio at all, [Granola](/tools/granola) listens from device audio, works with any meeting app and stores no audio. If a visible recorder is fine, [Fathom](/tools/fathom) gives you unlimited free recordings with video, [Otter.ai](/tools/otter-ai) gives you the live transcript everyone can follow plus a layer of agents, and [Fireflies](/tools/fireflies) gives you the longest language list, the broadest integrations and the earliest Claude MCP connector. tl;dv sits between them as a collaboration-first option, and the notetakers built into Zoom, Google Meet and Microsoft Teams are worth trying first if you already pay for the suite. Prices change often; each tool page lists current plans with dates.
@@ -111,6 +126,7 @@ related: ["tool:granola", "tool:otter-ai", "tool:fathom", "tool:fireflies", "gui
 | [Otter.ai](/tools/otter-ai) | Bot (Otter Notetaker); botless desktop app | Web, macOS, Windows, iOS, Android, Chrome extension | Live coaching, SDR and Recruiting agents, chat across meetings | Salesforce, HubSpot, Zapier, API and webhooks, MCP |
 | [Fathom](/tools/fathom) | Bot by default; bot-free on Mac (3.0) | Web, macOS, Windows, iOS | Ask Fathom, AI follow-up emails, Deal View, AI scorecards | Slack, Salesforce, HubSpot, Notion, Asana, Zapier, Make, API, MCP |
 | [Fireflies](/tools/fireflies) | Bot (Fred); bot-free desktop app | Web, macOS, Windows, iOS, Android | AskFred, Live Assist, 200+ AI Skills, Email Assistant, Voice Agents | CRM and app connectors, API, MCP |
+| [Wave AI](/tools/wave-ai) | Bot-free desktop/Chrome audio, in-person mobile/watch, phone calls; optional calendar bot | iOS, Android, Apple Watch, Wear OS, macOS, Windows, Linux (beta), Chrome extension, Web | 76-language diarized transcripts, AI summaries & Ask Wave chat, Wave Keyboard dictation, 29-tool MCP (27 core read/write + 2 opt-in import + 6 prompts) | Zoom, Google Meet, Microsoft Teams, Google Calendar, Slack, Zapier, Obsidian, OneNote, PDF/email, REST API, webhooks, MCP, CLI (`@waveai/cli`) |
 | tl;dv | Bot; bot-free desktop recording | Desktop app for Meet, Zoom and Teams | AI notes and summaries | HubSpot, Slack, Notion |
 | Zoom AI / My Notes | No bot; works across Zoom, Teams and Meet | Zoom Workplace | ZoomMate (separate paid agent) | Zoom Workplace |
 | Gemini in Google Meet | Built in; Take notes for me | Google Meet | Summary so far for late joiners | Docs and Drive |
@@ -154,6 +170,18 @@ Fireflies is bot-first (its bot is Fred) and enterprise-shaped, with an official
 
 **Verdict:** the choice for multilingual teams and anyone whose workflow already runs through many SaaS tools; the Claude connection is the best documented in the category.
 
+## Wave AI: multi-device capture with API, MCP and CLI
+
+[Wave AI](https://wave.co) (profile at [/tools/wave-ai](/tools/wave-ai)) is built to capture every conversation surface rather than just scheduled video meetings: bot-free desktop and Chrome extension capture for Zoom, Google Meet, and Microsoft Teams, an optional Google Calendar meeting bot (which visibly joins Zoom, Meet, or Teams as a participant), one-tap in-person recording on iPhone, Android, Apple Watch, and Wear OS with no separate hardware, two-sided phone call recording (Wave Phone), and podcast/YouTube imports. It transcribes in 76 languages with speaker labels, adds Wave Keyboard dictation across mobile and desktop, and bundles six companion productivity apps (Wave Sign, Wave Clip, Wave Cal, Wave PDF, Wave Forms, and Wave Room) into Wave Pro at no extra cost.
+
+What makes Wave stand out for developers and AI power users is its agent surface, which works on the Free tier as well as Pro and Teams. Three interfaces share the same session library: a scoped REST API (`https://api.wave.co/v1` with OpenAPI 3.1 at [wave.co/openapi.json](https://wave.co/openapi.json), 13 granular scopes, webhooks, and a cursor event feed), an npm CLI (`@waveai/cli`), and a hosted Streamable-HTTP MCP server at `https://mcp.wave.co` (OAuth 2.0 PKCE or `wave_mcp_` tokens), listed as "Wave AI Note Taker" in both Claude's connector directory and ChatGPT's plugin directory. Verified against [mcp.wave.co/tools.json](https://mcp.wave.co/tools.json), the MCP server exposes 29 tools total (27 core read/write tools — 15 read tools for hybrid semantic search, transcripts, signed media URLs, and speaker-profile lookups plus 12 write tools for action items, notes/summaries, folders, sharing, and session updates — alongside 2 opt-in `mcp:import` tools for URL and recording uploads) plus 6 prompt templates, while blocking session/transcript deletion and media edits. A second keyless docs MCP server at `https://wave.co/mcp` lets agents read the docs and OpenAPI spec before signup.
+
+On security and compliance, Wave states zero AI model training across all plans (including Free), TLS 1.2+ in transit, AES-256 at rest on Google Cloud (Firebase/Firestore), independent SOC 2 Type 1 compliance (Security criteria as of March 1, 2025; Type 2 in progress), and HIPAA compliance across all plans with a standard Business Associate Agreement (BAA) available on request before recording PHI.
+
+The trade-offs match the architecture. The free tier is capped at 30 minutes per month across desktop, Chrome, mobile, and web (unlimited recording sits on Pro/Teams). On bot-free desktop and phone-call capture, consent and participant notice are handled by the user — Wave does not inject an automatic audio announcement and reminds users to inform participants per local consent laws. Unlike Granola, Wave uploads and stores audio in the cloud until you delete it (no on-prem option), and unlike Fireflies or Fathom Business, it focuses on multi-surface capture and agent access rather than sales-coaching analytics or CRM deal scorecards. Enterprise procurement teams requiring an audited SOC 2 Type 2 observation window will also note Type 2 is currently in progress.
+
+**Verdict:** the strongest pick when you want one note taker across desktop video calls, phone calls, and in-person mobile/watch capture—paired with a 29-tool OAuth MCP server, REST API, CLI (all working on Free too), and all-plans HIPAA BAA availability.
+
 ## tl;dv: team collaboration, bot optional
 
 [tl;dv](https://tldv.io/) markets itself as "the AI notetaker built for team collaboration", with a free-forever plan, a "no bot required" badge, GDPR and SOC 2 claims and a stated two-million-plus user base. Its desktop app records Google Meet, Zoom and Teams directly from your device; tl;dv's own comparison pages describe that bot-free mode as audio-only. Integrations shown on the homepage are HubSpot, Slack and Notion. We have not reviewed tl;dv in the depth of the four tools above, so treat it as a candidate to trial rather than a verdict.
@@ -189,11 +217,12 @@ Two further distinctions matter. First, what is kept: Granola keeps no audio, Kr
 - **You want free, unlimited recordings with video.** Fathom, with a Mac if you also want bot-free capture.
 - **You want a live transcript everyone can follow, plus agents.** Otter.ai.
 - **You meet in many languages or need many integrations.** Fireflies.
+- **You want one tool across bot-free desktop calls, phone calls, and mobile/watch recording with API, CLI, and 29-tool MCP access (plus HIPAA BAA availability on any plan).** [Wave AI](/tools/wave-ai).
 - **You want a free plan and a bot-optional recorder for a European team.** Trial tl;dv.
 - **Your meetings are internal and on one platform you already pay for.** The built-in: Zoom AI's My Notes, Gemini in Meet, or Copilot in Teams.
-- **You want Claude to work across your meetings.** Any of Krisp, Granola, Otter, Fathom or Fireflies through MCP; Krisp exposes 29 read/write tools and Fireflies was the first connector in Anthropic's directory.
+- **You want Claude to work across your meetings.** Any of Krisp, Granola, Otter, Fathom, Fireflies or Wave AI through MCP; Krisp and Wave AI each expose 29 tools (Wave's works on Free too) and Fireflies was the first connector in Anthropic's directory.
 - **You sell.** Fathom or Fireflies for coaching and CRM sync; [Claude for sales teams](/guides/sales/claude-for-sales-teams) shows what to do with the transcripts.
 
 ## Continue exploring
 
-Every tool here produces a summary that still needs a human check; the [AI meeting notes and action items workflow](/guides/workflow/ai-meeting-notes-action-items) is the review step that separates decisions from proposals before the minutes go out. Founders choosing their first AI stack will find the wider picture in the [best AI tools for founders](/guides/comparisons/best-ai-tools-for-founders-2026), and sales teams in [Claude for sales teams](/guides/sales/claude-for-sales-teams). The individual tool pages linked in the table above carry current prices and the details that change: [Granola](/tools/granola), [Otter.ai](/tools/otter-ai), [Fathom](/tools/fathom), and Fireflies.
+Every tool here produces a summary that still needs a human check; the [AI meeting notes and action items workflow](/guides/workflow/ai-meeting-notes-action-items) is the review step that separates decisions from proposals before the minutes go out. Founders choosing their first AI stack will find the wider picture in the [best AI tools for founders](/guides/comparisons/best-ai-tools-for-founders-2026), and sales teams in [Claude for sales teams](/guides/sales/claude-for-sales-teams). The individual tool pages linked in the table above carry current prices and the details that change: [Granola](/tools/granola), [Otter.ai](/tools/otter-ai), [Fathom](/tools/fathom), [Fireflies](/tools/fireflies), and [Wave AI](/tools/wave-ai).

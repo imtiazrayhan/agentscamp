@@ -12,7 +12,7 @@ topics: ["ai-at-work"]
 audience: ["founders", "sales", "marketers"]
 tags: ["granola", "meeting-notes", "ai-notetaker", "bot-free", "mcp", "transcription"]
 featured: false
-alternativeTo: ["fireflies", "otter-ai", "fathom"]
+alternativeTo: ["fireflies", "otter-ai", "fathom", "wave-ai"]
 sameAs: ["https://www.linkedin.com/company/meetgranola", "https://twitter.com/meetgranola", "https://docs.granola.ai/help-center"]
 related: ["tool:otter-ai", "tool:fathom", "tool:fireflies", "tool:dia-browser", "guide:best-ai-meeting-note-takers-2026", "guide:ai-meeting-notes-action-items", "glossary:conversation-intelligence", "glossary:model-context-protocol"]
 keywords: ["Granola", "Granola AI notes", "Granola pricing", "bot-free meeting notes", "Granola MCP"]

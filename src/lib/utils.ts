@@ -93,6 +93,7 @@ const SPONSORED_DOMAINS = [
   "tinyfish.ai",
   "semrush.sjv.io",
   "wafer.ai",
+  "wave.co",
 ];
 
 /**

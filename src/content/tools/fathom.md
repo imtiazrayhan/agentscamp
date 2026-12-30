@@ -12,7 +12,7 @@ topics: ["ai-at-work"]
 audience: ["founders", "sales"]
 tags: ["fathom", "meeting-notes", "ai-notetaker", "call-recording", "sales-coaching", "mcp"]
 featured: false
-alternativeTo: ["fireflies", "granola", "otter-ai"]
+alternativeTo: ["fireflies", "granola", "otter-ai", "wave-ai"]
 sameAs: ["https://www.linkedin.com/company/fathom-video", "https://help.fathom.video", "https://developers.fathom.ai"]
 related: ["tool:granola", "tool:otter-ai", "tool:fireflies", "guide:best-ai-meeting-note-takers-2026", "guide:ai-meeting-notes-action-items", "guide:claude-for-sales-teams", "glossary:conversation-intelligence"]
 keywords: ["Fathom AI Notetaker", "Fathom pricing", "Fathom bot-free recording", "Fathom MCP", "free meeting recorder"]

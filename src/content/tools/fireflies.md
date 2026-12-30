@@ -13,7 +13,7 @@ topics: ["ai-at-work", "ai-agents-systems"]
 audience: ["sales"]
 tags: ["fireflies", "meeting-notes", "conversation-intelligence", "mcp", "transcription"]
 featured: false
-alternativeTo: ["gong"]
+alternativeTo: ["gong", "wave-ai"]
 sameAs: ["https://fireflies.ai/pricing"]
 related: ["guide:claude-for-sales-teams", "guide:best-ai-sales-tools-2026", "tool:gong", "tool:attio", "tool:close", "glossary:conversation-intelligence", "glossary:revenue-intelligence"]
 keywords: ["Fireflies.ai", "Fireflies pricing", "Fireflies MCP server", "AskFred", "meeting transcription", "AI notetaker"]

@@ -13,7 +13,7 @@ topics: ["ai-at-work"]
 audience: ["founders", "sales", "marketers"]
 tags: ["otter-ai", "meeting-notes", "ai-notetaker", "transcription", "live-transcript", "mcp"]
 featured: false
-alternativeTo: ["fireflies", "granola", "fathom"]
+alternativeTo: ["fireflies", "granola", "fathom", "wave-ai"]
 sameAs: ["https://twitter.com/otter_ai", "https://www.linkedin.com/company/otter-ai/", "https://help.otter.ai/hc/en-us", "https://en.wikipedia.org/wiki/Otter.ai"]
 related: ["tool:granola", "tool:fathom", "tool:fireflies", "guide:best-ai-meeting-note-takers-2026", "guide:ai-meeting-notes-action-items", "guide:claude-for-sales-teams", "glossary:conversation-intelligence"]
 keywords: ["Otter.ai", "Otter Notetaker", "Otter.ai pricing", "live meeting transcription", "Otter MCP server"]
