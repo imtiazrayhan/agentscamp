@@ -34,7 +34,7 @@ howtoSteps:
   - name: "Pull the variables as tokens"
     text: "Ask for get_variable_defs on the frame or the foundations page and write the result to a file in the repo. Run the design-token-extractor skill or the design-tokens command over it to produce a diff against your token file: variables missing from code, values that drifted, and tokens no longer present in Figma. Fix the token layer before touching the component."
   - name: "Review the built screen"
-    text: "Run the component in your dev server, take a screenshot, and run the critique-screen command over it against the original frame. It returns a numbered list covering hierarchy, spacing, states, contrast, and target sizes. Fix the items that are real; ignore the ones that are stylistic disagreements with your design."
+    text: "Run the component in your dev server, save a screenshot into the project, and run the critique-screen command on that image. It writes a dated Markdown report to design/critiques/ with a severity and a suggested fix for each finding; contrast notes are visual observations, not measurements. The command does not compare the screenshot with Figma, so open the original frame beside it and check the differences yourself. Then run the accessibility-auditor agent on the implemented component for WCAG checks. Fix the findings that are real; ignore the ones that are stylistic disagreements with your design."
   - name: "Commit the code, the tokens, and the frame link"
     text: "Commit the component, any new tokens, and a line in the component file or its spec recording the Figma node URL it came from. That link is what makes the next drift check possible; without it, nobody can tell which frame the code is supposed to match."
 faq:
@@ -165,7 +165,13 @@ Hand that file to the [design-token-extractor](/skills/design/design-token-extra
 
 ## Review, then commit
 
-Run the component, screenshot it, and run [critique-screen](/commands/design/critique-screen) over the screenshot with the original frame alongside. You get a numbered list covering hierarchy, spacing, state coverage, contrast, and target sizes. Accept what is real, reject what is a stylistic disagreement, and re-prompt for the fixes rather than hand-patching.
+Run the component, save a screenshot into the project, and run [critique-screen](/commands/design/critique-screen) on that image. It writes a dated Markdown report to `design/critiques/` covering hierarchy, spacing and alignment, typography, color and contrast, states, consistency, and copy. Each finding has a location, a severity (High, Medium, or Low), and a suggested fix.
+
+The report critiques the screenshot on its own; it does not compare it with Figma. Do that separately: open the original frame beside the screenshot, at the same width and in the same state, and look for differences in layout, spacing, type, color, and copy.
+
+Contrast findings in the report are visual observations tagged CHECK, not measurements. For WCAG checks on the implementation, such as computed contrast ratios, keyboard operability, and ARIA, run the [accessibility-auditor](/agents/quality-security/accessibility-auditor) agent on the component's code.
+
+Accept what is real, reject what is a stylistic disagreement, and re-prompt for the fixes rather than hand-patching.
 
 Then commit the component, any new tokens, and the Figma node URL the code came from, in a comment or in the component's spec file. That URL is the thread that makes future drift checks possible, and it is the input to [maintaining a design system with Claude Code](/guides/design/maintain-a-design-system-with-claude-code).
 
