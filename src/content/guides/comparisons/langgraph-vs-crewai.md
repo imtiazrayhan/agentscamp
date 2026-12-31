@@ -1,22 +1,22 @@
 ---
-title: "LangGraph vs CrewAI: Agent Frameworks Compared (2026)"
-description: "LangGraph vs CrewAI with the same task coded in both: explicit graph and checkpointers vs roles, tasks and Flows. Licences, versions, hosting."
+title: "LangGraph vs CrewAI: Agent Frameworks Compared (2027)"
+description: "LangGraph (v1.3.6) vs CrewAI (v1.15.55) for 2027 with the same task coded in both: explicit graphs & checkpointers vs roles, Flows, SSRF hardening, and hosting."
 author: "Imtiaz Rayhan"
 date: 2026-06-11
-updated: 2026-11-27
-reviewed: 2026-11-27
+updated: "2026-12-31"
+reviewed: "2026-12-31"
 color: "green"
 topics: ["ai-agents-systems"]
 audience: ["developers"]
 tags: ["comparison", "langgraph", "crewai", "agent-frameworks", "versus"]
 featured: false
-summary: "Pick LangGraph when you need to own control flow: you write nodes and edges, a checkpointer saves state every step, and interrupt() pauses a run for approval. Pick CrewAI when the job is role-shaped: declare agents and tasks and a crew runs them, with Flows for explicit routing. Both are MIT-licensed; LangGraph adds a JS port, CrewAI is Python-only."
+summary: "Updated Dec 31, 2026 for 2027: pick LangGraph (v1.3.6) when you need explicit control flow, Postgres/SQLite checkpointers, and universal interrupt() approvals. Pick CrewAI (v1.15.55, now with a lighter custom MCP/OTLP client, tool-output outline compression, and SSRF/credential hardening) for fast role-shaped teams and Flows. Both are MIT; LangGraph adds TypeScript."
 keyTakeaways:
-  - "LangGraph models an agent system as a graph you author: typed state, nodes, edges, and a checkpointer that snapshots state at every super-step so runs can pause, resume, and replay."
-  - "CrewAI has two layers: Crews (role-based agents running tasks sequentially or hierarchically) and Flows (event-driven methods wired with @start, @listen, and @router)."
-  - "Both are MIT-licensed and free to self-host. LangGraph ships Python and JavaScript libraries; CrewAI is Python-only and has no LangChain dependency."
+  - "LangGraph (v1.3.6, Dec 22, 2026) models an agent system as a graph you author: typed state, nodes, edges, and a checkpointer that snapshots every super-step so runs pause, resume, and replay."
+  - "CrewAI (v1.15.55, late Dec 2026) has two layers—Crews (role-based agents) and Flows (@start/@listen/@router)—and late-Dec 2026 releases swapped heavy MCP/OTel dependencies for a lightweight custom MCP client and OTLP encoder, added tool-output outline compression, and hardened scraper SSRF and trace credential hiding."
+  - "Both are MIT-licensed and free to self-host. LangGraph ships Python and JavaScript/TypeScript libraries; CrewAI is Python-only and has no LangChain dependency."
   - "Human approval differs in kind: LangGraph's interrupt() works anywhere in a node and resumes from the checkpoint; CrewAI offers human_input on a task or the @human_feedback decorator in a Flow."
-  - "The paid layers are separate products: LangSmith (tracing plus Agent Server hosting) for LangGraph, CrewAI AMP (visual studio, managed deployment, governance) for CrewAI."
+  - "The paid layers are separate products: LangSmith (tracing, LangSmith Engine, and Agent Server hosting) for LangGraph; CrewAI AMP (visual studio, managed deployment, governance) for CrewAI."
 faq:
   - q: "Which is better for production: LangGraph or CrewAI?"
     a: "For runs that must survive a crash or wait hours for a person, LangGraph is the safer base: Postgres, SQLite, MongoDB, and Cosmos DB checkpointers exist as packages, and a paused thread resumes from its last checkpoint by thread_id. CrewAI runs in production too, but durable pause-and-resume lives in Flows (@persist, async @human_feedback providers) or in the paid AMP platform, not in a plain crew."
@@ -60,24 +60,24 @@ LangGraph vs CrewAI comes down to who writes the control flow. In LangGraph you 
 - **You need TypeScript** → LangGraph. CrewAI has no JavaScript library.
 - **Undecided on the design itself** → read [the orchestration patterns guide](/guides/advanced/multi-agent-orchestration) first; the pattern matters more than the framework.
 
-## The facts side by side
+## The facts side by side (2027 — checked Dec 31, 2026)
 
-Versions, stars, and plan details below were checked on November 27, 2026.
+Releases updated through late December 2026 (star baselines checked late Nov 2026).
 
 | | [LangGraph](/tools/langgraph) | [CrewAI](/tools/crewai) |
 | --- | --- | --- |
 | Maintainer | LangChain Inc | CrewAI Inc |
 | Licence | MIT | MIT |
-| Latest release | 1.2.24 on PyPI (1.0 shipped October 17, 2025) | 1.15.45 |
+| Latest release (Dec 2026) | **`v1.3.6`** on PyPI (Dec 22, 2026; 1.0 shipped Oct 17, 2025) | **`v1.15.55`** (late Dec 2026; custom MCP/OTLP, outline compression, SSRF fixes) |
 | Languages | Python 3.10+, plus LangGraph.js for TypeScript | Python 3.10 to 3.13 only |
-| GitHub stars (November 2026) | about 45,500 | about 61,300 |
+| GitHub stars (late 2026) | ~45,500+ | ~61,300+ |
 | Core abstraction | `StateGraph`: typed state, nodes, edges | `Agent`, `Task`, `Crew`; `Flow` for event-driven control |
 | Control flow | You write every edge; `Command(goto=...)` routes from inside a node | Sequential or hierarchical process; Flows add `@start`, `@listen`, `@router` |
 | State persistence | Checkpointer saves state at every super-step | `@persist` on a Flow saves state, SQLite by default |
 | Persistence backends | In-memory, SQLite, Postgres, MongoDB, Azure Cosmos DB | SQLite (`SQLiteFlowPersistence`) out of the box |
-| Human approval | `interrupt()` in any node, resume with `Command(resume=...)` | `human_input=True` on a task; `@human_feedback` in Flows (1.8.0+) |
+| Human approval | `interrupt()` in any node, resume with `Command(resume=...)` | `human_input=True` on a task; `@human_feedback` in Flows (`1.8.0+`) |
 | LangChain dependency | Requires `langchain-core` | None |
-| Hosted product | LangSmith: free Developer seat, per-seat Plus, usage-billed Agent Server | CrewAI AMP: free tier capped at 50 workflow executions a month, custom Enterprise |
+| Hosted product | LangSmith (Developer / Plus / LangSmith Engine / Agent Server) | CrewAI AMP: free tier capped at 50 workflow executions/mo, custom Enterprise |
 
 ## The same task in both
 
@@ -134,7 +134,7 @@ from langgraph.checkpoint.memory import InMemorySaver
 from langgraph.graph import END, START, StateGraph
 from langgraph.types import Command, interrupt
 
-model = init_chat_model("claude-sonnet-4-6")
+model = init_chat_model("claude-sonnet-5-6")
 
 
 class State(TypedDict):

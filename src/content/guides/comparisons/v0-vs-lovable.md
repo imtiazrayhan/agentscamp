@@ -1,20 +1,21 @@
 ---
-title: "v0 vs Lovable: AI App Builders Compared (2026)"
-description: "v0 vs Lovable — Vercel's generative UI tool vs the full-app builder. Component quality vs end-to-end apps, code ownership, and who each serves best."
+title: "v0 vs Lovable: AI App Builders Compared (2027)"
+description: "v0 vs Lovable for 2027 — Vercel's full-stack React/Next.js builder vs Lovable's web + Expo mobile app builder on Supabase. Code ownership, scans, and fit."
 author: "Imtiaz Rayhan"
 date: 2026-06-11
-updated: 2026-11-25
+updated: "2026-12-31"
+reviewed: "2026-12-31"
 color: "green"
 topics: ["coding-languages"]
 tags: ["comparison", "v0", "lovable", "app-builders", "vibe-coding", "versus"]
 featured: false
-summary: "Output decides it. v0 is Vercel's generative UI specialist — prompt to production-grade React/Next.js/Tailwind/shadcn components, built for developers who'll own the code. Lovable is the full-app builder — prompt to working product with backend, auth, and database (Supabase) wired in, built for shipping whole apps fast, developer or not. Components for your codebase vs apps from scratch."
+summary: "Updated Dec 31, 2026 for 2027: output still decides it even as both expanded. v0 grew into full-stack React/Next.js/Tailwind/shadcn apps, Python/SQL data apps, DeepSec scans, and Slack MCP—built for developers merging into owned repos. Lovable builds complete web apps and Expo/React Native mobile apps (added Dec 17, 2026) on Lovable Cloud/Supabase with two-way Git sync."
 keyTakeaways:
-  - "v0 generates pieces (UI components and pages in the React/Tailwind/shadcn idiom) that drop into an existing codebase; Lovable generates wholes (front end + Supabase backend + auth) that stand alone."
-  - "Audience differs: v0 assumes a developer downstream — its output is code to review and integrate; Lovable serves founders and teams shipping complete products from a prompt."
-  - "Ecosystem gravity: v0 is Vercel-native (Next.js, deploy pipeline); Lovable pairs with Supabase and GitHub sync for code ownership."
-  - "Both are freemium browser tools in the vibe-coding wave — and both eventually hand you the same question: who maintains this code at month six?"
-  - "They're not exclusive: a real pattern is Lovable for the app skeleton, v0 for the polished marketing/UI surfaces, agents like Claude Code for everything after."
+  - "v0 expanded from components into full-stack Next.js/React/Tailwind/shadcn apps, Python/SQL data apps, DeepSec reviews, Slack MCP, and enterprise per-member spend caps—still aimed at engineers integrating clean code into a repo they own."
+  - "Lovable crossed into mobile on December 17, 2026—generating both web apps and Expo/React Native iOS/Android mobile apps on its Lovable Cloud / Supabase backend with publish-blocking security gates."
+  - "Ecosystem gravity: v0 is Vercel-native (Next.js, Vercel deploy, optional ChatGPT account linking); Lovable pairs Lovable Cloud/Supabase with two-way Git sync across GitHub, GitLab, Bitbucket, and Azure DevOps."
+  - "Both are freemium credit-metered tools in the vibe-coding wave—and both still hand you the same month-six question: who maintains this code?"
+  - "They're not exclusive: a real pattern is Lovable for the full-stack/mobile MVP skeleton, v0 for polished Next.js/shadcn surfaces, and coding agents like Claude Code (Claude 5.6) or Codex CLI (GPT-6.3 Astra) for everything after."
 faq:
   - q: "Is v0 or Lovable better for non-developers?"
     a: "Lovable, decisively — it's designed to take someone from idea to a working app with database and auth without reading the code. v0 produces excellent components, but components presume a codebase and a developer to integrate them. A non-developer using v0 gets beautiful fragments; using Lovable, a shippable whole."
@@ -36,21 +37,22 @@ v0 vs Lovable is the app-builder wave's defining matchup, and the comparison res
 
 ## What each is
 
-**v0** is Vercel's generative UI tool: describe an interface and get React/Next.js/Tailwind/shadcn-style components rendered live, iterated conversationally, and exported as code that looks like a good frontend engineer wrote it. Its center of gravity is the Vercel ecosystem — the components assume the modern Next.js idiom and the deploy path is naturally Vercel. It's a *developer's* accelerant: the output expects a codebase to land in. [v0 profile →](/tools/v0)
+**v0** is Vercel's code-first builder: it grew past single components into full-stack React/Next.js/Tailwind/shadcn apps, Python/SQL data apps, built-in DeepSec scans, Slack MCP integration, ChatGPT account linking, and enterprise per-member spend caps. Its center of gravity stays the Vercel ecosystem—the code assumes the modern Next.js idiom and expects a developer or repo downstream. [v0 profile →](/tools/v0)
 
-**Lovable** is the prompt-to-product builder: describe an app and get a running full-stack application — UI, [Supabase](/tools/supabase-mcp)-backed database, auth, hosting — editable by further conversation, with GitHub sync so the code is genuinely yours. Its center of gravity is *completeness*: the demo isn't a mockup, it's software people can log into. That's why it became the [vibe-coding](/glossary/vibe-coding) era's flagship for non-developers and speed-running founders. [Lovable profile →](/tools/lovable)
+**Lovable** is the prompt-to-product builder: describe an app and get a running full-stack web application—or, since **December 17, 2026**, an **Expo / React Native iOS and Android mobile app**—backed by Lovable Cloud or your own [Supabase](/tools/supabase-mcp) project, auth, hosting, publish-blocking security scans, and two-way sync across GitHub, GitLab, Bitbucket, and Azure DevOps. Its center of gravity is *completeness*: software users can log into immediately. [Lovable profile →](/tools/lovable)
 
-## Dimension by dimension
+## Dimension by dimension (2027 — checked Dec 31, 2026)
 
 | | [v0](/tools/v0) | [Lovable](/tools/lovable) |
 | --- | --- | --- |
-| Output | UI components, pages & front-end apps | Full-stack applications |
-| Stack | React, Next.js, Tailwind CSS, shadcn/ui | Vite/React front end + Supabase backend |
+| Output | UI components, full-stack Next.js apps & Python/SQL data apps | Full-stack web apps + **Expo / React Native mobile apps** |
+| Stack | React, Next.js, Tailwind CSS, shadcn/ui (+ Python/SQL data) | Vite/React or Expo/React Native + Lovable Cloud / Supabase |
 | Assumes | A developer & target codebase | An idea and a browser |
-| Backend & auth | Yours to wire (or add via Next.js routes) | Generated & wired (Supabase Auth, Postgres, Edge Functions) |
-| Code ownership | Copy, CLI pull (`shadcn`), or GitHub sync | Two-way GitHub sync |
-| Ecosystem gravity | Vercel & Next.js | Supabase, Stripe, GitHub |
-| Pricing | Freemium + usage credits | Freemium + message/credit tiers |
+| Backend & auth | Next.js routes & integrations you wire | Generated & wired (Supabase Auth, Postgres, Edge Functions) |
+| Code ownership | Copy, CLI pull (`shadcn`), or GitHub sync | Two-way sync (GitHub, GitLab, Bitbucket, Azure DevOps) |
+| Security & governance | DeepSec scans, Enterprise per-member spend caps | Pre-publish RLS scan, Wiz/Aikido checks, admin publish-blocking |
+| Ecosystem gravity | Vercel, Next.js, Slack MCP | Lovable Cloud / Supabase, Stripe, Git hosts |
+| Pricing | Freemium + usage credits | Freemium + credit tiers |
 
 ## Code ownership and the handoff reality
 
@@ -68,7 +70,7 @@ Every builder has a wall where prompting stops saving time:
 
 ## Pricing and credit-burn mechanics
 
-As of November 2026, both v0 and Lovable run freemium credit-based plans where initial scaffolding feels cheap and late-stage debugging is what burns the budget. A fresh prompt that generates five screens often costs less than ten iterative prompts chasing a subtle auth redirect bug or CSS layout glitch. Before starting a build, keep two habits: commit working milestones to GitHub frequently so you can revert instead of prompting out of a hole, and switch to a local coding agent the moment you are debugging business logic rather than sketching UI.
+Entering **2027** (checked December 31, 2026), both v0 and Lovable run freemium credit-based plans where initial scaffolding feels cheap and late-stage debugging is what burns the budget. A fresh prompt that generates five screens often costs less than ten iterative prompts chasing a subtle auth redirect bug or CSS layout glitch. Before starting a build, keep two habits: commit working milestones to Git frequently so you can revert instead of prompting out of a hole, and switch to a local coding agent the moment you are debugging business logic rather than sketching UI.
 
 ## How to actually choose
 

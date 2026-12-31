@@ -1,31 +1,31 @@
 ---
-title: "GitHub Copilot vs Cursor: Extension or Editor? (2026)"
-description: "GitHub Copilot vs Cursor in November 2026: plan line-ups, how each meters usage, which models are included, editors supported, and instruction file formats."
+title: "GitHub Copilot vs Cursor: Extension or Editor? (2027)"
+description: "GitHub Copilot vs Cursor (Grok Build) for 2027: Claude 5.6, GPT-6.3 & Gemini Helium, AI Credits vs X pools, Xcode GA, Agent Plugins 1.1, and IDE fit."
 author: "Imtiaz Rayhan"
 date: 2026-06-11
-updated: 2026-11-27
-reviewed: 2026-11-27
+updated: "2026-12-31"
+reviewed: "2026-12-31"
 color: "green"
 topics: ["coding-languages", "workflow-prompting"]
 audience: ["developers"]
 tags: ["comparison", "github-copilot", "cursor", "versus"]
 featured: false
-summary: "Pick GitHub Copilot if you want AI inside the editor you already use, with Claude, GPT and Gemini models drawn from one monthly credit allowance. Pick Cursor if you will switch editors for its Tab completion and Agents Window, and accept that its new plans include only Cursor's own Grok and Composer models."
+summary: "Updated Dec 31, 2026 for 2027: pick GitHub Copilot to stay in your current IDE (VS Code, JetBrains, Xcode 27.3 GA, Visual Studio, Neovim) with Claude 5.6, GPT-6.3 Astra, Gemini Helium, and cloud agents inside one monthly GitHub AI Credits pool. Pick Cursor (Grok Build under SpaceX) if you'll switch editors for Tab + parallel Agents Window and code primarily on Grok 4.7 or Composer 2.5."
 keyTakeaways:
-  - "Copilot is an extension for VS Code, Visual Studio, JetBrains IDEs, Vim/Neovim, Xcode, Eclipse and Azure Data Studio, plus a CLI and an app. Cursor is its own editor; outside it, Cursor's agent runs in JetBrains IDEs through ACP."
-  - "Copilot meters paid usage in GitHub AI Credits per month. Cursor's new plans meter a weekly pool that covers Cursor models only."
-  - "Copilot's paid plans include third-party models (Claude, GPT, Gemini, Grok) inside the allowance. On Cursor's new plans those models are billed at API list price from prepaid credit, from the Premium plan up."
-  - "Copilot Free caps inline suggestions at 2,000 completions a month and has no cloud agent. On Business and Enterprise, inline suggestions are unlimited and do not consume credits."
-  - "Ownership matters for procurement: Copilot is GitHub (Microsoft); Cursor has been part of SpaceX since August 2026 and is sold with Grok and X."
+  - "Copilot spans VS Code, Visual Studio, JetBrains (with Dec 2026 cron automations and MCP elicitation), Xcode 27.3 GA (Dec 16), Vim/Neovim, Eclipse, CLI, desktop app, and Copilot in the cloud (GA Oct 28, with Dec 15 cloud computer use and Tailscale). Cursor (Grok Build) is its own editor, with ACP in JetBrains."
+  - "Copilot meters paid usage in GitHub AI Credits per month (Pro $10, Pro+ $39, Max $100, Business $19, Enterprise $39) and includes Claude Opus/Sonnet 5.6, GPT-6.3 Astra, Gemini Helium, Grok 4.7, Kimi K3.1 Pro, plus BYOK inside the allowance."
+  - "Cursor (acquired by SpaceX August 2026; GitHub mentions renamed @build Dec 7) bills via The X Subscription (Free, Plus $8, Premium $30, Super $100, Ultra $200): its weekly pool covers Grok 4.7/4.6/4.5 and Composer 2.5 only, while Claude, GPT, and Gemini cost prepaid API credits from request #1 (Premium+)."
+  - "Late-December 2026 Copilot features closed major gaps: opt-in local programmatic tool calling (run_program), preview Decision Models in CLI/SDK, Adaptive/Max Code Review GA, MCP Apps preview, and shared Agent Plugins 1.1 portable hooks.json (adopted by both Copilot and Grok Build on Dec 17)."
+  - "Ownership and governance separate procurement: Copilot brings Microsoft/GitHub audit logs, content exclusion, and zero IDE migration; Cursor requires switching editors and onboarding SpaceX/grok.com billing."
 faq:
-  - q: "Is Cursor better than Copilot?"
-    a: "It depends on whether you will change editors. Cursor controls the whole editor, so its Tab completion, inline edits and Agents Window are one integrated product. Copilot now has agent mode, a cloud agent and parallel agent sessions in VS Code too, and it works in seven editor families. Neither vendor publishes a like-for-like benchmark, so run both on the same task from your backlog for a week."
-  - q: "Which one includes Claude and GPT models?"
-    a: "Copilot, on paid plans. GitHub's plan tables list Claude, GPT, Gemini and Grok models as available on Pro and above, drawn from your monthly AI credits; Free and Student are limited to auto model selection. Cursor's new plans include only Grok and Composer in the weekly pool, with third-party models charged at API list price from Premium upward."
+  - q: "Is Cursor better than GitHub Copilot in 2027?"
+    a: "It depends on whether you will change editors and which models you rely on. Cursor owns the entire editor surface for Tab completion, inline diffs, and its parallel Agents Window (best when coding on Grok 4.7 or Composer 2.5). Copilot now matches much of that agent depth—shipping Copilot in the cloud, cloud computer use, Xcode 27.3 GA, programmatic tool calling, and Claude 5.6 / GPT-6.3 Astra / Gemini Helium in one credit pool—across seven IDE families."
+  - q: "Which one includes Claude 5.6 and GPT-6.3 Astra models?"
+    a: "GitHub Copilot, on paid plans. GitHub added GPT-6.3 Astra (Dec 11), Gemini Helium (Dec 18), and Claude Opus 5.6 and Sonnet 5.6 (Dec 21, 2026) directly inside monthly GitHub AI Credits (while retiring legacy models on Dec 14 and Dec 18). Cursor's new X Subscription plans cover Grok and Composer in the weekly pool and meter third-party Claude/GPT/Gemini calls on prepaid credit from Premium upward."
   - q: "Which is better for a large engineering org?"
-    a: "Copilot usually wins on logistics. Business and Enterprise add organization-wide policy management, content exclusion, audit logs and organization custom instructions, and nobody has to change editor. Cursor's Teams and Enterprise plans offer SAML/OIDC SSO and team-wide privacy mode, but a rollout still means moving people to a new editor and a new vendor relationship with SpaceX."
-  - q: "Do both support MCP and AGENTS.md?"
-    a: "Yes. GitHub lists Model Context Protocol support on every Copilot plan, and Copilot reads AGENTS.md files alongside its own `.github/copilot-instructions.md`. Cursor has MCP support and reads AGENTS.md alongside `.cursor/rules`. A repository that keeps its conventions in AGENTS.md works with either."
+    a: "Copilot usually wins on logistics. Business ($19/seat) and Enterprise ($39/seat) add organization-wide policy management, content exclusion, audit logs, and organization custom instructions—and nobody changes editor. Cursor Teams and Enterprise offer SAML/OIDC SSO and privacy mode, but require moving engineers to a new editor and onboarding SpaceX billing."
+  - q: "Do both support MCP, AGENTS.md, and portable hooks?"
+    a: "Yes. Both support MCP, both read AGENTS.md alongside their native rule files (.github/copilot-instructions.md vs .cursor/rules/*.mdc), and both Copilot and Grok Build (Cursor) adopted Agent Plugins 1.1 portable hooks.json on December 17, 2026."
 sources:
   - title: "Plans for GitHub Copilot"
     url: "https://docs.github.com/en/copilot/get-started/plans"
@@ -57,31 +57,31 @@ sources:
 related: ["tool:github-copilot", "tool:cursor", "guide:cursor-vs-claude-code-vs-copilot-vs-windsurf-2026", "guide:claude-code-vs-cursor", "guide:cursor-vs-windsurf", "tool:cody", "tool:tabby", "tool:tabnine", "tool:void"]
 ---
 
-[GitHub Copilot](/tools/github-copilot) adds AI to the editor you already use. [Cursor](/tools/cursor) asks you to move into its editor. That was the whole comparison a year ago. In late 2026 there is a second axis that matters as much: what your subscription actually includes, because the two products now meter usage and bundle models in opposite ways.
+[GitHub Copilot](/tools/github-copilot) adds AI to the editor you already use. [Cursor](/tools/cursor) (now documented under SpaceXSI's Grok Build) asks you to move into its editor. That was the whole comparison a year ago. Entering **2027**, a second axis matters just as much: what your subscription actually includes, because the two products meter usage and bundle frontier models in opposite ways.
 
 ## The short answer
 
 - **You will not change editors** (JetBrains, Visual Studio, Xcode, Neovim, or a settled VS Code setup): Copilot.
 - **You will switch for the most integrated completion-plus-agent editor**: Cursor.
-- **You want Claude, GPT and Gemini models inside one flat allowance**: Copilot.
-- **You are happy on Grok and Composer, or already pay for Grok or X**: Cursor's new plans bundle them.
+- **You want Claude 5.6, GPT-6.3 Astra, and Gemini Helium inside one flat allowance**: Copilot.
+- **You are happy on Grok 4.7 and Composer 2.5, or already pay for Grok or X**: Cursor's new plans bundle them.
 - **You are buying for an organization**: Copilot Business or Enterprise is the lower-friction rollout.
 
-## Plans and metering, as of November 2026
+## Plans and metering for 2027 (checked Dec 31, 2026)
 
-| | GitHub Copilot | Cursor |
+| | GitHub Copilot | Cursor (Grok Build) |
 | --- | --- | --- |
-| Owner | GitHub (Microsoft) | SpaceX, acquired August 2026 |
-| Individual plans | Free, Student, Pro, Pro+, Max | Free, Plus, Premium, Super, Ultra (The X Subscription) |
-| Organization plans | Business, Enterprise | Teams, Enterprise |
-| Unit of usage | GitHub AI Credits, a monthly allowance (base credits plus a flex allotment) | A weekly usage pool, shared between Cursor and Grok |
-| What the allowance covers | Chat, agents and all listed models; inline suggestions are separate | Cursor's own models only: Grok 4.7, 4.6, 4.5 and Composer 2.5 |
-| Third-party models | Included on paid plans: Claude, GPT, Gemini, Grok and others | Billed at API list price from prepaid credit, Premium and above; not available on Free or Plus |
-| Free tier limits | 2,000 completions a month, auto model selection only, no cloud agent | "Limited" Agent and Chat usage, no third-party models |
-| Inline completions | Capped only on Free; on Business and Enterprise GitHub states they are unlimited and do not consume credits | Tab; the pricing doc does not itemize a cap |
-| Cloud agent | Copilot in the cloud, on every paid plan | Cloud Agents, from Premium |
-| PR review | Copilot code review | Bugbot, from Premium |
-| Older plans | Not applicable | Hobby, Pro, Pro+, Ultra and Teams continue as "legacy Cursor plans" with two monthly pools |
+| Owner | GitHub (Microsoft) | SpaceX, acquired August 2026 (`@build` on GitHub) |
+| Individual plans | Free, Student, Pro ($10), Pro+ ($39), Max ($100) | Free, Plus ($8), Premium ($30), Super ($100), Ultra ($200) (The X Subscription) |
+| Organization plans | Business ($19/seat), Enterprise ($39/seat) | Teams, Enterprise |
+| Unit of usage | GitHub AI Credits, a monthly allowance (base credits plus flex allotment) | Weekly usage pool shared between Cursor and Grok |
+| What the allowance covers | Chat, agents, cloud sandbox, and listed models; inline completions separate | Cursor's own models only: Grok 4.7, 4.6, 4.5, and Composer 2.5 |
+| Third-party models | Included on paid plans: **Claude 5.6**, **GPT-6.3 Astra**, **Gemini Helium**/4, Grok 4.7, Kimi K3.1 Pro (legacy models retired Dec 14 & 18) | Billed at API list price from prepaid credit, Premium and above; unavailable on Free or Plus |
+| Free tier limits | 2,000 completions/month, auto model selection, no cloud agent | "Limited" Agent and Chat usage, no third-party models |
+| Inline completions | Capped only on Free; unlimited and zero-credit on Business/Enterprise | Tab; pricing doc does not itemize a cap |
+| Cloud agent | Copilot in the cloud (GA Oct 28, plus Dec 15 cloud computer use & Tailscale) | Firecracker Cloud Agents & Self-Hosted Machines, from Premium |
+| PR review | Adaptive & Max Copilot Code Review (GA Dec 15, 2026) | Bugbot, from Premium |
+| Older plans | Not applicable | Hobby, Pro, Pro+, Ultra & Teams continue as "legacy Cursor plans" with two monthly pools |
 
 Dollar prices change often and are kept on the [GitHub Copilot](/tools/github-copilot) and [Cursor](/tools/cursor) tool pages. The structural point is this: a Copilot seat buys access to many vendors' models under one meter, while a new Cursor seat buys a lot of Cursor-model usage and treats everyone else's models as a pass-through cost. Cursor's own docs note that the new plans drop the third-party allowance that legacy plans had.
 
@@ -90,13 +90,13 @@ Dollar prices change often and are kept on the [GitHub Copilot](/tools/github-co
 | | GitHub Copilot | Cursor |
 | --- | --- | --- |
 | Form factor | Extension or plugin, plus Copilot CLI and the Copilot app | Standalone editor, plus Cursor CLI |
-| Editors | VS Code, Visual Studio, JetBrains IDEs, Vim/Neovim, Xcode, Eclipse, Azure Data Studio | Cursor itself; Cursor's agent in JetBrains IDEs via ACP |
+| Editors | VS Code, Visual Studio, JetBrains (Dec 2026 cron & MCP elicitation), Xcode 27.3 GA, Vim/Neovim, Eclipse, Azure Data Studio | Cursor itself; Cursor's agent in JetBrains IDEs via ACP |
 | Extensions | Whatever your editor already has | VS Code extensions from the Open VSX registry, not Microsoft's marketplace |
 | Completion | Inline suggestions and next edit suggestions | Tab: suggestions based on recent edits, surrounding code and linter errors |
-| Local agent | Agent mode; parallel isolated sessions and an Agents window in VS Code | Agents Window: many agents locally, in worktrees, in the cloud, over SSH |
-| Other vendors' agents | Third-party coding agents, in public preview as of November 2026 (Pro and above) | Not documented inside the editor |
-| Bring your own key | Yes, in VS Code | Not on Plus |
-| MCP | Yes, all plans | Yes |
+| Local agent | Agent mode, parallel sessions, programmatic tool calling (`run_program` preview), Decision Models preview | Agents Window: many agents locally, in worktrees, in Firecracker cloud VMs, over SSH |
+| Other vendors' agents | Third-party coding agents (public preview, Pro and above) | Not documented inside the editor |
+| Bring your own key | Yes (VS Code, JetBrains, Xcode, CLI, desktop—no subscription needed) | Not on Plus |
+| MCP & hooks | MCP on all plans + MCP Apps preview + Agent Plugins 1.1 portable `hooks.json` | MCP + Agent Plugins 1.1 portable `hooks.json` |
 | Org controls | Policy management, content exclusion, audit logs (Business, Enterprise) | SAML/OIDC SSO, team-wide privacy mode (Teams, Enterprise) |
 
 ## The same instruction in each
@@ -137,7 +137,7 @@ The `.mdc` extension is required. Cursor's docs say a plain `.md` file in `.curs
 - Feature coverage is uneven across editors. GitHub's own docs say "the available features and entry points vary by IDE" and point to a feature matrix, so check it for your editor before you commit a team.
 - Credits are one meter for everything except completions. Base credits are used first, then the flex allotment, and heavy agent use on premium models can exhaust an individual's month.
 - The Free plan is a trial: auto model selection only, a completion cap, code review limited to "Review selection" in VS Code, and no cloud agent.
-- Third-party agents are still in public preview as of November 2026.
+- Third-party agents, programmatic tool calling, and Decision Models remain in public preview entering 2027.
 
 **Cursor**
 
@@ -157,6 +157,6 @@ Neither choice locks out a terminal agent. Claude Code runs beside either one an
 ## Continue exploring
 
 - [Cody](/tools/cody): Sourcegraph's AI coding assistant for the IDE, grounded in codebase context.
-- [Tabby](/tools/tabby): a self-hosted, open-source coding assistant from TabbyML that runs your own completion and chat models.
-- [Tabnine](/tools/tabnine): a code completion and chat assistant built around privacy, self-hosting and air-gapped deployment.
+- [Tabby](/tools/tabby): formerly a popular self-hosted assistant; note `TabbyML/tabby` was archived after June 30, 2026 (`v0.32.0`).
+- [Tabnine](/tools/tabnine): an enterprise code completion and chat assistant (acquired by Tricentis July 2026) built around VPC, on-prem, and air-gapped deployment.
 - [Void](/tools/void): an open-source VS Code-based AI editor. The project is deprecated and its GitHub repository is archived.

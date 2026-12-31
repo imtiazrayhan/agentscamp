@@ -1,18 +1,20 @@
 ---
-title: "Claude Skills for Marketers: 6 to Upload Today"
-description: "Six Claude skills for marketers (brand voice, SEO brief, repurposing, landing page, email sequence, documents), how to upload them, and a prompt for each."
+title: "Claude Skills for Marketers: 6 to Upload Today (2027)"
+description: "Six Claude skills for marketers in 2027 (brand voice, SEO brief, repurposing, landing page, email sequence, documents), upload steps, sync rules, and prompts."
 author: "Imtiaz Rayhan"
 date: 2026-09-10
+updated: "2026-12-31"
+reviewed: "2026-12-31"
 color: "green"
 depth: standard
 topics: ["ai-at-work", "workflow-prompting"]
 audience: ["marketers"]
 tags: ["skills", "marketers", "claude", "brand-voice", "seo", "repurposing", "email"]
 featured: false
-seoTitle: "Claude Skills for Marketers: 6 to Upload Today (2026)"
-seoDescription: "Six Claude skills for marketers: brand-voice-profiler, seo-content-brief-writer, content-repurposer, landing-page-copywriter, email-sequence-drafter, and more."
-keywords: ["claude skills for marketers", "brand voice claude skill", "seo brief claude", "content repurposing claude", "upload claude skill"]
-summary: "A Claude skill is a folder with a SKILL.md that teaches Claude a repeatable procedure, loaded only when your task matches. Five built for marketers cover the voice profile, the SEO brief, repurposing, landing-page copy, and email sequences; Anthropic's document skills are the sixth. Upload as a ZIP on claude.ai; they also run in Cowork and Claude Code."
+seoTitle: "Claude Skills for Marketers: 6 to Upload Today (2027)"
+seoDescription: "Six marketer skills for Claude in 2027: brand voice, SEO brief, content repurposer, landing-page copy, email sequences, and docs with sync steps."
+keywords: ["claude skills for marketers", "claude skills marketers 2027", "brand voice claude skill", "seo brief claude", "content repurposing claude", "upload claude skill"]
+summary: "Updated Dec 31, 2026 for 2027: A Claude skill is a folder with a SKILL.md teaching Claude one repeatable procedure. Five built for marketers cover brand voice, SEO briefs, repurposing, landing-page copy, and email sequences, plus Anthropic's built-in document skills—upload as a ZIP on claude.ai and sync one-way into unified Cowork and Claude Code."
 keyTakeaways:
   - "A skill is a SKILL.md describing one procedure. Claude reads its description at the start and loads the full instructions when your request matches it."
   - "Upload on claude.ai: Customize > Skills > + > Create skill > Upload a skill, a ZIP with the skill folder inside. Code execution must be on under Capabilities."
@@ -45,9 +47,9 @@ faq:
   - q: "Do I need Claude Code to use these skills?"
     a: "No. All six run on claude.ai as a ZIP upload and in Cowork, because they are pure instructions with no scripts, no network calls, and no repository. Claude Code users get the same skills plus two slash commands and an agent that only make sense inside a project folder."
   - q: "Which plans can upload skills?"
-    a: "Anthropic's help center lists skills as available on Free, Pro, Max, Team, and Enterprise, provided Code execution and file creation is enabled under Settings > Capabilities. Team and Enterprise owners must also enable Skills at the organization level. Enabled skills also apply in Cowork and in the Claude for Excel, PowerPoint, Word, and Outlook add-ins."
+    a: "Skills work on Free (now defaulting to Sonnet 5.6), Pro, Max, Ultra, Team, and Enterprise, provided Code execution and file creation (Create and edit files in updated Settings) is enabled under Settings > Capabilities. Team orgs have Skills on by default; Enterprise owners enable them under Organization settings > Plugins & skills. Enabled skills also apply in unified Cowork and in the Microsoft 365 add-ins."
   - q: "Does a skill uploaded to claude.ai show up in Claude Code?"
-    a: "Not for local Claude Code sessions. Claude Code on your machine reads the project's .claude/skills/ and your ~/.claude/skills/, so put the same folder at .claude/skills/<name>/SKILL.md inside the project, or at ~/.claude/skills/<name>/ to make it available everywhere. Cowork and Claude Code cloud sessions are the exception: they load the skills enabled on your claude.ai account, so the upload covers them. Claude loads a skill when a task matches, or you invoke it as /name."
+    a: "Yes, one-way downward. Claude Code v2.1.273+ automatically syncs skills enabled on your claude.ai account into ~/.claude/skills/synced/ (listed under claude.ai sync in /skills), alongside Cowork and cloud sessions. Local skills you put in .claude/skills/<name>/ or ~/.claude/skills/<name>/ never push back up to claude.ai."
   - q: "How do these differ from Anthropic's marketing plugin?"
     a: "The plugin bundles eight skills plus connector configuration and is built for Cowork first. Its brand-review and email-sequence skills overlap with two of ours. The five here are smaller, single-job, and produce a file you can version; the plugin is broader and assumes connected tools. Many teams run both."
 related: ["guide:claude-code-for-marketers", "guide:what-are-claude-skills", "guide:claude-document-skills", "guide:how-to-install-claude-skills", "guide:claude-marketing-plugin-guide", "skill:brand-voice-profiler", "skill:seo-content-brief-writer", "agent:content-editor"]
@@ -61,7 +63,7 @@ A skill is a folder containing a `SKILL.md` file: a short description of when it
 
 ## Uploading on claude.ai
 
-The steps above are Anthropic's, from its skills article as of September 2026. The one that trips people is the folder name: the folder inside the ZIP must be named exactly after the skill, so `brand-voice-profiler/SKILL.md`, not `skill/SKILL.md`. Skills are available on Free, Pro, Max, Team, and Enterprise once code execution is on, and an enabled skill also applies in Cowork and the Microsoft 365 add-ins. If you are on Claude Code instead, the same folder goes in `.claude/skills/` inside your project; [How to Install Claude Skills](/guides/skills/how-to-install-claude-skills) covers every surface.
+The steps above match Anthropic's skills documentation checked December 31, 2026 for 2027 (note that updated Settings labels **Code execution and file creation** as **Create and edit files**). The snag that trips most teams is the folder name: the folder at the root of the ZIP must match the skill name exactly (`brand-voice-profiler/SKILL.md`, not `skill/SKILL.md`). Skills work across Free, Pro, Max, Ultra, Team, and Enterprise, apply automatically in unified Cowork and the Microsoft 365 add-ins, and sync one-way down into Claude Code (`v2.1.273+`) under `~/.claude/skills/synced/`. For marketing teams on Team or Enterprise, also note that **MCP server Skills** reached GA in December 2026 and switch to default-on **January 21, 2027**, allowing approved connectors like HubSpot or Notion to expose skills directly. For local repo layouts, see [How to Install Claude Skills](/guides/skills/how-to-install-claude-skills).
 
 ## The six skills
 

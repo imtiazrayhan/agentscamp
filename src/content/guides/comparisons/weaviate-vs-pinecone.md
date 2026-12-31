@@ -1,21 +1,21 @@
 ---
-title: "Weaviate vs Pinecone: Open-Source vs Managed Vector DB (2026)"
-description: "Weaviate vs Pinecone with query code: one-call hybrid search vs filter-then-rank, tenants vs namespaces, cloud tiers, and what each one meters."
+title: "Weaviate vs Pinecone: Open-Source vs Managed Vector DB (2027)"
+description: "Weaviate (v1.41 Namespaces, PathSeer, decision-model rerankers) vs Pinecone for 2027: one-call hybrid search, tenant isolation, query meters, and code."
 author: "Imtiaz Rayhan"
 date: 2026-06-17
-updated: 2026-11-27
-reviewed: 2026-11-27
+updated: "2026-12-31"
+reviewed: "2026-12-31"
 color: "green"
 topics: ["rag-retrieval"]
 audience: ["developers"]
 tags: ["comparison", "versus", "weaviate", "pinecone", "vector-database"]
 featured: false
-summary: "Choose Weaviate if you want to self-host or need hybrid search that fuses BM25 and vector scores in one query; its cloud bills on stored vector dimensions, not queries. Choose Pinecone if you want no database to operate; it bills read units per query by namespace size. Read-heavy workloads favor Weaviate's meter, small and spiky ones favor Pinecone's."
+summary: "Updated Dec 31, 2026 for 2027: choose Weaviate (v1.41, adding Namespaces, decision-model rerankers, and PathSeer HNSW filtering) to self-host or fuse BM25 + vector in one query without per-query metering. Choose Pinecone for zero-ops managed serverless (plus BYOC) when tenant namespaces keep read units low."
 keyTakeaways:
-  - "Weaviate is open source (BSD-3-Clause outside an enterprise wl/ directory) and runs self-hosted or on Weaviate Cloud. Pinecone is a proprietary managed service."
-  - "Weaviate fuses keyword (BM25F) and vector results server-side in one hybrid query with an alpha weight. In Pinecone's Documents API a search ranks by one signal per request; you combine with a filter or merge two searches client-side."
-  - "The meters differ in kind: Weaviate Cloud charges for vector dimensions and storage held; Pinecone charges for storage plus read and write units per operation."
-  - "Both isolate tenants. Weaviate gives each tenant its own shard and lets you deactivate or offload idle ones; Pinecone uses namespaces, 100 to 1,000,000 per index depending on plan."
+  - "Weaviate is open source (BSD-3-Clause outside commercial wl/ folders) and shipped major late-2026 upgrades: v1.40 zero-reindex PathSeer HNSW filtering and v1.41 (Dec 15, 2026) Namespaces, native decision-model rerankers, bounded quantized rescoring, and API key expiration."
+  - "Weaviate fuses keyword (BM25F) and vector results server-side in one hybrid query with an alpha weight. In Pinecone's Documents API a search ranks by one signal per request; combine with a filter or merge two searches client-side."
+  - "The meters differ in kind: Weaviate Cloud charges for vector dimensions and storage held (zero per-query meter); Pinecone charges storage plus read units (1 RU per GB of searched namespace) and write units."
+  - "Both isolate tenants cleanly: Weaviate offers per-tenant shards (ACTIVE/INACTIVE/OFFLOADED) plus v1.41 Namespaces; Pinecone offers 100 to 1,000,000 namespaces per index depending on plan."
   - "Both have a free cloud tier: Weaviate's allows 100,000 objects in one collection; Pinecone's Starter allows 2 GB of storage in one region."
 faq:
   - q: "Is Weaviate cheaper than Pinecone?"
@@ -57,21 +57,19 @@ Weaviate vs Pinecone is partly the familiar open-versus-managed choice and partl
 - **Read-heavy traffic on a managed service** → price both; Weaviate Cloud does not meter queries and Pinecone does.
 - **Comparing the open-source options** → also read [Qdrant vs Pinecone](/guides/comparisons/qdrant-vs-pinecone).
 
-## The facts side by side
-
-Checked on November 27, 2026.
+## The facts side by side (2027 — checked Dec 31, 2026)
 
 | | Weaviate | Pinecone |
 | --- | --- | --- |
 | Licence | BSD-3-Clause (Enterprise code in `wl/` is commercial) | Proprietary |
-| Latest version | 1.41.0; Python client 4.25.0 | Python SDK 10.3.0; API version 2026-07 |
-| GitHub stars (November 2026) | about 17,000 | Not applicable (closed source) |
+| Latest version | **`v1.41`** (Dec 15, 2026: Namespaces, decision-model rerankers, bounded rescoring; PathSeer since `v1.40`) | Python SDK 10.3.0; API version 2026-07 |
+| GitHub stars (late 2026) | ~17,000+ | Not applicable (closed source) |
 | Deployment | Self-host (Docker, Kubernetes), or Weaviate Cloud shared or dedicated | Serverless, Dedicated Read Nodes, or bring-your-own-cloud |
 | Hybrid search | One query: BM25F plus vector, fused server-side, `alpha` sets the weight | One scoring type per request; combine with filters or client-side RRF |
 | Default fusion | Relative Score Fusion (since v1.24) | None built in for the Documents API |
-| Tenant isolation | Multi-tenancy: one shard per tenant; `ACTIVE`, `INACTIVE`, `OFFLOADED` states | Namespaces: 100 (Starter) to 1,000,000 (Enterprise) per index |
+| Tenant isolation | Multi-tenancy (one shard/tenant: `ACTIVE`, `INACTIVE`, `OFFLOADED`) + **`v1.41` Namespaces** | Namespaces: 100 (Starter) to 1,000,000 (Enterprise) per index |
 | Embedding inside the DB | Vectorizer integrations (OpenAI, Cohere, Hugging Face, others) and Weaviate Embeddings | Integrated embedding with hosted models |
-| Reranking and generation | Built-in rerank and generative search steps | Hosted reranking models; generation via Pinecone Assistant |
+| Reranking and generation | Built-in rerank (incl. `v1.41` decision-model rerankers), generative search, preview MCP server | Hosted reranking models; generation via Pinecone Assistant |
 | Cloud meter | Vector dimensions stored, storage, backups | Storage, read units, write units, egress |
 | Free cloud tier | 100,000 objects, 1 collection, up to 3 tenants | 2 GB storage, 5 indexes, 100 namespaces per index, one AWS region |
 | Paid cloud tiers | Flex (pay as you go, shared), Premium (prepaid, shared or dedicated) | Builder (flat fee, capped usage), Standard and Enterprise (monthly minimum, then usage) |
@@ -132,7 +130,7 @@ Neither design is wrong. Weaviate's is less code and one round trip. Pinecone's 
 
 ## Filtering and multi-tenancy
 
-**Filtering.** Weaviate filters are typed expressions built in the client (`Filter.by_property("points").greater_than(300)`), combinable with `&` and `|`, with operators such as `like`, `contains_any`, and `contains_all`, and they apply to vector, keyword, and hybrid queries alike. Pinecone filters are JSON operators (`$eq`, `$in`, `$gt`, `$and`) over metadata, limited to 40 KB of filterable metadata per document; any field not declared in the schema is treated as metadata.
+**Filtering.** Weaviate filters are typed expressions built in the client (`Filter.by_property("points").greater_than(300)`), combinable with `&` and `|`, with operators such as `like`, `contains_any`, and `contains_all`, backed by zero-reindex **PathSeer** or ACORN filtered-HNSW strategies (`v1.40+`) across vector, keyword, and hybrid queries alike. Pinecone filters are JSON operators (`$eq`, `$in`, `$gt`, `$and`) over metadata, limited to 40 KB of filterable metadata and 10,000 `$in` values per query; any field not declared in the schema is treated as metadata.
 
 **Multi-tenancy.** In Weaviate you enable it per collection and address a tenant explicitly:
 

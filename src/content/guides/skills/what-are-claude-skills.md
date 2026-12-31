@@ -1,26 +1,27 @@
 ---
 title: "What Are Claude Skills? The Complete Guide"
-description: "Claude Skills explained: what a SKILL.md is, how progressive disclosure keeps skills cheap, where they run, and how to install or write your own."
+description: "Claude Skills explained: SKILL.md anatomy, progressive disclosure, claude.ai/API/MCP Server Skills GA, one-way sync rules, security, and authoring."
 author: "Imtiaz Rayhan"
 date: 2026-07-18
-updated: 2026-08-25
+updated: "2026-12-31"
+reviewed: "2026-12-31"
 depth: cornerstone
 color: "green"
 topics: ["workflow-prompting", "ai-agents-systems"]
 tags: ["skills", "claude-code", "skill-md", "agent-skills", "claude"]
 featured: true
-seoTitle: "What Are Claude Skills? The Complete 2026 Guide"
-seoDescription: "Claude Skills are folders with a SKILL.md that teach Claude repeatable procedures. How they work, where they run, and how to install or write one."
-keywords: ["claude skills", "what are claude skills", "agent skills", "SKILL.md", "claude code skills"]
-summary: "A Claude Skill is a folder with a SKILL.md — frontmatter telling Claude when to use it, plus a Markdown body it follows once loaded. Skills stay dormant until a task matches their description, so they cost almost nothing at rest. The same format runs in Claude Code, claude.ai, the Claude API, and dozens of other tools via the open standard."
+seoTitle: "What Are Claude Skills? The Complete Guide"
+seoDescription: "Claude Skills are portable SKILL.md folders that teach Claude repeatable workflows across Claude Code, claude.ai, the GA /v1/skills API, and MCP servers."
+keywords: ["claude skills", "what are claude skills", "agent skills", "SKILL.md", "claude code skills", "mcp server skills"]
+summary: "Updated Dec 31, 2026: A Claude Skill is a folder with a SKILL.md — frontmatter telling Claude when to use it, plus a Markdown body it follows once loaded. Progressive disclosure keeps skills cheap at rest, and the open agentskills.io format now runs across Claude Code, claude.ai, unified Cowork, the GA /v1/skills API, Managed Agents, GA MCP Server Skills, and dozens of third-party agents."
 keyTakeaways:
-  - "A skill is a folder containing a SKILL.md: YAML frontmatter (name, description) plus a Markdown body of instructions — no build step, no registration."
-  - "Progressive disclosure is why skills scale: only each skill's name and description load at session start (~100 tokens each); the body loads on trigger; bundled files load only when the instructions reach for them."
-  - "Skills fire three ways: Claude auto-invokes when your task matches the description, you type /skill-name directly, or Claude calls the Skill tool."
-  - "The format runs everywhere: Claude Code, claude.ai (upload as ZIP), the Claude API (/v1/skills + code execution), the Agent SDK — and dozens of third-party tools via the agentskills.io open standard, including OpenAI's Codex, GitHub Copilot, Cursor, and Gemini CLI."
-  - "A bundled script's code never enters context, only its output — which is why deterministic work belongs in a script rather than in prose."
-  - "Skills, slash commands, subagents, and MCP servers solve different problems: skills encode procedures, agents isolate context, MCP connects external systems."
-  - "Treat skills like code you install: read a SKILL.md before adopting it — its instructions and bundled scripts run with your session's permissions."
+  - "A skill is a folder containing a SKILL.md: YAML frontmatter (name, description) plus Markdown instructions — no build step, no registration."
+  - "Progressive disclosure is why skills scale: only each skill's name and description load at session start (~100 tokens each); the body loads on trigger; bundled files load only when referenced."
+  - "Skills fire three ways: Claude auto-invokes when a task matches the description, you type /skill-name directly, or Claude calls the Skill tool."
+  - "The format runs everywhere entering 2027: Claude Code (with one-way sync from claude.ai in v2.1.273+), claude.ai & unified Cowork, the GA /v1/skills Messages API (no beta header), Managed Agents (up to 500/session), GA MCP Server Skills (default-on Team/Enterprise Jan 21, 2027), Agent SDK, and third-party agents via agentskills.io."
+  - "A bundled script's code never enters context, only its output — which is why deterministic work belongs in scripts rather than prose."
+  - "Skills, subagents, hooks, and MCP servers solve different problems: skills encode procedures, subagents isolate context, hooks enforce gates, and MCP connects external systems (and can now serve skills alongside tools)."
+  - "Treat skills like code dependencies: audit SKILL.md and every bundled script or reference file before installing, and verify trusted MCP servers before MCP Server Skills default on."
 sources:
   - title: "Agent Skills open standard"
     url: "https://agentskills.io"
@@ -43,7 +44,7 @@ faq:
   - q: "Are Claude Skills free?"
     a: "The format is free and open (agentskills.io), Anthropic's official skills repo is public, and the AgentsCamp library is free to copy. Skills themselves are just Markdown — the only cost is the tokens they add when one activates."
   - q: "Do Claude Skills only work in Claude Code?"
-    a: "No. The same SKILL.md format works on claude.ai (uploaded as a ZIP under Settings, with code execution enabled), on the Claude API via the /v1/skills endpoint and the code-execution container, in the Claude Agent SDK, and — since Anthropic released Agent Skills as an open standard — in dozens of other tools including OpenAI's Codex, GitHub Copilot, VS Code, Cursor, and Gemini CLI."
+    a: "No. The same SKILL.md format runs on claude.ai and unified Cowork (uploaded as a ZIP under Customize > Skills, with code execution enabled), in the Microsoft 365 add-ins, on the GA /v1/skills Messages API (no beta header required), in Managed Agents (up to 500 skills/session), in the Claude Agent SDK, via GA MCP Server Skills (default-on for Team/Enterprise Jan 21, 2027), and across dozens of third-party tools via agentskills.io—including OpenAI Codex, GitHub Copilot, VS Code, Cursor, Antigravity, and Gemini CLI."
   - q: "How are skills different from just putting instructions in CLAUDE.md?"
     a: "CLAUDE.md is loaded into every session whether relevant or not, so it should stay small. A skill loads only when its description matches the task — which makes it the right home for long, specialized procedures that would bloat always-on memory. A good tell: a CLAUDE.md section that has grown from a fact into a procedure wants to be a skill."
   - q: "Are Claude Skills safe to install?"
@@ -179,17 +180,18 @@ When two skills share a name, enterprise beats personal, and personal beats proj
 
 Skills also load from nested `.claude/skills/` directories below your working directory, which lets a monorepo package carry its own. A nested skill that collides with a root one stays available under a directory-qualified name like `apps/web:deploy`, and Claude picks the variant matching the files it's actually working on.
 
-## Where skills run
+## Where skills run (2027 landscape)
 
-This is what changed in the last year: skills stopped being a Claude Code feature and became a portable format.
+Across 2026, skills evolved from a Claude Code convention into the standard portable unit for reusable agent workflows (checked December 31, 2026):
 
-- **Claude Code** — the native home: personal skills in `~/.claude/skills/`, project skills in `.claude/skills/`, plus [plugin](/guides/skills/packaging-and-sharing-skills)-distributed and enterprise-managed skills.
-- **claude.ai** — upload a skill as a ZIP (Settings → Capabilities to enable code execution first). Anthropic's document skills — Word, Excel, PowerPoint, PDF — are pre-built and always active there.
-- **The Claude API** — upload custom skills to the `/v1/skills` endpoint and attach them to a Messages request through the code-execution container. Details and code in [Skills on claude.ai and the API](/guides/skills/claude-skills-on-claude-ai-and-api).
-- **The Agent SDK** — skills load from the same `.claude/skills/` directories when you build your own agents.
-- **Everywhere else** — Anthropic developed the Agent Skills format and released it as an open standard, published at agentskills.io. Dozens of tools now read the same `SKILL.md`: OpenAI's Codex, GitHub Copilot, VS Code, Cursor, Gemini CLI, [JetBrains' Junie](/tools/junie), OpenCode, OpenHands, Goose, Roo Code, Amp, Factory, Kiro, Tabnine, and more, alongside data platforms like Databricks and Snowflake. A skill you write for Claude Code is no longer locked to it.
+- **Claude Code** — the native developer home: personal skills in `~/.claude/skills/`, project skills in `.claude/skills/`, nested monorepo skills, [plugin](/guides/skills/packaging-and-sharing-skills)-distributed skills, enterprise-managed skills, and one-way synced `claude.ai` skills (`v2.1.273+` → `~/.claude/skills/synced/`).
+- **claude.ai, unified Cowork & Microsoft 365 add-ins** — upload a skill as a ZIP under **Customize > Skills** (with **Code execution and file creation** / **Create and edit files** turned on in Settings, available across Free through Enterprise). Anthropic's four Apache-2.0 document skills (`docx`, `xlsx`, `pptx`, `pdf`) are pre-built and always active there.
+- **The Claude API (GA `/v1/skills`) & Managed Agents** — upload custom skills to `POST /v1/skills`, pin immutable `skver_...` version IDs (never `"latest"` in production), and attach up to 20 skills per Messages API request inside the offline `code_execution` container (no beta header required), or up to **500 skills per session** in Claude Managed Agents beta. Details and code live in [Skills on claude.ai and the API](/guides/skills/claude-skills-on-claude-ai-and-api).
+- **MCP Server Skills (GA December 2026)** — Anthropic promoted skills served directly by MCP servers to general availability (switching to **default-on for Team and Enterprise on January 21, 2027**), mirrored by **MCP TypeScript SDK `v2.6.0`** (`extensions: [skills]`) and **MCP Python SDK `v2.4.0`** (`mcp[skills]` with file-size and SHA-256 verification). That means a vendor MCP server can ship its own best-practice workflow skills right alongside its tools.
+- **The Agent SDK** — reads `.claude/skills/` and `~/.claude/skills/` directly from disk via `setting_sources=["user", "project"]` so skills version and ship right inside your application repo.
+- **The open ecosystem (`agentskills.io`)** — Anthropic released Agent Skills as an open standard, and dozens of tools now read the same `SKILL.md`: OpenAI's Codex, GitHub Copilot, VS Code, Cursor, Antigravity, Gemini CLI, [JetBrains' Junie](/tools/junie), OpenCode, OpenHands, Goose, Roo Code, Amp, Factory, Kiro, Tabnine, and data platforms like Databricks and Snowflake. (In December 2026, **Agent Plugins 1.1** also standardized portable `hooks.json` across Codex, Copilot, Antigravity, Grok Build, and Kiro.)
 
-Two caveats worth knowing. Surfaces **don't sync**: a skill uploaded to claude.ai doesn't appear in Claude Code or the API — each surface gets its own copy, and each is managed separately. And portability has a boundary, covered next.
+Watch two sync boundaries before structuring a team library: sync between `claude.ai` and Claude Code runs **one-way downward only** (`claude.ai` → Cowork & Claude Code `v2.1.273+` `synced/`, never local `.claude/skills/` back up to `claude.ai`), and the `/v1/skills` API workspace shares nothing with either. Keep git as your single source of truth and publish out to each target cleanly.
 
 ## Limits worth knowing
 
@@ -197,11 +199,11 @@ Most of these only bite once, but they bite hard:
 
 | Constraint | Value |
 |---|---|
-| `name` | Max 64 characters, lowercase letters/numbers/hyphens; can't contain "anthropic" or "claude" |
+| `name` | Max 64 characters, lowercase letters/numbers/hyphens; `/v1/skills` rejects names containing `"anthropic"` or `"claude"` |
 | `description` | Max 1,024 characters per the spec; Claude Code truncates the listing at 1,536 |
 | Portable frontmatter | Only six fields: `name`, `description`, `license`, `compatibility`, `metadata`, `allowed-tools` |
-| API runtime | Sandboxed: no network access, no runtime package installation |
-| Claude Code runtime | Full network access — the same as any program on your machine |
+| API runtime | Sandboxed: max 20 skills/request, 30 MB uncompressed each, no internet access, no runtime package installs |
+| Claude Code runtime | Full network and local CLI access — bounded by your session's permission rules and sandbox config |
 
 The frontmatter row is the one that surprises people. Claude Code accepts many more fields than the spec defines — `paths`, `context`, `model`, `hooks`, and others — but those are Claude Code extensions. Send a skill using them to claude.ai or the Skills API and validation rejects the unexpected keys. If a skill is meant to travel, restrict it to the six spec fields, which Claude Code also accepts unchanged.
 
@@ -241,7 +243,7 @@ The audit is not just `SKILL.md`. Read everything bundled beside it — scripts,
 
 Three routes, in increasing order of effort:
 
-1. **Install ready-made ones.** The [AgentsCamp skills library](/skills) has 110 across git, testing, databases, performance, and security — each page shows the full SKILL.md with an install path, or use `npx agentscamp add skills/<name>` from the terminal. Our [picks for 2027](/guides/skills/best-claude-skills-2026) are the short list. Anthropic's own examples live in the public anthropics/skills repo on GitHub.
+1. **Install ready-made ones.** The [AgentsCamp skills library](/skills) has 168 open-source skills across git, testing, databases, performance, security, marketing, sales, design, and analytics — each page shows the full `SKILL.md` with an install path, or run `npx agentscamp add skills/<name>` from the terminal. Our [picks for 2027](/guides/skills/best-claude-skills-2026) are the short list. Anthropic's own examples live in the public `anthropics/skills` repo on GitHub.
 2. **Study the patterns.** [Annotated examples](/guides/skills/claude-skills-examples) walks through five SKILL.md shapes — minimal, scoped-tools, bundled-script — with the reasoning per line.
 3. **Write your own.** The third time you type the same instructions, that's a skill. [Writing Your First Skill](/guides/skills/writing-your-first-skill) is the step-by-step; [best practices](/guides/skills/claude-code-skills-best-practices) covers the craft of descriptions that trigger reliably.
 

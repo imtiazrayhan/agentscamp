@@ -1,28 +1,28 @@
 ---
-title: "Claude Design: The Complete Guide (2026)"
-description: "What Claude Design makes, how it ingests your design system, the three editing modes, every export and handoff, and where it stops. Written for designers."
+title: "Claude Design: The Complete Guide (2027)"
+description: "What Claude Design makes in 2027 after folding into unified Claude chat and /design in Claude Code, design-system import, exports, handoffs, and limits."
 author: "Imtiaz Rayhan"
 date: 2026-09-10
-updated: 2026-11-27
-reviewed: 2026-11-27
+updated: "2026-12-31"
+reviewed: "2026-12-31"
 depth: cornerstone
 color: "green"
 topics: ["ai-at-work", "multimodal-ai"]
 audience: ["designers"]
 tags: ["claude-design", "designers", "prototypes", "design-system", "claude-code", "anthropic-labs", "design-to-code"]
 featured: true
-seoTitle: "Claude Design: The Complete Guide (2026)"
-seoDescription: "Claude Design explained: what it makes, plans and status, design-system import, the /design-sync handoff to Claude Code, exports, limits, and how it compares."
-keywords: ["claude design", "claude design guide", "anthropic claude design", "claude design vs figma", "design-sync claude code"]
-summary: "Claude Design is Anthropic's visual workspace: you describe a prototype, deck, or landing page, Claude builds it on a canvas from your design system, and you refine it by chatting, commenting, or dragging. Launched as a research preview on April 17, 2026, it now comes with every Claude plan, Free included, and exports to PDF, PPTX, HTML, and Canva."
+seoTitle: "Claude Design: The Complete Guide (2027)"
+seoDescription: "Claude Design in 2027: now built into unified Claude chat and /design in Claude Code—design-system import, /design-sync, exports, limits, and Figma Make."
+keywords: ["claude design", "claude design guide 2027", "anthropic claude design", "claude design vs figma", "design-sync claude code"]
+summary: "Updated Dec 31, 2026 for 2027: Claude Design launched April 17, 2026, moved to every plan (Free included) in November 2026, and on Dec 14, 2026 folded from standalone claude.ai/design directly into unified Claude chat and /design in Claude Code. Ingest your design system, refine via chat/comments/canvas, and export to HTML, PPTX, PDF, Canva, or a Claude Code bundle."
 keyTakeaways:
-  - "Claude Design launched as a research preview on April 17, 2026 and, as of November 2026, comes with every plan, Free included."
-  - "It runs at claude.ai/design or in the Claude Desktop sidebar. Web and desktop only, with no mobile version."
-  - "Your design system comes in from a GitHub repo, uploaded design files, raw uploads, or a local codebase through the /design-sync command in Claude Code."
+  - "Claude Design launched as a research preview on April 17, 2026, expanded to every plan including Free (now on Sonnet 5.6), and on December 14, 2026 folded from standalone claude.ai/design into unified Claude chat and /design in Claude Code."
+  - "Web and Claude Desktop only—no standalone mobile editor—and on Enterprise, Design is on by default while org-wide custom design systems start off under Organization settings > Artifacts (HIPAA BAA coverage excludes Design)."
+  - "Your design system comes in from a GitHub repo, uploaded design files, raw uploads, or a local React codebase through /design-sync in Claude Code."
   - "Three editing modes: chat for structural changes, inline comments for one element, and direct canvas editing with live knobs for spacing, color, and layout."
-  - "Exports are ZIP, PDF, PPTX, and standalone HTML, plus sends to Adobe, Base44, Canva, Gamma, Lovable, Miro, Replit, Vercel, and Wix."
+  - "Exports include ZIP, PDF, PPTX, and standalone HTML, plus sends to Adobe, Base44, Canva, Gamma, Lovable, Miro, Replit, Vercel, and Wix—alongside Claude 3D Builds on Claude 5.6 and Explore Beta galleries for Team/Enterprise."
   - "When a design is ready to build, Claude packages a handoff bundle you pass to Claude Code with a single instruction."
-  - "Design activity counts against the same usage pool as chat, Cowork, and Claude Code. There is no separate Design allowance."
+  - "Design activity draws from the same five-hour and weekly usage pool as chat, unified Cowork, and Claude Code—there is no separate Design allowance."
 sources:
   - title: "Claude Design (Anthropic Labs)"
     url: "https://www.anthropic.com/news/claude-design-anthropic-labs"
@@ -45,10 +45,10 @@ sources:
 faq:
   - q: "What is Claude Design?"
     a: "Claude Design is a visual workspace from Anthropic where you collaborate with Claude to produce designs, interactive prototypes, presentations, and one-pagers. You describe what you want, Claude builds it on a canvas using your design system, and you refine it through chat, inline comments, or direct editing on the canvas."
-  - q: "Which plans include Claude Design, and is it still a research preview?"
-    a: "It launched as a research preview on April 17, 2026. As of November 2026 Anthropic's product page says Claude Design comes with every plan, Free included, and marks only Claude Sheets, Whiteboards, and Motion as beta. In organizations Design is on by default, except HIPAA-enabled ones and those with organization-wide zero data retention."
+  - q: "Which plans include Claude Design, and where do I open it in 2027?"
+    a: "Every plan, Free included (now defaulting to Claude Sonnet 5.6). It launched as a research preview on April 17, 2026, dropped its beta label in November 2026, and on December 14, 2026 Anthropic closed the standalone claude.ai/design site to fold Claude Design directly into unified Claude chat (web and Claude Desktop) and /design inside Claude Code. On standard Enterprise workspaces Design is on by default (while org-wide custom design systems start off under Organization settings > Artifacts); HIPAA-ready Enterprise BAA coverage excludes Design."
   - q: "Can Claude Design read my Figma file?"
-    a: "Not directly. As of September 2026 the documented design-system sources are GitHub repositories, uploaded design files, raw file uploads, and a local codebase synced with the design-sync command in Claude Code. Figma appears in the design plugin's connectors and in Figma's own MCP server, which is the route when you want an agent to read a live Figma file."
+    a: "Not directly inside the Design onboarding flow. The documented design-system sources are GitHub repositories, uploaded design files, raw file uploads, and a local codebase synced with /design-sync in Claude Code. To read live Figma layers, variants, and tokens—or write back to a canvas—use Figma's official remote MCP server (https://mcp.figma.com/mcp), which is also wired into Anthropic's design plugin."
   - q: "What can I export from Claude Design?"
     a: "A ZIP download, PDF, PPTX, and standalone HTML, plus sends to Adobe, Base44, Canva, Gamma, Lovable, Miro, Replit, Vercel, and Wix, with more destinations described as coming soon. You can also share a link with view, comment, or edit access inside your organization, or package a handoff bundle for Claude Code."
   - q: "Does Claude Design have its own usage limit?"
@@ -56,7 +56,7 @@ faq:
 related: ["tool:claude-design", "guide:claude-code-for-designers", "guide:claude-design-vs-figma-make", "guide:maintain-a-design-system-with-claude-code", "guide:claude-design-plugin-guide", "guide:which-claude-plan-for-designers", "guide:best-ai-tools-for-designers-2026", "tool:claude-code"]
 ---
 
-Claude Design is Anthropic's visual workspace. You describe a prototype, a deck, or a landing page, Claude builds it on a canvas using your design system, and you refine it by talking to it, commenting on an element, or dragging things around. It launched as a research preview on April 17, 2026 and, as of November 2026, comes with every Claude plan, Free included. This guide is the mechanics, from a developer's side of the handoff: what it makes, how it learns your system, every export path, and where it stops.
+Claude Design is Anthropic's visual creation capability—now built directly into unified Claude chat and `/design` in Claude Code. You describe a prototype, deck, or landing page, Claude builds it on a canvas using your design system, and you refine it by talking to it, commenting on an element, or dragging things around. It launched as a research preview on April 17, 2026, expanded to every Claude plan (Free included) in November 2026, and on **December 14, 2026** consolidated from the standalone `claude.ai/design` site into the main Claude workspace. This guide is the mechanics from a developer's side of the handoff: what it makes, how it learns your system, every export path, and where it stops.
 
 ## What Claude Design is, and what it makes
 
@@ -68,11 +68,11 @@ The tool page on this site, [Claude Design](/tools/claude-design), is the short 
 
 ## Status, plans, and where to open it
 
-Claude Design shipped from Anthropic Labs, the group that incubates experimental products on top of [Claude](/tools/claude). At launch it ran on Claude Opus 4.7, which Anthropic called "our most capable vision model." The status has moved twice: research preview at launch on April 17, 2026, beta through September 2026, and by November 2026 a standard feature on every plan with no beta label on the product page. Expect the export list and the editing controls to keep changing.
+Claude Design shipped from Anthropic Labs on **April 17, 2026** (originally powered by Claude Opus 4.7), ran in beta through September 2026, dropped its beta badge onto every plan in November 2026, and on **December 14, 2026** retired the standalone `claude.ai/design` site—folding Design, Slides, and Docs directly into unified Claude chat (on web and Claude Desktop) alongside `/design` in Claude Code. With December 21, 2026's **Claude Opus 5.6 and Sonnet 5.6** launch, Free accounts gained Sonnet 5.6 as default, and interactive visual output expanded further with **Claude 3D Builds** artifacts and **Anthropic Explore Beta** (shared Artifacts galleries on Team and Enterprise, off by default on Enterprise and excluded in the EU/UK).
 
-Availability, as of November 2026: Claude Design comes with every plan, Free included, and its work counts toward your plan's usage limits. In organizations it is on by default, except HIPAA-enabled ones and those with organization-wide zero data retention. Which tier is the right one for your situation is a separate question, worked through in [Which Claude Plan Should a Designer Pay For?](/guides/design/which-claude-plan-for-designers), with the current figures on the [plans comparison](/guides/getting-started/claude-plans-compared-2026).
+Availability entering 2027 (checked December 31, 2026): Claude Design comes with **every plan, Free included**, and draws from your plan's shared usage limits. On standard Enterprise workspaces Design is enabled by default, while organization-wide custom design systems start off until an Owner enables them under **Organization settings > Artifacts**. One critical compliance boundary: in **HIPAA-ready Enterprise environments, Claude Design is excluded from BAA coverage**, so keep Protected Health Information (PHI) out of Design workflows. Which tier fits your workload is worked through in [Which Claude Plan Should a Designer Pay For in 2027?](/guides/design/which-claude-plan-for-designers), with current dollar figures on [Claude plans compared (2027)](/guides/getting-started/claude-plans-compared-2026).
 
-You open it at claude.ai/design in a browser or from the Claude Desktop sidebar. There is no mobile version. Usage is not metered separately: Anthropic's help center says Design counts toward the same usage limits as the rest of Claude, so a long canvas session takes from the same pool as chat, [Cowork](/tools/claude-cowork), and Claude Code.
+You open Design from regular Claude chat on the web or in Claude Desktop, or via `/design` inside Claude Code (there is still no full mobile canvas editor). Usage is not metered separately: Anthropic's help center states Design counts toward the exact same five-hour and weekly limits as chat, unified [Cowork](/tools/claude-cowork), and Claude Code.
 
 ## Getting your design system in
 
@@ -89,7 +89,7 @@ There are four documented ways in:
 
 Teams get one more control: the product page describes "a new admin role" that can "approve one standard system and lock down edits," so a marketing hire cannot quietly invent a second button style.
 
-What is not on the list, as of September 2026, is a live Figma connection. Figma is not among the export destinations, and the design-system sources are repos, files, and uploads. If your system's source of truth is a Figma library, the practical routes are to export the pieces and upload them, or to keep Figma in the loop through [Figma's own MCP server](/tools/figma-mcp), which hands an agent the node tree, variants, and [design tokens](/glossary/design-tokens) instead of pixels. That path is covered end to end in [Figma to Code with Claude](/guides/design/figma-to-code-with-claude). If you only have a built product and no written system, [design-token-extractor](/skills/design/design-token-extractor) will read screenshots or CSS and give you the token set to upload.
+What is not on the list entering 2027 is a live two-way Figma sync inside Design onboarding. Figma is not among the direct export destinations, and the design-system sources remain repos, uploaded files, and `/design-sync`. If your system's source of truth is a Figma library, export pieces to upload or keep Figma in the loop through [Figma's official remote MCP server](/tools/figma-mcp), which hands an agent the node tree, variants, and [design tokens](/glossary/design-tokens) instead of pixels—and can now write directly back to the Figma canvas during beta. That path is covered end to end in [Figma to Code with Claude](/guides/design/figma-to-code-with-claude). If you only have a built product and no written system, [design-token-extractor](/skills/design/design-token-extractor) will read screenshots or CSS and give you the token set to upload.
 
 ## The three ways to edit
 
@@ -103,7 +103,7 @@ The habit worth forming early: describe outcomes in chat, fix specifics with com
 
 ## Exports and handoffs
 
-Design produces files, not screenshots of files. The documented exports are a ZIP download, PDF, PPTX, and standalone HTML. On top of that sit the send-to integrations, which as of September 2026 are Adobe, Base44, [Canva](/tools/canva), [Gamma](/tools/gamma), [Lovable](/tools/lovable), Miro, Replit, Vercel, and Wix, with the product page noting "more destinations coming soon."
+Design produces files, not screenshots of files. The documented exports are a ZIP download, PDF, PPTX, and standalone HTML. On top of that sit the send-to integrations—Adobe, Base44, [Canva](/tools/canva), [Gamma](/tools/gamma), [Lovable](/tools/lovable), Miro, Replit, Vercel, and Wix—with more destinations added over time.
 
 Sharing is separate from exporting: you can share a link with view-only, comment, or edit access inside your organization. In practice the split falls out cleanly. A deck leaves as PPTX or goes to Canva. A one-pager leaves as PDF. A prototype goes out as a share link for feedback, as standalone HTML for an embed, or to [Base44](/tools/base44) or Lovable when someone wants to keep building it in an app builder. And when the destination is your actual product, it goes to Claude Code.
 
@@ -166,11 +166,11 @@ The support article is unusually candid about the rough edges, and all of these 
 
 ## How it compares to Figma Make, v0, and Lovable
 
-The honest framing is that these tools overlap in output and differ in what they leave behind.
+The honest framing entering 2027 is that these tools overlap in output and differ in what they leave behind.
 
-[v0](/tools/v0) and [Lovable](/tools/lovable) generate working applications from prompts. If the goal from minute one is shippable code with a database behind it, they are the closer fit, and Claude Design's role shrinks to the exploration that happens first. Claude Design's advantage is the range either side of the prototype: it also makes the deck, the one-pager, and the marketing page, on the same design system, and it ends in a handoff bundle rather than a codebase somebody now owns.
+[v0](/tools/v0) and [Lovable](/tools/lovable) (which added Expo/React Native mobile apps in late 2026) generate working applications from prompts. If the goal from minute one is shippable code with a database behind it, they are the closer fit, and Claude Design's role shrinks to the exploration that happens first. Claude Design's advantage is the range on either side of the prototype: it also makes the deck, the one-pager, and the marketing page on the same design system, inside the same Claude chat where you already work, and ends in a handoff bundle for Claude Code.
 
-Against [Figma Make](/tools/figma-make), the comparison turns on where your design system already lives and what happens after the artifact exists. The head-to-head, including the export and handoff paths on both sides, is in [Claude Design vs Figma Make](/guides/comparisons/claude-design-vs-figma-make).
+Against [Figma Make](/tools/figma-make)—which shifted onto a native Git backend with Local Code beta in late 2026—the comparison turns on where your design system already lives and whether your team lives primarily in Figma or in code + Claude. The head-to-head, including export and handoff paths on both sides, is in [Claude Design vs Figma Make](/guides/comparisons/claude-design-vs-figma-make).
 
 If the input is a picture rather than a brief, that is a different workflow with different failure modes, covered in [Screenshot-to-Code](/guides/vision/screenshot-to-code-with-ai).
 
@@ -178,7 +178,7 @@ If the input is a picture rather than a brief, that is a different workflow with
 
 Claude Design does not cover everything, and the gaps have obvious occupants. For sites and marketing pages generated as sites, [Framer AI](/tools/framer-ai), [Relume](/tools/relume), and [Stitch](/tools/stitch) each take a different slice of the same job, and [Best AI Tools for Designers (2027)](/guides/comparisons/best-ai-tools-for-designers-2026) puts them next to each other with what each is actually good for.
 
-Image generation is a separate category with separate winners: [Midjourney](/tools/midjourney) for aesthetics, [Recraft](/tools/recraft) for vector and brand-consistent output, [Ideogram](/tools/ideogram) for text rendered inside an image. The ranked comparison is [Best AI Image Generators (2027)](/guides/comparisons/best-ai-image-generators-2026), and the two terms worth knowing before you read it are [text-to-image](/glossary/text-to-image) and [diffusion model](/glossary/diffusion-model), which is the architecture nearly all of them use.
+Image generation is a separate category with updated late-2026 leaders: [Midjourney](/tools/midjourney) (V9, Dec 2026) for art direction, [Recraft](/tools/recraft) (V4.1) for editable vectors and brand styles, and [Ideogram](/tools/ideogram) (4.6 editable text layers + Ideogram Vector SVGs) when words appear in the artwork. The ranked comparison is [Best AI Image Generators (2027)](/guides/comparisons/best-ai-image-generators-2026), and the two terms worth knowing before you read it are [text-to-image](/glossary/text-to-image) and [diffusion model](/glossary/diffusion-model), which is the architecture nearly all of them use.
 
 ## Skills, commands, and an agent for the repeatable parts
 

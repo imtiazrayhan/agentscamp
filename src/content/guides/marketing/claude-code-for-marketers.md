@@ -1,28 +1,28 @@
 ---
-title: "Claude Code for Marketers: The Complete 2026 Guide"
-description: "Why a marketer would open a terminal agent, when claude.ai or Cowork is the better tool, a CLAUDE.md for a content repo, five workflows, and what goes wrong."
+title: "Claude Code for Marketers: The Complete 2027 Guide"
+description: "Why marketers open Claude Code in 2027: when chat or unified Cowork fits better, a content-repo CLAUDE.md, five workflows, MCP research hygiene, and pitfalls."
 author: "Imtiaz Rayhan"
 date: 2026-09-10
-updated: 2026-11-27
-reviewed: 2026-11-27
+updated: "2026-12-31"
+reviewed: "2026-12-31"
 depth: cornerstone
 color: "green"
 topics: ["ai-at-work", "workflow-prompting"]
 audience: ["marketers"]
 tags: ["claude-code", "marketers", "content-ops", "seo", "brand-voice", "mcp", "skills", "plugins"]
 featured: true
-seoTitle: "Claude Code for Marketers: The Complete 2026 Guide"
-seoDescription: "Claude Code for marketers: which jobs fit, Claude Code vs claude.ai vs Cowork, a CLAUDE.md for a content repo, five workflows with prompts, and what goes wrong."
-keywords: ["claude code for marketers", "claude code marketing", "ai content operations", "claude code seo", "brand voice claude", "claude marketing plugin"]
-summary: "Claude Code is Anthropic's agent that reads, edits, and runs commands inside a folder on your computer. Marketers open it when the job is a folder of files, not one document: bulk edits across a content repo, CSV exports, a landing page without an engineer, sourced research via MCP, and repeatable checks. Setup, workflows, and failure modes."
+seoTitle: "Claude Code for Marketers: The Complete 2027 Guide"
+seoDescription: "Claude Code for marketers in 2027: Claude 5.6 1M context, unified Cowork vs Claude Code, content-repo CLAUDE.md, five workflows with prompts, and MCP safety."
+keywords: ["claude code for marketers", "claude code marketing 2027", "ai content operations", "claude code seo", "brand voice claude", "claude marketing plugin"]
+summary: "Updated Dec 31, 2026 for 2027: Claude Code reads, edits, and runs commands inside a content folder—now with 1M context on Claude Opus 5.6 and Sonnet 5.6. Marketers open it for bulk repo edits, Search Console/CRM exports, landing pages, sourced Firecrawl/Exa MCP research, and repeatable brand checks."
 keyTakeaways:
-  - "claude.ai for one document, Cowork for folders and apps on your desktop, Claude Code when the output is files in a repo, a page, or a reproducible check."
-  - "Claude Code needs a paid plan and starts inside a folder; that folder is the boundary of what it can touch. Manual mode asks before every edit."
-  - "A CLAUDE.md for a content repo is a one-page brief: where posts live, frontmatter rules, banned words, and the rule that every statistic carries a source."
-  - "Skills are SKILL.md files Claude loads when a task matches. The same brand-voice or SEO-brief skill runs on claude.ai, in Cowork, and in Claude Code."
-  - "Research runs through MCP servers such as Firecrawl and Exa, one command each to add. Anthropic warns that servers fetching web content carry injection risk."
-  - "Anthropic's marketing plugin ships eight skills (draft-content, brand-review, seo-audit, email-sequence, and more) and installs with two commands."
-  - "Google says appropriate AI use is within its guidelines and that many pages made without adding value is scaled content abuse. The tool does not pick the side."
+  - "claude.ai for one document, unified Cowork (GA on Enterprise Oct 23 and Team Nov 12, 2026) for folders and business apps, Claude Code when the output is files in a repo, a landing page, or a reproducible check."
+  - "Claude Code needs a paid plan and starts inside a folder; keep Claude Code on v2.1.345+ ahead of Anthropic's Feb 16, 2027 server-side auto-mode safety checks."
+  - "A CLAUDE.md for a content repo is a one-page brief: where posts live, frontmatter rules, banned words, and the rule that every statistic carries a source URL."
+  - "Skills are portable SKILL.md files running unchanged on claude.ai, unified Cowork, and Claude Code—and MCP server Skills default on for Team/Enterprise on Jan 21, 2027."
+  - "Research runs through official hosted MCP servers such as Firecrawl and Exa (avoid random community npm wrappers after Dec 2026's 33 npm MCP typosquat packages, and isolate research folders against prompt injection)."
+  - "Anthropic's open-source marketing plugin ships eight skills (draft-content, brand-review, seo-audit, email-sequence, and more) and installs with two commands."
+  - "Google's AI guidance permits helpful AI-assisted content and penalizes scaled low-value output—and lower effort on Sonnet 5.6 protects your quota during bulk edits."
 sources:
   - title: "Claude Code overview"
     url: "https://code.claude.com/docs/en/overview"
@@ -101,9 +101,9 @@ The difference between the last two is what is left behind. Cowork returns docum
 
 ## Setup in plain language
 
-Two routes: the desktop app (download, sign in, click the Code tab) or the terminal (one install line, then type `claude` inside a folder). Both need a Pro, Max, Ultra, or Team subscription; the free plan does not include Claude Code. The current install commands are in [Installing Claude Code](/guides/getting-started/installing-claude-code) and this guide will not repeat them.
+Two routes: the desktop app (download, sign in, click the Code tab) or the terminal (one install line, then type `claude` inside a folder). Both need a Pro, Max, Ultra, Team, or Enterprise subscription; the free plan does not include Claude Code. The current install commands are in [Installing Claude Code](/guides/getting-started/installing-claude-code) and this guide will not repeat them.
 
-Two things matter more than the commands. You start Claude Code *inside a folder*, and that folder is the boundary of what it can see and change. Make one for your content, put your posts, exports, and style guide in it, and start there, never in your home directory. And in Manual mode it asks before every file edit and most commands; read the proposal before you press Enter. The permission tiers, the auto mode paid plans default to later, and the deny rules that hold regardless of what Claude decides are explained in the founders pillar, [Claude Code for Non-Developers](/guides/founders/claude-code-for-non-developers); read that section first.
+Three things matter more than the commands entering 2027 (checked December 31, 2026). First, you start Claude Code *inside a folder*, and that folder is the boundary of what it can see and change—create one for your content, exports, and style guide, never your home directory. Second, in Manual mode it asks before every file edit and most commands (and `v2.1.354` adds 1M-token context on **Claude Sonnet 5.6 and Opus 5.6** plus `sandbox.filesystem.ask`). Third, if you rely on auto mode, keep Claude Code updated to `v2.1.345+` ahead of Anthropic's **February 16, 2027** deadline requiring server-side safety checks. Permission tiers, auto mode, and hard deny rules are explained in plain language in [Claude Code for Non-Developers](/guides/founders/claude-code-for-non-developers); read that section first.
 
 > [!TIP]
 > Ask Claude to run `git init` in the folder on day one and commit after each task. Every edit becomes reversible, and the history doubles as a changelog for your editor.
@@ -205,7 +205,7 @@ model, recent changes, and a URL next to every claim. Mark anything
 you are inferring rather than reading as an inference.
 ```
 
-Anthropic's warning applies: "Verify you trust each server before connecting it. Servers that fetch external content can expose you to prompt injection risk." A scraped page can contain instructions aimed at the model; keep research sessions in a folder with nothing sensitive in it. [Exa vs Tavily](/guides/comparisons/exa-vs-tavily) compares the search servers if you want a second option.
+Anthropic's warning applies: "Verify you trust each server before connecting it. Servers that fetch external content can expose you to prompt injection risk." A scraped page can contain hidden instructions aimed at the model, so run web research inside a folder holding nothing sensitive. Also connect directly to **official hosted Streamable HTTP endpoints** like the two commands above rather than unverified community npm wrappers (npm pulled 33 MCP typosquat malware packages in December 2026), and expect occasional tool-schema updates as vendors ship (for example, Firecrawl `v3.47.0` revised `firecrawl_scrape`/`firecrawl_search` schemas and retired `firecrawl_agent` in late December 2026, while Exa updated `web_fetch_exa`). [Exa vs Tavily](/guides/comparisons/exa-vs-tavily) compares the search servers if you want a second option.
 
 ## The official marketing plugin
 
@@ -234,7 +234,7 @@ Claude Code is not a writing assistant in the sense [Jasper](/tools/jasper) and 
 
 ## Plans and usage
 
-There is no separate Claude Code fee; it is included with Pro, Max, Ultra, and Team, and Anthropic's support docs are explicit that "your usage of all different Claude product surfaces (claude.ai, Claude Code, Claude Desktop) counts towards the same usage limit." Two things marketers do burn that pool faster than chat: long sessions over many files, and connectors, which the same article calls "token-intensive." Which tier fits a solo content marketer, a small team, or an agency is in [Which Claude Plan Should a Marketer Pay For?](/guides/marketing/which-claude-plan-for-marketers); the figures live on the plans page it links to.
+There is no separate Claude Code fee; it is included with Pro, Max, Ultra, Team, and Enterprise, and Anthropic's support docs are explicit that "your usage of all different Claude product surfaces (claude.ai, Claude Code, Claude Desktop) counts towards the same usage limit." Three things marketers do burn that pool fastest entering 2027: long sessions over dozens of files, connectors and MCP servers (which inject tool definitions every turn), and leaving high reasoning effort on during bulk edits now that **Sonnet 5.6** and **Opus 5.6** keep adaptive thinking permanently enabled (Anthropic notes Sonnet 5.6 runs ~10% higher at default effort in Claude Code—dial effort to `low` for mechanical metadata or copy passes). For teams, also note that **MCP server Skills switch to default-on for Team and Enterprise on January 21, 2027**. Which tier fits a solo content marketer, a small team, or an agency is in [Which Claude Plan Should a Marketer Pay For in 2027?](/guides/marketing/which-claude-plan-for-marketers); the dollar figures and bundled API credit rules live on [Claude plans compared (2027)](/guides/getting-started/claude-plans-compared-2026).
 
 ## Where to go next
 

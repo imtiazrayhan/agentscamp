@@ -1,30 +1,30 @@
 ---
-title: "Claude Code vs OpenCode: First-Party vs Open Source (2026)"
-description: "Claude Code vs OpenCode compared: licence, models, auth and pricing paths, config files, MCP setup, local models, and where each one loses. Checked Nov 2026."
+title: "Claude Code vs OpenCode: First-Party vs Open Source (2027)"
+description: "Claude Code (v2.1.354, Claude 5.6) vs OpenCode 2 (v2.6.7, MIT, Rust/Rune UI) for 2027: models, pricing paths, MCP, local LLMs, sandboxing, and trade-offs."
 author: "Imtiaz Rayhan"
 date: 2026-06-11
-updated: 2026-11-27
-reviewed: 2026-11-27
+updated: "2026-12-31"
+reviewed: "2026-12-31"
 color: "green"
 topics: ["coding-languages", "workflow-prompting"]
 tags: ["comparison", "claude-code", "opencode", "open-source", "versus"]
 featured: false
-summary: "Pick Claude Code if you want Anthropic's models in the harness Anthropic builds for them and you already pay for a Claude plan. Pick OpenCode if you want an MIT-licensed agent that runs any of 200+ providers, a local Ollama model, or a ChatGPT or GitHub Copilot subscription you already have."
+summary: "Updated Dec 31, 2026 for 2027: pick Claude Code (v2.1.354, Opus/Sonnet 5.6) if you want Anthropic's own harness, hooks, MCP Skills, and Remote SSH on a Claude plan. Pick OpenCode 2 (v2.6.7, MIT, 233k+ stars, native Rust/Rune UI) for 200+ providers, auto-detected Ollama, bundled free starter models, or reusing ChatGPT/Copilot plans—noting V2 has no OS sandbox and dropped built-in LSP."
 keyTakeaways:
-  - "Claude Code is proprietary and needs a paid Claude plan, a Console account or a cloud provider; OpenCode is MIT-licensed, built by Anomaly, and starts on free models with no account."
-  - "OpenCode's catalog comes from Models.dev and covers 200+ providers, including a local Ollama server it detects on its own."
-  - "OpenCode has four ways to pay: your own API keys, sign-in with ChatGPT Plus/Pro or GitHub Copilot, pay-as-you-go OpenCode Console credits, or an OpenCode Go subscription."
-  - "Both read Markdown instruction files and speak MCP: `CLAUDE.md` and `.mcp.json` on one side, `AGENTS.md` and `opencode.jsonc` on the other."
-  - "Only OpenCode can keep prompts and code on your machine, by pairing it with a local model. Claude Code always calls a hosted Claude endpoint."
+  - "Claude Code (v2.1.354) is proprietary, runs Claude Opus 5.6 and Sonnet 5.6 (Dec 21, 2026; 1M context, always-on thinking), and requires a paid Claude plan, Console account, or cloud provider. OpenCode 2 (v2.6.7, MIT, 233k+ stars) starts on bundled free starter models with no account."
+  - "OpenCode 2's catalog comes from Models.dev and covers 200+ providers, auto-detects local Ollama (including Dec 2026's Apache-2.0 Meta Muse Glimmer 1.5), and supports Google's 30-day AI Ultra coding-agent pilot through January 9, 2027."
+  - "OpenCode 2 shipped v2.6.0 ('Goodbye Electron') on December 17, 2026—rewriting its Desktop and embedded Web UI onto native Rust + Rune (~40–90 MB UI memory), followed December 23 by a pure-Rust opencode-native terminal preview."
+  - "Two V2 caveats matter on large or sensitive repos: OpenCode 2 ships no built-in OS command sandbox, and V2 dropped V1's built-in LSP tools (pair it with Serena MCP or native compiler/lint commands)."
+  - "Both read Markdown instruction files and speak MCP: CLAUDE.md and .mcp.json on Claude Code; AGENTS.md and opencode.jsonc on OpenCode 2."
 faq:
-  - q: "Is OpenCode as good as Claude Code?"
-    a: "It depends on the model you connect. OpenCode is a harness, so results follow the model: with a frontier model through an API key it handles the same multi-file tasks, and with a small local model it will not. Neither vendor publishes a like-for-like benchmark of the two harnesses on the same model, so test both on one real task from your own backlog before deciding."
-  - q: "Can OpenCode use Claude models?"
-    a: "Yes. Anthropic is a built-in provider, and the configuration docs use `anthropic/claude-sonnet-5-5` as their example model. You connect with `/connect` and an Anthropic API key, and pay Anthropic per token. What you do not get is Claude Code's own extension surface, such as its hooks, subagents and plugin marketplace."
+  - q: "Is OpenCode 2 as good as Claude Code in 2027?"
+    a: "It depends on the model you connect and how much you rely on first-party harness features. With a frontier model over API, OpenCode 2 handles the same multi-file edits; with a small local model it will not. Claude Code still leads on built-in hooks, MCP Server Skills, opt-in OS sandboxing, Remote SSH GA, and Self-Hosted Agent Proxy, so test both on one real task from your backlog."
+  - q: "Can OpenCode 2 use Claude 5.6 models?"
+    a: "Yes. Anthropic is a built-in provider (for example anthropic/claude-sonnet-5-6 or anthropic/claude-opus-5-6) via /connect and an Anthropic API key, billed per token. What you do not get is Claude Code's own harness—such as its hooks, MCP Server Skills, opt-in /sandbox, or subscription usage pooling."
   - q: "Is OpenCode free?"
-    a: "The agent is free and MIT-licensed, and OpenCode's site says you can start on its free models with no account. Beyond that you pay whoever serves the model: a provider's API, a ChatGPT or Copilot subscription you sign in with, OpenCode Console credits, or an OpenCode Go plan. The current Go prices are on the OpenCode tool page."
-  - q: "What happened to OpenCode Zen?"
-    a: "The pay-as-you-go gateway is now documented as OpenCode Console: the old Zen docs URL loads a page titled \"Console models\", and the provider appears in `/connect` as the OpenCode pay-as-you-go provider. The idea is unchanged: a list of models the OpenCode team has tested, billed per request from prepaid credits."
+    a: "The agent is free and MIT-licensed, and OpenCode 2 bundles free starter models with no account required. Beyond that you pay whoever serves the model: a provider's API, a ChatGPT Plus/Pro or GitHub Copilot subscription you sign in with, OpenCode Console credits, or an OpenCode Go plan (plus local Ollama models at zero per-token cost)."
+  - q: "What happened to OpenCode Zen and V1 built-in LSP?"
+    a: "The pay-as-you-go gateway is now documented as OpenCode Console (prepaid credits across curated models). Separately, OpenCode 2 dropped V1's built-in LSP language servers and diagnostics—rely on your repo's lint/typecheck commands or attach Serena MCP for LSP symbol navigation."
 related: ["tool:claude-code", "tool:opencode", "guide:claude-code-vs-codex-cli", "guide:ai-coding-agents-cli-2026", "guide:claude-code-vs-cursor", "tool:ollama"]
 audience: ["developers"]
 sources:
@@ -60,24 +60,25 @@ Claude Code and OpenCode are both terminal coding agents that plan, edit files a
 - **You have a ChatGPT Plus/Pro or GitHub Copilot subscription and no API budget**: OpenCode, signed in with that subscription.
 - **Code and prompts must not leave your machine**: OpenCode with a local model. Claude Code cannot do this.
 
-## Side by side
+## Side by side (2027 — checked Dec 31, 2026)
 
-| | Claude Code | OpenCode |
+| | Claude Code (`v2.1.354`) | OpenCode 2 (`v2.6.7`) |
 | --- | --- | --- |
 | Maker | Anthropic | Anomaly |
 | Licence | Proprietary ("All rights reserved") | MIT |
-| Source code | Not published | Public on GitHub, about 229,000 stars as of November 2026 |
-| Models | Claude: Opus 5.5, Sonnet 5.5, Haiku 5.5, Fable 5.2 | 200+ providers through Models.dev, plus local models |
-| Free to start | No. The free claude.ai plan excludes Claude Code | Yes, on OpenCode's free models, no account needed |
-| Ways to pay | Pro, Max, Ultra, Team or Enterprise plan; Console API billing; Bedrock, Google Cloud, Foundry | Provider API keys; ChatGPT Plus/Pro or GitHub Copilot sign-in; OpenCode Console credits; OpenCode Go, Go Plus or Go Teams subscription |
-| Runs fully local | No | Yes, with Ollama or another local OpenAI-compatible server |
+| Source code | Not published | Public on GitHub, ~233,300+ stars (checked Dec 31, 2026) |
+| Models | Claude: **Opus 5.6**, **Sonnet 5.6** (1M), Haiku 5.5, Fable 5.2 | 200+ providers through Models.dev, plus local models |
+| Free to start | No. The free claude.ai plan excludes Claude Code | Yes, on OpenCode's bundled free starter models, no account needed |
+| Ways to pay | Pro ($20), Max ($100), Ultra ($200), Team/Ent; Console API; Bedrock, GCP, Foundry | Provider API keys; ChatGPT Plus/Pro or Copilot sign-in; Console credits; Go / Go Plus / Go Teams; Google AI Ultra pilot (to Jan 9, 2027) |
+| Runs fully local | No | Yes, with Ollama (`v0.40.25+` supports Muse Glimmer 1.5, Mistral 5, DeepSeek V4.1 Flash) or LM Studio |
+| Built-in OS sandbox | Opt-in `/sandbox` (Seatbelt / bubblewrap) | None built-in (wrap in Docker/microVM if untrusted) |
 | Instruction file | `CLAUDE.md` | `AGENTS.md`, plus an `instructions` list in config |
 | Config file | `settings.json`, `.mcp.json` | `opencode.jsonc` (or `.json`) |
 | Built-in agents | Main agent plus configurable subagents | `build` and `plan` (switch with Tab), plus a `general` subagent |
-| Extension points | MCP, subagents, hooks, skills, plugins | MCP, custom agents, commands, skills, plugins |
-| Surfaces | Terminal, VS Code, JetBrains, desktop app, web | Terminal, desktop app, web via `opencode pair` |
+| Extension points | MCP & MCP Skills, subagents, hooks, skills, plugins, Self-Hosted Proxy beta | MCP, custom agents, commands, skills, V2 plugins (pair with [Serena](/tools/serena) MCP for LSP) |
+| Surfaces | Terminal, VS Code, JetBrains, Remote SSH GA, desktop app, web/cloud | Terminal (`opencode-native` Rust preview), native Rust + Rune desktop app (`v2.6.0+`), mobile, web (`opencode pair`) |
 
-OpenCode also ships built-in LSP servers for common languages and feeds their diagnostics back to the agent. Its desktop app is labelled beta in the README as of November 2026.
+Two late-2026 architectural shifts are worth calling out directly. First, on December 17, 2026, **OpenCode `v2.6.0` ("Goodbye Electron")** replaced its Electron desktop shell with a native **Rust + Rune** Desktop and embedded Web UI (~40–90 MB UI memory, up to 40% smaller installers), followed December 23 by an experimental pure-Rust `opencode-native` terminal client. Second, unlike OpenCode V1, **OpenCode 2 dropped built-in LSP servers and diagnostics**—rely on your repo's lint/typecheck commands or attach [Serena](/tools/serena) MCP for language-server symbol navigation.
 
 ## Install and first run
 
@@ -109,7 +110,7 @@ OpenCode uses a `provider/model` reference in `opencode.jsonc`:
 ```jsonc
 {
   "$schema": "https://opencode.ai/config.json",
-  "model": "anthropic/claude-sonnet-5-5",
+  "model": "anthropic/claude-sonnet-5-6",
 }
 ```
 

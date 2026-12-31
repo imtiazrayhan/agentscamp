@@ -1,34 +1,40 @@
 ---
-title: "MCP Ecosystem Statistics 2026"
-description: "The Model Context Protocol by the numbers — SDK downloads, server counts across registries, governance facts, and growth since the Linux Foundation donation."
+title: "MCP Ecosystem Statistics (2027)"
+description: "The Model Context Protocol by the numbers entering 2027 — SDK downloads, registry & live-probe counts, AAIF governance, and Dec 2026 security telemetry."
+seoTitle: "MCP Ecosystem Statistics (2027): Downloads, Servers & Security"
+seoDescription: "Verified MCP ecosystem stats entering 2027: ~728M monthly SDK downloads, 121k+ cataloged servers, live probe health, AAIF governance & Dec 2026 security."
 author: "Imtiaz Rayhan"
 date: 2026-07-01
 freshness: "tier1"
-updated: 2026-11-27
-reviewed: 2026-11-27
+updated: "2026-12-31"
+reviewed: "2026-12-31"
 color: "green"
 topics: ["mcp", "architecture"]
 audience: ["developers", "ai-engineers"]
 tags: ["mcp", "statistics", "ecosystem", "data"]
 featured: false
-summary: "MCP's growth since the December 2025 Linux Foundation donation, updated November 2026: the official MCP Registry passed 65,000+ server listings (~32,650 distinct repos), core SDK downloads hit ~523M/month by September 2026 (~5x in nine months), Smithery shut down proxy hosting on October 31, 2026 to become a direct directory, and the AAIF reached 247 members. Every count dated and sourced."
+keywords: ["mcp ecosystem statistics", "mcp statistics 2027", "how many mcp servers", "mcp sdk downloads", "model context protocol adoption"]
+summary: "Updated Dec 31, 2026 for 2027: MCP crossed ~728M monthly core SDK downloads by late Nov 2026 (up from 97M at its Dec 2025 Linux Foundation donation) and 121,256 cataloged servers in Dec 27 telemetry (31,649 probed; 1,264 live monitored). Dec 2026 brought 33 pulled npm typosquats, Registry missing-npm holds (v1.8.42–v1.8.45), docker/mcp-gateway's archive, and TS 2.6 / Python 2.4 SDKs."
 keyTakeaways:
   - "At donation (December 9, 2025): 97M+ monthly SDK downloads and ~10,000 active servers — the official baseline numbers from Anthropic and the Linux Foundation."
-  - "By September 2026: the npm TypeScript SDK topped 204M monthly downloads (5x its December rate) and PyPI's mcp package added ~319M — matching the project's own citation of close to half a billion monthly downloads across Tier 1 SDKs."
-  - "By mid-November 2026: the official MCP Registry (registry.modelcontextprotocol.io) crossed 65,600–68,300 listings mapping to ~32,650 distinct code repositories, while third-party aggregators index 111,000+ entries — always cite the registry alongside the count."
-  - "Smithery shut down its managed proxy, Connect, and hosting on October 31, 2026 (post-Arcade.dev acquisition), shifting smithery.ai into a public non-proxied directory pointing to official vendor endpoints."
-  - "Governance is genuinely multi-vendor: the Agentic AI Foundation's eight Platinum members include Anthropic, OpenAI, Google, Microsoft, AWS, and Block, with total membership reaching 247 in August 2026 (up from 49 at launch)."
+  - "By late November 2026: npm's @modelcontextprotocol/sdk hit 387.5M monthly downloads and PyPI's mcp package hit 340.6M (~728M combined across the two core SDKs alone — ~7.5x the Dec 2025 all-SDK baseline)."
+  - "Catalog scale vs. live reality (Dec 27, 2026): the Official MCP Registry crossed 65,600–68,300 listings (~32,651 distinct repos) by mid-Nov 2026, while Axorail's Dec 27 telemetry catalogs 121,256 entries (31,649 probed; 1,264 monitored live endpoints: 493 passing, 768 auth-required, 3 failed; 321 weekly tool-list diffs)."
+  - "Supply-chain maturity became the Dec 2026 inflection point: npm pulled 33 MCP typosquat malware packages (19,197 raw pulls) on Dec 22, prompting Official MCP Registry v1.8.42–v1.8.45 automated missing-npm holds and GitHub numeric ID namespace binding."
+  - "Protocol and tooling milestones entering 2027: Streamable HTTP 2026-07-28 adoption across TS SDK 2.6.0, Python SDK 2.4.1 (dropping Python 3.10), Kotlin 0.17.0, and Ruby 1.15.0; Anthropic MCP Server Skills GA (default-on Team/Ent Jan 21, 2027); MCP Inspector v1 EOL Jan 1, 2027; and docker/mcp-gateway archived read-only Dec 17, 2026."
+  - "Governance is multi-vendor: the Agentic AI Foundation's eight Platinum members include Anthropic, OpenAI, Google, Microsoft, AWS, and Block, with total membership reaching 247 by August 2026 (up from 49 at launch)."
 faq:
-  - q: "How many MCP servers exist in 2026?"
-    a: "As of mid-November 2026, the official MCP Registry (registry.modelcontextprotocol.io) tracks roughly 65,600 to 68,300 server listings — mapping down to ~32,651 distinct repositories because publishers submit multiple package variants — while broad community aggregators index 111,000+ entries. Compare that with our September 1 snapshot (Smithery 11,245; PulseMCP 21,982) and the December 2025 donation baseline (~10,000). Always name the registry; curation bars differ by 3x."
+  - q: "How many MCP servers exist entering 2027?"
+    a: "It depends on whether you count raw listings, distinct repos, or live reachable servers. By mid-November 2026, the Official MCP Registry (registry.modelcontextprotocol.io) held ~65,600–68,300 listings mapping to ~32,651 distinct repositories. By December 27, 2026, cross-platform catalogs like Axorail indexed 121,256 entries (31,649 probed), with 1,264 actively monitored live HTTP endpoints (493 passing, 768 auth-required, 3 failed). Always name the registry and snapshot date."
   - q: "How fast is MCP growing?"
-    a: "The cleanest series is SDK downloads: at donation (December 2025) the project cited 97M monthly across SDKs; by September 2026 the npm TypeScript SDK alone ran ~204M/month (vs 38.5M in December) and PyPI's mcp package ~319M/month — roughly 5x in nine months, measured directly from registry APIs. Registry publication velocity spiked to 16,000+ new listings per month in October–November 2026."
+    a: "The cleanest series is core SDK downloads from registry APIs: from 97M monthly across all SDKs at donation (Dec 2025), npm @modelcontextprotocol/sdk + PyPI mcp climbed to ~523M/month by Sep 1, 2026 and ~728M/month by Nov 27, 2026 (387.5M npm + 340.6M PyPI) — roughly 7.5x in under a year."
+  - q: "What major ecosystem and security shifts hit MCP in late December 2026?"
+    a: "Four operational shifts define early 2027: (1) npm removed 33 MCP typosquat malware packages (19,197 raw pulls) on Dec 22 while Official MCP Registry v1.8.42–v1.8.45 rolled out missing-npm holds and GitHub numeric ID binding; (2) Docker archived docker/mcp-gateway read-only on Dec 17 at v0.44.3; (3) Python SDK 2.4.0/2.4.1 dropped Python 3.10 (creating silent upgrade traps on mcp-server-git and Logfire); and (4) MCP Inspector v1 hits security EOL on January 1, 2027."
   - q: "Who controls MCP now?"
-    a: "The Agentic AI Foundation under the Linux Foundation, since December 9, 2025 — co-founded by Anthropic (donating MCP), Block (goose), and OpenAI (AGENTS.md), with AWS, Bloomberg, Cloudflare, Google, and Microsoft completing the founding eight, plus 41 gold/silver members at launch (Cisco to Hugging Face), a roster since grown to 247 (August 2026). Anthropic stated maintainers and governance processes carried over unchanged."
+    a: "The Agentic AI Foundation under the Linux Foundation, since December 9, 2025 — co-founded by Anthropic (donating MCP), Block (goose), and OpenAI (AGENTS.md), with AWS, Bloomberg, Cloudflare, Google, and Microsoft completing the founding eight, plus 247 total members by August 2026. Anthropic stated maintainers and governance processes carried over unchanged."
 related: ["glossary:model-context-protocol", "guide:best-mcp-servers-2026", "guide:mcp-server-token-overhead-benchmark", "guide:mcp-vs-a2a", "guide:claude-code-mcp-setup", "guide:govern-mcp-servers", "guide:ai-coding-statistics-2026", "tool:smithery"]
 ---
 
-MCP went from Anthropic side-project (November 2024) to Linux Foundation standard (December 2025) to — by late 2026 — infrastructure whose download counts and registry velocity resemble a major package ecosystem. The numbers below are **dated to each measurement snapshot (last reviewed November 25, 2026)** and refreshed on a cadence; circulating figures we couldn't trace are omitted.
+MCP went from Anthropic side-project (November 2024) to Linux Foundation standard (December 2025) to — entering 2027 — core agent infrastructure whose download counts, registry churn, and supply-chain attacks look like a major package ecosystem. Every figure below is **dated to its exact measurement snapshot (last reviewed December 31, 2026)**; circulating numbers we could not trace to primary APIs or advisories are omitted.
 
 ## The baseline: donation day (December 9, 2025)
 
@@ -61,9 +67,18 @@ Roughly a **5x rise in nine months** on the cleanest comparable series — and s
 | Official MCP Registry (`registry.modelcontextprotocol.io`) | **~65,600–68,300 listings** (~32,651 distinct repos, mid-Nov 2026) | Official open registry; >16,000 new listings/month in Oct–Nov 2026 (~91% single-server publishers) |
 | PulseMCP | **21,982** (Sep 1, 2026) | Broad daily-updated tracker |
 | [Smithery](/tools/smithery) | **11,245** (Sep 1, 2026; hosting shut down Oct 31, 2026) | Formerly proxied registry; transitioned to non-proxied direct-endpoint directory post-Arcade.dev acquisition |
-| Community aggregators (e.g. Glama / mcp.so) | **~23,000** (mcp.so, Jul 1) to **111,000+** (broad cross-platform indexes, Nov 2026) | Broadest uncurated / fork-inclusive crawls |
+| Community aggregators (e.g. Glama / mcp.so / Axorail) | **~23,000** (mcp.so, Jul 1) to **111,000+** (Nov 2026) and **121,256 cataloged** (Axorail `mcp-sync`, Dec 27, 2026) | Broadest cross-platform crawls; Axorail probed `31,649` entries and actively monitored `1,264` live servers (`493` passing, `768` auth-required, `3` failed) with `321` weekly tool-list diffs in Week 52 (up from `79` in Week 51) |
 
-The spread is the lesson: "how many MCP servers exist" has no single answer — raw listings vs distinct repositories vs curated entries diverge by 2–3x — so any citation should name its registry and date. What the spread agrees on: supply outgrew discovery, which is why [the shortlist](/guides/mcp/best-mcp-servers-2026) matters more than the catalog, [token-overhead discipline](/guides/mcp/mcp-server-token-overhead-benchmark) matters before connecting a server, and [governance](/guides/mcp/govern-mcp-servers) became its own discipline.
+The spread is the lesson: "how many MCP servers exist" has no single answer — raw listings vs distinct repositories vs live reachable endpoints diverge wildly — so any citation should name its registry and date. What the live `mcp-sync` diff rate (`321` tool-list schema changes in a single week) makes equally clear is that **MCP endpoints mutate continuously**, which is why [the shortlist](/guides/mcp/best-mcp-servers-2026) matters more than the catalog, [token-overhead discipline](/guides/mcp/mcp-server-token-overhead-benchmark) matters before connecting a server, and [governance](/guides/mcp/govern-mcp-servers) became its own discipline.
+
+## Late-December 2026 security, SDK, and infrastructure signals
+
+The final three weeks of 2026 marked MCP's transition from unchecked growth to operational hardening:
+
+- **Supply-chain attacks and registry hardening:** On December 22, 2026, npm removed **33 MCP typosquat malware packages** live since Dec 8 (`19,197` raw pulls; `25` squatting `@modelcontextprotcol/*`, six targeting `chrome-devtools-mcp`, two transposing `mcp-remote`/`mcp-handler`). The same week, Official MCP Registry **`v1.8.42`–`v1.8.45`** activated live missing-npm holds, added numeric GitHub ID binding for `io.github.*` namespaces (`migration 028`), and previewed Docker Hub/GHCR OCI tag checks.
+- **SDK 2.x wave on protocol `2026-07-28`:** **TypeScript SDK `v2.6.0`** (Dec 17) shipped experimental Events (SEP-3415), pollable Tasks, and Skills extensions; **Python SDK `v2.4.0`/`v2.4.1`** (Dec 19–25) shipped a built-in OAuth client and provisional `mcp[skills]` while dropping Python `3.10` (triggering silent pin traps on `mcp-server-git` and Logfire); **Kotlin SDK `0.17.0`** added stateless `2026-07-28`; and **Ruby SDK `v1.15.0`** shipped Server Cards (`SEP-2127`). Meanwhile, **MCP Inspector `v1` reaches security EOL on January 1, 2027** (`v2.21.0+` required).
+- **Anthropic MCP Server Skills GA:** Promoted to GA in mid-December 2026 and switching to **default-on for Team and Enterprise on January 21, 2027**.
+- **Gateway churn:** Docker archived **`docker/mcp-gateway` read-only on December 17, 2026** (frozen at `v0.44.3` with 198 open issues/PRs and no named successor), while **ToolHive `v0.82.0`** (Apple Linux microVMs + Cedar authz) and **Langfuse MCP Gateway (`v4.102+`)** stepped into the gap alongside patched **LiteLLM `v1.115.1+`**, **Bifrost**, and **IBM ContextForge `v1.1.4`** (post-11 CVEs).
 
 ## Ecosystem signals
 

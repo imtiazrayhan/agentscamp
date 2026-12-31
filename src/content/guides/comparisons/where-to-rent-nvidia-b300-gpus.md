@@ -1,20 +1,20 @@
 ---
-title: "Where to Rent NVIDIA B300 GPUs in 2026: Cloud Providers, Pricing & Availability"
-seoTitle: "Where to Rent NVIDIA B300 GPUs (2026): Pricing & Cloud Guide"
-description: "Compare 14 clouds renting NVIDIA B300 and GB300 GPUs, including fal from $5.99/GPU-hr on committed reservations, by reserved, on-demand and spot price."
-seoDescription: "Rent NVIDIA B300 GPUs: compare fal (as low as $5.99/hr committed, $12.99 list), Modal, RunPod, AWS and 10 more on reserved, on-demand and spot pricing."
+title: "Where to Rent NVIDIA B300 GPUs in 2027: Cloud Providers, Pricing & Availability"
+seoTitle: "Where to Rent NVIDIA B300 GPUs (2027): Pricing & Cloud Guide"
+description: "Compare 14 clouds renting NVIDIA B300 and GB300 GPUs for 2027, including fal from $5.99/GPU-hr committed, Modal, RunPod, AWS & OCI—verified Dec 21, 2026."
+seoDescription: "Rent NVIDIA B300 GPUs in 2027: compare fal (from $5.99/hr committed, $12.99 list), Modal, RunPod, AWS & 10 more on reserved, on-demand & spot rates."
 author: "Imtiaz Rayhan"
 date: "2026-12-13"
-updated: "2026-12-21"
-reviewed: "2026-12-21"
+updated: "2026-12-31"
+reviewed: "2026-12-31"
 color: "green"
 depth: cornerstone
 topics: ["mlops-ai-infra", "devops-infra"]
 audience: ["ai-engineers", "devops", "developers"]
 tags: ["nvidia-b300", "gb300", "blackwell-ultra", "gpu-cloud", "inference", "comparison", "fal"]
 featured: false
-keywords: ["where to rent nvidia b300", "nvidia b300 cloud pricing", "rent gb300 nvl72", "hgx b300 providers", "reserve nvidia b300", "b300 reserved pricing", "b300 vs b200 inference", "fal b300 serverless", "modal b300", "oci b300"]
-summary: "For production B300 inference, fal pairs reserved GPUs with serverless bursting, as low as $5.99/GPU-hr on a committed contract ($12.99 list). If you need a B300 today without a contract, Prime Intellect ($6.64), Modal ($8.99) and RunPod ($9.29) are self-serve. Prices for all 14 clouds were checked on December 21, 2026."
+keywords: ["where to rent nvidia b300", "nvidia b300 cloud pricing 2027", "rent gb300 nvl72", "hgx b300 providers", "reserve nvidia b300", "b300 reserved pricing", "b300 vs b200 inference", "fal b300 serverless", "modal b300", "oci b300"]
+summary: "Updated Dec 31, 2026 for 2027 (rates verified Dec 21, 2026): for production B300 inference, fal pairs reserved GPUs (from $5.99/GPU-hr committed; $12.99 list) with serverless bursting. For no-contract self-serve, start with Prime Intellect ($6.64), Modal ($8.99), or RunPod ($9.29). Late-Dec 1M MoEs and vLLM v0.36.0's hybrid NVFP4/FP8 KV cache sharpen B300/GB300 fit."
 keyTakeaways:
   - "For production inference with steady traffic plus spikes, fal combines an always-warm reserved B300 baseline with per-second burst runners. Committed rates go as low as $5.99/GPU-hr, about 54% under its $12.99 list price. You arrange it through fal's team, and fal does not publish the term or volume behind that rate."
   - "Without a contract, B300 list prices as of December 2026 start at $6.64/GPU-hr (Prime Intellect), $8.99 (Modal serverless, plus CPU/RAM) and $9.29 (RunPod Pods), and reach $17.80 on AWS in standard US regions and $18.80 on CoreWeave."
@@ -22,7 +22,7 @@ keyTakeaways:
   - "Only rent B300 over B200 when you need its extra ~263–279 GB usable HBM3e, 1.5x dense NVFP4 compute, 2x softmax attention throughput, or 800 Gb/s ConnectX-8 networking — FP8, BF16, and HBM3e bandwidth (8 TB/s) are unchanged, while INT8 drops 24x and FP64 drops roughly 30x."
   - "Separate HGX B300 (standard x86_64 host, 1x–8x GPU allocations, 2.1 TB node HBM3e) from GB300 NVL72 (Arm64 Grace CPUs, 4-GPU trays up to 72-GPU 20 TB HBM3e liquid-cooled NVLink 5 racks) before shortlisting providers."
   - "Most providers gate GB300 NVL72 behind custom quotes, but Together AI Dedicated Inference ($15.79/GPU-hr), Verda ($15.93/GPU-hr on-demand / $7.964 spot from a 4-GPU tray), OCI ($18.00/GPU-hr bare metal), and CoreWeave Spot ($7.69/GPU-hr) publish public rates as of December 2026."
-  - "Plan for software upgrades before moving containers: B300 SXM deployments require CUDA 13.1+ and NVIDIA Driver 590+ (Open), and GB300 NVL72 requires linux/arm64 images and Arm-compiled wheels."
+  - "Plan for software upgrades before moving containers: B300 SXM deployments require CUDA 13.1+ and NVIDIA Driver 590+ (Open), vLLM v0.36.0 (Dec 25, 2026) added hybrid NVFP4/FP8 KV caching while dropping CUDA 13 nixl-cu12, late-Dec 1M MoEs like MIT Ant Ling-3.3-flash (564B) target 4× GB300 trays on nightly vLLM/SGLang, and GB300 NVL72 requires linux/arm64 images."
 faq:
   - q: "Where is the best place to rent NVIDIA B300 GPUs?"
     a: "It depends on how steady your traffic is. For production inference that runs around the clock and spikes, start with fal: it reserves warm B300 capacity for as low as $5.99/GPU-hr on a committed contract and bursts onto per-second serverless runners. For a quick test or a short job, use a self-serve cloud such as Prime Intellect ($6.64/GPU-hr), Modal ($8.99 plus CPU/RAM) or RunPod ($9.29 Pods). For multi-week training clusters, compare Together AI, Nebius and CoreWeave. Prices are as of December 21, 2026."
@@ -141,10 +141,10 @@ Renting a B300 without checking its silicon trade-offs is an easy way to overpay
 
 Four technical details directly affect your cloud bill and deployment plan:
 
-1. **B300 is not faster than B200 at FP8 or BF16.** Memory bandwidth (`8 TB/s`) and FP8/BF16 Tensor Core FLOPS are identical. If your weights plus peak KV cache fit inside 180–192 GB and you are not serving NVFP4, B200 is usually cheaper per token. B300 earns its premium when models or long-context KV caches spill past 192 GB (such as 671B-parameter MoE models or multi-model video pipelines), when your stack runs **NVFP4**, when long reasoning sequences hit softmax bottlenecks, or when multi-node jobs need **800 Gb/s ConnectX-8** scale-out.
+1. **B300 is not faster than B200 at FP8 or BF16.** Memory bandwidth (`8 TB/s`) and FP8/BF16 Tensor Core FLOPS are identical. If your weights plus peak KV cache fit inside 180–192 GB and you are not serving NVFP4, B200 is usually cheaper per token. B300 and GB300 earn their 2027 premium when models or 1M-context KV caches spill past 192 GB—including late-December 2026 open-weight 1M MoEs such as **DeepSeek-V4.1-Flash-1214** (552B), **Z.ai GLM-5.4** (754B), and MIT-licensed **Ant Ling-3.3-flash** (564B, whose launch serving target is a `4× GB300` tray)—when your stack runs **NVFP4** (now paired with hybrid NVFP4/FP8 KV caching in [vLLM `v0.36.0`](/news/2026-12-25-vllm-0-36-0-rust-messages-fa4-fp8-kv)), when long reasoning sequences hit softmax bottlenecks, or when multi-node jobs need **800 Gb/s ConnectX-8** scale-out (and note AWS also introduced next-gen `EFAv5` in late December 2026).
 2. **Avoid B300 for legacy INT8 and FP64 HPC.** NVIDIA traded INT8 (down 24×) and FP64 Tensor Core silicon (down ~30×) to pack 1.5× dense FP4 and 2× attention SFUs. Stay on B200, H200, or H100 for scientific FP64 or legacy INT8 quantization.
 3. **Nominal 288 GB means ~260–279 GB usable in practice.** Live cloud SKUs expose 260–270 GB per GPU on HGX B300 nodes (for example, 263 GB on OCI, 268 GB on AWS and Verda, and 270 GB on Nebius and CoreWeave) and 278–279 GB per GPU on GB300 NVL72 trays.
-4. **Software and host architecture matter.** B300 SXM requires **CUDA 13.1+ and NVIDIA Driver 590+ (Open)**, so older CUDA 12 containers will fail until rebuilt. And while **HGX B300** runs on standard `x86_64` hosts (1× to 8× GPU allocations), **GB300 NVL72** runs on **Arm64 Grace CPUs**, requiring `linux/arm64` images and Arm-compiled wheels for vLLM, SGLang, and Triton (see our [disaggregated prefill/decode guide](/guides/mlops/disaggregated-prefill-decode-kv-cache-routing) for why 72-GPU NVLink domains matter for wide expert parallelism).
+4. **Software and host architecture matter.** B300 SXM requires **CUDA 13.1+ and NVIDIA Driver 590+ (Open)**, so older CUDA 12 containers will fail until rebuilt (and note [vLLM `v0.36.0`](/news/2026-12-25-vllm-0-36-0-rust-messages-fa4-fp8-kv) dropped CUDA 13 `nixl-cu12` support while still requiring nightly containers for late-Dec 1M MoEs like GLM-5.4 and Ling-3.3-flash). And while **HGX B300** runs on standard `x86_64` hosts (1× to 8× GPU allocations), **GB300 NVL72** runs on **Arm64 Grace CPUs**, requiring `linux/arm64` images and Arm-compiled wheels for vLLM, SGLang, and Triton (see our [disaggregated prefill/decode guide](/guides/mlops/disaggregated-prefill-decode-kv-cache-routing) for why 72-GPU NVLink domains matter for wide expert parallelism).
 
 ## Master comparison: NVIDIA B300 & GB300 cloud providers (December 2026)
 

@@ -1,32 +1,32 @@
 ---
-title: "Claude vs ChatGPT for Writing and Marketing Copy"
-description: "Claude vs ChatGPT for writing, compared on voice control, document creation, research grounding, collaboration, brand-voice enforcement, and agentic work."
-seoTitle: "Claude vs ChatGPT for Writing and Marketing Copy (2026)"
-seoDescription: "Claude vs ChatGPT for marketing copy in 2026: Projects vs Projects, skills vs GPTs, document skills vs Work mode, Cowork vs Work, and which to pick per job."
+title: "Claude vs ChatGPT for Writing and Marketing Copy (2027)"
+description: "Claude (Opus/Sonnet 5.6) vs ChatGPT (GPT-6.3 Astra) for writing in 2027: voice skills vs plugins after Dec 2026 GPT retirement, docs, Cowork vs Work, and fit."
+seoTitle: "Claude vs ChatGPT for Writing and Marketing Copy (2027)"
+seoDescription: "Claude 5.6 vs ChatGPT (GPT-6.3 Astra) for marketing copy in 2027: Projects, portable SKILL.md workflows vs plugins, document skills vs Work mode, and verdicts."
 author: "Imtiaz Rayhan"
 date: 2026-09-10
-updated: 2026-11-27
-reviewed: 2026-11-27
+updated: "2026-12-31"
+reviewed: "2026-12-31"
 color: "green"
 depth: standard
 topics: ["ai-at-work", "workflow-prompting"]
 audience: ["marketers"]
 tags: ["comparison", "versus", "claude", "chatgpt", "writing"]
 featured: false
-keywords: ["claude vs chatgpt for writing", "claude vs chatgpt marketing", "claude or chatgpt copywriting", "claude skills vs gpts", "cowork vs chatgpt work"]
-summary: "Verdict first: Claude for long-form writing where the voice has to hold, finished documents, and delegated multi-file work in Cowork; ChatGPT for volume and variety in short copy, images in the same chat, and teams already on it. Both have Projects. The real differences are skills vs GPTs, document skills vs Work mode, and brand-voice enforcement."
+keywords: ["claude vs chatgpt for writing", "claude vs chatgpt marketing", "claude or chatgpt copywriting 2027", "claude skills vs chatgpt plugins", "cowork vs chatgpt work"]
+summary: "Updated Dec 31, 2026 for 2027: Claude (upgraded Dec 21 to Opus/Sonnet 5.6, Sonnet 5.6 default on Free) leads for long-form brand voice, finished .docx/.pptx files, and Cowork folder workflows; ChatGPT (upgraded Dec 11 to GPT-6.3 Astra + Images 2.6, with skill-backed plugins replacing retired custom GPTs) leads for short-copy variety and images in one chat."
 keyTakeaways:
-  - "Both have Projects with files and instructions (Claude's on every plan per the help center; ChatGPT's add project-only memory). Neither is the differentiator."
-  - "Voice control: Claude skills are portable folders that apply in chat, Cowork, and Office add-ins on any plan; custom GPTs live in ChatGPT, are paid to build, and retire on December 11, 2026 in favor of plugins."
-  - "Documents: Claude's document skills produce a real .docx, .pptx, .xlsx, or PDF via code execution; ChatGPT Work returns files on paid plans above Go."
+  - "December 2026 upgraded both engines—Claude Opus/Sonnet 5.6 (Dec 21, Sonnet 5.6 default on Free) and ChatGPT on GPT-6.3 Astra (Dec 11, tripled Plus/Pro/Business limits) alongside ChatGPT Images 2.6—without changing the system-level split."
+  - "Both have Projects with files and instructions (Claude's capped at 5 on Free; ChatGPT's add project-only memory). Neither is the differentiator."
+  - "Voice control converged on SKILL.md: Claude skills apply in chat, Cowork, and Office add-ins on any plan; OpenAI retired standard custom GPTs on December 11, 2026 (FedRAMP/deferred Enterprise close Feb 28, 2027), replacing them with skill-backed ChatGPT plugins."
+  - "Documents: Claude's document skills produce a real .docx, .pptx, .xlsx, or PDF via code execution (including on Free); ChatGPT Work returns files on paid plans above Go."
   - "Research grounding: both search the web; Claude reaches your files via MCP connectors, ChatGPT via plugins and a browser. Perplexity beats both on citations."
-  - "Agentic work: Cowork works in a folder you point it at, with permission modes and schedules; ChatGPT Work runs in managed cloud or locally on desktop."
-  - "Pick Claude when the voice matters more than the variety; pick ChatGPT when the reverse is true. Many teams run both and let the job decide."
+  - "Pick Claude when voice consistency and finished files matter most; pick ChatGPT when short-copy volume, inline images, or governed Workspace Agents win. Many teams run both."
 faq:
-  - q: "Is Claude or ChatGPT better for writing marketing copy?"
-    a: "Claude for long-form and anything where a house voice has to hold across many pieces, because skills and Projects give you more voice control on every plan. ChatGPT for short copy at volume, where you want twenty variants and an image in the same chat. On raw prose quality they are close; the difference is the system around the model."
-  - q: "What is the difference between Claude skills and custom GPTs?"
-    a: "A skill is a folder of instructions that loads into whatever Claude session you are already in when the task matches; it works on every Claude plan, in Cowork, and in the Office add-ins, and the same format runs in other tools. A custom GPT is a packaged chatbot you visit inside ChatGPT; creating one needs a paid plan, and OpenAI has scheduled custom GPTs to retire on December 11, 2026, with creators migrating them to plugins. Skills compose (several active at once); GPTs silo (one per conversation)."
+  - q: "Is Claude or ChatGPT better for writing marketing copy in 2027?"
+    a: "Claude (now on Sonnet 5.6 / Opus 5.6) for long-form and anything where a house voice has to hold across many pieces, because Projects and portable SKILL.md folders work across every tier. ChatGPT (now on GPT-6.3 Astra plus ChatGPT Images 2.6) for short copy at volume, where you want twenty variants and an image in the same chat. On raw prose quality they are close; the workflow system decides."
+  - q: "What is the difference between Claude skills and ChatGPT plugins (after custom GPTs retired)?"
+    a: "Standard custom GPTs retired on December 11, 2026 (only FedRAMP and approved Enterprise deferrals run until February 28, 2027), and OpenAI migrated workflows into plugins built on the same open SKILL.md folder standard Claude uses. Both now let multiple skills load inside one conversation—while Claude Skills still lead on free-tier ZIP uploads, direct /v1/skills API access, and native execution inside Microsoft 365 add-ins."
   - q: "Can both produce a finished Word document or slide deck?"
     a: "Yes. Claude's document skills build real .docx, .pptx, .xlsx, and PDF files through code execution and are on by default when code execution is enabled. ChatGPT Work creates and edits documents, spreadsheets, and presentations, accepts .docx, .xlsx, and .pptx as inputs, and supports templates; OpenAI lists it as rolling out to paid plans, excluding Free and Go."
   - q: "How do Cowork and ChatGPT Work compare?"
@@ -65,17 +65,18 @@ Claude for writing where the voice has to hold across many pieces, for finished 
 - **A task across a folder of files**: Claude Cowork, on a paid plan. ChatGPT Work is the counterpart, also paid.
 - **Both**: common, and not wasteful if the two jobs above are both yours.
 
-## Dimension by dimension
+## Dimension by dimension (2027 — checked Dec 31, 2026)
 
-| | [Claude](/tools/claude) | [ChatGPT](/tools/chatgpt) |
+| | [Claude](/tools/claude) (`Opus/Sonnet 5.6`) | [ChatGPT](/tools/chatgpt) (`GPT-6.3 Astra`) |
 | --- | --- | --- |
 | Context per initiative | Projects: files, instructions, project memory (five on Free per help center) | Projects: files, instructions, project-only memory |
-| Reusable voice or format | Skills (uploadable folders, any plan) | Custom GPTs (paid to build; retiring Dec 11, 2026, replaced by plugins), memory |
-| Finished documents | Document skills: `.docx`, `.pptx`, `.xlsx`, PDF | Work mode: documents, decks, spreadsheets (paid, above Go) |
-| Inside Office | Claude for Word, PowerPoint, Excel, Outlook add-ins (paid plans) | ChatGPT for PowerPoint and Excel add-ins |
+| Reusable voice or format | Skills (`SKILL.md` folders, any plan, + MCP Server Skills) | Skill-backed Plugins & memory (standard custom GPTs retired Dec 11, 2026) |
+| Finished documents | Document skills: `.docx`, `.pptx`, `.xlsx`, PDF (including Free) | Work mode: documents, decks, spreadsheets (paid, above Go) |
+| Visual assets | Artifacts, Claude Design (folded into chat Dec 14, 2026) | ChatGPT Images 2.6 (persistent references, animated GIFs) in the same thread |
+| Inside Office | Claude for Word, PowerPoint, Excel, Outlook add-ins (paid plans) | ChatGPT for PowerPoint, Excel, and Google Sheets |
 | Research grounding | Web search, MCP connectors, Cowork browser | Web search, built-in browser, plugins |
 | Team sharing | Team and Enterprise share Projects with view or edit rights | Business and Enterprise workspaces, Workspace Agents |
-| Agentic work | Cowork: folder or cloud session, permission modes, schedules | Work: managed cloud or local desktop, scheduled tasks |
+| Agentic work | Cowork (unified in chat): folder or cloud session, permission modes, schedules | Work: managed cloud or local desktop, scheduled tasks |
 
 ## Long-form quality and voice control
 
@@ -83,7 +84,7 @@ Both tools give you a Project: a workspace with uploaded files, custom instructi
 
 For shared files, project instructions, and checking what teammates can access, use the [ChatGPT Projects vs Claude Projects team guide](/guides/comparisons/chatgpt-projects-vs-claude-projects).
 
-The difference is what sits above the Project. Claude has skills: a folder with a SKILL.md you upload as a ZIP on any plan, which Claude applies automatically when the task matches, in chat, in Cowork, and in the Microsoft 365 add-ins. ChatGPT has custom GPTs: a packaged assistant with instructions, files, and optional actions that lives inside ChatGPT and needs a paid plan to build. OpenAI's help center says custom GPTs "are scheduled to retire on Dec 11, 2026" and that creators can migrate them to plugins, so do not start a new voice setup on a GPT today. Skills compose, so a voice skill and a format skill can both fire on one draft; a conversation happens inside one GPT. [Claude Skills vs custom GPTs](/guides/comparisons/claude-skills-vs-custom-gpts) goes row by row.
+The difference is what sits above the Project. Claude has skills: a folder with a `SKILL.md` you upload as a ZIP on any plan, which Claude applies automatically when the task matches—in chat, in Cowork, and in the Microsoft 365 add-ins. On ChatGPT, OpenAI **retired standard custom GPTs on December 11, 2026** (leaving only FedRAMP and approved Enterprise deferrals open until February 28, 2027) and moved reusable workflows into **plugins built on the exact same open `SKILL.md` standard**. That makes authoring a plain-text `SKILL.md` folder in git the smartest 2027 move: it composes cleanly across both assistants rather than locking your brand voice inside one UI. [Claude Skills vs Custom GPTs (2027)](/guides/comparisons/claude-skills-vs-custom-gpts) walks through the post-retirement map row by row.
 
 ## Document creation
 
@@ -101,7 +102,7 @@ Claude's Team and Enterprise plans share Projects with specific people or the wh
 
 ## Brand-voice enforcement
 
-This is the row that decides most marketing purchases. On Claude, build a [brand-voice profiler](/skills/marketing/brand-voice-profiler) skill from your best pieces once, upload it, and every draft in chat, Cowork, and Word inherits the voice; the [brand voice](/glossary/brand-voice) entry explains why the skill format holds up where instruction paragraphs drift. On ChatGPT, the equivalent is a GPT with the voice in its instructions plus project instructions, which works well inside ChatGPT and nowhere else. [Brand voice with Claude skills](/guides/marketing/brand-voice-with-claude-skills) is the step-by-step. Verdict: Claude, by portability.
+This is the row that decides most marketing purchases. On Claude, build a [brand-voice profiler](/skills/marketing/brand-voice-profiler) skill from your best pieces once, upload it, and every draft in chat, Cowork, and Word inherits the voice; the [brand voice](/glossary/brand-voice) entry explains why the skill format holds up where instruction paragraphs drift. On ChatGPT, packaging that same `SKILL.md` inside a private plugin plus Project instructions now replaces legacy custom GPTs—still leaving Claude with an edge on free-tier ZIP uploads, direct `/v1/skills` API containers, and native Microsoft Word add-in execution. [Brand voice with Claude skills](/guides/marketing/brand-voice-with-claude-skills) is the step-by-step. Verdict: Claude, by portability and Office integration.
 
 ## Agentic work: Cowork vs Work
 

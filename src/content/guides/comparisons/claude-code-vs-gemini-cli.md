@@ -1,31 +1,31 @@
 ---
-title: "Claude Code vs Gemini CLI: Which Terminal Agent (2026)"
-description: "Claude Code vs Gemini CLI vs Antigravity CLI: who can still use each one, install commands, MCP config, models and the free tier, checked in November 2026."
+title: "Claude Code vs Gemini CLI: Which Terminal Agent (2027)"
+description: "Claude Code (Claude 5.6) vs Gemini CLI (v0.74.0) vs Antigravity CLI (Gemini Helium) for 2027: who can use each, install commands, MCP config, and free tiers."
 author: "Imtiaz Rayhan"
 date: 2026-06-17
-updated: 2026-11-27
-reviewed: 2026-11-27
+updated: "2026-12-31"
+reviewed: "2026-12-31"
 color: "green"
 topics: ["ai-agents-systems"]
 tags: ["comparison", "versus", "claude-code", "gemini-cli", "antigravity-cli", "cli-agents"]
 featured: false
-seoTitle: "Claude Code vs Gemini CLI vs Antigravity CLI (2026)"
-summary: "For individuals the real choice is now Claude Code or Antigravity CLI. Gemini CLI stopped serving free and Google AI Pro/Ultra accounts on June 18, 2026 and is maintained for Gemini Code Assist enterprise licences. Claude Code needs a paid plan; Antigravity CLI has a free tier but is closed source."
+seoTitle: "Claude Code vs Gemini CLI vs Antigravity CLI (2027)"
+summary: "Updated Dec 31, 2026 for 2027: for individuals the real choice is Claude Code (v2.1.354, Opus/Sonnet 5.6) or Google's Antigravity CLI (now with Gemini Helium and Agent Plugins 1.1 hooks). Gemini CLI (v0.74.0, Apache-2.0) dropped consumer tiers June 18, 2026 and serves enterprise Code Assist and paid API/Vertex keys."
 keyTakeaways:
-  - "Gemini CLI is still open source (Apache-2.0, TypeScript) and still shipping releases, but Google's README now scopes it to Gemini Code Assist Standard/Enterprise licences plus legacy paid API and Vertex keys."
-  - "Antigravity CLI (`agy`) is where Google sends free, Google AI Pro and Ultra users. It has a free plan with a weekly quota, no bring-your-own-key option, and no published source code."
-  - "Claude Code has no free tier: it needs a Pro, Max, Ultra, Team, Enterprise or Console account, or a cloud provider such as Bedrock. Aliases resolve to Opus 5.5, Sonnet 5.5 and Haiku 5.5 on the Anthropic API."
-  - "All three speak MCP, but the config lives in different files: `.mcp.json` for Claude Code, `settings.json` for Gemini CLI, `mcp_config.json` for Antigravity CLI."
-  - "Google says Gemini CLI is not tuned for the Gemini 4 series, so the newest Google models are an Antigravity feature, not a Gemini CLI one."
+  - "Gemini CLI (v0.74.0, Apache-2.0, ~110k stars) is still open source and actively maintained, but Google's README scopes it to Gemini Code Assist Standard/Enterprise licences plus legacy paid API and Vertex keys."
+  - "Antigravity CLI (agy) is where Google routes free, Google AI Pro, and Ultra users—adding stable Gemini Helium (Dec 18, 2026; 20–30% lower coding costs) and Agent Plugins 1.1 portable hooks.json (Dec 17), while staying closed source with no BYOK."
+  - "Claude Code (v2.1.354) has no free tier (Pro/Max/Ultra/Team/Enterprise, Console, or Bedrock/Vertex/Foundry) and upgraded December 21, 2026 to Claude Opus 5.6 and Sonnet 5.6 (1M context, always-on thinking) alongside Haiku 5.5 and Fable 5.2."
+  - "All three speak MCP, with distinct config paths: .mcp.json for Claude Code, settings.json for Gemini CLI, and mcp_config.json for Antigravity CLI."
+  - "Google notes Gemini CLI is not tuned for Gemini 4 or Gemini Helium—making Antigravity (or Google's 30-day AI Ultra third-party coding-agents pilot through January 9, 2027, under Unpaid Services Terms) the path for Google's latest models."
 faq:
-  - q: "Is Gemini CLI being shut down in 2026?"
-    a: "Not shut down, but narrowed. Google announced the change on May 19, 2026, and on June 18, 2026 Gemini CLI stopped serving free users and Google AI Pro and Ultra subscribers. The repository is still active under Apache-2.0, and the README describes the tool as maintained for Gemini Code Assist Standard and Enterprise licences, with legacy paid API and Vertex keys still accepted."
+  - q: "Is Gemini CLI being shut down in 2027?"
+    a: "Not shut down, but narrowed. Google announced the transition on May 19, 2026, and on June 18, 2026 Gemini CLI stopped serving free users and Google AI Pro/Ultra subscribers. The repository remains active under Apache-2.0 (v0.74.0 as of December 2026) for Gemini Code Assist Standard/Enterprise licences and paid Gemini API or Vertex keys."
   - q: "Is Antigravity CLI open source like Gemini CLI?"
-    a: "No. The public google-antigravity/antigravity-cli repository holds a README, a changelog and examples, with no licence file and no source tree, and GitHub reports no licence for it. Gemini CLI remains Apache-2.0. If forking or auditing the agent matters to you, that is the main thing you lose in the move."
+    a: "No. The public google-antigravity/antigravity-cli repository holds a README, changelog, and examples with no open-source code tree (though Antigravity's Python SDK is Apache-2.0). Gemini CLI remains Apache-2.0. If forking or auditing the CLI harness matters to you, that is the main trade-off."
   - q: "Can I use Claude models inside Antigravity CLI?"
-    a: "On some plans. Antigravity's pricing page lists Claude Sonnet 5.5 and Claude Opus 5.5 for paid Google AI Pro and Ultra subscribers and for Google Cloud customers whose administrator opts in. You get the model without Claude Code's harness: no CLAUDE.md, no Claude Code hooks or subagents."
+    a: "On paid plans. Antigravity lists Claude models for paid Google AI Pro and Ultra subscribers and for opted-in Google Cloud customers. You get the model without Claude Code's harness—no CLAUDE.md, no Claude Code hooks, no MCP Server Skills, and no Claude Code subagents."
   - q: "Do my Gemini CLI extensions and GEMINI.md files carry over to Antigravity CLI?"
-    a: "Mostly. Antigravity CLI reads GEMINI.md and AGENTS.md unchanged, and `agy plugin import gemini` converts extensions into plugins, turning legacy commands into skills. Workspace skills move from `.gemini/skills/` to `.agents/skills/`, and MCP servers move out of `settings.json` into `mcp_config.json`, where remote servers use the `serverUrl` key."
+    a: "Mostly. Antigravity CLI reads GEMINI.md and AGENTS.md unchanged, supports Agent Plugins 1.1 portable hooks.json (shipped December 17, 2026), and agy plugin import gemini converts extensions into plugins. Workspace skills move from .gemini/skills/ to .agents/skills/, and MCP servers move from settings.json into mcp_config.json using serverUrl for remote servers."
 related: ["tool:claude-code", "tool:gemini-cli", "guide:claude-code-vs-codex-cli", "guide:claude-code-vs-opencode", "guide:ai-coding-agents-cli-2026", "guide:claude-code-mcp-setup", "tool:antigravity"]
 audience: ["developers"]
 sources:
@@ -77,11 +77,11 @@ Anthropic's setup page is blunt about the first row: "The free claude.ai plan do
 
 ## The three tools as they stand
 
-**Claude Code** is Anthropic's terminal agent, also available in VS Code, JetBrains, a desktop app and the browser. It is proprietary: the public GitHub repository carries an "All rights reserved" notice, not an open-source licence. On the Anthropic API the `opus`, `sonnet` and `haiku` aliases resolve to Opus 5.5, Sonnet 5.5 and Haiku 5.5, and `/model fable` selects Fable 5.2 for long autonomous tasks. Sonnet 5.5 has a native 1M-token [context window](/glossary/context-window). The extension surface is the widest of the three: `CLAUDE.md` memory, [MCP servers](/guides/mcp/claude-code-mcp-setup), [subagents](/glossary/subagent), hooks, skills and plugins.
+**Claude Code** (`v2.1.354`) is Anthropic's terminal agent, also available in VS Code, JetBrains, Remote SSH GA, a desktop app, and the browser/cloud. It is proprietary: the public GitHub repository carries an "All rights reserved" notice, not an open-source licence. On December 21, 2026, Anthropic upgraded the flagship aliases to **[Claude Opus 5.6 and Sonnet 5.6](/news/2026-12-22-anthropic-claude-opus-5-6-sonnet-5-6)** (both 1M context in Claude Code with always-on thinking) alongside Haiku 5.5 and `/model fable` (Fable 5.2). The extension surface is the widest of the three: `CLAUDE.md` memory, [MCP servers](/guides/mcp/claude-code-mcp-setup) and MCP Server Skills, [subagents](/glossary/subagent), hooks, skills, plugins, and the beta [Self-Hosted Agent Proxy](/news/2026-12-20-anthropic-claude-code-self-hosted-agent-proxy).
 
-**Gemini CLI** is Apache-2.0 TypeScript with about 109,000 GitHub stars as of November 2026, and it is not abandoned: v0.71.1 shipped on November 24, 2026. What changed is its audience. The README calls it "an open-source terminal agent maintained for enterprise Gemini Code Assist workflows on Google Cloud" and warns that it is "not tuned for the Gemini 4 series." It keeps `GEMINI.md` context files, [MCP](/glossary/model-context-protocol), checkpointing and an extension gallery.
+**Gemini CLI** is Apache-2.0 TypeScript with about 110,000 GitHub stars (checked December 31, 2026), and it is not abandoned: **`v0.74.0`** shipped in December 2026. What changed is its audience. The README calls it "an open-source terminal agent maintained for enterprise Gemini Code Assist workflows on Google Cloud" and warns that it is "not tuned for the Gemini 4 series." It keeps `GEMINI.md` context files, [MCP](/glossary/model-context-protocol), checkpointing, and an extension gallery.
 
-**Antigravity CLI** (`agy`) is the terminal front end to Google's Antigravity agent platform and shares its agent engine and settings with the Antigravity desktop app. Google's announcement says it is built in Go and admits there "won't be 1:1 feature parity right out of the gate," while keeping Agent Skills, hooks, subagents and extensions (renamed plugins). The free plan includes Gemini 4 Hydrogen with a quota refreshed weekly; paid Google AI Pro and Ultra plans get quotas refreshed every five hours plus Gemini 4 Neon, Carbon and Argon. By default Google collects interaction data from the CLI to improve the product, with an opt-out in settings.
+**Antigravity CLI** (`agy`) is the terminal front end to Google's Antigravity agent platform and shares its agent engine and settings with the Antigravity desktop app. Built in Go, it keeps Agent Skills, subagents, plugins, and December 17's portable [Agent Plugins 1.1](/news/2026-12-17-agent-plugins-1-1-portable-hooks) `hooks.json`. The free plan includes **Gemini 4 Hydrogen** with a weekly quota plus December 18's stable **[Gemini Helium](/news/2026-12-18-google-gemini-helium)** (20–30% lower coding costs in Google's tests); paid Google AI Pro and Ultra plans get quotas refreshed every five hours plus **Gemini 4 Neon** and **Carbon** (note Google deprecated Gemini 4 Argon on December 15, routing it to Carbon). Separate from `agy`, Google's 30-day [AI Ultra coding-agents pilot](/news/2026-12-11-google-ai-ultra-coding-agents-pilot) (through January 9, 2027) opens Gemini 4 inside seven third-party agents like OpenCode and Amp—under Unpaid Services Terms unsuitable for confidential repos. By default Google collects interaction data from the CLI to improve the product, with an opt-out in settings.
 
 ## Install and first run
 
@@ -150,16 +150,16 @@ Remote servers in Claude Code are one command: `claude mcp add --transport http 
 
 ## Dimension by dimension
 
-| | Claude Code | Gemini CLI | Antigravity CLI |
+| | Claude Code (`v2.1.354`) | Gemini CLI (`v0.74.0`) | Antigravity CLI (`agy`) |
 | --- | --- | --- | --- |
 | Maker | Anthropic | Google | Google |
-| Licence | Proprietary | Apache-2.0 | Proprietary, no source published |
+| Licence | Proprietary | Apache-2.0 | Proprietary, no CLI source published |
 | Built in | Native binary (npm package optional) | TypeScript on Node.js | Go |
-| Models | Claude only: Opus 5.5, Sonnet 5.5, Haiku 5.5, Fable 5.2 | Gemini via API key, Vertex or Code Assist; not tuned for Gemini 4 | Gemini 4 family; Claude Sonnet 5.5 and Opus 5.5 on paid plans |
+| Models | Claude only: **Opus 5.6**, **Sonnet 5.6**, Haiku 5.5, Fable 5.2 | Gemini via API key, Vertex or Code Assist; not tuned for Gemini 4 | **Gemini Helium** & Gemini 4 (Hydrogen/Neon/Carbon); Claude on paid plans |
 | Free tier | None | None | Yes, weekly quota |
 | Bring your own key | Console key, Bedrock, Google Cloud, Foundry | Yes | No |
 | Project instructions | `CLAUDE.md` | `GEMINI.md` | `GEMINI.md` and `AGENTS.md` |
-| Packaged extensions | Plugins, skills | Extensions (`gemini extensions install <repo-url>`) | Plugins (`agy plugin import gemini` converts extensions) |
+| Packaged extensions | Plugins, skills, MCP Skills | Extensions (`gemini extensions install <repo-url>`) | Plugins (`agy plugin import gemini`), Agent Plugins 1.1 hooks |
 | Workspace skills path | `.claude/skills/` | `.gemini/skills/` | `.agents/skills/` |
 | MCP config | `.mcp.json`, `claude mcp add` | `settings.json` | `mcp_config.json` |
 

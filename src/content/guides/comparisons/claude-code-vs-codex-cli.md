@@ -1,28 +1,28 @@
 ---
-title: "Claude Code vs Codex CLI: Terminal Agents Compared (2026)"
-description: "Claude Code vs OpenAI's Codex CLI — autonomy vs sandboxed control, extensibility vs open source, model ecosystems, and which terminal agent fits your work."
+title: "Claude Code vs Codex CLI: Terminal Agents Compared (2027)"
+description: "Claude Code (v2.1.354, Claude 5.6) vs OpenAI Codex CLI (v0.180.0, GPT-6.3 Astra) for 2027—autonomy vs OS sandboxing, portable plugins, models, and fit."
 author: "Imtiaz Rayhan"
 date: 2026-06-11
-updated: 2026-11-30
-reviewed: 2026-11-30
+updated: "2026-12-31"
+reviewed: "2026-12-31"
 color: "green"
 topics: ["coding-languages", "workflow-prompting"]
 tags: ["comparison", "claude-code", "codex-cli", "terminal", "versus"]
 featured: false
-summary: "Both are first-party terminal agents; the split is philosophy. Claude Code optimizes for capable autonomy — deep agentic loop, MCP/subagents/hooks/skills, Anthropic's models, permissions as the guardrail. Codex CLI optimizes for contained execution — OS-level sandbox modes and approval policies, open-source Rust, OpenAI's models. Trust posture and model allegiance decide it."
+summary: "Updated Dec 31, 2026 for 2027: both first-party terminal agents shipped major late-2026 upgrades. Claude Code (v2.1.354, Opus/Sonnet 5.6) leads on programmable autonomy—deep agent loop, MCP Skills, hooks, subagents, Remote SSH, and Self-Hosted Agent Proxy. Codex CLI (v0.180.0, Apache-2.0 Rust, GPT-6.3 Astra) leads on OS-enforced sandboxing and portable Agent Plugins 1.1 hooks."
 keyTakeaways:
-  - "Same form factor, different center of gravity: Claude Code leads with agentic depth and programmability; Codex CLI leads with its two-layer security model (sandbox modes × approval policies)."
-  - "Codex CLI sandboxes by default — network off, with writes scoped to the workspace or blocked entirely depending on folder trust — and is open source (Apache-2.0, Rust). Claude Code enforces boundaries through its permission system, hooks, and modes rather than an OS sandbox by default."
-  - "Model allegiance is the quiet decider: Anthropic models tuned for Claude Code vs OpenAI models (with switching) in Codex — teams usually follow their primary provider."
-  - "Both are extensible now: Claude Code has MCP plus subagents, hooks, skills, and plugins, and Codex has MCP, skills, hooks, plugins, and subagents too, wired through config.toml."
-  - "Workflow details differ where it counts: Codex leaves committing to you and reads AGENTS.md; Claude Code is git-native (stages, commits, opens PRs on request) and reads CLAUDE.md."
+  - "Same form factor, different center of gravity entering 2027: Claude Code (v2.1.354) leads with agentic depth and programmable governance; Codex CLI (rust-v0.180.0) leads with its OS-enforced two-layer security model (sandbox modes × approval policies)."
+  - "Codex CLI sandboxes by default (Seatbelt, bubblewrap+seccomp with Dec 2026 Linux symlink fixes, MXC on Windows; network off) and tightened unsandboxed retry approvals in 0.178–0.179. Claude Code enforces boundaries via permission rules, hooks, opt-in /sandbox, and mandatory server-side auto-mode safety checks starting Feb 16, 2027."
+  - "Both upgraded flagship defaults in late December 2026: Claude Code runs Claude Opus 5.6 and Sonnet 5.6 (1M context, always-on thinking), while Codex CLI promoted GPT-6.3 Astra to default in v0.177.3 alongside unified ChatGPT/Codex allowances and AWS Bedrock Managed Agents preview (Dec 28)."
+  - "Both are extensible: Claude Code ships MCP + MCP Server Skills (default-on Team/Ent Jan 21, 2027), subagents, hooks, skills, plugins, and Self-Hosted Agent Proxy beta; Codex CLI ships MCP (with task progress), skills, plugins, subagents, and Agent Plugins 1.1 portable hooks.json."
+  - "Workflow details still differ where it counts: Codex leaves committing to you and reads AGENTS.md; Claude Code is git-native (stages, commits, opens PRs on request) and reads CLAUDE.md."
 faq:
   - q: "Is Codex CLI really open source?"
-    a: "Yes — Apache-2.0, written in Rust, developed openly by OpenAI. The agent is free; the models aren't: you authenticate with a ChatGPT plan or an OpenAI API key. Claude Code's CLI is first-party Anthropic tooling with the same shape on the model side (Claude plan or API) but isn't an open-source codebase."
+    a: "Yes — Apache-2.0, written in Rust (rust-v0.180.0, 138.7k+ stars), developed openly by OpenAI. The agent is free; the models aren't: you authenticate with a paid ChatGPT plan (Plus or higher; Free/Go cover desktop GPT-6 Luna only) or an OpenAI API key. Claude Code is first-party Anthropic tooling with the same shape on the model side (paid Claude plan or API) but isn't an open-source codebase."
   - q: "Which is safer to let loose on a repo?"
-    a: "They're safe through different mechanisms. Codex CLI's default sandbox (workspace-write or read-only, depending on folder trust) plus approval policies contains the blast radius at the OS level — strong for unfamiliar repos. Claude Code's permission rules, modes (plan/acceptEdits), and hooks give finer-grained, programmable control — stronger for encoding team policy. For untrusted code, Codex's sandbox-by-default is the conservative pick; for governed team use, Claude Code's policy layer goes deeper."
+    a: "They're safe through different mechanisms. Codex CLI's default OS sandbox (workspace-write or read-only by folder trust, hardened further in late-Dec 2026 with stricter unsandboxed retry approvals and Linux symlink fixes) contains blast radius at the kernel level—strong for unfamiliar repos. Claude Code's permission rules, hooks, sandbox.filesystem.ask, Self-Hosted Agent Proxy, and server-side auto-mode checks (mandatory Feb 16, 2027) encode deeper team policy."
   - q: "Can I switch models in each?"
-    a: "Codex CLI switches among OpenAI models (defaulting to GPT-6.2 Sol alongside GPT-6.2 Astra, GPT-6.1 Terra, and GPT-6 Luna via /model with reasoning-effort control), supports Amazon Bedrock, Google Cloud Vertex AI, and custom Responses-compatible providers, and runs local open-weight models through --oss with Ollama or LM Studio. Claude Code switches among Anthropic tiers (Claude 5.5 and Fable 5.2 via /model) and connects through Bedrock, Vertex AI, or Microsoft Foundry. Neither is a general multi-provider agent — that's OpenCode's lane."
+    a: "Codex CLI defaults to GPT-6.3 Astra (promoted in v0.177.3) alongside GPT-6.2 Sol, GPT-6.1 Terra, and GPT-6 Luna via /model with --effort control, supports Amazon Bedrock (plus AWS's Dec 28 Bedrock Managed Agents preview), Google Cloud Vertex AI, and custom Responses-compatible providers, and runs local weights via --oss with Ollama or LM Studio. Claude Code switches among Claude Opus 5.6, Sonnet 5.6, Haiku 5.5, and Fable 5.2 via /model across Anthropic API, Bedrock, Vertex AI, or Microsoft Foundry. Neither is a general multi-provider agent—that's OpenCode 2's lane."
 related: ["tool:claude-code", "tool:codex-cli", "guide:claude-code-vs-opencode", "guide:claude-code-vs-cursor", "guide:ai-coding-agents-cli-2026", "guide:claude-code-settings-permissions"]
 audience: ["developers"]
 ---
@@ -37,21 +37,21 @@ The two first-party terminal agents — Anthropic's **Claude Code** and OpenAI's
 
 ## Philosophy, made concrete
 
-**Codex CLI's signature is the two-layer security model.** Sandbox modes (`read-only`, `workspace-write`, `danger-full-access`) define what's *technically possible* — network is off by default, and writes are scoped to the workspace or blocked entirely depending on whether you've trusted the folder. Approval policies (`on-request`, `never`, or a granular form; `untrusted` was retired in August 2026) define when it must *ask*. Every combination, and what replaced `--full-auto`, is in [Codex CLI sandbox and approvals](/guides/configuration/codex-sandbox-and-approvals). As of November 2026 (`v0.172.0`), it's Rust, Apache-2.0, defaults to **GPT-6.2 Sol** (with reasoning-effort control, `--oss` local models, and Bedrock/Vertex/custom Responses providers), adds headless `codex exec` and a Codex SDK for CI, and keeps a deliberate workflow stance: it doesn't auto-commit — staging and committing stay yours. It reads `AGENTS.md` for project context. [Codex CLI profile →](/tools/codex-cli)
+**Codex CLI's signature is the two-layer security model.** Sandbox modes (`read-only`, `workspace-write`, `danger-full-access`) define what's *technically possible* — network is off by default, and writes are scoped to the workspace or blocked entirely depending on whether you've trusted the folder. Approval policies (`on-request`, `never`, or a granular form; `untrusted` was retired in August 2026) define when it must *ask*. Every combination, and what replaced `--full-auto`, is in [Codex CLI sandbox and approvals](/guides/configuration/codex-sandbox-and-approvals). Checked December 31, 2026 (`rust-v0.180.0`), it's Rust, Apache-2.0, defaults to **[GPT-6.3 Astra](/news/2026-12-13-openai-gpt-6-3-astra)** (with `/persistent` mode, `--effort` on `exec`/`review`, stricter unsandboxed retry approvals, Linux symlink fixes, portable `hooks.json` via [Agent Plugins 1.1](/news/2026-12-17-agent-plugins-1-1-portable-hooks), `--oss` local models, and Bedrock/Vertex/custom Responses providers—plus AWS's Dec 28 preview of [Bedrock Managed Agents for OpenAI](/news/2026-12-29-aws-bedrock-managed-agents-openai-preview)), adds headless `codex exec` and a Codex SDK for CI, and keeps a deliberate workflow stance: it doesn't auto-commit — staging and committing stay yours. It reads `AGENTS.md` for project context. [Codex CLI profile →](/tools/codex-cli)
 
-**Claude Code's signature is the programmable [harness](/glossary/agent-harness).** Running on Anthropic's **Claude 5.5 / Fable 5.2** lineup, the agentic loop runs deep — plan, edit, run tests, iterate, open the PR — and everything around it is extension surface: [MCP servers](/guides/mcp/claude-code-mcp-setup) for reach, [getting started with subagents](/guides/getting-started/getting-started-with-agents) for delegation, [hooks](/guides/configuration/claude-code-hooks) for deterministic rules, skills and plugins for packaged workflows, [permission rules and modes](/guides/configuration/claude-code-settings-permissions) for policy. Containment is governed rather than sandboxed-by-default (an opt-in OS sandbox via `/sandbox` uses Seatbelt on macOS and bubblewrap on Linux/WSL2, and still respects permission rules unless auto-allow is opted in). It's git-native and reads `CLAUDE.md`. [Claude Code profile →](/tools/claude-code)
+**Claude Code's signature is the programmable [harness](/glossary/agent-harness).** Running **`v2.1.354`** on Anthropic's **[Claude Opus 5.6 and Sonnet 5.6](/news/2026-12-22-anthropic-claude-opus-5-6-sonnet-5-6)** (1M context, always-on thinking) alongside Haiku 5.5 and Fable 5.2, the agentic loop runs deep — plan, edit, run tests, iterate, open the PR — and everything around it is extension surface: [MCP servers](/guides/mcp/claude-code-mcp-setup) (plus MCP Server Skills GA, default-on for Team/Enterprise January 21, 2027), [getting started with subagents](/guides/getting-started/getting-started-with-agents), [hooks](/guides/configuration/claude-code-hooks), skills and plugins, Remote SSH GA, [Self-Hosted Agent Proxy beta](/news/2026-12-20-anthropic-claude-code-self-hosted-agent-proxy) for internal credentials, and [permission rules and modes](/guides/configuration/claude-code-settings-permissions) (with server-side auto-mode safety checks mandatory February 16, 2027). Containment is governed rather than sandboxed-by-default (an opt-in OS sandbox via `/sandbox` uses Seatbelt on macOS and bubblewrap on Linux/WSL2, adding `sandbox.filesystem.ask` in `v2.1.354`). It's git-native and reads `CLAUDE.md`. [Claude Code profile →](/tools/claude-code)
 
-## Dimension by dimension
+## Dimension by dimension (2027 — checked Dec 31, 2026)
 
-| | [Claude Code](/tools/claude-code) | [Codex CLI](/tools/codex-cli) |
+| | [Claude Code](/tools/claude-code) (`v2.1.354`) | [Codex CLI](/tools/codex-cli) (`v0.180.0`) |
 | --- | --- | --- |
-| Safety model | Permissions, modes, hooks (opt-in OS sandbox) | OS sandbox × approval policies (containment) |
-| Source | First-party, not OSS | Open source (Apache-2.0, Rust) |
-| Models | Anthropic Claude 5.5 / Fable 5.2 (API, Bedrock, Vertex, Foundry) | OpenAI GPT-6.2 lineup + `--oss` local + Bedrock/Vertex/custom Responses |
-| Extensibility | MCP + subagents + hooks + skills + plugins | MCP + skills + hooks + plugins + subagents |
+| Safety model | Permissions, hooks, opt-in OS sandbox (server auto-mode checks Feb 16, 2027) | OS sandbox × approval policies (hardened retry & Linux symlink containment) |
+| Source | First-party, not OSS | Open source (Apache-2.0, Rust, 138.7k+ stars) |
+| Models | **Claude Opus 5.6 / Sonnet 5.6** (1M), Haiku 5.5, Fable 5.2 (API, Bedrock, Vertex, Foundry) | **GPT-6.3 Astra** default, GPT-6.2/6.1/Luna + `--oss` local + Bedrock/Vertex/BMA |
+| Extensibility | MCP + MCP Skills + subagents + hooks + skills + plugins + Self-Hosted Proxy | MCP (task progress) + skills + Agent Plugins 1.1 hooks + plugins + subagents |
 | Git stance | Stages/commits/opens PRs on request | Leaves committing to you |
 | Project context | CLAUDE.md (+ rules, memory) | AGENTS.md |
-| Headless/CI | claude -p + GitHub Action + Agent SDK | codex exec + Codex SDK |
+| Headless/CI | claude -p + GitHub Action + Agent SDK | codex exec (`--effort`) + Codex SDK + Codex Cloud |
 
 ## How to actually choose
 

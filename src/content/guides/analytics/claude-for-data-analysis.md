@@ -1,27 +1,27 @@
 ---
-title: "Claude for Data Analysis: The Complete 2026 Guide"
-description: "The four surfaces where Claude touches data, what the code execution sandbox really is, how an AI analysis fails silently, and the checks that catch it."
+title: "Claude for Data Analysis: The Complete 2027 Guide"
+description: "The four surfaces where Claude touches data in 2027, what the code execution sandbox really is, how AI analysis fails silently, and the checks that catch it."
 author: "Imtiaz Rayhan"
 date: 2026-09-10
-updated: 2026-11-30
-reviewed: 2026-11-30
+updated: "2026-12-31"
+reviewed: "2026-12-31"
 depth: cornerstone
 color: "green"
 topics: ["ai-at-work", "data-ml", "coding-languages"]
 audience: ["analysts"]
 tags: ["claude", "data-analysis", "code-execution", "excel", "sql", "analytics", "claude-code", "cowork"]
 featured: true
-seoTitle: "Claude for Data Analysis: The Complete 2026 Guide"
-seoDescription: "Claude for data analysis in 2026: chat, Excel, Claude Code, or Cowork, what the code execution sandbox is, its limits, failure modes, and how to verify results."
-keywords: ["claude for data analysis", "claude code execution", "ai data analysis", "claude for excel analysis", "claude data analyst"]
-summary: "Claude runs code on your data in a sandboxed container across four workflows: chat (plus Claude Data and Sheets) for one-off files and dashboards, Excel and Google Sheets add-ins for live workbooks, Claude Code for repeatable scripts, and unified Claude/Cowork for scheduled reporting. Which surface to open, sandbox limits, silent failure modes, and how to verify."
+seoTitle: "Claude for Data Analysis: The Complete 2027 Guide"
+seoDescription: "Claude for data analysis in 2027: chat & Claude Data, Excel & Sheets, Claude Code, and unified Cowork—sandbox limits, Sonnet 5.6 tips, and verification."
+keywords: ["claude for data analysis", "claude data analysis 2027", "claude code execution", "ai data analysis", "claude for excel analysis", "claude data analyst"]
+summary: "Updated Dec 31, 2026 for 2027: Claude runs Python in a sandboxed container across four workflows—chat (plus Claude Data and Sheets) for one-off files, Excel and Google Sheets add-ins for live workbooks, Claude Code (1M context on Claude 5.6) for repeatable scripts, and unified Claude/Cowork for scheduled reports."
 keyTakeaways:
-  - "Pick the surface by what the output has to be: an answer or dashboard (chat / Claude Data), an edited workbook (Excel or Google Sheets), a script you can rerun (Claude Code), or a scheduled report (Cowork, merged into Claude in September 2026)."
-  - "Code execution is available on every Claude plan and runs in an isolated container; the file limit is 30 MB per file for uploads and downloads."
+  - "Pick the surface by what the output has to be: an answer or dashboard (chat / Claude Data), an edited workbook (Excel or Google Sheets), a repeatable script (Claude Code), or a scheduled report (unified Claude/Cowork, GA for Enterprise Oct 23 and Team Nov 12, 2026)."
+  - "Code execution is available on every Claude plan—including Free, which now defaults to Claude Sonnet 5.6—and runs in an isolated container with a 30 MB per-file upload/download limit."
   - "Network access inside the sandbox is on by default for Free, Pro, Max, and Ultra, off by default for new Enterprise orgs (with Team defaulting to package managers only in current help docs), and admin-configurable."
-  - "The dangerous failures are silent: a filter that dropped rows nobody counted, a join that fanned out, a number restated in prose after the code ran."
-  - "Verify by re-deriving one number by hand, asking for row counts at every step, and reading the code rather than the summary paragraph."
-  - "Claude for Excel is generally available on Pro, Max, Ultra, Team, and Enterprise (with Claude for Google Workspace in beta as of November 2026), and Anthropic does not recommend it for audit-critical calculations without verification."
+  - "The dangerous failures are silent: a filter that dropped rows nobody counted, a join that fanned out, or a number restated in prose after the code ran."
+  - "Verify by re-deriving one number by hand, demanding printed row counts at every step, and reading the executed code rather than the summary paragraph."
+  - "Claude for Excel is generally available on Pro, Max, Ultra, Team, and Enterprise (with Claude for Google Workspace in beta), and Anthropic still advises human verification before client or audit-critical use."
 sources:
   - title: "Create and edit files with Claude"
     url: "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude"
@@ -124,7 +124,7 @@ Anthropic also ships an open-source data plugin in its `knowledge-work-plugins` 
 
 ## Surface 4: Cowork, for the report nobody wants to run
 
-[Cowork](/tools/claude-cowork) started as a separate agent mode for non-code work and **merged into the unified Claude experience on September 16, 2026** (rolling out on Pro, Max, and Ultra; Team in beta and Enterprise when enabled as of November 2026), so you launch quick chats and cloud/scheduled agentic runs from the same message box. You point it at a folder, it reads and writes files there, and it can run on a schedule. Anthropic's help center is explicit that "scheduled tasks run in the cloud, so they don't need your computer to be awake or the desktop app open," and you set one up by typing `/schedule` in a session. For an analyst that maps to one specific job: the recurring report assembled from a folder of exports plus a few connected apps. Pair it with [analysis-memo-writer](/skills/analytics/analysis-memo-writer) so the output is a memo with a stated method and stated caveats rather than a wall of charts.
+[Cowork](/tools/claude-cowork) started as a separate agent mode for non-code work and **merged into the unified Claude experience on September 16, 2026**—reaching general availability for Enterprise on **October 23, 2026** and for Team on **November 12, 2026**—so you launch quick chats and cloud/scheduled agentic runs from the same message box on any paid plan. You point it at a folder, it reads and writes files there, and it can run on a schedule. Anthropic's help center is explicit that "scheduled tasks run in the cloud, so they don't need your computer to be awake or the desktop app open," and you set one up by typing `/schedule` in a session. For an analyst that maps to one specific job: the recurring report assembled from a folder of exports plus a few connected apps. Pair it with [analysis-memo-writer](/skills/analytics/analysis-memo-writer) so the output is a memo with a stated method and stated caveats rather than a wall of charts.
 
 ## How an AI analysis fails
 
@@ -169,7 +169,9 @@ For work another analyst must continue, [data lineage](/glossary/data-lineage) r
 
 ## Plans, models, and context
 
-Code execution is on every plan including Free, which means you can test the whole workflow before paying. Claude for Excel, Claude for Google Workspace (beta), Claude Data, Claude Sheets (beta), Claude Code, and scheduled Cowork tasks require a paid plan — **Pro, Max, Ultra** (which replaced Max 20x), **Team, or Enterprise**. Beyond that the tiers buy usage, not features, and usage is one shared pool across chat, Claude Code, Cowork, and the Office add-ins. As of November 2026, Claude's active lineup (**Opus 5.5, Sonnet 5.5, Haiku 5.5, and Fable 5.2**) ships with 1M-token context windows, which helps on wide schemas and multi-file sessions before compaction kicks in. Which tier fits occasional CSV work versus daily modeling versus a warehouse workflow is in [Which Claude Plan (and Model) Should a Data Analyst Pay For?](/guides/analytics/which-claude-plan-for-data-analysts), and the current prices live on [Claude plans compared (2027)](/guides/getting-started/claude-plans-compared-2026).
+Code execution is on every plan including Free—which now defaults to **Claude Sonnet 5.6** (launched December 21, 2026)—so you can test the whole upload-and-compute workflow before paying. Claude for Excel, Claude for Google Workspace (beta), Claude Data, Claude Sheets (beta), Claude Code, and scheduled Cowork tasks require a paid plan: **Pro, Max, Ultra** (formerly Max 20x), **Team, or Enterprise**. Beyond Pro, tiers buy usage headroom, bundled platform API credits (Max, Ultra, and Team), and org governance—all surfaces share one pool.
+
+Entering 2027 (checked December 31, 2026), Claude's active lineup (**Opus 5.6, Sonnet 5.6, Haiku 5.5, and Fable 5.2**) ships with **1M-token context windows** (including 1M context in Claude Code `v2.1.354`), which gives analysts far more room for wide schemas and multi-file sessions before compaction kicks in. Two practical 5.6 notes for analysts: adaptive thinking is permanently enabled on Opus 5.6 and Sonnet 5.6 (and Sonnet 5.6 runs ~10% higher per rollout at default effort in Claude Code), so dial effort down to `low` on mechanical CSV/SQL transforms; and on Enterprise workspaces, 5.6 models start off until an admin enables them or automatic updates apply January 5, 2027. Which tier fits occasional CSV work versus daily modeling versus warehouse sessions is in [Which Claude Plan (and Model) Should a Data Analyst Pay For in 2027?](/guides/analytics/which-claude-plan-for-data-analysts), and current dollar figures live on [Claude plans compared (2027)](/guides/getting-started/claude-plans-compared-2026).
 
 ## Where to start this week
 

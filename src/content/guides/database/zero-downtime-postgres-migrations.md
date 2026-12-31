@@ -1,11 +1,11 @@
 ---
-title: "Zero-Downtime Postgres Migrations: The Expand-Contract Playbook for 2026"
+title: "Zero-Downtime Postgres Migrations: The Expand-Contract Playbook"
 seoTitle: "Zero-Downtime Postgres Migrations: Expand-Contract Playbook"
-description: "How to change a live Postgres schema without downtime or broken deploys — the expand-contract pattern, safe column changes, batched backfills, and CONCURRENTLY."
+description: "How to change a live Postgres schema without downtime or broken deploys — the expand-contract pattern, lock timeouts, batched backfills, and CONCURRENTLY."
 author: "Imtiaz Rayhan"
 date: 2026-06-04
-updated: 2026-11-27
-reviewed: 2026-11-27
+updated: "2026-12-31"
+reviewed: "2026-12-31"
 color: "green"
 topics: ["data-ml"]
 audience: ["developers"]
@@ -103,10 +103,10 @@ In a **separate, later release** — after the new path is proven and no deploye
 - **Dropping things eagerly.** Dropping a column or constraint while old code still references it breaks that code. Contract only after the old code is fully gone.
 
 > [!WARNING]
-> The dangerous migrations are the ones that take a long lock or rewrite a large table: adding a column with a volatile default, `SET NOT NULL` directly, a plain `CREATE INDEX`, or a single massive `UPDATE`. Each blocks writes for the duration. Every safe alternative above exists to avoid exactly that lock.
+> The dangerous migrations are the ones that take a long lock or rewrite a large table: adding a column with a volatile default, `SET NOT NULL` directly, a plain `CREATE INDEX`, or a single massive `UPDATE`. Even a "fast" metadata `ALTER TABLE` briefly requests `ACCESS EXCLUSIVE` — if a long-running reporting query is active, that `ALTER` queues behind it and blocks every new read and write behind *it*. Always wrap DDL in `SET lock_timeout = '2s';` (retry on timeout rather than queueing production traffic) and pair with a short `statement_timeout` on validation steps.
 
 > [!TIP]
-> Tools like [pgroll](/tools/pgroll) automate expand-contract by keeping multiple schema versions live behind views, so old and new app versions each see the shape they expect during the rollout — turning the discipline above into a managed, reversible workflow.
+> Tools like [pgroll](/tools/pgroll) automate expand-contract by keeping multiple schema versions live behind views, so old and new app versions each see the shape they expect during the rollout — turning the discipline above into a managed, reversible workflow. If a coding agent drafts your SQL via [database MCP servers](/guides/mcp/best-mcp-servers-for-databases), test every expand/backfill step on an isolated copy-on-write branch (such as Neon's two-step `prepare_database_migration` or Tiger forks) before touching staging or production.
 
 ## Putting it together
 

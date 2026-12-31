@@ -1,23 +1,23 @@
 ---
-title: "Cursor vs Windsurf (Devin Desktop) in 2026"
-description: "Cursor vs Windsurf, now Devin Desktop: owners, plans, in-house models, rules files and agent surfaces compared, with status claims checked in November 2026."
-seoTitle: "Windsurf vs Devin Desktop vs Cursor (2026): Is Windsurf Now Devin?"
-seoDescription: "Yes, Windsurf became Devin Desktop in June 2026. How it compares with Cursor (now part of SpaceX) on plans, models, rules files and agent workflow."
+title: "Cursor vs Windsurf (Devin Desktop) in 2027"
+description: "Cursor (Grok Build / SpaceX) vs Windsurf, now Devin Desktop (Cognition), for 2027: plans, in-house models, rules, ACP hosting, and agent surfaces compared."
+seoTitle: "Windsurf vs Devin Desktop vs Cursor (2027): Is Windsurf Now Devin?"
+seoDescription: "Yes, Windsurf became Devin Desktop in June 2026. Compare Devin Desktop vs Cursor (Grok Build / SpaceX) for 2027 on plans, models, rules, and agent workflows."
 author: "Imtiaz Rayhan"
 date: 2026-06-11
-updated: 2026-11-27
-reviewed: 2026-11-27
+updated: "2026-12-31"
+reviewed: "2026-12-31"
 color: "green"
 topics: ["coding-languages", "workflow-prompting"]
 tags: ["comparison", "cursor", "windsurf", "devin-desktop", "versus"]
 featured: false
-summary: "Windsurf is now Devin Desktop from Cognition, and Cursor is now part of SpaceX. Pick Cursor if you want an editor-first tool with its own Grok and Composer models and a weekly usage pool. Pick Devin Desktop if you want one board for local agents, Devin cloud sessions and third-party agents over ACP."
+summary: "Updated Dec 31, 2026 for 2027: Windsurf is now Devin Desktop from Cognition ($20 Pro, $80 flat Teams up to 100 seats), and Cursor is part of SpaceX (documented under Grok Build, The X Subscription). Pick Cursor for an editor-first workflow on Grok/Composer; pick Devin Desktop for one board spanning Devin Local, Devin Cloud, and third-party ACP agents."
 keyTakeaways:
-  - "Both products changed hands or names in 2026: Windsurf was renamed Devin Desktop on June 2, and SpaceX completed its acquisition of Cursor on August 14."
-  - "Cascade is gone. Devin Desktop no longer starts or opens Cascade conversations; Devin Local, a Rust rewrite shared with Devin CLI, is the local agent."
-  - "New Cursor customers buy The X Subscription, one plan for Grok, Cursor and X with a weekly usage pool. Third-party models such as Claude and GPT are billed separately at API list price."
-  - "Devin Desktop bills by a daily and weekly quota on Free, Pro, Max and Teams plans, shared with Devin cloud sessions and Devin CLI."
-  - "Devin Desktop runs other vendors' agents inside its Agent Command Center through ACP; Cursor's Agents Window runs Cursor agents locally, in worktrees, in the cloud and over SSH."
+  - "Both products changed hands or names in 2026: Windsurf was renamed Devin Desktop on June 2, and SpaceX completed its acquisition of Cursor on August 14 (migrating docs under Grok Build and renaming GitHub @cursor mentions to @build on Dec 7, 2026)."
+  - "Cascade is gone. Devin Desktop no longer starts or opens Cascade conversations; Devin Local, a Rust rewrite shared with Devin CLI, is the local agent (while Windsurf for JetBrains sits in maintenance mode)."
+  - "New Cursor customers buy The X Subscription (Free, Plus $8, Premium $30, Super $100, Ultra $200), covering Grok 4.7/4.6/4.5 and Composer 2.5 in a weekly pool—while Claude 5.6, GPT-6.3, and Gemini are billed separately on prepaid credits from request #1."
+  - "Devin Desktop meters a shared quota across Desktop, CLI, and Devin Cloud (Free, Pro $20, Max $200, and flat-rate Teams at $80/mo for up to 100 members), drawing SWE-2/2.1 and third-party frontier models from quota."
+  - "Devin Desktop hosts other vendors' agents inside its Agent Command Center over ACP; Cursor's Agents Window runs Cursor agents locally, in worktrees, Firecracker cloud microVMs, SSH, and Self-Hosted Machines—and adopted Agent Plugins 1.1 portable hooks.json on Dec 17, 2026."
 faq:
   - q: "Is Windsurf dead?"
     a: "The name is, mostly. Cognition renamed the editor Devin Desktop on June 2, 2026 and shipped it as an over-the-air update, so plans, extensions and settings carried over. Windsurf for JetBrains is still offered for download under the old name. The Cascade agent is retired: Devin Desktop no longer starts new Cascade conversations or opens old ones."
@@ -67,27 +67,27 @@ If you search for "Cursor vs Windsurf" today, one of the two names no longer exi
 
 ## What changed in 2026
 
-**Cursor.** Version 3.0 (April 2, 2026) added the Agents Window, which runs many agents in parallel "locally, in worktrees, in the cloud, and on remote SSH", plus Design Mode for pointing at UI elements in a browser and the `/worktree` and `/best-of-n` commands. After the SpaceX acquisition, new customers buy **The X Subscription**: one plan covering Grok, Cursor and X. Cursor's own model line is now Grok 4.7, 4.6 and 4.5 (described as jointly trained by Cursor and SpaceXAI) and Composer 2.5, its agentic coding model. Existing Hobby, Pro, Pro+, Ultra and Teams plans continue as "legacy Cursor plans", and switching is optional and permanent.
+**Cursor (Grok Build).** Version 3.0 (April 2, 2026) added the Agents Window, which runs many agents in parallel "locally, in worktrees, in the cloud, and on remote SSH", plus Design Mode for pointing at UI elements in a browser and the `/worktree` and `/best-of-n` commands. After the August 14 SpaceX acquisition, Cursor's developer docs moved under **Grok Build** (`docs.grok.com/build`), GitHub mentions switched from `@cursor` to `@build` on December 7, 2026, and Grok Build adopted December 17's [Agent Plugins 1.1](/news/2026-12-17-agent-plugins-1-1-portable-hooks) portable `hooks.json` spec. New customers buy **The X Subscription**: one plan covering Grok, Cursor, and X (Free, Plus $8, Premium $30, Super $100, Ultra $200). Cursor's own model line is Grok 4.7, 4.6, and 4.5 (jointly trained by Cursor and SpaceXAI) and Composer 2.5. Existing Hobby, Pro, Pro+, Ultra, and Teams plans continue as "legacy Cursor plans", and switching is optional and permanent.
 
-**Devin Desktop.** The rename made the **Agent Command Center** the default surface: a Kanban view of every local and cloud agent, with Spaces for sharing context between sessions. **Devin Local** replaced Cascade as the local agent. Cognition says it was rewritten from scratch in Rust and shares its harness with Devin CLI, so rules, skills and MCP servers written for one work in the other. The announcement allowed legacy Cascade until July 1, 2026; that window has closed, and the docs now label Cascade "legacy" and say the agent selector no longer offers it. In-house models are the SWE family: SWE-2.1, SWE-2 and SWE-2 Flash, with SWE-1-mini behind Tab suggestions.
+**Devin Desktop.** The June 2, 2026 rename (`windsurf.com/pricing` → `devin.ai/pricing`) made the **Agent Command Center** the default surface: a Kanban view of every local and cloud agent, with Spaces for sharing context between sessions. **Devin Local** replaced Cascade as the local agent—rewritten in Rust and sharing its harness with Devin CLI so rules, skills, and MCP servers carry across both. Legacy Cascade retired after July 1, 2026, and Windsurf for JetBrains sits in maintenance mode. In-house models are the SWE family (SWE-2.1, SWE-2, and SWE-2 Flash, with SWE-1-mini behind Tab suggestions), paired with third-party frontier models (Claude, OpenAI, Gemini, SpaceXAI) drawn from your shared Free, Pro ($20), Max ($200), or flat-rate Teams ($80/mo for up to 100 members) quota.
 
-## Side by side
+## Side by side (2027 — checked Dec 31, 2026)
 
-| | Cursor | Devin Desktop (formerly Windsurf) |
+| | Cursor (Grok Build) | Devin Desktop (formerly Windsurf) |
 | --- | --- | --- |
 | Owner | SpaceX (acquired August 2026) | Cognition |
 | Default surface | Editor, with a separate Agents Window | Agent Command Center (Kanban), editor one click away |
-| Local agent | Cursor Agent | Devin Local (replaced Cascade) |
-| Cloud agent | Cloud Agents in isolated VMs | Devin cloud sessions |
+| Local agent | Cursor Agent (plus Agent Plugins 1.1 hooks) | Devin Local (replaced Cascade) |
+| Cloud agent | Firecracker cloud microVMs, `@build` on GitHub, Self-Hosted Machines | Devin Cloud sessions + Devin Bots (Max/Teams) |
 | ACP (Agent Client Protocol) | Cursor's agent is an ACP agent you can run in JetBrains IDEs or custom clients | The editor is an ACP host: Codex, Claude Agent, OpenCode and others run inside it |
 | In-house models | Grok 4.7, 4.6, 4.5; Composer 2.5 | SWE-2.1, SWE-2, SWE-2 Flash |
-| Third-party models | Claude, GPT, Gemini at API list price on Premium and above | Claude, GPT and Gemini, drawn from your quota |
-| Self-serve plans | Free, Plus, Premium, Super, Ultra, Teams | Free, Pro, Max, Teams |
-| How usage is metered | Weekly pool for Cursor models, shared with Grok; prepaid credit for the rest | Daily and weekly quota by token cost; extra usage at API list prices |
+| Third-party models | Claude, GPT, Gemini at API list price on Premium and above | Claude, GPT, Gemini, and SpaceXAI drawn from your quota |
+| Self-serve plans | Free, Plus ($8), Premium ($30), Super ($100), Ultra ($200), Teams | Free, Pro ($20), Max ($200), Teams ($80 flat up to 100 members) |
+| How usage is metered | Weekly pool for Cursor/Grok models; prepaid credit for third-party models | Daily/weekly quota by token cost; extra usage at API list prices |
 | Rules files | `.cursor/rules/*.mdc`, `AGENTS.md` | `.devin/rules/*.md`, `AGENTS.md`, legacy `.windsurf/rules` |
 | Extensions | VS Code extensions from the Open VSX registry | Carried over from Windsurf; imports VS Code or Cursor settings |
 | PR review | Bugbot | Quick Review subagent, Devin Review |
-| JetBrains | Cursor agent through ACP and JetBrains AI Assistant (paid plan) | Windsurf for JetBrains plugin still available |
+| JetBrains | Cursor agent through ACP and JetBrains AI Assistant (paid plan) | Windsurf for JetBrains plugin in maintenance mode |
 
 Plan prices are on the [Cursor](/tools/cursor) and [Devin Desktop](/tools/windsurf) tool pages. Both vendors changed their plan structure in 2026, so read the current page, not a screenshot from spring.
 
@@ -133,7 +133,7 @@ Devin's `trigger` accepts `always_on`, `glob`, `model_decision` and `manual`. Cu
 
 - Free trials of paid plans are not offered, per the docs.
 - The command-center default is a change of habit if you mainly type code. The editor is still there, but it is no longer the first thing you see.
-- Subagents in Devin Local sit behind a toggle labelled "Subagents (Preview)" as of November 2026.
+- Subagents in Devin Local remain a preview toggle as of late December 2026, and Windsurf for JetBrains is in maintenance mode.
 - When you run a third-party agent through ACP, Cognition's privacy policy and terms do not apply to it, and billing is between you and that agent's provider.
 - Naming is still mixed: the JetBrains plugin, some package names and some URLs say Windsurf.
 

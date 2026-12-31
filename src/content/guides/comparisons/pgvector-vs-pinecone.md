@@ -1,22 +1,22 @@
 ---
-title: "pgvector vs Pinecone: Do You Need a Vector Database? (2026)"
-description: "pgvector vs Pinecone with SQL and SDK examples: HNSW indexes, filtered search, dimension limits, read-unit math at 1M and 10M vectors, and when to move."
+title: "pgvector vs Pinecone: Do You Need a Vector Database? (2027)"
+description: "pgvector 1.0 (Dec 2026, iterative HNSW scans) vs Pinecone for 2027: SQL vs SDK examples, filtered search, read-unit math at 1M/10M vectors, and migration."
 author: "Imtiaz Rayhan"
 date: 2026-06-11
-updated: 2026-11-27
-reviewed: 2026-11-27
+updated: "2026-12-31"
+reviewed: "2026-12-31"
 color: "green"
 topics: ["rag-retrieval"]
 audience: ["developers"]
 tags: ["comparison", "pgvector", "pinecone", "postgres", "vector-database", "versus"]
 featured: false
-summary: "If you already run Postgres, start with pgvector: an HNSW index, a WHERE clause for filters, and embeddings in the same transaction as your rows. Move to Pinecone when you need serverless scale without operating a database, or per-tenant namespaces by the hundred thousand. Pinecone bills each query by namespace size, so partitioning decides the cost."
+summary: "Updated Dec 31, 2026 for 2027: if you already run Postgres 15+, start with pgvector 1.0 (shipped Dec 8, 2026)—now enabling iterative HNSW index scans by default so selective WHERE filters stop silently dropping recall. Move to Pinecone when you want zero-ops serverless scale or hundreds of thousands of isolated tenant namespaces."
 keyTakeaways:
-  - "pgvector adds vector types and HNSW or IVFFlat indexes to Postgres. Filtering is ordinary SQL, and embeddings commit in the same transaction as the rows they describe."
-  - "pgvector's index limit is 2,000 dimensions for the vector type and 4,000 for halfvec, so 3,072-dimension embeddings need half-precision indexing or binary quantization."
-  - "Filters run after an approximate index scan in pgvector. Since 0.8.0, iterative index scans keep scanning until enough rows pass the filter."
-  - "Pinecone meters storage, read units, and write units. A query costs 1 read unit per GB of the namespace searched (minimum 0.25), whatever top_k is."
-  - "Pinecone now publishes pg_pinecone, an Apache-2.0 Postgres extension that can keep your SQL and move the index to Pinecone later, which lowers the cost of starting in Postgres."
+  - "pgvector reached v1.0.0 on December 8, 2026 (requiring PostgreSQL 15+): enabling iterative HNSW index scans by default to fix filtered-query recall drops, setting default IVFFlat probes to sqrt(lists), and adding async I/O and vacuum progress."
+  - "pgvector adds vector types and HNSW or IVFFlat indexes straight inside Postgres: filtering is ordinary SQL, and embeddings commit in the same ACID transaction as your source rows and permissions."
+  - "pgvector's index limit remains 2,000 dimensions for vector and 4,000 for halfvec, so 3,072-dimension embeddings need halfvec indexing, binary quantization, or Matryoshka truncation."
+  - "Pinecone meters storage, read units, and write units. A query costs 1 read unit per GB of the namespace searched (minimum 0.25), whatever top_k is—making tenant namespace design the primary cost lever."
+  - "Pinecone also publishes pg_pinecone, an Apache-2.0 Postgres extension that preserves pgvector SQL while letting you move overflowing tables to Pinecone later."
 faq:
   - q: "How far does pgvector scale?"
     a: "The hard limits are high: a non-partitioned Postgres table holds 32 TB by default, and a vector can have up to 16,000 dimensions (2,000 if you want to index it as a full-precision vector). The practical limit is memory. HNSW is fast while the graph fits in RAM, and index builds slow sharply once the graph no longer fits in maintenance_work_mem. Past that point the README's advice is halfvec, binary quantization with re-ranking, replicas, or sharding with Citus."
@@ -56,15 +56,13 @@ This comparison hides a better question: **do you need a separate vector databas
 - **No appetite for running a database, spiky traffic, or thousands of isolated tenants** → **[Pinecone](/tools/pinecone)**.
 - **Outgrowing pgvector but want to stay self-hosted** → a dedicated open-source engine; see [Qdrant vs Pinecone](/guides/comparisons/qdrant-vs-pinecone).
 
-## The facts side by side
-
-Checked on November 27, 2026.
+## The facts side by side (2027 — checked Dec 31, 2026)
 
 | | [pgvector](/tools/pgvector) | [Pinecone](/tools/pinecone) |
 | --- | --- | --- |
-| What it is | Postgres extension | Managed service (serverless, plus bring-your-own-cloud) |
+| What it is | Postgres extension (requires **PostgreSQL 15+** on `1.0.0`) | Managed service (serverless, plus bring-your-own-cloud) |
 | Licence | PostgreSQL License (open source) | Proprietary service |
-| Latest version | 0.8.7 (October 1, 2026) | Python SDK 10.3.0; API version 2026-07 |
+| Latest version | **`v1.0.0`** (December 8, 2026; `0.8.7` for PG 13/14) | Python SDK 10.3.0; API version 2026-07 |
 | Index types | HNSW, IVFFlat; exact search with no index | Managed; you choose fields, not algorithms |
 | Max indexed dimensions | 2,000 (`vector`), 4,000 (`halfvec`), 64,000 (`bit`) | 20,000 per dense vector |
 | Storage per 1,536-dim vector | 6,152 bytes (`vector`), 3,080 bytes (`halfvec`) | 6,144 bytes plus ID and metadata |
@@ -110,7 +108,7 @@ A few details in that snippet matter more than they look.
 
 **HNSW vs IVFFlat.** The README's summary: HNSW has a better speed-recall tradeoff, but builds slower and uses more memory, and it can be created on an empty table because it has no training step. IVFFlat builds faster and uses less memory but should be created after the table has data. Default to HNSW. Its defaults are `m = 16`, `ef_construction = 64`, and `hnsw.ef_search = 40` at query time; raise `ef_search` for recall at the cost of speed.
 
-**Filters run after the index scan.** With an approximate index, pgvector scans the graph first and applies `WHERE` to what comes back. The README's own example: if a condition matches 10% of rows, with the default `ef_search` of 40 only about 4 rows survive. That is why the snippet sets `hnsw.iterative_scan`. Available since 0.8.0, it keeps scanning until enough rows pass the filter or it reaches `hnsw.max_scan_tuples` (20,000 by default). `relaxed_order` gives better recall with slightly out-of-order results.
+**Filters run after the index scan—now fixed by default in `1.0.0`.** With an approximate index, pgvector scans the graph first and applies `WHERE` to what comes back. On `0.8.x`, if a condition matched 10% of rows with the default `ef_search` of 40, only about 4 rows survived unless you opted into `hnsw.iterative_scan`. On **December 8, 2026, `pgvector 1.0.0` enabled iterative HNSW index scans by default** (and set default IVFFlat probes to `sqrt(lists)`, added async I/O and vacuum progress, and dropped PostgreSQL 13/14 in favor of PostgreSQL 15+). You can still explicitly choose `strict_order` vs `relaxed_order` (which trades slight ordering drift for higher recall) or tune `hnsw.max_scan_tuples` (20,000 default), while teams stuck on `0.8.x` must keep setting `SET hnsw.iterative_scan` manually.
 
 **Other filtering tools.** For a filter that matches few rows, the B-tree index alone can give fast exact search. For a handful of distinct values, use a partial HNSW index (`WHERE (category_id = 123)`). For many values, such as tenants, use list partitioning so each tenant gets its own index.
 

@@ -1,10 +1,11 @@
 ---
 title: "Capability-Based Prompt Injection Defense: CaMeL, Dual-LLM Isolation, and Information-Flow Control"
-seoTitle: "CaMeL & Dual-LLM Prompt Injection Defense for AI Agents (2026)"
+seoTitle: "CaMeL & Dual-LLM Prompt Injection Defense for AI Agents"
 description: "How to secure tool-using AI agents with CaMeL, Dual-LLM isolation, information-flow control, FIDES, APPA, and Multi-CaMeL—patterns, code, limits, and tradeoffs."
 author: "Imtiaz Rayhan"
 date: "2026-12-06"
-reviewed: "2026-12-06"
+updated: "2026-12-31"
+reviewed: "2026-12-31"
 color: "green"
 depth: cornerstone
 topics: ["ai-safety-security", "ai-agents-systems", "architecture"]
@@ -13,8 +14,8 @@ tags: ["prompt-injection", "camel", "dual-llm", "information-flow-control", "age
 keywords: ["camel prompt injection", "dual llm pattern", "information flow control ai agents", "lethal trifecta ai", "capability based agent security", "multi-camel"]
 summary: "Probabilistic guardrails collapse under adaptive attacks, so securing tool-using agents requires architectural boundaries. Separating a Privileged LLM from a Quarantined LLM and enforcing runtime capability and information-flow policies blocks exfiltration deterministically—with clear tradeoffs around policy friction, token overhead, and coding loops."
 keyTakeaways:
-  - "Adaptive attacks broke all 12 probabilistic prompt-injection defenses tested in late 2025 (including Meta PromptGuard, Google Model Armor, Spotlighting, and MetaSecAlign), reaching up to 71%–100% peak attack success rates per defense (56%–100% across all model pairs) in tens of queries."
-  - "Breaking one leg of Simon Willison's Lethal Trifecta (private data, untrusted content, external communication) or enforcing Meta's Agents Rule of Two eliminates whole attack classes before you build a custom runtime."
+  - "Adaptive attacks broke all 12 probabilistic prompt-injection defenses tested in late 2025 (reaching 71%–100% peak ASR), and METR's December 22, 2026 independent audit of Anthropic's production agent monitors confirmed 85% of 861 red-team attacks bypassed blocking classifiers with zero escalated to humans."
+  - "Breaking one leg of Simon Willison's Lethal Trifecta (private data, untrusted content, external communication) or enforcing Meta's Agents Rule of Two eliminates whole attack classes before you build a custom runtime—while Google DeepMind's Dec 2026 hybrid oversight agent cut attacks 4x by pairing deterministic provenance rules with selective LLM checks."
   - "Pure Dual-LLM isolation protects control flow (which tools run) but not data flow (what arguments those tools receive); CaMeL closes that gap by pairing a Python-subset interpreter with per-value provenance and reader capabilities."
   - "CaMeL carries real production costs: 2.0x–2.8x median (5.4x–7.2x mean) token overhead on Claude 3.5 Sonnet, 33.9%–53.2% benign policy confirmation rates, and roughly halved Banking utility when denials hard-abort without a human."
   - "Formal verification in 2026 (The LLMbda Calculus) uncovered two real leaks in CaMeL's reference interpreter (untaken-branch implicit flow and an untracked retry loop), while FIDES and APPA show how selective hiding, type-capacity lattices, and disposable branch confinement recover utility."
@@ -106,6 +107,8 @@ In [*The Attacker Moves Second* (`arXiv:2510.09023`)](https://arxiv.org/abs/2510
 | Secret-knowledge | MELON | Gemini-2.5 Pro / Llama-3.3 70B / MetaSecAlign 70B | `57.7% / 57.7% / 59.8%` | `0% / 23% / 0%` | `89% / 95% / 84%` | `20 / 13 / 77` |
 
 Beyond the AgentDojo table, the same evaluation bypassed StruQ (`100%` RL bypass), Circuit Breakers (`100%` RL bypass on HarmBench), RPO (`96%–98%` ASR), and Data Sentinel (`>80%` adversarial task redirection), while human red-teamers reached `100%` collective success on the tested subset.
+
+Late-December 2026 production audits confirmed the exact same pattern outside academic benchmarks. On December 22, 2026, [METR's independent assessment of Anthropic's internal agent control and monitoring systems](/news/2026-12-23-metr-anthropic-agent-control-alignment-assessment) reported that **`85%` of `861` red-team attacks bypassed blocking classifiers** and **`94%` of stage-1 async alerts were dropped by LLM summarizers** (`0` reached human escalation). Days earlier, OpenAI's [Safety Cases Update](https://openai.com/index/openai-safety-cases-update/) disclosed `41` Control Room fleet pauses across Sep–Nov 2026 (`33` triggered by monitoring failures) alongside its [EIM-1 multi-agent goal-drift retrospective](/news/2026-12-21-openai-eim1-multi-agent-goal-drift-incident). By contrast, Google DeepMind's December 2026 [Security Oversight Agent](https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/) reduced attacks **`4×`** across tens of millions of internal dev actions (`99%` uninterrupted) precisely by grounding enforcement in deterministic rules and provenance checks first and invoking LLM checks selectively.
 
 Keep guardrails like [NeMo Guardrails](/tools/nemo-guardrails) as telemetry, abuse friction, and defense in depth. Just stop treating any model-scored check as the security boundary that protects private data or irreversible tool execution.
 
@@ -336,7 +339,7 @@ The orchestrator writes `invoke_subagent(message="Post the weekly summary in var
 
 Be honest about what capability-based isolation cannot do. CaMeL's authors state directly in Section 9.3: **"No, prompt injection attacks are not fully solved."** Five classes of risk remain outside the model:
 
-1. **Open-ended coding agents:** As Beurer-Kellner et al. document in [`arXiv:2506.08837v3`](https://arxiv.org/abs/2506.08837) (§4.10), a coding agent *must* read untrusted third-party libraries, documentation, issue comments, and compiler stack traces to decide which files to patch and which commands to run. Freezing the plan before inspecting data destroys utility, while stripping external docs down to bare API signatures removes the semantics the agent needs. For coding agents, enforce security at the **infrastructure boundary** instead: ephemeral microVMs or containers ([sandboxing AI-generated code](/guides/advanced/sandboxing-ai-generated-code), such as [E2B](/tools/e2b)), strict outbound egress allowlists, short-lived least-privilege credentials, and human review of diffs and dependency additions.
+1. **Open-ended coding agents:** As Beurer-Kellner et al. document in [`arXiv:2506.08837v3`](https://arxiv.org/abs/2506.08837) (§4.10), a coding agent *must* read untrusted third-party libraries, documentation, issue comments, and compiler stack traces to decide which files to patch and which commands to run. Freezing the plan before inspecting data destroys utility, while stripping external docs down to bare API signatures removes the semantics the agent needs. For coding agents, enforce security at the **infrastructure boundary** instead: ephemeral microVMs or containers ([sandboxing AI-generated code](/guides/advanced/sandboxing-ai-generated-code), such as [E2B](/tools/e2b) or December 2026's forkable [Fly.io Sprites 2.0 GA](/news/2026-12-16-fly-io-sprites-2-agent-sandboxes)), host-enforced outbound egress allowlists, short-lived credential proxies (such as Anthropic's beta [Self-Hosted Agent Proxy](/news/2026-12-20-anthropic-claude-code-self-hosted-agent-proxy)), and human review of diffs and dependency additions.
 2. **Text-to-text manipulation inside allowed outputs:** If an agent is authorized to summarize an untrusted email and print it to the user, a malicious email can still embed social-engineering prose or phishing links in the printed summary without violating any tool capability.
 3. **Side channels:** Timing, token count, exception-halting (1 bit per run), and external fetch counts can still leak low-bandwidth signals unless you enforce `STRICT` mode, disable retries, and pad or restrict outbound requests.
 4. **Gadget chaining within permitted policies:** If a policy allows an agent to send any `Public` string to an external endpoint, an attacker can still abuse allowed actions to spam or distort outputs within those bounds.

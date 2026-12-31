@@ -1,26 +1,26 @@
 ---
-title: "Lovable vs Claude Code: Builder or Agent?"
-description: "Lovable vs Claude Code for founders: the chat app builder that gives you a working product versus the coding agent that changes a real codebase. Verdict first."
-seoTitle: "Lovable vs Claude Code: Builder or Agent for Founders? (2026)"
-seoDescription: "Lovable builds a working app from a prompt; Claude Code changes a real codebase on your behalf. Which a founder uses first, when to switch, how they combine."
+title: "Lovable vs Claude Code (2027): Builder or Agent?"
+description: "Lovable (web + Expo mobile) vs Claude Code (v2.1.354, Claude 5.6) for founders in 2027: chat app builder vs codebase-level coding agent. Verdict first."
+seoTitle: "Lovable vs Claude Code: Builder or Agent for Founders? (2027)"
+seoDescription: "Lovable builds web and Expo mobile apps from a prompt; Claude Code (Claude 5.6) changes a real codebase. Which a founder uses first in 2027 & how they combine."
 author: "Imtiaz Rayhan"
 date: 2026-09-10
-updated: 2026-11-30
-reviewed: 2026-11-30
+updated: "2026-12-31"
+reviewed: "2026-12-31"
 color: "green"
 depth: standard
 topics: ["ai-at-work", "workflow-prompting", "coding-languages"]
 audience: ["founders"]
 tags: ["comparison", "lovable", "claude-code", "versus", "app-builders", "vibe-coding"]
 featured: false
-keywords: ["lovable vs claude code", "ai app builder vs coding agent", "claude code for founders", "lovable alternative", "builder or agent"]
-summary: "Lovable is a builder: prompt in, working web app out, with a Supabase-based backend, hosting, and two-way Git sync handled for you. Claude Code is an agent: it reads and changes a codebase you already have under configurable permission modes. Start with Lovable when there is no app yet; move to Claude Code when changing the real app becomes the expensive part."
+keywords: ["lovable vs claude code", "ai app builder vs coding agent", "claude code for founders", "lovable alternative 2027", "builder or agent"]
+summary: "Updated Dec 31, 2026 for 2027: Lovable builds web and Expo/React Native iOS/Android apps (added Dec 17, 2026) with Supabase, hosting, and two-way Git sync. Claude Code (v2.1.354, Opus/Sonnet 5.6) edits a codebase you already own under configurable permission modes. Start with Lovable when there is no app; move to Claude Code when changing the real app gets expensive."
 keyTakeaways:
-  - "Verdict: no app yet, use Lovable; app exists and edits keep breaking things, use Claude Code. Most founders use both, in that order."
-  - "Lovable owns the whole stack for you (front end, Supabase backend, hosting, publishing). Claude Code owns nothing; it works inside the repository you give it."
-  - "Lovable's two-way Git sync (GitHub, GitLab, or Bitbucket) makes the later move to Claude Code a branch switch rather than a rewrite."
-  - "Claude Code starts in auto mode (classifier-reviewed actions) on current builds and switches to Manual mode when you want prompt-by-prompt approval, while deny rules hard-block actions like git push in every mode."
-  - "Cost shapes differ: Lovable meters credits per build message; Claude Code comes with paid Claude plans (Pro, Max, Ultra, Team, Enterprise) or API billing."
+  - "Verdict entering 2027: no app yet, use Lovable; app exists and edits keep breaking things, use Claude Code. Most founders use both, in that order."
+  - "Lovable owns the whole stack (web front end or Dec 17's Expo/React Native mobile apps, Supabase/Lovable Cloud backend, hosting, pre-publish security scans). Claude Code owns nothing; it operates inside your repository."
+  - "Lovable's two-way Git sync (GitHub, GitLab, Bitbucket, Azure DevOps) makes moving to Claude Code a branch switch rather than a rewrite."
+  - "Claude Code (v2.1.354) runs Claude Opus 5.6 and Sonnet 5.6 (1M context, always-on thinking), starts in classifier-reviewed auto mode (requiring server-side safety checks starting Feb 16, 2027) or Manual mode for per-action prompts, and hard-blocks deny rules in every mode."
+  - "Cost shapes differ: Lovable meters credits per build message; Claude Code comes with paid Claude plans (Pro $20, Max $100, Ultra $200, Team, Enterprise) or API billing."
   - "Learning curve is the honest trade: Lovable is usable in an hour; Claude Code in a weekend if you write a spec and a CLAUDE.md first."
 faq:
   - q: "Should a non-technical founder start with Lovable or Claude Code?"
@@ -66,21 +66,21 @@ Lovable vs Claude Code is a question founders ask as if the answer were one or t
 
 ## What each one is
 
-**Lovable** is a chat-driven app builder. Describe the product and it generates the front end, designs the database schema, wires authentication, deploys server functions, and hosts the result. Its backend is Supabase-based (either the built-in Lovable Cloud, built on Supabase's open-source foundation, or your own Supabase project), schema changes run as migrations it shows you before applying, and the project syncs two-way with GitHub, GitLab, or Bitbucket. It runs a security scan before you publish. Everything runs primarily in the browser (with optional desktop and mobile apps), and the code exists without expecting you to read it.
+**Lovable** is a chat-driven app builder. Describe the product and it generates the front end (now spanning both web apps and—added December 17, 2026—**Expo and React Native iOS/Android mobile apps**), designs the database schema, wires authentication, deploys server functions, and hosts the result. Its backend is Supabase-based (either the built-in Lovable Cloud, built on Supabase's open-source foundation, or your own Supabase project), schema changes run as migrations it shows you before applying, and the project syncs two-way with GitHub, GitLab, Bitbucket, or Azure DevOps. It runs a security scan before you publish. Everything runs primarily in the browser (with optional desktop and mobile apps), and the code exists without expecting you to read it.
 
-**Claude Code** is Anthropic's agentic coding tool. It reads your codebase, edits files, runs commands, and works with git from the terminal, IDE extensions, the desktop app, the browser, mobile, Chrome, or Slack. It builds nothing for you by default: you give it a repository (or an empty folder and a spec) and it works inside that. As of November 2026 (`v2.1.283+`), interactive terminal and VS Code sessions start in **auto mode** (where a classifier reviews actions), and you can switch to **Manual mode** (`Shift+Tab` or `--permission-mode manual`) whenever you want prompts before commands and edits; deny rules in settings still hard-block specific actions regardless of mode. It comes with paid Claude plans (Pro, Max, Ultra — which replaced Max 20x — Team, or Enterprise) or an API account. For a founder who has never used it, the [non-developer's guide](/guides/founders/claude-code-for-non-developers) is the starting point.
+**Claude Code** (`v2.1.354`) is Anthropic's agentic coding tool, upgraded December 21, 2026 to **[Claude Opus 5.6 and Sonnet 5.6](/news/2026-12-22-anthropic-claude-opus-5-6-sonnet-5-6)** (1M context, always-on thinking). It reads your codebase, edits files, runs commands, and works with git from the terminal, IDE extensions, Remote SSH GA, the desktop app, the browser/cloud, mobile, Chrome, or Slack. It builds nothing for you by default: you give it a repository (or an empty folder and a spec) and it works inside that. Interactive sessions start in **auto mode** (classifier-reviewed actions—requiring server-side safety checks starting February 16, 2027 on `v2.1.345+`), and you can switch to **Manual mode** (`Shift+Tab` or `--permission-mode manual`) whenever you want prompts before commands and edits; deny rules in settings hard-block specific actions regardless of mode. It comes with paid Claude plans (Pro $20, Max $100, Ultra $200, Team, or Enterprise) or an API account. For a founder who has never used it, the [non-developer's guide](/guides/founders/claude-code-for-non-developers) is the starting point.
 
-## Side by side
+## Side by side (2027 — checked Dec 31, 2026)
 
-| | [Lovable](/tools/lovable) | [Claude Code](/tools/claude-code) |
+| | [Lovable](/tools/lovable) | [Claude Code](/tools/claude-code) (`v2.1.354`) |
 | --- | --- | --- |
-| Kind of tool | App builder | Coding agent |
+| Kind of tool | App builder (web + Expo/React Native mobile) | Coding agent (Claude Opus/Sonnet 5.6, 1M context) |
 | Starting point | An idea | A repository (or a spec and an empty folder) |
 | Output | Running app with backend, auth, hosting | Changes to code you own |
 | Backend | Supabase-based, set up for you | Whatever you connect (Supabase via MCP is common) |
 | Hosting | Included (publish from Lovable) | Yours to choose (Vercel from GitHub is typical) |
-| Code ownership | Two-way Git sync (GitHub, GitLab, Bitbucket), one branch at a time | The repo is the only thing it touches |
-| Human control | Approve migrations and bucket changes in chat | Classifier-reviewed auto mode (default) or per-action Manual mode; deny rules; Plan mode |
+| Code ownership | Two-way Git sync (GitHub, GitLab, Bitbucket, Azure DevOps), one branch at a time | The repo is the only thing it touches |
+| Human control | Approve migrations and bucket changes in chat | Auto mode (server checks mandatory Feb 16, 2027) or Manual mode; deny rules; Plan mode |
 | Security help | Pre-publish scan; RLS linting; optional admin publish-blocking | You ask it to audit; it explains policies |
 | Runs where | Browser (plus optional desktop/mobile apps) | Terminal, IDE, desktop app, web, mobile, Chrome, Slack |
 | Pricing model | Freemium, credits per build message | Paid Claude plans or API billing |

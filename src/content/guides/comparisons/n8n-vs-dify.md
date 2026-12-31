@@ -1,21 +1,21 @@
 ---
-title: "n8n vs Dify: Which AI Workflow Platform? (2026)"
-description: "n8n vs Dify: automation with AI steps vs an LLM-app builder with built-in RAG. Licence terms, cloud plans, self-hosting commands and the fit test."
+title: "n8n vs Dify: Which AI Workflow Platform? (2027)"
+description: "n8n vs Dify for 2027: automation with AI steps vs an LLM-app builder with built-in RAG. Licence terms, cloud plans, self-hosting commands, and the fit test."
 author: "Imtiaz Rayhan"
 date: 2026-06-12
-updated: 2026-11-27
-reviewed: 2026-11-27
+updated: "2026-12-31"
+reviewed: "2026-12-31"
 color: "green"
 topics: ["ai-agents-systems"]
 tags: ["comparison", "n8n", "dify", "workflows", "low-code", "versus"]
 featured: false
-summary: "Use n8n when the workflow starts in a business tool (a webhook, an email, a CRM change) and AI is a step inside it. Use Dify when the product is the AI app itself: a chatbot over your documents or an agent with an API. Neither is OSI open source: n8n restricts use to internal business purposes, Dify forbids multi-tenant hosting."
+summary: "Updated Dec 31, 2026 for 2027: use n8n when the workflow starts in a business tool (webhook, email, CRM change) and AI is a step inside it; use Dify when the product is the AI app itself (document chatbot or API-backed agent). Neither is OSI open source—n8n restricts to internal business use, Dify bars multi-tenant hosting."
 keyTakeaways:
-  - "n8n is automation first: its README lists 1,500+ integrations, and an AI Agent node sits between real triggers and real actions."
-  - "Dify is an LLM-app platform: a workflow canvas, a RAG pipeline, a prompt IDE, model management, and an API for every app you publish."
+  - "n8n is automation first: 1,500+ integrations and 9,000+ templates, putting an AI Agent node and MCP tools between real business triggers and actions."
+  - "Dify is an LLM-app platform: workflow canvas, built-in RAG pipeline, prompt IDE, multi-model management, MCP plugins, and an API for every published app."
   - "Licences differ in what they restrict. n8n's Sustainable Use License limits use to internal business, non-commercial, or personal purposes. Dify's modified Apache 2.0 forbids running a multi-tenant service and removing its logo."
   - "Cloud pricing meters different things: n8n counts workflow executions with unlimited users and steps; Dify prices per workspace with caps on members, apps, message credits, and knowledge storage."
-  - "Dify Cloud has a free Sandbox plan. n8n Cloud has a free trial but no free plan; the free option is self-hosting the Community Edition."
+  - "Entering 2027, watch model token budgets inside automated nodes: pin reasoning_effort below max when calling always-on thinking models (Claude 5.6, Mistral 5, GLM-5.4) so unattended workflow loops do not multiply output spend."
 faq:
   - q: "Can n8n do what Dify does, and the other way round?"
     a: "Partly. n8n's AI Agent node, memory sub-nodes, and vector-store nodes can assemble a RAG chatbot, but you wire together what Dify ships as one feature, and there is no prompt IDE or app-publishing layer. Dify can call external services through tools, plugins, MCP servers, and HTTP nodes, and it has schedule, webhook, and plugin triggers, but it does not have n8n's catalogue of app integrations."
@@ -56,9 +56,9 @@ n8n and Dify both put AI workflows on a visual canvas, which makes them look lik
 - **The product is the AI app** (a chatbot over your documents, an agent behind an API) → **[Dify](/tools/dify)**.
 - **You plan to resell or embed either one** → read the licence section first. Both restrict it.
 
-## The facts side by side
+## The facts side by side (2027 — baseline checked late 2026)
 
-Figures were checked on November 27, 2026.
+Release and star baselines were verified November 27, 2026 and reviewed December 31, 2026 for 2027.
 
 | | n8n | Dify |
 | --- | --- | --- |
@@ -161,4 +161,4 @@ Run the starting-point test on your three nearest use cases. Does each begin wit
 - **Conversation-born** apps belong in Dify. The retrieval, prompt, and publishing machinery you would otherwise build is already there.
 - **Both** is a legitimate answer. An n8n workflow can call a Dify app's API as one step, and a Dify workflow can call an n8n webhook through an HTTP node.
 
-Then check two constraints: whether your intended use fits the licence, and whether the thing each cloud plan meters (executions for n8n, workspace caps for Dify) matches how your usage grows. If neither canvas fits because your orchestration logic really is code, that is the sign to move to [the framework tier](/guides/concepts/agent-frameworks-2026), where [LangGraph vs CrewAI](/guides/comparisons/langgraph-vs-crewai) is the usual first comparison.
+Then check three constraints: whether your intended use fits the licence, whether the thing each cloud plan meters (executions for n8n, workspace caps for Dify) matches how your usage grows, and how you cap LLM token spend on unattended nodes (pin `reasoning_effort` below `max` when connecting late-2026 always-on thinking models like Claude 5.6 or Mistral 5, and route deterministic classification branches to zero-output decision models or budget Flash tiers). If neither canvas fits because your orchestration logic really is code, move to [the 2027 agent framework guide](/guides/concepts/agent-frameworks-2026), where [LangGraph vs CrewAI](/guides/comparisons/langgraph-vs-crewai) is the usual first comparison.

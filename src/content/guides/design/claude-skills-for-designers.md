@@ -1,24 +1,26 @@
 ---
-title: "Claude Skills for Designers: 5 to Upload Today"
-description: "Five Claude skills for designers: brief, critique, token extraction, component spec, and UX copy review. What each returns, a prompt for each, and upload steps."
+title: "Claude Skills for Designers: 5 to Upload Today (2027)"
+description: "Five Claude skills for designers in 2027: brief, critique, token extraction, component spec, and UX copy review—plus upload steps and claude.ai sync."
 author: "Imtiaz Rayhan"
 date: 2026-09-10
+updated: "2026-12-31"
+reviewed: "2026-12-31"
 color: "green"
 depth: standard
 topics: ["ai-at-work", "multimodal-ai"]
 audience: ["designers"]
 tags: ["skills", "designers", "claude", "design-critique", "design-tokens", "ux-writing"]
 featured: false
-seoTitle: "Claude Skills for Designers: 5 to Upload Today (2026)"
-seoDescription: "Five designer skills for Claude: brief writer, critique checklist, token extractor, component spec writer, and UX copy reviewer, plus the upload steps."
-keywords: ["claude skills for designers", "design critique ai", "design token extraction", "component spec ai", "upload claude skill"]
-summary: "A Claude skill is a folder with a SKILL.md that teaches Claude one repeatable procedure and loads only when your request matches it. Five are built for design work: the brief, the critique, the token set, the component spec, and the UX copy pass. Upload each as a ZIP on claude.ai; the same files run in Cowork and Claude Code."
+seoTitle: "Claude Skills for Designers: 5 to Upload Today (2027)"
+seoDescription: "Five designer skills for Claude in 2027: brief writer, critique checklist, token extractor, component spec writer, and UX copy reviewer with sync steps."
+keywords: ["claude skills for designers", "claude skills designers 2027", "design critique ai", "design token extraction", "component spec ai", "upload claude skill"]
+summary: "Updated Dec 31, 2026 for 2027: A Claude skill is a folder with a SKILL.md that teaches Claude one repeatable procedure and loads only when matched. Five built for designers cover briefs, critique, tokens, component specs, and UX copy—upload as a ZIP on claude.ai and sync one-way into unified Cowork and Claude Code."
 keyTakeaways:
   - "A skill is a SKILL.md describing a procedure. Claude reads only the description at session start and loads the instructions when your request matches."
-  - "Upload on claude.ai: Customize > Skills > + > + Create skill > Upload a skill, with the skill folder at the root of the ZIP."
-  - "Code execution and file creation must be on under Settings > Capabilities. On Team and Enterprise an owner enables Skills at the organization level."
-  - "All five skills are pure instructions with no scripts or network calls, so the same file works on claude.ai, in Cowork, and in Claude Code."
-  - "Claude Code users get the same jobs as /critique-screen and /design-tokens, plus the design-systems-librarian agent for questions about the repo."
+  - "Upload on claude.ai (Free, Pro, Max, Ultra, Team, or Enterprise): Customize > Skills > + > + Create skill > Upload a skill, with the skill folder at the root of the ZIP."
+  - "Code execution and file creation (Create and edit files in updated Settings) must be on under Settings > Capabilities. Team orgs have Skills on by default; Enterprise owners enable them under Organization settings > Plugins & skills."
+  - "Enabled claude.ai skills automatically run in unified Cowork and sync one-way down into Claude Code (v2.1.273+) under ~/.claude/skills/synced/—local skills never push back up."
+  - "Claude Code users also get /critique-screen, /design-tokens, /design, and the design-systems-librarian agent for repo-wide checks."
 howtoSteps:
   - name: "Turn on code execution"
     text: "On claude.ai, open Settings > Capabilities and enable Code execution and file creation. Skills require it. On Team and Enterprise plans, an owner must also enable Skills under Organization settings."
@@ -44,9 +46,9 @@ faq:
   - q: "Do I need Claude Code to use these skills?"
     a: "No. All five are plain instructions with no scripts, no network calls, and no repository, so they run on claude.ai as a ZIP upload and in Cowork. Claude Code users get the same skills plus two slash commands and an agent that only make sense inside a project folder."
   - q: "Which plans can upload skills?"
-    a: "Anthropic's help center lists skills on Free, Pro, Max, Team, and Enterprise, provided code execution and file creation is enabled under Settings and Capabilities. Team and Enterprise owners must also enable Skills at the organization level."
+    a: "Skills work on Free, Pro, Max, Ultra, Team, and Enterprise, provided Code execution and file creation (Create and edit files in updated Settings) is enabled under Settings > Capabilities. Team orgs have Skills on by default; Enterprise owners enable them under Organization settings > Plugins & skills."
   - q: "Does a skill I upload to claude.ai show up in Claude Code?"
-    a: "No. Each surface keeps its own copy. For Claude Code, put the same folder at .claude/skills/name/SKILL.md inside a project, or under your home directory at ~/.claude/skills/name/ to have it everywhere."
+    a: "Yes, one-way downward. Claude Code v2.1.273+ automatically downloads skills enabled on your claude.ai account into ~/.claude/skills/synced/ (shown under claude.ai sync in /skills). Nothing syncs back up: local skills in .claude/skills/ or ~/.claude/skills/ stay on your machine until you upload a ZIP to claude.ai."
   - q: "Why is there no accessibility skill in this set?"
     a: "Because a checklist is the wrong shape for it. This site ships an accessibility-auditor agent and an audit-accessibility command that check against WCAG 2.2 AA covering semantics, keyboard, ARIA, contrast, forms, and motion. Use those instead of a five-line reminder inside a critique skill."
 related: ["guide:claude-design-guide", "guide:what-are-claude-skills", "guide:how-to-install-claude-skills", "skill:design-brief-writer", "skill:design-critique-checklist", "skill:design-token-extractor", "skill:component-spec-writer", "skill:ux-copy-reviewer"]
@@ -60,16 +62,16 @@ A Claude skill is a folder containing a `SKILL.md`: a few lines of metadata (a n
 
 ## How to upload one on claude.ai
 
-Anthropic's help center lists skills as available on Free, Pro, Max, Team, and Enterprise, with one prerequisite. As of September 2026:
+Anthropic's help center lists skills across Free, Pro, Max, Ultra, Team, and Enterprise, with one prerequisite. Checked December 31, 2026 for 2027:
 
-1. Open **Settings > Capabilities** and enable **Code execution and file creation**. On Team and Enterprise plans, an owner also enables Skills under **Organization settings**.
+1. Open **Settings > Capabilities** and enable **Code execution and file creation** (labeled **Create and edit files** in the updated Settings layout). Team workspaces have Skills on by default; Enterprise owners enable them under **Organization settings > Plugins & skills**.
 2. Put the `SKILL.md` into a folder named exactly after the skill (`ux-copy-reviewer/SKILL.md`) and zip that folder so it sits at the root of the archive.
 3. Go to **Customize > Skills**, click **+**, then **+ Create skill**, then **Upload a skill**, and choose the ZIP.
 4. Toggle the skill on. A disabled skill is invisible to Claude.
 
 The failure list Anthropic publishes is short and predictable: a ZIP over the size limit, a folder name that does not match the skill name, a missing `SKILL.md`, or invalid characters in the name or description. Almost every real-world failure is the second or third one, caused by an extra layer of folder inside the archive.
 
-Skills do not sync between surfaces. A skill on claude.ai is not in Claude Code and the reverse; each keeps its own copy, and the Claude Code layout is a folder at `.claude/skills/<name>/` in a project or `~/.claude/skills/<name>/` for every project. The full walkthrough for both is [How to install Claude skills](/guides/skills/how-to-install-claude-skills).
+Sync runs one way downward: skills enabled on `claude.ai` work in unified Cowork and download automatically into Claude Code (`v2.1.273+`) under `~/.claude/skills/synced/` when signed into the same account. Local skills you put in `.claude/skills/<name>/` or `~/.claude/skills/<name>/` never push back up to `claude.ai`. Also note for design teams on Team or Enterprise: Anthropic promoted **MCP server Skills** to GA in December 2026 (default-on **January 21, 2027**), meaning approved MCP connectors like Figma or Linear can ship skills alongside their tools. The full installation walkthrough for every surface is [How to install Claude skills](/guides/skills/how-to-install-claude-skills).
 
 Every skill below is pure instruction: no scripts, no network, no repository. That is deliberate. It means the identical file works in all three places, and it means the whole skill is text you can read on its page before you upload it.
 

@@ -1,20 +1,20 @@
 ---
-title: "Best MCP Servers for Editing Video with Claude or Cursor (2026)"
-seoTitle: "Best Video Editing MCP Servers for Claude & Cursor (2026)"
-description: "Compare 12 video editing MCP servers for Claude and Cursor: fal for AI edits and generation, plus FFmpeg, DaVinci Resolve, Premiere Pro, Descript and more."
-seoDescription: "Edit video with Claude or Cursor over MCP. Compare fal for AI edits, upscaling and B-roll with FFmpeg, DaVinci Resolve, Premiere Pro and cloud tools."
+title: "Best MCP Servers for Editing Video with Claude or Cursor (2027)"
+seoTitle: "Best Video Editing MCP Servers for Claude & Cursor (2027)"
+description: "Compare 12 video editing MCP servers for Claude and Cursor in 2027: fal for AI edits and generation, plus FFmpeg, Concat, DaVinci Resolve, and Premiere Pro."
+seoDescription: "Edit video with Claude or Cursor over MCP in 2027. Compare fal for AI edits and B-roll with FFmpeg, Concat, DaVinci Resolve, Premiere Pro & cloud tools."
 author: "Imtiaz Rayhan"
 date: "2026-12-13"
-updated: "2026-12-21"
-reviewed: "2026-12-21"
+updated: "2026-12-31"
+reviewed: "2026-12-31"
 color: "green"
 depth: cornerstone
 topics: ["mcp", "multimodal-ai"]
 audience: ["developers", "ai-engineers", "designers", "marketers"]
 tags: ["mcp", "video-editing", "claude-code", "cursor", "ffmpeg", "fal", "comparison"]
 featured: false
-keywords: ["best mcp servers for video editing", "video editing mcp claude", "video editing mcp cursor", "ffmpeg mcp server", "davinci resolve mcp", "fal mcp", "descript mcp", "shotstack mcp", "ai video editing mcp", "seedance 2.5 mcp"]
-summary: "For AI-powered video editing in Claude or Cursor, start with fal MCP. One connection reaches 1,000+ models that can restyle footage, remove objects, upscale, extend clips, and add B-roll, voiceover and sound effects. For frame-accurate cuts on local files, pair it with a timeline tool such as ffmpeg-skill, Concat, DaVinci Resolve or Premiere Pro."
+keywords: ["best mcp servers for video editing", "video editing mcp 2027", "video editing mcp claude", "video editing mcp cursor", "ffmpeg mcp server", "davinci resolve mcp", "fal mcp", "descript mcp", "shotstack mcp", "ai video editing mcp", "seedance 2.5 mcp"]
+summary: "Updated Dec 31, 2026 for 2027: For AI video editing in Claude or Cursor, start with fal MCP—one OAuth connection reaches 1,000+ models (FLUX 3.1, Meta Muse Video 2, Kling 4.0/4.5, Seedance 2.5/2.6) for restyling, object removal, upscaling, B-roll, voiceover, and SFX. For frame-accurate cuts on large local files, pair it with ffmpeg-skill, Concat, DaVinci Resolve, or Premiere Pro."
 keyTakeaways:
   - "For AI edits, fal MCP is a good first server to connect: it covers restyling, object and background removal, upscaling, clip extension, lip-sync, voiceover and sound effects through one sign-in, with no MCP fee on top of pay-as-you-go model prices."
   - "Most projects need two kinds of server: a hosted one for AI shots, upscaling and audio, and a local one for frame-accurate cuts on large files. fal's local upload limit is 90 MB per file, so long camera footage stays with the local editor."
@@ -105,11 +105,11 @@ If you want an AI assistant to change what's in your footage, start with **fal M
 
 AI models don't replace a timeline, though. Say you have a 4 GB interview that needs tight cuts and captions. The file is far over fal's 90 MB upload limit, and you want every cut to land on an exact frame. That's a job for a local server such as ffmpeg-skill, Concat, DaVinci Resolve or Premiere Pro. Use fal for the shots that need AI, then finish the edit locally.
 
-This guide compares 12 [Model Context Protocol](/glossary/model-context-protocol) (MCP) servers on what they edit, how you connect, what they cost and where they fall short. Details were checked against vendor documentation, endpoints and GitHub repositories in December 2026, and fal's models and prices were checked again on December 21.
+This guide compares 12 [Model Context Protocol](/glossary/model-context-protocol) (MCP) servers for 2027 on what they edit, how you connect, what they cost, and where they fall short. Details were verified against vendor documentation, endpoints, and GitHub repositories through late December 2026 (with fal's list prices verified December 21, 2026).
 
-## Quick comparison: video editing MCP servers (December 2026)
+## Quick comparison: video editing MCP servers (2027)
 
-Rows are grouped by job (AI video and audio, then local editors, then cloud timelines), not ranked.
+Rows are grouped by job (AI video and audio, then local editors, then cloud timelines), not ranked. Prices and statuses reflect late-December 2026 verification.
 
 | Server | Layer | Status & license (Dec 2026) | Transport & auth | Core video-editing job | Pricing model (as of Dec 2026) |
 | --- | --- | --- | --- | --- | --- |
@@ -270,7 +270,8 @@ claude mcp add --transport http higgsfield https://mcp.higgsfield.ai/mcp
 
 - **[Runway MCP](https://runway.com/mcp)** (`https://mcp.runwayml.com/mcp`, Streamable HTTP + OAuth): Official replacement for Runway's archived September 2026 local repo. Handles chat-driven media generation and **Aleph 2.0** video-to-video editing (shown at 28 credits/second on [Runway Dev](https://dev.runwayml.com/agents) as of December 2026; free accounts start with 125 one-time credits on [Runway pricing](https://runwayml.com/pricing)). Keep it separate from [Runway Dev MCP](https://docs.dev.runwayml.com/guides/mcp/) (`claude mcp add --transport http --scope user runway-dev-mcp https://dev.runwayml.com/mcp/claude`, or `/mcp` in Cursor), which helps coding agents integrate [Runway](/tools/runway)'s SDK rather than acting as a creative studio.
 - **[HeyGen MCP](https://developers.heygen.com/docs/mcp)** (`claude mcp add --transport http -s user heygen https://mcp.heygen.com/mcp/v1/`, Streamable HTTP + OAuth): Strongest pick for presenter-led and localized video edits on [HeyGen](/tools/heygen) — 40+ tools spanning Avatar IV (transitioning to Avatar 6 in January 2027), Video Agent scene edit plans, `create_lipsync` audio replacement, multi-language voice-cloned translation, `create_ai_clipping` highlight extraction from spoken dialogue, and 100-item batch jobs (free tier gives 3 watermarked 1-minute videos/month as of December 2026 on [HeyGen pricing](https://www.heygen.com/pricing)).
-- **[Replicate MCP](https://mcp.replicate.com/)** (`claude mcp add replicate https://mcp.replicate.com/sse --transport sse --scope user`, or local `npx -y replicate-mcp` with `REPLICATE_API_TOKEN`): Exposes [Replicate](/tools/replicate)'s full prediction API across thousands of open-weight video, frame-interpolation, and restoration models, plus an experimental 2-tool Code Mode (as of December 2026) to cut schema bloat. Caveats: its remote endpoint still uses legacy SSE (requiring `mcp-remote` in Cursor's documented remote config) and API token authentication rather than pure zero-key OAuth.
+- **[Replicate MCP](https://mcp.replicate.com/)** (`claude mcp add replicate https://mcp.replicate.com/sse --transport sse --scope user`, or local `npx -y replicate-mcp` with `REPLICATE_API_TOKEN`): Exposes [Replicate](/tools/replicate)'s full prediction API across thousands of open-weight video, frame-interpolation, and restoration models, plus an experimental 2-tool Code Mode to cut schema bloat. Caveats: its remote endpoint still uses legacy SSE (requiring `mcp-remote` in Cursor's documented remote config) and API token authentication rather than pure zero-key OAuth.
+- **Also notable entering 2027:** **ChatCut Desktop** registers a local MCP server for Claude Code and Codex right inside a multi-model timeline (hosting Seedance 2.5, Kling 4.5 Preview, and MiniMax H3 with native `.prproj`/`.drp` export), and **Pika MCP** (`https://mcp.pika.art/mcp`) provides hosted OAuth generation with pre-run price previews across Pika's guided studio models (compare studios in [Best AI Video Generators in 2027](/guides/comparisons/best-ai-video-generators-2026)).
 
 ## Local FFmpeg and desktop NLE MCP servers
 
@@ -420,5 +421,5 @@ Because local cutters and cloud generators solve opposite halves of the pipeline
 Keep three operational guardrails in place once connected:
 
 1. **Cap schema token overhead.** As our [MCP Server Token Overhead Benchmark](/guides/mcp/mcp-server-token-overhead-benchmark) shows, bloated tool catalogs tax every turn. Prefer env-filtered tool lists (`FFMPEG_SKILL_MCP_TOOLS`), compound mode (`davinci-resolve-mcp`), progressive discovery (`Adobe_Premiere_Pro_MCP`), or 2-tool Code Mode (`Mux`, `Replicate`), and keep active servers to 3–6 per project (see [The Best MCP Servers in 2027](/guides/mcp/best-mcp-servers-2026)).
-2. **Isolate local disk access.** Set `FFMPEG_SKILL_ROOTS` or `CONCAT_MCP_ROOTS` to a dedicated working directory so a bad argument never overwrites camera originals.
+2. **Isolate local disk access and pin local packages.** Set `FFMPEG_SKILL_ROOTS` or `CONCAT_MCP_ROOTS` to a dedicated working directory so a bad argument never overwrites camera originals. Whenever installing local `npx` wrappers, double-check exact package names and pin versions (npm removed 33 MCP typosquat malware packages in December 2026) — prefer official hosted OAuth endpoints wherever available.
 3. **Require pre-run cost checks.** In your `CLAUDE.md` or Cursor rules, require the agent to run `get_pricing` (fal) or `quote_generation` (Shotstack) and print an estimated total before calling `submit_job` or batch renders, and ask for low-res/half-scale test runs before 1080p/4K finishes. For multi-shot budgeting across providers, pair vendor quotes with [FramesField's video project cost calculator](https://framesfield.com/tools/video-cost-calculator) or expose cross-vendor pricing and licensing checks directly to your agent via [FramesField MCP](https://framesfield.com/developers).

@@ -1,22 +1,22 @@
 ---
-title: "OpenAI Agents SDK vs LangGraph: Minimal vs Controllable (2026)"
-description: "OpenAI Agents SDK vs LangGraph with one handoff-plus-approval agent coded in both: who owns the loop, how runs pause and resume, licences and versions."
+title: "OpenAI Agents SDK vs LangGraph: Minimal vs Controllable (2027)"
+description: "OpenAI Agents SDK (v0.30.0, A2A & cancellation) vs LangGraph (v1.3.6) for 2027 with one approval agent coded in both: loop ownership, durability, and hosting."
 author: "Imtiaz Rayhan"
 date: 2026-06-17
-updated: 2026-11-27
-reviewed: 2026-11-27
+updated: "2026-12-31"
+reviewed: "2026-12-31"
 color: "green"
 topics: ["ai-agents-systems"]
 audience: ["developers"]
 tags: ["comparison", "versus", "openai-agents-sdk", "langgraph", "agent-frameworks"]
 featured: false
-summary: "The OpenAI Agents SDK runs the loop for you: agents, handoffs, guardrails, and sessions, with approvals surfaced as interruptions you serialize yourself. LangGraph makes you write the loop as a graph, and in return checkpoints every step to SQLite, Postgres, or MongoDB. Choose the SDK for speed, LangGraph when resume-after-crash must be built in."
+summary: "Updated Dec 31, 2026 for 2027: OpenAI Agents SDK (Python v0.30.0 / JS v0.25.0, adding A2A executor, cooperative cancellation, and safer session compaction) runs the loop for you while delegating crash durability to Temporal/DBOS/Restate. LangGraph (v1.3.6) makes you draw the graph in exchange for native step-level checkpoints and interrupt() pause/resume."
 keyTakeaways:
-  - "The Agents SDK owns the agent loop; you supply agents, tools, handoffs, and guardrails. LangGraph has no built-in loop: you write nodes and edges over a typed state."
+  - "The Agents SDK (Python v0.30.0, Dec 24, 2026; JS/TS v0.25.0) owns the agent loop—agents, handoffs, guardrails, sessions, optional A2A Agent Executor, and cooperative cancellation. LangGraph (v1.3.6, Dec 22, 2026) has no built-in loop: you author nodes and edges over typed state."
   - "Both pause for human approval. The SDK returns interruptions and a RunState you store and reload yourself; LangGraph's interrupt() writes to a checkpointer and resumes by thread_id."
-  - "Sessions in the Agents SDK persist conversation history (SQLite, Redis, SQLAlchemy, MongoDB, Dapr, or OpenAI's Conversations API); they are not step-level checkpoints of a run."
-  - "For crash-proof long runs the SDK's docs point to external engines: Temporal, Dapr, Restate, and DBOS integrations. LangGraph's durability is in the library."
-  - "Both are MIT-licensed with Python and TypeScript libraries. The SDK is pre-1.0 (0.26.0 in November 2026); LangGraph has been 1.x since October 2025."
+  - "Sessions in the Agents SDK persist conversation history (with safer session compaction in v0.30.0); they are still not step-level crash checkpoints of an in-flight run."
+  - "For crash-proof long runs the SDK points to external engines (Temporal, Dapr, Restate, DBOS) or OpenAI's beta 24-hour persistent reasoning on GPT-6.3 Astra (note AWS's Dec 28 Bedrock Managed Agents preview also lacks durable failed turns and per-user isolation). LangGraph's durability is built into the library."
+  - "Both are MIT-licensed with Python and TypeScript libraries. The Agents SDK remains pre-1.0 (0.30.0 / 0.25.0); LangGraph has been 1.x since October 2025."
 faq:
   - q: "Which is better for production: OpenAI Agents SDK or LangGraph?"
     a: "It depends on what failure costs. If a run that dies mid-way can simply be retried, the Agents SDK is less code and less to learn. If a run must resume exactly where it stopped, LangGraph's checkpointers do that with no extra system. With the SDK you get the same guarantee by pairing it with Temporal, Dapr, Restate, or DBOS, which is a second piece of infrastructure to run."
@@ -57,25 +57,25 @@ OpenAI Agents SDK vs LangGraph is a question about who owns the agent loop. The 
 - **Control flow that is not "a model picks the next tool"** (fixed pipelines, fan-out and join, loops with exit conditions you define) → LangGraph.
 - **Not sure of the design yet** → read [the orchestration patterns guide](/guides/advanced/multi-agent-orchestration) before picking either.
 
-## The facts side by side
+## The facts side by side (2027 — checked Dec 31, 2026)
 
-Versions and stars were checked on November 27, 2026.
+Releases updated through late December 2026 (star baselines checked late Nov 2026).
 
 | | [OpenAI Agents SDK](/tools/openai-agents-sdk) | [LangGraph](/tools/langgraph) |
 | --- | --- | --- |
 | Maintainer | OpenAI | LangChain Inc |
 | Licence | MIT | MIT |
-| Latest release | Python 0.26.0, JS 0.22.0 (pre-1.0) | Python 1.2.24, JS 1.7.5 (1.0 shipped October 17, 2025) |
+| Latest release (Dec 2026) | **Python `v0.30.0`** (Dec 24), **JS `v0.25.0`** (pre-1.0) | **Python `v1.3.6`** (Dec 22), JS `1.x` (1.0 shipped Oct 17, 2025) |
 | Install | `pip install openai-agents` / `npm install @openai/agents zod` | `pip install -U langgraph`; `@langchain/langgraph` on npm |
-| GitHub stars (November 2026) | about 30,900 (Python repo) | about 45,500 (Python repo) |
-| Primitives | Agents, handoffs or agents-as-tools, guardrails, sessions | `StateGraph`, nodes, edges, state reducers, checkpointers |
+| GitHub stars (late 2026) | ~30,900+ (Python repo) | ~45,500+ (Python repo) |
+| Primitives | Agents, handoffs or agents-as-tools, guardrails, sessions, optional A2A executor, cooperative cancellation | `StateGraph`, nodes, edges, state reducers, checkpointers |
 | Who runs the loop | The SDK's `Runner` | You, as graph edges |
-| Default model path | OpenAI Responses API; other providers through integration points or adapters | None; you call any model inside a node |
-| Conversation memory | Sessions: SQLite, Redis, SQLAlchemy, MongoDB, Dapr, OpenAI Conversations | Checkpointer per thread, plus a store for cross-thread memory |
+| Default model path | OpenAI Responses API (`gpt-6.3-astra` / `gpt-6.2-sol`); other providers via adapters | None; you call any model inside a node |
+| Conversation memory | Sessions (SQLite, Redis, SQLAlchemy, MongoDB, Dapr, OpenAI Conversations; safer compaction in `v0.30.0`) | Checkpointer per thread, plus a store for cross-thread memory |
 | Step-level durability | Not built in; Temporal, Dapr, Restate, DBOS integrations | Built in: checkpoint at every super-step |
 | Human approval | `needs_approval` on a tool, then `RunState` approve or reject | `interrupt()` in any node, then `Command(resume=...)` |
-| Tracing | On by default, exported to OpenAI's Traces dashboard | Opt-in through LangSmith or any tracer you wire up |
-| Hosting | Run it yourself | Run it yourself, or LangSmith Agent Server |
+| Tracing | On by default, exported to OpenAI's Traces dashboard | Opt-in through LangSmith / LangSmith Engine or any OTel tracer |
+| Hosting | Self-hosted (or check AWS's Dec 28 Bedrock Managed Agents preview for OpenAI's Codex harness) | Self-hosted or LangSmith Agent Server |
 
 ## The same agent in both
 
@@ -208,7 +208,7 @@ LangGraph has no tracing of its own. The usual pairing is [LangSmith](/tools/lan
 
 ## Where each one loses
 
-**The Agents SDK loses when the model should not be in charge of control flow.** Handoffs are tool calls the model chooses to make; if a step must always follow another, you enforce that in Python around the runner, not in the framework. It is also pre-1.0, so minor versions may break APIs, and the Any-LLM and LiteLLM adapters for other providers carry a beta label as of November 2026.
+**The Agents SDK loses when the model should not be in charge of control flow.** Handoffs are tool calls the model chooses to make; if a step must always follow another, you enforce that in Python around the runner, not in the framework. It also remains pre-1.0 (`v0.30.0` Python / `v0.25.0` JS as of late December 2026, though adding an A2A Agent Executor, cooperative cancellation, and safer session compaction), so minor releases can still evolve APIs, and third-party provider adapters sit behind OpenAI's first-class Responses path. (Also note that AWS's December 28, 2026 preview of [Bedrock Managed Agents for OpenAI](/news/2026-12-29-aws-bedrock-managed-agents-openai-preview) runs OpenAI's Codex harness rather than arbitrary Agents SDK code, and explicitly lacks durable failed turns and per-user session isolation during preview.)
 
 **LangGraph loses on simple agents.** A single agent with five tools is a `while` loop, and wrapping it in a graph adds concepts (reducers, super-steps, serialization rules) without adding capability. It requires `langchain-core`, and the checkpoint tables grow with every step of every thread, so long-lived deployments need a retention plan.
 

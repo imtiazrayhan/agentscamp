@@ -1,25 +1,26 @@
 ---
-title: "Best MCP Servers for Coding with Claude Code or Cursor (2026)"
-description: "GitHub MCP, Context7, Serena, Linear, Atlassian, DeepWiki, GitMCP, Ref Context, Repomix, and Desktop Commander compared for software engineering workflows."
-seoTitle: "Best MCP Servers for Coding with Claude Code & Cursor (2026)"
-seoDescription: "Best MCP servers for coding workflows in 2026: GitHub, Context7, Serena, Linear, Atlassian, DeepWiki, Ref, and Repomix compared on token cost, auth & fit."
+title: "Best MCP Servers for Coding with Claude Code or Cursor (2027)"
+description: "GitHub MCP, Context7, Serena, Linear, Atlassian, DeepWiki, GitMCP, Ref Context, Repomix, and Desktop Commander compared for 2027 software engineering."
+seoTitle: "Best MCP Servers for Coding with Claude Code & Cursor (2027)"
+seoDescription: "Best MCP servers for coding in 2027: GitHub, Context7, Serena, Linear, Atlassian, DeepWiki, Ref & Repomix—plus Dec 2026 supply-chain & token checks."
 author: "Imtiaz Rayhan"
 date: "2026-12-14"
-reviewed: "2026-12-14"
+updated: "2026-12-31"
+reviewed: "2026-12-31"
 color: "green"
 depth: standard
 topics: ["mcp", "coding-languages", "architecture"]
 audience: ["developers", "ai-engineers"]
 tags: ["mcp", "coding", "claude-code", "cursor", "comparison", "best-of"]
 featured: false
-keywords: ["best mcp servers for coding", "best mcp servers for claude code", "best mcp servers for cursor", "github mcp vs linear mcp", "context7 vs ref context", "serena mcp"]
-summary: "The highest-ROI coding MCP stack starts with three layers: GitHub MCP for PRs and issues, Context7 (or Ref Context at 172 tokens) for version-pinned library docs, and Serena for LSP symbol edits across 40+ languages. Add Linear or Atlassian for tickets, DeepWiki or GitMCP for keyless public repos, and Repomix for whole-repo packing — capping each project at 3–5 scoped servers."
+keywords: ["best mcp servers for coding", "best mcp servers for coding 2027", "best mcp servers for claude code", "best mcp servers for cursor", "github mcp vs linear mcp", "context7 vs ref context", "serena mcp"]
+summary: "Updated Dec 31, 2026 for 2027: Start your coding MCP stack with three layers—GitHub MCP (with list_code_quality_findings) for PRs/issues, Context7 (or Ref Context at 172 tokens) for version-pinned docs, and Serena for 40+ language LSP edits. Add Linear/Atlassian for tickets, pin exact package versions after Dec 2026's 33 npm typosquats, and cap projects at 3–5 scoped servers."
 keyTakeaways:
   - "Coding MCP servers split into four distinct jobs: repository & PR loops (GitHub MCP), current library & repo docs (Context7, Ref Context, DeepWiki, GitMCP), symbol/semantic codebase navigation (Serena, Repomix, Claude Context), and issue trackers (Linear, Atlassian)."
   - "Schema token cost varies by more than 20x: Ref Context costs 172 o200k tokens and DeepWiki 256 tokens, while Context7 uses 1,138 tokens for two tools, Repomix 2,519 tokens, and unscoped GitHub toolsets quickly exceed 3,500+ tokens — trim toolsets aggressively."
+  - "Enforce supply-chain hygiene entering 2027: npm removed 33 MCP typosquat malware packages on Dec 22, 2026 (25 squatting @modelcontextprotcol/*), and mcp-server-git v2.10.0 (GHSA-wmqp-mjqx-wrvr) requires Python 3.11+—so pip upgrade on Python 3.10 silently keeps vulnerable builds."
   - "Always scope GitHub MCP and Linear MCP before connecting them to shared repos: use GitHub's /readonly endpoint, X-MCP-Toolsets header, and --lockdown-mode on public repos, and Linear's /mcp/readonly when triaging."
-  - "Skip Desktop Commander inside Claude Code, Cursor, or Codex CLI (they already have native shell and file tools) — reserve it for desktop chat clients like Claude Desktop."
-  - "Pair MCP with skills rather than duplicating procedures: MCP supplies live docs, diffs, and tickets, while Claude Code skills supply repeatable refactoring, review, and commit workflows."
+  - "Watch Anthropic's Jan 21, 2027 org default-on flip for GA MCP Server Skills (Team/Enterprise) and skip Desktop Commander inside Claude Code, Cursor, or Codex CLI—they already ship native shell and file tools."
 faq:
   - q: "Which MCP servers should every developer install first?"
     a: "Start with two or three: GitHub MCP Server (scoped with X-MCP-Toolsets or /readonly) for PRs, issues, and CI; Context7 (or Ref Context if you want the lightest 172-token footprint plus private repos) for version-accurate library docs; and Serena if you work in a large multi-file repository where LSP symbol navigation beats text grep."
@@ -68,7 +69,7 @@ The mistake most developers make is installing ten overlapping servers at once a
 
 ## Quick comparison
 
-Plan prices and feature statuses below are verified as of December 2026.
+Plan prices and feature statuses below are verified through December 31, 2026 for 2027.
 
 | Server | Layer / Job | Status & license | Transport & auth | Core tools / measured token cost | Pricing |
 | --- | --- | --- | --- | --- | --- |
@@ -98,7 +99,7 @@ Plan prices and feature statuses below are verified as of December 2026.
 
 ### GitHub MCP Server: best for code, PRs, Actions, and security context
 
-GitHub's official [GitHub MCP Server](/tools/github-mcp-server) (`v2.3.0`, MIT) brings repositories, pull request diffs, issues, Actions runs, Dependabot, and code scanning straight into the agent loop. Its late-2026 hosted endpoint (`https://api.githubcopilot.com/mcp`) supports OAuth 2.1 + PKCE and PATs, while Docker runs locally with zero-PAT browser OAuth.
+GitHub's official [GitHub MCP Server](/tools/github-mcp-server) (`v2.3.0`, MIT) brings repositories, pull request diffs, issues, Actions runs, Dependabot, code scanning, and December 2026's new `list_code_quality_findings` tool straight into the agent loop. Its hosted Streamable HTTP endpoint (`https://api.githubcopilot.com/mcp`) supports OAuth 2.1 + PKCE and PATs, while Docker runs locally with zero-PAT browser OAuth.
 
 ```bash
 # Scoped read-only remote for issues, PRs, and CI debugging
@@ -195,11 +196,12 @@ claude mcp add --scope user serena -- \
 | Open-source library research | DeepWiki MCP + GitMCP + Sequential Thinking (optional) | Zero API keys, <1,400 total schema tokens, instant architectural Q&A |
 | Claude Desktop (no CLI) | Desktop Commander + Context7 + GitHub MCP (`/readonly`) | Gives chat-only desktop clients local repo access plus live docs and PR reads |
 
-Three rules keep a coding MCP stack fast and safe:
+Four rules keep a coding MCP stack fast and safe entering 2027:
 
 1. **Audit your schema budget with `/mcp` and `/context`.** Every server's JSON tool schema loads on every turn in harnesses without deferred tool loading — cross-check your picks in our [MCP Server Token Overhead Benchmark](/guides/mcp/mcp-server-token-overhead-benchmark).
-2. **Default to read-only remotes and scoped toolsets.** Start with GitHub `/readonly` + `X-MCP-Toolsets` and Linear `/mcp/readonly`, and put `ask` rules on any PR merge, branch delete, or issue mutation ([Claude Code permissions](/guides/configuration/claude-code-settings-permissions), [MCP server governance](/guides/mcp/govern-mcp-servers)).
-3. **Commit project-specific servers to `.mcp.json` (never secrets).** Keep personal utilities (`context7`, `deepwiki`) at `--scope user` and repo-specific trackers (`linear`, `atlassian`, `serena`) at project scope ([Claude Code MCP setup](/guides/mcp/claude-code-mcp-setup), [Codex MCP setup](/guides/mcp/codex-mcp-setup)).
+2. **Pin exact package names, versions, and Python `3.11+` runtimes.** On December 22, 2026, npm removed **33 MCP typosquat malware packages** (`25` squatting `@modelcontextprotcol/*`, plus transposed `mcp-remote`/`mcp-handler` packages), and `modelcontextprotocol/servers v2.10.0` (`mcp-server-git 2026.12.25`, patching `GHSA-wmqp-mjqx-wrvr` git credential leaks, plus `server-filesystem 2.6.0`'s 4 MiB text read cap) raised its floor to **Python `3.11+`**—meaning `pip install --upgrade` on Python `3.10` exits `0` while silently retaining vulnerable builds. Prefer official hosted Streamable HTTP (`2026-07-28`) endpoints wherever available, and verify resolved versions in CI.
+3. **Default to read-only remotes, scoped toolsets, and per-parameter rules.** Start with GitHub `/readonly` + `X-MCP-Toolsets` and Linear `/mcp/readonly`, put `ask` or per-parameter MCP rules on any PR merge, branch delete, or issue mutation ([Claude Code permissions](/guides/configuration/claude-code-settings-permissions), [MCP server governance](/guides/mcp/govern-mcp-servers)), and review org allowlists ahead of Anthropic's **January 21, 2027** default-on flip for GA MCP Server Skills.
+4. **Commit project-specific servers to `.mcp.json` (never secrets).** Keep personal utilities (`context7`, `deepwiki`) at `--scope user` and repo-specific trackers (`linear`, `atlassian`, `serena`) at project scope ([Claude Code MCP setup](/guides/mcp/claude-code-mcp-setup), [Codex MCP setup](/guides/mcp/codex-mcp-setup)).
 
 ## Continue exploring
 

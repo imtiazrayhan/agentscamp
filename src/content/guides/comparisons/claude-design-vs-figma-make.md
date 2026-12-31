@@ -1,27 +1,27 @@
 ---
-title: "Claude Design vs Figma Make: Which Prompt-to-Prototype Tool?"
-description: "Claude Design vs Figma Make compared on what each makes, plan and seat requirements, design-system input, refinement, export, and handoff to code."
-seoTitle: "Claude Design vs Figma Make (2026): Which One to Use"
-seoDescription: "Claude Design vs Figma Make in 2026: what each builds, plan and seat requirements, design-system ingestion, editing model, publishing, and handoff to code."
+title: "Claude Design vs Figma Make (2027): Which Prompt-to-Prototype Tool?"
+description: "Claude Design (folded into Claude chat Dec 2026) vs Figma Make (Git backend + Local Code beta) compared for 2027 on plans, design systems, and code handoff."
+seoTitle: "Claude Design vs Figma Make (2027): Which One to Use"
+seoDescription: "Claude Design vs Figma Make for 2027: Claude chat & /design in Claude Code vs Figma Make's Git backend, Make kits, seat requirements, and code handoff."
 author: "Imtiaz Rayhan"
 date: 2026-09-10
-updated: 2026-11-27
-reviewed: 2026-11-27
+updated: "2026-12-31"
+reviewed: "2026-12-31"
 color: "green"
 depth: standard
 topics: ["ai-at-work", "multimodal-ai"]
 audience: ["designers"]
 tags: ["comparison", "versus", "designers", "claude-design", "figma"]
 featured: false
-keywords: ["claude design vs figma make", "figma make alternative", "prompt to prototype tool", "ai prototyping 2026", "figma make design system"]
-summary: "Verdict first: Figma Make if your team's source of truth is a Figma file and someone maintains a React design system as an npm package. Claude Design if you are already on a paid Claude plan and the output is a prototype, deck, or one-pager that has to look like your product and then get built by Claude Code."
+keywords: ["claude design vs figma make", "figma make alternative", "prompt to prototype tool", "ai prototyping 2027", "ai prototyping 2026", "figma make design system"]
+summary: "Updated Dec 31, 2026 for 2027: pick Figma Make if your team lives in Figma, maintains a React design system as an npm package, and wants Make's native Git backend and Local Code beta. Pick Claude Design—folded into Claude chat and /design in Claude Code on Dec 14, 2026—when you need on-brand prototypes, decks, or one-pagers handed straight to Claude Code."
 keyTakeaways:
-  - "Figma Make makes functional prototypes and web apps inside Figma; Claude Design also makes decks, one-pagers, and landing pages."
-  - "Figma Make needs a Full seat on a paid Figma plan; Dev, Collab, and View seats can only try it in drafts and cannot share or publish."
-  - "As of November 2026 Claude Design comes with every Claude plan, Free included, and draws on the same usage pool as chat and Claude Code."
-  - "Design system in: Figma Make wants a React package on npm plus written guidelines; Claude Design reads a repo, design files, or raw uploads."
-  - "Refinement differs: Claude Design gives you canvas edits, inline comments, and generated sliders; Figma Make gives you the code and a GitHub push."
-  - "Handoff differs: Figma Make publishes a URL and pushes code one way to GitHub; Claude Design packages a bundle for Claude Code."
+  - "Figma Make builds functional prototypes and web apps inside Figma; Claude Design also builds decks, one-pagers, docs, and landing pages."
+  - "Both surfaces evolved in December 2026: Anthropic closed the standalone claude.ai/design site on Dec 14 (folding Claude Design into unified Claude chat and /design in Claude Code), while Figma Make moved onto a native Git backend with a Local Code beta."
+  - "Figma Make requires a Full seat on a paid Figma plan; Dev, Collab, and View seats can only try it in drafts and cannot share or publish."
+  - "Claude Design is included across every Claude plan (Free through Enterprise, drawing from your shared Claude usage pool; note it stays outside HIPAA BAA coverage)."
+  - "Design system input differs: Figma Make uses Make kits (a React package on npm plus written guidelines); Claude Design reads a GitHub repo, design files, or raw uploads."
+  - "Handoff differs: Figma Make publishes a URL, copies layers back into Figma Design, and syncs via Git/Local Code; Claude Design packages a bundle straight into Claude Code."
 faq:
   - q: "What is Figma Make?"
     a: "Figma's help center describes it as an AI-driven, prompt-to-app tool that turns ideas and existing Figma designs into functional prototypes, web apps, and interactive UI. You can attach style context from Figma libraries, edit the generated code, publish the result to a public URL, push the code to a GitHub repository, and copy the preview back into Figma Design as layers."
@@ -65,30 +65,30 @@ Use [Figma Make](/tools/figma-make) if your team's source of truth is a Figma fi
 - **You are on a paid Claude plan and not a paid Figma plan**: Claude Design, and vice versa.
 - **The next step is production code in your repo**: Claude Design's handoff bundle, or Figma Make's GitHub push, depending on which repo you mean.
 
-## Dimension by dimension
+## Dimension by dimension (2027 — checked Dec 31, 2026)
 
 | | [Claude Design](/tools/claude-design) | [Figma Make](/tools/figma-make) |
 | --- | --- | --- |
 | What it makes | Prototypes, wireframes, mockups, decks, one-pagers, landing pages, documents | Functional prototypes, web apps, interactive UI |
-| Where it runs | claude.ai/design and Claude Desktop | Inside Figma |
-| Who can use it | Every Claude plan, Free included (as of November 2026) | Full seats on paid Figma plans; restricted trial on Starter |
+| Where it runs | Unified Claude chat, Claude Desktop, and `/design` in Claude Code (standalone `claude.ai/design` closed Dec 14, 2026) | Inside Figma (plus Local Code beta for live repo editing) |
+| Who can use it | Every Claude plan, Free included (outside HIPAA BAA coverage) | Full seats on paid Figma plans; restricted trial on Starter |
 | Design system in | GitHub repo, design files, raw uploads, local codebase | Make kit: React design system from npm, plus written guidelines |
-| Refinement | Chat, inline comments, direct canvas editing, generated sliders | Chat, plan mode, editing the generated code |
+| Refinement | Chat, inline comments, direct canvas editing, generated sliders | Chat, plan mode, editing generated code & Local Code beta |
 | Publish | Org-scoped link, PPTX, PDF, standalone HTML, Send to Canva | Public URL with custom domains, Figma Community, embeds |
-| Handoff to code | Bundle for Claude Code | One-way push to a GitHub repository |
+| Handoff to code | Bundle for Claude Code (or native `/design` session) | Git-backed repo workflow, GitHub push, and Local Code beta |
 | Back into design | Not a Figma file | Copy the preview into Figma Design as layers |
 
 ## What each one makes
 
-Figma's help center defines Make as a prompt-to-app tool for turning ideas and existing Figma designs into functional prototypes, web apps, and interactive UI. Figma says Make works with any web framework, with React, Vue, and Svelte verified. The output is an app you can open, click through, and read the code of.
+Figma's help center defines Make as a prompt-to-app tool for turning ideas and existing Figma designs into functional prototypes, web apps, and interactive UI. Figma says Make works with any web framework, with React, Vue, and Svelte verified—and late-2026 updates moved Make onto a native Git backend alongside a **Local Code beta** for editing real repository code from the canvas.
 
-Claude Design covers that ground and keeps going into the artifacts around it: wireframes and mockups for a feature flow, pitch decks, marketing collateral, landing pages, dashboards, forms, and one-pagers, exported as PPTX, PDF, or standalone HTML. It launched from Anthropic Labs as a research preview on April 17, 2026, was labeled beta through September 2026, and comes with every plan as of November 2026. If half of what you produce is presentation material rather than interface, that difference decides it. Both belong to the [generative UI](/glossary/generative-ui) category, where the model builds the interface rather than a component you then arrange.
+Claude Design covers that ground and keeps going into the artifacts around it: wireframes and mockups for a feature flow, pitch decks, marketing collateral, landing pages, dashboards, forms, and one-pagers, exported as PPTX, PDF, or standalone HTML. It launched from Anthropic Labs as a research preview on April 17, 2026, graduated across every Claude plan, and on **December 14, 2026** Anthropic retired the standalone `claude.ai/design` URL to fold Claude Design directly into unified Claude chat and `/design` inside Claude Code (backed by December 21's Sonnet 5.6 / Opus 5.6 models). If half of what you produce is presentation material rather than interface, that difference decides it. Both belong to the [generative UI](/glossary/generative-ui) category, where the model builds the interface rather than a component you then arrange.
 
 ## Who is allowed to use it
 
 This is where teams get surprised. Figma lists Make on Professional, Organization, and Enterprise plans, Full seats only. Dev, Collab, and View seats can create and try Make in drafts, but cannot share or publish. The free Starter plan gets a trial that cannot use team libraries for style context and can only publish to the web by also publishing to the Figma Community. So a developer or a PM on a Dev or Collab seat cannot run the prototype loop for you.
 
-As of November 2026 Claude Design comes with every Claude plan, Free included, rather than being sold as a seat. In organizations it is on by default, except HIPAA-enabled ones and those with organization-wide zero data retention. It draws on the same usage pool as chat, Claude Code, and Cowork, so heavy Design sessions eat into your other Claude work. Which plan makes sense is covered in [which Claude plan for designers](/guides/design/which-claude-plan-for-designers).
+Entering 2027, Claude Design comes with every Claude plan, Free included, rather than being sold as a separate seat. On standard Team and Enterprise workspaces it is enabled by default (while org-wide custom Design systems start off until an Owner enables them under Organization settings > Artifacts), and in HIPAA-ready Enterprise environments Claude Design remains **excluded from BAA coverage** (keep PHI out of Design sessions). It draws on the same usage pool as chat, Claude Code, and Cowork, so heavy Design sessions eat into your other Claude work. Which plan makes sense is covered in [which Claude plan for designers](/guides/design/which-claude-plan-for-designers).
 
 ## Getting the design system in
 
@@ -100,7 +100,7 @@ Claude Design imports from GitHub repositories, design files, raw uploads, or a 
 
 Claude Design's editing model is visual: talk to it for structural changes, leave an inline comment on one component, drag and resize directly on the canvas, or ask for a slider on the parameter you want to explore, then screenshot the states. Figma Make's is developer-shaped: iterate in conversation, use plan mode, and edit the generated code when the conversation stops being precise enough.
 
-Handoff diverges the same way. Figma Make publishes to a public URL with custom domains, embeds a prototype in a slide deck or design file, copies its preview back into Figma Design as editable layers, and pushes code to a GitHub repository it creates for the file. That push is one way: edits made in GitHub do not come back and get overwritten on the next push. Claude Design packages a handoff bundle you pass to Claude Code with a single instruction, which is the better fit when the destination is an existing codebase with its own conventions. For the third route, where the design stays in Figma and an agent reads it, see [Figma MCP](/tools/figma-mcp) and [Figma to code with Claude](/guides/design/figma-to-code-with-claude).
+Handoff diverges the same way. Figma Make publishes to a public URL with custom domains, embeds a prototype in a slide deck or design file, copies its preview back into Figma Design as editable layers, pushes code to a GitHub repository (historically one-way, now expanding with Figma Make's native Git backend and Local Code beta). Claude Design lives directly alongside chat and `/design` in Claude Code, packaging a handoff bundle you pass straight into an existing codebase with its own conventions. For the third route, where the design stays in Figma and an agent reads it, see [Figma MCP](/tools/figma-mcp) and [Figma to code with Claude](/guides/design/figma-to-code-with-claude).
 
 ## Which to choose
 

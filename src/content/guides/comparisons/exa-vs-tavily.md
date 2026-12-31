@@ -1,21 +1,21 @@
 ---
-title: "Exa vs Tavily: Web Search APIs for AI Agents (2026)"
-description: "Exa vs Tavily compared — neural semantic discovery vs agent-optimized RAG answers, pricing, MCP support, and which web search API fits your stack."
+title: "Exa vs Tavily: Web Search APIs for AI Agents (2027)"
+description: "Exa (neural search + Dec 2026 Agent Browse + ~669-token MCP) vs Tavily (by Nebius, all-in-one RAG search + Snapshot) compared for 2027 on cost and fit."
 author: "Imtiaz Rayhan"
 date: 2026-06-17
-updated: "2026-11-30"
-reviewed: "2026-11-30"
+updated: "2026-12-31"
+reviewed: "2026-12-31"
 color: "green"
 topics: ["rag-retrieval"]
 tags: ["comparison", "versus", "exa", "tavily", "web-search"]
 featured: false
-summary: "Job-to-be-done decides it. Exa is a neural, embeddings-based search engine — find pages by meaning, then fetch full content; great for discovery and research. Tavily is a search API purpose-built for agents and RAG — it returns ranked, extracted, answer-ready content in one call. Discovery breadth vs drop-in agent answers."
+summary: "Updated Dec 31, 2026 for 2027: Exa runs its own neural index with the lightest hosted MCP server (~669 tokens in our Dec 17 probe) and added Exa Agent Browse (selective live cloud-browser escalation for JS/forms) in Dec 2026. Tavily (owned by Nebius since Feb 2026) bundles search, extraction, Snapshot, Crawl, Map, and Research behind one credit pool."
 keyTakeaways:
-  - "Exa is neural/semantic search: it ranks the web by meaning using embeddings, then lets you fetch clean page content — strongest for discovery, research, and 'find pages like this' queries."
-  - "Tavily is an agent-first search API from the team behind GPT Researcher: one call returns ranked results plus extracted, RAG-ready content (and an optional synthesized answer), minimizing glue code."
-  - "Both ship official remote MCP servers, so either drops into Claude Code, Cursor, and similar agents with little setup."
-  - "Pricing differs in shape: Exa meters per request, with free credits at signup plus a monthly free allowance; Tavily uses a free 1,000-credit/month tier plus credit plans and pay-as-you-go."
-  - "Company status diverges: Exa is independent; Nebius Group completed its acquisition of Tavily on Feb 19, 2026 (Tavily says its API and data policies are unchanged)."
+  - "Exa runs its own neural/semantic web index, ranking pages by meaning—and added Exa Agent Browse (browse: true on auto/ultra effort tiers, exa-py/exa-js >=2.31.0) in Dec 2026 to escalate to a live cloud browser only when static scraping hits JS apps or forms."
+  - "Tavily (acquired by Nebius Feb 19, 2026) is an agent-first search API returning ranked, extracted, RAG-ready content in one call alongside Extract, Crawl, Map, Snapshot, and Research under one credit pool."
+  - "MCP context overhead is a real differentiator: AgentsCamp's live Dec 17, 2026 Streamable HTTP probe measured Exa's hosted MCP server at just 2 tools (~669 tokens)—lightest in the entire search category—while Tavily exposes its full Search/Extract/Crawl/Map/Research suite over OAuth."
+  - "Before paying either API for developer documentation, test Accept: text/markdown directly—14 of 20 major docs sites return native Markdown for free in ~150 ms."
+  - "Pricing differs in shape: Exa meters per request ($10/mo free Starter + PAYG from $4/1k lite, with browse metered separately under costDollars.browse); Tavily offers 1,000 free credits/month plus credit tiers and $0.008/credit PAYG."
 faq:
   - q: "Is Exa or Tavily better for RAG?"
     a: "For classic agent RAG — query in, ranked extracted passages out, minimal plumbing — Tavily is the more direct fit; it was purpose-built around that loop and returns content (and optional answers) ready to feed an LLM. Exa shines when retrieval quality depends on semantic discovery: finding the right pages by meaning rather than keywords, then fetching their full content. Many teams use Exa for discovery and a fetch step for extraction."
@@ -56,21 +56,19 @@ Exa vs Tavily is a question about *what the search API hands back*. Both put the
 
 ## What each is
 
-**[Exa](/tools/exa)** is a neural search engine for AI. Instead of keyword matching, it ranks the web using [embeddings](/glossary/embedding), so a query is matched by meaning — exactly the [semantic search](/glossary/semantic-search) behavior keyword APIs can't replicate. You get search (`lite`, `auto`, and `deep` modes — `lite` launched October 2026 as the fast cache-backed default, replacing `instant`/`fast` which moved to legacy), "find similar," a content-fetch endpoint that returns clean markdown, Monitors v2, Exa Agent for async research, and EU Search. It's the stronger tool when retrieval quality hinges on *finding the right sources* rather than parsing a fixed set of them.
+**[Exa](/tools/exa)** is a neural search engine for AI with its own independent web index. Instead of keyword matching, it ranks the web using [embeddings](/glossary/embedding), so a query is matched by meaning — exactly the [semantic search](/glossary/semantic-search) behavior keyword APIs can't replicate. You get search (`lite`, `auto`, and `deep` modes — `lite` launched October 2026 as the fast cache-backed default), "find similar," a content-fetch endpoint that returns clean markdown, Monitors v2, EU Search, and **Exa Agent**—which added **Exa Agent Browse** (`browse: true` on `auto`/`ultra` effort tiers in `exa-py`/`exa-js >=2.31.0`) in December 2026 to escalate selectively to a live cloud browser only when static scraping hits JS apps, filters, or forms. It's the stronger tool when retrieval quality hinges on *finding the right sources* or bridging search into occasional dynamic browsing.
 
-**[Tavily](/tools/tavily)** is a search API purpose-built for agents and RAG, built by the team behind the open-source GPT Researcher project. A single call across four search depths (`ultra-fast`, `fast`, `basic`, `advanced`) returns ranked results *with* extracted page content — and optionally a synthesized answer — alongside Extract, Crawl, Map, and Research endpoints under one credit pool, so the output drops straight into a prompt with almost no glue code. It optimizes the agent loop end to end: search, extract, return something an LLM can use, which is why it's a default in so many [agentic RAG pipelines](/guides/concepts/agentic-rag).
+**[Tavily](/tools/tavily)** is a search API purpose-built for agents and RAG, built by the team behind the open-source GPT Researcher project (acquired by Nebius in February 2026). A single call across four search depths (`ultra-fast`, `fast`, `basic`, `advanced`) returns ranked results *with* extracted page content — and optionally a synthesized answer — alongside Extract, Crawl, Map, **Snapshot**, and Research endpoints under one credit pool, so the output drops straight into a prompt with almost no glue code. It optimizes the agent loop end to end: search, extract, return something an LLM can use, which is why it's a default in so many [agentic RAG pipelines](/guides/concepts/agentic-rag).
 
-## Dimension by dimension
-
-Prices verified as of November 2026 from each vendor's pricing docs.
+## Dimension by dimension (2027 — checked Dec 31, 2026)
 
 | | [Exa](/tools/exa) | [Tavily](/tools/tavily) |
 | --- | --- | --- |
-| Search paradigm | Neural / embeddings ([semantic](/glossary/semantic-search)) | Agent/RAG-tuned ranking (4 depths) |
-| Output | Ranked links + fetched page content + Exa Agent / Monitors | Ranked results + extracted content (+ optional answer, Crawl, Map, Research) |
-| Pricing / credits | Starter $10/mo free (+ $10 onboarding bonus); PAYG `lite` $4/1k, `auto` $7/1k, Deep $12–$15/1k, `/contents` $1/1k, Monitors $2/1k | Free 1,000 credits/mo (plus rate-limited keyless mode); PAYG $0.008/credit; plans $30/mo (4k) to $500/mo (100k) |
-| Agent / MCP integration | Official remote MCP (`mcp.exa.ai/mcp`, keyless search/fetch; OAuth/key for `agent_run`) | Official remote MCP (`mcp.tavily.com/mcp/`, OAuth, full Search/Extract/Crawl/Map/Research suite) |
-| Freshness / crawl | Live web + content fetch endpoint + EU Search + 3.2M podcast transcripts | Live web + built-in Extract, Crawl, and Map |
+| Search paradigm | Independent neural / embeddings index ([semantic](/glossary/semantic-search)) | Agent/RAG-tuned ranking (index sourcing not publicly stated; 4 depths) |
+| Output | Ranked links, fetched Markdown, Snapshot/Browse GA, Exa Agent (`browse: true` cloud escalation), Monitors | Ranked results + extracted content (+ optional answer, Extract, Crawl, Map, Snapshot, Research) |
+| Pricing / credits | Starter $10/mo free (+ $10 bonus); PAYG `lite` $4/1k, `auto` $7/1k, Deep $12–$15/1k, `/contents` $1/1k, Monitors $2/1k; Agent Browse metered separately (`costDollars.browse`) | Free 1,000 credits/mo (plus rate-limited keyless mode); PAYG $0.008/credit; plans $30/mo (4k) to $500/mo (100k) |
+| Agent / MCP integration | Official remote MCP (`mcp.exa.ai/mcp`, **2 tools / ~669 tokens** in Dec 17 probe; keyless search/fetch, OAuth/key for `agent_run`) | Official remote MCP (`mcp.tavily.com/mcp/`, OAuth, full Search/Extract/Crawl/Map/Research suite) |
+| Freshness / crawl | Live web + content fetch + selective cloud Browse + EU Search + 3.2M podcast transcripts | Live web + built-in Extract, Crawl, Map, and Snapshot |
 | Company status | Independent (Series C, May 2026) | Acquired by Nebius (closed Feb 19, 2026); branded Tavily by Nebius |
 
 ## How to choose

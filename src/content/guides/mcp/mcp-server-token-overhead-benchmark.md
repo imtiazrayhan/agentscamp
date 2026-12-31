@@ -1,11 +1,11 @@
 ---
-title: "MCP Server Context-Token Overhead Benchmark (2026): 16 Servers Measured"
-seoTitle: "MCP Server Token Overhead Benchmark: 16 Servers Measured (2026)"
-description: "We probed 16 real MCP servers over stdio and HTTP to measure exact tools/list context-window token overhead — from 172 tokens (Ref) to 7,143 tokens (Supabase)."
+title: "MCP Server Context-Token Overhead Benchmark: 16 Servers Measured"
+seoTitle: "MCP Server Token Overhead Benchmark: 16 Servers Measured"
+description: "We probed 16 live MCP servers over stdio and HTTP to measure exact tools/list context-window token overhead — from 172 tokens (Ref) to 7,143 tokens (Supabase)."
 author: "Imtiaz Rayhan"
 date: 2026-11-25
-updated: 2026-12-15
-reviewed: 2026-12-15
+updated: "2026-12-31"
+reviewed: "2026-12-31"
 depth: "cornerstone"
 image: "/images/guides/mcp-token-overhead-benchmark.png"
 color: "green"
@@ -13,14 +13,14 @@ topics: ["mcp", "workflow-prompting", "architecture"]
 audience: ["developers", "ai-engineers"]
 tags: ["mcp", "benchmark", "context-window", "tokens", "claude-code", "performance"]
 featured: true
-summary: "We connected to 16 live MCP servers on November 25, 2026 and tokenized their exact tools/list payloads (183 tools total) with tiktoken (o200k_base and cl100k_base). Overhead spans 41.5× — from 172 tokens (Ref Context) to 7,143 tokens (Supabase MCP). A common five-server dev stack consumes 21,272 tokens (10.6% of a 200K window) before prompt one."
+summary: "Updated Dec 31, 2026 (benchmark measured live Nov 25, 2026 across 16 MCP servers, 183 tools): tools/list overhead spans 41.5× — from 172 o200k tokens (Ref Context) to 7,143 tokens (Supabase MCP), and a typical 5-server dev stack consumes 21,272 tokens before prompt one. Includes late-Dec 2026 schema-drift, Code Mode, and CI re-probing guidance."
 keyTakeaways:
-  - "Across 16 live MCP servers (183 tools), upfront tool-definition overhead ranges 41.5× — from 172 o200k tokens (Ref Context) to 7,143 tokens (Supabase MCP), with a median of 1,295 tokens per server."
+  - "Across 16 live MCP servers (183 tools, measured Nov 25, 2026), upfront tool-definition overhead ranges 41.5× — from 172 o200k tokens (Ref Context) to 7,143 tokens (Supabase MCP), with a median of 1,295 tokens per server."
   - "Tool count alone misleads: Context7 exposes only 2 tools yet costs 1,138 tokens (569 tokens/tool, the highest per-tool verbosity measured) — 6.6× heavier than Ref Context (2 tools, 172 tokens) and 4.4× heavier than DeepWiki (3 tools, 256 tokens)."
   - "Browser automation is a 1.76× gap: Chrome DevTools MCP (33 tools, 6,924 tokens) costs 2,984 more upfront tokens than Playwright MCP (25 tools, 3,940 tokens)."
   - "A typical 5-server stack (Supabase + Chrome DevTools + GitHub + Repomix + Context7) consumes 21,272 tokens — 10.6% of a 200K context window — before your first message, built-in tools, or CLAUDE.md."
-  - "One single tool schema can dwarf entire servers: Supabase's create_notebook alone costs 1,263 tokens, more than Context7, DeepWiki, Cloudflare Docs, and Ref combined."
-  - "Keep per-project .mcp.json lean, use read-only or scoped toolsets where supported, and disable idle servers with /mcp. Claude Code's tool search, on by default, already defers MCP schemas until a tool is needed."
+  - "Schemas drift constantly: live ecosystem telemetry in late Dec 2026 logged 321 weekly tool-list diffs across 1,264 servers (including Supabase v0.23.0, Filesystem 2.6.0, Firecrawl v3.47.0, and Exa updates) — re-probe tools/list in CI rather than treating any static count as permanent."
+  - "Keep per-project .mcp.json lean, prefer Code Mode or scoped toolsets (?features=, X-MCP-Toolsets), disable idle servers with /mcp, and rely on Claude Code's default deferred tool search."
 howtoSteps:
   - name: "Audit your active MCP servers"
     text: "Run claude mcp list (or inspect /mcp inside a session) to see every server currently loading tool definitions into your workspace."
@@ -103,7 +103,9 @@ Sorted from highest to lowest `o200k_base` token overhead, measured live on **No
 | [Ref Context MCP](/tools/ref-tools) | `3.0.3` | stdio | 2 | **172** | 173 | 86 | 0.09% | `ref_search_documentation` (101) |
 
 > [!NOTE]
-> The GitHub row measures the keyless npm reference package (`@modelcontextprotocol/server-github@0.6.2`, 26 tools). GitHub's hosted Go MCP server exposes more tools across 22 configurable toolsets, so mounting all toolsets without scoping is heavier still.
+> The GitHub row measures the keyless npm reference package (`@modelcontextprotocol/server-github@0.6.2`, 26 tools). GitHub's hosted Go MCP server exposes more tools across 25 configurable toolsets (including late-December's `list_code_quality_findings`), so mounting all toolsets without scoping is heavier still.
+>
+> **Late-December 2026 drift note (reviewed Dec 31, 2026):** All table figures above remain pinned to our exact **November 25, 2026** probe run for reproducibility. In the weeks since, live ecosystem monitoring logged **321 weekly `tools/list` diffs** across 1,264 servers in late December alone — including Supabase MCP bumping to `v0.23.0`, Filesystem MCP bumping to `v2.6.0` (adding a 4 MiB text read cap), Git MCP moving to `2026.12.25` (requiring Python `3.11+`), and Exa updating `web_fetch_exa`. Meanwhile, **Code Mode** patterns (such as Cloudflare MCP covering 2,500+ endpoints in ~1,000 tokens and Mux's 2-tool server) and **Vercel's December 2026 MCP response-size metrics** show the industry actively shifting away from giant flat `tools/list` menus. Re-probe candidate versions in CI — and verify exact npm package spellings after December 22's 33 pulled MCP typosquat malware packages (six targeting `chrome-devtools-mcp`).
 
 ## Four surprises in the data
 
@@ -193,7 +195,7 @@ If you maintain an MCP server (or build internal servers for your engineering te
 1. **Scope heavy servers to projects, not user global config.** Keep user scope (`~/.claude.json`) reserved for lightweight, daily utilities under ~1,200 tokens. Put database, cloud, and browser servers in each repo's `.mcp.json` (see [Adding MCP Servers to Claude Code](/guides/mcp/claude-code-mcp-setup)) so backend repos never pay 6,924 tokens for Chrome DevTools.
 2. **Mount scoped toolsets and read-only modes.** Many platform servers let you restrict exposed tools via URL parameters or flags — for example, Supabase's `read_only=true` or GitHub MCP's per-toolset filters — cutting both context bloat and blast radius at once.
 3. **Avoid overlapping built-in tools.** If you already run Claude Code or Codex CLI, you already have native file editing, grep, and git via bash. Mounting reference Filesystem MCP (2,926 tokens) + Git MCP (1,451 tokens) adds **4,377 redundant tokens** on top of tools your agent already has.
-4. **Use on-demand tool loading when available.** Harnesses that support deferred MCP tool search (Claude Code enables it by default) load only compact tool names upfront and pull full parameter schemas on demand — especially valuable when a team requires 50+ tools across multiple vendor servers.
+4. **Use on-demand tool loading and Code Mode when available.** Harnesses that support deferred MCP tool search (Claude Code enables it by default) load only compact tool names upfront and pull full parameter schemas on demand — especially valuable when a team requires 50+ tools across multiple vendor servers, or when evaluating **MCP Server Skills** (GA in December 2026, default-on for Claude Team/Enterprise January 21, 2027) which load workflows progressively instead of cramming instructions into `tools/list` descriptions.
 5. **Audit tool bloat when building your own MCP server.** Keep descriptions concise, fold closely related actions into cohesive parameters instead of 30 near-duplicate tools, and check your serialized `tools/list` size in CI (see [Building an MCP Server](/guides/advanced/building-an-mcp-server)).
 
 ## Methodology and reproducibility

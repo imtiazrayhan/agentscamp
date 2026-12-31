@@ -1,23 +1,23 @@
 ---
-title: "Codex CLI Sandbox and Approvals in 2026: Auto-Approve, Full Access, Web Search"
-seoTitle: "Codex CLI Sandbox & Approvals (2026): Auto-Approve, Web Access"
-description: "Set Codex CLI's approval policy and sandbox mode: auto-approve without --full-auto, safe full access, network access, web search, profiles, and fixes."
+title: "Codex CLI Sandbox and Approvals in 2027: Auto-Approve, Full Access, Web Search"
+seoTitle: "Codex CLI Sandbox & Approvals (2027): Auto-Approve, Web Access"
+description: "Set Codex CLI's approval policy and sandbox mode for 2027 (codex-cli 0.180.0): auto-approve without --full-auto, safe full access, network access, and profiles."
 author: "Imtiaz Rayhan"
 date: "2026-09-11"
-updated: "2026-11-30"
-reviewed: "2026-11-30"
+updated: "2026-12-31"
+reviewed: "2026-12-31"
 color: "green"
 topics: ["workflow-prompting", "ai-agents-systems"]
 audience: ["developers", "security"]
 tags: ["codex", "codex-cli", "sandbox", "approvals", "security", "configuration"]
-summary: "Codex CLI has two independent dials: the approval policy (on-request, never, or granular) sets when it asks, and the sandbox (read-only, workspace-write, danger-full-access) sets what commands can touch. --full-auto is gone (verified through codex-cli 0.172.0); use --approve-for-me for reviewed auto-approval, and set network_access = true for command networking."
+summary: "Updated Dec 31, 2026 (codex-cli 0.180.0): Codex CLI splits approvals (on-request, never, or granular) from the OS sandbox (read-only, workspace-write, danger-full-access). --full-auto is gone; use --approve-for-me for reviewed auto-approval, set network_access = true for command networking, and note late-Dec 2026 unsandboxed retry and Linux symlink hardening."
 keyTakeaways:
-  - "Approvals and sandbox are separate dials: the approval policy decides when Codex asks, and the sandbox decides what its commands can technically reach."
+  - "Approvals and sandbox are separate dials: the approval policy decides when Codex asks, and the sandbox decides what its commands can technically reach (hardened further in codex-cli 0.178–0.180 with stricter unsandboxed retry approvals and Linux symlink containment fixes)."
   - "Only on-request and never are valid for the -a flag. untrusted was retired on August 20, 2026 and now stops Codex from starting; on-failure is read as on-request."
-  - "--full-auto is no longer supported (verified through codex-cli 0.172.0). Use --approve-for-me for automatic review, or --sandbox workspace-write with codex exec."
+  - "--full-auto is no longer supported (verified through codex-cli 0.180.0). Use --approve-for-me for automatic review, or --sandbox workspace-write (plus --effort in 0.180.0+) with codex exec."
   - "Network is off by default. Turn it on for workspace-write with network_access = true under [sandbox_workspace_write]."
   - "Web search is separate from network access: it defaults to cached, --search makes it live for one interactive run, and full access switches it to live."
-  - "Keep --dangerously-bypass-approvals-and-sandbox (alias --yolo) for containers and VMs you can throw away."
+  - "Keep --dangerously-bypass-approvals-and-sandbox (alias --yolo) strictly for containers and VMs you can throw away—and note AWS's Dec 28, 2026 Bedrock Managed Agents preview runs Codex exec-server without per-user session isolation."
 howtoSteps:
   - name: "Check what is active"
     text: "Start codex in the project and run /status to see the approval policy and writable roots, or /debug-config to see which config layer set each value."
@@ -37,7 +37,7 @@ faq:
   - q: "How do I make Codex CLI auto-approve commands?"
     a: "Run codex --approve-for-me. It keeps the workspace-write sandbox and on-request approvals but routes eligible approval requests to an automatic reviewer, which approves or denies each one; after a denial, Codex looks for a safer path or stops to ask you. Setting the approval policy to never removes prompts entirely, and anything the sandbox blocks goes straight back to the model as a failure."
   - q: "Does codex --full-auto still work?"
-    a: "No. --full-auto is no longer supported on either codex or codex exec (verified through codex-cli 0.172.0, November 2026), and OpenAI's current docs confirm its removal. Use --sandbox workspace-write --ask-for-approval on-request interactively, or codex exec --sandbox workspace-write in scripts."
+    a: "No. --full-auto is no longer supported on either codex or codex exec (verified through codex-cli 0.180.0, December 2026), and OpenAI's current docs confirm its removal. Use --sandbox workspace-write --ask-for-approval on-request interactively, or codex exec --sandbox workspace-write in scripts."
   - q: "How do I give Codex CLI web access?"
     a: "There are two switches. For commands such as curl or package installs, set network_access = true under [sandbox_workspace_write]. For the model's own web search, pass --search for live results in an interactive session, or set web_search to live in your config."
   - q: "What is the default sandbox in Codex CLI?"
@@ -75,7 +75,7 @@ related: ["tool:codex-cli", "guide:codex-config-toml", "guide:codex-troubleshoot
 [Codex CLI](/tools/codex-cli) gives you two separate dials: the **approval policy** decides when Codex stops to ask, and the **sandbox mode** decides what its commands can technically reach. For hands-off local coding today, run `codex --approve-for-me` (workspace-write plus automatic approval review), because `--full-auto` no longer exists. Keep full access for a container or VM you can throw away.
 
 > [!NOTE]
-> Updated for codex-cli 0.172.0 (released November 24, 2026) and OpenAI's current docs on learn.chatgpt.com (interactive TUI probes below were first verified on 0.154.0). Flags change often, so `codex --help` is the final word on what your build accepts.
+> Updated December 31, 2026 for **codex-cli `0.180.0`** (defaulting to [GPT-6.3 Astra](/news/2026-12-13-openai-gpt-6-3-astra) since `0.177.3`, with `/persistent` mode, stricter unsandboxed retry approvals in `0.178–0.179`, `--effort` on `exec`/`review` and Linux symlink sandbox fixes in `0.180.0`, plus portable `hooks.json` via [Agent Plugins 1.1](/news/2026-12-17-agent-plugins-1-1-portable-hooks)). Interactive TUI probes below were first verified on `0.154.0`; flags move fast, so `codex --help` is the final word on what your build accepts.
 
 ## The two dials: approvals and sandbox
 
@@ -120,7 +120,7 @@ In `workspace-write`, the workspace is the current directory plus these writable
 - extra roots listed in `writable_roots`;
 - any `--add-dir` paths.
 
-Three paths stay read-only, recursively, inside every writable root: `.git`, `.agents` and `.codex`. That is why `git commit` can still trigger an approval prompt in an otherwise hands-off session.
+Three paths stay read-only, recursively, inside every writable root: `.git`, `.agents` and `.codex`. That is why `git commit` can still trigger an approval prompt in an otherwise hands-off session. Late-December 2026 releases tightened two boundary escapes as well: `0.178–0.179` hardened approvals whenever a sandboxed command fails and attempts an **unsandboxed retry**, and `0.180.0` shipped **Linux symlink fixes** inside the bubblewrap sandbox.
 
 ### How each OS enforces the sandbox
 
@@ -265,7 +265,7 @@ Its domain rules are allowlist-first, and a `deny` rule always wins. It filters 
 
 **Permission profiles**, still in beta as of November 2026, are a newer way to express the same settings. The built-ins are `:read-only`, `:workspace` and `:danger-full-access`, selected with `default_permissions`, and network is set with `enabled = true` under `[permissions.<name>.network]`. Don't mix them with `sandbox_mode`: if `sandbox_mode` or `--sandbox` appears anywhere, Codex uses the older settings.
 
-Codex cloud is configured separately. It blocks internet access during the agent phase by default, while setup scripts keep it. You turn access on per environment, with an optional domain allowlist and HTTP methods limited to `GET`, `HEAD` and `OPTIONS`.
+Codex cloud is configured separately. It blocks internet access during the agent phase by default, while setup scripts keep it. You turn access on per environment, with an optional domain allowlist and HTTP methods limited to `GET`, `HEAD` and `OPTIONS`. If you run the Codex harness via AWS's December 28, 2026 preview of [Bedrock Managed Agents for OpenAI](/news/2026-12-29-aws-bedrock-managed-agents-openai-preview) (`aws_bedrock_agentcore` or `self_hosted` outbound TLS `exec-server`), note that the preview provides **no per-user session isolation** within an AWS account/Region and commands inside AgentCore Runtime can read Runtime role credentials—scope IAM roles narrowly and keep multi-user tenants separated.
 
 ## Enable web search
 
@@ -316,10 +316,10 @@ Use the Auto preset (`--sandbox workspace-write --ask-for-approval on-request`),
 ### CI with codex exec
 
 ```bash
-codex exec --sandbox workspace-write "<task>"
+codex exec --sandbox workspace-write --effort medium "<task>"
 ```
 
-`codex exec` never pauses for approval: a blocked action fails and the model sees the error, so grant the access the job needs up front. Since `0.169.0` (November 13, 2026), local `codex exec` and `codex review` keep project config and project-defined MCP servers disabled in untrusted directories even when `--sandbox workspace-write` is passed — add `--trust` to save project trust (it persists even with `--ephemeral` and cannot be combined with `--ignore-user-config`). On clean runners, `--skip-git-repo-check`, `--ignore-user-config` and `--ignore-rules` drop the Git-repo requirement, the user config and execpolicy `.rules` files. Starting with `0.172.0`, `codex exec resume` (like interactive `codex resume`) also restores saved sandbox permissions, working directory, and workspace roots unless explicitly overridden. Searches appear as `web_search` items in `codex exec --json` output. For scheduled work, see [Codex automations](/guides/workflow/codex-automations).
+`codex exec` never pauses for approval: a blocked action fails and the model sees the error, so grant the access the job needs up front. Starting in `0.180.0` (December 2026), both `codex exec` and `codex review` accept `--effort` directly so CI jobs can cap reasoning spend on GPT-6.3 Astra without editing `config.toml`. Since `0.169.0` (November 13, 2026), local `codex exec` and `codex review` keep project config and project-defined MCP servers disabled in untrusted directories even when `--sandbox workspace-write` is passed — add `--trust` to save project trust (it persists even with `--ephemeral` and cannot be combined with `--ignore-user-config`). On clean runners, `--skip-git-repo-check`, `--ignore-user-config` and `--ignore-rules` drop the Git-repo requirement, the user config and execpolicy `.rules` files. Starting with `0.172.0`, `codex exec resume` (like interactive `codex resume`) also restores saved sandbox permissions, working directory, and workspace roots unless explicitly overridden. Searches appear as `web_search` items in `codex exec --json` output. For scheduled work, see [Codex automations](/guides/workflow/codex-automations).
 
 ### A disposable container with full access
 

@@ -1,25 +1,27 @@
 ---
-title: "Best MCP Servers for Databases: Postgres, Supabase, Neon & More (2026)"
-description: "Supabase MCP, Postgres MCP Pro, Neon MCP, Dolt/Doltgres, Turso/AgentFS, PlanetScale, and Tiger MCP compared on read-only safety, branching, and token cost."
-seoTitle: "Best MCP Servers for Databases: Postgres, Supabase & Neon (2026)"
-seoDescription: "Best database MCP servers in 2026: Supabase, Postgres MCP Pro, Neon, Dolt/Doltgres, Turso, PlanetScale & Tiger MCP compared on read-only safety & token cost."
+title: "Best MCP Servers for Databases: Postgres, Supabase, Neon & More (2027)"
+description: "Supabase MCP (v0.23), Postgres MCP Pro, Neon MCP, Dolt/Doltgres, Turso/AgentFS, PlanetScale, and Tiger MCP compared for 2027 on safety, branching & tokens."
+seoTitle: "Best MCP Servers for Databases: Postgres, Supabase & Neon (2027)"
+seoDescription: "Best database MCP servers in 2027: Supabase v0.23, Postgres MCP Pro, Neon, Dolt/Doltgres, Turso, PlanetScale & Tiger MCP—plus late-Dec 2026 CVE patches."
 author: "Imtiaz Rayhan"
 date: "2026-12-14"
-reviewed: "2026-12-14"
+updated: "2026-12-31"
+reviewed: "2026-12-31"
 color: "green"
 depth: standard
 topics: ["mcp", "data-ml", "devops-infra"]
 audience: ["developers", "devops", "analysts", "ai-engineers"]
 tags: ["mcp", "databases", "postgres", "supabase", "comparison", "best-of"]
 featured: false
-keywords: ["best mcp servers for databases", "postgres mcp server", "supabase mcp vs neon mcp", "database mcp servers 2026", "read only database mcp"]
-summary: "Never connect an AI coding agent to production SQL with unrestricted write credentials. As of December 2026, Postgres MCP Pro replaces the archived reference Postgres server with EXPLAIN and hypothetical indexes; Supabase MCP (trim from 7,143 tokens via ?features=) covers full stacks; Neon, Dolt/Doltgres, Turso, PlanetScale, and Tiger MCP add branch-first safety and read-only gates."
+keywords: ["best mcp servers for databases", "database mcp servers 2027", "postgres mcp server", "supabase mcp vs neon mcp", "database mcp servers 2026", "read only database mcp"]
+summary: "Updated Dec 31, 2026 for 2027: Never give an AI agent unrestricted production SQL writes. Postgres MCP Pro replaces the archived reference server; Supabase MCP v0.23.0 fixed a subquery UPDATE bypass and rejects ignored --http flags (trim 7,143 tokens via ?features=); MongoDB MCP HTTP users need 3.6.0 (CVE-2026-159017); Neon, Dolt/Doltgres, Turso, PlanetScale & Tiger add branch safety."
 keyTakeaways:
   - "Stop installing @modelcontextprotocol/server-postgres — Anthropic archived the reference Postgres MCP server. Use Postgres MCP Pro (crystaldba/postgres-mcp) for any standard PostgreSQL instance."
+  - "Patch late-December 2026 database MCP advisories before 2027 deploys: upgrade @supabase/mcp-server-supabase to v0.23.0 (fixes subquery UPDATE confirmation bypass and exits 1 if --http scripts pass CLI flags instead of URL params), and upgrade multi-user HTTP mongodb-mcp-server to 3.6.0 for CVE-2026-159017 cross-session export leaks."
   - "Enforce read-only boundaries at the server URL, flag, and database-role level simultaneously: Supabase ?read_only=true, Neon ?readonly=true, Postgres MCP Pro --access-mode=restricted, and Tiger MCP read_only=prod — always backed by a least-privilege SQL role."
-  - "Database MCP servers can blow your context window if mounted unscoped: Supabase MCP v0.19.0 measured 7,143 o200k tokens (36 tools — the heaviest server in our benchmark), and Neon exposes 143 tools unless filtered with ?category=."
+  - "Database MCP servers can blow your context window if mounted unscoped: Supabase MCP (v0.19.0 in our Dec 2026 benchmark) measured 7,143 o200k tokens (36 tools), and Neon exposes 143 tools unless filtered with ?category=."
   - "Use branching database MCPs (Neon two-step migrations, Dolt/Doltgres 3-way merges, Turso/AgentFS, Tiger forks) so agents test DDL and backfills on isolated clones rather than shared staging or production."
-  - "When your backend loop also touches serverless data or billing, pair database MCPs with Cloudflare MCP (D1/KV/R2 in ~1,000 tokens via Code Mode) and Stripe MCP (4 dynamic tools + Human Confirmation)."
+  - "When your backend loop also touches serverless data or billing, pair database MCPs with Cloudflare MCP (D1/KV/R2 in ~1,000 tokens via Code Mode) and Stripe MCP (migrate off non-agent API keys before Jan 11, 2027)."
 faq:
   - q: "What replaced the official @modelcontextprotocol/server-postgres package?"
     a: "The original reference Postgres server was archived in 2025. Postgres MCP Pro (crystaldba/postgres-mcp, MIT) is the active community successor, adding restricted read-only mode, EXPLAIN plans with hypopg hypothetical indexes, pg_stat_statements top-query analysis, workload index advisors, and PgHero-style health checks."
@@ -68,7 +70,7 @@ It is also the **highest-blast-radius** MCP category. One unscoped connection st
 | Server | Engine / Stack | Status & license | Transport & safety scoping | Standout capabilities | Caveats / token cost |
 | --- | --- | --- | --- | --- | --- |
 | [Postgres MCP Pro](/tools/postgres-mcp) | Any PostgreSQL | Active, MIT (`crystaldba/postgres-mcp`) | Local stdio (`uvx`) or Docker; `--access-mode=restricted` | 9 DBA tools: `explain_query` + `hypopg`, `get_top_queries`, index advisors, health checks | Restricted mode blocks writes, not reads — still use a least-privilege SQL role |
-| [Supabase MCP](/tools/supabase-mcp) | Supabase (Postgres + Auth + Edge) | Official GA, Apache-2.0 (`v0.21.0`) | Hosted HTTP + OAuth; `?project_ref=&read_only=true&features=` | SQL, `apply_migration`, `query_logs`, `get_advisors`, TS types, elicitation prompts | **7,143 `o200k` tokens unscoped** (36 tools) — always pass `&features=` |
+| [Supabase MCP](/tools/supabase-mcp) | Supabase (Postgres + Auth + Edge) | Official GA, Apache-2.0 (`v0.23.0`) | Hosted HTTP + OAuth; `?project_ref=&read_only=true&features=` | SQL, `apply_migration`, `query_logs`, `get_advisors`, TS types, subquery `UPDATE` confirmation | **7,143 `o200k` tokens unscoped** (`v0.19.0` benchmark) — always pass `&features=` |
 | Neon MCP | Neon Serverless Postgres | Official GA, MIT (`neondatabase/mcp-server-neon`) | Hosted HTTP (`mcp.neon.tech/mcp`); `?readonly=true&projectId=&roleName=&category=&secrets=none` | Instant CoW branches, two-step `prepare_database_migration` / `complete_database_migration` | 143 tools unfiltered; Neon recommends dev/test use only |
 | Dolt / Doltgres MCP | MySQL (Dolt 2.0) & Postgres (Doltgres 1.0) | Official GA, Apache-2.0 (`dolthub/dolt-mcp`) | Local stdio (`--dolt`, `--doltgres`, `--doltlite`) | 40+ tools, commit hashes, **true 3-way schema + cell-level data merges** | Doltgres 1.0 ~2.7x slower than vanilla PG and lacks RLS/materialized views |
 | Turso & AgentFS MCP | libSQL / SQLite | Official hosted + beta local (`agentfs`) | Hosted HTTP (`mcp.turso.ai/mcp`, OAuth 2.1) + `agentfs serve mcp` | Per-agent DB clones, separated read/write/delete/DDL tools, POSIX CoW file overlay | No auto-TTL on cloud branches; AgentFS (`v0.6.4`) remains beta |
@@ -104,7 +106,7 @@ claude mcp add postgres \
 
 ### Supabase MCP: best for full-stack Supabase projects
 
-[Supabase MCP](/tools/supabase-mcp) (Apache-2.0, `v0.21.0`) gives coding agents full visibility into SQL, tracked migrations (`apply_migration`), Postgres/Edge logs (`query_logs`), security and performance advisors (`get_advisors`), and TypeScript type generation (`generate_typescript_types`), with MCP elicitation confirmations before destructive SQL or billing actions.
+[Supabase MCP](/tools/supabase-mcp) (Apache-2.0, **`v0.23.0`** as of December 23, 2026) gives coding agents full visibility into SQL, tracked migrations (`apply_migration`), Postgres/Edge logs (`query_logs`), security and performance advisors (`get_advisors`), and TypeScript type generation (`generate_typescript_types`), with MCP elicitation confirmations before destructive SQL or billing actions.
 
 ```bash
 # Scoped project connection: read-only + minimal feature groups
@@ -112,7 +114,7 @@ claude mcp add --scope project --transport http supabase \
   "https://mcp.supabase.com/mcp?project_ref=YOUR_PROJECT_REF&read_only=true&features=database,debugging,docs"
 ```
 
-**Trade-offs and caveats:** In our live [token overhead benchmark](/guides/mcp/mcp-server-token-overhead-benchmark), an unscoped Supabase MCP connection (`v0.19.0`) was the **heaviest server tested at 7,143 `o200k` tokens** across 36 tools (`create_notebook` alone consumed 1,263 tokens). Always pass `&features=` and `&project_ref=` to cut schema bloat and prevent cross-project mistakes. Local CLI endpoints (`localhost:54321/mcp`) expose fewer tools and skip OAuth 2.1. Compare peers on [Supabase MCP alternatives](/tools/supabase-mcp/alternatives).
+**Trade-offs and caveats:** Upgrade self-hosted/local `@supabase/mcp-server-supabase` installs to **`v0.23.0+`** — it patches a subquery `UPDATE` confirmation bypass (`#747`) and now **exits with code `1`** if `--http` scripts pass `--read-only` or `--project-ref` CLI flags instead of URL parameters (`#772`). In our December 2026 [token overhead benchmark](/guides/mcp/mcp-server-token-overhead-benchmark), an unscoped Supabase MCP connection (`v0.19.0`) was the **heaviest server tested at 7,143 `o200k` tokens** across 36 tools (`create_notebook` alone consumed 1,263 tokens). Always pass `&features=` and `&project_ref=` to cut schema bloat and prevent cross-project mistakes. Local CLI endpoints (`localhost:54321/mcp`) expose fewer tools and skip OAuth 2.1. Compare peers on [Supabase MCP alternatives](/tools/supabase-mcp/alternatives).
 
 ---
 
@@ -144,7 +146,8 @@ claude mcp add --scope project --transport http neon \
 
 - **[Cloudflare MCP](/tools/cloudflare-mcp)** (`https://mcp.cloudflare.com/mcp`): Uses **Code Mode** (4 tools running inside an isolated Dynamic Worker sandbox) to reach **2,500+ Cloudflare API endpoints** — including D1 SQLite, KV, R2, and Queues — in **~1,000 tokens**. Narrow OAuth scopes strictly because `execute` can mutate live storage.
 - **[Stripe MCP](/tools/stripe-mcp)** (`https://mcp.stripe.com`): Four dynamic meta-tools covering 150+ Stripe API methods without schema bloat, plus preview `stripe_analytics` SQL queries and Dashboard Human Confirmation links for refunds or transfers.
-- **[Zep / Graphiti](/tools/zep)**: Exposes a temporal knowledge-graph memory store over MCP when an agent needs structured entity/fact memory rather than relational application tables.
+- **[Zep / Graphiti](/tools/zep)**: Exposes a temporal knowledge-graph memory store over MCP (`Graphiti MCP Server 2.0`, December 28, 2026, adding explicit groups and removing `orjson`) when an agent needs structured entity/fact memory rather than relational application tables.
+- **MongoDB MCP Server security note (`CVE-2026-159017`, Dec 23, 2026):** If your stack uses MongoDB's official `mongodb-mcp-server` over HTTP transport across multiple users, upgrade immediately from `v3.0.0`–`v3.5.x` to **`v3.6.0+`** (or disable the export tool) — earlier HTTP releases leaked exported collections across client sessions (`GHSA-8rgp-3933-3hp2`), and note `connectionScope: global` still shares exports by design.
 
 ---
 

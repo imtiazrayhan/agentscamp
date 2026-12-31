@@ -151,4 +151,4 @@ Official reference: [Model Context Protocol in Codex](https://learn.chatgpt.com/
 - [Codex `config.toml` Reference](/guides/configuration/codex-config-toml) — Every project/user layering rule, profile, and MCP setting in one place.
 - [MCP Troubleshooting](/guides/troubleshooting/mcp-troubleshooting) and [Codex Troubleshooting](/guides/troubleshooting/codex-troubleshooting) — Layer-by-layer fixes for STDIO crashes, OAuth loops, and missing tools.
 - [Best MCP Servers in 2027](/guides/mcp/best-mcp-servers-2026) — Vetted servers for docs, repos, issues, design, databases, and observability.
-- [The 2026 AI Agent Protocol Stack](/guides/mcp/agent-protocol-stack-mcp-acp-a2a-ag-ui-a2ui) — How MCP fits alongside MCP Apps, ACP, A2A, AG-UI, and A2UI across editors and agent runtimes.
+- [The 2027 AI Agent Protocol Stack](/guides/mcp/agent-protocol-stack-mcp-acp-a2a-ag-ui-a2ui) — How MCP fits alongside MCP Apps, ACP, A2A, AG-UI, and A2UI across editors and agent runtimes.

@@ -1,26 +1,26 @@
 ---
-title: "Best MCP Servers for Design, Frontend & Product Teams (2026)"
-description: "Figma MCP, Google Stitch, Relume, AltText.ai, Notion MCP, Linear MCP, Atlassian MCP, and Slack MCP compared for design-to-code and product workflows."
-seoTitle: "Best MCP Servers for Design, Frontend & Product Teams (2026)"
-seoDescription: "Best design & frontend MCP servers in 2026: Figma MCP, Google Stitch, Relume, AltText.ai, Notion, Linear, Atlassian, Slack, plus DevTools & Playwright checks."
+title: "Best MCP Servers for Design, Frontend & Product Teams (2027)"
+description: "Figma MCP, Google Stitch, Relume, AltText.ai, Frontman WordPress MCP, Notion, Linear, Atlassian, and Slack MCP compared for 2027 design-to-code workflows."
+seoTitle: "Best MCP Servers for Design, Frontend & Product Teams (2027)"
+seoDescription: "Best design & frontend MCP servers in 2027: Figma MCP, Google Stitch, Relume, AltText.ai, Notion, Linear, Atlassian, Slack, plus DevTools & Playwright checks."
 author: "Imtiaz Rayhan"
 date: "2026-12-14"
-updated: "2026-12-23"
-reviewed: "2026-12-23"
+updated: "2026-12-31"
+reviewed: "2026-12-31"
 color: "green"
 depth: standard
 topics: ["mcp", "ai-at-work", "multimodal-ai"]
 audience: ["designers", "developers", "founders", "marketers"]
 tags: ["mcp", "design", "frontend", "product", "figma", "comparison", "best-of"]
 featured: false
-keywords: ["best mcp servers for design", "best mcp servers for frontend", "figma mcp server", "notion mcp vs linear mcp", "design to code mcp", "relume mcp"]
-summary: "Close the design-to-code loop without screenshot guesswork: Figma MCP feeds structured tokens, Code Connect maps, and canvas write-back; Stitch and Relume bridge canvases and component libraries; AltText.ai automates accessible image copy; Notion, Linear, Atlassian & Slack pull PRDs into the editor; and Chrome DevTools or Playwright verify the shipped UI."
+keywords: ["best mcp servers for design", "best mcp servers for frontend 2027", "figma mcp server", "notion mcp vs linear mcp", "design to code mcp", "relume mcp"]
+summary: "Updated Dec 31, 2026 for 2027: Close the design-to-code loop without screenshot guesswork—Figma MCP feeds tokens, Code Connect maps, and canvas write-back; Stitch and Relume bridge canvases and component kits; AltText.ai and Frontman cover a11y and WordPress; Notion, Linear, Atlassian & Slack pull PRDs into the editor; and pinned Chrome DevTools or Playwright MCP verify shipped UI."
 keyTakeaways:
   - "Design and frontend MCP workflows work best as a three-stage loop: Design & component context (Figma MCP, Stitch, Relume, AltText.ai), Product specs & team context (Notion, Linear, Atlassian, Slack), and Live browser verification (Chrome DevTools MCP, Playwright MCP)."
   - "Figma MCP replaces brittle screenshot-to-code by reading real layout nodes, variable tokens (get_variable_defs), and Code Connect component mappings — always call get_metadata before get_design_context on large frames to avoid context bloat."
   - "Notion MCP and Atlassian MCP v2 bring PRDs, specs, and reviewable suggested edits straight into coding agents, while Linear MCP (/readonly) keeps sprint scope clean."
-  - "Check client vs. server roles before installing: Figma Make and v0 consume MCP servers rather than serving your Figma files, and the archived reference Slack MCP server is obsolete (use korotovsky/slack-mcp-server or Slack's hosted mcp.slack.com)."
-  - "Always close the loop in a real browser: pairing Figma MCP with Chrome DevTools MCP (--slim) or Playwright MCP catches spacing, responsive, contrast, and accessibility drift automatically."
+  - "Check client vs. server roles and late-2026 shifts before installing: Figma Make (now on a native Git backend) and v0 consume MCP servers rather than serving Figma files, Claude Design folded into unified Claude chat and /design in Claude Code on Dec 14, 2026, and archived reference Slack/Notion repos are obsolete."
+  - "Always close the loop in a real browser — and pin exact npm versions for local stdio servers after Dec 22, 2026's 33 npm MCP typosquat takedowns (six specifically targeted chrome-devtools-mcp)."
 faq:
   - q: "Why is Figma MCP better than pasting screenshots into Claude Code or Cursor?"
     a: "Screenshots force the model to guess spacing, color tokens, typography scales, and which existing components to reuse. Figma MCP exposes structured design context, exact variable tokens (get_variable_defs), and Code Connect mappings to your real React/design-system components — plus remote canvas write-back (use_figma, html_to_figma)."
@@ -72,7 +72,7 @@ This guide compares the **multi-server design, frontend, and product stack** acr
 
 ## Quick comparison
 
-Plan prices and feature statuses below are verified as of December 2026.
+Plan prices and feature statuses below are verified through December 31, 2026 for 2027.
 
 | Server | Layer / Job | Status & license | Transport & auth | Standout capabilities | Pricing & key caveats |
 | --- | --- | --- | --- | --- | --- |
@@ -134,7 +134,7 @@ claude mcp add --transport http notion https://mcp.notion.com/mcp
 
 - **[Linear MCP](/tools/linear-mcp)** (`https://mcp.linear.app/mcp/readonly`): Fastest way to pull product specs, acceptance criteria, and UI bug descriptions into your editor without write risk.
 - **[Atlassian MCP Server](/tools/atlassian-mcp)** (`https://mcp.atlassian.com/v2/mcp`): Pulls Confluence PRDs, Jira epics, and Loom design walkthroughs through one OAuth 2.1 endpoint with on-demand tool discovery (meters against Rovo credits).
-- **[Slack MCP Server](/tools/slack-mcp)**: For local stdio setups with posting OFF by default (`claude mcp add slack --env SLACK_MCP_XOXP_TOKEN=xoxp-... -- npx -y slack-mcp-server@latest --transport stdio`), use `korotovsky/slack-mcp-server` (MIT) to fetch time-windowed channel feedback (`1d`/`1w`) and unreads; for hosted OAuth with canvases, lists, draft messages, and audit logs, use Slack's official `https://mcp.slack.com/mcp`. *Caveat:* user tokens can read private DMs — restrict channel scopes tightly.
+- **[Slack MCP Server](/tools/slack-mcp)**: For local stdio setups with posting OFF by default (`claude mcp add slack --env SLACK_MCP_XOXP_TOKEN=xoxp-... -- npx -y slack-mcp-server@1.3.0 --transport stdio`, pinning an exact version rather than `@latest`), use `korotovsky/slack-mcp-server` (MIT) to fetch time-windowed channel feedback (`1d`/`1w`) and unreads; for hosted OAuth with canvases, lists, draft messages, and audit logs, use Slack's official `https://mcp.slack.com/mcp`. *Caveat:* user tokens can read private DMs — restrict channel scopes tightly.
 
 ---
 
@@ -164,11 +164,12 @@ See [Best MCP Servers for Browser Automation, Scraping & E2E Testing](/guides/mc
 | Startup founder / rapid prototyping | Relume (or Stitch) + Notion MCP + Playwright MCP | Moves from Notion PRD to deterministic responsive UI blocks and automated checks |
 | Content / marketing frontend | Figma MCP + AltText.ai + Chrome DevTools MCP (`--slim`) | Ships accessible pages with generated alt text and verified Core Web Vitals |
 
-Three guardrails keep design & product MCP workflows clean:
+Four guardrails keep design & product MCP workflows clean entering 2027:
 
 1. **Fetch sparse Figma metadata before full frame context.** Calling `get_metadata` first prevents dumping huge nested canvas trees into your prompt on every turn.
-2. **Require confirmation on workspace writes.** Put `ask` [permission rules](/guides/configuration/claude-code-settings-permissions) on Notion edits, Slack posts, Linear mutations, and Figma `use_figma` canvas writes ([MCP governance](/guides/mcp/govern-mcp-servers)).
-3. **Pair design MCPs with frontend & PM skills.** MCP feeds live frames and PRDs; [frontend development skills](/guides/skills/best-claude-skills-for-frontend-development) and [product manager skills](/guides/skills/best-claude-skills-for-product-managers) enforce accessibility checklists, design-token rules, and tight PRDs.
+2. **Require confirmation on workspace writes and review MCP Server Skills.** Put `ask` [permission rules](/guides/configuration/claude-code-settings-permissions) on Notion edits, Slack posts, Linear mutations, and Figma `use_figma` canvas writes ([MCP governance](/guides/mcp/govern-mcp-servers)), and audit approved team connectors ahead of Anthropic's **January 21, 2027** default-on flip for GA MCP Server Skills.
+3. **Prefer official hosted HTTP endpoints and pin local `npx` packages.** Six of the 33 npm MCP typosquat malware packages removed on December 22, 2026 targeted `chrome-devtools-mcp` — double-check package names and pin exact versions in `.mcp.json`.
+4. **Pair design MCPs with frontend & PM skills.** MCP feeds live frames and PRDs; [frontend development skills](/guides/skills/best-claude-skills-for-frontend-development) and [product manager skills](/guides/skills/best-claude-skills-for-product-managers) enforce accessibility checklists, design-token rules, and tight PRDs.
 
 ## Continue exploring
 

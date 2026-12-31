@@ -1,21 +1,22 @@
 ---
-title: "vLLM vs Ollama: Local Convenience or Serving Throughput? (2026)"
-description: "vLLM vs Ollama compared — developer-friendly local runtime vs high-throughput production inference engine. Concurrency, hardware, and when to graduate."
+title: "vLLM vs Ollama: Local Convenience or Serving Throughput? (2027)"
+description: "vLLM (v0.36.0, Hopper FA4 FP8-KV, Rust /v1/messages) vs Ollama (v0.40.26, MLX cache paging) compared for 2027 on concurrency, hardware, and graduation."
 author: "Imtiaz Rayhan"
 date: 2026-06-11
-updated: 2026-11-25
+updated: "2026-12-31"
+reviewed: "2026-12-31"
 color: "green"
 topics: ["mlops-ai-infra"]
 audience: ["developers"]
 tags: ["comparison", "vllm", "ollama", "inference", "serving", "versus"]
 featured: false
-summary: "They answer different questions. Ollama answers 'how do I run a model on this machine?' — one command, GGUF quantizations, laptop-friendly, perfect for development and single-user loads. vLLM answers 'how do I serve this model to many users per GPU dollar?' — PagedAttention, continuous batching, production throughput on server GPUs. Develop on Ollama; serve real concurrency on vLLM."
+summary: "Updated Dec 31, 2026 for 2027: Ollama (v0.40.26) answers 'how do I run a model on my workstation?'—adding disk-backed MLX paging, Claude Code MLX cache preservation, and day-one Muse Glimmer 1.5 support. vLLM (v0.36.0, Dec 25) answers 'how do I serve many concurrent users per GPU dollar?'—adding Qwen4 MoE, Hopper FA4 FP8-KV, hybrid NVFP4/FP8 KV caching, and Rust /v1/messages."
 keyTakeaways:
-  - "Ollama optimizes for ease on your hardware (CPU/consumer GPU, quantized GGUF); vLLM optimizes for throughput on server GPUs (continuous batching, PagedAttention KV management)."
-  - "Concurrency is the dividing line: a handful of users fits Ollama fine; tens-to-hundreds of simultaneous requests is what vLLM was built for, at multiples of the tokens-per-GPU."
-  - "Both expose OpenAI-compatible APIs, so application code barely changes when you graduate from one to the other."
-  - "Model formats differ in practice: Ollama's world is GGUF quantizations; vLLM's is HF-native weights (with its own quantization support) — plan the pipeline accordingly."
-  - "The honest pairing: Ollama for dev, demos, and personal agents; vLLM the day real traffic, SLOs, or GPU bills appear."
+  - "Ollama (v0.40.26, MIT) optimizes for ease on personal hardware (Apple Silicon MLX with disk-backed conversation paging and Claude Code cache preservation, plus GGUF); vLLM (v0.36.0, Apache-2.0) optimizes for concurrent throughput on datacenter GPUs."
+  - "vLLM v0.36.0 (Dec 25, 2026; 1,055 commits) added Qwen4 MoE, Hopper FlashAttention 4 FP8-KV, hybrid NVFP4/FP8 KV cache, Humming WNA16, and Rust /v1/messages Claude Code cache fixes—while dropping ExllamaLinearKernel, Rust gRPC Render, and CUDA 13 nixl-cu12."
+  - "Watch nightly-build lag on brand-new 1M open-weight MoEs: late-December 2026 drops (Z.ai GLM-5.4, Tencent Hy4.1-flash, MIT Ant Ling-3.3-flash) still require nightly vLLM or SGLang containers rather than stable v0.36.0."
+  - "Both expose OpenAI- and Anthropic-compatible APIs, so application code barely changes when graduating from Ollama to vLLM—just set OLLAMA_NO_CLOUD=1 when testing strict local-only behavior on Ollama."
+  - "The honest pairing: Ollama for local dev, demos, and personal agents; vLLM (or SGLang) the day multi-user concurrency, p95 TTFT SLOs, or datacenter GPU bills appear."
 faq:
   - q: "Is vLLM faster than Ollama?"
     a: "For one user on a laptop — not meaningfully; both stream tokens as fast as the hardware allows. Under concurrency the gap is enormous: vLLM's continuous batching and PagedAttention keep the GPU saturated across many simultaneous requests, yielding several times the aggregate throughput. vLLM's speed is a serving property, not a single-stream one."
@@ -36,21 +37,21 @@ vLLM vs Ollama looks like a versus and is really a **graduation path**. Both ser
 
 ## What each is
 
-**Ollama** wraps llama.cpp-lineage inference in the smoothest possible developer experience: `ollama run llama3.1`, GGUF [quantizations](/glossary/quantization) that fit consumer hardware, a local API every BYO-model tool already targets. Its design center is *one machine, one-ish user, no friction* — development, demos, personal agents, edge boxes. [Ollama profile →](/tools/ollama)
+**Ollama** (`v0.40.26`) wraps `llama.cpp`-lineage and Apple Silicon MLX inference in the smoothest possible developer experience: `ollama run`, GGUF and MLX [quantizations](/glossary/quantization) that fit consumer hardware, disk-backed MLX conversation paging (`v0.40.22`), Claude Code MLX cache preservation (`v0.40.26`), and day-one support for late-2026 workstation weights like Apache-2.0 **Meta Muse Glimmer 1.5** (30B) and **DeepSeek V4.1 Flash**. Its design center is *one machine, one-ish user, no friction*—set `OLLAMA_NO_CLOUD=1` if you want strict local-only enforcement. [Ollama profile →](/tools/ollama)
 
-**vLLM** is a production [inference](/glossary/inference) engine from the research that introduced **PagedAttention** — virtual-memory-style management of the [KV cache](/glossary/kv-cache) that, combined with **continuous batching** (requests join and leave the batch mid-flight), keeps GPUs saturated under concurrent load. The result is several-fold aggregate throughput versus naive serving, plus the production trimmings: tensor parallelism across GPUs, quantization support, metrics, an OpenAI-compatible server. Its design center is *many users, expensive GPUs, every percent of utilization matters*. [vLLM profile →](/tools/vllm)
+**vLLM** (`v0.36.0`, shipped December 25, 2026 across 1,055 commits) is a production [inference](/glossary/inference) engine built on **PagedAttention** and **continuous batching**—keeping datacenter GPUs saturated under heavy concurrent load. Late-December `v0.36.0` added **Qwen4 MoE**, **Hopper FlashAttention 4 FP8-KV**, **hybrid NVFP4/FP8 KV caching**, Humming WNA16, and **Rust `/v1/messages` Claude Code cache fixes**, while dropping `--linear-backend exllama`, Rust gRPC `Render`, and CUDA 13 `nixl-cu12` (note that bleeding-edge late-Dec 1M MoEs like Z.ai GLM-5.4, Tencent Hy4.1-flash, and Ant Ling-3.3-flash still need nightly vLLM `0.37+` or SGLang). Its design center is *many users, expensive GPUs, every percent of utilization matters*. [vLLM profile →](/tools/vllm)
 
-## Dimension by dimension
+## Dimension by dimension (2027 — checked Dec 31, 2026)
 
-| | [Ollama](/tools/ollama) | [vLLM](/tools/vllm) |
+| | [Ollama](/tools/ollama) (`v0.40.26`) | [vLLM](/tools/vllm) (`v0.36.0`) |
 | --- | --- | --- |
-| Built for | Local dev & small loads | High-throughput serving |
-| Hardware | CPU & consumer GPUs | Server GPUs (CUDA-first) |
-| Concurrency story | Basic | Continuous batching, PagedAttention |
-| Model format | GGUF (quantized) | HF weights (+ quantization) |
-| Setup | One command | Serving config & provisioning |
-| Scale-out | Single node | Tensor/pipeline parallel, multi-GPU |
-| API | OpenAI-compatible | OpenAI-compatible |
+| Built for | Local dev, workstations & small loads | High-throughput multi-user serving |
+| Hardware | Apple Silicon MLX, CPU & consumer GPUs | Datacenter GPUs (H100/H200/B200/B300/AMD) |
+| Concurrency story | Basic (`OLLAMA_NUM_PARALLEL`) | Continuous batching, PagedAttention, APC, FA4 FP8-KV |
+| Model format | GGUF + MLX (quantized) | HF weights (BF16/FP8/NVFP4/AWQ/GPTQ) |
+| Setup | One command | Serving config, CUDA/driver floor & provisioning |
+| Scale-out | Single node | Tensor/pipeline/expert parallel, multi-GPU & disaggregated prefill |
+| API | OpenAI- & Anthropic-compatible | OpenAI-compatible + Rust `/v1/messages` |
 
 ## Why concurrency changes everything
 

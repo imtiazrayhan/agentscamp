@@ -1,21 +1,22 @@
 ---
-title: "LiteLLM vs OpenRouter: One API for Every Model (2026)"
-description: "LiteLLM vs OpenRouter compared — self-hosted gateway library vs hosted model marketplace. Keys, billing, control, and which unified LLM layer fits."
+title: "LiteLLM vs OpenRouter: One API for Every Model (2027)"
+description: "LiteLLM (v1.115.1, Dec 2026 patches) vs OpenRouter (5.5% fee) for 2027: self-hosted gateway vs hosted marketplace, break-even math, ZDR, and hybrid setups."
 author: "Imtiaz Rayhan"
 date: 2026-06-11
-updated: 2026-11-25
+updated: "2026-12-31"
+reviewed: "2026-12-31"
 color: "green"
 topics: ["llm-app-dev"]
 audience: ["developers"]
 tags: ["comparison", "litellm", "openrouter", "gateway", "versus"]
 featured: false
-summary: "Same promise — call 100+ models through one OpenAI-format API — opposite architectures. LiteLLM is software you run: an open-source SDK/proxy using your own provider keys, with routing, budgets, and full control inside your infra. OpenRouter is a service you call: one key, one bill, instant access to the whole catalog, marketplace conveniences for a small markup."
+summary: "Updated Dec 31, 2026 for 2027: LiteLLM (v1.115.1, 65k+ stars) gives platform teams full VPC control, virtual keys, and direct provider rates—just patch Dec 18's CVSS 9.9/8.8 advisories immediately. OpenRouter gives zero-ops access to 300+ models for a 5.5% credit-purchase fee ($55/mo at $1K spend; $275/mo at $5K). Also weigh Vercel AI Gateway (0% markup) and Go-based Bifrost."
 keyTakeaways:
-  - "LiteLLM = your keys, your infrastructure: open-source SDK + proxy with routing, fallbacks, spend tracking, and per-team budgets — the platform team's gateway."
-  - "OpenRouter = their keys, their bill: a hosted endpoint aggregating providers, with unified billing, model discovery, and provider routing handled for you."
-  - "Data path differs structurally: LiteLLM keeps requests inside your perimeter (straight to providers); OpenRouter sits in the middle as a processor."
-  - "Cost shapes: LiteLLM is free software (you pay providers directly); OpenRouter adds a small platform fee on top of provider pricing for the convenience."
-  - "They compose: a common pattern is LiteLLM as your internal gateway with OpenRouter as one upstream among several — catalog breadth behind your own control plane."
+  - "LiteLLM = your keys, your infrastructure: open-source SDK + proxy (v1.115.1, expanding hybrid Rust core) with virtual keys, routing, fallbacks, MCP proxying, and per-team budgets."
+  - "Mandatory Dec 2026 LiteLLM security floor: patch past December 18's GHSA-6g5v-v6mm-qqfv (CVSS 9.9 virtual-key bypass/SSRF) and GHSA-w3rf-r5cc-8jcg (CVSS 8.8 spend-log injection/RCE) to >=1.108.33 (LTS), 1.112.9, 1.113.7, 1.114.1, or 1.115.1+ (1.114.0 stays vulnerable), and rotate keys if exposed."
+  - "OpenRouter = their keys, their bill: zero-ops hosted marketplace across 300+ models with ZDR provider filters and automatic fallbacks for a 5.5% credit-purchase fee."
+  - "Do the crossover math: at $200–$1,000/mo spend, OpenRouter's 5.5% fee ($11–$55/mo) beats operating a proxy; above ~$3,000–$5,000/mo ($165–$275/mo in fees), self-hosting patched LiteLLM (or Go-based Bifrost) pays back fast—or compare Vercel AI Gateway's 0% routing markup."
+  - "They compose: running LiteLLM internally as your governed control plane with OpenRouter as one routable fallback/exploration upstream remains a standard 2027 production pattern."
 faq:
   - q: "Which is simpler to start with?"
     a: "OpenRouter, by far: create an account, get one key, and every major model works immediately with OpenAI-style calls — no infrastructure, one bill. LiteLLM's SDK is also quick for a single app, but its real value (the proxy with routing and budgets) is something you deploy and operate."
@@ -40,17 +41,27 @@ LiteLLM and OpenRouter solve the same modern annoyance — every provider has it
 
 **OpenRouter** is a hosted marketplace-gateway: one account, one key, one OpenAI-compatible endpoint in front of essentially every notable model — frontier APIs and open-weight hosts alike — with unified billing, model discovery/rankings, and provider routing (including fallbacks) handled service-side for a small fee on top of provider prices. Zero infrastructure, instant breadth. [OpenRouter profile →](/tools/openrouter)
 
-## Dimension by dimension
+## Dimension by dimension (2027 — checked Dec 31, 2026)
 
-| | [LiteLLM](/tools/litellm) | [OpenRouter](/tools/openrouter) |
+| | [LiteLLM](/tools/litellm) (`v1.115.1`) | [OpenRouter](/tools/openrouter) |
 | --- | --- | --- |
-| Form | OSS SDK + self-hosted proxy | Hosted marketplace gateway |
-| Keys & billing | Your provider keys, direct bills | One key, one consolidated bill (or BYOK) |
-| Data path | Your infra → providers directly | Through OpenRouter's edge proxy |
-| Governance | Virtual keys, per-team budgets, RBAC | Account/org limits, provider filters |
-| Catalog breadth | Providers and endpoints you configure | 300+ models ready immediately |
-| Cost | Free OSS software; direct provider rates | Provider rates + credit/platform fee |
-| Ops burden | Yours (containers, Postgres, Redis, upgrades) | None |
+| Form | OSS SDK + self-hosted proxy (Python + expanding Rust core) | Hosted marketplace gateway |
+| Keys & billing | Your provider keys, direct bills & cloud commits | One key, one consolidated bill (or BYOK) |
+| Data path | Your infra → providers directly | Through OpenRouter's edge proxy (ZDR filters available) |
+| Governance | Virtual keys, per-team budgets, RBAC, MCP proxy | Account/org limits, provider/ZDR filters |
+| Catalog breadth | 100+ providers and endpoints you configure | 300+ models ready immediately |
+| Cost | Free OSS software + infra; direct provider rates | Provider rates + **5.5% credit-purchase fee** |
+| Ops & patching | Yours (containers, Postgres, Redis, **security patches**) | None |
+
+> [!CAUTION]
+> **Mandatory late-December 2026 LiteLLM Proxy patch floor:** On December 18, 2026, BerriAI published five security advisories including **`GHSA-6g5v-v6mm-qqfv` (CVSS 9.9)** (mixed-case `Content-Type` header bypass enabling SSRF and master/provider key disclosure from any valid low-privilege virtual key) and **`GHSA-w3rf-r5cc-8jcg` (CVSS 8.8)** (spend-log injection escalating to `proxy_admin` and RCE). Pin patched builds (**`>=1.108.33` LTS**, **`1.112.9`**, **`1.113.7`**, **`1.114.1`**, or **`1.115.1+`**; note `1.114.0` stays vulnerable), keep proxy admin routes off the public internet, and rotate master and upstream provider keys if an unpatched proxy was reachable.
+
+## Break-even math and 2027 alternatives
+
+Before building a proxy cluster, run OpenRouter's **5.5% credit-purchase fee** against your actual monthly token invoice:
+
+- At **$200–$1,000/month** in LLM spend, OpenRouter's fee is **$11–$55/month**—almost always cheaper than running, securing, and patching a self-hosted Postgres-backed proxy. (Also compare **Vercel AI Gateway**, which charges **0% routing markup**, offers Audited ZDR, and launched cache-preserving `vercel/auto` routing in beta on Dec 26, 2026.)
+- At **$5,000/month**, OpenRouter's fee reaches **$275/month ($3,300/year)**, and at **$20,000/month** it hits **$1,100/month ($13,200/year)**. Above ~$2,500–$3,000/month—or whenever direct ZDR agreements and cloud commits matter—self-hosting patched **LiteLLM** (or Go-based **Bifrost** at high SSE concurrency) pays back immediately.
 
 ## Architecture and latency in production
 
@@ -74,11 +85,11 @@ In LiteLLM Proxy, multi-provider routing is declarative configuration — your a
 model_list:
   - model_name: app-default
     litellm_params:
-      model: anthropic/claude-sonnet-5-5
+      model: anthropic/claude-sonnet-5-6
       api_key: os.environ/ANTHROPIC_API_KEY
   - model_name: app-default
     litellm_params:
-      model: openrouter/anthropic/claude-sonnet-5-5
+      model: openrouter/anthropic/claude-sonnet-5-6
       api_key: os.environ/OPENROUTER_API_KEY
 ```
 

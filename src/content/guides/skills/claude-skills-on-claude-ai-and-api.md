@@ -1,24 +1,25 @@
 ---
-title: "Claude Skills on claude.ai and the API"
-description: "Deploy SKILL.md beyond Claude Code: claude.ai ZIP upload, GA /v1/skills API with code execution, Managed Agents, Agent SDK, and real portability traps."
+title: "Claude Skills on claude.ai and the API (2027)"
+description: "Deploy SKILL.md beyond Claude Code in 2027: claude.ai ZIP upload, GA /v1/skills API, Managed Agents, Agent SDK, MCP Server Skills GA, and portability traps."
 author: "Imtiaz Rayhan"
 date: 2026-07-18
-updated: 2026-12-15
-reviewed: 2026-12-15
+updated: "2026-12-31"
+reviewed: "2026-12-31"
 color: "blue"
 topics: ["llm-app-dev", "ai-agents-systems"]
 tags: ["skills", "claude-api", "claude-ai", "agent-skills", "code-execution"]
 featured: false
-seoTitle: "Claude Skills on claude.ai and the Claude API (2026)"
-seoDescription: "Run SKILL.md on claude.ai, the GA /v1/skills Messages API, Managed Agents, and the Agent SDK—plus container limits, cache hits, and real portability traps."
-keywords: ["claude skills api", "claude ai skills", "v1/skills", "agent skills api", "upload skills claude"]
-summary: "One SKILL.md travels across Claude Code, claude.ai, the GA /v1/skills Messages API (no beta header), Managed Agents, and the Agent SDK—but execution boundaries differ sharply. Auditing AgentsCamp's 168 skills shows reserved name words and networkless container limits break nearly half of raw developer skills unless adapted."
+seoTitle: "Claude Skills on claude.ai and the Claude API (2027)"
+seoDescription: "Run SKILL.md on claude.ai, GA /v1/skills API, Managed Agents, Agent SDK & MCP Server Skills GA in 2027—container limits, cache hits, and portability traps."
+keywords: ["claude skills api", "claude skills api 2027", "claude ai skills", "v1/skills", "agent skills api", "mcp server skills", "upload skills claude"]
+summary: "Updated Dec 31, 2026 for 2027: One SKILL.md travels across Claude Code, claude.ai, GA /v1/skills Messages API, Managed Agents, Agent SDK, and GA MCP Server Skills (default-on Team/Ent Jan 21, 2027)—but execution boundaries differ sharply. Auditing AgentsCamp's 168 skills shows reserved words and networkless container limits break nearly half of raw developer skills unless adapted."
 keyTakeaways:
-  - "The Skills API and code execution tool are out of beta (no beta header required); attach skills via the Messages API container parameter, though legacy skills-2025-10-02 headers still return older beta response shapes."
-  - "Real portability audit across AgentsCamp's 168 Claude Code skills (Dec 2026): 0 exceed length/size limits, 1 (claude-settings-auditor) fails the /v1/skills reserved-word ban on 'claude'/'anthropic', and 71 (42.3%) request Bash—requiring careful checks before deploying to the offline API container."
+  - "The Skills API and code execution tool are GA (no beta header required); attach skills via the Messages API container parameter, while legacy skills-2025-10-02 headers still return older beta shapes."
+  - "December 2026 added a sixth distribution channel: Anthropic promoted MCP Server Skills to GA (default-on for Team/Enterprise Jan 21, 2027), alongside MCP TS SDK 2.6.0 (extensions: [skills]) and Python SDK 2.4.0 (mcp[skills] with SHA-256 verification)."
+  - "Real portability audit across AgentsCamp's 168 Claude Code skills (Dec 15, 2026): 0 exceed length/size limits, 1 (claude-settings-auditor) fails the /v1/skills reserved-word ban on 'claude'/'anthropic', and 71 (42.3%) request Bash—requiring review before offline API deployment."
   - "API container hard walls: max 20 skills per request (500 per session on Managed Agents), 30 MB uncompressed per skill, zero internet access, and no runtime pip/npm installs."
   - "Changing the attached skills array invalidates your Messages API prompt cache, and 'latest' mutates silently across your workspace—always pin skver_... version IDs in production."
-  - "Sync is strictly one-way and partial: claude.ai skills download into Cowork and Claude Code (v2.1.273+) under ~/.claude/skills/synced/, never back up, and the /v1/skills API workspace shares nothing with either."
+  - "Sync is strictly one-way and partial: claude.ai skills download into unified Cowork and Claude Code (v2.1.273+) under ~/.claude/skills/synced/, never back up, and the /v1/skills API workspace shares nothing with either."
 faq:
   - q: "How do I use Claude Skills with the API?"
     a: "Upload a skill directory or ZIP with POST /v1/skills (client.skills.create in the Python SDK) to get a skill_id and skver_ version ID, then pass it in the Messages API container parameter alongside the code_execution tool. No beta header is needed. Files mount inside the container at /skills/<skill-name>/."
@@ -38,15 +39,16 @@ Writing a `SKILL.md` that works in Claude Code is easy. Deploying that same skil
 
 The folder-with-a-`SKILL.md` format really is portable across all five surfaces (new to the format? Start with [What Are Claude Skills?](/guides/skills/what-are-claude-skills)), provided you understand **how each surface deploys files**, **what can execute inside it**, and **where sync stops**.
 
-## Five surfaces, five execution boundaries
+## Six surfaces, six execution boundaries
 
 | Surface | Delivery mechanism | Sync behavior | Network & package installs | Hard cap |
 | --- | --- | --- | --- | --- |
 | **Claude Code** | `.claude/skills/` + `~/.claude/skills/` | Pulls one-way from `claude.ai` (`v2.1.273+` → `synced/`) | Full local machine (under your tool rules) | Local disk / context budget |
-| **claude.ai** | ZIP upload under Customize > Skills | Pushes down to Cowork & Claude Code; never pulls up | Anthropic sandbox (no arbitrary installs) | Workspace / plan caps |
+| **claude.ai** | ZIP upload under Customize > Skills | Pushes down to unified Cowork & Claude Code; never pulls up | Anthropic sandbox (no arbitrary installs) | Workspace / plan caps |
 | **Messages API** | `POST /v1/skills` + `container` param | Isolated per API workspace (no sync) | **No internet; no runtime installs** | **20 skills / request** · 30 MB each |
 | **Managed Agents** | `skills` field on beta agent object | Isolated API workspace | Session container sandbox | **500 skills / session** |
 | **Agent SDK** | Filesystem via `setting_sources` | Git-deployed with your app code | Whatever your agent host permits | Process / context budget |
+| **MCP Server Skills** *(GA Dec 2026)* | Exposed by connected MCP server (TS SDK `2.6.0` / Py `2.4.0`) | Live per connected server (default-on Team/Ent Jan 21, 2027) | Server-side / client-verified SHA-256 bundles | Per server & client budget |
 
 ## What actually breaks when porting a real skill library to `/v1/skills`
 
@@ -78,7 +80,7 @@ import anthropic
 client = anthropic.Anthropic()
 
 response = client.messages.create(
-    model="claude-opus-5-5",
+    model="claude-sonnet-5-6",
     max_tokens=4096,
     container={
         "skills": [
@@ -98,6 +100,8 @@ for item in response.content:
                 meta = client.files.retrieve_metadata(file_id=file.file_id)
                 client.files.download(file_id=file.file_id).write_to_file(meta.filename)
 ```
+
+*(Note when picking Claude 5.6 models on the Messages API: both `claude-sonnet-5-6` and `claude-opus-5-6` keep adaptive thinking permanently enabled—do not send `thinking: {type: "disabled"}`—and self-serve `claude-opus-5-6` defaults to 30-day abuse-monitoring retention unless your org holds ZDR approval.)*
 
 If legacy code still sends `betas=["code-execution-2025-08-25", "skills-2025-10-02"]` via `client.beta.messages.create`, it continues working **but returns legacy beta response shapes** (epoch timestamps instead of `skver_...` IDs, `display_title` instead of `display_name`). Drop the beta header on new code so you don't parse mixed schemas.
 
@@ -130,7 +134,7 @@ In beta as of December 2026 behind the `managed-agents-2026-04-01` header, skill
 ```python
 agent = client.beta.agents.create(
     name="Finance Analyst",
-    model="claude-opus-5-5",
+    model="claude-sonnet-5-6",
     system="You produce audited spreadsheet models from raw CSV exports.",
     skills=[
         {"type": "anthropic", "skill_id": "xlsx"},
@@ -138,6 +142,10 @@ agent = client.beta.agents.create(
     ],
 )
 ```
+
+### MCP Server Skills (GA December 2026)
+
+In mid-December 2026, Anthropic promoted **Skills from MCP servers** to general availability (switching to **default-on for Team and Enterprise on January 21, 2027**), letting an MCP server ship workflow skills directly alongside its tools. On the SDK side, **MCP TypeScript SDK `v2.6.0`** (December 17, 2026) registers skills via `new McpServer(info, { extensions: [skills] })` (deprecating `attach()`), and **MCP Python SDK `v2.4.0`** (December 19, 2026) ships the provisional `mcp[skills]` extra where `SkillsClientExtension` checks file sizes and SHA-256 digests on downloaded skill assets. Treat MCP-served skills with the same review rigor as third-party packages—enable only trusted servers before the January 21 org default flip.
 
 ### Claude Agent SDK
 In the Agent SDK, there is **no upload endpoint**—skills stay versioned files on disk inside `~/.claude/skills/` and `.claude/skills/`, deployed right alongside your app code:

@@ -1,22 +1,23 @@
 ---
-title: "Fine-Tune vs RAG vs Prompt vs Distill: The 2026 Decision Tree"
-description: "When to reach for prompt engineering, RAG, fine-tuning, or distillation — what each actually changes, where each fails, and how to combine them."
+title: "Fine-Tune vs RAG vs Prompt vs Distill: The 2027 Decision Tree"
+seoTitle: "Fine-Tune vs RAG vs Prompt vs Distill (2027 Decision Tree)"
+description: "When to reach for prompt engineering, RAG, single-pass decision models, fine-tuning, or distillation in 2027 — what each changes and how they combine."
 author: "Imtiaz Rayhan"
 date: 2026-06-04
-updated: 2026-11-30
-reviewed: 2026-11-30
+updated: "2026-12-31"
+reviewed: "2026-12-31"
 color: "green"
 topics: ["mlops-ai-infra"]
 audience: ["ai-engineers"]
 tags: ["fine-tuning", "rag", "prompt-engineering", "distillation", "mlops"]
 featured: true
-summary: "Four techniques, different problems — so 'which is best' is the wrong question. Prompt engineering changes behavior through instructions (start here). RAG injects changing or private knowledge at query time. Fine-tuning bakes in consistent behavior or format, not fresh facts. Distillation shrinks a working pipeline for cost. They compose; the skill is matching the technique to the gap."
+summary: "Updated Dec 31, 2026 for 2027: Four levers solve different gaps—prompt engineering (plus 1M context caching and zero-output decision models) shapes instructions first, RAG grounds private or changing facts, fine-tuning (now predominantly open-weight after OpenAI closed self-serve fine-tuning on Dec 15, 2026) locks in consistent behavior, and distillation cuts cost once a pipeline already works."
 keyTakeaways:
-  - "Start with prompt engineering — it's the cheapest, fastest lever and often enough. Only escalate when it provably isn't."
+  - "Start with prompt engineering—million-token prompt caching (90%–95% off) and single-pass decision models (Gemini Decision 2, Cloudflare Clef 2, Nemotron 3.5 Decision 8B) eliminate many classification fine-tunes before you train a single weight."
   - "RAG is for knowledge: changing, private, or factual information the model must ground in and cite. It doesn't change how the model behaves."
-  - "Fine-tuning is for behavior: consistent format, tone, or a narrow task — it changes the weights. It can absorb facts, but it's an unreliable, data-hungry way to inject them — fresh knowledge belongs in RAG."
-  - "Distillation transfers a big model's capability into a smaller, cheaper, faster one — reach for it to cut the cost/latency of a pipeline that already works."
-  - "These compose: a common production stack is a fine-tuned model for behavior plus RAG for knowledge, with prompt engineering tying them together."
+  - "Fine-tuning is for behavior: consistent format, tone, or a narrow task — it changes the weights. Now that OpenAI ended self-serve fine-tuning job creation on Dec 15, 2026, most new fine-tuning targets open-weight models (Unsloth/TRL) or Bedrock/Vertex."
+  - "Distillation transfers a working frontier pipeline into a smaller, cheaper, faster open-weight student (4B–32B) — reach for it only after you've proven the task works."
+  - "These compose: a common 2027 production stack pairs a fine-tuned or distilled open-weight model for behavior with RAG for live facts and prompt engineering tying them together."
 faq:
   - q: "When should I fine-tune instead of using RAG?"
     a: "Fine-tune when you need consistent behavior — a specific output format, tone, or a narrow task the base model does unreliably — because fine-tuning changes the model's weights to internalize that pattern. Use RAG when you need the model to know changing, private, or factual information, because RAG retrieves that knowledge at query time and grounds the answer in it. The rule of thumb: fine-tune for how the model behaves, RAG for what the model knows. They're complementary, and many production systems use both."
@@ -33,10 +34,10 @@ When a model isn't doing what you need, there are four levers — prompt enginee
 
 ## What each one actually changes
 
-- **Prompt engineering** changes *behavior through instructions* — system prompts, few-shot examples, output schemas. It's the cheapest and fastest lever, changes nothing about the model, and is bounded by what the model can already do and what fits in context. With million-token context windows and up to 90–95% [prompt caching](/glossary/prompt-caching) discounts across Claude, OpenAI, and Gemini as of November 2026, static small-to-medium corpora now stay in the prompt tier much longer before RAG pays off.
+- **Prompt engineering** changes *behavior through instructions* — system prompts, few-shot examples, output schemas. It's the cheapest and fastest lever, changes nothing about the model, and is bounded by what the model can already do and what fits in context. Entering 2027, million-token context windows with 90%–95% [prompt caching](/glossary/prompt-caching) discounts keep static small-to-medium corpora in the prompt tier much longer before RAG pays off—and late-2026 **single-pass decision models** (**Google Gemini Decision 2** at `$0.10/1M` input / `$0` output, **NVIDIA Nemotron 3.5 Decision 8B**, and Apache-2.0 **Cloudflare Clef 2** at `$0.24/$0`) handle routing, moderation, and guardrail classification without needing a custom fine-tuned classifier at all.
 - **RAG** changes *what the model knows at answer time* by retrieving relevant passages and grounding the response in them. It's how you make a model answer from private, changing, or factual data — and cite it. It does **not** change the model's behavior or style. (See [How RAG Actually Works](/guides/concepts/how-rag-works).)
-- **Fine-tuning** changes *the model's weights* to internalize a behavior: a consistent format, a tone, a narrow task it otherwise does unreliably, or tool-use patterns (via supervised fine-tuning on gold examples, preference methods like [DPO](/glossary/dpo) and [RLHF](/glossary/rlhf), or reinforcement fine-tuning / GRPO when you have a programmatic grader — while frontier labs also align base safety through approaches like [Constitutional AI](/glossary/constitutional-ai)). As of November 2026, OpenAI is winding down its self-serve fine-tuning platform (closed to new users, with final training runs for eligible accounts on December 15, 2026), so most new fine-tuning and distillation targets **open-weight models** (LoRA/QLoRA via Unsloth or TRL) or cloud tuning platforms like Amazon Bedrock and Google Vertex AI. Fine-tuning *can* absorb facts, but it's an unreliable, data-hungry way to do it — fresh knowledge belongs in RAG.
-- **Distillation** changes *the cost/latency profile* by transferring a big model's capability into a smaller one (usually by training the small model on the big one's outputs — its generated responses and/or output probability distributions). It's an optimization for a pipeline that already works.
+- **Fine-tuning** changes *the model's weights* to internalize a behavior: a consistent format, a tone, a narrow task it otherwise does unreliably, or tool-use patterns (via supervised fine-tuning on gold examples, preference methods like [DPO](/glossary/dpo) and [RLHF](/glossary/rlhf), or reinforcement fine-tuning / GRPO when you have a programmatic grader — while frontier labs also align base safety through approaches like [Constitutional AI](/glossary/constitutional-ai)). With **OpenAI having ended self-serve fine-tuning job creation on December 15, 2026** (and retiring `gpt-4.1` fine-tunes on January 14, 2027), new production fine-tuning and distillation overwhelmingly target **open-weight models** (LoRA/QLoRA via Unsloth or TRL on Qwen3/4, DeepSeek, Meta Muse Glimmer 1.5, or Mistral, reflecting Vercel's 2026 Gateway Index showing open-weight token share rising from 7% to 62%) or managed tuning on Amazon Bedrock and Google Vertex AI. Fine-tuning *can* absorb facts, but it's an unreliable, data-hungry way to do it — fresh knowledge belongs in RAG.
+- **Distillation** changes *the cost/latency profile* by transferring a big model's capability into a smaller one (usually by training the small model on a legally permissive open-weight teacher's verified outputs or token logits). It's an optimization for a pipeline that already works.
 
 ## The decision tree
 

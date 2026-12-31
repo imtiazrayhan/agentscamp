@@ -1,22 +1,22 @@
 ---
-title: "Claude Code vs Cursor: Which AI Coding Tool in 2026?"
-description: "Claude Code vs Cursor after Cursor's move to SpaceX: terminal agent vs AI editor, which models each plan includes, extension points, and when to run both."
+title: "Claude Code vs Cursor: Which AI Coding Tool in 2027?"
+description: "Claude Code (Claude 5.6) vs Cursor (Grok Build / SpaceX) for 2027: terminal agent vs AI editor, included models vs prepaid credits, hooks, and running both."
 author: "Imtiaz Rayhan"
 date: 2026-06-11
-updated: 2026-11-27
-reviewed: 2026-11-27
+updated: "2026-12-31"
+reviewed: "2026-12-31"
 color: "green"
 topics: ["coding-languages", "workflow-prompting"]
 tags: ["comparison", "claude-code", "cursor", "versus"]
 featured: true
-summary: "Pick Cursor for AI inside an editor: Tab completion, inline diffs and agents you supervise. Pick Claude Code for a terminal agent that owns whole tasks on Claude models. Since SpaceX acquired Cursor in August 2026, its plans include Grok and Composer models, and Claude, GPT and Gemini are billed separately."
+summary: "Updated Dec 31, 2026 for 2027: pick Cursor (Grok Build under SpaceX) for an AI-first editor with Tab completion, parallel agents, and Grok 4.7/Composer 2.5 bundled in The X Subscription. Pick Claude Code (v2.1.354, Opus/Sonnet 5.6) for a terminal-and-cloud agent owning whole tasks on Claude—where Claude is included rather than billed on prepaid credits."
 keyTakeaways:
-  - "Cursor is an editor you work inside, with Tab completion and an agent panel. Claude Code is an agent you delegate to from the terminal, with extensions for VS Code, JetBrains and Cursor itself."
-  - "Cursor has been part of SpaceX since August 14, 2026 and is sold as part of the X Subscription: Free, Plus, Premium, Super and Ultra, plus Teams and Enterprise."
-  - "Model economics flipped. Cursor's included usage pool covers Grok 4.7, 4.6, 4.5 and Composer 2.5; third-party models such as Claude are available from Premium upward at API list price, paid from prepaid credit."
-  - "Claude Code runs Claude models only, and usage is included in the Pro, Max and Ultra plans up to 5-hour and weekly limits."
-  - "Extension surfaces have converged: both have rules files, skills, subagents, hooks, MCP and plugins. The remaining gap is form factor and which models your subscription pays for."
-  - "They compose. Anthropic ships a Claude Code extension for Cursor, so you can keep Cursor's Tab completion and run Claude Code for delegated work in the same window."
+  - "Cursor (documented under Grok Build) is an editor you work inside, with Tab completion and a parallel Agents Window. Claude Code (v2.1.354) is an agent you delegate to from the terminal, Remote SSH, cloud, or extensions for VS Code, JetBrains, and Cursor itself."
+  - "Cursor has been part of SpaceX since August 14, 2026 (renaming GitHub mentions from @cursor to @build on Dec 7, 2026) and is sold as part of The X Subscription: Free, Plus ($8), Premium ($30), Super ($100), and Ultra ($200), plus Teams and Enterprise."
+  - "Model economics flipped. Cursor's included usage pool covers Grok 4.7, 4.6, 4.5 and Composer 2.5; third-party models such as Claude 5.6 and GPT-6.3 Astra are billed on prepaid credit at API list price from request #1 (Premium and above)."
+  - "Claude Code runs Claude Opus 5.6 and Sonnet 5.6 (Dec 21, 2026, 1M context, always-on thinking), Haiku 5.5, and Fable 5.2 inside Claude Pro ($20), Max ($100), Ultra ($200), Team, or Enterprise—and added Remote SSH GA and Self-Hosted Agent Proxy beta in Dec 2026."
+  - "Extension surfaces converged further: both ship rules, skills, subagents, hooks, MCP, and plugins—and Grok Build adopted Agent Plugins 1.1 portable hooks.json on Dec 17, 2026 (while Anthropic stayed on its own hooks format)."
+  - "They compose. Anthropic ships a Claude Code extension for Cursor, so you can keep Cursor's Tab completion and run Claude Code for delegated Claude 5.6 work in the same window."
 faq:
   - q: "Is Claude Code or Cursor better for beginners?"
     a: "Cursor has the gentler ramp. It imports VS Code settings, keybindings and extensions in one click, and the AI starts as autocomplete you can ignore. Claude Code asks you to hand an agent a whole task, which pays off once you can describe the outcome you want and review a diff critically."
@@ -50,24 +50,24 @@ Cursor announced on August 14, 2026 that it "has officially been acquired by Spa
 - **Included models are Cursor's own.** Each paid plan has a weekly usage pool that covers Grok 4.7, Grok 4.6, Grok 4.5 and Composer 2.5, shared across the editor, CLI, cloud agents and the Grok apps.
 - **Third-party models are extra.** Claude, GPT and Gemini are not in the pool. From Premium upward they are available at the model's API list price, paid from prepaid credit. Free and Plus cannot use them at all, and Plus does not accept your own API keys.
 
-Claude Code moved less. It still runs Claude models only, selected with aliases such as `sonnet`, `opus`, `haiku` and `fable`, and it requires a Pro, Max, Ultra, Team, Enterprise or Console account, or a cloud provider (Amazon Bedrock, Google Cloud, Microsoft Foundry).
+Claude Code moved rapidly through late December 2026 too (`v2.1.354`). It still runs Claude models only—upgrading on December 21, 2026 to **[Claude Opus 5.6 and Sonnet 5.6](/news/2026-12-22-anthropic-claude-opus-5-6-sonnet-5-6)** (1M context, always-on thinking) alongside Haiku 5.5 and Fable 5.2—while adding Remote SSH GA, [Self-Hosted Agent Proxy beta](/news/2026-12-20-anthropic-claude-code-self-hosted-agent-proxy), and MCP Server Skills GA (default-on for Team/Enterprise January 21, 2027), plus a February 16, 2027 deadline for server-side auto-mode safety checks. Meanwhile, Cursor's documentation migrated under SpaceXSI's **Grok Build** (`docs.grok.com/build`), renamed GitHub mentions from `@cursor` to `@build` on December 7, 2026, and joined December 17's [Agent Plugins 1.1](/news/2026-12-17-agent-plugins-1-1-portable-hooks) portable `hooks.json` spec.
 
-## Facts side by side
+## Facts side by side (2027 — checked Dec 31, 2026)
 
-Checked against cursor.com and the Claude Code documentation in November 2026.
+Checked against Grok Build / cursor.com and Claude Code `v2.1.354` documentation on December 31, 2026.
 
-| | Claude Code | Cursor |
+| | Claude Code (`v2.1.354`) | Cursor (Grok Build) |
 | --- | --- | --- |
-| Maker | Anthropic | Cursor, part of SpaceX since August 2026 |
-| Form factor | Terminal agent, plus VS Code and JetBrains extensions, desktop app and web | Desktop editor for macOS, Windows and Linux, plus CLI, web, iOS and Slack |
+| Maker | Anthropic | Cursor / Grok Build, part of SpaceX since August 2026 |
+| Form factor | Terminal agent, VS Code & JetBrains extensions, Remote SSH GA, desktop app, web/cloud | Desktop editor for macOS, Windows & Linux, plus CLI, web, iOS & Slack |
 | Inline completion | None | Tab: autocomplete from recent edits, surrounding code and linter errors |
-| Models | Claude only | Grok and Composer included; Claude, GPT and Gemini metered |
+| Models | Claude only: **Opus 5.6 & Sonnet 5.6** (1M), Haiku 5.5, Fable 5.2 | Grok 4.7/4.6/4.5 & Composer 2.5 included; Claude, GPT-6.3 & Gemini metered |
 | Free tier | No (the free Claude plan excludes Claude Code) | Yes, with limited agent and chat requests |
-| Paid plans | Pro, Max, Ultra; Team and Enterprise | Plus, Premium, Super, Ultra; Teams and Enterprise |
-| Usage model | Included up to 5-hour and weekly limits, or per token through the API | Weekly pool for Cursor models; third-party models at API list price |
+| Paid plans | Pro ($20), Max ($100), Ultra ($200); Team and Enterprise | Plus ($8), Premium ($30), Super ($100), Ultra ($200); Teams and Enterprise |
+| Usage model | Included up to 5-hour/weekly limits (no 5h cap on verified Ultra), or API per token | Weekly pool for Cursor/Grok models; third-party models at API list price from request #1 |
 | Project instructions | `CLAUDE.md` | `.cursor/rules/*.mdc`, and `AGENTS.md` |
-| Extension points | Subagents, skills, hooks, MCP, plugins | Rules, skills, subagents, hooks, MCP, plugins |
-| Parallel work | `claude --worktree`, background sessions, agent view | Worktrees, cloud agents and automations (Premium and above) |
+| Extension points | Subagents, skills, hooks, MCP & MCP Skills, plugins, Self-Hosted Proxy beta | Rules, skills, subagents, Agent Plugins 1.1 hooks, MCP, plugins |
+| Parallel work | `claude --worktree`, background/cloud sessions, Remote SSH | Worktrees, Firecracker cloud microVMs, `@build` on GitHub, Self-Hosted Machines |
 | Headless | `claude -p "..."` | `agent -p "..."` |
 | Code review | Reviews on request; managed Code Review product | Bugbot (Premium and above) |
 | Editor extensions | Uses your editor's own marketplace | Open VSX registry, not the VS Code Marketplace |

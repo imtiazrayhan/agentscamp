@@ -95,4 +95,4 @@ To build and harden the servers themselves, see the [mcp-server-engineer](/agent
 
 ## Continue exploring
 
-- [MCP Ecosystem Statistics 2026](/guides/mcp/mcp-ecosystem-statistics) — The Model Context Protocol by the numbers — SDK downloads, server counts across registries, governance facts, and growth since the Linux Foundation donation.
+- [MCP Ecosystem Statistics 2027](/guides/mcp/mcp-ecosystem-statistics) — The Model Context Protocol by the numbers — SDK downloads, server counts across registries, governance facts, and growth since the Linux Foundation donation.

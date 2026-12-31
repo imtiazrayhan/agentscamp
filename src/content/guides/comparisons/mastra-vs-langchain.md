@@ -1,23 +1,23 @@
 ---
-title: "Mastra vs LangChain (2026): TypeScript Agent Frameworks Compared"
-description: "Mastra vs LangChain.js and LangGraph.js in 2026: license, workflows, memory, evals, observability and deployment compared, plus where the Vercel AI SDK fits."
-seoTitle: "Mastra vs LangChain & LangGraph.js (2026): TypeScript Agent Stacks"
+title: "Mastra vs LangChain (2027): TypeScript Agent Frameworks Compared"
+description: "Mastra vs LangChain.js and LangGraph.js for 2027: license, durable workflows, memory, evals, observability, and where Vercel AI SDK HarnessAgent v2 fits."
+seoTitle: "Mastra vs LangChain & LangGraph.js (2027): TypeScript Agent Stacks"
 author: "Imtiaz Rayhan"
 date: "2026-09-11"
-updated: "2026-11-30"
-reviewed: "2026-11-30"
+updated: "2026-12-31"
+reviewed: "2026-12-31"
 color: "green"
 topics: ["ai-agents-systems", "llm-app-dev"]
 audience: ["ai-engineers"]
 tags: ["comparison", "versus", "mastra", "langchain", "langgraph", "typescript", "agent-frameworks"]
-keywords: ["mastra vs langchain", "langchain vs mastra", "mastra alternatives", "mastra ai alternative", "langgraph typescript alternative", "ai sdk alternatives", "langgraph.js"]
-summary: "Choose Mastra if your team is TypeScript-only and wants agents, workflows, memory, evals and tracing in one framework. Choose LangChain.js with LangGraph.js for Python parity, checkpointed durable execution, or LangSmith. LangChain is MIT; Mastra is Apache-2.0 except ee/ folders, which require a commercial agreement under Mastra EE License v2.0 (effective Sep 22, 2026)."
+keywords: ["mastra vs langchain", "langchain vs mastra", "mastra alternatives 2027", "mastra ai alternative", "langgraph typescript alternative", "ai sdk alternatives", "langgraph.js"]
+summary: "Updated Dec 31, 2026 for 2027: choose Mastra if your team is TypeScript-only and wants agents, workflows, memory, evals, and tracing in one framework. Choose LangChain.js + LangGraph.js for Python parity, checkpointed durable graphs, or LangSmith. Note Vercel AI SDK HarnessAgent v2 (Dec 2026) and Workflow SDK now cover single durable agents without either framework."
 keyTakeaways:
   - "Mastra is TypeScript-only and batteries-included: agents, step-based workflows, four memory types, RAG helpers, scorers, an MCP client and server, and built-in tracing ship in one framework."
-  - "LangChain 1.0 narrowed LangChain to createAgent plus middleware on the LangGraph runtime; LangGraph.js is the low-level layer for durable, checkpointed, long-running agents."
+  - "LangChain 1.x narrowed LangChain to createAgent plus middleware on the LangGraph runtime (Python v1.3.6 / JS 1.x); LangGraph.js is the low-level layer for durable, checkpointed, long-running agents."
   - "Licensing differs: LangChain.js and LangGraph.js are MIT, while Mastra is Apache-2.0 except its ee/ folders, governed by Mastra Enterprise Edition License v2.0 (effective September 22, 2026)."
-  - "Mastra interoperates with the Vercel AI SDK through AI SDK v6 models and AI SDK UI streams, and AI SDK 7's own agent classes may make a framework unnecessary for a single agent."
-  - "Observability follows the same split: LangChain's native path is LangSmith, while Mastra exports to Langfuse, Braintrust, Arize, LangSmith or any OpenTelemetry backend."
+  - "Vercel AI SDK's late-December 2026 upgrades—durable HarnessAgent v2 and Workflow SDK unlimited snapshot runs + experimental_lock()—handle single durable agents cleanly before you adopt either full framework."
+  - "Observability follows the same split: LangChain's native path is LangSmith / LangSmith Engine, while Mastra exports to Langfuse, Braintrust, Arize, LangSmith, or any OpenTelemetry backend."
   - "Decide by team language and platform appetite, not feature lists: TypeScript-only teams lean Mastra, while polyglot teams and LangSmith buyers lean LangChain."
 faq:
   - q: "Is Mastra better than LangChain?"
@@ -75,7 +75,7 @@ related: ["tool:mastra", "tool:langchain", "tool:langgraph", "tool:vercel-ai-sdk
 
 **Pick [Mastra](/tools/mastra) if your team writes only TypeScript and wants one framework that ships agents, workflows, memory, evals and tracing together; pick [LangChain](/tools/langchain) with [LangGraph](/tools/langgraph) if you need Python parity, LangGraph's checkpointed runtime, or the [LangSmith](/tools/langsmith) platform.** Both shipped 1.0 recently (LangChain and LangGraph in October 2025, Mastra on January 20, 2026), so the decision turns on shape and licensing rather than maturity. LangChain.js and LangGraph.js are MIT throughout, while Mastra is Apache-2.0 except its `ee/` folders, governed by Mastra Enterprise Edition License v2.0 (effective September 22, 2026).
 
-## What each project is in 2026
+## What each project is entering 2027 (checked Dec 31, 2026)
 
 ### Mastra: one TypeScript framework, batteries included
 
@@ -108,8 +108,8 @@ The docs now steer newcomers three ways:
 
 Deep Agents exists in JavaScript as well as Python.
 
-As of November 2026, the npm packages are at `langchain` 1.6.8, `@langchain/core` 1.5.1 and `@langchain/langgraph` 1.7.5. TypeScript teams should note two cautions:
-- The Python and JS version numbers differ; Python `langchain` is at 1.5.2 (`langgraph` 1.2.24).
+Checked through December 2026, Python `langgraph` reached `v1.3.6` (December 22, 2026) while `langchain` / `@langchain/langgraph` continue on the `1.x` line (baseline checked Nov 2026: `langchain` `1.6.8`, `@langchain/core` `1.5.1`, `@langchain/langgraph` `1.7.5`). TypeScript teams should note two cautions:
+- The Python and JS version numbers differ, so check release notes per language.
 - Exact feature parity isn't documented, so confirm any Python feature you depend on in the JS docs.
 
 The JS repositories are also much smaller by GitHub stars: ~18k for `langchainjs` against ~150k for Python `langchain`, as of November 2026.
@@ -118,12 +118,11 @@ The commercial layer is LangSmith: tracing, evals and LangSmith Deployment. Lang
 
 ## Where the Vercel AI SDK fits
 
-Many TypeScript apps already use the [Vercel AI SDK](/tools/vercel-ai-sdk) (npm `ai`, Apache-2.0) for model calls, streaming and UI hooks. AI SDK 7, released June 25, 2026, moved up the stack:
+Many TypeScript apps already use the [Vercel AI SDK](/tools/vercel-ai-sdk) (npm `ai`, Apache-2.0) for model calls, streaming and UI hooks. AI SDK 7 (released June 25, 2026) and its December 2026 updates moved further up the stack:
 - `ToolLoopAgent`, carried over from AI SDK 6 and extended.
-- A `WorkflowAgent` for "durable, resumable agent execution."
-- An experimental `HarnessAgent` for Claude Code, Codex and Pi.
-- Tool approvals.
-- OpenTelemetry telemetry that uses the GenAI semantic conventions.
+- `WorkflowAgent` plus December 2026's **Workflow SDK unlimited snapshot runs** and `experimental_lock()` concurrency controls for durable, resumable execution.
+- **HarnessAgent v2** (shipped mid-December 2026) adding durable execution for coding/agent harnesses (note v2 sessions are incompatible with v1).
+- Tool approvals and OpenTelemetry telemetry using GenAI semantic conventions (plus zero-markup **Vercel AI Gateway** with Audited ZDR and `vercel/auto` beta).
 
 Mastra interoperates with it at two points. Mastra 1.0 added "full support for AI SDK v6, including LanguageModelV3 models and ToolLoopAgent." The `@mastra/ai-sdk` package then streams Mastra agents in AI SDK-compatible formats for `useChat()`, `useCompletion()` and `useObject()`. Its handlers default to AI SDK v5 formats for backward compatibility; pass `version: 'v7'` for AI SDK v7. LangChain.js brings its own provider packages instead, such as `@langchain/anthropic`.
 

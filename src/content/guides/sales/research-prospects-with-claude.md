@@ -1,25 +1,26 @@
 ---
 title: "How to Research a Prospect with Claude (and Verify It Before You Send)"
-description: "A step-by-step prospect research workflow in Claude: run account-research standalone, add an enrichment connector, draft the email, then verify every claim."
+description: "Step-by-step prospect research in Claude: run account-research standalone on Sonnet 5.6, add official enrichment MCP connectors, draft, and verify claims."
 author: "Imtiaz Rayhan"
 date: 2026-09-10
-updated: 2026-10-06
+updated: "2026-12-31"
+reviewed: "2026-12-31"
 color: "green"
 depth: standard
 topics: ["ai-at-work", "workflow-prompting"]
 audience: ["sales"]
 tags: ["prospect-research", "claude", "sales-plugin", "enrichment", "outreach", "verification"]
 featured: false
-seoTitle: "How to Research a Prospect with Claude: Step-by-Step (2026)"
-seoDescription: "Research prospects with Claude step by step: the sales plugin's account-research skill, enrichment connectors, draft-outreach, and a pre-send claim check."
+seoTitle: "How to Research a Prospect with Claude: Step-by-Step"
+seoDescription: "Research prospects with Claude step by step: sales plugin account-research on Claude 5.6, Clay/Apollo/ZoomInfo MCP connectors, draft-outreach, and claim checks."
 keywords: ["research prospects with claude", "claude account research", "ai prospect research", "claude draft outreach", "sales research workflow"]
-summary: "Run the sales plugin's account-research skill first with nothing connected: it works on web search alone. Add an enrichment connector for verified contact data, draft with draft-outreach, then run a claim check before anything sends. A personalization claim the model cannot source is the one that loses the deal."
+summary: "Updated Dec 31, 2026: Run the sales plugin's account-research skill standalone on Claude Sonnet 5.6 first, enrich with official hosted Clay/Apollo/ZoomInfo MCP connectors, draft with draft-outreach, then run a strict pre-send claim check. Even always-on thinking models cannot fix ungrounded retrieval—an unsourced personalization claim loses the deal."
 keyTakeaways:
-  - "account-research works with zero connectors — its own description says it is standalone on web search and only 'supercharged' when you add enrichment or a CRM — so run it bare first and see what the open web already gives you."
-  - "Treat the first output as a hypothesis with a source list, not a brief. The four failure modes that actually cost deals are stale pages, two people with the same name, an inferred job change, and a funding event that was never announced."
-  - "An enrichment connector changes what is verifiable, not how much text you get: the skill's own synthesis step prioritises enrichment data over web results because it is more accurate."
-  - "draft-outreach always researches before it writes and returns the rationale table alongside the email — that table is the list of claims you have to check."
-  - "The last step is the whole workflow: run a claim check before anything sends, and delete or rewrite any line whose source you cannot open."
+  - "account-research works with zero connectors—standalone on web search in unified Claude/Cowork or Claude Code (now backed by Sonnet 5.6 and Opus 5.6)—so run it bare first to see what the open web provides."
+  - "Treat the first output as a hypothesis with a source list, not a settled brief. Always-on reasoning models still hit the four retrieval traps: stale pages, name collisions, inferred job changes, and invented funding events."
+  - "An official hosted enrichment MCP connector (Clay, Apollo, ZoomInfo) changes what is verifiable by construction—the skill prioritizes enrichment fields over open web results."
+  - "Prefer first-party hosted Streamable HTTP MCP endpoints over community npm wrappers (after Dec 2026's 33 npm MCP typosquat malware takedowns) and check ZoomInfo's no-training precondition before connecting."
+  - "draft-outreach researches before writing and returns a rationale table alongside the email—audit every row against a live URL before sending, and save the source list on the CRM record."
 sources:
   - title: "knowledge-work-plugins (the sales plugin and its nine skills)"
     url: "https://github.com/anthropics/knowledge-work-plugins"
@@ -66,7 +67,9 @@ Prospect research is the place where AI help is most obviously useful and most q
 
 A wrong personalization claim does not land as a small error. It lands as evidence that nobody actually looked. That is why this workflow has four passes rather than one: research with nothing connected, research with enrichment, draft, and verify. The last pass is the one this site cares about most.
 
-This walkthrough uses Anthropic's [sales plugin](/guides/sales/claude-sales-plugin-guide), which is nine skills of plain markdown — no code, no infrastructure. If you have not installed it, the catalog guide to [Anthropic's knowledge-work plugins](/guides/getting-started/claude-knowledge-work-plugins) covers the marketplace step; the two commands are `claude plugin marketplace add anthropics/knowledge-work-plugins` and `claude plugin install sales@knowledge-work-plugins`, or an install from claude.com/plugins if you are in Cowork.
+This walkthrough uses Anthropic's [sales plugin](/guides/sales/claude-sales-plugin-guide), which is nine skills of plain markdown — no code, no infrastructure. If you have not installed it, the catalog guide to [Anthropic's knowledge-work plugins](/guides/getting-started/claude-knowledge-work-plugins) covers the marketplace step; in Claude Code run `claude plugin marketplace add anthropics/knowledge-work-plugins` and `claude plugin install sales@knowledge-work-plugins`, or install from `claude.com/plugins` inside unified Claude chat/Cowork (merged into regular Claude across paid plans, GA for Enterprise Oct 23 and Team Nov 12, 2026).
+
+Pick the right Claude model before running a batch (verified December 31, 2026): **Claude Sonnet 5.6** (now also the Free default) is the workhorse for daily account research and outreach drafting; reserve **Claude Opus 5.6** for multi-stakeholder enterprise dossiers where cross-document synthesis matters (with 1M context in Claude Code `v2.1.354` when analyzing full earnings calls or 10-Ks); and use **Haiku 5.5** only for mechanical list deduplication. Remember that Sonnet 5.6 and Opus 5.6 keep adaptive thinking permanently on—better reasoning cuts sloppy leaps, **not** stale web retrieval, so the verification step below stays non-negotiable.
 
 ## 1. Run account-research with nothing connected
 
@@ -98,13 +101,13 @@ Now connect one of the enrichment platforms and run the same research again. [Cl
 
 What changes is narrower than the marketing suggests, and more valuable. The prose does not get better. What you gain is a set of fields that are *verifiable by construction* rather than scraped: verified email and phone, a complete org chart, a precise headcount, funding history with named investors, and a tech stack section that simply does not appear in a standalone run. The skill's synthesis step is explicit about the hierarchy — it prioritises enrichment data over web results because it is more accurate.
 
-Two practical notes. Apollo blocks search and enrichment actions for free accounts registered on a personal email address, so a trial on your Gmail will look broken when it is working as designed. And ZoomInfo requires you to disable model training in your client before you connect, and contractually prohibits using MCP-accessed data for AI model training — a term your revenue ops owner should read before anyone connects it, covered in [Claude Code for revenue ops](/guides/sales/claude-code-for-revenue-ops).
+Two practical notes—plus a 2027 security check. Apollo blocks search and enrichment actions for free accounts registered on a personal email address, so a trial on Gmail will look broken when it is working as designed. ZoomInfo requires disabling model training in your client before connecting and contractually prohibits using MCP-accessed data for AI model training—a term your RevOps owner should verify first in [Claude Code for revenue ops](/guides/sales/claude-code-for-revenue-ops). Finally, always connect to **official hosted Streamable HTTP endpoints** (`https://mcp.apollo.io/mcp`, `https://mcp.zoominfo.com/mcp`, or the built-in Clay directory connector) rather than third-party npm wrappers—npm pulled **33 MCP typosquat malware packages** in December 2026—and note that **MCP server Skills** default on for Team and Enterprise on **January 21, 2027**, so admins should audit approved connectors ahead of time.
 
 ## 4. Close the remaining gaps on purpose
 
 There will still be gaps: a docs site the search did not surface, a changelog that answers the "are they actually building this" question, a pricing page that tells you which tier they are on. Do not ask the model to recall these. Fetch them.
 
-The [web research pipeline skill](/skills/data/web-research-pipeline) is the disciplined version of this — plan the queries, fetch, extract, keep the citation attached to the extract. For the fetching itself, [Firecrawl](/tools/firecrawl) turns a URL or a site section into clean markdown, and [Exa](/tools/exa) is better when you know the shape of what you want but not the address. Either way the rule is the same: the extracted text and its URL travel together into the context, so the claim and its source never get separated.
+The [web research pipeline skill](/skills/data/web-research-pipeline) is the disciplined version of this — plan the queries, fetch, extract, keep the citation attached to the extract. For the fetching itself, official hosted MCP endpoints for [Firecrawl](/tools/firecrawl) (`https://mcp.firecrawl.dev/v2/mcp`; note `v3.47.0` revised `firecrawl_scrape`/`firecrawl_search` schemas and dropped `firecrawl_agent` in late Dec 2026) turn a URL or docs section into clean markdown, and [Exa](/tools/exa) (`https://mcp.exa.ai/mcp`, with updated `web_fetch_exa`) is stronger when you know the shape of what you want but not the exact URL. Either way the rule is the same: extracted text and its source URL travel together into context so claims and receipts never separate.
 
 ## 5. Draft with draft-outreach
 

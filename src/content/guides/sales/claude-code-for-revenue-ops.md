@@ -1,24 +1,26 @@
 ---
-title: "Claude Code for Revenue Ops: Connectors, CRM Audits, and the Fine Print"
-description: "Running Anthropic's sales plugin in Claude Code: wiring MCP connectors, auditing a CRM export, and the vendor terms that decide what you may connect."
+title: "Claude Code for Revenue Ops (2027): Connectors, CRM Audits, and the Fine Print"
+description: "Running Anthropic's sales plugin in Claude Code in 2027: official MCP connectors, per-parameter rules, CRM export audits, and vendor contract fine print."
 author: "Imtiaz Rayhan"
 date: 2026-09-10
+updated: "2026-12-31"
+reviewed: "2026-12-31"
 color: "green"
 depth: standard
 topics: ["ai-at-work", "ai-agents-systems"]
 audience: ["sales"]
 tags: ["revenue-ops", "claude-code", "mcp", "crm", "connectors", "governance"]
 featured: false
-seoTitle: "Claude Code for Revenue Ops: MCP Connectors and CRM Audits (2026)"
-seoDescription: "Claude Code for revenue ops: install the sales plugin, add Close, ZoomInfo and Outreach MCP servers, audit a CRM CSV, and read the licensing fine print."
-keywords: ["claude code revenue ops", "crm mcp server", "close mcp claude", "zoominfo mcp", "sales ops claude code"]
-summary: "Run Anthropic's sales plugin in Claude Code when you own the data rather than the deal. Add vendor MCP servers with claude mcp add, audit CRM exports as files instead of live writes, and read the terms first: ZoomInfo bars using MCP-accessed data for model training, and Outreach requires a licensed seat plus the Amplify add-on."
+seoTitle: "Claude Code for Revenue Ops: MCP Connectors and CRM Audits (2027)"
+seoDescription: "Claude Code for revenue ops in 2027: install the sales plugin, wire Close, ZoomInfo & Outreach MCP safely, audit CRM CSVs, and check Q1 2027 org governance."
+keywords: ["claude code revenue ops", "claude code revops 2027", "crm mcp server", "close mcp claude", "zoominfo mcp", "sales ops claude code"]
+summary: "Updated Dec 31, 2026 for 2027: Run Anthropic's sales plugin in Claude Code (1M context on Claude 5.6, per-parameter MCP rules) when you own the CRM data rather than the deal. Connect official remote HTTP MCP servers, audit exports as diffable files, enforce Q1 2027 org governance cutoffs, and read ZoomInfo and Outreach terms first."
 keyTakeaways:
-  - "The sales plugin is the same nine markdown skills in both hosts; Claude Code is the better one for ops because the work is files, diffs, and repeatable runs rather than a chat you cannot re-execute."
-  - "Close publishes the exact wiring command — claude mcp add --scope user --transport http close https://mcp.close.com/mcp — and a catalogue of 117 tools behind it, 34 of them destructive. Scope and approval policy are your job, not the vendor's."
-  - "ZoomInfo contractually prohibits using MCP-accessed data for AI model training and requires training to be disabled in your client before you connect. That is a procurement fact, not a setting you discover later."
-  - "Outreach's MCP requires an active licensed seat plus the Amplify add-on package enabled, and Gong's exposes only three read-only tools — connector availability is not the same as connector usefulness."
-  - "Audit CRM data as an exported CSV rather than over a live write-capable connector: it is read-only by construction, reproducible, diffable, and it keeps the blast radius at zero."
+  - "The sales plugin is the same nine markdown skills in unified Cowork and Claude Code; Claude Code wins for RevOps because audits become versioned files, diffs, and repeatable checks."
+  - "Close publishes the exact wiring command — claude mcp add --scope user --transport http close https://mcp.close.com/mcp — and 117 tools behind it, 34 destructive. Use Claude Code's per-parameter MCP permission rules to enforce read-only defaults."
+  - "ZoomInfo contractually prohibits using MCP-accessed data for AI model training and requires training disabled before connecting; Outreach requires a licensed seat plus Amplify; Gong exposes only three read-only tools."
+  - "Connect strictly to official hosted HTTP endpoints rather than unverified npm MCP wrappers (npm pulled 33 MCP typosquat malware packages in Dec 2026), and audit CRM exports as local CSVs to keep blast radius at zero."
+  - "Track Q1 2027 Claude governance cutoffs: Enterprise auto-enables Claude 5.6 on Jan 5, MCP server Skills default on for Team/Enterprise on Jan 21, and Claude Code auto mode requires server-side checks on Feb 16 (v2.1.345+)."
 sources:
   - title: "knowledge-work-plugins (the sales plugin, its skills and .mcp.json)"
     url: "https://github.com/anthropics/knowledge-work-plugins"
@@ -55,13 +57,13 @@ The short version: the sales plugin runs fine in Claude Code, most of the vendor
 
 Anthropic's own framing is that the plugin is "primarily designed for Cowork ... though it also works in Claude Code," and the skills are identical in both because they are plain markdown with no code, no build step and no bundled assets. So the choice is about the shape of your work, not about features.
 
-Cowork wins for the rep-facing loop: call prep before a meeting, a battlecard, the morning briefing. [Claude Code](/tools/claude-code) wins for ops, for three concrete reasons.
+Cowork (merged into unified Claude chat across paid plans, reaching GA for Enterprise Oct 23 and Team Nov 12, 2026) wins for the rep-facing loop: call prep before a meeting, a battlecard, the morning briefing. [Claude Code](/tools/claude-code) (now shipping 1M-token context on **Claude Opus 5.6 and Sonnet 5.6** in `v2.1.354`, big enough for wide CRM schema files and full exports) wins for ops, for three concrete reasons.
 
-**The output is a file.** An audit that lives in a chat cannot be re-run in October and diffed against September. One that writes `audit-2026-09.md` into a repo can.
+**The output is a file.** An audit that lives in a chat cannot be re-run next quarter and diffed against last quarter. One that writes `audit-2027-01.md` into a repo can.
 
 **You can commit the inputs.** The plugin reads a user-created `settings.local.json` — your name, title, company, quota, value props, competitors. In Claude Code it sits at `sales/.claude/settings.local.json`, which means it is a reviewable file rather than a preference someone set once in a desktop app. (In Cowork it lives in a shared folder instead; that location difference is the only behavioural difference Anthropic documents between the hosts.)
 
-**Permissions are explicit.** Claude Code's settings and permission model gives you a place to write down what an agent may do, ahead of time, in a file you can put in version control.
+**Permissions are explicit and auditable.** Claude Code's settings and permission model—expanded in December 2026 with **per-parameter MCP rules**, `sandbox.filesystem.ask`, and Anthropic's Self-Hosted Agent Proxy beta for injecting internal tokens on managed runners—lets you commit exact allow/deny policies in version control. Keep Claude Code updated to `v2.1.345+` ahead of Anthropic's **February 16, 2027** deadline requiring server-side safety checks for auto mode.
 
 Install is the same two commands documented in the repository root:
 
@@ -94,11 +96,14 @@ This is the part that belongs to revenue ops and to nobody else, because connect
 
 **[Outreach](/tools/outreach)** gates access at the licence layer. Its documentation states that to use the MCP server you "must be an active, licensed seat ... and have the Amplify add-on package enabled." A connector you cannot use without an add-on your company has not bought is a procurement item, not an integration task.
 
-**[Gong](/tools/gong)** is the opposite failure mode: available on any Gong plan (though Gong requires a Claude plan supporting custom remote MCP connectors — Pro, Max, Team or Enterprise), but exposing only three read-only tools — `ask_account`, `ask_deal` and `generate_brief`. It is also not in Anthropic's connector directory, so it goes in as a custom connector at `https://mcp.gong.io/mcp`. Three read-only tools is a perfectly good integration for asking questions about a deal, and a bad one if you expected to build a pipeline job on it. Availability is not usefulness.
+**[Gong](/tools/gong)** is the opposite failure mode: available on any Gong plan (though Gong requires a Claude plan supporting custom remote MCP connectors — Pro, Max, Ultra, Team, or Enterprise), but exposing only three read-only tools — `ask_account`, `ask_deal` and `generate_brief`. It is also not in Anthropic's connector directory, so it goes in as a custom connector at `https://mcp.gong.io/mcp`. Three read-only tools is a perfectly good integration for asking questions about a deal, and a bad one if you expected to build a pipeline job on it. Availability is not usefulness.
 
-**Close** publishes the fullest surface: a catalogue of 117 tools across three scopes — 67 read, 16 safe-write, 34 destructive (our count of its list; Close publishes no total, and Anthropic's directory lists 55). Copy that mental model even where the vendor does not offer the scopes: read by default, writes behind an explicit approval, destructive operations never granted to an interactive session. That approval boundary is the subject of [human-in-the-loop AI workflows](/guides/workflow/human-in-the-loop-ai-workflows), and it matters more here than in most places, because a mistaken bulk update to opportunity records is not something you notice in the diff.
+**Close** publishes the fullest surface: a catalogue of 117 tools across three scopes — 67 read, 16 safe-write, 34 destructive (our count of its list; Close publishes no total, and Anthropic's directory lists 55). Copy that mental model even where the vendor does not offer the scopes: read by default, writes behind an explicit approval, destructive operations denied via Claude Code permission rules. That approval boundary is the subject of [human-in-the-loop AI workflows](/guides/workflow/human-in-the-loop-ai-workflows), and it matters more here than in most places, because a mistaken bulk update to opportunity records is not something you notice in the diff.
 
-One more thing worth stating plainly: do not tell your security reviewer that a connector is "verified by Anthropic". The directory does mark some connectors verified, but the page carrying that mark also says Anthropic "does not control which tools developers make available and cannot verify that they will work as intended or that they won't change". A listing is a starting point for your own review, not a substitute for it.
+Three supply-chain and governance checks belong in every 2027 RevOps review (checked December 31, 2026):
+- **Prefer official hosted Streamable HTTP endpoints over community npm wrappers.** In December 2026, npm pulled **33 MCP typosquat malware packages** (`19,197` downloads) squatting official scopes; never approve an unverified `npx` CRM wrapper when a first-party OAuth URL exists.
+- **Do not treat a directory badge as a security audit.** Anthropic's connector directory explicitly notes it "does not control which tools developers make available and cannot verify that they will work as intended or that they won't change." Also audit **MCP server Skills**, which Anthropic promoted to GA in December 2026 and switch to **default-on for Team and Enterprise on January 21, 2027**.
+- **Check retention and model-rollout defaults.** On the self-serve Claude Platform API, **Claude Opus 5.6** carries mandatory 30-day abuse-monitoring retention by default unless you hold ZDR approval, and Enterprise workspaces auto-update to Opus/Sonnet 5.6 on **January 5, 2027** unless admins opt out. Keep reps and RevOps on managed Team/Enterprise workspaces rather than personal Desktop logins.
 
 ## Audit the CRM as a file, not as a live connection
 

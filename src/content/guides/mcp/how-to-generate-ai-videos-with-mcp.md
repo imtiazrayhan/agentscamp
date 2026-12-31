@@ -1,20 +1,20 @@
 ---
-title: "How to Generate AI Videos with MCP Using fal, Claude, ChatGPT & Cursor (2026)"
-seoTitle: "How to Generate AI Videos with MCP: fal, Claude & ChatGPT (2026)"
-description: "Make AI videos inside Claude, ChatGPT or Cursor with fal MCP: a three-step quick start, seven video workflows with prompts, and current model prices."
-seoDescription: "Make AI videos in Claude, ChatGPT or Cursor with fal MCP: a 3-step quick start, 7 workflows with prompts, and prices for Seedance 2.5, Kling and more."
+title: "How to Generate AI Videos with MCP Using fal, Claude, ChatGPT & Cursor (2027)"
+seoTitle: "How to Generate AI Videos with MCP: fal, Claude & ChatGPT (2027)"
+description: "Make AI videos inside Claude, ChatGPT or Cursor with fal MCP in 2027: 3-step quick start, seven video workflows with prompts, and verified model prices."
+seoDescription: "Make AI videos in Claude, ChatGPT or Cursor with fal MCP in 2027: 3-step quick start, 7 workflows with prompts, and prices for Seedance 2.5, FLUX 3.1 & Kling."
 author: "Imtiaz Rayhan"
 date: "2026-12-13"
-updated: "2026-12-21"
-reviewed: "2026-12-21"
+updated: "2026-12-31"
+reviewed: "2026-12-31"
 color: "green"
 depth: cornerstone
 topics: ["mcp", "multimodal-ai", "workflow-prompting"]
 audience: ["developers", "ai-engineers", "designers", "marketers"]
 tags: ["mcp", "ai-video", "fal", "claude-code", "cursor", "workflows", "prompts"]
 featured: false
-keywords: ["how to generate ai videos with mcp", "fal mcp video generation", "mcp ai video workflow", "claude video generation mcp", "cursor fal mcp", "submit_job fal mcp", "ai video prompts mcp", "seedance 2.5 mcp", "chatgpt video generation mcp"]
-summary: "To make AI videos inside Claude, ChatGPT, Cursor or Codex, connect fal MCP, sign in, and describe the video you want. One connection reaches 1,000+ models for video, images, music, voiceover and sound effects, with no code or API keys. This guide has a three-step quick start, seven workflows with prompts, and current prices."
+keywords: ["how to generate ai videos with mcp", "generate ai video mcp 2027", "fal mcp video generation", "mcp ai video workflow", "claude video generation mcp", "cursor fal mcp", "submit_job fal mcp", "ai video prompts mcp", "seedance 2.5 mcp", "chatgpt video generation mcp"]
+summary: "Updated Dec 31, 2026 for 2027: To make AI videos inside Claude, ChatGPT, Cursor, or Codex, connect fal MCP, sign in via OAuth, and describe the shot you want. One connection reaches 1,000+ models—including Seedance 2.5/2.6, FLUX 3.1, Meta Muse Video 2, Kling 4.0, and MiniMax H3—with a three-step quick start, seven prompt workflows, and verified pricing."
 keyTakeaways:
   - "You can make a video by chatting. Connect fal MCP to Claude, ChatGPT, Cursor or Codex, sign in through your browser, and describe the shot in plain language. You don't need to write code."
   - "One connection covers the whole production: video, images, music, voiceover and sound effects. This guide has prompts for launch videos, commercials, explainers, UGC, music videos, animation and short films."
@@ -41,7 +41,7 @@ faq:
   - q: "How do I use Seedance 2.5 through MCP?"
     a: "Connect fal MCP, then name the model in your prompt, for example: use Seedance 2.5 on fal to turn these product photos into a 5-second shot. It makes 4 to 30 second clips with sound and accepts up to 50 reference files. As of December 21, 2026, it costs about $0.47 per second at 720p and $1.16 at 1080p. Seedance 2.5 Flash costs about $0.30 per second at 720p."
   - q: "Which AI video generation models are available through fal MCP?"
-    a: "The catalog includes Seedance 2.5 and 2.6, Kling 4.0, FLUX 3 Max and FLUX 3.1, MiniMax H3 Max, Veo 3.1, Happy Wan, LTX 2.5, PixVerse, HeyGen Avatar 6 and MAGI-2. fal lists 1,000+ models in total, counting image, audio, speech and 3D as well as video. Ask your assistant to search fal for the current list."
+    a: "The catalog includes Seedance 2.5 and 2.6, Kling 4.0, FLUX 3 Max and FLUX 3.1 Video, Meta Muse Video 2, MiniMax H3 Max, Veo 3.1, Happy Wan, LTX 2.5, PixVerse, HeyGen Avatar 6, and MAGI-2. fal lists 1,000+ models in total across video, image, audio, speech, and 3D—ask your assistant to run search_models for the live roster."
   - q: "Can I generate a complete commercial using an MCP server?"
     a: "You can make every part of one: shots, voiceover, music and sound effects. For the final cut, join the clips and add your logo, legal text and captions in a video editor, or have a coding agent do it with FFmpeg. AI models still get small text and logos wrong, so add those afterward."
   - q: "Is fal MCP free to use?"
@@ -148,7 +148,8 @@ You can leave the choice to your assistant, but naming a model gives you a more 
 | [Seedance 2.5](https://fal.ai/models/bytedance/seedance-2.5/reference-to-video) | Commercials, launch videos and short films that need the same people, products or places across shots (up to 50 references) | 4–30 s | About $0.47 at 720p, $1.16 at 1080p |
 | [Seedance 2.5 Flash](https://fal.ai/models/bytedance/seedance-2.5/flash/image-to-video) | Lower-cost Seedance shots | 4–30 s | About $0.13 at 480p, $0.30 at 720p |
 | [FLUX 3 Max](https://fal.ai/models/blackforestlabs/flux-3-max/keyframes-to-video) | Cinematic product shots and animation with planned keyframes | 5–20 s | $0.17 at 720p, $0.29 at 1080p |
-| [FLUX 3.1](https://fal.ai/models/blackforestlabs/flux-3.1/reference-to-video) | Shots built from up to 8 reference files | 5–20 s | $0.13 at 720p, $0.23 at 1080p |
+| [FLUX 3.1](https://fal.ai/models/blackforestlabs/flux-3.1/reference-to-video) | Shots built from up to 8 reference files (up to 4K) | 5–20 s | $0.13 at 720p, $0.23 at 1080p |
+| [Meta Muse Video 2](https://fal.ai/models/meta/muse-video-2/video-to-video) | High-volume 720p edits and multi-ref shots (up to 20 img / 5 vid / 5 audio refs) | 4–30 s | $0.08/s (input + output on V2V) |
 | [Kling 4.0](https://fal.ai/models/kling/v4/image-to-video) | Longer shots from a starting image | 3–30 s | $0.157 at 720p, $0.235 at 1080p |
 | [MiniMax H3 Max](https://fal.ai/models/minimax/h3-max/text-to-video) | People, faces and creator-style clips | Up to 15 s | $0.08 at 768p, $0.16 at 1080p |
 | [MiniMax H3 Max Turbo](https://fal.ai/models/minimax/h3-max-turbo/image-to-video) | Low-cost drafts and B-roll | Up to 15 s | $0.04 at 768p, $0.08 at 1080p |
@@ -474,7 +475,7 @@ We are blocking a 4-shot, 24-second sci-fi noir short film using ./refs/detectiv
 ```
 
 > [!TIP]
-> Avoid legacy model slugs from older 2025 tutorials. Per `fal.ai/changelog`, fal removed `mirelo-ai/sfx-v1*`, `mirelo-ai/sfx-v1.5*`, and `mirelo-ai/sfx1.6*` on December 15, 2026; `decart/lucy*` goes on December 27, `fal-ai/creatify/aurora` on January 3, 2027, Wan 2.1/2.2 on January 4, and `fal-ai/topaz/upscale/video` on January 16. Stick to current active endpoints verified via `search_models`.
+> Avoid legacy model slugs from older tutorials. Per `fal.ai/changelog`, fal retired `mirelo-ai/sfx-v1*`, `mirelo-ai/sfx-v1.5*`, and `mirelo-ai/sfx1.6*` on December 15, 2026, and `decart/lucy*` on December 27, 2026 — with `fal-ai/creatify/aurora` retiring January 3, 2027, Wan 2.1/2.2 on January 4, 2027, and legacy `fal-ai/topaz/upscale/video` on January 16, 2027. Always verify active endpoint slugs with `search_models` before running a batch.
 
 ## Get Started with the fal MCP
 

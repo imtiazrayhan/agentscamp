@@ -1,31 +1,31 @@
 ---
-title: "Aider vs Claude Code: Open-Source vs Anthropic's Agent (2026)"
-description: "Aider vs Claude Code: the Apache-2.0, bring-your-own-model pair programmer against Anthropic's terminal agent, on models, git, cost, and release pace."
+title: "Aider vs Claude Code: Open-Source vs Anthropic's Agent (2027)"
+description: "Aider vs Claude Code for 2027: the Apache-2.0, BYOM pair programmer against Anthropic's Claude 5.6 terminal agent on models, git, cost, and workflow pace."
 author: "Imtiaz Rayhan"
 date: 2026-06-17
-updated: 2026-11-27
-reviewed: 2026-11-27
+updated: "2026-12-31"
+reviewed: "2026-12-31"
 color: "green"
 topics: ["ai-agents-systems"]
 audience: ["developers"]
 tags: ["comparison", "versus", "aider", "claude-code", "cli-agents"]
 featured: false
-summary: "Choose Aider for an open-source (Apache-2.0) tool that works with almost any model, including local ones, and commits every edit to git. Choose Claude Code for an agent that runs tests, delegates to subagents and connects to MCP servers on Claude models. Aider's last release was v0.86.2 in February 2026."
+summary: "Updated Dec 31, 2026 for 2027: choose Aider for an Apache-2.0, model-agnostic tool that works with local models and commits every edit to git. Choose Claude Code (v2.1.354, Opus/Sonnet 5.6) for an actively maintained agent that runs tests, delegates to subagents, and connects to MCP servers—Aider's last PyPI release remains v0.86.2 (Feb 2026)."
 keyTakeaways:
-  - "Aider is Apache-2.0 and model-agnostic: you bring an API key for Anthropic, OpenAI, Gemini, DeepSeek or OpenRouter, or point it at a local model through Ollama. Claude Code is proprietary Anthropic software that runs Claude models."
+  - "Aider is Apache-2.0 and model-agnostic: you bring an API key for Anthropic, OpenAI, Gemini, DeepSeek or OpenRouter, or point it at a local model through Ollama. Claude Code is proprietary Anthropic software running Claude Opus 5.6, Sonnet 5.6, Haiku 5.5, and Fable 5.2."
   - "Aider commits each edit with a generated message and /undo reverts the last one. Claude Code edits the working tree and commits or opens a PR when you ask."
-  - "Cost differs in kind. Aider bills per token through whichever provider you choose. Claude Code is included in the Pro, Max and Ultra plans with 5-hour and weekly limits, or billed per token through a Console account, Amazon Bedrock, Google Cloud or Microsoft Foundry."
-  - "Claude Code has subagents, MCP, hooks, skills, plugins and background sessions. Aider has four chat modes, lint and test hooks, and a scripting flag, and its release notes mention no MCP support."
-  - "Release pace is now a real difference: Aider's latest release is v0.86.2 from February 12, 2026 and its main branch was last updated in May 2026, as checked in November 2026."
+  - "Cost differs in kind. Aider bills per token through whichever provider you choose. Claude Code is included in Pro ($20), Max ($100), and Ultra ($200) plans with shared limits, or billed per token through Console, Amazon Bedrock, Google Cloud, or Microsoft Foundry."
+  - "Claude Code (v2.1.354) ships subagents, MCP servers and MCP Server Skills (default-on for Team/Enterprise Jan 21, 2027), hooks, skills, plugins, Remote SSH GA, and Self-Hosted Agent Proxy beta. Aider has four chat modes, lint/test hooks, and scripting, with no native MCP support."
+  - "Release pace is now the sharpest divide entering 2027: Aider's latest PyPI release remains v0.86.2 (February 12, 2026) and its GitHub main branch last pushed in May 2026—teams wanting active open-source BYOK should also evaluate OpenCode 2."
 faq:
   - q: "Is Aider really free and open source?"
     a: "Yes. Aider is licensed Apache-2.0 and free to run. The model is what costs money: you bring an API key for a provider such as Anthropic, OpenAI, Gemini or DeepSeek, or run a local model through Ollama with no per-token charge. Claude Code is not open source. Its repository licence reads \"© Anthropic PBC. All rights reserved\" and it needs a paid Claude plan or API account."
-  - q: "Can Aider use Claude models?"
-    a: "Yes. Set ANTHROPIC_API_KEY and run aider --model sonnet, or pass a full model name; aider --list-models anthropic/ shows what it knows about. Support for the newest Claude releases can lag: the Claude 4.5 and 4.6 aliases are in Aider's main branch but not in the v0.86.2 release, so you may need to pass the full model ID."
+  - q: "Can Aider use Claude 5.6 models?"
+    a: "Yes, by passing the explicit API model ID (such as anthropic/claude-sonnet-5-6 or anthropic/claude-opus-5-6) with ANTHROPIC_API_KEY, though built-in aliases lag sharply because Aider's last PyPI release was v0.86.2 in February 2026 (before Claude 5.x and always-on thinking shipped). Test reasoning-effort and cache behavior carefully on newer model IDs."
   - q: "Which has better git integration?"
     a: "They take opposite defaults. Aider commits every edit with a descriptive message, commits your own uncommitted changes first so they stay separate, and marks its commits with \"(aider)\" in the git metadata. Claude Code leaves edits uncommitted until you ask it to commit or open a pull request. Aider's default suits line-by-line review; turn it off with --no-auto-commits."
-  - q: "Is Aider still maintained?"
-    a: "It is public and usable, but slower than it was. As of November 2026 the latest release on PyPI is v0.86.2, published February 12, 2026, and the previous one was in August 2025. The main branch on GitHub last changed in May 2026. If you depend on same-week support for new models, check the release history before standardizing on it."
+  - q: "Is Aider still maintained in 2027?"
+    a: "It remains public and usable, but development has been paused for over half a year. Checked December 31, 2026, the latest PyPI release is still v0.86.2 (February 12, 2026) and the last GitHub push to main was May 22, 2026. If you want an actively maintained open-source BYOK terminal agent with MCP and current model presets, compare OpenCode 2 or Codex CLI."
   - q: "Can I run both in the same repo?"
     a: "Yes. Both work on a normal git checkout and neither needs exclusive access. A common split is Aider with a cheap or local model for small, reviewable edits and Claude Code for multi-file tasks that need test runs. Give each its own instructions file: CONVENTIONS.md loaded with --read for Aider, CLAUDE.md for Claude Code."
 related: ["tool:aider", "tool:claude-code", "guide:claude-code-vs-codex-cli", "guide:claude-code-vs-opencode", "guide:ai-coding-agents-cli-2026", "tool:opencode"]
@@ -43,25 +43,25 @@ Aider and Claude Code both edit your repository from the terminal. They disagree
 
 ## Facts side by side
 
-Checked against each project's documentation and repositories in November 2026.
+Checked against each project's documentation and repositories on December 31, 2026 (entering 2027).
 
 | | Aider | Claude Code |
 | --- | --- | --- |
 | Maker | Aider-AI (open-source project) | Anthropic |
 | Licence | Apache-2.0 | Proprietary ("All rights reserved") |
 | Install | `python -m pip install aider-install` then `aider-install` | `curl -fsSL https://claude.ai/install.sh \| bash` |
-| Latest release | v0.86.2, February 12, 2026 | 2.1.332 on npm in November 2026 |
-| Models | Almost any LLM by API key; local models through Ollama | Claude models only (aliases `sonnet`, `opus`, `haiku`, `fable`) |
+| Latest release | `v0.86.2` (February 12, 2026; last repo push May 22, 2026) | `v2.1.354` (late December 2026) |
+| Models | Almost any LLM by API key; local models through Ollama | Claude models only: **Opus 5.6**, **Sonnet 5.6** (1M context), Haiku 5.5, Fable 5.2 |
 | Account needed | None for the tool; a key for your chosen provider | Pro, Max, Ultra, Team, Enterprise or Console account, or a cloud provider |
 | Billing | Per token, paid to the model provider | Included in a Claude plan with usage limits, or per token |
 | Git behaviour | Auto-commit per edit, `/undo`, `/diff`, `/commit` | Commits and opens PRs on request |
-| Modes | `code`, `ask`, `architect`, `help` | Plan mode plus permission modes |
+| Modes | `code`, `ask`, `architect`, `help` | Plan mode, permission modes, auto mode (server safety checks mandatory Feb 16, 2027) |
 | Project instructions | Any file loaded with `--read`, such as `CONVENTIONS.md` | `CLAUDE.md`, loaded automatically |
 | Lint and test loop | `--lint-cmd`, `--test-cmd`, `--auto-test` | Runs your commands as part of the agent loop |
-| Extension surface | None documented beyond config and scripting | Subagents, MCP servers, hooks, skills, plugins |
+| Extension surface | None documented beyond config and scripting | Subagents, MCP servers & MCP Skills, hooks, skills, plugins, Self-Hosted Agent Proxy beta |
 | Non-interactive use | `aider --message "..." file.py` | `claude -p "..."` |
-| Surfaces | Terminal | Terminal, VS Code and JetBrains extensions, desktop app, web |
-| GitHub stars | About 50,300 as of November 2026 | Not comparable (closed source) |
+| Surfaces | Terminal | Terminal, VS Code & JetBrains extensions, Remote SSH GA, desktop app, web/cloud |
+| GitHub stars | About 50,500 (checked Dec 31, 2026) | Not comparable (closed source) |
 
 ## What working in each looks like
 

@@ -1,24 +1,26 @@
 ---
-title: "Serena vs Context7 (2026): Codebase LSP Intelligence vs Library Docs MCP"
-description: "Serena vs Context7 compared: local LSP symbol navigation across 40+ languages vs hosted version-pinned library docs (1,138 tokens), licensing, and pairing both."
-seoTitle: "Serena vs Context7 (2026): Codebase LSP vs Library Docs MCP"
-seoDescription: "Serena vs Context7 compared: local LSP symbol edits across 40+ languages vs hosted version-pinned library docs (1,138 tokens), licensing, and pairing both."
+title: "Serena vs Context7 (2027): Codebase LSP Intelligence vs Library Docs MCP"
+description: "Serena vs Context7 for 2027: local LSP symbol navigation across 40+ languages (essential for OpenCode 2) vs hosted version-pinned library docs (1,138 tokens)."
+seoTitle: "Serena vs Context7 (2027): Codebase LSP vs Library Docs MCP"
+seoDescription: "Serena vs Context7 for 2027: local LSP symbol edits across 40+ languages vs hosted version-pinned library docs (1,138 tokens), GPL-3.0 licensing, and pairing."
 author: "Imtiaz Rayhan"
 date: "2026-12-14"
-reviewed: "2026-12-14"
+updated: "2026-12-31"
+reviewed: "2026-12-31"
 color: "green"
 depth: standard
 topics: ["mcp", "coding-languages", "architecture"]
 audience: ["developers", "ai-engineers"]
 tags: ["comparison", "versus", "mcp", "coding", "context-engineering"]
-keywords: ["serena vs context7", "context7 vs serena", "serena mcp", "context7 mcp", "best mcp for large codebase", "lsp mcp vs docs mcp"]
-summary: "Serena and Context7 solve opposite halves of coding context: Serena runs locally via LSP to navigate and edit symbols in your own codebase across 40+ languages (GPL-3.0-or-later v2.0+), while Context7 fetches version-pinned external library docs (1,138 tokens, freemium). They are complements — run Context7 on every repo and add Serena on large codebases."
+keywords: ["serena vs context7", "context7 vs serena", "serena mcp", "context7 mcp", "best mcp for large codebase 2027", "lsp mcp vs docs mcp"]
+summary: "Updated Dec 31, 2026 for 2027: Serena and Context7 solve opposite halves of coding context. Serena runs locally via LSP across 40+ languages (GPL-3.0-or-later v2.0+), making it the go-to LSP layer for Claude Code, Codex CLI, and OpenCode 2 (which dropped V1's built-in LSP). Context7 fetches version-pinned library docs (1,138 tokens). Run Context7 everywhere; add Serena on large repos."
 keyTakeaways:
   - "Serena and Context7 are complements, not rivals: Serena gives your agent LSP symbol navigation and surgical editing inside your own repository, while Context7 injects current, version-pinned documentation for third-party libraries your code imports."
-  - "Context7 is instant, zero-LSP hosted HTTP (or stdio) and helps on every repo size, costing 1,138 o200k tokens for 2 tools in our live benchmark (569 tokens/tool — modest overall, though 6.6x heavier than Ref Context's 172 tokens)."
+  - "Serena became even more relevant heading into 2027 because OpenCode 2 (v2.6.7, 233k+ stars) dropped V1's built-in LSP tools—leaving Serena as the clean local LSP MCP drop-in for OpenCode 2, Claude Code (v2.1.354), and Codex CLI (v0.180.0)."
+  - "Context7 is instant, zero-LSP hosted HTTP (or stdio) and helps on every repo size, costing 1,138 o200k tokens for 2 tools in our live benchmark (though Claude Code's deferred tool search avoids paying upfront, and 14 of 20 major docs sites also return free Markdown via Accept: text/markdown)."
   - "Serena runs 100% locally over stdio (Python 3.11–3.14 + uv) across 40+ languages so source code never leaves your machine, but built-in grep/file reads are usually faster on small repositories under ~20k lines."
   - "Watch the licensing split: Serena v2.0+ (October 2026) relicensed from MIT to GPL-3.0-or-later (SolidLSP remains MIT), while Context7's client/CLI is MIT over Upstash's private crawl and API backend."
-  - "Inside Claude Code or Cursor, always start Serena with --context claude-code (or ide) so it disables redundant file/shell tools and saves prompt tokens."
+  - "Inside Claude Code, Codex, or Cursor, always start Serena with --context claude-code (or ide/codex) so it disables redundant file/shell tools and saves prompt tokens."
 faq:
   - q: "Does Serena replace Context7, or should I use both?"
     a: "Neither replaces the other — on medium-to-large codebases, most developers run both together. Serena only understands symbols inside your own local repository (and free LSP find_declaration rarely reaches external packages); Context7 only fetches documentation for third-party frameworks and SDKs (and knows nothing about your uncommitted code)."
@@ -52,7 +54,7 @@ Developers routinely search **"Serena vs Context7"** because both sit near the t
 
 Running Serena will never stop an agent from inventing a removed Next.js 16 or Stripe SDK parameter; running Context7 will never tell an agent every file in your monorepo that calls `calculateTax()`. Understanding that boundary makes the decision obvious — install **Context7** everywhere, and layer **Serena** on top once your repository outgrows text grep.
 
-## Where each project stands in December 2026
+## Where each project stands entering 2027 (checked Dec 31, 2026)
 
 | Dimension | [Serena](/tools/serena) | [Context7](/tools/context7) |
 | --- | --- | --- |
@@ -97,7 +99,7 @@ claude mcp add --scope user serena -- \
 ```
 
 Key capabilities and trade-offs:
-- **Host-aware `--context` flag:** Passing `--context claude-code` (or `ide`/`codex`) turns off Serena's redundant file-read and shell tools so they do not compete with your harness's native tools.
+- **Host-aware `--context` flag & OpenCode 2 pairing:** Passing `--context claude-code` (or `ide`/`codex`) turns off Serena's redundant file-read and shell tools so they do not compete with your harness's native tools. Because **[OpenCode 2](/tools/opencode) (`v2.6.7`) dropped V1's built-in LSP tools**, Serena is now also the standard local LSP companion for OpenCode 2 on large repositories.
 - **Two interfaces:** Classic multi-tool symbol mode, or v2's `serena_repl` (in beta as of December 2026), which collapses multi-step symbol queries into a single Python-execution MCP tool.
 - **License & setup caveats:** Serena v2.0+ relicensed from MIT to **GPL-3.0-or-later** (fine for local developer use, needs legal review before bundling/redistributing; SolidLSP stays MIT). Large repositories benefit from `serena project index` ahead of time and `export MCP_TIMEOUT=60000`. Note also that `serena_repl` is steering rather than a security sandbox, optional `serena-hooks` remain alpha as of December 2026, and Serena warns against installing via third-party MCP marketplaces due to stale commands.
 

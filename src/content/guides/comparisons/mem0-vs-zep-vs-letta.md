@@ -1,22 +1,22 @@
 ---
-title: "Mem0 vs Zep vs Letta: Agent Memory Compared (2026)"
-description: "Mem0 vs Zep vs Letta: a memory API, a temporal context graph, and an agent that owns its memory. Integration code, hosting, and licences for each."
+title: "Mem0 vs Zep vs Letta: Agent Memory Compared (2027)"
+description: "Mem0 vs Zep vs Letta for 2027: a memory API, a temporal context graph (Graphiti), and an agent runtime owning MemFS git files—plus cache & ACL caveats."
 author: "Imtiaz Rayhan"
 date: 2026-06-11
-updated: 2026-11-27
-reviewed: 2026-11-27
+updated: "2026-12-31"
+reviewed: "2026-12-31"
 color: "green"
 topics: ["ai-agents-systems"]
 audience: ["developers"]
 tags: ["memory", "agents", "comparison", "mem0", "zep", "letta"]
 featured: false
-summary: "Mem0 is a memory API: call add() and search() from the agent you already have. Zep builds a temporal graph per user and returns a context block of facts with validity dates; its open-source engine is Graphiti. Letta is not a layer at all: you adopt its agent harness, and the agent edits its own git-versioned memory files."
+summary: "Updated Dec 31, 2026 for 2027: Mem0 is a two-call memory API you add to any agent; Zep builds a temporal graph per user returning validity-dated facts (Apache-2.0 Graphiti underneath); Letta is an agent harness and TypeScript SDK where the agent edits its own git-backed MemFS files. Inject retrieved memories at the prompt tail to protect 2027 KV caches."
 keyTakeaways:
-  - "Mem0 is the smallest integration: add() extracts facts from messages and search() returns them ranked; it ships as a Python or JS library, a self-hosted server, and a managed platform."
+  - "Mem0 is the smallest integration: add() extracts facts from messages and search() returns them ranked; it ships as a Python or JS library, a self-hosted server, an MCP server, and a managed platform."
   - "Zep stores each user's history as a temporal graph and returns a context block whose facts carry valid-from and valid-to dates, so it can answer what was true at a given time."
-  - "Zep the product is cloud or bring-your-own-cloud only. The self-hostable part is Graphiti (Apache-2.0), which needs your own graph database and an LLM for extraction."
-  - "Letta changed shape in 2026: the old Python API server is retired, and Letta is now the Letta Code harness plus a TypeScript Agent SDK. Memory lives in MemFS, a git repository the agent edits."
-  - "The choice follows from one question: are you adding memory to an agent you have (Mem0, Zep), or choosing the agent runtime itself (Letta)?"
+  - "Zep the product is cloud or bring-your-own-cloud only (Zep Community Edition retired April 2025). The self-hostable engine is Apache-2.0 Graphiti, needing your own graph database and extraction LLM."
+  - "Letta changed shape in 2026: the old Python V1 API server is retired, and Letta is now the Letta Code harness plus the TypeScript @letta-ai/letta-agent-sdk with git-versioned MemFS memory."
+  - "Entering 2027, memory injection affects both cost and security: append dynamic retrieved memories to the trailing user turn rather than mutating byte-0 system prompts (which busts prompt caches and reasoning-block binding on Claude 5.6 and GPT-6.3 Astra), and isolate memories strictly per human user."
 faq:
   - q: "Which agent memory tool should I start with?"
     a: "If you have a working agent and want it to remember users across sessions, start with Mem0: two calls and no schema. Move to Zep when answers depend on how facts changed over time or on business data beyond chat. Consider Letta only if you are also choosing the agent runtime, because its memory cannot be attached to an agent built elsewhere."
@@ -59,9 +59,9 @@ Mem0, Zep, and Letta are three different answers to where an agent's long-term m
 - **You need to know when a fact was true, or to mix chat with business data** → **[Zep](/tools/zep)**, or self-hosted Graphiti if it must run on your infrastructure.
 - **You want an agent that manages its own memory and you are willing to adopt its runtime** → **[Letta](/tools/letta)**.
 
-## The facts side by side
+## The facts side by side (2027 — baseline checked late 2026)
 
-Versions, stars, and plan structures were checked on November 27, 2026.
+SDK versions and GitHub star baselines were checked November 27, 2026 and reviewed December 31, 2026 for 2027.
 
 | | [Mem0](/tools/mem0) | [Zep](/tools/zep) | [Letta](/tools/letta) |
 | --- | --- | --- | --- |
@@ -198,5 +198,6 @@ Skip the feature lists and answer these in order.
 3. **Must everything run on your infrastructure?** Mem0's library and server self-host with a vector store. Graphiti self-hosts but needs a graph database and leaves you to build the service layer. Letta's local backend and App Server self-host fully.
 4. **What gets metered?** Mem0 limits add and retrieval requests. Zep charges for ingestion by episode size and does not meter retrieval. Letta charges for model usage through credits unless you bring your own keys. A chatty app with rare lookups and a quiet app with constant lookups land in different places.
 5. **Who should decide what is worth remembering?** A pipeline you can evaluate (Mem0, Zep), or the agent (Letta).
+6. **Protect prompt caches and tenant boundaries.** Even with 1M context windows across Claude 5.6, GPT-6.3 Astra, and Gemini Helium, injecting changing memory snippets into byte 0 of your system prompt destroys KV-cache hit rates (see [prompt caching and KV-cache engineering](/guides/advanced/prompt-caching-kv-cache-agent-loops))—append dynamic retrieved memories to the trailing user message or load them via tool calls, and scope every memory store strictly to the authenticated human user so retrieved private documents never leak across teammates.
 
 Exact plan prices are on each tool page. For the concepts underneath all three, such as working versus long-term memory and where retrieval fits, see [Agent Memory Architecture](/guides/concepts/agent-memory-architecture); for graph-based retrieval more generally, see [Graph RAG](/guides/concepts/graph-rag).

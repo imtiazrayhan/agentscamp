@@ -1,24 +1,26 @@
 ---
-title: "Claude Code for Designers: Prototype in Code Without Becoming an Engineer"
-description: "Why a designer opens a terminal agent, how to set it up safely, connecting Figma, a CLAUDE.md for a design-system repo, and three workflows with prompts."
+title: "Claude Code for Designers (2027): Prototype in Code Without Becoming an Engineer"
+description: "Why designers open Claude Code in 2027: safe setup, /design and /design-sync, Figma MCP, a design-system CLAUDE.md, and three workflows with prompts."
 author: "Imtiaz Rayhan"
 date: 2026-09-10
+updated: "2026-12-31"
+reviewed: "2026-12-31"
 color: "green"
 depth: standard
 topics: ["ai-at-work", "multimodal-ai", "coding-languages"]
 audience: ["designers"]
 tags: ["claude-code", "designers", "design-system", "figma", "design-tokens", "prototyping"]
 featured: false
-seoTitle: "Claude Code for Designers: Prototype in Code (2026)"
-seoDescription: "A designer's setup for Claude Code: permissions in plain language, the Figma MCP server, a CLAUDE.md for a design-system repo, and three workflows with prompts."
-keywords: ["claude code for designers", "design system claude code", "figma mcp claude code", "design tokens claude", "prototype in code"]
-summary: "Claude Code reads and edits the files in a folder you point it at and runs commands from plain-English instructions. Designers open it for four jobs: live prototypes in the real stack, token and component work in the repo, critique against the built product rather than a mockup, and specs engineers can act on. Setup, Figma, a CLAUDE.md, and three workflows."
+seoTitle: "Claude Code for Designers: Prototype in Code (2027)"
+seoDescription: "A 2027 designer's setup for Claude Code: /design and /design-sync, Figma MCP server, safe permissions, a design-system CLAUDE.md, and three workflows."
+keywords: ["claude code for designers", "claude code designers 2027", "design system claude code", "figma mcp claude code", "design tokens claude", "prototype in code"]
+summary: "Updated Dec 31, 2026 for 2027: Claude Code reads and edits repo files and runs /design directly alongside unified Claude Design. Designers use it for live prototypes in the real stack, token and component cleanup, critique against the built product, and code-grounded specs—now with 1M context on Claude 5.6 and Figma MCP."
 keyTakeaways:
-  - "Claude Code works inside one folder, and that folder bounds what it can read or change. Start it in a design-system or web repo, never your home directory."
-  - "It asks before edits and most commands in manual mode. Read the proposed diff before approving; that habit is the whole safety model."
-  - "The Figma MCP server hands the agent the node tree, variants, and design tokens instead of pixels, which is why it beats pasting a screenshot."
-  - "A CLAUDE.md at the repo root is your standing brief: where components live, which token file is canonical, and the rule that nothing new is invented."
-  - "Three workflows cover most of it: screenshot to component, critique a built screen, and write the spec an engineer can implement without a meeting."
+  - "Claude Code works inside one folder, bounding what it can read or change. Start it in a design-system or web repo, never your home directory, and keep Claude Code updated to v2.1.345+ ahead of Anthropic's Feb 16, 2027 auto-mode safety update."
+  - "Since Anthropic folded standalone claude.ai/design into unified Claude chat and /design in Claude Code on Dec 14, 2026, Claude Code sits directly on both sides of the canvas-to-repo loop."
+  - "The official remote Figma MCP server (https://mcp.figma.com/mcp) hands the agent the node tree, variants, and design tokens instead of pixels, and works across all seats and plans."
+  - "A CLAUDE.md at the repo root is your standing brief: where components live, which token file is canonical, and the rule that no new color or spacing value is invented."
+  - "Three workflows cover most of it: screenshot or Figma node to real component, critique a built screen, and generate an implementation spec straight from the code."
 sources:
   - title: "Claude Code overview"
     url: "https://code.claude.com/docs/en/overview"
@@ -64,9 +66,9 @@ If none of those describe your week, stay on the canvas. Our [Claude Design guid
 
 ## Setup, in plain language
 
-Two routes: the desktop app, where you download it, sign in, and click the **Code** tab, or the terminal, where one install line is followed by typing `claude` inside a folder. Both need a paid subscription. The current install commands live in [Installing Claude Code](/guides/getting-started/installing-claude-code) and this guide will not repeat them.
+Two routes: the desktop app, where you download it, sign in, and click the **Code** tab, or the terminal, where one install line is followed by typing `claude` inside a folder. Both need a paid subscription (Pro, Max, Ultra, Team, or Enterprise). The current install commands live in [Installing Claude Code](/guides/getting-started/installing-claude-code) and this guide will not repeat them.
 
-Two things matter more than the commands. First, you start Claude Code *inside a folder*, and that folder is the boundary of what it can see and change. Make it a repo: your design-system package, the marketing site, the web app. Never your home directory, never Desktop. Second, in manual mode it asks before every file edit and most commands, and the whole safety model is that you read the proposal before pressing Enter. The permission tiers, what the automatic modes actually allow, and the deny rules that hold regardless of what Claude decides are explained in plain language in the founders pillar, [Claude Code for Non-Developers](/guides/founders/claude-code-for-non-developers). Read that section before you turn anything off.
+Three things matter more than the commands entering 2027 (checked December 31, 2026). First, you start Claude Code *inside a folder*, and that folder is the boundary of what it can see and change—make it your design-system package, marketing site, or web app, never your home directory or Desktop. Second, in manual mode it asks before every file edit and most commands (and Claude Code `v2.1.354` added `sandbox.filesystem.ask` plus 1M-token context on **Claude Opus 5.6 and Sonnet 5.6**, which helps large component libraries fit without truncation). Third, if you use auto mode, keep Claude Code updated to `v2.1.345+` ahead of Anthropic's **February 16, 2027** deadline requiring server-side safety checks. Permission tiers, auto mode, and hard deny rules are explained in plain language in [Claude Code for Non-Developers](/guides/founders/claude-code-for-non-developers). Read that section before turning off manual confirmations.
 
 > [!TIP]
 > Ask Claude to run `git init` on day one if the folder is not already a repository, and to commit after every task. Every change becomes reversible, and you get a readable history of what you did.
@@ -149,7 +151,7 @@ to docs/specs/modal.md and link the Storybook story.
 
 Your changes are a proposal. Open them as a branch and a pull request, and say which parts you are confident about and which are questions. Before that, the [design-systems-librarian](/agents/design/design-systems-librarian) agent is worth one pass: it answers whether a component already exists, whether your variant duplicates one, and what breaks if a token changes.
 
-The other direction matters too. When a design starts on the canvas, `/design-sync` uploads your repo's React design system to Claude Design so what it produces uses your real components, and a finished design comes back as a handoff bundle you pass to Claude Code with a single instruction. Keeping both sides in step over time is [Maintain a Design System with Claude Code](/guides/design/maintain-a-design-system-with-claude-code).
+The other direction matters even more entering 2027. After Anthropic retired the standalone `claude.ai/design` site on December 14, 2026 and folded Claude Design directly into unified Claude chat and `/design` in Claude Code, the round-trip is tighter than ever: `/design-sync` uploads your repo's React design system so Claude Design builds with your real components, `/design` drafts artboards right from your coding session, and any finished prototype comes back as a handoff bundle you pass to Claude Code with one instruction. Keeping both sides in step over time is [Maintain a Design System with Claude Code](/guides/design/maintain-a-design-system-with-claude-code).
 
 ## Where to go next
 

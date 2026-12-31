@@ -1,23 +1,23 @@
 ---
-title: "Claude Skills vs Custom GPTs: Different Answers to Reuse"
-description: "Standard Custom GPTs retired on December 11, 2026 in favor of skill-backed plugins. How Claude Skills compare, what still works until Feb 2027, and how to migrate."
+title: "Claude Skills vs Custom GPTs (2027): Post-Retirement Guide"
+description: "Custom GPTs retired Dec 11, 2026 into skill-backed plugins. Entering 2027, see how Claude Skills compare, what stays live until Feb 28, and how to migrate."
 author: "Imtiaz Rayhan"
 date: 2026-07-18
-updated: 2026-12-15
-reviewed: 2026-12-15
+updated: "2026-12-31"
+reviewed: "2026-12-31"
 color: "purple"
 topics: ["workflow-prompting", "ai-agents-systems"]
 tags: ["skills", "custom-gpts", "comparison", "chatgpt", "claude"]
 featured: false
-seoTitle: "Claude Skills vs Custom GPTs (After the Dec 2026 Retirement)"
-seoDescription: "Standard Custom GPTs retired Dec 11, 2026 into plugins built on skills. Compare Claude Skills vs ChatGPT plugins/skills on portability, sync, and API access."
-keywords: ["claude skills vs custom gpts", "claude skills vs gpts", "custom gpt alternative", "agent skills vs gpts", "custom gpts retiring"]
-summary: "Standard Custom GPTs retired on December 11, 2026 (with only FedRAMP and approved Enterprise deferrals open until February 28, 2027), migrating instructions into plugins built on the open SKILL.md standard. Write reusable workflows once as a SKILL.md folder to run cleanly across Claude and ChatGPT."
+seoTitle: "Claude Skills vs Custom GPTs (2027): Post-Retirement Guide"
+seoDescription: "Custom GPTs retired Dec 11, 2026 into skill-backed plugins. Compare Claude Skills vs ChatGPT plugins/skills for 2027 on portability, MCP Skills, and APIs."
+keywords: ["claude skills vs custom gpts", "claude skills vs gpts", "custom gpt alternative 2027", "agent skills vs gpts", "custom gpts retired"]
+summary: "Updated Dec 31, 2026 for 2027: Custom GPTs retired Dec 11, 2026 (Enterprise/FedRAMP deferrals close Feb 28, 2027), migrating into skill-backed ChatGPT plugins. Meanwhile Anthropic shipped GA MCP Server Skills (default-on Team/Ent Jan 21, 2027) and Agent Plugins 1.1 unified portable hooks across Codex, Copilot, Antigravity, Grok Build, and Kiro. Write workflows once in SKILL.md."
 keyTakeaways:
   - "Standard Custom GPTs retired on December 11, 2026 and their pages went dark; only FedRAMP workspaces and Enterprise orgs with approved deferrals retain access until February 28, 2027."
-  - "Both platforms converged on the exact same open file format: a folder containing SKILL.md (name + trigger description + Markdown instructions) plus reference files."
+  - "Both platforms converged on the exact same open file format: a folder containing SKILL.md (name + trigger description + Markdown instructions) plus reference files—and Dec 17's Agent Plugins 1.1 began standardizing portable hooks.json across Codex, Copilot, Antigravity, Grok Build, and Kiro."
   - "OpenAI's migration converts GPT instructions into a skill inside a private plugin and copies knowledge files—but custom actions do NOT migrate (you must rebuild them as connected apps or MCP servers)."
-  - "Unlike Custom GPTs, Claude Skills work across claude.ai, Claude Code (with one-way downward sync from claude.ai in v2.1.273+), and the GA /v1/skills Messages API."
+  - "Claude Skills span claude.ai, Claude Code (with one-way downward sync from claude.ai), the GA /v1/skills Messages API, and newly GA MCP Server Skills (default-on for Team and Enterprise January 21, 2027)."
   - "The one thing Skills still do not replicate is the old public GPT Store link page—skills solve repeatable team reuse, not one-click consumer discovery."
 faq:
   - q: "Are Custom GPTs discontinued?"
@@ -113,19 +113,19 @@ description: Drafts the weekly customer changelog from rough PR notes. Use when 
 
 Notice the crucial author trap when porting: a GPT's description was human marketing blurb; a skill's YAML `description` is **the routing trigger**. Leave out the user phrases that signal when the skill applies and the assistant silently ignores it.
 
-## Side-by-side comparison (December 2026)
+## Side-by-side comparison entering 2027 (checked Dec 31, 2026)
 
 | Dimension | Claude Skills | Custom GPTs (Retired) | ChatGPT Plugins & Skills (Replacement) |
 | --- | --- | --- | --- |
-| Status | Active GA | **Retired Dec 11, 2026** (FedRAMP/deferred Ent until Feb 28, 2027) | Active replacement |
+| Status | Active GA (+ MCP Server Skills GA; default-on Team/Ent Jan 21, 2027) | **Retired Dec 11, 2026** (FedRAMP/deferred Ent until Feb 28, 2027) | Active replacement (+ Agent Plugins 1.1 portable `hooks.json`) |
 | Unit format | Plain-text folder (`SKILL.md` + files/scripts) | Hosted web form inside ChatGPT | Open `SKILL.md` standard bundled inside plugins |
 | Where it runs | [claude.ai](/tools/claude), [Claude Code](/tools/claude-code), Claude `/v1/skills` API | [ChatGPT](/tools/chatgpt) UI only | ChatGPT & Codex CLI |
 | Composition | Multiple skills load in one chat automatically | One GPT per conversation | Multiple skills & connected apps per chat |
 | External API calls | Bundled scripts + MCP servers / connectors | Custom actions (broken on migration) | Connected apps or custom MCP servers |
-| Sync & distribution | One-way `claude.ai` → Cowork / Claude Code (`v2.1.273+`); API workspace isolated; ZIP/git/Team library | Link & legacy GPT Store (now dark) | Private by default on migration; plugin directory |
+| Sync & distribution | One-way `claude.ai` → Cowork / Claude Code (`v2.1.273+`); API workspace isolated; ZIP/git/Team library/MCP Skills | Link & legacy GPT Store (now dark) | Private by default on migration; plugin directory |
 | API access | Yes (`POST /v1/skills`, offline container) | Never existed | Codex / API workflows separately |
 
-Unlike older documentation notes, `claude.ai` skills **do** now sync one-way downward into Cowork and Claude Code (`v2.1.273+`, saved under `~/.claude/skills/synced/`), while local `.claude/skills/` never push back up and the `/v1/skills` API remains a separate workspace store. Keep git as your single source of truth.
+Unlike older documentation notes, `claude.ai` skills **do** now sync one-way downward into Cowork and Claude Code (`v2.1.273+`, saved under `~/.claude/skills/synced/`), and Anthropic promoted **MCP Server Skills** to GA in late December 2026 (switching to default-on for Team and Enterprise workspaces on **January 21, 2027**—audit third-party MCP servers before enabling). Local `.claude/skills/` still do not push back up to `claude.ai`, and the `/v1/skills` API remains a separate workspace store. Keep git as your single source of truth. Meanwhile, on the OpenAI/cross-agent side, December 17's [Agent Plugins 1.1](/news/2026-12-17-agent-plugins-1-1-portable-hooks) extended plugin portability past `SKILL.md` to standardized `hooks.json` across Codex, GitHub Copilot, Antigravity, Grok Build, and Kiro (with Anthropic remaining on its native hooks schema).
 
 ## What OpenAI replaced Custom GPTs with
 

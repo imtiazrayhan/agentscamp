@@ -1,22 +1,23 @@
 ---
-title: "DeepEval vs RAGAS: LLM Evaluation Frameworks Compared (2026)"
-description: "DeepEval vs RAGAS with the same RAG test case written in both, a metric-by-metric mapping table, licences, versions, and when to run each. Checked Nov 2026."
+title: "DeepEval vs RAGAS: LLM Evaluation Frameworks Compared (2027)"
+description: "DeepEval vs RAGAS for 2027 with the same RAG test case in both, a metric-by-metric mapping table, licences, judge calibration, and when to run each."
 author: "Imtiaz Rayhan"
 date: 2026-06-11
-updated: 2026-11-27
-reviewed: 2026-11-27
+updated: "2026-12-31"
+reviewed: "2026-12-31"
 color: "green"
 topics: ["llm-evals"]
 audience: ["developers"]
 tags: ["comparison", "deepeval", "ragas", "evals", "versus"]
 featured: false
-summary: "Use DeepEval when you want evals that fail a build: it wraps metrics in pytest (or Vitest) tests with thresholds. Use Ragas when you want scores to study: its metrics are plain scorer objects you call on a sample. The four core RAG metrics exist in both, under slightly different names."
+summary: "Updated Dec 31, 2026 for 2027: use DeepEval when you want evals that fail a CI build via pytest or Vitest assertions; use Ragas when you want plain per-sample metric objects to study retrieval vs generation trade-offs. Both cover the four core RAG metrics—pair either with human-calibrated judges and deterministic checks."
 keyTakeaways:
-  - "DeepEval's unit is a test case asserted against metrics with a pass threshold, run with `deepeval test run`. Ragas's unit is a metric object you call with `ascore()` to get a number."
-  - "Faithfulness, answer relevancy, context precision and context recall exist in both; DeepEval prefixes the retrieval ones with \"Contextual\"."
+  - "DeepEval's unit is a test case asserted against metrics with a pass threshold, run with deepeval test run. Ragas's unit is a metric object you call with ascore() to get a number."
+  - "Faithfulness, answer relevancy, context precision and context recall exist in both; DeepEval prefixes the retrieval ones with 'Contextual'."
   - "Both are Apache-2.0 Python libraries. DeepEval also ships a TypeScript package that plugs into Vitest."
   - "Ragas is no longer RAG-only: its metric list includes tool-call accuracy, agent goal accuracy, SQL equivalence and non-LLM scores such as BLEU and ROUGE."
-  - "Ragas is mid-migration: metrics imported from `ragas.metrics.collections` are the current API, and the older pattern is marked legacy for removal in 1.0."
+  - "Ragas is mid-migration toward 1.0: metrics imported from ragas.metrics.collections are the current API, and the older pattern is marked legacy for removal."
+  - "Entering 2027, treat LLM-as-judge scores as relative signals calibrated against human labels—late-2026 audits showed uncalibrated judges miss silent logic failures, and always-on thinking models should be pinned to low/medium effort when used as evaluators."
 faq:
   - q: "Can DeepEval replace RAGAS for RAG evaluation?"
     a: "For a CI gate, yes. DeepEval has its own faithfulness, answer relevancy, contextual precision, contextual recall and contextual relevancy metrics, so you do not need Ragas installed to score a RAG pipeline. Ragas still has metrics DeepEval's RAG set does not name, such as noise sensitivity and context entities recall, and non-LLM variants that score retrieval without a judge model."
@@ -64,15 +65,15 @@ sources:
 - **Your team writes TypeScript**: DeepEval, which has a Vitest integration.
 - **You are shipping a RAG product**: many teams use Ragas while tuning, then put the metrics they settled on behind a DeepEval gate. One library is also fine.
 
-## At a glance
+## At a glance (2027 — baseline checked Nov–Dec 2026)
 
 | | [DeepEval](/tools/deepeval) | [Ragas](/tools/ragas) |
 | --- | --- | --- |
 | Maintainer | Confident AI | Vibrant Labs |
 | Licence | Apache-2.0 | Apache-2.0 |
-| Latest PyPI release | 4.3.6 (November 25, 2026) | 0.4.4 (November 14, 2026) |
+| Baseline PyPI release (Nov 2026) | `4.3.6` (Nov 25, 2026; rapid minor cadence) | `0.4.4` (Nov 14, 2026; pre-1.0) |
 | Python requirement | 3.10+ | 3.9+ |
-| GitHub stars (November 2026) | About 19,700 | About 16,400 |
+| GitHub stars (Nov 2026 baseline) | About 19,700 | About 16,400 |
 | Languages | Python (pytest), TypeScript (Vitest) | Python |
 | Core unit | `LLMTestCase` + metrics + `assert_test()` | Metric object + `ascore()` / `score()` |
 | Pass/fail | Built in: each metric has a `threshold` | You compare the returned value yourself |
@@ -186,7 +187,7 @@ Two things worth knowing from the Ragas docs. Answer relevancy is not a pure jud
 - Still pre-1.0 by version number, so minor releases can change behaviour.
 - Python only.
 
-Both share the limits of any judge-based metric: scores vary between runs, depend on the judge model, and cost a model call or several per sample. Treat them as relative signals. Fix the judge model, spot-check a sample against human labels before trusting a threshold, and compare runs only with earlier runs of the same setup.
+Both share the limits of any judge-based metric: scores vary between runs, depend on the judge model, and cost a model call or several per sample (entering 2027, route high-volume judge passes to fast budget/Flash or decision-tier models—and pin `reasoning_effort` below `max` if using always-on thinking models like Claude 5.6 or Mistral 5 so CI eval bills do not spike). Late-2026 production audits also confirmed that uncalibrated LLM judges miss subtle logic errors and can drift—always pair LLM metrics with deterministic assertions, calibrate thresholds against human-labeled golden sets, and compare runs only against earlier runs of the exact same judge setup.
 
 ## How to choose
 

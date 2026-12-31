@@ -1,18 +1,19 @@
 ---
-title: "Playwright MCP vs Chrome DevTools MCP (2026): Which Browser MCP Should You Connect?"
-description: "Microsoft Playwright MCP vs Google Chrome DevTools MCP compared on live schema token cost (3,940 vs 6,924 tokens), E2E testing, debugging, flags, and pairing both."
-seoTitle: "Playwright MCP vs Chrome DevTools MCP (2026): Which Browser MCP?"
-seoDescription: "Playwright MCP vs Chrome DevTools MCP compared on live token cost (3,940 vs 6,924 tokens), E2E testing, debugging, Lighthouse, flags, and running both."
+title: "Playwright MCP vs Chrome DevTools MCP (2027): Which Browser MCP Should You Connect?"
+description: "Microsoft Playwright MCP vs Google Chrome DevTools MCP for 2027 on live schema token cost (3,940 vs 6,924 tokens), E2E testing, debugging, flags, and pairing."
+seoTitle: "Playwright MCP vs Chrome DevTools MCP (2027): Which Browser MCP?"
+seoDescription: "Playwright MCP vs Chrome DevTools MCP for 2027: live token cost (3,940 vs 6,924 tokens), E2E testing, debugging, Lighthouse, --slim flags, and running both."
 author: "Imtiaz Rayhan"
 date: "2026-12-14"
-reviewed: "2026-12-14"
+updated: "2026-12-31"
+reviewed: "2026-12-31"
 color: "green"
 depth: standard
 topics: ["mcp", "review-qa", "ai-agents-systems"]
 audience: ["developers", "ai-engineers"]
 tags: ["comparison", "versus", "mcp", "browser-automation", "testing", "debugging"]
-keywords: ["playwright mcp vs chrome devtools mcp", "chrome devtools mcp vs playwright mcp", "browser mcp comparison", "playwright mcp token overhead", "chrome devtools mcp slim"]
-summary: "Playwright MCP (Microsoft, 25 tools, 3,940 tokens) wins cross-browser E2E automation across Chromium, Firefox, and WebKit via accessibility trees. Chrome DevTools MCP (Google, 33 tools, 6,924 tokens) wins live Chrome debugging: console stacks, network waterfalls, CSS, Lighthouse, CrUX traces, and 14 heap-leak tools. Pair Playwright with DevTools --slim to stay under budget."
+keywords: ["playwright mcp vs chrome devtools mcp", "chrome devtools mcp vs playwright mcp", "browser mcp comparison 2027", "playwright mcp token overhead", "chrome devtools mcp slim"]
+summary: "Updated Dec 31, 2026 for 2027: Playwright MCP (Microsoft, 25 tools, 3,940 tokens) wins cross-browser E2E automation across Chromium, Firefox, and WebKit via accessibility trees. Chrome DevTools MCP (Google, 33 tools, 6,924 tokens) wins live Chrome debugging (console, CSS, Lighthouse, CrUX, heap tools). Pair Playwright with DevTools --slim or deferred tool search to curb token cost."
 keyTakeaways:
   - "Playwright MCP (Microsoft) is the browser automator: cross-browser (Chromium, Firefox, WebKit), deterministic accessibility-tree snapshots with no vision model required, and modular --caps opt-ins."
   - "Chrome DevTools MCP (Google) is the Chrome runtime debugger: Chrome-only, exposing 63 tools across 13 categories including source-mapped console stacks, computed CSS, Lighthouse audits, CrUX-backed performance traces, and 14 heap-snapshot memory-leak tools."
@@ -52,7 +53,7 @@ If you are connecting a real browser to [Claude Code](/tools/claude-code), [Curs
 
 The clean split: **Playwright MCP is the cross-browser automator** (built around Playwright's accessibility tree for Chromium, Firefox, and WebKit at `3,940` `o200k` tokens), while **Chrome DevTools MCP is the deep Chrome debugger** (built on Puppeteer + Chrome DevTools Protocol for Lighthouse audits, Core Web Vitals/CrUX traces, computed CSS, and 14 heap-snapshot leak tools at `6,924` `o200k` tokens).
 
-## Where each project stands in December 2026
+## Where each project stands entering 2027 (checked Dec 31, 2026)
 
 | Dimension | [Playwright MCP](/tools/playwright-mcp) | [Chrome DevTools MCP](/tools/chrome-devtools-mcp) |
 | --- | --- | --- |
@@ -141,7 +142,7 @@ In our live November 25, 2026 [MCP Server Token Overhead Benchmark](/guides/mcp/
 | **Tokens / tool** | 158 | 210 | 187 |
 | **Heaviest single tools** | `browser_take_screenshot` (327), `browser_emulate_media` (254), `browser_find` (250) | `emulate` (577), `get_css_styles` (459), `set_logpoints` (449), `evaluate_script` (431) | — |
 
-The takeaway is straightforward: **do not leave both servers mounted at full default settings in every project.** Chrome DevTools MCP alone is **1.76x heavier** (+2,984 tokens) than Playwright MCP, and its `emulate` tool (577 tokens) was the #5 heaviest individual tool across all 183 tools we measured.
+The takeaway is straightforward: **do not leave both servers mounted at full default settings in clients that load every tool schema upfront.** Chrome DevTools MCP alone is **1.76x heavier** (+2,984 tokens) than Playwright MCP, and its `emulate` tool (577 tokens) was the #5 heaviest individual tool across all 183 tools we measured. (Harnesses with deferred MCP tool search, such as current Claude Code builds, avoid paying the full upfront schema tax until a browser tool is queried—yet trimming via `--slim` or `--category-memory=false` still protects clients without deferred loading and keeps tool selection sharper.)
 
 ## Which one should you use?
 
@@ -164,8 +165,8 @@ Many frontend teams legitimately need both: **Playwright MCP** to reproduce and 
 
 ## Also consider
 
-### Firecrawl or Jina Reader for scraping external pages
-If your goal is reading external documentation, pricing tables, or articles into Markdown rather than testing your own UI, driving either local browser burns turns and breaks on anti-bot checks. Use [Firecrawl](/tools/firecrawl) or [Jina Reader](/tools/jina-reader) instead (compared in [Best MCP Servers for Browser Automation, Scraping & E2E Testing](/guides/mcp/best-mcp-servers-for-browser-automation)).
+### Firecrawl, Jina Reader, or Exa Agent Browse for external pages
+If your goal is reading external documentation, pricing tables, or articles into Markdown rather than testing your own UI, driving either local browser burns turns and breaks on anti-bot checks. Try `Accept: text/markdown` on developer docs first, use [Firecrawl](/tools/firecrawl) or [Jina Reader](/tools/jina-reader) for extraction, or use December 2026's **[Exa](/tools/exa) Agent Browse** (`browse: true`) when research only occasionally needs to escalate to a live cloud browser (compared in [Best MCP Servers for Browser Automation, Scraping & E2E Testing](/guides/mcp/best-mcp-servers-for-browser-automation)).
 
 ### Stagehand, Browser Use, or Browserbase for production browser apps
 Playwright MCP and Chrome DevTools MCP are built to plug into a coding agent. If you are writing a standalone production browser-automation service in code, compare [Stagehand](/tools/stagehand), [Browser Use](/tools/browser-use), [Skyvern](/tools/skyvern), and [Browserbase](/tools/browserbase) in [Browser Agents Compared in 2027](/guides/comparisons/browser-agents-compared-2026).

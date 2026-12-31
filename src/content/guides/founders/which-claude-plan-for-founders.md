@@ -1,26 +1,26 @@
 ---
-title: "Which Claude Plan (and Model) Should a Founder Pay For?"
-description: "A decision guide by situation: solo pre-product, an MVP build with Claude Code, ops with Cowork, or a small team. Plan names and model choice, no prices."
+title: "Which Claude Plan (and Model) Should a Founder Pay For in 2027?"
+description: "A 2027 decision guide by situation: solo pre-product, MVP build with Claude Code, Cowork ops, bundled API credits, or a small team mixing seats."
 author: "Imtiaz Rayhan"
 date: 2026-09-10
-updated: 2026-11-27
-reviewed: 2026-11-27
+updated: "2026-12-31"
+reviewed: "2026-12-31"
 color: "green"
 depth: standard
 topics: ["ai-at-work", "workflow-prompting"]
 audience: ["founders"]
 tags: ["claude", "plans", "pricing", "founders", "claude-code", "cowork"]
 featured: false
-seoTitle: "Which Claude Plan Should a Founder Pay For? (2026)"
-seoDescription: "Pro, Max, Ultra, Team, or API credits: which Claude plan fits a solo founder, an MVP build, Cowork-driven ops, or a small team, and which model to pick."
-keywords: ["which claude plan", "claude plan for founders", "claude pro vs max", "claude team plan startup", "claude code plan"]
-summary: "Start on Pro: it includes Claude Code and Cowork and covers a solo founder who is mostly thinking and writing. Move to Max when an MVP build with Claude Code hits the five-hour session limit more than occasionally, and to Ultra (formerly Max 20x) when Claude Code runs most of the day. Go to Team when two people need shared billing. Put scheduled jobs on API credits."
+seoTitle: "Which Claude Plan Should a Founder Pay For? (2027)"
+seoDescription: "Pro, Max, Ultra, Team, or API credits in 2027: which Claude plan fits a solo founder, MVP build, Cowork ops, or small team, plus bundled API credit rules."
+keywords: ["which claude plan", "claude plan for founders 2027", "claude pro vs max", "claude team plan startup", "claude code plan"]
+summary: "Updated Dec 31, 2026 for 2027: Start on Pro ($20/mo) for Claude Code and unified Cowork. Move to Max ($100/mo, 5x Pro + $100/mo API credits) for daily MVP builds, or Ultra ($200/mo, 10x weekly, no 5-hour cap) for marathon sessions. Go to Team (2–150 mixable seats, up to $500/mo API pool) once two people need shared governance."
 keyTakeaways:
-  - "Every paid plan includes Claude Code and Cowork; the tiers differ in usage per five-hour session and per week, not in which surfaces you can open."
-  - "Usage is one pool: Anthropic says activity across claude.ai, Claude Code, and Claude Desktop counts against one limit, reset every five hours with a weekly cap."
-  - "Solo pre-product: Pro. Building an MVP with Claude Code: Max, then Ultra if limits keep hitting. Two or more people: Team, with Premium seats for heavy users."
-  - "Scheduled and automated jobs belong on API credits through the Claude Console, where you pay per use instead of against a session limit."
-  - "Pick the model per task: fastest for triage and bulk work, middle for most building and writing, top for hard questions. A bigger plan buys hours, not models, with Anthropic's plan-gated Fable model the one exception."
+  - "Every paid plan includes Claude Code, unified Cowork, Claude in Chrome, and Microsoft 365 add-ins; tiers differ in usage multipliers, five-hour caps, bundled API credits, and org governance."
+  - "Usage is one pool across claude.ai, Claude Code, and Claude Desktop—and always-on thinking in Sonnet 5.6 and Opus 5.6 means lowering effort on routine tasks protects your five-hour budget."
+  - "Bundled platform API credits change founder math: Max ($100/mo) beats monthly Pro once eligible API spend exceeds $80.01/mo, Ultra ($200/mo) ties Max at $200/mo, and Team pools up to $500/mo (excluding GitHub Action CI runs)."
+  - "Solo pre-product: Pro. Daily MVP build: Max, then Ultra when 5-hour caps stall you. Two or more people: Team with mixed Standard/Premium seats rather than all-Premium or premature Enterprise."
+  - "Pick the model per task: Haiku 5.5 for triage and bulk work, Sonnet 5.6 for daily building and writing, Opus 5.6 or plan-gated Fable 5.2 for hard architecture and financial models."
 sources:
   - title: "Use Claude Code with your Pro, Max, or Ultra plan"
     url: "https://support.claude.com/en/articles/11145838-use-claude-code-with-your-pro-max-or-ultra-plan"
@@ -39,13 +39,13 @@ sources:
     publisher: "Anthropic"
 faq:
   - q: "Does the free plan include Claude Code?"
-    a: "No. Anthropic's quickstart requires a Pro, Max, Ultra, Team, or Enterprise subscription, a Claude Console account with API credits, or access through a cloud provider. Skills and basic chat are available on Free, but the agent surfaces are not."
+    a: "No. Free now defaults to Claude Sonnet 5.6 and includes Skills, connectors, up to 5 Projects, and Claude Design, but Claude Code and unified Cowork require Pro, Max, Ultra, Team, Enterprise, or Console API credits."
   - q: "Should a solo founder start on Pro or Max?"
-    a: "Pro, unless you already know Claude Code will run for hours a day. Pro includes Claude Code and Cowork; the difference is how much usage you get per five-hour session. Max gives five times Pro's usage. Ultra, the plan formerly called Max 20x, gives ten times Pro's weekly usage and has no five-hour limit on verified accounts."
+    a: "Start on Pro unless you already spend $80+/month on eligible Claude Platform API calls (in which case Max's bundled $100/month API credit makes Max cheaper than monthly Pro + API) or run Claude Code for hours daily. Max gives 5x Pro usage; Ultra (formerly Max 20x) gives 10x Pro weekly usage, removes standard five-hour limits on verified accounts, and bundles $200/month in API credits."
   - q: "Is the Team plan worth it for a two-person startup?"
-    a: "It is worth it when you need shared billing and admin, or when one person needs a Premium seat for heavy Claude Code use while the other needs a Standard seat. The Team plan requires at least two members and applies usage limits per member, not to the team as a whole. Two Pro accounts are simpler if you do not need any of that."
+    a: "Yes when you want shared billing, shared Projects, SSO, corporate workspace governance (keeping work laptops off personal accounts), or mixed seats (one Premium for the builder, one Standard for GTM/ops). Team requires 2–150 seats, applies limits per member, and pools up to $500/month in platform API credits."
   - q: "Which Claude model should a founder use?"
-    a: "Match it to the task rather than the plan. Use the fastest, cheapest model for classification and bulk rewrites, the middle model for most building and writing, and the top model only for the hard question where quality matters more than speed. Our model guide covers the current lineup; your plan affects how much you can use, not which task each model suits."
+    a: "Match it to the task: Haiku 5.5 for classification and bulk rewrites, Sonnet 5.6 (lowering effort on mechanical edits) for daily building and writing, and Opus 5.6 or plan-gated Fable 5.2 for hard architecture or financial modeling. Your plan buys capacity, not smarter answers on the same prompt."
 related: ["guide:claude-code-for-non-developers", "guide:claude-plans-compared-2026", "guide:choosing-the-right-model", "guide:llm-api-pricing-2026", "guide:claude-for-founders", "tool:claude"]
 ---
 
@@ -57,42 +57,42 @@ Two facts from Anthropic's support docs shape everything below. First, usage is 
 
 What burns usage fastest is also documented: long conversations (especially ones that trigger automatic context management), tool-heavy work such as web search and connectors, larger models, and higher effort settings. Claude Code sessions over many files are the heaviest thing most founders do. If you hit a wall, the options are to wait for the reset, buy extra usage credits, or move the heavy work to the API.
 
-The plan tiers are multipliers on that pool. Pro is the base. Max "includes five times the Pro plan's usage every five hours and every week." Ultra, which was called Max 20x until Anthropic renamed it, "includes 10 times the Pro plan's usage every week and has no five-hour limit, for verified accounts." On Team, Standard seats get 1.25x Pro and Premium seats 6.25x Pro, with limits per member rather than shared. Those multipliers are the main difference between the tiers as of November 2026, and the dollar figures behind them are in [Claude plans compared (2027)](/guides/getting-started/claude-plans-compared-2026).
+The plan tiers are multipliers on that pool—plus bundled platform API credits that often pay for the upgrade on their own. Pro is the base. Max gives five times Pro's usage every five hours and every week, plus `$100/month` in eligible Claude Platform API credits. Ultra (formerly Max 20x) gives 10 times Pro's weekly usage, removes standard five-hour limits on verified accounts, and bundles `$200/month` in API credits. On Team (2–150 mixable seats), Standard seats get 1.25x Pro (`$20/mo` API credit accrual) and Premium seats get 6.25x Pro (`$100/mo` accrual), pooled up to a `$500/month` organization cap, with limits per member rather than shared. Checked December 31, 2026 for 2027, the exact prices, break-even calculator, and credit exclusions live in [Claude plans compared (2027)](/guides/getting-started/claude-plans-compared-2026).
 
 ## By situation
 
 ### Solo, pre-product, mostly thinking and writing
 
-**Pro.** You are using [claude.ai](/tools/claude) with Projects for the deck, the customer research, and the drafts, trying Claude Code on the [three starter tasks](/guides/founders/claude-code-for-non-developers), and running the occasional Cowork job over a folder. Pro includes all of it. Max is for people who keep hitting Pro's limits, which at this stage you will not.
+**Pro.** You are using [claude.ai](/tools/claude) with Projects for the deck, customer research, and drafts, trying Claude Code on the [three starter tasks](/guides/founders/claude-code-for-non-developers), and running occasional Cowork jobs. Pro includes every surface. Unless you already spend `$80+/month` on eligible platform API calls (where Max's `$100` API credit makes Max cheaper than monthly Pro + API), wait until clean sessions actually hit five-hour limits twice a week before upgrading—and ignore temporary holiday promos (like Anthropic's 2x window through January 3, 2027) when sizing steady-state usage.
 
 ### Building an MVP with Claude Code
 
-**Max, then Ultra if you keep hitting the ceiling.** A real build is different: a Claude Code session that reads a codebase, edits a dozen files, runs the app, and iterates on your feedback is the most usage-intensive thing on the list, and a founder building daily hits the Pro session limit early and often. Max multiplies Pro's session and weekly allowance by five. Ultra goes to ten times Pro's weekly usage and removes the five-hour limit on verified accounts, which is what matters when sessions run back to back. Start on Max and let the reset warnings tell you whether you need Ultra. The build workflow itself is in [Build an MVP with Claude Code](/guides/founders/build-an-mvp-with-claude-code).
+**Max, then Ultra if five-hour ceilings interrupt sprints.** A real build is different: reading a repo, editing files, running tests, and iterating is the heaviest workload a founder runs—especially after December 2026's **Sonnet 5.6** launch, which keeps adaptive thinking always on and runs roughly **10% higher per rollout** at default effort in Claude Code because it invokes more tools. Clear threads between features (`/clear`), trim unused MCP servers, and lower `effort` on boilerplate edits first. If clean daily builds still hit Pro's five-hour wall, **Max** gives 5x headroom; **Ultra** removes standard five-hour caps on verified accounts so back-to-back sessions never stall. The build workflow is in [Build an MVP with Claude Code](/guides/founders/build-an-mvp-with-claude-code).
 
 ### Running ops with Cowork
 
-**Pro, or Max if the runs are daily and large.** Cowork jobs, such as summarizing a folder of contracts, producing a weekly report from exports, or filling in a system through the built-in browser, are usually shorter and more bounded than a coding session. Pro covers a few per day. If you have scheduled runs firing every morning across large folders, the weekly limit is what you will feel, and Max buys the headroom. The surface itself is covered in [Claude for Founders: Which Claude Product for Which Job](/guides/founders/claude-for-founders).
+**Pro, or Max if runs are daily and large.** Unified Cowork tasks—summarizing a folder of contracts, producing a weekly report from exports, or filling in a system through the built-in browser—are usually shorter and more bounded than coding sessions. Pro covers a few per day; daily scheduled runs over large folders push you toward Max's weekly headroom. The surface map is in [Claude for Founders: Which Claude Product for Which Job](/guides/founders/claude-for-founders).
 
 ### A small team
 
-**Team, with Premium seats for the heavy users.** Once two or more people need Claude, the Team plan gives you one bill, admin controls, and per-member limits so nobody's marathon drains a colleague. It requires at least two members. The seat split matters: give a Premium seat (6.25x Pro) to whoever runs Claude Code most of the day, and Standard seats (1.25x Pro) to everyone using it for writing and chat. Both seat types include Claude Code and Cowork. If all you want is two accounts and no shared admin, two Pro subscriptions are simpler.
+**Team, with mixed Standard and Premium seats.** Once two or more people need Claude, Team (2–150 seats) gives you one bill, SSO, shared Projects, admin controls, commercial workspace governance (important on company laptops, since managed Team/Enterprise accounts were excluded from Anthropic's December 2026 consumer desktop fraud-check test), and per-member limits so one marathon does not drain a co-founder. Mix seats deliberately: give Premium (6.25x Pro) to whoever runs Claude Code daily and Standard (1.25x Pro) to ops or GTM teammates. Also avoid assuming Enterprise is cheaper for a growing startup—usage-based self-serve Enterprise starts at 20 seats with `$0` bundled API credits and costs far more than mixed Team for daily coding teams.
 
 ### Anything scheduled or automated
 
-**API credits, through the Claude Console.** A nightly data job, a Claude Code routine that triages support tickets, an agent you built to run unattended: these should not compete with your own session limit. Claude Code logs into a Console account with prepaid credits, and you pay per token used rather than against a five-hour window. The per-token rates by model are in [LLM API pricing (2027)](/guides/advanced/llm-api-pricing-2026); the practical rule is that the API is right when the job runs without you, and a subscription is right when you are in the loop.
+**API credits through the Claude Console—and know what your bundled credits cover.** A nightly data job, a support triage script, or an agent running unattended belongs on API credits, not a human's five-hour session. Here is the key 2027 nuance: bundled API credits on Max (`$100/mo`), Ultra (`$200/mo`), and Team (up to `$500/mo` pooled) cover direct Messages/Batches API calls, Managed Agents, the Agent SDK, and self-run `claude -p` scripts using a linked Console API key—**not** launches through the Claude Code GitHub Action, IDE extensions, or interactive Claude Code. Per-token rates by model live in [LLM API pricing (2027)](/guides/advanced/llm-api-pricing-2026).
 
 ## Picking a model
 
-Every plan lets you choose the model, and founders overspend by defaulting to the largest. Anthropic ships a family with three tiers: a fast, inexpensive model, a balanced middle model, and a top model for the hardest work. Match the tier to the task:
+Every paid plan lets you choose across Anthropic's active lineup, and founders overspend quota by leaving the top model on for everything. Entering 2027, match the tier to the task:
 
-| Task | Tier | Why |
+| Task | Model tier (2027) | Why |
 |---|---|---|
-| Sorting, tagging, bulk rewrites, first drafts of routine email | Fastest | Speed and low usage matter more than nuance |
-| Most Claude Code building, PRDs, investor updates, research synthesis | Middle | The default for real work; the best quality-per-usage ratio |
-| Architecture decisions, a hard financial model, an analysis you will bet on | Top | Quality is the point; use it for the question, not the whole session |
+| Sorting, tagging, bulk rewrites, routine email drafts | **Haiku 5.5** (Fastest) | Speed and minimal quota burn matter more than nuance |
+| Most Claude Code building, PRDs, investor updates, synthesis | **Sonnet 5.6** (Middle) | Best quality-per-usage default (lower `effort` for mechanical edits) |
+| Architecture decisions, hard financial models, high-stakes analysis | **Opus 5.6** or **Fable 5.2** (Top) | Maximum depth; reserve for the hard decision, not the whole thread |
 
-The current names and where each one sits are in [Choosing the right model](/guides/getting-started/choosing-the-right-model). The important point for the plan decision is that model choice is mostly independent of plan: every paid plan gets Opus, so you do not need Max to use the top everyday model, you need Max to use it for hours. The one exception is Anthropic's Fable model, which the pricing page gates by plan (usage credits on Pro, capped at half the weekly limit on Max, Ultra and Team Premium seats, included on Enterprise); the [plans comparison](/guides/getting-started/claude-plans-compared-2026) has the current table.
+Full model comparisons live in [Choosing the right model](/guides/getting-started/choosing-the-right-model). Every paid plan unlocks **Opus 5.6**, so you do not need Max for everyday frontier quality—you need Max to run it for hours. The plan-gated exception is **Fable 5.2** (usage credits on Pro and Team Standard, capped at 50% of weekly usage on Max, Ultra, and Team Premium, and metered at API rates on usage-based Enterprise); see [Claude plans compared (2027)](/guides/getting-started/claude-plans-compared-2026).
 
 ## The short answer
 
-Start on Pro. Upgrade to Max the week you are building with Claude Code every day and see the session limit twice. Go to Ultra only when Max keeps running out. Switch to Team when a second person needs a seat and you want one bill. Push anything that runs without you onto API credits. Choose the model per task. The numbers behind all of it live in [Claude plans compared (2027)](/guides/getting-started/claude-plans-compared-2026), and the rest of the founder toolkit is at the [founders hub](/for/founders).
+Start on Pro. Upgrade to Max the week daily Claude Code builds hit five-hour caps twice (or once eligible API spend clears `$80.01/month`). Move to Ultra when five-hour resets still interrupt marathon builds or eligible API spend reaches `$200/month`. Switch to Team with mixed seats once a second person joins. Put unattended jobs on API credits, and match the model to the task. All dollar figures and the break-even calculator live in [Claude plans compared (2027)](/guides/getting-started/claude-plans-compared-2026), and the rest of the toolkit is at the [founders hub](/for/founders).

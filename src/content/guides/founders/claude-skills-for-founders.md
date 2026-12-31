@@ -1,20 +1,20 @@
 ---
-title: "Claude Skills for Founders: 5 to Upload Today"
-description: "Five Claude skills built for founders (PRD, MVP scope, interview synthesis, competitor teardown, investor update), how to upload them, and a prompt for each."
+title: "Claude Skills for Founders: 5 to Upload Today (2027)"
+description: "Five Claude skills for founders in 2027 (PRD, MVP scope, interview synthesis, competitor teardown, investor update), upload steps, sync rules, and prompts."
 author: "Imtiaz Rayhan"
 date: 2026-09-10
-updated: 2026-11-27
-reviewed: 2026-11-27
+updated: "2026-12-31"
+reviewed: "2026-12-31"
 color: "green"
 depth: standard
 topics: ["ai-at-work", "workflow-prompting"]
 audience: ["founders"]
 tags: ["skills", "founders", "claude", "prd", "mvp", "investor-update"]
 featured: false
-seoTitle: "Claude Skills for Founders: 5 to Upload Today (2026)"
-seoDescription: "Five founder skills for Claude: prd-writer, mvp-scope-cutter, user-interview-synthesizer, competitor-teardown, investor-update-writer. Upload steps and prompts."
-keywords: ["claude skills for founders", "claude skill prd", "investor update claude", "upload claude skill", "claude skills startup"]
-summary: "A Claude skill is a folder with a SKILL.md that teaches Claude a repeatable procedure, loaded only when your task matches. Five built for founders cover the documents you write every month: a PRD, an MVP scope cut, interview synthesis, a competitor teardown, and an investor update. Upload each as a ZIP on claude.ai; they also run in Cowork and Claude Code."
+seoTitle: "Claude Skills for Founders: 5 to Upload Today (2027)"
+seoDescription: "Five founder skills for Claude in 2027: prd-writer, mvp-scope-cutter, user-interview-synthesizer, competitor-teardown, investor-update-writer—upload & sync."
+keywords: ["claude skills for founders", "claude skills founders 2027", "claude skill prd", "investor update claude", "upload claude skill", "claude skills startup"]
+summary: "Updated Dec 31, 2026 for 2027: A Claude skill is a folder with a SKILL.md teaching Claude a repeatable procedure, loaded only when matched. Five built for founders cover PRDs, MVP scope cuts, interview synthesis, competitor teardowns, and investor updates—upload as a ZIP on claude.ai and sync one-way into unified Cowork and Claude Code."
 keyTakeaways:
   - "A skill is a SKILL.md describing a procedure. Claude reads only its description at session start and loads the full instructions when your request matches."
   - "Upload on claude.ai: Customize > Skills > + > Create skill > Upload a skill, with the skill folder at the ZIP root. Code execution must be on in Capabilities."
@@ -46,9 +46,9 @@ faq:
   - q: "Do I need Claude Code to use these skills?"
     a: "No. All five run on claude.ai as a ZIP upload, and in Cowork, because they are pure instructions: no scripts, no network calls, no repository. Claude Code users get the same skills plus two slash commands and an agent that only make sense inside a project folder."
   - q: "Which plans can upload skills?"
-    a: "As of November 2026 Anthropic's help center lists skills on Free, Pro, Max, Ultra, Team, and Enterprise, provided code execution and file creation is enabled under Settings > Capabilities. Team organizations have skills on by default; Enterprise owners must enable them under Organization settings > Plugins & skills, and can turn off user-created skills."
+    a: "Skills work on Free (now defaulting to Sonnet 5.6), Pro, Max, Ultra, Team, and Enterprise, provided code execution and file creation is enabled under Settings > Capabilities. Team organizations have skills on by default; Enterprise owners enable them under Organization settings > Plugins & skills, and can disable user-created skills."
   - q: "Does a skill uploaded to claude.ai appear in Claude Code?"
-    a: "Yes, in one direction, as of November 2026. Claude Code v2.1.273 or later downloads the skills enabled on your claude.ai account when you sign in with that account, and lists them under claude.ai sync in /skills. Nothing uploads the other way: a skill you save in .claude/skills/<name>/ or ~/.claude/skills/<name>/ stays on your machine until you upload it to claude.ai yourself."
+    a: "Yes, in one direction. Claude Code v2.1.273 or later automatically downloads skills enabled on your claude.ai account into ~/.claude/skills/synced/ (listed under claude.ai sync in /skills). Nothing uploads the other way: local skills in .claude/skills/<name>/ or ~/.claude/skills/<name>/ stay on your machine until you upload a ZIP to claude.ai."
   - q: "Are these skills safe?"
     a: "They are plain Markdown with no bundled code, so the whole skill is the text you can read on its page before uploading. That is the habit to keep for any skill from anywhere: read the SKILL.md, and anything shipped beside it, before you install it."
 related: ["guide:claude-code-for-non-developers", "guide:what-are-claude-skills", "guide:claude-skills-on-claude-ai-and-api", "guide:how-to-install-claude-skills", "skill:prd-writer", "skill:mvp-scope-cutter", "skill:investor-update-writer", "agent:technical-cofounder"]
@@ -62,14 +62,14 @@ A Claude skill is a folder containing a `SKILL.md` file: a few lines of metadata
 
 ## How to upload a skill on claude.ai
 
-Anthropic's help center lists skills as available on Free, Pro, Max, Ultra, Team, and Enterprise, with one prerequisite: code execution has to be on. The steps, verified against the current article as of November 2026:
+Anthropic's help center lists skills across Free, Pro, Max, Ultra, Team, and Enterprise, with one prerequisite: code execution has to be on. Verified December 31, 2026 for 2027:
 
 1. Open **Settings > Capabilities** and enable **Code execution and file creation** (called **Create and edit files** in the updated Settings layout). On Team plans skills are on by default at the organization level; on Enterprise an owner must enable them under **Organization settings > Plugins & skills**.
-2. Put the `SKILL.md` into a folder named after the skill (`prd-writer/SKILL.md`) and zip that folder so the folder is the root of the archive. The most common upload error the article lists is "Missing required skill.md file," which almost always means the ZIP has an extra layer of folder around it.
+2. Put the `SKILL.md` into a folder named after the skill (`prd-writer/SKILL.md`) and zip that folder so the folder is the root of the archive. The most common upload error is "Missing required skill.md file," which almost always means the ZIP has an extra wrapper folder around it.
 3. Go to **Customize > Skills**, click **+**, then **+ Create skill**, then **Upload a skill**, and choose the ZIP.
 4. Toggle the skill on with the switch next to it. Disabled skills are invisible to Claude.
 
-Syncing runs one way. Skills you enable on claude.ai load in Cowork, and in Claude Code v2.1.273 or later when you sign in with the same account. A skill that exists only as a folder on your machine does not appear on claude.ai until you upload it, and the API keeps its own separate store. The claude.ai and API side, including the `/v1/skills` endpoint for developers, is in [Skills on claude.ai and the API](/guides/skills/claude-skills-on-claude-ai-and-api). The Claude Code side, where a skill is a folder at `.claude/skills/<name>/` in a project or `~/.claude/skills/<name>/` for every project, is in [How to install Claude skills](/guides/skills/how-to-install-claude-skills). If you have never opened Claude Code, the non-developer walkthrough is [Claude Code for Non-Developers and Founders](/guides/founders/claude-code-for-non-developers).
+Syncing runs one way downward. Skills you enable on `claude.ai` load automatically in unified Cowork and download into Claude Code (`v2.1.273+`) under `~/.claude/skills/synced/` when you sign in with the same account. A skill that exists only as a folder on your machine does not appear on `claude.ai` until you upload it, and the `/v1/skills` API keeps its own separate workspace store. For startups on Team or Enterprise, also note Anthropic promoted **MCP server Skills** to GA in December 2026 (switching to default-on **January 21, 2027**), allowing connected tools to expose reusable skills directly. The `claude.ai` and API deployment rules live in [Skills on claude.ai and the API](/guides/skills/claude-skills-on-claude-ai-and-api), Claude Code disk layouts live in [How to install Claude skills](/guides/skills/how-to-install-claude-skills), and the non-developer walkthrough is [Claude Code for Non-Developers and Founders](/guides/founders/claude-code-for-non-developers).
 
 Every skill below is pure instruction. No scripts, no network, no repository. That is deliberate: it means the identical file works in all three places, and it means the whole skill is the text you can read on its page before you upload it.
 

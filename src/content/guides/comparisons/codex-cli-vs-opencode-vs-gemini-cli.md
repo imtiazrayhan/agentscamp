@@ -1,26 +1,27 @@
 ---
-title: "Codex CLI vs OpenCode vs Gemini CLI (2026): Open-Source Terminal Agents Compared"
-description: "OpenAI Codex CLI (Apache-2.0 Rust), OpenCode 2 (MIT, 200+ providers), and Google Gemini CLI (enterprise-only post-June 2026) compared on sandboxing, models, and cost."
-seoTitle: "Codex CLI vs OpenCode vs Gemini CLI (2026): Open-Source CLIs"
-seoDescription: "Codex CLI (Rust, OS sandboxes), OpenCode 2 (MIT, 200+ providers & free models), and Gemini CLI (enterprise-only post-June 2026) compared head to head."
+title: "Codex CLI vs OpenCode vs Gemini CLI (2027): Open-Source Terminal Agents Compared"
+description: "OpenAI Codex CLI (v0.180.0, Apache-2.0 Rust), OpenCode 2 (v2.6.7, MIT, Rust/Rune UI), and Google Gemini CLI (v0.74.0) compared for 2027 on sandboxing and cost."
+seoTitle: "Codex CLI vs OpenCode vs Gemini CLI (2027): Open-Source CLIs"
+seoDescription: "Codex CLI (v0.180.0, OS sandboxes), OpenCode 2 (v2.6.7, 200+ providers & free models), and Gemini CLI (v0.74.0, enterprise-only) compared for 2027."
 author: "Imtiaz Rayhan"
 date: "2026-12-14"
-reviewed: "2026-12-14"
+updated: "2026-12-31"
+reviewed: "2026-12-31"
 color: "green"
 depth: standard
 topics: ["coding-languages", "ai-agents-systems", "workflow-prompting"]
 audience: ["developers", "ai-engineers", "devops"]
 tags: ["comparison", "versus", "cli", "coding-agents", "open-source"]
-keywords: ["codex cli vs opencode vs gemini cli", "codex cli vs opencode", "opencode vs gemini cli", "codex cli vs gemini cli", "open source coding cli 2026"]
-summary: "All three CLIs are open source, but their late-2026 trade-offs diverged sharply: OpenCode 2 (MIT) wins model freedom (200+ providers, local Ollama, free starter models); Codex CLI (Apache-2.0 Rust) wins OS-level sandboxing and GPT-6 workflows; Gemini CLI (Apache-2.0) dropped its free consumer tier in June 2026 and now serves paid Gemini API and Google Cloud teams."
+keywords: ["codex cli vs opencode vs gemini cli", "codex cli vs opencode", "opencode vs gemini cli", "codex cli vs gemini cli", "open source coding cli 2027", "open source coding cli 2026"]
+summary: "Updated Dec 31, 2026 for 2027: all three CLIs are open source, with sharp late-2026 divergence. OpenCode 2 (v2.6.7, MIT, native Rust/Rune UI) wins model freedom and free entry; Codex CLI (v0.180.0, Apache-2.0 Rust, GPT-6.3 Astra) wins OS-level sandboxing; Gemini CLI (v0.74.0) dropped consumer tiers June 18, 2026 and serves enterprise Google Cloud and paid API teams."
 keyTakeaways:
-  - "OpenCode 2 (MIT, ~229.6k stars) is the default pick for model freedom and zero-cost entry: 200+ providers, auto-detected local Ollama, bundled free starter models with no account, plus existing GitHub Copilot and ChatGPT plan sign-in — trade-off is no OS sandbox and no built-in LSP in V2."
-  - "Codex CLI (Apache-2.0 Rust, ~137k stars) has the strongest OS-level security model: Seatbelt (macOS), bubblewrap+seccomp (Linux/WSL2), and MXC (Windows) with network off by default, --approve-for-me auto-review, and GPT-6 models — trade-off is requiring a paid ChatGPT plan or OPENAI_API_KEY."
-  - "Gemini CLI (Apache-2.0 TypeScript, ~109k stars) ended its free personal and Google AI Pro/Ultra tier on June 18, 2026, now serves Gemini Code Assist Standard/Enterprise or paid Gemini/Vertex API keys only, and warns it is not tuned for Gemini 4 (individuals are steered to closed-source Antigravity CLI)."
+  - "OpenCode 2 (MIT, v2.6.7, 233.3k+ stars) is the default pick for model freedom and zero-cost entry: 200+ providers, auto-detected Ollama, bundled free starter models, ChatGPT/Copilot sign-in, and Dec 17's v2.6.0 native Rust + Rune Desktop/Web UI—trade-off is no OS sandbox and no built-in LSP in V2."
+  - "Codex CLI (Apache-2.0 Rust, rust-v0.180.0, 138.7k+ stars) has the strongest OS-level security model: Seatbelt, bubblewrap+seccomp (with Dec 2026 Linux symlink fixes), MXC on Windows, stricter unsandboxed retry approvals, --approve-for-me, Agent Plugins 1.1 hooks, and GPT-6.3 Astra default—trade-off is requiring a paid ChatGPT plan (Plus+) or API key."
+  - "Gemini CLI (Apache-2.0 TypeScript, v0.74.0, ~110k stars) ended its free personal and Google AI Pro/Ultra tier on June 18, 2026, now serves Gemini Code Assist Standard/Enterprise or paid Gemini/Vertex API keys only, and warns it is not tuned for Gemini 4 or Gemini Helium (individuals are routed to closed-source Antigravity CLI)."
   - "All three support MCP servers and headless/non-interactive CI automation, while Codex CLI and OpenCode 2 both read AGENTS.md (Gemini CLI uses GEMINI.md)."
   - "Watch breaking late-2026 changes before copying older tutorials: Codex CLI removed --full-auto and approval_policy = 'untrusted', OpenCode 2 moved from opencode-ai to @opencode/cli and dropped V1's LSP tools, and Gemini CLI rejects consumer OAuth logins."
 faq:
-  - q: "Which of Codex CLI, OpenCode, and Gemini CLI is actually free to use in December 2026?"
+  - q: "Which of Codex CLI, OpenCode, and Gemini CLI is actually free to use in 2027?"
     a: "OpenCode 2 is the only one of the three with a true free tier inside the CLI: the MIT client bundles free starter models with no account required, auto-detects free local Ollama models, and can reuse an existing GitHub Copilot or ChatGPT Plus/Pro plan. Codex CLI requires a paid ChatGPT plan (Plus $20/mo+) or OPENAI_API_KEY (ChatGPT Free/Go cover GPT-6 Luna in the desktop app only). Gemini CLI ended its free personal tier on June 18, 2026 and requires paid Gemini API, Vertex AI, or Gemini Code Assist Standard/Enterprise."
   - q: "Why did Gemini CLI stop working on my free Google account or Google AI Pro plan?"
     a: "Google announced at I/O 2026 (May 19) that it was transitioning individual users to Antigravity CLI (agy), and on June 18, 2026 Gemini CLI stopped serving free personal, Google AI Pro/Ultra, and individual Code Assist accounts. Individuals who want Google's free tier are directed to closed-source Antigravity CLI, while Gemini CLI stays open source for paid Gemini/Vertex API keys and enterprise Code Assist."
@@ -61,18 +62,18 @@ If you want an **open-source terminal coding agent** rather than proprietary [Cl
 
 **OpenCode 2** is the runaway choice for **model freedom and free entry** (MIT, 200+ providers, bundled free starter models, local Ollama, and Copilot/ChatGPT sign-in). **Codex CLI** is the choice for **OS-enforced sandboxing and OpenAI GPT-6 depth** (Apache-2.0 Rust binary with kernel isolation and network off by default). **Gemini CLI** dropped its free personal and Google AI Pro/Ultra tiers on **June 18, 2026** — it remains Apache-2.0 and strong for **enterprise Google Cloud / paid Gemini API** shops, while Google routes individual developers to closed-source [Antigravity CLI](/tools/antigravity).
 
-## Where each project stands in December 2026
+## Where each project stands entering 2027 (checked Dec 31, 2026)
 
 | Dimension | [Codex CLI](/tools/codex-cli) | [OpenCode 2](/tools/opencode) | [Gemini CLI](/tools/gemini-cli) |
 | --- | --- | --- | --- |
 | **Maintainer** | OpenAI | Anomaly (formerly SST) | Google |
-| **Status & release** | Active (`v0.172.0+` / `v0.177.x`, Rust) | Active (`@opencode/cli`, OpenCode 2) | Active enterprise focus (`v0.71.1`, TypeScript/Node 20+) |
+| **Status & release** | Active (`rust-v0.180.0`, Rust) | Active (`@opencode/cli` `v2.6.7`, native Rust/Rune UI) | Active enterprise focus (`v0.74.0`, TypeScript/Node 20+) |
 | **License** | Apache-2.0 | MIT | Apache-2.0 |
-| **GitHub stars** | ~137,000 | ~229,600 | ~109,000 |
+| **GitHub stars** | ~138,700+ | ~233,300+ | ~110,000+ |
 | **Free CLI tier?** | No (paid ChatGPT Plus $20/mo+ or API key; Free/Go = desktop app Luna only) | **Yes** (bundled free models, no account needed + local Ollama) | **No** (free & AI Pro/Ultra ended June 18, 2026; paid API / Code Assist Std/Ent only) |
-| **Default / supported models** | GPT-6.3 Astra / GPT-6.2 Sol (+ Bedrock, Vertex, `--oss` Ollama/LM Studio) | **200+ providers** (Claude, GPT, Gemini, OpenRouter, Ollama, Copilot/ChatGPT auth) | Gemini 3 & 2.5 (1M context); **not tuned for Gemini 4** |
+| **Default / supported models** | **GPT-6.3 Astra** default, GPT-6.2/6.1/Luna (+ Bedrock/BMA, Vertex, `--oss`) | **200+ providers** (Claude 5.6, GPT-6.3, Gemini, OpenRouter, Ollama, Copilot/ChatGPT auth) | Gemini 3 & 2.5 (1M context); **not tuned for Gemini 4 or Helium** |
 
-*Versions, star counts, and plan tiers verified from official repos and pricing pages as of December 2026.*
+*Versions, star counts, and plan tiers verified from official repos and pricing pages on December 31, 2026.*
 
 ## How their architectures diverged
 
@@ -89,9 +90,9 @@ If you want an **open-source terminal coding agent** rather than proprietary [Cl
 | **Config file** | `~/.codex/config.toml` & `.codex/config.toml` | `opencode.jsonc` / `.json` | `~/.gemini/settings.json` |
 | **OS-level sandbox** | **Yes** (Seatbelt / bubblewrap+seccomp / MXC; network off default) | No built-in OS sandbox | No built-in OS sandbox (opt-in shadow-Git `/restore` checkpoints) |
 | **MCP support** | STDIO & Streamable HTTP (`codex mcp add`, tool allowlists & per-tool approvals) | Built-in (`opencode mcp add`) | Built-in via `settings.json` (`timeout`, `trust` per server) |
-| **Skills & extensions** | `.agents/skills`, hooks, plugins, subagents | `SKILL.md` skills, commands, V2 plugins, `build`/`plan` agents | `.gemini/skills/`, `gemini extensions install <repo-url>` |
-| **Headless / CI mode** | `codex exec --sandbox workspace-write` + Codex SDK | SDK + headless/pair modes + `session export --sanitize` | Non-interactive CLI mode |
-| **Extra surfaces** | IDE extension, desktop app (`codex app`), cloud agent | TUI, desktop app (beta as of Dec 2026), mobile app, web (`opencode pair`) | Terminal CLI only |
+| **Skills & extensions** | `.agents/skills`, Agent Plugins 1.1 `hooks.json`, plugins, subagents | `SKILL.md` skills, commands, V2 plugins, `build`/`plan` agents | `.gemini/skills/`, `gemini extensions install <repo-url>` |
+| **Headless / CI mode** | `codex exec --sandbox workspace-write --effort` + Codex SDK | SDK + headless/pair modes + `session export --sanitize` | Non-interactive CLI mode |
+| **Extra surfaces** | IDE extension, desktop app (`codex app`), cloud agent, AWS BMA preview | TUI (`opencode-native` Rust preview), Rust+Rune desktop (`v2.6.0+`), mobile, web (`opencode pair`) | Terminal CLI only |
 | **Notable late-2026 caveat** | Removed `--full-auto` & `"untrusted"` approval; no auto-commit | **No LSP in V2**; old `opencode-ai` npm pkg is 1.x | No consumer tier; not optimized for Gemini 4 |
 
 ## Codex CLI: best for sandboxed execution and OpenAI shops
@@ -107,13 +108,13 @@ codex exec --sandbox workspace-write "Run tests and fix failing assertions"
 ```
 
 Key strengths and trade-offs:
-- **Real OS containment:** Outbound network stays disabled by default, `.git`, `.agents`, and `.codex` stay read-only recursively inside writable workspaces, and untrusted directories open read-only without executing project `AGENTS.md` or configs.
-- **Enterprise cloud & local hooks:** Runs OpenAI's flagship GPT-6 lineup (GPT-6.3 Astra / GPT-6.2 Sol) through paid ChatGPT plans or API keys, plus Bedrock, Vertex AI, and local `--oss` models via Ollama/LM Studio.
-- **Caveats:** No free CLI tier on ChatGPT Free/Go (as of December 2026); never auto-commits (staging and commits stay manual); and watch breaking CLI churn (`--full-auto`, `approval_policy = "untrusted"`, `[profiles.<name>]` in `config.toml`, and `codex mcp-server` were all retired in late 2026). See [Codex CLI alternatives](/tools/codex-cli/alternatives).
+- **Real OS containment:** Outbound network stays disabled by default, `.git`, `.agents`, and `.codex` stay read-only recursively inside writable workspaces, untrusted directories open read-only without executing project `AGENTS.md`, and late-December `v0.178–v0.180` hardened unsandboxed retry approvals and Linux symlink containment.
+- **Enterprise cloud & local hooks:** Defaults to OpenAI's flagship **[GPT-6.3 Astra](/news/2026-12-13-openai-gpt-6-3-astra)** (with `/persistent` mode, `--effort` on `exec`/`review`, and Agent Plugins 1.1 portable hooks) through unified ChatGPT/Codex plans or API keys, plus Bedrock (including AWS's Dec 28 [Bedrock Managed Agents preview](/news/2026-12-29-aws-bedrock-managed-agents-openai-preview)), Vertex AI, and local `--oss` models via Ollama/LM Studio.
+- **Caveats:** No free CLI tier on ChatGPT Free/Go; never auto-commits (staging and commits stay manual); and watch breaking CLI churn (`--full-auto`, `approval_policy = "untrusted"`, `[profiles.<name>]` in `config.toml`, and `codex mcp-server` were all retired in late 2026). See [Codex CLI alternatives](/tools/codex-cli/alternatives).
 
 ## OpenCode 2: best for multi-model freedom, local LLMs, and free entry
 
-With ~229.6k GitHub stars under MIT, [OpenCode](/tools/opencode) (`github.com/anomalyco/opencode`, npm `@opencode/cli`) is the clear community standard when you refuse single-vendor lock-in. You can start immediately with bundled free models and zero account, plug in **200+ providers** via Models.dev, auto-detect local [Ollama](/tools/ollama), reuse an existing GitHub Copilot or ChatGPT Plus/Pro subscription, or optionally use Anomaly's hosted Console or OpenCode Go plans (Go $10/mo, Go Plus $40/mo, Go Teams $20/member/mo as of December 2026).
+With ~233.3k+ GitHub stars under MIT, [OpenCode](/tools/opencode) (`github.com/anomalyco/opencode`, npm `@opencode/cli` `v2.6.7`) is the clear community standard when you refuse single-vendor lock-in. You can start immediately with bundled free models and zero account, plug in **200+ providers** via Models.dev, auto-detect local [Ollama](/tools/ollama), reuse an existing GitHub Copilot or ChatGPT Plus/Pro subscription (plus Google's 30-day AI Ultra pilot through January 9, 2027), or use Anomaly's hosted Console or OpenCode Go plans. On December 17, 2026, **`v2.6.0` ("Goodbye Electron")** moved OpenCode Desktop and Web UI onto native **Rust + Rune** (~40–90 MB UI memory), followed December 23 by a pure-Rust `opencode-native` terminal preview.
 
 ```bash
 npm install -g @opencode/cli
@@ -126,7 +127,7 @@ Key strengths and trade-offs:
 
 ## Gemini CLI: best only for Google Cloud Enterprise & paid Gemini API BYOK
 
-[Gemini CLI](/tools/gemini-cli) (`v0.71.1`, Apache-2.0 TypeScript) still brings genuine strengths — a 1M-token Gemini 3/2.5 context window, built-in **Google Search grounding**, multimodal PDF/image/sketch inputs, and opt-in **shadow-Git `/restore` checkpointing** — but its audience narrowed sharply in mid-2026.
+[Gemini CLI](/tools/gemini-cli) (`v0.74.0`, Apache-2.0 TypeScript) still brings genuine strengths — a 1M-token Gemini 3/2.5 context window, built-in **Google Search grounding**, multimodal PDF/image/sketch inputs, and opt-in **shadow-Git `/restore` checkpointing** — but its audience narrowed sharply in mid-2026.
 
 ```bash
 npm install -g @google/gemini-cli
@@ -154,7 +155,7 @@ Key strengths and trade-offs:
 
 If Gemini CLI started rejecting your personal or Google AI Pro/Ultra login after June 18, 2026, you have two clean paths depending on whether open source or Google's free quota matters more:
 
-- **Stay in Google's free ecosystem:** Migrate to [Antigravity CLI](/tools/antigravity) (`agy`, Go binary) — it reads existing `GEMINI.md` and `AGENTS.md` files, imports extensions via `agy plugin import gemini`, and includes a free weekly Gemini 4 Hydrogen quota (trade-off: closed source, no BYOK, opt-out telemetry).
+- **Stay in Google's free ecosystem:** Migrate to [Antigravity CLI](/tools/antigravity) (`agy`, Go binary) — it reads existing `GEMINI.md` and `AGENTS.md` files, imports extensions via `agy plugin import gemini`, supports Agent Plugins 1.1 portable hooks, and includes a free weekly Gemini 4 Hydrogen quota plus stable **Gemini Helium** (trade-off: closed source, no BYOK, opt-out telemetry).
 - **Stay open source with multi-model freedom:** Switch to [OpenCode 2](/tools/opencode) (`@opencode/cli`) or [Codex CLI](/tools/codex-cli), copying your repo rules into [`AGENTS.md`](/glossary/agents-md).
 
 ## Also consider

@@ -739,7 +739,7 @@ Before trusting any generated operational command or YAML diff, run `/permission
 
 ## Continue exploring
 
-- [Best MCP Servers for DevOps, Cloud & Observability (2026)](/guides/mcp/best-mcp-servers-for-devops) — Connect read-only scoped Sentry, GitHub Actions, Cloudflare, and OTel trace servers when a `SKILL.md` needs live operational data.
+- [Best MCP Servers for DevOps, Cloud & Observability (2027)](/guides/mcp/best-mcp-servers-for-devops) — Connect read-only scoped Sentry, GitHub Actions, Cloudflare, and OTel trace servers when a `SKILL.md` needs live operational data.
 - [Claude Code Settings & Permissions: settings.json Explained](/guides/configuration/claude-code-settings-permissions) — Five-layer settings precedence, `deny → ask → allow` evaluation, and Bash wildcard gotchas.
 - [Are Claude Skills Safe? A Security Review Checklist](/guides/ai-safety/are-claude-skills-safe) — Manual five-point pre-install review covering bundled scripts, load-time commands, and enterprise managed overrides.
 - [9 Best Claude Skills for Observability](/guides/skills/best-claude-skills-for-observability) — Deeper telemetry pairing across logs, traces, load tests, and CPU flamegraphs.

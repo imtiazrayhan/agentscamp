@@ -1,30 +1,31 @@
 ---
-title: "Calling Any Model: Unified LLM Gateways & SDKs in 2026"
-description: "LiteLLM, OpenRouter, Vercel AI Gateway, Cloudflare AI Gateway and Portkey compared: hosting, fee model, fallback config, caching, keys and latency overhead."
+title: "Calling Any Model: Unified LLM Gateways & SDKs in 2027"
+seoTitle: "Calling Any Model: Unified LLM Gateways & SDKs (2027)"
+description: "LiteLLM, Bifrost, OpenRouter, Vercel AI Gateway, Cloudflare AI Gateway & Portkey for 2027: fee models, fallbacks, caching, and Dec 2026 security patches."
 author: "Imtiaz Rayhan"
 date: 2026-06-03
-updated: 2026-11-27
-reviewed: 2026-11-27
+updated: "2026-12-31"
+reviewed: "2026-12-31"
 color: "green"
 topics: ["llm-app-dev"]
 audience: ["ai-engineers"]
 tags: ["gateway", "multi-provider", "litellm", "openrouter", "comparison"]
 featured: false
-summary: "Put one layer between your app and model providers so a model swap or a fallback is a config change. Self-host LiteLLM when you must own the request path. Use OpenRouter, Vercel AI Gateway or Cloudflare AI Gateway when you want a hosted router; all three pass provider prices through without a token markup. The Vercel AI SDK is app code, not a gateway."
+summary: "Updated Dec 31, 2026 for 2027: Put one layer between your app and model providers so model swaps and fallbacks are config changes. Self-host patched LiteLLM (v1.115.1+) or Go-based Bifrost when you must own the request path; use OpenRouter, Vercel AI Gateway (0% routing markup, Audited ZDR, vercel/auto beta), or Cloudflare AI Gateway for zero-ops hosted routing."
 keyTakeaways:
-  - "A unified layer avoids provider lock-in: swap or mix models with a config change, not a rewrite."
-  - "Gateways add resilience (fallback across models and providers) and control (central keys, budgets, logs, rate limits)."
-  - "Self-hosted: LiteLLM (MIT core) as a Python library or proxy. Its own benchmark reports single-digit to low double-digit milliseconds of p95 gateway overhead."
-  - "Hosted: OpenRouter, Vercel AI Gateway and Cloudflare AI Gateway pass provider token prices through with no markup and charge elsewhere, mostly as fees on credit purchases."
-  - "Fallback is one line in each: a fallbacks map in LiteLLM, a models array in OpenRouter, providerOptions.gateway.models in Vercel AI Gateway."
-  - "Check ownership before you commit: Portkey's docs now carry the Prisma AIRS AI Gateway name, and Helicone went into maintenance mode after its 2026 acquisition."
+  - "A unified layer avoids provider lock-in: swap or mix Claude 5.6, GPT-6.3, Gemini Helium/4, and open-weight models with a config change, not a rewrite."
+  - "Gateways add resilience (fallback across models and providers) and control (central virtual keys, budgets, audit logs, rate limits)."
+  - "Self-hosted entering 2027: LiteLLM (MIT core, v1.115.1+ mandatory after Dec 18 CVSS 9.9/8.8 patches) for widest provider coverage, or Go-based Bifrost (Apache-2.0, core v1.22.0) when Python proxy latency/RAM hits ceilings."
+  - "Hosted: OpenRouter (5.5% credit-purchase fee), Vercel AI Gateway (0% routing markup, zero-markup batching, Audited ZDR, Dec 26 vercel/auto beta), and Cloudflare AI Gateway pass provider token rates through without markup."
+  - "Fallback is one config block in each: a fallbacks map in LiteLLM, a models array in OpenRouter, providerOptions.gateway.models in Vercel AI Gateway."
+  - "Check ownership and Dec 2026 CVEs before committing: Portkey's enterprise tier is Palo Alto Networks Prisma AIRS AI Gateway while OSS Portkey v1.15.2 needs patching/hardening for CVE-2026-156320, and Helicone stays in maintenance mode."
 faq:
   - q: "What is an LLM gateway?"
     a: "An LLM gateway is a layer between your app and one or more model providers. You call the gateway with one interface, usually OpenAI-compatible, and it routes to the chosen model. Gateways typically add fallback across providers, central API-key management, cost tracking, caching and rate limiting."
   - q: "LiteLLM vs OpenRouter: which should I use?"
     a: "LiteLLM is open source: use it as a Python library, or run its proxy yourself when you need the request path inside your own network, custom policy, or per-team virtual keys and budgets. OpenRouter is a hosted service: one API key and one credit balance across many providers, with nothing to operate. Choose LiteLLM to own the gateway and OpenRouter to avoid running one."
   - q: "Do hosted gateways mark up token prices?"
-    a: "As of November 2026, OpenRouter, Vercel AI Gateway and Cloudflare AI Gateway all state that provider inference pricing is passed through without markup. They charge in other places: OpenRouter and Cloudflare apply a percentage fee when you buy credits, and OpenRouter charges a percentage fee on bring-your-own-key usage above a monthly allowance. Check each pricing page for current figures."
+    a: "Verified December 31, 2026: OpenRouter, Vercel AI Gateway, and Cloudflare AI Gateway all pass provider inference rates through without per-token markup. OpenRouter charges a 5.5% credit-purchase fee (plus a BYOK fee above a monthly allowance) and Cloudflare charges a fee on Unified Billing credits, while Vercel AI Gateway charges 0% routing markup (and added Token Pass starting at $5/mo for open-weight models in Dec 2026)."
   - q: "How much latency does a gateway add?"
     a: "For a self-hosted LiteLLM proxy, LiteLLM's published short-prompt benchmark reports 8 ms p95 gateway overhead across four instances at 1,170 requests per second, and 29 ms p95 on two instances. A hosted router adds a network hop to its region instead, which depends on where you and the provider are. Either number is small next to model generation time, but measure time to first token on your own traffic."
   - q: "Is the Vercel AI SDK a gateway?"
@@ -54,20 +55,22 @@ A common setup is both: an SDK in app code for ergonomics, pointed at a gateway 
 
 ## The options compared
 
-Facts below were checked against each vendor's docs in November 2026. Fees are described by model; exact rates are on each vendor's pricing page.
+Facts below were verified against vendor docs and security advisories through **December 31, 2026** for 2027.
 
-| | Hosting | Fee model | Fallback | Caching | Keys | Observability |
+| | Hosting | Fee model | Fallback | Caching | Keys | Observability & 2027 status |
 | --- | --- | --- | --- | --- | --- | --- |
-| **[LiteLLM](/tools/litellm)** | Self-hosted proxy or in-process Python library; MIT licence outside the `enterprise/` directory | No gateway fee for the open-source proxy; you pay providers directly and run the infrastructure | `fallbacks`, `context_window_fallbacks`, `content_policy_fallbacks`, tried in order after `num_retries` | Response cache you host (Redis and others; a `redis-semantic` option) | Your provider keys in config; the proxy issues virtual keys with budgets and rate limits | Callbacks to external tools; spend tracking in the proxy |
-| **[OpenRouter](/tools/openrouter)** | Hosted | Provider pricing passed through with no inference markup; a percentage fee on credit purchases; BYOK usage is free up to a monthly allowance, then a percentage fee | `models` array in priority order; billed for the model that actually ran | Provider prompt caching passed through | One OpenRouter key, or bring your own provider keys | Activity log of usage and cost |
-| **Vercel AI Gateway** | Hosted API at `ai-gateway.vercel.sh`; your app does not need to run on Vercel | No markup and no platform fee on tokens; pay-as-you-go credits; a free tier with a monthly credit on eligible models | `providerOptions.gateway.models` plus provider ordering | `caching: 'auto'` for provider prompt caching; response caching is left to your app | Vercel's provider keys or BYOK (paid tier) | Request logs with provider attempts, latency, tokens and cost; budgets per team, project, key or member |
-| **Cloudflare AI Gateway** | Hosted on Cloudflare; available on all plans | Core features (analytics, caching, rate limiting) are free; provider pricing passed through with no markup; a percentage fee on credits bought through Unified Billing; log storage limits by plan | Request retries, model fallback, dynamic routes | Response caching at Cloudflare's edge | Your provider keys, or Unified Billing credits | Analytics and logging; Logpush export billed separately |
-| **[Portkey](/tools/portkey)** | Hosted platform, plus an MIT-licensed open-source gateway | Freemium hosted tiers; see the tool page | JSON config with `"strategy": {"mode": "fallback"}` and ordered `targets`; triggers on any non-2xx by default, or on `on_status_codes` you list | Simple and semantic response cache | Provider keys stored in the platform | Built-in logs and tracing, guardrails |
+| **[LiteLLM](/tools/litellm)** | Self-hosted proxy or in-process Python library (expanding Rust core); MIT outside `enterprise/` | No gateway fee for OSS; pay providers directly and run infra | `fallbacks`, `context_window_fallbacks`, `content_policy_fallbacks` after `num_retries` | Redis / response cache (`redis-semantic` option) | Provider keys in config; issues virtual keys with budgets & rate limits | Callbacks & spend logs; **patch Dec 18 CVEs via `1.108.33+` / `1.115.1+`** |
+| **Bifrost** (`maximhq/bifrost`) | Single compiled **Go** binary (Apache-2.0, `core v1.22.0`) | No gateway fee for OSS | Ordered fallbacks + complexity routers | Exact + semantic caching | Virtual keys, budgets, HashiCorp Vault secrets | OTel export + MCP gateway; lower RAM/latency than Python at high concurrency |
+| **[OpenRouter](/tools/openrouter)** | Hosted | Provider rates passed through; **5.5% credit-purchase fee**; BYOK fee above monthly free allowance | `models` array in priority order; billed for model that ran | Provider prompt caching passed through | One OpenRouter key or BYOK | Activity log of usage and cost |
+| **Vercel AI Gateway** | Hosted API (`ai-gateway.vercel.sh`); works from any host | **0% routing markup**; PAYG credits + Token Pass ($5/mo for up to $100 open-weight tokens) | `providerOptions.gateway.models` + provider ordering + `vercel/auto` beta (Dec 26) | `caching: 'auto'` + cache-pinned `vercel/auto` | Vercel keys or BYOK (note `vercel/auto` excludes BYOK & Claude today) | Logs, budgets, zero-markup batching (non-ZDR), **Audited ZDR** |
+| **Cloudflare AI Gateway** | Hosted on Cloudflare; all plans | Core analytics/caching/rate-limiting free; pass-through rates + Unified Billing credit fee | Request retries, model fallback, dynamic routes | Response caching at Cloudflare's edge | Provider keys or Unified Billing credits | Analytics & logs (Logpush billed separately) |
+| **[Portkey](/tools/portkey)** *(Prisma AIRS)* | Enterprise PANW SaaS + MIT OSS gateway (`v1.15.2`) | Enterprise sales-led SaaS (PANW acquisition closed May 29, 2026) | `"strategy": {"mode": "fallback"}` + ordered `targets` | Simple & semantic response cache | Keys in platform or self-hosted config | Built-in logs & guardrails; **OSS `v1.15.2` needs patch/hardening for `CVE-2026-156320`** |
 
-Two status notes that affect a long-term choice:
+Three operational status notes matter before picking a gateway for 2027:
 
-- **Portkey** is now presented in its own docs as "Portkey (Prisma AIRS AI Gateway)", with links to Palo Alto Networks' AI Gateway product, as of November 2026. If you are evaluating it, confirm the roadmap for the open-source gateway and the hosted plans.
-- **[Helicone](/tools/helicone)** offers an AI gateway at `ai-gateway.helicone.ai` alongside its observability product, but Mintlify acquired the company in March 2026 and placed it in maintenance mode (status last confirmed September 2026). Treat it as a tool you may already run, not a new adoption.
+- **Patch self-hosted gateways immediately:** December 2026 brought critical advisories on both major OSS proxies—**LiteLLM** (`GHSA-6g5v-v6mm-qqfv` CVSS 9.9 virtual-key bypass and `GHSA-w3rf-r5cc-8jcg` CVSS 8.8 spend-log injection/RCE; upgrade to `1.108.33+` LTS or `1.115.1+`) and **Portkey OSS Gateway** (`CVE-2026-156320` CVSS 8.7 unauthenticated `/log/stream` on `v1.8.3`–`v1.15.2`; pass `--headless`/`NODE_ENV=production`, block `/log/stream`, or build `main`). Keep admin routes off the public internet and pin exact versions.
+- **Portkey** now operates as **Palo Alto Networks Prisma AIRS AI Gateway** on the enterprise side; evaluate **Bifrost** (`maximhq/bifrost`) if you want a fast-moving, compiled Go self-hosted proxy without Python worker ceilings.
+- **[Helicone](/tools/helicone)** remains in **maintenance mode** following its March 2026 acquisition by Mintlify (last tagged release August 2025; November 2026 banner noting a move to Experiential Labs). Keep existing proxies running while planning a migration; do not start greenfield builds there.
 
 ## Fallback, in each tool's own config
 
@@ -79,11 +82,11 @@ Two status notes that affect a long-term choice:
 model_list:
   - model_name: primary
     litellm_params:
-      model: openai/gpt-6.1-sol
+      model: openai/gpt-6.2-sol
       api_key: os.environ/OPENAI_API_KEY
   - model_name: backup
     litellm_params:
-      model: claude-opus-5
+      model: anthropic/claude-sonnet-5-6
       api_key: os.environ/ANTHROPIC_API_KEY
 
 litellm_settings:
@@ -142,11 +145,11 @@ With the AI SDK, fallbacks are a provider option:
 import { generateText } from 'ai';
 
 const { text } = await generateText({
-  model: 'anthropic/claude-fable-5',
+  model: 'anthropic/claude-opus-5-6',
   prompt: 'Summarize this ticket in one line.',
   providerOptions: {
     gateway: {
-      models: ['anthropic/claude-opus-5', 'google/gemini-3.1-pro-preview'],
+      models: ['anthropic/claude-sonnet-5-6', 'google/gemini-helium'],
     },
   },
 });
@@ -164,11 +167,11 @@ The same `providerOptions.gateway.models` field works through the OpenAI SDK's `
 
 ## How to choose
 
-- **TypeScript app, one team, want model choice without ops**: the Vercel AI SDK, optionally through Vercel AI Gateway.
-- **Prompts must stay inside your network, or you need per-team virtual keys and budgets you control**: LiteLLM proxy.
-- **Widest model catalog with one key and nothing to run**: OpenRouter.
+- **TypeScript app, one team, want model choice without ops**: the Vercel AI SDK, optionally through Vercel AI Gateway (0% routing markup, Audited ZDR).
+- **Prompts must stay inside your network, or you need per-team virtual keys and budgets you control**: patched **LiteLLM proxy (`v1.115.1+`)**, or compiled Go **Bifrost** at high streaming concurrency.
+- **Widest model catalog with one key and nothing to run**: OpenRouter (weigh its 5.5% credit fee once monthly spend crosses ~$2,500–$3,000).
 - **Already on Cloudflare, want edge response caching and rate limiting in front of provider keys you hold**: Cloudflare AI Gateway.
-- **Need guardrails and governance in the gateway itself**: Portkey, after checking its direction under the Prisma AIRS name.
+- **Enterprise governance & PANW security stack**: Portkey (Prisma AIRS AI Gateway; if self-hosting OSS, harden/patch past `v1.15.2`).
 - **One model, simple app**: a direct provider SDK. Skip the gateway.
 
 Add the application-side resilience patterns (timeouts, bounded retries, fallback) with the [provider-fallback-wrapper](/skills/api/provider-fallback-wrapper) skill, and let the [llm-integration-engineer](/agents/data-ai/llm-integration-engineer) wire the whole access layer. For a deeper feature-by-feature comparison, see [LLM gateways compared](/guides/advanced/llm-gateways-compared); for the definition, the [AI gateway](/glossary/ai-gateway) glossary entry.
