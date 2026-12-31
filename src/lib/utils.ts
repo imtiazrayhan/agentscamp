@@ -90,6 +90,7 @@ const SPONSORED_DOMAINS = [
   "abacus.ai",
   "seomonitor.com",
   "depot.dev",
+  "blinkvm.dev",
   "tinyfish.ai",
   "semrush.sjv.io",
   "wafer.ai",

@@ -1,37 +1,37 @@
 ---
 title: "Best AI Agent Sandboxes in 2027: E2B vs Daytona vs Modal vs Vercel vs Sprites"
 seoTitle: "Best AI Agent Sandboxes (2027): E2B, Daytona, Modal & More"
-description: "Nine AI agent sandboxes for 2027 (checked Dec 30, 2026): E2B, Daytona, Modal, Vercel, Sprites 2.0, Blaxel, Cloudflare, Depot & Microsandbox compared."
+description: "Ten AI agent sandboxes for 2027 (checked Dec 31, 2026): E2B, Daytona, Modal, Vercel, Sprites 2.0, Blaxel, Cloudflare, Depot, BlinkVM & Microsandbox."
 author: "Imtiaz Rayhan"
 date: "2026-12-04"
-updated: "2026-12-30"
-reviewed: "2026-12-30"
+updated: "2026-12-31"
+reviewed: "2026-12-31"
 color: "green"
 depth: standard
 topics: ["ai-agents-systems", "devops-infra", "ai-safety-security"]
 audience: ["developers", "ai-engineers", "devops", "security"]
 tags: ["comparison", "best-of", "sandboxes", "ai-agents", "microvms", "security"]
 keywords: ["ai agent sandboxes 2027", "ai agent sandboxes 2026", "e2b alternatives", "e2b vs daytona vs modal", "code execution sandbox for ai agents", "fly io sprites 2 vs e2b", "cloudflare sandboxes vs vercel sandbox", "opensandbox"]
-summary: "Updated Dec 30, 2026 for 2027: AI agent sandboxes isolate untrusted code without turning LLM waits into runaway bills. E2B leads on Apache-2.0 Firecracker, Modal and Daytona on GPUs, Vercel on Drives, Fly.io Sprites 2.0 on forkable VMs, Blaxel on standby, Cloudflare on default-deny egress, Depot Sandboxes on bare-metal microVMs, and Microsandbox on local OSS."
+summary: "Updated Dec 31, 2026 for 2027: AI agent sandboxes isolate code without runaway idle bills. E2B leads on Apache-2.0 Firecracker, Modal and Daytona on GPUs, Vercel on Drives, Sprites 2.0 on forks, Blaxel on standby, Cloudflare on default-deny egress, Depot on bare-metal microVMs, BlinkVM on per-second Firecracker memory pause (AGPL-3.0), and Microsandbox on local OSS."
 keyTakeaways:
-  - "Do not equate every sandbox with a microVM: E2B, Vercel Sandbox, Fly.io Sprites 2.0, Blaxel, Cloudflare Containers, Depot Sandboxes, and Microsandbox isolate with microVMs by default, whereas Modal defaults to gVisor (with opt-in Linux VMs) and Daytona defaults to shared-kernel Linux containers (with opt-in VM classes)."
-  - "Idle 'LLM thinking time' billing splits into four models: auto-pause to zero compute (Fly.io Sprites 2.0 up to 16 GB RAM, Blaxel), hybrid Active CPU plus wall-clock provisioned RAM (Vercel Sandbox, Cloudflare Sandboxes), bursting from a tiny default floor (Modal), and wall-clock billing until explicit pause or stop (E2B, Daytona, Depot Sandboxes, Microsandbox Cloud)."
+  - "Do not equate every sandbox with a microVM: E2B, Vercel Sandbox, Fly.io Sprites 2.0, Blaxel, Cloudflare Containers, Depot Sandboxes, BlinkVM, and Microsandbox isolate with microVMs by default, whereas Modal defaults to gVisor (with opt-in Linux VMs) and Daytona defaults to shared-kernel Linux containers (with opt-in VM classes)."
+  - "Idle 'LLM thinking time' billing splits into four models: auto-pause to zero compute (Fly.io Sprites 2.0 up to 16 GB RAM, Blaxel), hybrid Active CPU plus wall-clock provisioned RAM (Vercel Sandbox, Cloudflare Sandboxes), bursting from a tiny default floor (Modal), and wall-clock billing until explicit pause or stop (E2B, Daytona, Depot Sandboxes, BlinkVM, Microsandbox Cloud)."
   - "December 2026 reshaped two platforms: Fly.io launched Sprites 2.0 GA on December 15, 2026 with 10,000-way checkpoint forking, custom container images, systemd, and host-enforced egress, while Cloudflare's legacy Sandbox SDK 0.x reaches its official bug and security fix cutoff on December 31, 2026."
   - "Cloudflare Sandboxes 1.0 remains the only cloud platform here with default-deny outbound internet (enableInternet: true is opt-in); every other cloud option defaults to open internet (except Daytona Tier 1–2 accounts)."
   - "Only Modal (NVIDIA T4 through B300 on gVisor) and Daytona (NVIDIA plus AMD MI355X on ephemeral Linux containers) document GPU sandboxes entering 2027."
-  - "Open-source self-hosting now centers on three projects: E2B's runtime (e2b-dev/runtime), Microsandbox (beta as of Dec 2026), and Linux Foundation AAIF's OpenSandbox (contributed by Alibaba in Oct 2026), while Daytona archived its AGPL-3.0 repo in June 2026—and December 2026's CVSS 9.9 OpenShift OLMv0 flaw (CVE-2026-133354) underscored that cluster RBAC bugs can bypass VM isolation."
+  - "Open-source self-hosting now centers on four projects: E2B's runtime (e2b-dev/runtime, Apache-2.0), Microsandbox (Apache-2.0, beta as of Dec 2026), BlinkVM's single-host Firecracker engine (blink-new/blinkvm, AGPL-3.0), and Linux Foundation AAIF's OpenSandbox (contributed by Alibaba in Oct 2026), while Daytona archived its AGPL-3.0 repo in June 2026—and December 2026's CVSS 9.9 OpenShift OLMv0 flaw (CVE-2026-133354) underscored that cluster RBAC bugs can bypass VM isolation."
   - "Watch preview and regional caveats entering 2027: Sprites 2.0 runs Virginia-only (iad) without SOC 2/EU DPA yet; Blaxel Carbon snapshots and Proxy filtering, Cloudflare Container Snapshots and durable_object scheduling, Modal Exit Snapshots, E2B Volumes, and Depot's @depot/sandbox SDK (v0.1.0-beta.8) all carry beta or preview boundaries."
 faq:
   - q: "Which AI agent sandbox avoids paying for compute while the agent waits on LLM calls?"
-    a: "Fly.io Sprites 2.0 (for VMs up to 16 GB RAM, billing only cold storage while sleeping; crossing 16 GB switches to reserved RAM and disables memory suspend) and Blaxel (automatic standby after roughly 5–15 seconds idle) drop compute charges to zero automatically while keeping state ready to resume. Vercel Sandbox and Cloudflare Sandboxes drop CPU billing during waits via Active CPU metering, but still bill provisioned memory (and disk on Cloudflare) wall-clock until stopped. Modal keeps idle cost low if you leave its tiny default reservation (0.125 CPU cores and 128 MiB RAM) and let sandboxes burst."
+    a: "Fly.io Sprites 2.0 (for VMs up to 16 GB RAM, billing only cold storage while sleeping; crossing 16 GB switches to reserved RAM and disables memory suspend) and Blaxel (automatic standby after roughly 5–15 seconds idle) drop compute charges to zero automatically while keeping state ready to resume. E2B and BlinkVM also stop compute charges while keeping live RAM, disk, and processes on an explicit pause() call. Vercel Sandbox and Cloudflare Sandboxes drop CPU billing during waits via Active CPU metering, but still bill provisioned memory (and disk on Cloudflare) wall-clock until stopped. Modal keeps idle cost low if you leave its tiny default reservation (0.125 CPU cores and 128 MiB RAM) and let sandboxes burst."
   - q: "Which agent sandboxes support GPUs or non-Linux operating systems?"
-    a: "Only Modal Sandboxes (NVIDIA T4 through B300, requiring gVisor runtime) and Daytona (NVIDIA H100/H200/B200/B300/RTX/L40S and AMD MI355X on ephemeral Linux containers) document GPU sandboxes. For non-Linux guests, only Daytona offers Windows VMs and macOS VMs (on dedicated Apple Silicon Mac minis reserved in 24-hour blocks); the other eight platforms run Linux guests."
+    a: "Only Modal Sandboxes (NVIDIA T4 through B300, requiring gVisor runtime) and Daytona (NVIDIA H100/H200/B200/B300/RTX/L40S and AMD MI355X on ephemeral Linux containers) document GPU sandboxes. For non-Linux guests, only Daytona offers Windows VMs and macOS VMs (on dedicated Apple Silicon Mac minis reserved in 24-hour blocks); the other nine platforms run Linux guests."
   - q: "Which AI agent sandboxes can I actually self-host under an open-source license in 2027?"
-    a: "Among the nine platforms compared here, two runtimes are actively maintained open source under Apache-2.0 as of December 30, 2026: E2B's production runtime (e2b-dev/runtime, cloud Terraform or single-node E2B Embed) and Microsandbox (local-first zero-daemon libkrun microVMs, explicitly beta as of December 2026). Separately, OpenSandbox—originally open-sourced by Alibaba in March 2026 and contributed to the Linux Foundation's Agentic AI Foundation (AAIF) on October 22, 2026—offers a vendor-neutral open-source sandbox protocol across Docker, Firecracker, and Kubernetes. Daytona archived its AGPL-3.0 open-source repository (v0.190.0) in June 2026; Modal, Vercel Sandbox, Fly.io Sprites, Blaxel, Cloudflare Sandboxes, and Depot Sandboxes are proprietary managed platforms with open-source SDKs."
+    a: "Among the ten platforms compared here, three runtimes are actively maintained open source as of December 31, 2026: E2B's production runtime (e2b-dev/runtime, Apache-2.0, cloud Terraform or single-node E2B Embed), Microsandbox (Apache-2.0, local-first zero-daemon libkrun microVMs, explicitly beta as of December 2026), and BlinkVM's Firecracker engine (blink-new/blinkvm, AGPL-3.0, single Linux KVM host with in-memory pause only; off-host checkpoints are cloud-only). Separately, OpenSandbox—originally open-sourced by Alibaba in March 2026 and contributed to the Linux Foundation's Agentic AI Foundation (AAIF) on October 22, 2026—offers a vendor-neutral open-source sandbox protocol across Docker, Firecracker, and Kubernetes. Daytona archived its AGPL-3.0 open-source repository (v0.190.0) in June 2026; Modal, Vercel Sandbox, Fly.io Sprites, Blaxel, Cloudflare Sandboxes, and Depot Sandboxes are proprietary managed platforms with open-source SDKs."
   - q: "Which sandbox has the strictest default network security?"
-    a: "Cloudflare Sandboxes 1.0 is the only cloud sandbox here that starts with outbound internet disabled by default (requiring enableInternet: true), pairing programmable Worker outbound handlers for credential injection. Fly.io Sprites 2.0 (host-enforced host/path/HTTP-method egress rules, Connectors, and scoped WireGuard Fly Connectors), E2B, Modal (OutboundPolicy), Vercel Sandbox (Firewall), and Microsandbox (placeholder substitution with block-and-terminate) all offer strong opt-in egress controls and secret brokering."
+    a: "Cloudflare Sandboxes 1.0 is the only cloud sandbox here that starts with outbound internet disabled by default (requiring enableInternet: true), pairing programmable Worker outbound handlers for credential injection. Fly.io Sprites 2.0 (host-enforced host/path/HTTP-method egress rules, Connectors, and scoped WireGuard Fly Connectors), E2B, Modal (OutboundPolicy), Vercel Sandbox (Firewall), BlinkVM (per-sandbox domain/CIDR allow-lists and egress-proxy secret rules), and Microsandbox (placeholder substitution with block-and-terminate) all offer strong opt-in egress controls and secret brokering."
   - q: "How does this guide differ from the sandboxing security guide?"
-    a: "Our sandboxing AI-generated code guide focuses on threat models, OS/microVM isolation mechanics, and policy design across four core runtimes. This guide compares nine production platforms head-to-head for 2027 on pause/resume semantics, idle thinking-time billing, GPU and OS coverage, egress defaults, MCP support, and verified December 2026 maturity caveats."
+    a: "Our sandboxing AI-generated code guide focuses on threat models, OS/microVM isolation mechanics, and policy design across four core runtimes. This guide compares ten production platforms head-to-head for 2027 on pause/resume semantics, idle thinking-time billing, GPU and OS coverage, egress defaults, MCP support, and verified late-December 2026 maturity caveats."
 sources:
   - title: "E2B Documentation and Runtime"
     url: "https://docs.e2b.dev/"
@@ -81,17 +81,44 @@ sources:
   - title: "Depot MCP Server"
     url: "https://depot.dev/docs/mcp"
     publisher: "Depot"
+  - title: "BlinkVM Sandboxes Overview"
+    url: "https://blinkvm.dev/sandboxes/"
+    publisher: "BlinkVM"
+  - title: "BlinkVM Sandbox Benchmarks"
+    url: "https://blinkvm.dev/benchmarks/sandboxes/"
+    publisher: "BlinkVM"
+  - title: "BlinkVM Sandbox Lifecycle"
+    url: "https://blinkvm.dev/docs/concepts/sandboxes/"
+    publisher: "BlinkVM"
+  - title: "BlinkVM Regions"
+    url: "https://blinkvm.dev/docs/concepts/regions/"
+    publisher: "BlinkVM"
+  - title: "BlinkVM Pause and Resume"
+    url: "https://blinkvm.dev/docs/sandboxes/pause-resume/"
+    publisher: "BlinkVM"
+  - title: "BlinkVM Security"
+    url: "https://blinkvm.dev/security/"
+    publisher: "BlinkVM"
+  - title: "BlinkVM MCP Server"
+    url: "https://blinkvm.dev/docs/mcp/"
+    publisher: "BlinkVM"
+  - title: "BlinkVM Pricing"
+    url: "https://blinkvm.dev/pricing/"
+    publisher: "BlinkVM"
+  - title: "BlinkVM Self-Hosting"
+    url: "https://blinkvm.dev/docs/self-hosting/"
+    publisher: "BlinkVM"
   - title: "Microsandbox Documentation"
     url: "https://docs.microsandbox.dev/getting-started/introduction"
     publisher: "Microsandbox"
 related: ["tool:e2b", "tool:daytona", "tool:modal", "tool:vercel-sandbox", "guide:sandboxing-ai-generated-code", "guide:best-background-async-coding-agents-2026", "guide:best-durable-execution-engines-for-ai-agents-2026", "news:2026-12-16-fly-io-sprites-2-agent-sandboxes"]
 ---
 
-**Updated Dec 30, 2026 for 2027:** Executing LLM-generated code on your application server is a security incident waiting to happen—[sandboxing AI-generated code](/guides/advanced/sandboxing-ai-generated-code) explains why containers alone often leave too much host kernel exposed, and December 2026's critical CVSS 9.9 Red Hat OpenShift OLMv0 privilege-escalation advisory (`CVE-2026-133354`, affecting operators including OpenShift Sandboxed Containers via global RBAC aggregation) proved that self-managed cluster control planes can break tenant isolation even above hardware VMs. Once you decide to isolate agent tool runs in dedicated sandboxes, the real engineering trade-offs shift quickly: **who pays while the VM sits idle waiting on a 45-second reasoning call**, whether pause/resume preserves live RAM or only disk, whether egress starts open or denied, and whether you need GPUs, macOS, or an open-source runtime you can self-host.
+**Updated Dec 31, 2026 for 2027:** Executing LLM-generated code on your application server is a security incident waiting to happen—[sandboxing AI-generated code](/guides/advanced/sandboxing-ai-generated-code) explains why containers alone often leave too much host kernel exposed, and December 2026's critical CVSS 9.9 Red Hat OpenShift OLMv0 privilege-escalation advisory (`CVE-2026-133354`, affecting operators including OpenShift Sandboxed Containers via global RBAC aggregation) proved that self-managed cluster control planes can break tenant isolation even above hardware VMs. Once you decide to isolate agent tool runs in dedicated sandboxes, the real engineering trade-offs shift quickly: **who pays while the VM sits idle waiting on a 45-second reasoning call**, whether pause/resume preserves live RAM or only disk, whether egress starts open or denied, and whether you need GPUs, macOS, or an open-source runtime you can self-host.
 
-Prices change frequently; the linked tool pages and vendor pricing pages track current rates. This guide compares nine production sandbox platforms for 2027 on architecture, billing mechanics, egress controls, and verified late-December 2026 milestones—including [Fly.io Sprites 2.0 GA](/news/2026-12-16-fly-io-sprites-2-agent-sandboxes) (December 15, 2026), Cloudflare's Sandbox SDK 0.x end-of-support cutoff (December 31, 2026), and the rise of Linux Foundation AAIF's open-source **OpenSandbox** standard.
+Prices change frequently; the linked tool pages and vendor pricing pages track current rates. This guide compares ten production sandbox platforms for 2027 on architecture, billing mechanics, egress controls, and verified late-December 2026 milestones—including [Fly.io Sprites 2.0 GA](/news/2026-12-16-fly-io-sprites-2-agent-sandboxes) (December 15, 2026), Cloudflare's Sandbox SDK 0.x end-of-support cutoff (December 31, 2026), and the rise of Linux Foundation AAIF's open-source **OpenSandbox** standard.
 
-## The 2027 comparison table (checked Dec 30, 2026)
+## The 2027 comparison table (checked Dec 31, 2026)
 
 | Platform | Default isolation | Memory pause / resume | Idle "LLM thinking time" billing | GPUs | Default egress | Self-host / OSS runtime |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -103,6 +130,7 @@ Prices change frequently; the linked tool pages and vendor pricing pages track c
 | Blaxel | Dedicated microVM (VMM unnamed in docs) | Automatic perpetual standby (~5–15s idle, RAM + disk kept); manual Fork (private preview as of Dec 2026) | Auto-standby to zero compute (~5–15s idle); bills snapshot storage only | No | Open (Proxy secret injection & domain filtering public preview as of Dec 2026) | No OSS runtime (Enterprise BYOM; MIT/Apache-2.0 SDKs) |
 | Cloudflare Sandboxes | Linux microVM (Containers) + V8 isolates (Dynamic Workers) | Disk-only via Container Snapshots (public beta as of Dec 2026) or R2 backup | Hybrid: Active CPU + wall-clock Provisioned Memory & Disk (Workers Paid required) | No | **Default-deny** in SDK 1.0 (`enableInternet: true` opt-in + Worker handlers); 0.x fixes end Dec 31, 2026 | No (proprietary edge SaaS; Apache-2.0 SDK) |
 | Depot Sandboxes | Dedicated Linux microVM on Depot Metal (VMM unnamed; full Linux syscalls + Docker) | Disk-only via `sandbox.snapshot()` (home dir minus caches/toolchains + all of `/workspace`, up to 25 GiB; skips `/tmp`); no restart | Wall-clock per vCPU-second (no 1m minimum; shared 4-product minutes pool measured at 2 vCPU) until stopped or timeout | — | Open unless a Network Policy profile is assigned (Tailscale auto-join when enabled for sandboxes) | No OSS runtime (Business adds custom regions + deploy-in-your-AWS; MIT Node.js SDK) |
+| BlinkVM | Firecracker microVM up to 8 vCPUs / 16 GiB (jailed monitor: chroot, namespaces, seccomp, cgroup caps); dedicated machine above that | Full RAM + disk + processes saved off-host on manual pause (vendor-reported median: 158 ms pause, 175 ms resume after 10s pause); memory+disk fork; `autoResume: true` | Wall-clock per vCPU-second + GiB-second until paused, deleted or timeout (zero compute paused; saved state free to 50 GiB/team) | No | Open on TCP 22/53/80/443/9418 + DNS (per-sandbox off or domain/CIDR allow-list; metadata and private ranges blocked) | Yes: AGPL-3.0 engine (`blink-new/blinkvm`, single KVM host) + Apache-2.0 SDKs/MCP |
 | Microsandbox | `libkrun` microVM (KVM / Apple HVF / Windows WHP preview as of Dec 2026) | Local: full RAM pause/resume + live fork; Cloud: stopped disk snapshots only | Local: zero cloud cost. Cloud: running CPU+RAM+disk (cheaper Shared CPU tier) | No | Open public IPs (private/metadata blocked; placeholder secrets + block-and-terminate) | Yes: local-first Apache-2.0 (`superradcompany/microsandbox`, beta as of Dec 2026) |
 
 ## Four idle-billing models to understand first
@@ -112,7 +140,7 @@ Coding and research agents spend most of their wall-clock time waiting on model 
 - **Automatic scale-to-zero compute.** Fly.io Sprites (~30 seconds idle) and Blaxel (~5–15 seconds idle) automatically freeze memory and stop compute charges during waits, billing only storage until the next command or HTTP request wakes the VM.
 - **Active CPU plus wall-clock provisioned memory.** Vercel Sandbox and Cloudflare Sandboxes bill CPU only while code executes, so waiting on an LLM call burns zero CPU—**but** provisioned RAM (and disk on Cloudflare) keeps billing every minute until you stop the sandbox or an inactivity timeout fires.
 - **Elastic bursting from a tiny reservation floor.** Modal bills `max(request, actual)` at a 3x non-preemptible CPU/RAM multiplier, yet its default reservation is just 0.125 physical cores and 128 MiB RAM—leaving idle cost low if you avoid inflating explicit resource requests and pair sandboxes with `idle_timeout`.
-- **Allocated wall-clock until explicit pause or stop.** E2B, Daytona, Depot Sandboxes, and Microsandbox Cloud bill reserved compute continuously while running; you must rely on pause/stop calls or automatic timeout policies to stop the meter.
+- **Allocated wall-clock until explicit pause or stop.** E2B, Daytona, Depot Sandboxes, BlinkVM, and Microsandbox Cloud bill reserved compute continuously while running; you must rely on pause/stop calls or automatic timeout policies to stop the meter. Of these, only E2B and BlinkVM keep live memory and running processes across a pause by default (Daytona only on VM classes).
 
 ## The platforms, one at a time
 
@@ -196,6 +224,22 @@ Read the December 2026 boundaries carefully before wiring up untrusted agent fle
 
 **Verdict:** a strong fit for TypeScript/Node.js teams—especially those already on Depot CI or running Docker-heavy agent builds—that want bare-metal x86-64/ARM64 Linux microVMs up to 64 vCPUs, Tailscale private networking, and durable post-stop logs, and can manage explicit `snapshot()`/`stop()` lifecycles and cache opt-outs for untrusted code.
 
+### BlinkVM: Firecracker memory pause, per-second billing, and an AGPL-3.0 engine
+
+[BlinkVM](https://blinkvm.dev/sandboxes/) (from 1Flow, Inc.) runs each sandbox as a Linux VM with its own kernel, disk, and network. Sandboxes up to `xlarge-x64` (8 vCPUs and 16 GiB) run as Firecracker microVMs on shared hosts in AWS `us-west-2` (Oregon)—sharing no kernel, files, or processes, with the monitor jailed as its own user in a chroot, separate PID/IPC/UTS/mount namespaces, Firecracker's seccomp filter, and cgroup caps on memory, disk I/O, and processes—while sizes larger than that start on a dedicated machine in AWS `us-east-2` (Ohio) ([security](https://blinkvm.dev/security/), [regions](https://blinkvm.dev/docs/concepts/regions/)). The default sandbox is 2 vCPUs and 2 GiB on x86_64 Debian with Python 3.12, Node 22, git and curl. You can build templates from a Dockerfile (`POST /v1/templates`) or start from ready-made `claude`, `codex` and code-interpreter templates.
+
+Its pitch is E2B-style memory pause with per-second billing. `sandbox.pause()` returns `200` once memory, disk, and running processes are saved off-host to regional storage—so a paused sandbox survives host loss unless its state is too large to upload—and releases the machine; `Sandbox.connect(id)` resumes it from any program holding the ID ([lifecycle](https://blinkvm.dev/docs/concepts/sandboxes/), [pause and resume](https://blinkvm.dev/docs/sandboxes/pause-resume/)). BlinkVM's own production [benchmarks](https://blinkvm.dev/benchmarks/sandboxes/) (2026-12-16, raw rows published) measure a median **175 ms** resume after a 10-second pause (12 runs, slowest 203 ms) and **10.6 ms** median / **13.4 ms** p95 for a short command (30 runs), alongside earlier 2026-12-12 benchmarks (2 vCPU / 4 GiB) reporting p50s of 481 ms from create to first command output with reused connections, 158 ms to pause, and 1.21 s for a memory-and-disk fork; treat these as vendor-reported. Running sandboxes bill $0.000006 per vCPU-second plus $0.000002 per GiB-second ($0.0576 an hour at the default size) with no minimum. Paused sandboxes pay no compute, and saved state is free up to 50 GiB per team, then $0.10 per GiB-month ([pricing](https://blinkvm.dev/pricing/)). Plans run from Free (10 sandboxes at once) to Scale ($749 a month, 5,000).
+
+Programmatic control comes through Apache-2.0 TypeScript (`@blinkdotnew/blinkvm`) and Python (`blinkvm`, with an `AsyncSandbox` twin) SDKs over a REST API, plus packages for LangChain Deep Agents and Mastra. A local stdio [MCP server](https://blinkvm.dev/docs/mcp/) (`@blinkdotnew/blinkvm-mcp`, Node.js 22+) exposes 25 scope-gated tools to Claude Code, Cursor and other MCP clients, covering create, exec, file push/pull, pause, resume, fork, named snapshots and signed port-preview URLs. Each tool is listed only when the API token carries its scopes.
+
+Read the late-December 2026 boundaries before standardizing on it:
+- **Pausing is manual:** there is no automatic idle-timer pause, so a running sandbox bills vCPU and memory wall-clock (LLM wait time included) until you pause or delete it or its lifetime ends. Lifetimes default to 5 minutes from an SDK create (1 hour over REST) and cap at 24 hours on Free and 7 days on paid plans. Paused time doesn't count; two settings bridge the gap: `onTimeout: "pause"` pauses at the end of the lifetime instead of deleting, and `autoResume: true` resumes the sandbox automatically on the next command, file call, or preview request. Paused sandboxes are deleted with their state after 30 days.
+- **Network defaults:** outbound traffic is open on TCP ports 22, 53, 80, 443 and 9418 plus DNS. A per-sandbox policy can turn it off or limit it to a domain and CIDR allow-list, enforced on the host by a filtering DNS resolver, and the cloud metadata service, private ranges and host loopback are always blocked. Write-only **secret rules** have a host egress proxy inject credentials for matching hosts, so only a placeholder enters the sandbox.
+- **Scope:** Linux x86_64 and CPU-only (no GPU sandboxes), two US AWS regions (`us-west-2` Oregon for shared-host microVMs up to 8 vCPUs / 16 GiB; `us-east-2` Ohio for larger dedicated machines), and a new team adds a card to start while paying nothing until usage (the Free plan's $10 starter credit is one-time, per GitHub account and per card). The service is young: public uptime monitoring began December 11, 2026. Growth and Scale add OIDC single sign-on and SCIM, and every team gets an append-only audit log.
+- **Self-hosting:** the Firecracker engine (`odr-hostd serve-local`), guest agents, 10 Firecracker v1.18.0 patches and a 45-check isolation suite are open source under **AGPL-3.0** at [`blink-new/blinkvm`](https://github.com/blink-new/blinkvm) ([guide](https://blinkvm.dev/docs/self-hosting/)). It runs on one Linux x86-64 KVM host, and self-hosted pause freezes VMs in memory: off-host checkpoints that survive host loss are BlinkVM Cloud only. Check AGPL-3.0's network-use terms before embedding it in a hosted product.
+
+**Verdict:** a strong fit for Python or TypeScript agent teams that want full off-host memory pause on Firecracker, per-second billing with zero compute while paused, and an engine they can inspect or self-host. It suits teams comfortable with US-only AWS regions (`us-west-2` and `us-east-2`), x86_64 CPU-only sandboxes, and explicit pause calls (or `onTimeout: "pause"` + `autoResume: true`) in their agent loop.
+
 ### Microsandbox: local-first Apache-2.0 `libkrun` microVMs
 
 [Microsandbox](https://docs.microsandbox.dev/getting-started/introduction) (`superradcompany/microsandbox`, formerly `zerocore-ai/microsandbox`, Apache-2.0) takes a local-first, zero-daemon approach: every sandbox spawns directly as a non-root child process using Red Hat's **`libkrun`** microVM library and `smoltcp` userspace networking—running on Linux KVM, Apple Silicon macOS (Hypervisor.framework), and Windows 10+ (Windows Hypervisor Platform, preview as of December 2026) with vendor-claimed guest boot times under 100 ms on Apple M1. Five official SDKs (TypeScript, Python, Rust, Go, Ruby) and an Apache-2.0 **`microsandbox-mcp`** server work identically locally or against **Microsandbox Managed Cloud** (`MSB_BACKEND=remote`).
@@ -216,6 +260,7 @@ Two big caveats govern adoption today. First, its own README warns clearly that 
 - **Fast perpetual RAM standby and a built-in streamable HTTP MCP server per sandbox:** Blaxel (avoid relying on its snapshot/proxy features, still in preview as of December 2026, in production yet).
 - **Default-deny outbound internet and programmable Worker proxies inside a Cloudflare stack:** Cloudflare Sandboxes 1.0 (plan off 0.x after the December 31, 2026 support cutoff).
 - **Bare-metal x86-64/ARM64 Linux microVMs up to 64 vCPUs with Docker inside, Tailscale, and durable logs in a Node.js/Depot stack:** [Depot Sandboxes](https://depot.dev/docs/sandboxes/overview) (noting disk-only snapshots and `v0.1.0-beta.8` SDK status as of December 2026).
+- **Firecracker memory pause (RAM, disk and processes) saved off-host with per-second billing, zero compute while paused, and an AGPL-3.0 engine you can self-host:** [BlinkVM](https://blinkvm.dev/sandboxes/) (US AWS regions `us-west-2` and `us-east-2`, x86_64 CPU-only, manual pause with `onTimeout: "pause"` and `autoResume: true`).
 - **Zero-daemon Apache-2.0 microVMs on your own Mac or KVM server:** Microsandbox (accepting pre-1.0 beta status as of December 2026), or track Linux Foundation AAIF's **OpenSandbox** for a vendor-neutral multi-runtime protocol.
 
 For the underlying security threat model—and why execution sandboxes should pair with crash-proof orchestration—read [sandboxing AI-generated code](/guides/advanced/sandboxing-ai-generated-code) and [the best durable execution engines for AI agents](/guides/comparisons/best-durable-execution-engines-for-ai-agents-2026).
