@@ -1,14 +1,14 @@
 ---
 name: "Daytona"
-description: "Agent sandboxes that start in under 90ms: Linux containers by default, plus Linux VM, Windows, macOS and GPU classes. Managed cloud; the AGPL repo is archived."
+description: "Daytona v2 runs agent code in hardware-isolated VMs. See Linux Firecracker defaults, persistence, network policy, SDK setup and a worked hourly cost."
 date: 2026-06-11
-updated: 2026-11-27
-reviewed: 2026-11-27
-url: "https://www.daytona.io"
+updated: 2027-01-01
+reviewed: 2027-01-01
+url: "https://www.daytona.com"
 pricing: "freemium"
 category: "platform"
-repo: "https://github.com/daytonaio/daytona"
-license: "AGPL-3.0"
+repo: "https://github.com/daytona/clients"
+license: "Apache-2.0 (SDKs)"
 os: ["Web"]
 color: "green"
 topics: ["ai-agents-systems"]
@@ -17,43 +17,49 @@ tags: ["sandbox", "code-execution", "agents", "infrastructure"]
 featured: false
 alternativeTo: ["e2b", "modal", "vercel-sandbox"]
 sameAs:
-  - "https://github.com/daytonaio/daytona"
-  - "https://www.daytona.io/docs/"
-  - "https://app.daytona.io"
-related: ["guide:sandboxing-ai-generated-code", "tool:e2b", "tool:modal", "tool:vercel-sandbox", "glossary:computer-use"]
-summary: "Daytona runs sandboxes for AI agents: Linux containers that start in under 90ms by default, plus Linux VM, Windows, macOS and GPU classes, with snapshots, volumes and SDKs in five languages. The cloud is usage-billed with signup credits. The AGPL-3.0 repository was archived in 2026 and gets no updates, so self-hosting means running unmaintained code."
+  - "https://github.com/daytona/clients"
+  - "https://www.daytona.com/docs/"
+  - "https://app.daytona.com"
+related: ["guide:sandboxing-ai-generated-code", "guide:best-ai-agent-sandboxes-2026", "tool:e2b", "tool:modal", "tool:vercel-sandbox", "glossary:computer-use"]
+summary: "Daytona v2 runs agent code in hardware-isolated virtual machines. Standard Linux sandboxes use Firecracker and disappear at timeout by default. Choose persistence at creation to keep files across stops or resume a process after a pause. Even an idle Linux VM incurs CPU and memory charges while it runs."
 faq:
-  - q: "Is this the same Daytona that managed dev environments?"
-    a: "Same company, different product. Daytona refocused from Codespaces-style dev environments to AI agent runtimes starting late 2024, relaunched in 2025, and raised a $24M FirstMark-led Series A (February 2026) on the new identity — customers include LangChain and Writer. Anything written about Daytona before 2025 describes the old product, and the repo's high star count largely predates the pivot."
+  - q: "Does Daytona use containers or virtual machines?"
+    a: "The old Linux container default described Daytona v0. Each v2 sandbox has its own kernel. Standard Linux uses Firecracker, macOS uses Apple's Virtualization framework, and Daytona documents QEMU for Windows and GPU guests. Its Windows and GPU docs still flag full v2 support as forthcoming."
   - q: "What makes Daytona different from E2B?"
-    a: "Three visible bets: startup speed (sub-90ms creation for the default container class, the headline claim), OS breadth (Linux VM, Windows and macOS sandboxes alongside Linux containers, rare in the category), and Bring Your Own Compute, where Daytona's control plane manages runners on your infrastructure. The fully self-hosted route has faded: the open-source repository says development moved to a private codebase in June 2026 and it will get no further updates. E2B counters with the code-interpreter ergonomics, Apache licensing, and the desktop product."
-  - q: "How is Daytona priced?"
-    a: "Usage-based, as of November 2026 from daytona.io/pricing: $0.0504 per vCPU-hour, $0.0162 per GiB of memory per hour, and $0.000108 per GiB of storage per hour after the first 5 GiB free, all billed per second. Windows is listed at $0.0858 per vCPU-hour and macOS at $0.0082 per core-hour, and preemptible GPUs run hourly from $0.57 (RTX 4090) to $5.17 (Nvidia B300), with an H100 at $2.47. New accounts get $200 in free compute and the startup program grants up to $50k in credits. The archived AGPL-3.0 repository is still free to run, as is and without support, with copyleft obligations if you modify and serve it."
+    a: "Both use Firecracker for Linux. Daytona also lets you reserve a dedicated Mac for macOS jobs. Its Bring Your Own Compute option connects your hardware to a managed control plane. E2B is the stronger fit if you need a maintained open-source runtime you can operate yourself."
+  - q: "How much does an idle Daytona Linux sandbox cost?"
+    a: "At the January 1, 2027 on-demand AMD Zen 3 rate, the default guarantees of half a CPU core and 1 GiB of RAM work out to $0.0667 per running hour. Usage above either guarantee costs more. Pausing stops compute charges, while retained disk data and saved memory still incur storage charges."
 ---
 
-Daytona is the category's speed-and-breadth play, and one of 2026's cleaner pivot stories: the dev-environment manager rebuilt itself as **infrastructure for agent code execution** — "give every agent a computer" — and the market answered (a FirstMark-led $24M Series A in February 2026, with LangChain among the customers).
+Daytona gives an agent a virtual machine for a task. A one-off test run can throw the machine away as soon as the agent collects the log. A notebook that has to resume with a model already loaded needs a different setup. **Choose persistence when you create the sandbox.** You cannot switch it on later.
 
 ## Highlights
 
-- **Sub-90ms sandbox creation** — fast enough that agents treat computers as disposable per-step resources, not provisioned assets.
-- **Real isolation** — Daytona's docs promise a dedicated kernel, filesystem, and network stack per sandbox, with allocated vCPU/RAM/disk. The default class is a Linux container; Linux VM and GPU (NVIDIA and AMD) sandboxes are separate classes.
-- **Lifecycle primitives** — start, stop, pause, **snapshot**; stateful sandboxes persist across runs, and volumes share data between them.
-- **Multi-OS** — Linux containers by default, with Linux VM and Windows sandboxes and macOS sandboxes on dedicated Apple silicon hardware — the unusual capability for testing and automation beyond the Linux monoculture.
-- **Agent-shaped tooling** — process exec, filesystem ops, Git operations, and LSP support exposed through SDKs in Python, TypeScript, Ruby, Go, and Java.
-- **Two supported deployment modes** — managed cloud (US and EU regions), or Bring Your Own Compute, which attaches your own runner nodes to Daytona's control plane and has to be enabled for your organization. The self-hosted AGPL stack survives only in the archived repository.
+- **Isolation.** [Daytona v2](https://www.daytona.com/docs/sandboxes#virtualization) gives each sandbox its own kernel. Standard Linux runs on Firecracker with KVM. The shared-kernel container default belonged to v0.
+- **State.** A [persistent Linux sandbox](https://www.daytona.com/docs/persistence) keeps files across stops. A pause also saves live processes and RAM. An attached volume prevents a Linux pause. If the timeout action is pause, the sandbox stops instead and loses in-memory state.
+- **Hardware.** macOS runs under Apple's Virtualization framework on dedicated Apple silicon. [Reserve a whole Mac](https://www.daytona.com/docs/macos-sandboxes/reservations) for 24 hours or 30 days. Daytona documents QEMU with KVM for [Windows](https://www.daytona.com/docs/windows-sandboxes) and [GPU sandboxes](https://www.daytona.com/docs/gpu-sandboxes). Both pages say full v2 support is still coming, so confirm availability for your project.
+- **Deployment.** Use Daytona Cloud or connect your own runners to Daytona's control plane through [Enterprise Bring Your Own Compute](https://www.daytona.com/docs/bring-your-own-compute). The [Apache-2.0 clients](https://github.com/daytona/clients) cover Python, TypeScript and Go. The [archived AGPL-3.0 core](https://github.com/daytonaio/daytona) is a legacy release.
 
 ## In an AI-assisted workflow
 
+For a Python agent running tests on generated code, keep `DAYTONA_API_KEY` in the calling process. Install the [Python SDK](https://www.daytona.com/docs/python-sdk) on Python 3.10 or later.
+
 ```bash
-pip install "daytona[v0-sdk]>=2,<3"      # or: npm install @daytona/sdk@2
-# sandbox = Daytona().v0.create(); sandbox.process.exec("python analyze.py")
+python -m pip install "daytona>=2,<3"
 ```
 
-The fit: agent systems that churn through many short-lived executions (where 90ms vs seconds compounds), need Windows or macOS targets, or have compliance reasons to keep compute on their own infrastructure through Bring Your Own Compute.
+1. Create a client with `from daytona import Daytona` and `with Daytona() as client:`, then call `client.v2.create()` for new work. Set `network_policy={"block_all": True}` for offline tests. [Outbound internet is open by default](https://www.daytona.com/docs/network-limits#default-network-access), while inbound access stays closed until you expose a port.
+2. Give the job an explicit [lifetime](https://www.daytona.com/docs/lifecycle#lifetime-timeout). The project default applies if set, otherwise the fallback is 300 seconds, subject to the organization limit. A busy test suite can still hit that deadline. Check for the `started` state before running the tests.
+3. Copy the test log out and call `client.v2.delete(sandbox)` in `finally`. The [Python example in our sandboxing guide](/guides/advanced/sandboxing-ai-generated-code) handles a queued response and limits outbound access to one host.
 
-> [!NOTE]
-> SDK 2.x connects to Daytona Cloud only; the docs say to stay on SDK 0.x (`pip install "daytona<1"`, `npm install @daytona/sdk@0`) if you need a custom API URL. Two npm scopes exist from the transition, legacy `@daytonaio/sdk` and current `@daytona/sdk` (both still published). And per-second billing means idle sandboxes cost money until stopped: wire cleanup into the agent's lifecycle.
+If an older integration calls `.v0.create()`, follow the [migration guide](https://www.daytona.com/docs/migrate-from-v0). Archived v0 sandboxes need individual imports. The old auto-archive and delete-after-stop timers do not carry over.
 
-## Good to know
+## What a running Linux sandbox costs
 
-The `daytonaio/daytona` repository is AGPL-3.0 and archived: its README says that as of June 2026 core development moved to a private codebase and the repo "will receive no further updates, fixes, or releases", though it stays free to use and fork. The SDKs keep shipping on PyPI and npm under Apache-2.0. The repo's roughly 71k GitHub stars (as of November 2026) substantially predate the pivot to agent sandboxes, so judge adoption by the 2026 product, not the counter. Category trade-offs versus [E2B](/tools/e2b), [Modal](/tools/modal), and [Vercel Sandbox](/tools/vercel-sandbox): [Sandboxing AI-Generated Code](/guides/advanced/sandboxing-ai-generated-code) and [Daytona alternatives](/tools/daytona/alternatives).
+Daytona [meters CPU and RAM separately each second](https://www.daytona.com/docs/billing#sandbox-billing). For each resource you pay for the higher of the guarantee and actual use. The default Linux guarantees are [0.5 CPU cores](https://www.daytona.com/docs/linux-sandboxes/cpu-cores) and [1 GiB of RAM](https://www.daytona.com/docs/linux-sandboxes/memory).
+
+Select **On-demand** on [Daytona's pricing page](https://www.daytona.com/pricing). As of January 1, 2027, the listed AMD Zen 3 rates give a minimum cost per running hour of `0.5 × $0.101 + 1 × $0.0162 = $0.0667`. A thousand 45-second waits at those guarantees add up to 12.5 running hours, or about **$0.83**. Using more CPU or memory increases that bill.
+
+Ephemeral SSD is free. Pausing or stopping ends compute charges. Persistent disk data beyond the base image and memory saved on pause cost $0.000108 per GiB-hour. A personal organization can get $100 in compute credits for verifying an email and another $100 for adding a card. Free credits exclude GPUs and GPU reservations.
+
+Compare [Daytona alternatives](/tools/daytona/alternatives) or see how [ten sandbox providers bill for idle time](/guides/comparisons/best-ai-agent-sandboxes-2026).

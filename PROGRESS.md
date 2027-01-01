@@ -1855,3 +1855,10 @@ Code (beta) + M365 add-ins; mobile support UNVERIFIED (avoided the claim).
 - Updated the existing picker and guide. Both standalone links retain the reader's billing, workload, spending and seat choices. Figures travel in URL fragments.
 - Checked pricing and API credit eligibility on December 29. The guide keeps December 25 as its last full review date.
 - Verified the guide's examples and 528 monthly totals, all seven calculator tests, both guide links, legacy URLs, keyboard input and responsive layouts. Validation, editorial checks, type checking, lint and the local production build passed.
+
+## January 1, 2027 • Daytona v2 sandboxing correction
+
+- Replaced v0 container defaults at three existing URLs. The four-provider guide covers safe execution and cleanup, the profile covers setup and on-demand rates, and the ten-provider comparison covers hardware and idle costs. The two comparisons retain their previous full-review dates.
+- Checked virtualization, migration, network policy, timers, persistence, hardware availability and billing against Daytona's documentation. The default Linux guarantees at the on-demand AMD Zen 3 rates total $0.0667 per running hour.
+- Checked the published Python example locally with CPython 3.12.14 and daytona 2.24.0 using simulated responses. Success, failure and a queued start each triggered deletion. The client rejected a zero lifetime before sending a request. Hosted execution was outside this test.
+- Editorial review, content validation, type checking, lint, the production build with locked dependencies and external-link checks passed. Two search descriptions changed. Verified all three pages at 390 and 1440 pixels, their Markdown versions, canonical URLs, FAQs and sitemap dates locally.

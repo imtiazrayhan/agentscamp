@@ -5,28 +5,28 @@ seoTitle: "E2B vs Modal vs Daytona vs Vercel Sandbox: AI Agent Sandboxes Compare
 seoDescription: "Where should agent-written code run? E2B, Modal, Daytona, and Vercel Sandbox compared on isolation, persistence, and cost, plus rules for safe execution."
 author: "Imtiaz Rayhan"
 date: 2026-06-11
-updated: 2026-11-27
+updated: 2027-01-01
 reviewed: 2026-11-27
 color: "green"
 topics: ["ai-agents-systems", "ai-safety-security"]
 audience: ["developers", "ai-engineers", "devops", "security"]
 tags: ["sandboxing", "code-execution", "agents", "comparison", "security"]
 featured: true
-summary: "Run agent-written code in a disposable sandbox with a default-deny network policy. E2B and Vercel Sandbox use Firecracker microVMs, Modal uses gVisor or microVMs, and Daytona defaults to Linux containers with VM classes on request. All four leave outbound internet open unless you restrict it."
+summary: "Give agent-written code a disposable sandbox and restrict outbound access before it runs. E2B, Vercel Sandbox and Daytona v2 on Linux use Firecracker microVMs. Modal uses gVisor or microVMs. All four allow outbound internet by default. On Daytona v2, the lifetime clock keeps ticking even while code runs."
 keyTakeaways:
   - "Code a model wrote runs in isolation, with its own filesystem and network, never in your application's process or on your host."
-  - "Isolation is not uniform: E2B and Vercel Sandbox run Firecracker microVMs, Modal uses gVisor or microVMs, and Daytona's default sandbox is a Linux container, with Linux and Windows VM classes when you need a separate kernel."
-  - "Outbound internet is open by default on E2B, Modal and Vercel Sandbox, and on Daytona's higher tiers. Every one of them has a block-all switch and a domain or CIDR allowlist; none of them turns it on for you."
-  - "Default lifetimes are short (5 minutes on E2B, Modal and Vercel Sandbox; a 15-minute inactivity auto-stop on Daytona) and the ceiling for one continuous run is 24 hours on E2B Pro, Modal and Vercel Pro."
-  - "Only Modal and Daytona offer GPU sandboxes. E2B is CPU-only."
-  - "Daytona's public AGPL-3.0 repository has been unmaintained since June 2026, so E2B's Apache-2.0 runtime is the only actively developed self-host option of the four."
+  - "E2B, Vercel Sandbox and Daytona v2 on Linux give each sandbox its own kernel with Firecracker. Modal uses gVisor or microVMs."
+  - "All four start with open outbound internet. Deny outbound traffic at creation and allow only the hostnames or IP ranges the job requires."
+  - "E2B, Modal and Vercel Sandbox default to five minutes. Daytona v2 uses the project lifetime or five minutes, subject to the organization cap. An ephemeral sandbox is deleted at expiry even if a job is still running."
+  - "Modal and Daytona document GPU sandboxes. Check availability before relying on Daytona v2 for GPUs or Windows."
+  - "E2B has a maintained Apache-2.0 runtime for self-hosting. Daytona offers a managed control plane for your hardware and has archived its older AGPL-3.0 runtime."
 faq:
   - q: "Why can't the agent just run code on my server?"
     a: "Because generated code is untrusted by definition. It is not necessarily malicious, but nobody reviewed it: it can read your environment variables, exhaust memory, or follow instructions injected through content the model read. A sandbox gives it a real computer with nothing of yours inside, disposable by design. This is least privilege applied to execution."
   - q: "Which sandbox platform should I pick?"
-    a: "Pick E2B for a code-interpreter tool with rich outputs and pause/resume, or if you need to self-host an actively maintained runtime. Pick Modal if the generated code needs a GPU or you already run inference there. Pick Daytona for Windows or macOS targets. Pick Vercel Sandbox if your app deploys on Vercel and you want credentials brokered at the firewall."
+    a: "Pick E2B for a code interpreter with rich outputs or a maintained runtime you can self-host. Pick Modal if you already run GPU inference there. Consider Daytona v2 for Linux microVMs or macOS on dedicated Macs. Confirm Windows and GPU support for your deployment first. Pick Vercel Sandbox if your app deploys on Vercel and you want credentials brokered at the firewall."
   - q: "Do these sandboxes block network access by default?"
-    a: "No. E2B, Modal and Vercel Sandbox all start with unrestricted outbound internet, and Daytona does on Tier 3 and above. You opt in to restriction: allow_internet_access=False or network deny/allow lists on E2B, block_network=True or outbound allowlists on Modal, network_block_all or allow lists on Daytona, and networkPolicy 'deny-all' or an allow list on Vercel Sandbox."
+    a: "All four allow outbound internet by default. For an offline job, use allow_internet_access=False on E2B, block_network=True on Modal, network_policy with block_all set to True on Daytona v2, or the deny-all network policy on Vercel Sandbox. Daytona v2 closes inbound access until you expose a port."
   - q: "Is a domain allowlist enough to stop data exfiltration?"
     a: "It narrows the path but does not close it. E2B, Modal and Vercel Sandbox match HTTPS traffic on the TLS SNI hostname, and Modal's and Vercel's docs both warn that a client can send an allowlisted SNI with a different Host header (domain fronting) when two sites share a TLS endpoint. Allowlist narrow, single-purpose hostnames and keep secrets out of the sandbox."
   - q: "Do I need a sandbox for code the agent writes into my repo?"
@@ -34,42 +34,44 @@ faq:
 related: ["tool:e2b", "tool:daytona", "tool:modal", "tool:vercel-sandbox", "guide:how-computer-use-agents-work", "glossary:guardrails", "glossary:agent-engineering", "guide:owasp-agentic-top-10"]
 ---
 
-Generated code is **untrusted input that executes**. The standard answer is to give every agent a disposable computer, and four platforms sell that: [E2B](/tools/e2b), [Modal](/tools/modal), [Daytona](/tools/daytona) and [Vercel Sandbox](/tools/vercel-sandbox). They differ more than their marketing suggests on isolation technology, GPU support and self-hosting, and they agree on one thing that matters for safety: the network is open until you close it.
+Generated code is **untrusted input that executes**. Give it a disposable computer and decide what it can contact before it runs. [E2B](/tools/e2b), [Modal](/tools/modal), [Daytona](/tools/daytona) and [Vercel Sandbox](/tools/vercel-sandbox) all allow outbound internet by default. Even a program with its own kernel can send your data to an outside server.
 
-Everything in the table was read from each vendor's documentation in November 2026.
+**January 1, 2027 update.** The Daytona column and Python example now cover v2, the default for new work. The previous container and idle-stop instructions described [Daytona v0](https://www.daytona.com/docs/migrate-from-v0). The other three columns reflect the November 2026 documentation review.
 
 ## Side by side
 
-| | E2B | Modal Sandboxes | Daytona | Vercel Sandbox |
+| | E2B | Modal Sandboxes | Daytona v2 | Vercel Sandbox |
 | --- | --- | --- | --- | --- |
-| Isolation | Firecracker microVM | gVisor or microVMs | Linux container by default; Linux VM and Windows VM classes with their own kernel | Firecracker microVM |
-| Guest OS | Linux | Linux | Linux, Windows, macOS | Linux (default image is Ubuntu-based with Node.js and Python) |
-| SDKs | Python, JavaScript/TypeScript | Python, JavaScript, Go | Python, TypeScript, Ruby, Go, Java | JavaScript/TypeScript, Python, CLI |
-| Default lifetime | 5-minute timeout | 5-minute timeout | Auto-stop after 15 minutes of inactivity | 5-minute timeout |
-| Longest continuous run | 1 hour on Hobby, 24 hours on Pro; pausing resets the clock | 24 hours | No fixed cap; set the auto-stop interval to `0` | 45 minutes on Hobby, 24 hours on Pro |
-| State between runs | Pause/resume with memory, snapshots, volumes | Filesystem snapshots, volumes | Snapshots, volumes; pause/resume and fork on VM classes | Persistent by default (state saved on stop), snapshots, Drives |
-| GPU | No, CPU-only | Yes | Yes (NVIDIA and AMD) | Not documented |
-| Outbound network default | Open | Open | Open on Tier 3 and 4, restricted on Tier 1 and 2 | Open (`allow-all`) |
+| Isolation | Firecracker microVM | gVisor or microVMs | Firecracker microVM on Linux, separate kernel per sandbox | Firecracker microVM |
+| Guest OS | Linux | Linux | Linux and macOS. Check Windows availability | Linux (default image is Ubuntu-based with Node.js and Python) |
+| SDKs | Python, JavaScript/TypeScript | Python, JavaScript, Go | Python, TypeScript, Go | JavaScript/TypeScript, Python, CLI |
+| Default lifetime | 5-minute timeout | 5-minute timeout | Project lifetime or 5 minutes, subject to the organization cap | 5-minute timeout |
+| Longest continuous run | 1 hour on Hobby, 24 hours on Pro; pausing resets the clock | 24 hours | 24 hours unless the organization or plan sets a different maximum | 45 minutes on Hobby, 24 hours on Pro |
+| State between runs | Pause/resume with memory, snapshots, volumes | Filesystem snapshots, volumes | Ephemeral by default. Persistent Linux can keep disk on stop or RAM and disk on pause | Persistent by default (state saved on stop), snapshots, Drives |
+| GPU | No, CPU-only | Yes | NVIDIA and AMD documented. Check v2 availability | Not documented |
+| Outbound network default | Open | Open | Open | Open (`allow-all`) |
 | Egress controls | On/off switch, CIDR and domain allow/deny lists | Block all, CIDR allowlist, domain allowlist | Block all, CIDR allowlist, domain allowlist | `deny-all`, domain and CIDR allow rules, credentials brokering |
-| Self-host | Apache-2.0 runtime, actively developed | No | AGPL-3.0 repository, unmaintained since June 2026 | No |
-| Billing model | Per second of running sandbox | Per second, on max(requested, used) CPU and memory | Per second of vCPU, memory and storage | Active CPU time plus provisioned memory |
-| Free allowance | One-time credits on the Hobby plan | Monthly credits on the Starter plan | Free compute credits at signup | Monthly Hobby allotment |
+| Self-host | Apache-2.0 runtime, actively developed | No | Enterprise BYOC with a managed control plane. Legacy core archived | No |
+| Billing model | Per second of running sandbox | Per second, on max(requested, used) CPU and memory | Per second on the higher of guaranteed or used CPU and RAM, plus retained storage | Active CPU time plus provisioned memory |
+| Free allowance | One-time credits on the Hobby plan | Monthly credits on the Starter plan | Up to $200 in one-time personal compute credits | Monthly Hobby allotment |
 
-Current rates are on each tool page: [E2B](/tools/e2b), [Modal](/tools/modal), [Daytona](/tools/daytona), [Vercel Sandbox](/tools/vercel-sandbox).
+See the pricing notes for [E2B](/tools/e2b), [Modal](/tools/modal), [Daytona](/tools/daytona) and [Vercel Sandbox](/tools/vercel-sandbox).
 
 ## What the rows mean in practice
 
-**Isolation is not table stakes.** A Firecracker microVM gives each sandbox its own kernel, so a kernel exploit in generated code has to cross a hypervisor boundary. E2B and Vercel Sandbox do this for every sandbox. Modal's security documentation says each container is isolated "using primitives like gVisor or microVMs". Daytona's default class is a container with dedicated namespaces and enforced resource limits, which shares the host kernel; its Linux VM and Windows classes are full virtual machines. If you run hostile code rather than merely unreviewed code, choose a VM-backed class on purpose.
+**Check which kernel runs the code.** E2B and Vercel Sandbox use Firecracker microVMs. Modal uses gVisor or microVMs. [Daytona v2 gives each sandbox its own kernel](https://www.daytona.com/docs/sandboxes#virtualization). Standard Linux runs on Firecracker with KVM. Daytona documents QEMU with KVM for Windows and GPU workloads, and Apple's Virtualization framework on dedicated Apple silicon for macOS. The [Windows](https://www.daytona.com/docs/windows-sandboxes) and [GPU](https://www.daytona.com/docs/gpu-sandboxes) pages still flag full v2 support as forthcoming.
 
-**Startup time is mostly vendor claims.** Daytona advertises container sandboxes in under 90 ms. Treat that as its number, not a measurement, and benchmark your own image: a custom template with heavy dependencies dominates cold-start time on every platform.
+**Measure time to the first result.** [Daytona advertises](https://www.daytona.com/docs/) Linux startup in under 90 ms. A [capacity queue](https://www.daytona.com/docs/lifecycle#capacity-queue) can delay a request. Time your actual image from the create call through the first successful command, including any wait for a host.
 
-**Persistence changes the product.** E2B pauses a sandbox with its memory, so running processes resume, and a paused sandbox has no expiry. Vercel Sandbox saves state when a sandbox stops and resumes it by default. Modal's route for work longer than 24 hours is a filesystem snapshot restored into a new sandbox. Daytona separates stop, archive and delete, each with its own inactivity interval. Idle but running sandboxes bill on E2B, Modal and Daytona; Vercel bills CPU only while code is using it, though provisioned memory accrues for the whole run.
+**Decide what should survive a stop.** E2B can pause a sandbox with its memory so running processes resume. Vercel Sandbox saves state when a sandbox stops and resumes it by default. Modal's route for work longer than 24 hours is a filesystem snapshot restored into a new sandbox.
 
-**Billing shapes differ more than rates.** Modal charges on the larger of what you requested and what you used, and bills sandboxes at its non-preemptible rate. Vercel's Active CPU model favours agents that spend most of their time waiting on a model call. E2B's Pro plan raises limits (runtime, concurrency) without adding credits.
+On Daytona v2, a job that writes a report in minute four can lose the file in minute five. The [lifetime](https://www.daytona.com/docs/lifecycle#lifetime-timeout) counts wall-clock time even while the job is busy. An idle timer is a separate option. Copy the report out before expiry or choose [persistence](https://www.daytona.com/docs/persistence) at creation. On persistent Linux, stopping keeps files and pausing also preserves memory and processes. An attached volume prevents a Linux pause, so a scheduled pause falls back to a stop.
+
+**Budget for waits.** Modal charges on the larger of what you requested and what you used, and bills sandboxes at its non-preemptible rate. [Daytona v2](https://www.daytona.com/docs/billing#sandbox-billing) applies the higher of the guarantee and usage separately to CPU and RAM each second. Pausing stops compute charges but retained storage still costs money. Vercel's Active CPU model favours agents that spend most of their time waiting on a model call. E2B's Pro plan raises limits without adding credits.
 
 ## A locked-down sandbox on each platform
 
-The same policy four times: no network except one API host, a short lifetime, and explicit teardown. `api.example.com` is a placeholder.
+Each example restricts outbound access to one placeholder host, `api.example.com`. For code that needs no network, leave the allowlist empty and deny all outbound traffic. Set a lifetime and release the sandbox on every exit path.
 
 **E2B** (Python, `pip install e2b-code-interpreter`, key in `E2B_API_KEY`):
 
@@ -110,20 +112,29 @@ sb.terminate()
 
 Modal's domain allowlist is in beta as of November 2026 and covers TLS on port 443. For a hard block use `block_network=True`, or `outbound_cidr_allowlist` for IP ranges. DNS stays open unless all outbound traffic is blocked.
 
-**Daytona** (Python, `pip install daytona`):
+**Daytona v2** (Python). Install `pip install daytona==2.24.0` and set `DAYTONA_API_KEY` in the calling process. Keep that key outside the sandbox.
 
 ```python
 from daytona import Daytona
-from daytona.v0 import CreateSandboxFromSnapshotParams
 
-daytona = Daytona()
-sandbox = daytona.v0.create(CreateSandboxFromSnapshotParams(
-    domain_allow_list="api.example.com",
-    auto_stop_interval=5,  # minutes of inactivity
-))
+with Daytona() as client:
+    sandbox = client.v2.create(
+        persistent=False,
+        network_policy={"block_all": True, "allow_domains": ["api.example.com"]},
+        lifecycle_policy={"timeout_seconds": 120, "on_timeout": "delete"},
+    )
+    try:
+        if sandbox.state != "started":
+            raise RuntimeError(f"Sandbox {sandbox.id} is {sandbox.state}")
+        result = sandbox.run_code("print(sum(range(10)))", timeout=10)
+        print(result.logs.stdout)
+    finally:
+        client.v2.delete(sandbox)
 ```
 
-`network_allow_list`, `domain_allow_list` and `network_block_all` are mutually exclusive. On Tier 1 and Tier 2 organizations the network is already restricted and sandbox-level settings cannot override it.
+The [network policy](https://www.daytona.com/docs/network-limits#default-network-access) denies outbound traffic except to the named host. The command gets 10 seconds. The sandbox gets a separate 120-second lifetime in case the caller disappears. This example cancels a queued job. If you can wait for capacity, [wait for the same sandbox](https://www.daytona.com/docs/lifecycle#capacity-queue) before submitting more work.
+
+A local check with CPython 3.12.14 and the [Daytona Python SDK](https://www.daytona.com/docs/python-sdk) 2.24.0 intercepted the HTTP requests and simulated the execution result. The create request specified a 120-second lifetime and one allowed domain. The client requested deletion in all three cases we simulated, including a successful run, an execution error and a queued response. Setting `timeout_seconds` to `0` raised `BadRequestError` before any request went out. This checks client behavior only. Hosted network enforcement and startup time were outside the test.
 
 **Vercel Sandbox** (TypeScript, `@vercel/sandbox`):
 
@@ -146,12 +157,12 @@ Policies can change at runtime without restarting the sandbox, which gives you a
 
 A sandbox contains the blast; configuration decides the radius.
 
-1. **Egress is policy.** Start from deny-all and allow the specific hosts the task needs. Isolation alone does not stop exfiltration, and every platform here ships with the network open.
+1. **Restrict outbound access.** Deny all traffic first, then allow the specific hosts the task needs. All four platforms start with outbound internet open.
 2. **No ambient secrets.** Never copy your environment into the sandbox. Prefer injection at the egress proxy, where the credential is added to outbound requests and never enters the sandbox: Vercel Sandbox calls this credentials brokering, E2B has stored secrets referenced from network rules, and Modal has secret injection (beta as of November 2026).
 3. **Budget everything.** Set the timeout explicitly, cap CPU and memory, and limit agent steps. A runaway loop then costs a bounded amount.
 4. **Treat outputs as untrusted too.** Results feed back into the model, and [prompt injection](/glossary/prompt-injection) can ride a return value or a file the code downloaded.
 5. **Log execution.** Record what ran, what it wrote and which hosts it contacted. That is your audit trail when something odd happens.
-6. **Kill, don't abandon.** Call `kill()`, `terminate()` or `stop()` in a `finally` block. Forgotten sandboxes are the most common source of surprise bills.
+6. **Clean up in `finally`.** Terminate disposable sandboxes when the job ends. On Daytona v2, call `client.v2.delete(sandbox)`. Stopping a persistent sandbox keeps its disk and can leave a storage bill.
 
 This is [guardrails](/glossary/guardrails) discipline applied to the execution layer, and it covers the unexpected-code-execution entry on the [OWASP agentic top 10](/guides/ai-safety/owasp-agentic-top-10).
 
@@ -159,11 +170,11 @@ This is [guardrails](/glossary/guardrails) discipline applied to the execution l
 
 - **E2B**: no GPUs, and the Hobby plan caps a continuous run at one hour. Domain filtering does not cover UDP protocols such as QUIC.
 - **Modal**: no self-host option, sandboxes are billed above its base compute rate, and the domain allowlist is still beta as of November 2026.
-- **Daytona**: the default sandbox is a container, not a VM, and the open-source repository stopped receiving updates in June 2026 when development moved to a private codebase. Self-hosting now means running a frozen AGPL-3.0 release without fixes.
+- **Daytona v2** deletes ephemeral work at expiry. You must choose persistence up front, and the [archived AGPL runtime](https://github.com/daytonaio/daytona) predates v2. [Bring Your Own Compute](https://www.daytona.com/docs/bring-your-own-compute) keeps Daytona's control plane.
 - **Vercel Sandbox**: no documented GPU option, tied to a Vercel account and its plan limits, and the Hobby plan stops creating sandboxes once the monthly allotment is used.
 
 ## How to choose
 
-Start from the constraint you cannot work around. Need a GPU inside the sandbox: Modal or Daytona. Need Windows or macOS: Daytona. Must self-host on maintained code: E2B. Need every sandbox behind a hypervisor without choosing a class: E2B or Vercel Sandbox. Already deploying on Vercel with the AI SDK: Vercel Sandbox, for the shared auth and billing.
+If you need a separate Linux kernel by default, shortlist E2B, Daytona v2 and Vercel Sandbox. Choose E2B if you also need a maintained runtime to self-host. Vercel Sandbox shares auth and billing with an app already on Vercel. For GPU work, compare Modal with the Daytona hardware available to your organization.
 
-If none of those apply, pick by what the agent does. A data-analysis tool that returns charts fits E2B's code-interpreter SDK. An agent that mostly waits on model calls is cheapest under Vercel's Active CPU billing. Thousands of short parallel evaluation runs fit Modal. For [computer-use](/glossary/computer-use) agents, E2B has Linux desktop sandboxes and Daytona covers Windows and macOS desktops. For a broader eight-platform comparison adding Fly.io Sprites, Blaxel, Cloudflare Sandboxes, and Microsandbox, see [the best AI agent sandboxes in 2027](/guides/comparisons/best-ai-agent-sandboxes-2026).
+For a data-analysis tool that returns charts, start with E2B's code-interpreter SDK. For [computer-use](/glossary/computer-use) agents, E2B has Linux desktop sandboxes and Daytona offers dedicated Macs. Confirm Windows support before committing to a Daytona v2 workflow. Compare idle costs, hardware and pause behavior across [ten AI agent sandboxes](/guides/comparisons/best-ai-agent-sandboxes-2026).
