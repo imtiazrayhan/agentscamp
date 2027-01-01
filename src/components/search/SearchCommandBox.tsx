@@ -15,11 +15,13 @@ export function SearchCommandBox({
   total: number;
   className?: string;
 }) {
-  const { open } = useCommandPalette();
+  const { open, preload } = useCommandPalette();
   return (
     <button
       type="button"
       onClick={open}
+      onPointerEnter={preload}
+      onFocus={preload}
       aria-label={`Search ${total.toLocaleString("en-US")} resources`}
       aria-keyshortcuts="Meta+K Control+K"
       className={cn(
@@ -31,7 +33,10 @@ export function SearchCommandBox({
       <span className="flex-1 truncate">
         {`Search ${total.toLocaleString("en-US")} guides, tools, terms & skills…`}
       </span>
-      <kbd className="hidden shrink-0 rounded-md border border-border bg-secondary px-2 py-1 font-mono text-xs leading-none text-muted-foreground sm:inline">
+      <kbd
+        translate="no"
+        className="hidden shrink-0 rounded-md border border-border bg-secondary px-2 py-1 font-mono text-xs leading-none text-muted-foreground sm:inline"
+      >
         ⌘K
       </kbd>
     </button>

@@ -37,11 +37,14 @@ export function NavMenu({ item }: { item: NavItem }) {
       setDismissed(true);
       if (hadFocus) buttonRef.current?.focus();
     }
-    function onPointerDown(e: PointerEvent) {
-      if (open && !rootRef.current?.contains(e.target as Node)) setOpen(false);
-    }
     document.addEventListener("keydown", onKey);
-    document.addEventListener("pointerdown", onPointerDown);
+    if (!open) {
+      return () => document.removeEventListener("keydown", onKey);
+    }
+    function onPointerDown(e: PointerEvent) {
+      if (!rootRef.current?.contains(e.target as Node)) setOpen(false);
+    }
+    document.addEventListener("pointerdown", onPointerDown, { passive: true });
     return () => {
       document.removeEventListener("keydown", onKey);
       document.removeEventListener("pointerdown", onPointerDown);

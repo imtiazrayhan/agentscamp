@@ -510,9 +510,6 @@
 .prose tbody tr:last-child td {
   border-bottom: 0;
 }
-.prose tbody tr:hover td {
-  background: var(--secondary);
-}
 .prose :is(thead th, tbody td):first-child {
   position: sticky;
   left: 0;
@@ -529,9 +526,6 @@
 }
 .prose tbody td:first-child {
   background: var(--card);
-}
-.prose tbody tr:hover td:first-child {
-  background: var(--secondary);
 }
 
 /* Apple-smooth radius strictly for floating popovers & command palette. */

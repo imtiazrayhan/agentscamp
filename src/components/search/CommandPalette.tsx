@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useDeferredValue, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Command } from "cmdk";
 import * as Dialog from "@radix-ui/react-dialog";
@@ -13,7 +13,10 @@ import type { SearchRecord } from "@/lib/content/types";
 function Hint({ keys, label }: { keys: string; label: string }) {
   return (
     <span className="flex items-center gap-1.5">
-      <kbd className="rounded-md border border-border bg-card px-1.5 py-0.5 font-mono text-xs leading-none text-muted-foreground">
+      <kbd
+        translate="no"
+        className="rounded-md border border-border bg-card px-1.5 py-0.5 font-mono text-xs leading-none text-muted-foreground"
+      >
         {keys}
       </kbd>
       <span>{label}</span>
@@ -30,8 +33,12 @@ export function CommandPalette({
 }) {
   const router = useRouter();
   const [query, setQuery] = useState("");
+  const deferredQuery = useDeferredValue(query);
   const { ready, error, retry, search } = useSearch(open);
-  const results = search(query);
+  const results = useMemo(
+    () => (ready ? search(deferredQuery) : []),
+    [ready, search, deferredQuery],
+  );
 
   function go(href: string) {
     onOpenChange(false, { restoreFocus: false });
@@ -39,18 +46,29 @@ export function CommandPalette({
     router.push(href);
   }
 
-  const byType = contentTypeList
-    .map((def) => ({ def, items: results.filter((r) => r.type === def.id) }))
-    .filter((g) => g.items.length > 0);
+  const byType = useMemo(
+    () =>
+      contentTypeList
+        .map((def) => ({
+          def,
+          items: results.filter((r) => r.type === def.id),
+        }))
+        .filter((g) => g.items.length > 0),
+    [results],
+  );
 
-  const q = query.trim().toLowerCase();
-  const roleHits = q
-    ? audiences.filter(
-        (a) => a.slug.includes(q) || a.label.toLowerCase().includes(q),
-      )
-    : [];
+  const q = deferredQuery.trim().toLowerCase();
+  const roleHits = useMemo(
+    () =>
+      q
+        ? audiences.filter(
+            (a) => a.slug.includes(q) || a.label.toLowerCase().includes(q),
+          )
+        : [],
+    [q],
+  );
   const hits = results.length + roleHits.length;
-  const noMatches = Boolean(query) && ready && hits === 0;
+  const noMatches = Boolean(deferredQuery) && ready && hits === 0;
 
   return (
     <Command.Dialog
@@ -62,6 +80,9 @@ export function CommandPalette({
       className="search-box-in floating-surface fixed inset-x-0 top-[11vh] z-50 mx-auto flex max-h-[78vh] w-[92vw] max-w-2xl flex-col overflow-hidden border border-border bg-popover text-popover-foreground shadow-modal"
     >
       <Dialog.Title className="sr-only">Search AgentsCamp</Dialog.Title>
+      <Dialog.Description className="sr-only">
+        Search guides, news, tools, glossary terms, and Claude Code installables.
+      </Dialog.Description>
 
       <div className="flex items-center gap-3 border-b border-border px-4">
         <SearchIcon className="size-4 shrink-0 text-muted-foreground" aria-hidden />
@@ -72,7 +93,10 @@ export function CommandPalette({
           // unslop-anything-ignore focus-removed
           className="h-14 flex-1 bg-transparent text-base text-foreground outline-none placeholder:text-muted-foreground"
         />
-        <kbd className="hidden rounded-md border border-border bg-secondary px-1.5 py-0.5 font-mono text-xs leading-none text-muted-foreground sm:inline">
+        <kbd
+          translate="no"
+          className="hidden rounded-md border border-border bg-secondary px-1.5 py-0.5 font-mono text-xs leading-none text-muted-foreground sm:inline"
+        >
           esc
         </kbd>
       </div>

@@ -1,37 +1,58 @@
 "use client";
 
-import { useActionState, useEffect, useRef } from "react";
-import { CheckCircle2, ChevronDown } from "lucide-react";
+import { useActionState, useEffect, useRef, useState } from "react";
+import { CheckCircle2 } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { sendContact, type ContactState } from "./actions";
-import { contactTopics } from "./topics";
+import { contactTopics, type ContactTopic } from "./topics";
 
 type Field = keyof NonNullable<ContactState["errors"]>;
 
 const initialState: ContactState = { status: "idle" };
 
-// The <Input> box, for the select and textarea, which have no primitive.
+// The <Input> box, for the textarea, which has no primitive.
 const control =
   "w-full rounded-md border border-input bg-card px-3 py-2 text-sm placeholder:text-muted-foreground";
 
+function isContactTopic(value: string | null | undefined): value is ContactTopic {
+  return Boolean(value && Object.hasOwn(contactTopics, value));
+}
+
 export function ContactForm() {
   const [state, formAction, pending] = useActionState(sendContact, initialState);
-  const topicRef = useRef<HTMLSelectElement>(null);
+  const [topic, setTopic] = useState<ContactTopic>(
+    isContactTopic(state.values?.topic) ? state.values.topic : "general",
+  );
+  const sentRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (state.values?.topic || !topicRef.current) return;
+    if (isContactTopic(state.values?.topic)) {
+      setTopic(state.values.topic);
+      return;
+    }
     const param = new URLSearchParams(window.location.search).get("topic");
-    if (param && Object.hasOwn(contactTopics, param)) {
-      topicRef.current.value = param;
+    if (isContactTopic(param)) {
+      setTopic(param);
     }
   }, [state.values?.topic]);
 
+  useEffect(() => {
+    if (state.status === "sent") {
+      sentRef.current?.focus({ preventScroll: true });
+    }
+  }, [state.status]);
+
   if (state.status === "sent") {
     return (
-      // Focused on mount so screen readers announce the result.
-      <div ref={(el) => el?.focus()} tabIndex={-1} className="flex items-start gap-3">
+      // Reserve the form's vertical footprint so async completion (>500ms) never
+      // collapses the panel and causes post-submit CLS.
+      <div
+        ref={sentRef}
+        tabIndex={-1}
+        className="flex min-h-[28rem] items-start gap-3 focus:outline-none"
+      >
         <CheckCircle2 aria-hidden className="mt-0.5 size-5 shrink-0 text-type-mint-ink" />
         <div>
           <p className="font-medium">Thanks, your message is on its way.</p>
@@ -76,29 +97,49 @@ export function ContactForm() {
         </FieldRow>
       </div>
 
-      <FieldRow id="topic" label="Topic" error={state.errors?.topic}>
-        <div className="relative">
-          <select
-            ref={topicRef}
-            id="contact-topic"
-            name="topic"
-            required
-            defaultValue={state.values?.topic ?? "general"}
-            className={cn(control, "h-10 cursor-pointer appearance-none pr-8")}
-            {...errorProps("topic")}
-          >
-            {Object.entries(contactTopics).map(([value, label]) => (
-              <option key={value} value={value}>
-                {label}
-              </option>
-            ))}
-          </select>
-          <ChevronDown
-            className="pointer-events-none absolute right-2.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
-            aria-hidden
-          />
+      {/* Inline radio cards instead of a native <select>: 1 click instead of an
+          OS popup menu that stalls desktop Chrome Event Timing / INP. */}
+      <fieldset
+        id="contact-topic"
+        {...errorProps("topic")}
+        className="min-w-0"
+      >
+        <legend className="text-sm font-medium">Topic</legend>
+        <div className="mt-1.5 grid grid-cols-1 gap-2 sm:grid-cols-2">
+          {(Object.entries(contactTopics) as [ContactTopic, string][]).map(
+            ([value, label]) => {
+              const selected = topic === value;
+              return (
+                <label
+                  key={value}
+                  className={cn(
+                    "flex cursor-pointer items-center gap-2.5 rounded-md border px-3 py-2.5 text-sm transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ring",
+                    selected
+                      ? "border-foreground bg-secondary font-medium text-foreground"
+                      : "border-input bg-card text-secondary-foreground hover:border-foreground hover:text-foreground",
+                  )}
+                >
+                  <input
+                    type="radio"
+                    name="topic"
+                    value={value}
+                    checked={selected}
+                    onChange={() => setTopic(value)}
+                    required
+                    className="size-4 shrink-0 accent-primary focus-visible:outline-none"
+                  />
+                  <span>{label}</span>
+                </label>
+              );
+            },
+          )}
         </div>
-      </FieldRow>
+        {state.errors?.topic && (
+          <p id="contact-topic-error" className="mt-1.5 text-sm text-destructive">
+            {state.errors.topic}
+          </p>
+        )}
+      </fieldset>
 
       <FieldRow id="message" label="Message" error={state.errors?.message}>
         <textarea

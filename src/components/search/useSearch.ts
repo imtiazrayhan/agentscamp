@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { startTransition, useCallback, useEffect, useState } from "react";
 import type { SearchRecord } from "@/lib/content/types";
 
 interface SearchStore {
@@ -9,12 +9,15 @@ interface SearchStore {
   records: SearchRecord[];
 }
 
-const INDEX_CHUNK_SIZE = 200;
+const INDEX_CHUNK_SIZE = 100;
 
 let cachedStore: SearchStore | null = null;
 let inflight: Promise<SearchStore> | null = null;
 
 function yieldToMain() {
+  const sched = (globalThis as { scheduler?: { yield?: () => Promise<void> } })
+    .scheduler;
+  if (sched && typeof sched.yield === "function") return sched.yield();
   return new Promise<void>((resolve) => setTimeout(resolve, 0));
 }
 
@@ -69,7 +72,7 @@ export function useSearch(enabled: boolean) {
     let active = true;
     loadSearchStore()
       .then(() => {
-        if (active) setReady(true);
+        if (active) startTransition(() => setReady(true));
       })
       .catch(() => {
         if (active) setError(true);

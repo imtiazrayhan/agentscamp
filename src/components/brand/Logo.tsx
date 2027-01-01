@@ -49,7 +49,7 @@ export function Logo({
       <LogoMark
         className={cn("h-[1em] w-auto text-primary", markClassName)}
       />
-      <span>agentscamp</span>
+      <span translate="no">agentscamp</span>
     </span>
   );
 }

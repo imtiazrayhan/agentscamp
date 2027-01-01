@@ -11,7 +11,7 @@ import { ScrollReset } from "@/components/layout/ScrollReset";
 import { resolveSponsor } from "@/lib/sponsors";
 import { Container } from "@/components/ui/container";
 import { SearchProvider } from "@/components/search/SearchProvider";
-import { Toaster } from "sonner";
+import { DeferredToaster } from "@/components/layout/DeferredToaster";
 
 const newsreader = Newsreader({
   variable: "--font-newsreader",
@@ -97,6 +97,7 @@ export default function RootLayout({
         />
       </head>
       <body
+        suppressHydrationWarning
         className={`${newsreader.variable} ${geistSans.variable} ${geistMono.variable} antialiased`}
       >
         <script
@@ -137,7 +138,7 @@ export default function RootLayout({
             </Container>
           </main>
           <Footer />
-          <Toaster richColors position="bottom-right" />
+          <DeferredToaster />
         </SearchProvider>
       </body>
     </html>

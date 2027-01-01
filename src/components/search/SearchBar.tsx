@@ -5,12 +5,14 @@ import { useCommandPalette } from "./SearchProvider";
 import { cn } from "@/lib/utils";
 
 export function SearchBar({ className }: { className?: string }) {
-  const { open } = useCommandPalette();
+  const { open, preload } = useCommandPalette();
 
   return (
     <button
       type="button"
       onClick={open}
+      onPointerEnter={preload}
+      onFocus={preload}
       aria-label="Search"
       aria-keyshortcuts="Meta+K Control+K"
       className={cn(
@@ -20,7 +22,10 @@ export function SearchBar({ className }: { className?: string }) {
     >
       <Search className="size-4 text-muted-foreground" aria-hidden />
       <span className="hidden sm:inline">Search</span>
-      <kbd className="ml-auto hidden rounded-md border border-border bg-card px-1.5 py-0.5 font-mono text-xs leading-none text-muted-foreground sm:inline">
+      <kbd
+        translate="no"
+        className="ml-auto hidden rounded-md border border-border bg-card px-1.5 py-0.5 font-mono text-xs leading-none text-muted-foreground sm:inline"
+      >
         ⌘K
       </kbd>
     </button>

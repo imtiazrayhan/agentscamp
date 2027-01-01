@@ -26,7 +26,10 @@ function InstallRow({ item }: { item: ContentItem }) {
             {typeLabel}
           </span>
         </div>
-        <code className="mt-0.5 block truncate font-mono text-xs text-muted-foreground">
+        <code
+          translate="no"
+          className="mt-0.5 block truncate font-mono text-xs text-muted-foreground"
+        >
           {cmd}
         </code>
       </div>
