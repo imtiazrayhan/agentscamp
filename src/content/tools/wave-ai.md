@@ -2,7 +2,7 @@
 name: "Wave AI"
 title: "Wave AI"
 description: "Multi-device AI meeting note taker (bot-free desktop, phone calls, mobile/watch, optional bot) with a 29-tool OAuth MCP server, REST API, CLI, and HIPAA BAA."
-seoDescription: "Wave AI in 2026: bot-free desktop, phone, and watch capture, 76-language transcripts, 29-tool OAuth MCP server, REST API, CLI, pricing, and HIPAA BAA."
+seoDescription: "Wave AI: bot-free desktop, phone, and watch capture, 76-language transcripts, 29-tool OAuth MCP server, REST API, CLI, pricing, and HIPAA BAA."
 date: 2026-12-30
 reviewed: 2026-12-30
 url: "https://wave.co"

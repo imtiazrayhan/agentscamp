@@ -10,7 +10,7 @@ audience: ["analysts"]
 tags: ["claude", "excel", "spreadsheets", "microsoft-365", "add-in", "financial-models"]
 featured: true
 seoTitle: "Claude for Excel: What It Does, Where It Fails, How to Use It"
-seoDescription: "How Claude for Excel works in 2026: install, supported builds, plan gating, cell-level citations, model debugging, what it cannot do, and a review checklist."
+seoDescription: "How Claude for Excel works: install, supported builds, plan gating, cell-level citations, model debugging, what it cannot do, and a review checklist."
 keywords: ["claude for excel", "claude excel add-in", "excel ai assistant", "claude for microsoft 365", "excel formula debugging ai"]
 summary: "Claude for Excel is an add-in on Pro, Max, Team, and Enterprise that reads the open workbook, answers with clickable cell-level citations, edits values while keeping formulas intact, and traces errors to a root cause. It does not do macros, VBA, or data tables, and Anthropic does not recommend it for audit-critical work without verification."
 keyTakeaways:

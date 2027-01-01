@@ -10,7 +10,7 @@ related: ["tool:claude-for-chrome", "glossary:computer-use", "glossary:prompt-in
 faq:
   - q: "What is the difference between an AI browser and an agentic browser?"
     a: "AI browser is the broader term: a browser with an assistant that can read and summarize what you have open. Agentic adds action: the assistant clicks, types, fills forms and moves across tabs on your behalf, as Perplexity's Comet Assistant and Claude in Chrome do. Dia, by contrast, reads tabs and connected work apps but, as of October 2026, advertises no autonomous click-and-type mode."
-  - q: "Which agentic browsers exist in 2026?"
+  - q: "Which agentic browsers exist today?"
     a: "Perplexity Comet, a free Chromium browser on Mac, Windows, iOS and Android with an assistant that acts in tabs; Dia, the Chromium browser (now part of Atlassian) with a chat sidebar and work-app connectors on macOS and Windows; and Claude in Chrome, Anthropic's extension that clicks and types inside Chrome on paid Claude plans. OpenAI's ChatGPT Atlas, launched for macOS in October 2025, was retired on August 9, 2026."
   - q: "Are agentic browsers safe?"
     a: "They inherit the prompt-injection problem: text on a web page, including near-invisible text in an image, can carry instructions the agent follows. Brave's researchers demonstrated this against Comet in 2025, and vendors now layer classifiers, confirmation prompts and action gating on top; OpenAI wrote that prompt injection is unlikely to ever be fully solved. Treat logged-in sessions and sensitive sites with the same caution you would give an untrusted extension."

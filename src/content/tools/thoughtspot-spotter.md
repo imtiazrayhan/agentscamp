@@ -1,7 +1,7 @@
 ---
 name: "ThoughtSpot Spotter"
 description: "ThoughtSpot's agentic analyst: it resolves questions into search tokens against a governed semantic model rather than raw SQL, then acts on the answer."
-seoDescription: "ThoughtSpot Spotter for analysts: how search tokens over a governed semantic model differ from text-to-SQL, Spotter 3 vs Spotter Agent, and 2026 plan pricing."
+seoDescription: "ThoughtSpot Spotter for analysts: how search tokens over a governed semantic model differ from text-to-SQL, Spotter 3 vs Spotter Agent, and plan pricing."
 date: 2026-09-10
 url: "https://www.thoughtspot.com/product/agents/spotter"
 pricing: "paid"

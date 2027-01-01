@@ -1,7 +1,7 @@
 ---
 name: "Luma AI"
 description: "Luma AI, formerly Dream Machine, now sells Luma Agents: creative agents on its Ray3.2 video and Uni-1.1 image models plus hosted models, with an API and MCP."
-seoDescription: "Luma AI in 2026: Dream Machine is now Luma Agents, with Ray3.2 video, Uni-1.1 images, 16 keyframes, EXR output, MCP for Claude, and prices as of November 2026."
+seoDescription: "Luma AI: Dream Machine is now Luma Agents, with Ray3.2 video, Uni-1.1 images, 16 keyframes, EXR output, MCP for Claude, and prices as of November 2026."
 date: 2026-11-12
 reviewed: 2026-11-22
 url: "https://lumalabs.ai"

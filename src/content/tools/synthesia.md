@@ -1,7 +1,7 @@
 ---
 name: "Synthesia"
 description: "Synthesia is an AI video platform for presenter-led video: Express-3 avatars, AI dubbing in the speaker's voice, interactive avatars, SCORM export and an API."
-seoDescription: "Synthesia in 2026: Express-3 avatars, AI dubbing, the Syren video agent, live-only consent, SCORM export, and plan prices as of November 2026."
+seoDescription: "Synthesia: Express-3 avatars, AI dubbing, the Syren video agent, live-only consent, SCORM export, and plan prices as of November 2026."
 date: 2026-11-11
 reviewed: 2026-11-22
 url: "https://www.synthesia.io"

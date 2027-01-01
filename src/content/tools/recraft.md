@@ -1,7 +1,7 @@
 ---
 name: "Recraft"
 description: "An AI image platform built for designers, with editable vector output, reusable custom styles, mockups, and an API for image and vector generation."
-seoDescription: "Recraft for designers: editable vector and SVG output, reusable brand styles, the API, the Free, Basic, Pro, and Teams plans, and commercial rights in 2026."
+seoDescription: "Recraft for designers: editable vector and SVG output, reusable brand styles, the API, Free, Basic, Pro, and Teams plans, and commercial rights."
 date: 2026-09-10
 url: "https://www.recraft.ai"
 pricing: "freemium"

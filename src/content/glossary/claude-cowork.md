@@ -7,7 +7,7 @@ audience: ["developers", "founders", "marketers"]
 tags: ["claude", "cowork", "anthropic", "agent", "knowledge-work"]
 featured: false
 related: ["tool:claude-cowork", "tool:claude", "tool:claude-code", "guide:claude-cowork-guide", "guide:claude-knowledge-work-plugins", "glossary:claude-plugins", "glossary:ai-connectors", "glossary:agentic-ai"]
-summary: "Claude Cowork is the agentic mode of the Claude app for work beyond coding: you describe an outcome and Claude plans and executes it across folders, connectors, plugins, and a browser, then returns finished files. Launched January 12, 2026 as a macOS research preview for Max; on Pro, Max, Team, and Enterprise across desktop, web, and mobile in 2026."
+summary: "Claude Cowork is the agentic mode of the Claude app for work beyond coding: you describe an outcome and Claude plans and executes it across folders, connectors, plugins, and a browser, then returns finished files. Launched January 12, 2026 as a macOS research preview for Max, and now available on Pro, Max, Team, and Enterprise across desktop, web, and mobile."
 faq:
   - q: "Is Claude Cowork the same as Claude Code?"
     a: "No, though they share the same agent loop. Claude Code is the terminal and IDE tool for software work: repositories, commands, tests. Cowork lives inside the Claude app and is built for documents, spreadsheets, research, and business tools, adding scheduled tasks, cloud sessions, plugins for roles, and a built-in browser. Anthropic describes Cowork as bringing Claude Code's capabilities to knowledge work."

@@ -1,7 +1,7 @@
 ---
 name: "Fathom"
 description: "Fathom is a free-first AI notetaker that records Zoom, Meet and Teams calls with or without a bot and delivers summaries, action items, clips and CRM sync."
-seoDescription: "Fathom in 2026: the unlimited free plan, bot-free capture on Mac, paid tier prices as of October 2026, the MCP connector for Claude, and alternatives."
+seoDescription: "Fathom: the unlimited free plan, bot-free capture on Mac, paid tier prices as of October 2026, the MCP connector for Claude, and alternatives."
 date: 2026-10-13
 url: "https://www.fathom.ai"
 pricing: "freemium"

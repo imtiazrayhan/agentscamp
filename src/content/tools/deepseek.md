@@ -1,7 +1,7 @@
 ---
 name: "DeepSeek"
 description: "DeepSeek is a free AI chat app and a pay-as-you-go API running the V4.1-Flash and V4-Pro models, whose weights are published under the MIT License."
-seoDescription: "DeepSeek in 2026: the free chat app, API prices as of November 2026, V4.1-Flash and V4-Pro, MIT-licensed weights, data stored in China, and alternatives."
+seoDescription: "DeepSeek: the free chat app, API prices as of November 2026, V4.1-Flash and V4-Pro, MIT-licensed weights, data stored in China, and alternatives."
 date: 2026-11-20
 reviewed: 2026-11-22
 url: "https://www.deepseek.com"

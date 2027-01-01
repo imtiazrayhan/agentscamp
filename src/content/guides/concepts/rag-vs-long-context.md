@@ -1,6 +1,6 @@
 ---
 title: "RAG vs Long Context: Do Million-Token Windows Kill Retrieval?"
-description: "Million-token context windows promised the end of RAG. The honest 2026 answer: long context changed where retrieval starts paying, not whether it does."
+description: "Million-token context windows promised the end of RAG. The honest answer: long context changed where retrieval starts paying, not whether it does."
 author: "Imtiaz Rayhan"
 date: 2026-06-11
 updated: 2026-11-25
@@ -9,7 +9,7 @@ topics: ["rag-retrieval"]
 audience: ["ai-engineers"]
 tags: ["rag", "long-context", "context-window", "retrieval"]
 featured: false
-summary: "Long context raised the bar for needing RAG, not removed it. Stuffing works when the corpus is small, stable, and re-read whole; retrieval wins on cost (you pay per token, every call), latency, freshness, attention quality at depth, and access control. The 2026 pattern is both: retrieve a generous candidate set, let a big window hold it comfortably."
+summary: "Long context raised the bar for needing RAG, not removed it. Stuffing works when the corpus is small, stable, and re-read whole; retrieval wins on cost (you pay per token, every call), latency, freshness, attention quality at depth, and access control. The practical pattern is both: retrieve a generous candidate set, let a big window hold it comfortably."
 keyTakeaways:
   - "Four walls keep RAG alive at corpus scale: economics (every query pays for every stuffed token), latency (prefill grows with input), attention (recall degrades mid-window on hard tasks), and governance (permissions can't be 'in the prompt')."
   - "Long context genuinely killed RAG at the small end — under a few hundred pages of stable text, stuffing (especially with prompt caching) beats building a pipeline."

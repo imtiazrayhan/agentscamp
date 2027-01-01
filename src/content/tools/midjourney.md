@@ -1,7 +1,7 @@
 ---
 name: "Midjourney"
 description: "An image and video generator with a web app and a Discord bot, known for strong aesthetic defaults, style references, an inpainting editor, and paid-only plans."
-seoDescription: "Midjourney for designers: web app and Discord, style and omni references, the editor, image-to-video, plan tiers, and the commercial-use rules in 2026."
+seoDescription: "Midjourney for designers: web app and Discord, style and omni references, the editor, image-to-video, plan tiers, and commercial-use rules."
 date: 2026-09-10
 url: "https://www.midjourney.com"
 pricing: "paid"

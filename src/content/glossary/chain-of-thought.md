@@ -1,7 +1,7 @@
 ---
 term: "Chain-of-Thought (CoT)"
 description: "Chain-of-thought prompting has a model work through intermediate reasoning steps before answering — improving accuracy on multi-step problems."
-summary: "Chain-of-thought prompting has a model write intermediate reasoning steps before its answer. It works because each token it writes becomes context for the next, giving the model scratch space. Its 2026 status is nuanced: reasoning models generate thinking tokens natively, so the instruction is often redundant cost, though it still helps on weaker tiers."
+summary: "Chain-of-thought prompting has a model write intermediate reasoning steps before its answer. It works because each token it writes becomes context for the next, giving the model scratch space. Its current status is nuanced: reasoning models generate thinking tokens natively, so the instruction is often redundant cost, though it still helps on weaker tiers."
 date: 2026-06-11
 topics: ["workflow-prompting"]
 audience: ["developers", "ai-engineers"]
@@ -18,4 +18,4 @@ faq:
 
 It works because generation is sequential: each reasoning token the model writes becomes context for the next, effectively giving the model scratch space. On arithmetic, logic, and multi-step planning, eliciting steps ("think step by step", or [few-shot examples](/glossary/few-shot-prompting) that demonstrate worked reasoning) historically delivered large accuracy gains.
 
-Its 2026 status is nuanced: CoT *prompting* became less necessary as [reasoning models](/glossary/reasoning-model) internalized the behavior — they generate thinking tokens natively, and redundant "think step by step" instructions can just add cost. The technique still matters on non-reasoning tiers, in [LLM-as-judge](/glossary/llm-as-judge) rubrics where visible reasoning aids auditability, and as the conceptual ancestor of both branching methods like [Tree of Thoughts](/glossary/tree-of-thoughts) and the reasoning-model era. When to reach for explicit CoT versus structure versus examples is mapped in [Few-Shot vs Chain-of-Thought vs Structured Prompting](/guides/prompting/prompting-techniques-2026).
+Its current status is nuanced: CoT *prompting* became less necessary as [reasoning models](/glossary/reasoning-model) internalized the behavior — they generate thinking tokens natively, and redundant "think step by step" instructions can just add cost. The technique still matters on non-reasoning tiers, in [LLM-as-judge](/glossary/llm-as-judge) rubrics where visible reasoning aids auditability, and as the conceptual ancestor of both branching methods like [Tree of Thoughts](/glossary/tree-of-thoughts) and the reasoning-model era. When to reach for explicit CoT versus structure versus examples is mapped in [Few-Shot vs Chain-of-Thought vs Structured Prompting](/guides/prompting/prompting-techniques-2026).

@@ -1,7 +1,7 @@
 ---
 name: "Kling"
 description: "Kuaishou's video studio: Kling 4.0 with native 30-second clips, audio and Omni reference, the native-4K 3.0 series, desktop and mobile apps, API, MCP and CLI."
-seoDescription: "Kling AI for designers: Kling 4.0 and the native-4K 3.0 series, motion control, Omni reference, API, MCP and CLI, plans, and the commercial-use terms in 2026."
+seoDescription: "Kling AI for designers: Kling 4.0 and the native-4K 3.0 series, motion control, Omni reference, API, MCP and CLI, plans, and commercial-use terms."
 date: 2026-10-17
 updated: 2026-11-22
 url: "https://kling.ai"

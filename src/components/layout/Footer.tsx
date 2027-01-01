@@ -230,7 +230,7 @@ export function Footer() {
         </div>
 
         <div className="mt-8 flex flex-col gap-3 border-t border-border pt-6 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
-          <p>© 2026 AgentsCamp. All rights reserved.</p>
+          <p>© {new Date().getUTCFullYear()} AgentsCamp. All rights reserved.</p>
           <ul className="flex flex-wrap gap-x-6 gap-y-2 font-mono font-medium">
             {endpoints.map((e) => (
               <li key={e.href}>

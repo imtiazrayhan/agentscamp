@@ -536,7 +536,7 @@ export function ClaudePlanPicker({
         </div>
       </div>
       <div className="flex flex-wrap gap-x-3 gap-y-1 border-t border-border pt-3 text-xs text-muted-foreground">
-        <span>US web prices before tax · Dec 29, 2026</span>
+        <span>US web prices before tax · Jan 1, 2027</span>
         {sources.map(([label, url]) => (
           <a
             key={url}

@@ -9,7 +9,7 @@ audience: ["developers"]
 tags: ["frontier", "models", "llm"]
 related: ["glossary:reasoning-model", "glossary:small-language-model", "glossary:open-weights", "guide:choosing-the-right-model", "guide:claude-vs-gpt-vs-gemini-coding"]
 faq:
-  - q: "Which models count as frontier in 2026?"
+  - q: "Which models count as frontier today?"
     a: "The current flagship families from the major labs — Anthropic's latest Claude line, OpenAI's top GPT/reasoning tiers, Google's leading Gemini models — plus the strongest open-weight releases that approach them. Membership shifts with every release cycle; 'frontier' names the moving edge, not a fixed list."
   - q: "Do I always want a frontier model?"
     a: "No — frontier capability costs frontier prices and latency. The standard engineering pattern is tiering: frontier models for the hard reasoning and agentic work, mid-tier workhorses for routine generation, small models for mechanical bulk. Matching tier to task is the cost lever, not loyalty to the top."

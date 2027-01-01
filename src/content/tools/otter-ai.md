@@ -1,7 +1,7 @@
 ---
 name: "Otter.ai"
 description: "Otter.ai sends its Notetaker bot into Zoom, Teams and Meet calls, or records from desktop and mobile, producing live transcripts, summaries and action items."
-seoDescription: "Otter.ai in 2026: the Notetaker bot and botless desktop recording, plan prices and minute caps as of October 2026, the Otter MCP server, and alternatives."
+seoDescription: "Otter.ai: the Notetaker bot and botless desktop recording, plan prices and minute caps as of October 2026, the Otter MCP server, and alternatives."
 date: 2026-10-12
 updated: 2026-12-17
 url: "https://otter.ai"

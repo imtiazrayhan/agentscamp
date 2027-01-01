@@ -1,7 +1,7 @@
 ---
 name: "Claude Design"
 description: "An Anthropic Labs tool for making prototypes, decks, and one-pagers with Claude, using your design system, with PPTX, PDF, HTML, and Canva export."
-seoDescription: "Claude Design by Anthropic Labs: prototypes, decks, and one-pagers built on your design system, exported to PPTX, PDF, HTML, or Canva. Plans and status in 2026."
+seoDescription: "Claude Design by Anthropic Labs: prototypes, decks, and one-pagers built on your design system, exported to PPTX, PDF, HTML, or Canva. Plans and availability."
 date: 2026-09-10
 updated: 2026-11-27
 reviewed: 2026-11-27

@@ -1,7 +1,7 @@
 ---
 name: "Grok"
 description: "Grok is the AI assistant from SpaceXSI (formerly xAI), with live web and X search, multi-agent answers, Imagine for images and video, voice, and Grok Bot."
-seoDescription: "Grok in 2026: X Subscription plans and prices as of November 2026, live X search, Imagine, Grok Bot, the SpaceX ownership, and the best Grok alternatives."
+seoDescription: "Grok: X Subscription plans and prices as of November 2026, live X search, Imagine, Grok Bot, SpaceX ownership, and the best Grok alternatives."
 date: 2026-11-20
 reviewed: 2026-11-22
 url: "https://grok.com"

@@ -17,11 +17,11 @@ export const metadata: Metadata = buildPageMetadata({
 const FAQ: FaqEntry[] = [
   {
     q: "How are prompt-cache discounts calculated?",
-    a: "The slider applies each provider's published cached-input multiplier (for example 90% off on Anthropic and Google, 95% off on OpenAI GPT-6 models, 98% off on DeepSeek V4.1 Flash) to the cached fraction of your monthly input tokens. Cache write surcharges and storage fees are excluded so estimates stay comparable across providers.",
+    a: "The slider applies each provider's published cached-input multiplier (for example 95%–97.5% off on frontier Anthropic Claude 5.x models, 95% off on Gemini 4/Helium and OpenAI GPT-6 models, 90% off on Mistral Large 4, and 98% off on DeepSeek V4.1 Flash) to the cached fraction of your monthly input tokens. Cache write surcharges and storage fees are excluded so estimates stay comparable across providers.",
   },
   {
     q: "Which models include Batch API discounts?",
-    a: "Anthropic, OpenAI, Google Gemini, and Mistral Large 4 apply a 50% Batch API discount when enabled; xAI Grok applies a 20% batch discount. Providers without a separate batch discount stay at their standard rate.",
+    a: "Anthropic, OpenAI, Google Gemini, and Mistral apply a 50% Batch API discount when enabled; xAI Grok applies a 20% batch discount. Providers without a separate batch discount stay at their standard rate.",
   },
   {
     q: "Can I share a pre-filled cost estimate with my team?",

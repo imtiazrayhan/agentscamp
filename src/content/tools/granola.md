@@ -1,7 +1,7 @@
 ---
 name: "Granola"
 description: "Granola is a bot-free AI meeting notepad that transcribes from device audio, merges your notes with the transcript, and shares them via MCP and integrations."
-seoDescription: "Granola in 2026: bot-free meeting notes on Mac, Windows, iOS and Android, plan prices as of October 2026, the MCP connector, and alternatives."
+seoDescription: "Granola: bot-free meeting notes on Mac, Windows, iOS and Android, plan prices as of October 2026, the MCP connector, and alternatives."
 date: 2026-10-12
 url: "https://www.granola.ai"
 pricing: "freemium"

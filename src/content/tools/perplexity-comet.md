@@ -1,7 +1,7 @@
 ---
 name: "Perplexity Comet"
 description: "Comet is Perplexity's free Chromium browser with a built-in assistant that reads pages, works across tabs and runs agent tasks on Mac, Windows, iOS and Android."
-seoDescription: "Perplexity Comet in 2026: what the free AI browser does, which agent features need Max, the Brave and Trail of Bits prompt-injection findings, and alternatives."
+seoDescription: "Perplexity Comet: what the free AI browser does, which agent features need Max, the Brave and Trail of Bits prompt-injection findings, and alternatives."
 date: 2026-10-14
 url: "https://www.perplexity.ai/comet"
 pricing: "freemium"

@@ -1,4 +1,4 @@
-// US web pricing, checked 2026-12-29. Sources are linked in ClaudePlanPicker.
+// US web pricing, checked 2027-01-01. Sources are linked in ClaudePlanPicker.
 // Keep this module independent of the content loader so both pages can use it.
 export type Scope = "solo" | "team" | "enterprise";
 export type Intensity = "light" | "daily" | "heavy" | "allday";

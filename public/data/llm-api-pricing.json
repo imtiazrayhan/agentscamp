@@ -2,7 +2,7 @@
   "dataset": "AgentsCamp LLM API Pricing",
   "license": "CC-BY-4.0",
   "attribution": "AgentsCamp (https://agentscamp.com/guides/advanced/llm-api-pricing-2026)",
-  "verifiedDate": "2026-12-14",
+  "verifiedDate": "2027-01-01",
   "currency": "USD",
   "unit": "per 1M tokens (short-context standard tier)",
   "sourceUrl": "https://agentscamp.com/guides/advanced/llm-api-pricing-2026",
@@ -14,23 +14,23 @@
       "provider": "Anthropic",
       "inputPerMTokensUsd": 8,
       "outputPerMTokensUsd": 40,
-      "cacheReadMultiplier": 0.1,
+      "cacheReadMultiplier": 0.025,
       "batchMultiplier": 0.5
     },
     {
-      "name": "Claude Opus 5.5",
+      "name": "Claude Opus 5.6 / 5.5",
       "provider": "Anthropic",
       "inputPerMTokensUsd": 4,
       "outputPerMTokensUsd": 20,
-      "cacheReadMultiplier": 0.1,
+      "cacheReadMultiplier": 0.05,
       "batchMultiplier": 0.5
     },
     {
-      "name": "Claude Sonnet 5.5",
+      "name": "Claude Sonnet 5.6 / 5.5",
       "provider": "Anthropic",
       "inputPerMTokensUsd": 2,
       "outputPerMTokensUsd": 10,
-      "cacheReadMultiplier": 0.1,
+      "cacheReadMultiplier": 0.05,
       "batchMultiplier": 0.5
     },
     {
@@ -79,11 +79,11 @@
       "note": "≤272K ctx"
     },
     {
-      "name": "Gemini 4 Argon / Carbon",
+      "name": "Gemini 4 Carbon",
       "provider": "Google",
       "inputPerMTokensUsd": 4,
       "outputPerMTokensUsd": 20,
-      "cacheReadMultiplier": 0.1,
+      "cacheReadMultiplier": 0.05,
       "batchMultiplier": 0.5
     },
     {
@@ -91,25 +91,25 @@
       "provider": "Google",
       "inputPerMTokensUsd": 3,
       "outputPerMTokensUsd": 15,
-      "cacheReadMultiplier": 0.1,
+      "cacheReadMultiplier": 0.05,
       "batchMultiplier": 0.5
     },
     {
-      "name": "Gemini 4 Hydrogen",
+      "name": "Gemini Helium / 4 Hydrogen",
       "provider": "Google",
       "inputPerMTokensUsd": 1.5,
       "outputPerMTokensUsd": 7.5,
-      "cacheReadMultiplier": 0.1,
+      "cacheReadMultiplier": 0.05,
       "batchMultiplier": 0.5
     },
     {
       "name": "Gemini 3.8 Flash",
       "provider": "Google",
-      "inputPerMTokensUsd": 0.75,
-      "outputPerMTokensUsd": 3.75,
+      "inputPerMTokensUsd": 1.5,
+      "outputPerMTokensUsd": 7.5,
       "cacheReadMultiplier": 0.1,
       "batchMultiplier": 0.5,
-      "note": "Thru Dec 31"
+      "note": "Doubled Jan 1; prefer Helium"
     },
     {
       "name": "Gemini 3.5 Flash-Lite",
@@ -151,7 +151,7 @@
       "provider": "Mistral",
       "inputPerMTokensUsd": 0.7,
       "outputPerMTokensUsd": 2.1,
-      "cacheReadMultiplier": 1,
+      "cacheReadMultiplier": 0.1,
       "batchMultiplier": 0.5
     },
     {
@@ -160,7 +160,7 @@
       "inputPerMTokensUsd": 0.15,
       "outputPerMTokensUsd": 0.6,
       "cacheReadMultiplier": 1,
-      "batchMultiplier": 1
+      "batchMultiplier": 0.5
     },
     {
       "name": "Grok 4.7 / 4.6",

@@ -1,7 +1,7 @@
 ---
 name: "HeyGen"
 description: "HeyGen is an AI video platform for avatar videos, video translation with lip-sync, voice cloning and prompt-to-video, with a v3 API, a CLI and an MCP server."
-seoDescription: "HeyGen in 2026: Avatar 6, video translation in 175+ languages, the v3 API after the v1/v2 sunset, consent rules, LiveAvatar, and prices as of November 2026."
+seoDescription: "HeyGen: Avatar 6, video translation in 175+ languages, the v3 API after the v1/v2 sunset, consent rules, LiveAvatar, and prices as of November 2026."
 date: 2026-11-11
 reviewed: 2026-11-22
 url: "https://www.heygen.com"

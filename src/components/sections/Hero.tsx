@@ -40,7 +40,7 @@ export function Hero({
           {stats}
         </p>
         <span className="hidden font-mono text-xs font-semibold uppercase tracking-[0.08em] text-foreground sm:inline">
-          Independent AI Field Guide · 2026
+          Independent AI Field Guide · 2027
         </span>
       </div>
 

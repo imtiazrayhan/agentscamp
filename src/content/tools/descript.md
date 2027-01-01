@@ -1,7 +1,7 @@
 ---
 name: "Descript"
 description: "A video and podcast editor where you edit by editing the transcript, with Underlord, an AI co-editor, Studio Sound, AI voices, dubbing, and clip creation."
-seoDescription: "Descript for content teams: text-based video and podcast editing, Underlord AI co-editor, Studio Sound, dubbing, clips, Mac, Windows, web, plans as of 2026."
+seoDescription: "Descript for content teams: text-based video and podcast editing, Underlord AI co-editor, Studio Sound, dubbing, clips, desktop & web, plans as of Sept 2026."
 date: 2026-09-10
 url: "https://www.descript.com"
 pricing: "freemium"
@@ -30,7 +30,7 @@ faq:
 
 Descript is the editor built on the idea that you edit video by editing text. Upload or record, it transcribes, and from then on the transcript is the timeline: delete a rambling sentence and the corresponding video is gone, drag a paragraph and the scene moves with it. For a marketing team that produces webinars, podcasts, customer stories, and product walkthroughs without a dedicated editor, that is a different job description than a traditional NLE.
 
-The 2026 version leans hard on Underlord, Descript's AI co-editor, which the company pitches as "your all-purpose video agent." You tell it what you want done to the recording and it does the pass for you.
+Modern Descript leans hard on Underlord, its AI co-editor, which the company pitches as "your all-purpose video agent." You tell it what you want done to the recording and it does the pass for you.
 
 ## Highlights
 

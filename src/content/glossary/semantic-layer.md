@@ -7,7 +7,7 @@ topics: ["ai-at-work", "data-ml"]
 audience: ["analysts"]
 tags: ["semantic-layer", "metrics", "governance", "data", "analysts"]
 related: ["glossary:text-to-sql", "guide:best-text-to-sql-tools-2026", "guide:claude-for-data-analysis", "tool:databricks-genie", "tool:thoughtspot-spotter", "glossary:conversational-analytics"]
-summary: "A semantic layer is the place where a metric is defined once: what revenue means, which tables it comes from, how the joins work, and who may see it. In 2026 it became the main accuracy lever for AI analytics, because an agent grounded in governed definitions produces an agreed answer rather than a plausible one."
+summary: "A semantic layer is the place where a metric is defined once: what revenue means, which tables it comes from, how the joins work, and who may see it. It has become the main accuracy lever for AI analytics, because an agent grounded in governed definitions produces an agreed answer rather than a plausible one."
 faq:
   - q: "Is a semantic layer the same as a data model?"
     a: "No. A data model describes how tables are structured; a semantic layer describes what the business means. It sits above the tables and translates concepts such as active customer, net revenue, or churn into the exact SQL that computes them, along with the joins and filters that must always apply."

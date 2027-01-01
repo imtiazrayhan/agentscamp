@@ -44,8 +44,8 @@ export const CALCULATORS: CalculatorMeta[] = [
     guideHref: "/guides/advanced/llm-api-pricing-2026",
     guideTitle: "LLM API Pricing Compared",
     dataJsonHref: "/data/llm-api-pricing.json",
-    updated: "2026-12-14",
-    badge: "19 models · Dec 2026 rates",
+    updated: "2027-01-01",
+    badge: "19 models · Jan 2027 rates",
   },
   {
     slug: "claude-plan-picker",
@@ -56,7 +56,7 @@ export const CALCULATORS: CalculatorMeta[] = [
       "Compare monthly Claude costs for Free, Pro, Max, Ultra, Team and Enterprise. Enter API spend and seat counts to see usable credits and savings.",
     guideHref: "/guides/getting-started/claude-plans-compared-2026",
     guideTitle: "Claude Plans Compared",
-    updated: "2026-12-29",
+    updated: "2027-01-01",
     badge: "Solo, Team & Enterprise",
   },
   {
@@ -405,7 +405,7 @@ export const MCP_STACK_PRESETS: {
 ];
 
 /* -------------------------------------------------------------------------- */
-/* 2. LLM API Pricing Models (1:1 from llm-api-pricing-2026.md, Dec 14, 2026) */
+/* 2. LLM API Pricing Models (1:1 from llm-api-pricing-2026.md, Jan 1, 2027)  */
 /* -------------------------------------------------------------------------- */
 
 export interface ApiModel {
@@ -421,7 +421,7 @@ export interface ApiModel {
 }
 
 export const LLM_API_META = {
-  verifiedDate: "2026-12-14",
+  verifiedDate: "2027-01-01",
   currency: "USD",
   unit: "per 1M tokens (short-context standard tier)",
   sourceUrl: "https://agentscamp.com/guides/advanced/llm-api-pricing-2026",
@@ -429,24 +429,24 @@ export const LLM_API_META = {
 } as const;
 
 export const API_MODELS: ApiModel[] = [
-  { name: "Claude Fable 5.2", provider: "Anthropic", inputPerM: 8.0, outputPerM: 40.0, cacheReadFactor: 0.1, batchFactor: 0.5 },
-  { name: "Claude Opus 5.5", provider: "Anthropic", inputPerM: 4.0, outputPerM: 20.0, cacheReadFactor: 0.1, batchFactor: 0.5 },
-  { name: "Claude Sonnet 5.5", provider: "Anthropic", inputPerM: 2.0, outputPerM: 10.0, cacheReadFactor: 0.1, batchFactor: 0.5 },
+  { name: "Claude Fable 5.2", provider: "Anthropic", inputPerM: 8.0, outputPerM: 40.0, cacheReadFactor: 0.025, batchFactor: 0.5 },
+  { name: "Claude Opus 5.6 / 5.5", provider: "Anthropic", inputPerM: 4.0, outputPerM: 20.0, cacheReadFactor: 0.05, batchFactor: 0.5 },
+  { name: "Claude Sonnet 5.6 / 5.5", provider: "Anthropic", inputPerM: 2.0, outputPerM: 10.0, cacheReadFactor: 0.05, batchFactor: 0.5 },
   { name: "Claude Haiku 5.5", provider: "Anthropic", inputPerM: 0.1, outputPerM: 0.5, cacheReadFactor: 0.1, batchFactor: 0.5, note: "≤100K ctx" },
   { name: "GPT-6.3 Astra", provider: "OpenAI", inputPerM: 8.0, outputPerM: 40.0, cacheReadFactor: 0.05, batchFactor: 0.5, note: "≤272K ctx" },
   { name: "GPT-6.2 Sol", provider: "OpenAI", inputPerM: 2.0, outputPerM: 10.0, cacheReadFactor: 0.05, batchFactor: 0.5, note: "≤272K ctx" },
   { name: "GPT-6.1 Terra", provider: "OpenAI", inputPerM: 1.0, outputPerM: 5.0, cacheReadFactor: 0.05, batchFactor: 0.5, note: "≤272K ctx" },
   { name: "GPT-6 Luna", provider: "OpenAI", inputPerM: 0.1, outputPerM: 0.5, cacheReadFactor: 0.1, batchFactor: 0.5, note: "≤272K ctx" },
-  { name: "Gemini 4 Argon / Carbon", provider: "Google", inputPerM: 4.0, outputPerM: 20.0, cacheReadFactor: 0.1, batchFactor: 0.5 },
-  { name: "Gemini 4 Neon", provider: "Google", inputPerM: 3.0, outputPerM: 15.0, cacheReadFactor: 0.1, batchFactor: 0.5 },
-  { name: "Gemini 4 Hydrogen", provider: "Google", inputPerM: 1.5, outputPerM: 7.5, cacheReadFactor: 0.1, batchFactor: 0.5 },
-  { name: "Gemini 3.8 Flash", provider: "Google", inputPerM: 0.75, outputPerM: 3.75, cacheReadFactor: 0.1, batchFactor: 0.5, note: "Thru Dec 31" },
+  { name: "Gemini 4 Carbon", provider: "Google", inputPerM: 4.0, outputPerM: 20.0, cacheReadFactor: 0.05, batchFactor: 0.5 },
+  { name: "Gemini 4 Neon", provider: "Google", inputPerM: 3.0, outputPerM: 15.0, cacheReadFactor: 0.05, batchFactor: 0.5 },
+  { name: "Gemini Helium / 4 Hydrogen", provider: "Google", inputPerM: 1.5, outputPerM: 7.5, cacheReadFactor: 0.05, batchFactor: 0.5 },
+  { name: "Gemini 3.8 Flash", provider: "Google", inputPerM: 1.5, outputPerM: 7.5, cacheReadFactor: 0.1, batchFactor: 0.5, note: "Doubled Jan 1; prefer Helium" },
   { name: "Gemini 3.5 Flash-Lite", provider: "Google", inputPerM: 0.3, outputPerM: 2.5, cacheReadFactor: 0.1, batchFactor: 0.5 },
   { name: "Meta Muse Ember 1.1", provider: "Meta", inputPerM: 0.07, outputPerM: 0.35, cacheReadFactor: 0.002 / 0.07, batchFactor: 1.0, note: "Flat ctx" },
   { name: "DeepSeek V4.1 Flash", provider: "DeepSeek", inputPerM: 0.3, outputPerM: 1.2, cacheReadFactor: 0.02, batchFactor: 1.0, note: "Peak (50% off-peak)" },
   { name: "DeepSeek V4 Pro", provider: "DeepSeek", inputPerM: 1.32, outputPerM: 3.96, cacheReadFactor: 0.0333, batchFactor: 1.0, note: "Peak (50% off-peak)" },
-  { name: "Mistral Large 4", provider: "Mistral", inputPerM: 0.7, outputPerM: 2.1, cacheReadFactor: 1.0, batchFactor: 0.5 },
-  { name: "Mistral Small 4", provider: "Mistral", inputPerM: 0.15, outputPerM: 0.6, cacheReadFactor: 1.0, batchFactor: 1.0 },
+  { name: "Mistral Large 4", provider: "Mistral", inputPerM: 0.7, outputPerM: 2.1, cacheReadFactor: 0.1, batchFactor: 0.5 },
+  { name: "Mistral Small 4", provider: "Mistral", inputPerM: 0.15, outputPerM: 0.6, cacheReadFactor: 1.0, batchFactor: 0.5 },
   { name: "Grok 4.7 / 4.6", provider: "xAI", inputPerM: 2.0, outputPerM: 6.0, cacheReadFactor: 0.25, batchFactor: 0.8, note: "<200K; 20% batch" },
 ];
 

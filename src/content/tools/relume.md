@@ -1,7 +1,7 @@
 ---
 name: "Relume"
 description: "An AI site builder that turns a brief into a sitemap, wireframes, and a designed marketing site, then exports to Figma, Webflow, or React."
-seoDescription: "Relume for designers: AI sitemap and wireframes from a brief, a 1,000+ component library, exports to Figma, Webflow, and React, and 2026 pricing."
+seoDescription: "Relume for designers: AI sitemap and wireframes from a brief, a 1,000+ component library, exports to Figma, Webflow, and React, and plan pricing."
 date: 2026-09-10
 url: "https://www.relume.ai"
 pricing: "freemium"

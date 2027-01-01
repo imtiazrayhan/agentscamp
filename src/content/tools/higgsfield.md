@@ -2,7 +2,7 @@
 name: "Higgsfield"
 title: "Higgsfield"
 description: "Multi-model AI video and image platform with Cinema Studio 4.0, AI Talking Avatar, hosted MCP for Claude and ChatGPT, an MIT-licensed CLI, and a REST API."
-seoDescription: "Higgsfield AI in 2026: Cinema Studio 4.0, AI Talking Avatar, hosted Kling/Veo/Seedance models, MCP and CLI for coding agents, REST API, pricing, and terms."
+seoDescription: "Higgsfield AI: Cinema Studio 4.0, AI Talking Avatar, hosted Kling/Veo/Seedance models, MCP and CLI for coding agents, REST API, pricing, and terms."
 date: 2026-12-04
 updated: 2026-12-17
 reviewed: 2026-12-17

@@ -1,7 +1,7 @@
 ---
 name: "Claude Cowork"
 description: "Anthropic's agent for knowledge work that completes multi-step tasks in your folders, connectors, and browser, on desktop, web, and mobile."
-seoDescription: "Claude Cowork is Anthropic's agent for knowledge work: multi-step tasks in your files and tools on desktop, web, and mobile. Plans, plugins, limits for 2026."
+seoDescription: "Claude Cowork is Anthropic's agent for knowledge work: multi-step tasks in your files and tools on desktop, web, and mobile. Plans, plugins, and limits."
 date: 2026-09-10
 updated: 2026-11-22
 url: "https://claude.com/product/cowork"

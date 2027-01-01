@@ -1,7 +1,7 @@
 ---
 name: "Canva"
 description: "A design platform whose Magic Studio and Canva AI features generate designs, copy, and edits on top of your brand kit, across web, desktop, and mobile."
-seoDescription: "Canva for designers in 2026: Magic Studio, Canva AI, Magic Design, Magic Write, brand kits and controls, and the Free, Pro, Business, and Enterprise plans."
+seoDescription: "Canva for designers: Magic Studio, Canva AI, Magic Design, Magic Write, brand kits and controls, and the Free, Pro, Business, and Enterprise plans."
 date: 2026-09-10
 url: "https://www.canva.com"
 pricing: "freemium"
@@ -20,7 +20,7 @@ summary: "Canva bundles its AI features under Magic Studio: Magic Design generat
 faq:
   - q: "What is Magic Studio?"
     a: "Magic Studio is the umbrella name for Canva's AI features. Canva describes it as bringing the best of AI together in one place so you do not have to toggle between multiple AI tools or learn different software. It covers Magic Design for generating designs from a prompt, Magic Write for copy, Magic Edit for changing part of an image, and the tools now surfaced through Canva AI."
-  - q: "Which Canva plans exist in 2026?"
+  - q: "Which Canva plans exist?"
     a: "Free, Pro, Business, and Enterprise. Canva Business replaced Canva Teams: Canva's help center states Teams is no longer available for new sign-ups or upgrades, while existing Teams subscribers keep their pricing and features. Business adds team collaboration, Canva Grow Insights, higher usage of premium AI tools, and access to Leonardo.Ai and Flourish Presenter plans on top of Pro."
   - q: "Do Canva's AI features respect my brand?"
     a: "That is the point of the brand kit. Canva says its AI uses your Brand Kit and Brand Templates, meaning the colors, fonts, tone, and style you defined. Pro accounts can hold up to 5 separate brands and Business accounts up to 100, and admins can set brand controls that limit which fonts and colors the team can use, plus approvers who sign off before a design is published."
@@ -30,7 +30,7 @@ faq:
 
 Canva is the design tool most non-designers already have open, which is exactly why designers end up in it: the brand kit you set up is the one a hundred colleagues will use to make a social post at 4pm on a Friday. Its AI features are bundled as Magic Studio, which Canva positions as bringing AI together in one place so people do not have to toggle between tools or learn different software.
 
-The practical shape of it in 2026 is a conversational layer over a template library. Canva AI opens from the homepage or from a button in the editor and works as a chat panel where you make changes to a design in real time. Underneath sit the named features that predate it, still reachable individually.
+Its practical shape is a conversational layer over a template library. Canva AI opens from the homepage or from a button in the editor and works as a chat panel where you make changes to a design in real time. Underneath sit the named features that predate it, still reachable individually.
 
 ## Highlights
 
