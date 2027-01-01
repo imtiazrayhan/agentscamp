@@ -56,7 +56,7 @@ When we rebuilt AgentsCamp as a static Next.js hub—now 1,113 Markdown-backed p
 
 Then we watched what actually showed up.
 
-Between **November 29 and December 15, 2026**, our analytics logged **68,636 AI bot requests** across the site, alongside **147 human visitors** arriving from ChatGPT, Gemini, Perplexity, Claude, and other AI assistants. To check whether our experience was an outlier—or whether major technical publishers are seeing the same reality—we also ran a live HTTP audit of **20 major developer and AI documentation sites** on December 15, 2026.
+Between **November 29 and December 15, 2026**, our analytics (tracked via our sister analytics platform [TrimStats's AI crawler telemetry](https://www.trimstats.com/guides/ai-crawler-tracking)) logged **68,636 AI bot requests** across the site, alongside **147 human visitors** arriving from ChatGPT, Gemini, Perplexity, Claude, and other AI assistants. To check whether our experience was an outlier—or whether major technical publishers are seeing the same reality—we also ran a live HTTP audit of **20 major developer and AI documentation sites** on December 15, 2026.
 
 The short version: **`/llms.txt` gets crawled by one indexing bot at roughly the same cadence as `sitemap.xml`, live AI answer fetchers almost never touch it, `/llms-full.txt` has quietly collapsed under its own file size, and `Accept: text/markdown` is where the real engineering shift already happened.**
 
@@ -251,4 +251,4 @@ done
 curl -sI -H "Accept: text/markdown" "https://yourdomain.com/docs" | grep -iE '^(http|content-type)'
 ```
 
-If `/llms-full.txt` prints HTTP 200 with `text/html` (soft-404) or multiple megabytes, delete it before spending another second thinking about `llms.txt`. Put that time into making your actual HTML pages fast, verifiable, and worth citing.
+If `/llms-full.txt` prints HTTP 200 with `text/html` (soft-404) or multiple megabytes, delete it before spending another second thinking about `llms.txt`. Put that time into making your actual HTML pages fast, verifiable, and worth citing. For broader domain-wide adoption benchmarks and a browser-based validator, see [BacklinkCamp's /llms.txt & Markdown Index](https://www.backlinkcamp.com/studies/llms-markdown-index) and [llms.txt validator](https://www.backlinkcamp.com/calculators/llms-txt-validator).

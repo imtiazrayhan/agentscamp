@@ -37,8 +37,8 @@ export const network = [
   {
     id: "gritship",
     name: "GritShip",
-    url: "https://gritship.com",
-    tagline: "Lightweight project management for makers",
+    url: "https://www.gritship.com",
+    tagline: "Local AI agent team on Mac — bugs, PRs & SEO",
   },
   {
     id: "sureprompts",
@@ -49,7 +49,7 @@ export const network = [
   {
     id: "trimstats",
     name: "TrimStats",
-    url: "https://trimstats.com",
+    url: "https://www.trimstats.com",
     tagline: "Lightweight web, vitals & AI analytics",
   },
   {

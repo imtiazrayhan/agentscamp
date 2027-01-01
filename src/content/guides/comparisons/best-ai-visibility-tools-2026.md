@@ -275,7 +275,7 @@ Even good trackers produce conflicting screenshots for three structural reasons 
 
 1. **Single-day noise is huge.** Generative answers are stochastic—Clearscope averages 21 rolling responses and OptimizeCamp auto-rechecks sharp flips specifically because a one-day drop from 60% to 40% is usually sampling jitter. Never act on anything shorter than a 2–4 week trend.
 2. **Web UI ≠ API.** Tools querying public web apps (Ahrefs, Surfer, SE Visible's core engines) and tools calling APIs with search enabled (Otterly's Claude Haiku, OptimizeCamp's model calls) hit different retrieval pipelines and system prompts—and SE Visible's Claude Haiku without web search tests training memory rather than live search at all.
-3. **Citations ≠ clicks.** Being cited in an answer only converts into traffic when the engine renders a clickable citation and the user wants depth beyond the summary. Pair *any* prompt tracker here with first-party web/crawler analytics so you verify that rising visibility actually drives live answer-bot fetches (`ChatGPT-User`, `Claude-User`, `PerplexityBot`) and human referrals.
+3. **Citations ≠ clicks.** Being cited in an answer only converts into traffic when the engine renders a clickable citation and the user wants depth beyond the summary. Pair *any* prompt tracker here with first-party web/crawler analytics—such as the edge-telemetry approach detailed in our sister product [TrimStats's AI crawler tracking guide](https://www.trimstats.com/guides/ai-crawler-tracking)—so you verify that rising visibility actually drives live answer-bot fetches (`ChatGPT-User`, `Claude-User`, `PerplexityBot`) and human referrals.
 
 ## Practical shortlist by team
 
@@ -293,6 +293,7 @@ Whichever tool you choose, connect its MCP server (12 of 13 ship one) into your 
 ## Continue exploring
 
 - [Do AI Crawlers Actually Read llms.txt?](/guides/marketing/do-ai-crawlers-read-llms-txt): 68,636 live AI bot hits and a 20-site audit showing what crawlers actually fetch.
+- [BacklinkCamp's AI Crawler Index](https://www.backlinkcamp.com/studies/ai-crawler-index): empirical cross-domain study of `robots.txt` policies for retrieval vs. training bots.
 - [OptimizeCamp](/tools/optimizecamp), [Profound](/tools/profound), and [Peec AI](/tools/peec-ai): dedicated tool profiles with current plan structure.
 - [Generative engine optimization](/glossary/generative-engine-optimization), [answer engine optimization](/glossary/answer-engine-optimization), and [AI Overviews](/glossary/ai-overviews): core definitions behind the dashboards.
 - [The best AI tools for marketers in 2027](/guides/comparisons/best-ai-tools-for-marketers-2026): where visibility tracking sits in the wider stack.
