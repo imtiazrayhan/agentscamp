@@ -152,7 +152,7 @@ curl 'https://r.jina.ai/https://en.wikipedia.org/wiki/Model_Context_Protocol' \
 
 On server-rendered HTML (Next.js SSG pages, documentation sites, Wikipedia, news), `X-Engine: direct` skips spinning up headless Chrome and cut our response times from **4.9s to 614 ms** on an AgentsCamp guide and from **2.6s to 934 ms** on Wikipedia—producing byte-for-byte identical Markdown.
 
-The trap is client-rendered single-page apps. When we sent `X-Engine: direct` to `https://petstore.swagger.io/`, Jina returned **HTTP 200 OK** in 399 ms with `x-usage-tokens: 0` and a completely empty `Markdown Content:` block—no error status, no warning line. Calling the same URL with `X-Engine: browser` returned the full Swagger endpoints (3,695 bytes, 950 tokens) in 1.88 seconds.
+The trap is client-rendered single-page apps. When we sent `X-Engine: direct` to `https://petstore.swagger.io/`, Jina returned **HTTP 200 OK** in 399 ms with `x-usage-tokens: 0` and a completely empty `Markdown Content:` block—no error status, no warning line. Calling the same URL with `X-Engine: browser` returned the full Swagger endpoints (3,695 bytes, 950 tokens) in 1.88 seconds. That gap is widespread on production sites too: [BacklinkCamp's Raw-HTML vs. JS-Rendered AI Crawler Blindness Index](https://www.backlinkcamp.com/studies/js-rendering-gap-index) measured 120 public domains (90 paired HTTP 200 sites after 27 WAF blocks) and found 7.8% with critical client-side JS dependencies for copy, H1, canonical, or JSON-LD that raw no-JS fetchers miss completely.
 
 If you want `direct` latency without poisoning your pipeline with blank pages, wrap it in a two-step fallback:
 
@@ -206,7 +206,7 @@ Pass your key as `Authorization: Bearer <JINA_API_KEY>`. One key shares a single
 Rate limits enforce requests per minute (RPM), tokens per minute (TPM), and concurrency—whichever trips first returns HTTP 429. Every new key starts with **10 million free tokens** marked non-commercial (CC-BY-NC) on Jina's pricing table; paid top-up packs work out to roughly **$0.045–$0.05 per million tokens** as of December 2026. Failed requests are not charged, and experimental `readerlm-v2` runs at 3× standard token cost.
 
 > [!TIP]
-> **Before paying Jina to fetch developer docs, check `Accept: text/markdown` directly.** In our [20-site audit of major developer docs](/guides/marketing/do-ai-crawlers-read-llms-txt), 14 of 20 (including Stripe, Cloudflare, Vercel, GitHub Docs, Anthropic, Next.js, and Linear) returned clean `text/markdown` directly on normal URLs in ~150 ms with zero third-party hop. Save `r.jina.ai` for arbitrary URLs, PDFs, and messy sites that only speak HTML.
+> **Before paying Jina to fetch developer docs, check `Accept: text/markdown` directly.** In our [20-site audit of major developer docs](/guides/marketing/do-ai-crawlers-read-llms-txt), 14 of 20 (including Stripe, Cloudflare, Vercel, GitHub Docs, Anthropic, Next.js, and Linear) returned clean `text/markdown` directly on normal URLs in ~150 ms with zero third-party hop, and [BacklinkCamp's /llms.txt & Markdown Token-Savings Index](https://www.backlinkcamp.com/studies/llms-markdown-index) tracks a 98.3% median token reduction across 20 paired `Accept: text/markdown` vs. HTML fetches (alongside `/llms.txt` link-rot rates). Save `r.jina.ai` for arbitrary URLs, PDFs, and messy sites that only speak HTML.
 
 ## Complete r.jina.ai header reference
 
