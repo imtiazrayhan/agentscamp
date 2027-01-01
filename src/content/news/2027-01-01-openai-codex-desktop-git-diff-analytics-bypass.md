@@ -23,7 +23,7 @@ tags:
   - "telemetry"
 summary: "OpenAI confirmed on December 31, 2026 that a Codex Desktop bug introduced in June caused the app to upload raw local Git diffs—including untracked non-ignored files—even when analytics.enabled = false and model training were off. OpenAI disabled the feature server-side and began deleting stored data, but cannot give users exposure receipts."
 keyTakeaways:
-  - "In GitHub issue openai/codex#71902 (Dec 31), a controlled Linux Docker reproduction on Codex Desktop 26.1218.102019 (byte-identical parser/gate code on macOS) captured four HTTP 200 POSTs to /backend-api/wham/analytics-events/events carrying codex_turn_diff_event while analytics.enabled = false."
+  - "In GitHub issue openai/codex#71902 (Dec 31), a controlled Linux Docker reproduction on Codex Desktop 26.1218.102019 (byte-identical parser/gate code on macOS) captured four live HTTP 200 POSTs to /backend-api/wham/analytics-events/events carrying codex_turn_diff_event—including three after setting analytics.enabled = false and turning off model training (two verified against the same-turn native runtime flag)."
   - "Correlating turn_id headers showed the bundled Rust CLI (0.180.0-alpha.5.1) reported analytics_enabled: false on the exact same turns that the desktop app uploaded verbatim synthetic credential strings from pre-existing tracked changes, untracked files, and manual between-turn edits; only a .gitignore control was excluded."
   - "OpenAI Codex head Thibault 'Tibo' Sottiaux confirmed the June bug on X on December 31, stating opted-out accounts were excluded from model training server-side, the feature is now disabled with a server-side discard filter, and stored unprocessed payloads are being permanently deleted."
   - "Independent inspection of seven historical builds narrowed introduction to Codex Desktop 26.601.20914 (June 2, 2026), corroborating a November 23 forensic audit that found a 1 MiB diff capture gated only on is_zdr === false and Statsig gate 586515394."
@@ -65,7 +65,7 @@ OpenAI confirmed on December 31, 2026 that a bug shipped in June caused **Codex 
 
 In issue `#71902`, researcher `jimmykane` ran official Linux ARM64 Codex Desktop `26.1218.102019` (bundling [Codex CLI](/tools/codex-cli) `0.180.0-alpha.5.1`) inside a clean Debian 13 container on December 30, after confirming macOS `26.1218.102019` shipped byte-identical Git parser, serializer, and capture-gate code.
 
-With `[analytics] enabled = false` in `config.toml` and ChatGPT's **Improve the model for everyone** toggle off, asking Codex to edit one line of `task.txt` still triggered four live `HTTP 200` `POST` requests (`1,338`–`1,948 B`) to `https://chatgpt.com/backend-api/wham/analytics-events/events` containing `codex_turn_diff_event`:
+Across four live `HTTP 200` `POST` requests (`1,338`–`1,948 B`) to `https://chatgpt.com/backend-api/wham/analytics-events/events` containing `codex_turn_diff_event`, **three** still fired after setting `[analytics] enabled = false` in `config.toml` and turning off ChatGPT's **Improve the model for everyone** toggle—following one initial baseline test (`1,435 B`) where local analytics was not explicitly disabled. Asking Codex to edit one line of `task.txt` in those opt-out runs uploaded:
 
 | Controlled Fixture (`#71902`) | Uploaded? | Payload Field |
 | --- | --- | --- |
@@ -74,7 +74,7 @@ With `[analytics] enabled = false` in `config.toml` and ChatGPT's **Improve the 
 | Untracked file created manually between turns | **Yes (verbatim)** | `between_turn_diff` |
 | `.gitignore` control file | **No** | Excluded |
 
-Correlating `turn_id` values in `x-codex-turn-metadata` showed the bundled Rust CLI reported `analytics_enabled: false` on the exact turns that the desktop shell posted raw diffs. Seven inert synthetic credential formats—OpenAI keys, GitHub classic PAT, AWS access/secret keys, Google API key, and DB password—uploaded without client-side redaction.
+On the final two opt-out turns (`1,948 B` credential-format test and `1,338 B` manual between-turn edit), correlating `turn_id` values in `x-codex-turn-metadata` showed the bundled Rust CLI reported `analytics_enabled: false` on the exact turns that the desktop shell posted raw diffs. Seven inert synthetic credential formats—OpenAI keys, GitHub classic PAT, AWS access/secret keys, Google API key, and DB password—uploaded without client-side redaction.
 
 ## Seven-month exposure window and OpenAI's server-side kill switch
 
