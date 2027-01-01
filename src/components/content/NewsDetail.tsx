@@ -1,4 +1,5 @@
-import { ArrowUpRight } from "lucide-react";
+import Link from "next/link";
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { Markdown } from "./Markdown";
 import { Breadcrumbs } from "./Breadcrumbs";
 import { RelatedItems } from "./RelatedItems";
@@ -16,11 +17,13 @@ import { extractToc } from "@/lib/toc";
 import { breadcrumbsFor, graphFor, jsonLdHtml } from "@/lib/seo/jsonld";
 import { canonicalUrl } from "@/lib/seo/artifact";
 import { titleCaseLabel } from "@/lib/format";
+import type { RecapLink } from "@/lib/content";
 import type { NewsItem, ContentItem } from "@/lib/content/types";
 import { sectionHeading } from "@/components/ui/typography";
+import { Eyebrow } from "@/components/ui/eyebrow";
 import { Badge } from "@/components/ui/badge";
 import { Panel } from "@/components/ui/panel";
-import { externalLinkProps } from "@/lib/utils";
+import { cn, externalLinkProps } from "@/lib/utils";
 import { SponsorCard, SponsorSlot } from "@/components/sponsors/SponsorSlot";
 import { resolveSponsor } from "@/lib/sponsors";
 
@@ -77,9 +80,11 @@ function Sources({ sources }: { sources: NewsItem["sources"] }) {
 export function NewsDetail({
   item,
   related,
+  recapLinks = [],
 }: {
   item: NewsItem;
   related: ContentItem[];
+  recapLinks?: RecapLink[];
 }) {
   const toc = item.body ? extractToc(item.body) : [];
   const withToc = toc.length >= 2;
@@ -148,6 +153,44 @@ export function NewsDetail({
           />
 
           {item.body && <Markdown source={item.body} />}
+
+          {recapLinks.length > 0 && (
+            <nav
+              aria-label="Weekly recaps"
+              className="mt-12 grid gap-6 border-t border-border pt-6 sm:grid-cols-2"
+            >
+              {recapLinks.map(({ href, title, rel }) => (
+                <Link
+                  key={href}
+                  href={href}
+                  rel={rel}
+                  className={cn(
+                    "group min-w-0",
+                    rel === "next" && "sm:col-start-2 sm:text-right",
+                  )}
+                >
+                  <Eyebrow
+                    as="span"
+                    className={cn(
+                      "flex items-center gap-1.5 text-primary",
+                      rel === "next" && "sm:justify-end",
+                    )}
+                  >
+                    {rel === "prev" && (
+                      <ArrowLeft className="size-4" aria-hidden />
+                    )}
+                    {rel === "prev" ? "Previous recap" : "Next recap"}
+                    {rel === "next" && (
+                      <ArrowRight className="size-4" aria-hidden />
+                    )}
+                  </Eyebrow>
+                  <span className="mt-2 block font-semibold leading-snug text-foreground transition-colors group-hover:text-primary">
+                    {title}
+                  </span>
+                </Link>
+              ))}
+            </nav>
+          )}
 
           <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-border pt-6">
             <ShareRow
