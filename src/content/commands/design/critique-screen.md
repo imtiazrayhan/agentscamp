@@ -1,5 +1,5 @@
 ---
-description: "Read a UI screenshot from a path or URL, run the fixed design critique checklist over it, and write the report to design/critiques/ without touching the design or the code."
+description: "Read a locally saved UI screenshot from an image path, run the fixed design critique checklist over it, and write the report to design/critiques/ without touching the design or the code. URLs are not fetched: save the screenshot into the project first."
 seoDescription: "/critique-screen reads a UI screenshot, runs a seven-area design critique with severities and fixes, and saves the report under design/critiques/."
 date: 2026-09-10
 argument-hint: "[image path]"

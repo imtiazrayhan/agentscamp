@@ -131,7 +131,7 @@ limits noted, and tell me which errors do not say what to do next.
 
 ## For Claude Code users: two commands and an agent
 
-Inside a repo, two of these jobs are one keystroke. [/critique-screen](/commands/design/critique-screen) runs the critique against a file, a route, or an image already in the project, and [/design-tokens](/commands/design/design-tokens) extracts or audits the token set across the codebase instead of a single file. Both are Markdown files you drop into `.claude/commands/`.
+Inside a repo, two of these jobs are one keystroke. [/critique-screen](/commands/design/critique-screen) runs the critique against a screenshot saved in the project (it does not open URLs, routes, or source files, so capture the screen first), and [/design-tokens](/commands/design/design-tokens) extracts or audits the token set across the codebase instead of a single file. Both are Markdown files you drop into `.claude/commands/`.
 
 The [design-systems-librarian](/agents/design/design-systems-librarian) agent is different in kind. It is a subagent with its own instructions and a clean context, built for the question you cannot answer by looking: does this component already exist, which variants are duplicates, and what breaks if this token changes. Ask it before you add anything to the system. The setup for all of this is [Claude Code for Designers](/guides/design/claude-code-for-designers), and the differences between the three shapes are in [Skills vs Agents vs Commands](/guides/skills/skills-vs-agents-vs-commands).
 

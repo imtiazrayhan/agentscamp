@@ -124,15 +124,31 @@ List anything you could not build without inventing a value.
 
 Critique against the built page catches the drift a mockup review cannot, because the mockup is not the thing that shipped.
 
+[/critique-screen](/commands/design/critique-screen) reads a screenshot, not a URL, a route, or a `.tsx` file, so capture the screen first:
+
+1. Open the billing screen in your browser, from the running app or your local dev server, in the state you want reviewed. Use sample data, not a real customer's account.
+2. Take a screenshot with your browser or operating system.
+3. Save it in the repo as `design/screenshots/billing.png`.
+
+Then pass the image path, followed by a phrase of context:
+
 ```text
-/critique-screen src/app/settings/billing/page.tsx
-Compare it against tokens/core.json and the Button and Card components.
-Report every hard-coded value, every spacing step that is not on the
-scale, and every state that has no styling: hover, focus, disabled,
-loading, empty, error.
+/critique-screen design/screenshots/billing.png billing settings, populated state
 ```
 
-[/critique-screen](/commands/design/critique-screen) runs the structured pass; the same procedure works on an image if the screen is not in this repo. For a WCAG pass rather than a consistency pass, the [accessibility-auditor](/agents/quality-security/accessibility-auditor) agent goes deeper than any design checklist should try to.
+The command critiques what is visible in the image and writes a dated report to `design/critiques/`. For another state, such as empty or error, save a separate screenshot and run it again.
+
+A screenshot cannot show which values are hard-coded or which states have no styling. Check those in the source with a separate, ordinary prompt:
+
+```text
+Read src/app/settings/billing/page.tsx and the Button and Card
+components it uses, and compare them against tokens/core.json.
+Report every hard-coded value, every spacing step that is not on the
+scale, and every state that has no styling: hover, focus, disabled,
+loading, empty, error. Do not edit anything.
+```
+
+For a WCAG pass rather than a consistency pass, the [accessibility-auditor](/agents/quality-security/accessibility-auditor) agent goes deeper than any design checklist should try to.
 
 ## Workflow 3: the spec engineers actually want
 
