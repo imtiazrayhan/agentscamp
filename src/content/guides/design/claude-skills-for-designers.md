@@ -20,7 +20,7 @@ keyTakeaways:
   - "Upload on claude.ai (Free, Pro, Max, Ultra, Team, or Enterprise): Customize > Skills > + > + Create skill > Upload a skill, with the skill folder at the root of the ZIP."
   - "Code execution and file creation (Create and edit files in updated Settings) must be on under Settings > Capabilities. Team orgs have Skills on by default; Enterprise owners enable them under Organization settings > Plugins & skills."
   - "Enabled claude.ai skills automatically run in unified Cowork and sync one-way down into Claude Code (v2.1.273+) under ~/.claude/skills/synced/—local skills never push back up."
-  - "Claude Code users also get /critique-screen, /design-tokens, /design, and the design-systems-librarian agent for repo-wide checks."
+  - "In Claude Code, /design-tokens creates or updates design/tokens.json from the sources you choose. You can also use /critique-screen, /design, and the design-systems-librarian agent."
 howtoSteps:
   - name: "Turn on code execution"
     text: "On claude.ai, open Settings > Capabilities and enable Code execution and file creation. Skills require it. On Team and Enterprise plans, an owner must also enable Skills under Organization settings."
@@ -131,7 +131,9 @@ limits noted, and tell me which errors do not say what to do next.
 
 ## For Claude Code users: two commands and an agent
 
-Inside a repo, two of these jobs are one keystroke. [/critique-screen](/commands/design/critique-screen) runs the critique against a screenshot saved in the project (it does not open URLs, routes, or source files, so capture the screen first), and [/design-tokens](/commands/design/design-tokens) extracts or audits the token set across the codebase instead of a single file. Both are Markdown files you drop into `.claude/commands/`.
+Inside a repo, two of these jobs are one keystroke. [/critique-screen](/commands/design/critique-screen) runs the critique against a screenshot saved in the project (it does not open URLs, routes, or source files, so capture the screen first). [/design-tokens](/commands/design/design-tokens) extracts tokens from the stylesheets, Tailwind or theme configs, images, or directory you name and writes them to `design/tokens.json`. Both are Markdown files you drop into `.claude/commands/`.
+
+`/design-tokens` is not a read-only audit. If `design/tokens.json` already exists, the command compares the new extraction against it and prints the **Added**, **Changed**, and **Removed** lists before updating the file. Tokens listed as **Removed** are missing from the current input. The command keeps them in the file with a `$description` note unless you ask to drop them. The output path is fixed, so the command neither compares against nor updates `tokens/core.json`.
 
 The [design-systems-librarian](/agents/design/design-systems-librarian) agent is different in kind. It is a subagent with its own instructions and a clean context, built for the question you cannot answer by looking: does this component already exist, which variants are duplicates, and what breaks if this token changes. Ask it before you add anything to the system. The setup for all of this is [Claude Code for Designers](/guides/design/claude-code-for-designers), and the differences between the three shapes are in [Skills vs Agents vs Commands](/guides/skills/skills-vs-agents-vs-commands).
 

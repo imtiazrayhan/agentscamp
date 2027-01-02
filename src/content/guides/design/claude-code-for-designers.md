@@ -118,7 +118,17 @@ src/components/PricingCard/ using only existing components and tokens.
 List anything you could not build without inventing a value.
 ```
 
-[design-token-extractor](/skills/design/design-token-extractor) is the part that keeps this honest: it names the colors, spacing steps, and type sizes in the image and tells you which ones your system does not have, so a new hex gets a decision instead of slipping in. In the repo, [/design-tokens](/commands/design/design-tokens) does the same job across the whole codebase.
+The [design-token-extractor](/skills/design/design-token-extractor) skill estimates colors, spacing, and type sizes from the screenshot. The prompt asks Claude Code to compare those estimates with `tokens/core.json` in the example repo, then build the pricing card.
+
+To turn existing styles into a token file, use [/design-tokens](/commands/design/design-tokens). It runs the same extraction on the stylesheets, Tailwind or theme configs, images, or directory you name, then creates or updates `design/tokens.json`. If that file already exists, the command compares the new extraction against it and lists additions, changes, and proposed removals before writing. For example, if you supply just one stylesheet, the command flags tokens missing from that stylesheet as **Removed** but keeps them in the file unless you ask to drop them.
+
+The output path is fixed. If your project uses `tokens/core.json`, `/design-tokens` writes a separate file at `design/tokens.json` and leaves `tokens/core.json` untouched. For a comparison only, use this prompt with your own token file path.
+
+```text
+Compare the colors, spacing, and type sizes in this screenshot with
+the tokens in tokens/core.json. List likely matches and missing values
+in chat. Do not create or change any files.
+```
 
 ## Workflow 2: critique a screen you already built
 
