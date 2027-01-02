@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Download, ExternalLink, FileText, Github } from "lucide-react";
 import type { ContentItem } from "@/lib/content/types";
 import { contentTypes } from "@/lib/content/registry";
@@ -100,7 +101,7 @@ export function InstallActions({
 
       {def.installPath && (
         <p className="text-xs text-muted-foreground">
-          Save to{" "}
+          Personal installation (all your projects): save to{" "}
           <code className="rounded-md border border-border bg-card px-1.5 py-0.5 font-mono text-foreground">
             {def.installPath.replace("<slug>", item.slug)}
           </code>
@@ -126,6 +127,20 @@ export function InstallActions({
             eventLabel={`cli:${item.type}`}
           />
         </div>
+        <p className="text-xs text-muted-foreground">
+          <code className="font-mono text-foreground">add</code> installs into
+          the current project&apos;s{" "}
+          <code className="font-mono text-foreground">.claude</code> directory.
+          Add <code className="font-mono text-foreground">-g</code> to install
+          into <code className="font-mono text-foreground">~/.claude</code> for
+          all your projects.{" "}
+          <Link
+            href="/how-to-use#cli"
+            className="font-medium text-foreground underline underline-offset-4 hover:text-primary"
+          >
+            CLI docs
+          </Link>
+        </p>
       </div>
 
       {item.type === "agent" && (
