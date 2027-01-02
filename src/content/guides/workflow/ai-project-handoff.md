@@ -52,6 +52,16 @@ Choose the approved source directory and record when you prepared the packet. In
 
 Preserve the originals and generate a separate inventory. Useful inventory fields are relative path, byte length, hash, and any read or access problem. Decide the scope in advance; do not let an assistant sweep unrelated directories into the packet because they might contain context.
 
+For example, run [Snapshot Handoff](/commands/docs/snapshot-handoff) with Python 3.10+ to inventory `./handoff-packet` into a new Markdown file outside the source directory:
+
+```text
+/snapshot-handoff ./handoff-packet ../handoff-snapshot.md
+```
+
+If the output path already exists or is inside the source directory, the command exits with code 1 before scanning. Choose a new path outside the source directory and try again.
+
+Open `../handoff-snapshot.md` before proceeding. A read failure produces `INCOMPLETE: read failures`, `"complete": false` in the JSON, and exit code 2. Fix the problems listed in `errors` and rerun with a new output path. Even when the report shows `"complete": true`, review `skipped` for hidden files and symlinks and account for any needed sources separately.
+
 A hash records file-byte identity. It does not establish that the file is current, correct, authorized, or approved. A file named `final.md` and a recently modified draft still require status evidence. Keep skipped symlinks and unreadable files visible so a clean-looking inventory does not hide omissions.
 
 ```text
