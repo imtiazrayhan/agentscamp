@@ -34,7 +34,7 @@ export function CommandPalette({
   const router = useRouter();
   const [query, setQuery] = useState("");
   const deferredQuery = useDeferredValue(query);
-  const { ready, error, retry, search } = useSearch(open);
+  const { ready, error, retry, search, searchTopics } = useSearch(open);
   const results = useMemo(
     () => (ready ? search(deferredQuery) : []),
     [ready, search, deferredQuery],
@@ -67,7 +67,18 @@ export function CommandPalette({
         : [],
     [q],
   );
-  const hits = results.length + roleHits.length;
+  const shortcuts = [
+    ...roleHits.map(({ slug, label, description }) => ({
+      href: `/for/${slug}`,
+      label,
+      description,
+    })),
+    ...searchTopics(deferredQuery).map((topic) => ({
+      ...topic,
+      description: "Topic collection",
+    })),
+  ];
+  const hits = results.length + shortcuts.length;
   const noMatches = Boolean(deferredQuery) && ready && hits === 0;
 
   return (
@@ -127,7 +138,7 @@ export function CommandPalette({
           )
         )}
 
-        {roleHits.length > 0 && (
+        {shortcuts.length > 0 && (
           <Command.Group
             heading={
               <>
@@ -137,11 +148,11 @@ export function CommandPalette({
             }
             className="mb-2 [&_[cmdk-group-heading]]:flex [&_[cmdk-group-heading]]:items-center [&_[cmdk-group-heading]]:gap-2 [&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:py-1.5 [&_[cmdk-group-heading]]:font-mono [&_[cmdk-group-heading]]:text-xs [&_[cmdk-group-heading]]:font-medium [&_[cmdk-group-heading]]:uppercase [&_[cmdk-group-heading]]:tracking-[0.08em] [&_[cmdk-group-heading]]:text-muted-foreground"
           >
-            {roleHits.map((a) => (
+            {shortcuts.map(({ href, label, description }) => (
               <Command.Item
-                key={a.slug}
-                value={`/for/${a.slug}`}
-                onSelect={() => go(`/for/${a.slug}`)}
+                key={href}
+                value={href}
+                onSelect={() => go(href)}
                 className="group flex cursor-pointer items-center gap-3 rounded-md px-3 py-2 text-sm text-foreground data-[selected=true]:bg-secondary"
               >
                 <Compass
@@ -149,9 +160,9 @@ export function CommandPalette({
                   aria-hidden
                 />
                 <span className="min-w-0 flex-1">
-                  <span className="block truncate font-medium">{a.label}</span>
+                  <span className="block truncate font-medium">{label}</span>
                   <span className="block truncate text-xs text-muted-foreground">
-                    {a.description}
+                    {description}
                   </span>
                 </span>
                 <CornerDownLeft

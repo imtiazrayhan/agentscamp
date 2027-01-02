@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { Search } from "lucide-react";
+import { ArrowRight, Search } from "lucide-react";
 import { useSearch } from "./useSearch";
 import { contentTypes, contentTypeList } from "@/lib/content/registry";
 import type { ContentTypeId } from "@/lib/content/types";
@@ -33,7 +33,8 @@ export function SearchResults() {
   const initial = params.get("q") ?? "";
   const [q, setQ] = useState(initial);
   const [typeFilter, setTypeFilter] = useState<ContentTypeId | "">("");
-  const { ready, error, retry, search } = useSearch(true);
+  const { ready, error, retry, search, searchTopics } = useSearch(true);
+  const topicHits = searchTopics(q);
 
   useEffect(() => setQ(initial), [initial]);
 
@@ -151,7 +152,26 @@ export function SearchResults() {
             Loading search index…
           </p>
         )}
-        {ready && q && results.length === 0 && (
+        {topicHits.length > 0 && (
+          <nav aria-label="Topic collections" className="mb-8">
+            <Eyebrow as="h2" className="mb-2">
+              Topic collections
+            </Eyebrow>
+            <div className="flex flex-wrap gap-2">
+              {topicHits.map(({ href, label }) => (
+                <Link
+                  key={href}
+                  href={href}
+                  className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1.5 text-sm font-medium text-primary transition-colors hover:border-border-strong hover:text-foreground"
+                >
+                  {label}
+                  <ArrowRight className="size-3.5 shrink-0" aria-hidden />
+                </Link>
+              ))}
+            </div>
+          </nav>
+        )}
+        {ready && q && results.length === 0 && topicHits.length === 0 && (
           <EmptyState
             title={`No results for \u201C${q}\u201D`}
             description="Try fewer or more general words. Every guide, news report, tool, glossary term, agent, skill and command is indexed."
