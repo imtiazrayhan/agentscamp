@@ -2,11 +2,13 @@
 
 import { startTransition, useCallback, useEffect, useState } from "react";
 import type { SearchRecord } from "@/lib/content/types";
+import { matchTopics } from "@/lib/search/topics";
 
 interface SearchStore {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   index: any;
   records: SearchRecord[];
+  topicSlugs: Set<string>;
 }
 
 const INDEX_CHUNK_SIZE = 100;
@@ -39,16 +41,20 @@ async function loadSearchStore(): Promise<SearchStore> {
       document: { id: "id", index: ["title", "description", "tags", "topics"] },
     });
 
+    // Collection availability depends on the whole index, before query limits.
+    const topicSlugs = new Set<string>();
+
     // Yield between chunks so indexing 1,100+ records doesn't stall INP when ⌘K opens.
     for (let i = 0; i < records.length; i += INDEX_CHUNK_SIZE) {
       const end = Math.min(i + INDEX_CHUNK_SIZE, records.length);
       for (let j = i; j < end; j++) {
+        for (const slug of records[j].topics) topicSlugs.add(slug);
         index.add({ ...records[j], id: j });
       }
       if (end < records.length) await yieldToMain();
     }
 
-    cachedStore = { index, records };
+    cachedStore = { index, records, topicSlugs };
     return cachedStore;
   })().catch((err) => {
     inflight = null;
@@ -94,5 +100,9 @@ export function useSearch(enabled: boolean) {
     return [...ids].slice(0, limit).map((i) => cachedStore!.records[i]);
   }, []);
 
-  return { ready, error, retry, search };
+  function searchTopics(query: string) {
+    return ready && cachedStore ? matchTopics(query, cachedStore.topicSlugs) : [];
+  }
+
+  return { ready, error, retry, search, searchTopics };
 }
