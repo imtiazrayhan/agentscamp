@@ -20,10 +20,45 @@ const schema = z.object({
 
 const subscribeFailed = `Couldn't subscribe right now. Please try again, or follow via RSS.`;
 
-/**
- * Adds a subscriber to Resend Contacts (global contacts list, plus an optional
- * Resend segment when RESEND_SEGMENT_ID or RESEND_AUDIENCE_ID is configured).
- */
+const contactsUrl = "https://api.resend.com/contacts";
+const contactSchema = z.object({
+  id: z.string().min(1),
+  email: z.string().toLowerCase(),
+  unsubscribed: z.boolean(),
+});
+const segmentsSchema = z.object({
+  data: z.array(z.object({ id: z.string().min(1) })),
+  has_more: z.boolean().optional(),
+});
+
+async function isDigestMember(
+  email: string,
+  segmentId: string,
+  options: RequestInit,
+): Promise<boolean> {
+  const res = await fetch(`${contactsUrl}/${encodeURIComponent(email)}`, options);
+  if (!res.ok) return false;
+
+  const contact = contactSchema.parse(await res.json());
+  if (contact.email !== email || contact.unsubscribed) return false;
+
+  const url = new URL(`${contactsUrl}/${encodeURIComponent(contact.id)}/segments`);
+  url.searchParams.set("limit", "100");
+  while (true) {
+    const segments = await fetch(url, options);
+    if (!segments.ok) return false;
+
+    const page = segmentsSchema.parse(await segments.json());
+    if (page.data.some(({ id }) => id === segmentId)) return true;
+
+    const last = page.data.at(-1);
+    if (!page.has_more || !last || last.id === url.searchParams.get("after")) {
+      return false;
+    }
+    url.searchParams.set("after", last.id);
+  }
+}
+
 export async function subscribeDigest(
   _prev: SubscribeState,
   formData: FormData,
@@ -53,34 +88,40 @@ export async function subscribeDigest(
   const segmentId =
     process.env.RESEND_SEGMENT_ID?.trim() ||
     process.env.RESEND_AUDIENCE_ID?.trim();
-  const payload: Record<string, unknown> = {
-    email: parsed.data.email,
-    unsubscribed: false,
-  };
-  if (segmentId) {
-    payload.segments = [{ id: segmentId }];
+  if (!segmentId) {
+    console.error("[digest] No weekly digest segment is configured.");
+    return { status: "error", message: subscribeFailed, email };
   }
 
   try {
-    const res = await fetch("https://api.resend.com/contacts", {
-      method: "POST",
+    const options: RequestInit = {
       headers: {
         Authorization: `Bearer ${apiKey}`,
         "Content-Type": "application/json",
       },
-      body: JSON.stringify(payload),
+      cache: "no-store",
       signal: AbortSignal.timeout(10_000),
+    };
+    const res = await fetch(contactsUrl, {
+      ...options,
+      method: "POST",
+      body: JSON.stringify({
+        email: parsed.data.email,
+        segments: [{ id: segmentId }],
+      }),
     });
 
-    // 200/201 created or updated; 409 already exists in contacts.
     if (!res.ok && res.status !== 409) {
-      console.error(
-        `[digest] Resend Contacts returned ${res.status}: ${await res.text()}`,
-      );
+      console.error(`[digest] Resend Contacts returned ${res.status}.`);
       return { status: "error", message: subscribeFailed, email };
     }
-  } catch (err) {
-    console.error("[digest] Request to Resend Contacts failed:", err);
+
+    // A successful POST can update an existing contact who is still opted out.
+    if (!(await isDigestMember(parsed.data.email, segmentId, options))) {
+      return { status: "error", message: subscribeFailed, email };
+    }
+  } catch {
+    console.error("[digest] Request to Resend Contacts failed.");
     return { status: "error", message: subscribeFailed, email };
   }
 
