@@ -110,11 +110,33 @@ const ARTIFACT_PATHS = [
   },
 ];
 
-const CLI_SNIPPET = `npx agentscamp              # interactive picker
-npx agentscamp --all        # install the whole catalog
-npx agentscamp install agents   # all agents
-npx agentscamp add skills/dependency-audit commands/plan-feature
-npx agentscamp search "code review"`;
+const CLI_EXAMPLES = [
+  {
+    title: "Open the interactive picker",
+    command: "npx agentscamp",
+    label: "Copy picker command",
+  },
+  {
+    title: "Install the full catalog globally in ~/.claude/",
+    command: "npx agentscamp --all",
+    label: "Copy full catalog command",
+  },
+  {
+    title: "Install all agents globally",
+    command: "npx agentscamp install agents",
+    label: "Copy all agents command",
+  },
+  {
+    title: "Add a skill and a command to this project",
+    command: "npx agentscamp add skills/dependency-audit commands/plan-feature",
+    label: "Copy add command",
+  },
+  {
+    title: "Search the catalog",
+    command: 'npx agentscamp search "code review"',
+    label: "Copy search command",
+  },
+];
 
 export default function Page() {
   return (
@@ -237,22 +259,14 @@ export default function Page() {
           padding="none"
           className="overflow-hidden shadow-raised lg:col-span-7"
         >
-          <div className="flex items-center justify-between border-b border-border bg-secondary px-6 py-4">
-            <div className="flex items-center gap-2">
-              <Terminal className="size-4 text-primary" aria-hidden />
-              <h2
-                id="cli-heading"
-                className="font-mono text-xs font-semibold text-foreground"
-              >
-                Optional: install with the CLI
-              </h2>
-            </div>
-            <CopyButton
-              text={CLI_SNIPPET}
-              label="Copy commands"
-              copiedLabel="Copied"
-              eventLabel="how_to_use:cli"
-            />
+          <div className="flex items-center gap-2 border-b border-border bg-secondary px-6 py-4">
+            <Terminal className="size-4 text-primary" aria-hidden />
+            <h2
+              id="cli-heading"
+              className="font-mono text-xs font-semibold text-foreground"
+            >
+              Optional: install with the CLI
+            </h2>
           </div>
           <div className="p-6">
             <p className="text-sm leading-relaxed text-muted-foreground">
@@ -267,9 +281,23 @@ export default function Page() {
               or <code className="font-mono text-xs text-foreground">--project</code>{" "}
               to override).
             </p>
-            <pre className="mt-4 overflow-x-auto rounded-lg border border-border bg-secondary p-4 font-mono text-xs leading-relaxed text-foreground">
-              <code>{CLI_SNIPPET}</code>
-            </pre>
+            <ul className="mt-4 divide-y divide-border border-t border-border">
+              {CLI_EXAMPLES.map(({ title, command, label }) => (
+                <li key={command} className="py-3 last:pb-0">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="text-sm font-medium">{title}</span>
+                    <CopyButton
+                      text={command}
+                      label={label}
+                      eventLabel="how_to_use:cli"
+                    />
+                  </div>
+                  <code className="mt-1 block break-words font-mono text-xs leading-relaxed text-foreground">
+                    {command}
+                  </code>
+                </li>
+              ))}
+            </ul>
           </div>
         </Panel>
 
