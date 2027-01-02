@@ -4,6 +4,7 @@ import type {
   ContentItem,
   ContentTypeId,
   GuideItem,
+  NewsItem,
   SearchRecord,
 } from "./types";
 
@@ -101,6 +102,36 @@ export function getNewest(limit = 8, type?: ContentTypeId): ContentItem[] {
   return [...pool]
     .sort((a, b) => (b.date ?? "").localeCompare(a.date ?? ""))
     .slice(0, limit);
+}
+
+export type RecapLink = Pick<NewsItem, "title" | "href"> & {
+  rel: "prev" | "next";
+};
+
+let _weeklyRecapLinks: Map<string, RecapLink[]> | null = null;
+
+export function getWeeklyRecapLinks(item: NewsItem): RecapLink[] {
+  if (item.kind !== "weekly" || !item.date) return [];
+
+  if (!_weeklyRecapLinks) {
+    const issues = getContentByType<NewsItem>("news")
+      .filter((issue) => issue.kind === "weekly" && issue.date)
+      .sort(
+        (a, b) =>
+          (a.date ?? "").localeCompare(b.date ?? "") ||
+          a.slug.localeCompare(b.slug),
+      )
+      .map(({ title, href }) => ({ title, href }));
+
+    _weeklyRecapLinks = new Map();
+    for (const [i, issue] of issues.entries()) {
+      const links: RecapLink[] = [];
+      if (i > 0) links.push({ ...issues[i - 1], rel: "prev" });
+      if (i + 1 < issues.length) links.push({ ...issues[i + 1], rel: "next" });
+      _weeklyRecapLinks.set(issue.href, links);
+    }
+  }
+  return _weeklyRecapLinks.get(item.href) ?? [];
 }
 
 /** Categories (with counts) within a single content type. */
